@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Privacy · TinyBench.Tools" description="How TinyBench.Tools handles your data: it doesn't. Every tool runs locally in your browser.">
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">Privacy</h1>
+    <p class="tb-lead"><b>Your files and text never leave your device.</b> Every tool runs in your browser with JavaScript and the browser's own features. No server receives your data, and there is no account.</p>
+    <h2 class="tb-display sm">No tracking</h2>
+    <p>No analytics, no cookies, no ads. The site is static files on GitHub Pages; GitHub may log standard request data such as IP addresses for security, as its privacy statement describes.</p>
+    <h2 class="tb-display sm" id="your-data">What's kept in this browser</h2>
+    <ul>
+      <li>Your light or dark choice.</li>
+      <li>A few tools keep your work so it's there next time, for example a Markdown draft, invoice details or API requests.</li>
+      <li>The site itself, cached so it works offline.</li>
+    </ul>
+    <p>None of it is synced or sent anywhere. Erase it any time:</p>
+    <p class="row"><button class="btn" id="erase" type="button">Erase local data</button> <span id="erased" class="ok" hidden>Erased.</span></p>
+    <h2 class="tb-display sm">Open source</h2>
+    <p>The tools are public: <a href="https://github.com/techeretic/tools">github.com/techeretic/tools</a>.</p>
+  </main>
+  <Footer />
+  <script>
+    document.getElementById('erase')!.addEventListener('click', async () => {
+      Object.keys(localStorage).filter((k) => k.startsWith('pa:') || k.startsWith('tb-')).forEach((k) => localStorage.removeItem(k));
+      if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k);
+      document.getElementById('erased')!.hidden = false;
+    });
+  </script>
+</Base>

@@ -1,0 +1,78 @@
+---
+// Social preview cards (og:image), 1200×630, in the TinyBench look. Built as pages so they use
+// the design system's own tokens and fonts; scripts/og-cards.mjs screenshots them after the
+// build into dist/og/<slug>.png and deletes these HTML pages. Not linked, not in the sitemap.
+import '../../../design-system/index.css';
+import { tools, liveCategories, categoryById, toolsIn, type ToolMeta } from '@pshetye/tools/registry';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'default' }, props: { tool: undefined } },
+    ...tools.map((t) => ({ params: { slug: t.slug }, props: { tool: t } })),
+  ];
+}
+const { tool } = Astro.props as { tool?: ToolMeta };
+const cat = tool ? categoryById.get(tool.category)! : undefined;
+const size = (name: string) => (name.length > 18 ? 'long' : name.length > 12 ? 'mid' : '');
+---
+<!doctype html>
+<html lang="en" data-scheme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{tool ? tool.name : 'TinyBench.Tools'}</title>
+  </head>
+  <body class={cat ? `cat-${cat.id}` : undefined}>
+    {tool ? (
+      <main class="card tool">
+        <section class="block">
+          <span class="cat">{cat!.name} · {toolsIn(cat!.id).length} tools</span>
+          <h1 class={size(tool.name)}>{tool.name}</h1>
+        </section>
+        <section class="side">
+          <p>{tool.summary}</p>
+          <footer>
+            <span class="mark">TinyBench<span class="dot">.</span>Tools</span>
+            <span class="promise">Free · No upload · Works offline</span>
+          </footer>
+        </section>
+      </main>
+    ) : (
+      <main class="card home">
+        <header><span class="mark big">TinyBench<span class="dot">.</span>Tools</span></header>
+        <h1>{tools.length} tiny tools that run in your browser.</h1>
+        <ul class="cats">
+          {liveCategories.map((c) => <li class={`cat-${c.id}`}>{c.name}</li>)}
+        </ul>
+      </main>
+    )}
+  </body>
+</html>
+
+<style>
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); }
+  .card { box-sizing: border-box; width: 1200px; height: 630px; border: 8px solid var(--color-text); }
+  .mark { font-family: var(--font-display); font-weight: 700; font-size: 38px; letter-spacing: -0.03em; }
+  .mark.big { font-size: 64px; }
+  .dot { color: var(--tb-brand); }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.05em; line-height: 0.92; }
+
+  /* Tool card: the category block on the left, the summary on the right. */
+  .tool { display: grid; grid-template-columns: 7fr 5fr; }
+  .block { display: flex; flex-direction: column; justify-content: space-between; padding: 48px 52px; background: var(--cat-block); color: var(--cat-block-ink); border-right: 8px solid var(--color-text); }
+  .cat { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .tool h1 { font-size: 120px; overflow-wrap: anywhere; }
+  .tool h1.mid { font-size: 96px; }
+  .tool h1.long { font-size: 76px; }
+  .side { display: flex; flex-direction: column; justify-content: space-between; padding: 48px 44px; background: var(--color-surface); }
+  .side p { margin: 0; font-size: 34px; line-height: 1.3; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .side footer { display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 4px solid var(--color-text); }
+  .promise { font-size: 22px; font-weight: 600; color: var(--color-text-muted); }
+
+  /* Default card: wordmark, the promise, and the category blocks as a color bar. */
+  .home { display: flex; flex-direction: column; padding: 52px 56px 0; }
+  .home h1 { margin-top: 36px; font-size: 92px; max-width: 1000px; }
+  .cats { list-style: none; display: grid; grid-template-columns: repeat(9, 1fr); margin: auto -56px 0; padding: 0; border-top: 8px solid var(--color-text); }
+  .cats li { height: 120px; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; background: var(--cat-block); color: var(--cat-block-ink); font-weight: 700; font-size: 19px; }
+</style>

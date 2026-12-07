@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SearchButton } from '../../design-system/components/CommandPalette';
+---
+<Base title="Not found · TinyBench.Tools" description="Page not found." noindex>
+  <Header />
+  <main id="content" class="tb-container tb-notfound">
+    <p class="tb-display xl">404</p>
+    <div>
+      <h1 class="tb-display sm">Nothing on this bench.</h1>
+      <p>That page doesn't exist. Search for the tool you wanted, or go back to the start.</p>
+      <div class="tb-hero-search"><SearchButton client:load /></div>
+      <a class="tb-arrow-link" href="/">All tools</a>
+    </div>
+  </main>
+  <Footer />
+</Base>

@@ -12,6 +12,30 @@ Direction: **Swiss Blocks**, with the **command palette search** from the Comman
 
 Design canvas and decisions are tracked in Jira (space TOOL, epic TOOL-75).
 
-## Status
+## Layout
 
-🚧 Early setup. Coming soon at [tinybench.tools](https://tinybench.tools).
+| Path | What |
+|---|---|
+| `src/` | The Astro site: pages, layout, tool host, file drop, social card template |
+| `design-system/` | Tokens, component styles and React shell pieces (side panel, search palette, category blocks, tool band), plus a preview app |
+| `public/` | Icons, manifest, `CNAME`. `tools-assets` copies the PDF engine and fonts into `public/vendor/` (gitignored) |
+| `scripts/` | Post-build: social cards (`og-cards.mjs`) and the offline service worker (`build-sw.mjs`); `make-icons.mjs` renders the PNG icons |
+| `tests/` | Browser tests against the production build |
+
+## Develop
+
+Needs Node 22.
+
+```sh
+npm ci
+npm run dev                  # site at localhost:4321
+npm run build && npm test    # production build, then the browser tests (port 4331)
+npm run dev:ds               # design-system preview at localhost:4330
+npm run icons                # after changing the mark in scripts/make-icons.mjs
+```
+
+A push to `main` runs the type check, the build and every test, then deploys to GitHub Pages at [tinybench.tools](https://tinybench.tools).
+
+## Updating the tools
+
+The tools come from npm. After a new `@pshetye/tools` release: `npm i @pshetye/tools@^X.Y.Z`, then build and test.

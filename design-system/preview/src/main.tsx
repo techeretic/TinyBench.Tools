@@ -123,7 +123,7 @@ function ToolPage({ slug }: { slug: string }) {
   const more = toolsIn(tool.category).filter((t) => t.slug !== slug).slice(0, 4);
   return (
     <div className="tb-shell">
-      <SidePanel current={slug} open={tool.category} href={toolHref} />
+      <SidePanel current={slug} open={tool.category} href={toolHref} catHref={catHref} />
       <div className="tb-main">
         <div className="ds-toolbar"><SchemeToggle /></div>
         <ToolBand tool={tool} categoryHref={catHref(tool.category)} />

@@ -1,0 +1,34 @@
+import { test as base, expect, type Page } from '@playwright/test';
+
+/**
+ * `test` with an automatic check: any uncaught page error or console error fails the test.
+ * Tests that expect one (a 404) can empty `errors` before the end.
+ */
+export const test = base.extend<{ errors: string[] }>({
+  errors: [
+    async ({ page }, use) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(`${page.url()} PAGEERROR ${e.message}`));
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(`${page.url()} ${m.text()} ${m.location().url}`); });
+      await use(errors);
+      expect(errors, 'page errors').toEqual([]);
+    },
+    { auto: true },
+  ],
+});
+export { expect };
+
+/** Opens a tool page and waits for the tool to mount. */
+export async function openTool(page: Page, slug: string) {
+  await page.goto(`/tools/${slug}/`, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+}
+
+/** How far the page scrolls sideways (0 = no overflow). */
+export const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+/** Width and height from a PNG header. */
+export function pngSize(b: Buffer) {
+  if (b.toString('ascii', 1, 4) !== 'PNG') return null;
+  return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+}

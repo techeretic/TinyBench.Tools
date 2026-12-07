@@ -1,5 +1,11 @@
 node_modules/
 dist/
+.astro/
+.DS_Store
 design-system/preview/public/
 test-results/
 playwright-report/
+
+# Runtime files copied by tools-assets (@pshetye/tools)
+public/vendor/
+public/qpdf-worker.js

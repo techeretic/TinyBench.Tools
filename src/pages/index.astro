@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import DropRouter from '../components/DropRouter';
+import Bento from '../../design-system/components/Bento';
+import { SearchButton } from '../../design-system/components/CommandPalette';
+import { tools, liveCategories, toolsIn } from '@pshetye/tools/registry';
+import { toolHref, categoryHref } from '../../design-system/components/links';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'TinyBench.Tools',
+  url: 'https://tinybench.tools/',
+  description: `${tools.length} free tools that run in your browser.`,
+};
+---
+<Base
+  title="TinyBench.Tools: tiny tools that run in your browser"
+  description={`${tools.length} free tools for PDFs, images, code, text and design. Everything runs on your device: nothing is uploaded, no account, and it works offline.`}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="content">
+    <section class="tb-container tb-hero">
+      <h1 class="tb-display xl">Tiny tools<br />for everyday<br />work.</h1>
+      <div class="tb-hero-side">
+        <div class="tb-hero-search"><SearchButton client:load label={`Search ${tools.length} tools`} /></div>
+        <div class="tb-stats">
+          <div class="tb-stat ink"><span class="tb-eyebrow">Tools</span><b>{tools.length}</b></div>
+          <div class="tb-stat"><span class="tb-eyebrow">Uploaded</span><b>0 bytes</b></div>
+        </div>
+        <p class="tb-hero-note">Everything runs in your browser. No account, no upload, and it keeps working offline.</p>
+      </div>
+    </section>
+
+    <section class="tb-container tb-section">
+      <DropRouter client:idle />
+    </section>
+
+    <section class="tb-container tb-section" id="tools">
+      <h2 class="tb-display md tb-section-title">Categories</h2>
+      <Bento />
+    </section>
+
+    <section class="tb-container tb-section">
+      <h2 class="tb-display md tb-section-title">Every tool</h2>
+      <div class="tb-index">
+        {liveCategories.map((c) => (
+          <div class={`tb-index-col cat-${c.id}`}>
+            <a class="tb-index-head" href={categoryHref(c.id)}><span class="tb-swatch" aria-hidden="true"></span>{c.name}</a>
+            <ul>{toolsIn(c.id).map((t) => <li><a href={toolHref(t.slug)}>{t.name}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="tb-container tb-section">
+      <div class="tb-steps">
+        <p><b class="tb-num">01</b><b>Open a tool.</b> Nothing to install, no sign-up.</p>
+        <p><b class="tb-num">02</b><b>Drop your file.</b> It's read on your device, never uploaded.</p>
+        <p><b class="tb-num">03</b><b>Save the result.</b> Install the site and it works offline.</p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

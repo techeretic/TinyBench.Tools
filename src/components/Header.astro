@@ -1,0 +1,17 @@
+---
+import { SearchButton } from '../../design-system/components/CommandPalette';
+import SchemeButton from './SchemeButton.astro';
+const path = Astro.url.pathname;
+---
+<header class="tb-container tb-header">
+  <a class="tb-wordmark" href="/" aria-label="TinyBench.Tools home">TinyBench<span class="tb-dot">.</span>Tools</a>
+  <nav class="tb-nav" aria-label="Main">
+    <a href="/#tools">All tools</a>
+    <a href="/privacy/" aria-current={path.startsWith('/privacy') ? 'page' : undefined}>Privacy</a>
+  </nav>
+  <span class="tb-push"></span>
+  <div class="tb-header-actions">
+    <SearchButton client:load />
+    <SchemeButton />
+  </div>
+</header>

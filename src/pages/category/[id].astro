@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import ShellTop from '../../components/ShellTop.astro';
+import SidePanel from '../../../design-system/components/SidePanel';
+import { liveCategories, toolsIn, type Category } from '@pshetye/tools/registry';
+import { toolHref } from '../../../design-system/components/links';
+
+export function getStaticPaths() {
+  return liveCategories.map((c) => ({ params: { id: c.id }, props: { category: c } }));
+}
+const { category } = Astro.props as { category: Category };
+const list = toolsIn(category.id);
+---
+<Base title={`Free ${category.name} tools, no upload · TinyBench.Tools`} description={`${category.blurb} ${list.length} free tools that run entirely in your browser.`} cat={category.id}>
+  <div class="tb-shell">
+    <SidePanel client:idle open={category.id} />
+    <div class="tb-main">
+      <ShellTop crumbs={[{ label: category.name }]} />
+      <main id="content">
+        <section class={`tb-band cat-${category.id}`}>
+          <div class="tb-container tb-band-inner">
+            <div>
+              <span class="tb-eyebrow">{list.length} tools</span>
+              <h1 class="tb-display lg">{category.name}</h1>
+            </div>
+            <p>{category.blurb}</p>
+          </div>
+        </section>
+        <div class="tb-container tb-section">
+          <ul class="tb-tool-list">
+            {list.map((t) => (
+              <li><a href={toolHref(t.slug)}><b>{t.name}</b><span>{t.summary}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </div>
+</Base>

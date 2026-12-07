@@ -1,0 +1,20 @@
+---
+import { tools, liveCategories } from '@pshetye/tools/registry';
+import { categoryHref } from '../../design-system/components/links';
+---
+<footer class="tb-footer">
+  <div class="tb-container tb-footer-inner">
+    <div>
+      <a class="tb-wordmark" href="/">TinyBench<span class="tb-dot">.</span>Tools</a>
+      <p>{tools.length} tools that run in your browser. Nothing is uploaded, nothing to install, and they keep working offline.</p>
+    </div>
+    <nav aria-label="Categories">
+      {liveCategories.map((c) => <a href={categoryHref(c.id)}>{c.name}</a>)}
+    </nav>
+    <nav aria-label="Site">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://github.com/techeretic/tools">Source code</a>
+      <a href="https://prathamesh.dev" rel="me">Made by Prathamesh</a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,127 @@
+import { tools, liveCategories } from '@pshetye/tools/registry';
+import { test, expect, openTool, overflow, pngSize } from './helpers';
+
+test.describe('every tool page', () => {
+  for (const t of tools) {
+    test(t.slug, async ({ page }) => {
+      await openTool(page, t.slug);
+      await expect(page.locator('h1').first()).toHaveText(t.name);
+      expect((await page.locator('.tool-root').innerText()).trim().length, 'tool rendered something').toBeGreaterThan(0);
+      await expect(page.locator(`.tb-side-tool[aria-current="page"]`)).toHaveText(t.name);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForTimeout(150);
+      expect(await overflow(page), 'no sideways scroll at 390px').toBeLessThanOrEqual(0);
+    });
+  }
+});
+
+test.describe('site pages', () => {
+  for (const path of ['/', '/privacy/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
+    test(`${path} desktop + 390px`, async ({ page, errors }) => {
+      const res = await page.goto(path, { waitUntil: 'networkidle' });
+      expect(res!.status()).toBe(path === '/nope/' ? 404 : 200);
+      if (path === '/nope/') errors.length = 0; // the 404 response itself is logged
+      expect(await overflow(page)).toBeLessThanOrEqual(0);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForTimeout(150);
+      expect(await overflow(page)).toBeLessThanOrEqual(0);
+    });
+  }
+});
+
+test('home links to every tool and category', async ({ page }) => {
+  await page.goto('/');
+  for (const t of tools) await expect(page.locator(`.tb-index a[href="/tools/${t.slug}/"]`)).toHaveCount(1);
+  for (const c of liveCategories) await expect(page.locator(`.tb-bento a[href="/category/${c.id}/"]`)).toHaveCount(1);
+});
+
+test('search: Ctrl+K, type, Enter opens the tool', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.keyboard.press('Control+k');
+  await page.keyboard.type('jwt');
+  await expect(page.locator('.tb-palette-item').first()).toContainText('JWT Decoder');
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/tools/jwt-decoder/');
+});
+
+test('search: "/" opens it on a tool page, Esc closes', async ({ page }) => {
+  await openTool(page, 'word-counter');
+  // The tool may focus its own text box; '/' only opens search outside text fields.
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.keyboard.press('/');
+  await expect(page.locator('.tb-palette')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.tb-palette')).toBeHidden();
+});
+
+test('dropping a file suggests the tools that open it', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.locator('.tb-drop input[type=file]').setInputFiles({ name: 'data.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
+  await expect(page.locator('.tb-drop-hit')).toContainText('data.json is a JSON');
+  await expect(page.locator('.tb-drop-tool').first()).toHaveAttribute('href', '/tools/json-formatter/');
+});
+
+test('dark mode switch is remembered', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveAttribute('data-scheme', 'light');
+  await page.locator('.tb-header [data-scheme-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dark');
+  await page.goto('/privacy/');
+  await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dark');
+  await expect(page.locator('.tb-header [data-scheme-toggle]')).toHaveAttribute('aria-label', 'Switch to light mode');
+});
+
+test('phone: the side panel folds behind "Browse tools"', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openTool(page, 'merge-pdf');
+  await expect(page.locator('.tb-side-tool').first()).toBeHidden();
+  await page.getByRole('button', { name: /Browse tools/ }).click();
+  await expect(page.locator('.tb-side-tool').first()).toBeVisible();
+});
+
+test('a tool works: hash generator hashes its sample', async ({ page }) => {
+  await openTool(page, 'hash-generator');
+  await expect(page.locator('.tool-root')).toContainText('b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9');
+});
+
+test('privacy: erase removes local data', async ({ page }) => {
+  await page.goto('/privacy/');
+  await page.evaluate(() => { localStorage.setItem('pa:markdown-draft', 'x'); localStorage.setItem('tb-scheme', 'dark'); localStorage.setItem('other', 'keep'); });
+  await page.getByRole('button', { name: 'Erase local data' }).click();
+  await expect(page.locator('#erased')).toBeVisible();
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['other']);
+});
+
+test('social cards: home and every tool point at a real 1200×630 PNG', async ({ page, request }) => {
+  for (const path of ['/', ...tools.map((t) => `/tools/${t.slug}/`)]) {
+    await page.goto(path, { waitUntil: 'commit' });
+    const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+    const slug = path === '/' ? 'default' : path.split('/')[2];
+    expect(og, path).toMatch(new RegExp(`^https://tinybench\\.tools/og/${slug}\\.png\\?v=[0-9a-f]{10}$`));
+    const u = new URL(og!);
+    const res = await request.get(u.pathname);
+    expect(res.status(), og!).toBe(200);
+    expect(pngSize(await res.body())).toEqual({ w: 1200, h: 630 });
+  }
+});
+
+test('sitemap lists every page but not the card templates', async ({ request }) => {
+  const xml = await (await request.get('/sitemap-0.xml')).text();
+  for (const t of tools) expect(xml).toContain(`https://tinybench.tools/tools/${t.slug}/`);
+  for (const c of liveCategories) expect(xml).toContain(`https://tinybench.tools/category/${c.id}/`);
+  expect(xml).not.toContain('/og/');
+});
+
+test('icons and manifest are served', async ({ request }) => {
+  for (const p of ['/favicon.svg', '/icons/favicon-32.png', '/icons/apple-touch-icon.png', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png']) {
+    expect((await request.get(p)).status(), p).toBe(200);
+  }
+  const m = await (await request.get('/manifest.webmanifest')).json();
+  expect(m.name).toBe('TinyBench.Tools');
+});
+
+test('service worker activates and caches the site', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(await page.evaluate(async () => !!(await navigator.serviceWorker.ready).active)).toBe(true);
+  expect(await page.evaluate(async () => (await caches.keys()).some((k) => k.startsWith('tb-')))).toBe(true);
+});

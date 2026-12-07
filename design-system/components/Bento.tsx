@@ -1,4 +1,5 @@
 import { liveCategories, toolsIn, type Category } from '@pshetye/tools';
+import { categoryHref } from './links';
 
 /**
  * Category blocks sized by tool count: the two biggest categories are 2×2, the rest 1×1,
@@ -12,7 +13,7 @@ export function bentoLayout(cats: Category[], cols = 4) {
   return [...big.map((x) => ({ ...x, size: 'w2 h2' })), ...rest.map((x) => ({ ...x, size: wide.has(x.c.id) ? 'w2' : '' }))];
 }
 
-export default function Bento({ href }: { href: (category: string) => string }) {
+export default function Bento({ href = categoryHref }: { href?: (category: string) => string }) {
   return (
     <div className="tb-bento">
       {bentoLayout(liveCategories).map(({ c, n, size }) => {

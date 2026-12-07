@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { liveCategories, toolsIn, categoryById, type CategoryId } from '@pshetye/tools';
 import { SearchButton } from './CommandPalette';
+import { toolHref, categoryHref } from './links';
 
 /** Ruled-index side panel. The open category fills with its block color; the current tool gets a square marker. */
-export default function SidePanel({ current, open, href, home = '/' }: {
-  current?: string; open?: CategoryId; href: (slug: string) => string; home?: string;
+export default function SidePanel({ current, open, href = toolHref, catHref = categoryHref, home = '/' }: {
+  current?: string; open?: CategoryId; href?: (slug: string) => string; catHref?: (id: CategoryId) => string; home?: string;
 }) {
   const [shown, setShown] = useState(false);
   return (
@@ -21,7 +22,7 @@ export default function SidePanel({ current, open, href, home = '/' }: {
         const isOpen = c.id === open;
         return (
           <div key={c.id} className={`tb-side-group cat-${c.id}`} data-open={isOpen || undefined}>
-            <a className="tb-side-cat" href={href(list[0].slug)} aria-expanded={isOpen}>
+            <a className="tb-side-cat" href={catHref(c.id)} aria-current={isOpen && !current ? 'page' : undefined}>
               <span className="tb-swatch" aria-hidden="true" />{c.name}<span className="tb-count">{list.length}</span>
             </a>
             {isOpen && list.map((t) => (

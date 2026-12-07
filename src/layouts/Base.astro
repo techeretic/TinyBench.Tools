@@ -1,0 +1,90 @@
+---
+import '../../design-system/index.css';
+import '../styles/site.css';
+import CommandPalette from '../../design-system/components/CommandPalette';
+import { ogImageUrl } from '../lib/og';
+import type { CategoryId } from '@pshetye/tools/registry';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Social card slug (a tool's slug, or 'default'); see src/lib/og.ts. */
+  ogCard?: string;
+  /** Category color scope for the whole page. */
+  cat?: CategoryId;
+  jsonLd?: object;
+  noindex?: boolean;
+}
+const { title, description, ogCard = 'default', cat, jsonLd, noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = ogImageUrl(ogCard, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TinyBench.Tools" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f0d" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline>
+      // Light/dark before first paint: the saved choice, else the system setting.
+      try {
+        const s = localStorage.getItem('tb-scheme');
+        document.documentElement.dataset.scheme = s === 'light' || s === 'dark' ? s : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch { document.documentElement.dataset.scheme = 'light'; }
+    </script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class={cat ? `cat-${cat}` : undefined}>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <slot />
+    <CommandPalette client:idle />
+    <script>
+      // Scheme switch: every [data-scheme-toggle] button flips and saves the choice.
+      const root = document.documentElement;
+      const sync = () => {
+        const dark = root.dataset.scheme === 'dark';
+        document.querySelectorAll<HTMLButtonElement>('[data-scheme-toggle]').forEach((b) => {
+          b.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+          b.querySelector('.tb-scheme-label')!.textContent = dark ? 'Light' : 'Dark';
+        });
+      };
+      sync();
+      document.addEventListener('click', (e) => {
+        if (!(e.target as Element).closest?.('[data-scheme-toggle]')) return;
+        root.dataset.scheme = root.dataset.scheme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('tb-scheme', root.dataset.scheme); } catch {}
+        sync();
+      });
+
+      if ('serviceWorker' in navigator && import.meta.env.PROD) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js');
+          // Then fetch the big engine files in the background so every tool works offline.
+          navigator.serviceWorker.ready.then((r) => r.active?.postMessage('warm'));
+        });
+      }
+    </script>
+  </body>
+</html>

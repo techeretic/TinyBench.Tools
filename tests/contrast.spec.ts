@@ -12,7 +12,9 @@ const CATS = ['pdf', 'developer', 'text', 'design', 'images', 'utilities', 'secu
 
 for (const scheme of ['light', 'dark']) {
   test(`contrast: ${scheme}`, async ({ page }) => {
-    await page.goto(`/?scheme=${scheme}`);
+    await page.addInitScript((s) => localStorage.setItem('tb-scheme', s), scheme);
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-scheme', scheme);
     const fails = await page.evaluate(([pairs, cats]) => {
       const rgb = (c: string) => { const d = document.createElement('div'); d.style.color = c; document.body.append(d); const v = getComputedStyle(d).color.match(/\d+(\.\d+)?/g)!.map(Number); d.remove(); return v; };
       const lum = ([r, g, b]: number[]) => { const f = (c: number) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
