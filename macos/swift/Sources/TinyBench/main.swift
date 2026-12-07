@@ -26,8 +26,9 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
       task.didReceive(HTTPURLResponse(url: url, statusCode: 404, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "text/html"])!)
       task.didReceive(notFound); task.didFinish(); return
     }
-    let mime = UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
-    let headers = ["Content-Type": file.pathExtension == "js" || file.pathExtension == "mjs" ? "text/javascript" : mime,
+    let fixed = ["js": "text/javascript", "mjs": "text/javascript", "wasm": "application/wasm", "json": "application/json", "webmanifest": "application/manifest+json"]
+    let mime = fixed[file.pathExtension] ?? UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
+    let headers = ["Content-Type": mime,
                    "Content-Length": String(data.count)]
     task.didReceive(HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers)!)
     task.didReceive(data)
