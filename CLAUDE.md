@@ -1,6 +1,6 @@
 # @pshetye/tools: working notes
 
-The tools library behind prathamesh.tools and TinyBench.Tools. Planning lives in Jira, space TOOL (epic TOOL-74). Decisions: TOOL-77 (npm package from a private repo), TOOL-79 (ship TS source, token theming, configureTools, games stay in the site), TOOL-80 (release via trusted publishing).
+The tools library behind prathamesh.tools and TinyBench.Tools. Planning lives in Jira, space TOOL (epic TOOL-74). Decisions: TOOL-77 (npm package from a private repo), TOOL-79 (ship TS source, token theming, configureTools, games stay in the site), TOOL-80 (releases: tag verified in CI, the user publishes).
 
 ## Rules
 
@@ -20,6 +20,6 @@ npm run typecheck && npm run check:ds && npm run build && npm test
 
 ## Releasing
 
-`npm version <patch|minor|major>` then `git push --follow-tags`. The tag runs release.yml (tests + `npm publish` over OIDC). Then bump `@pshetye/tools` in each site.
+`npm version <patch|minor|major>` then `git push --follow-tags`. The tag runs release.yml (all checks on the tagged commit). **The user publishes** (`npm publish`, passkey 2FA): Claude can't. Ask them once the tag is green, then bump `@pshetye/tools` in each site.
 
 Breaking changes (a tool removed or renamed, an export or config key changed, stored-data format changed) need a major version and the user's OK first.

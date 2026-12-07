@@ -145,7 +145,11 @@ npm version minor           # or patch / major: commits and tags vX.Y.Z
 git push --follow-tags
 ```
 
-The tag runs [`release.yml`](.github/workflows/release.yml), which tests and publishes to npm through trusted publishing (no tokens stored anywhere).
+The tag runs [`release.yml`](.github/workflows/release.yml), which re-runs every check on the tagged commit. When it's green, the maintainer publishes:
+
+```sh
+git checkout vX.Y.Z && npm ci && npm publish   # passkey 2FA prompt
+```
 
 ---
 
