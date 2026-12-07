@@ -50,6 +50,9 @@ await tool('hash-generator', (d) => /[0-9a-f]{64}/.test(d.querySelector('.tool-r
 await tool('merge-pdf', (d) => !!d.querySelector('.dropzone'));
 await tool('qr-code-generator', (d) => !!d.querySelector('.tool-root canvas, .tool-root svg, .tool-root img'));
 
+// Download through the shell (the app saves it to its download folder).
+await check('download (a[download] blob)', async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['probe'], { type: 'text/plain' })); a.download = 'tb-probe-download.txt'; document.body.append(a); a.click(); await new Promise((r) => setTimeout(r, 2500)); return !!document.querySelector('[role=status]') ? document.querySelector('[role=status]').textContent : 'no notice'; });
+
 window.tbReport?.(JSON.stringify(results));
 document.title = 'probe done';
 </script></body></html>

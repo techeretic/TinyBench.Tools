@@ -12,6 +12,5 @@ public/qpdf-worker.js
 
 # macOS app (macos/)
 macos/build/
-macos/swift/.build/
-macos/tauri/src-tauri/target/
-macos/tauri/src-tauri/gen/
+macos/src-tauri/target/
+macos/src-tauri/gen/
