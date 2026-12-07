@@ -88,7 +88,8 @@ fn queue_files(app: &AppHandle, paths: Vec<PathBuf>) {
 fn opened_files(state: tauri::State<Opened>) -> Vec<OpenedFile> {
   state.0.lock().unwrap().iter().filter_map(|p| {
     let size = std::fs::metadata(p).ok()?.len();
-    (size <= MAX_OPEN_BYTES).then(|| OpenedFile { name: p.file_name()?.to_string_lossy().into_owned(), size })
+    let name = p.file_name()?.to_string_lossy().into_owned();
+    (size <= MAX_OPEN_BYTES).then_some(OpenedFile { name, size })
   }).collect()
 }
 
