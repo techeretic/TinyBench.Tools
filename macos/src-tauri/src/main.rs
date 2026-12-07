@@ -79,6 +79,7 @@ fn free_path(dir: &Path, name: &str) -> PathBuf {
 
 fn queue_files(app: &AppHandle, paths: Vec<PathBuf>) {
   let files: Vec<PathBuf> = paths.into_iter().filter(|p| p.is_file()).collect();
+  eprintln!("TinyBench: opened {:?}", files);
   if files.is_empty() { return; }
   *app.state::<Opened>().0.lock().unwrap() = files;
   go(app, "/?opened=1");
@@ -291,8 +292,7 @@ fn main() {
       app.set_menu(app_menu(handle)?)?;
       TrayIconBuilder::with_id("tray")
         .tooltip("TinyBench")
-        .icon(Image::from_bytes(include_bytes!("../icons/tray.png"))?)
-        .icon_as_template(true)
+        .icon_templated(Image::from_bytes(include_bytes!("../icons/tray.png"))?)
         .menu(&tray_menu(handle)?)
         .show_menu_on_left_click(true)
         .build(app)?;

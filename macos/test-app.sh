@@ -14,7 +14,7 @@ echo "== download folder: $(ls "$DL")"
 
 out="$PWD/probe-open.json"; rm -f "$out"
 cp ../../tests/fixtures/alpha.pdf "$PWD/alpha.pdf"
-open -n -a "$APP" --env TB_PROBE="$out" --env TB_PROBE_START=/ "$PWD/alpha.pdf"
+open -n -a "$APP" --stderr "$PWD/open.log" --env TB_PROBE="$out" --env TB_PROBE_START=/ "$PWD/alpha.pdf"
 for _ in $(seq 1 60); do [ -s "$out" ] && break; sleep 1; done
-echo "== open file"; cat "$out" 2>/dev/null || echo "(no report)"; echo
+echo "== open file"; cat "$out" 2>/dev/null || { echo "(no report)"; cat "$PWD/open.log"; }; echo
 pkill -f "$EXE" 2>/dev/null; true
