@@ -50,7 +50,9 @@ export default function PasswordGenerator() {
   useEffect(gen, [gen]);
 
   // [label, bar color, text color]
-  const strength = bits < 40 ? ['Weak', '#dc2626', 'var(--color-danger)'] : bits < 64 ? ['Fair', '#f59e0b', '#b45309'] : bits < 100 ? ['Strong', '#16a34a', 'var(--color-ok)'] : ['Very strong', 'var(--color-accent)', 'var(--color-accent)'];
+  // Meaning-based tokens, so every theme reads it the same way (a theme's accent may be any color).
+  const strength = bits < 40 ? ['Weak', 'var(--color-danger)'] : bits < 64 ? ['Fair', 'var(--color-warn)'] : ['Strong', 'var(--color-ok)'];
+  if (bits >= 100) strength[0] = 'Very strong';
 
   return (
     <Stack>
@@ -64,7 +66,7 @@ export default function PasswordGenerator() {
         <div className="meter" role="meter" aria-label="Password strength" aria-valuemin={0} aria-valuemax={128} aria-valuenow={Math.round(bits)} aria-valuetext={strength[0]}>
           <div style={{ width: `${Math.min(100, (bits / 128) * 100)}%`, background: strength[1] }} />
         </div>
-        <p className="small u-m-0_4rem-0-0"><b style={{ color: strength[2] }}>{strength[0]}</b> <span className="muted">· about {Math.round(bits)} bits of entropy</span></p>
+        <p className="small u-m-0_4rem-0-0"><b style={{ color: strength[1] }}>{strength[0]}</b> <span className="muted">· about {Math.round(bits)} bits of entropy</span></p>
       </div>
       {mode === 'chars' ? (
         <>
