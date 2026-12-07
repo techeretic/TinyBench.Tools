@@ -39,7 +39,7 @@ export default function UuidGenerator() {
         <Button variant="primary" onClick={gen}>Generate</Button>
         <CopyButton text={ids.join('\n')} label="Copy all" />
       </Row>
-      <textarea className="u-minh-260" readOnly value={ids.join('\n')} />
+      <textarea className="u-minh-260" readOnly aria-label="Generated UUIDs" value={ids.join('\n')} />
     </Stack>
   );
 }

@@ -533,3 +533,12 @@ textarea.sf-json { min-height: 5rem; }
 .ft-num { display: flex; align-items: center; gap: var(--space-2); }
 .ft-num input { width: 6em; }
 .ft-opts { display: grid; gap: var(--space-2); }
+
+/* Wrapper the Tool component puts around a tool (it links labels to controls); no box of its own. */
+.tool-body { display: contents; }
+/* Unit converter: the unit you're converting from, in the "every unit" list. */
+.list tr.uc-from td { font-weight: 700; color: var(--color-text); }
+/* Links inside tool text are underlined, so they don't rely on color alone (WCAG 1.4.1). */
+.tool-body :is(p, li, .note, .prose) a:not(.btn) { text-decoration: underline; text-underline-offset: 0.15em; }
+/* A button drawn on a color swatch takes the swatch's own text color (palette generator). */
+.btn.on-swatch, .btn.on-swatch:hover { color: inherit; border-color: currentColor; background: transparent; }

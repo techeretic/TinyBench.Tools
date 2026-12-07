@@ -59,7 +59,7 @@ export default function PaletteGenerator() {
           {colors.map((c, i) => (
             <div key={i} style={{ background: c, color: ink(c), padding: '0.75rem', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', gap: 6 }}>
               <b className="mono">{c}</b>
-              <span><CopyButton text={c} className="btn ghost" /></span>
+              <span><CopyButton text={c} className="btn ghost on-swatch" /></span>
             </div>
           ))}
         </div>
@@ -84,7 +84,7 @@ export default function PaletteGenerator() {
           <Fixed width={140}><input type="text" value={name} onChange={(e) => setName(e.target.value.replace(/[^\w-]/g, '') || 'brand')} aria-label="Palette name" /></Fixed>
           <span className="shrink push"><CopyButton text={fmt === 'css' ? cssVars : tailwind} /></span>
         </Row>
-        <Output className="u-maxh-260-of-auto-m-0">{fmt === 'css' ? cssVars : tailwind}</Output>
+        <Output className="u-maxh-260-of-auto-m-0" tabIndex={0}>{fmt === 'css' ? cssVars : tailwind}</Output>
       </Panel>
     </Stack>
   );

@@ -25,7 +25,7 @@ export default function CaseConverter() {
   const [text, setText] = useState('the quick brown fox jumps over the lazy dog');
   return (
     <Stack>
-      <textarea className="u-minh-140-ff-font-sans-fs-1rem" value={text} onChange={(e) => setText(e.target.value)} />
+      <textarea className="u-minh-140-ff-font-sans-fs-1rem" aria-label="Text to convert" value={text} onChange={(e) => setText(e.target.value)} />
       <Row>
         {CASES.map((c) => <Button key={c.id} onClick={() => setText(c.fn(text))}>{c.label}</Button>)}
       </Row>

@@ -134,7 +134,7 @@ export default function VideoToGif() {
               <Note>{frames ? `${frames} frames at ${outW}×${outH}.` : ''} {tooMany ? `That's more than ${MAX_FRAMES} frames: shorten the clip or lower the frame rate.` : 'GIFs get big quickly: short clips, small widths and 10–15 fps work best.'}</Note>
               <Row align="center">
                 {progress
-                  ? <><Fixed><Button onClick={() => { cancelled.current = true; }}>Cancel</Button></Fixed><div className="vg-progress"><Meter value={progress.done / progress.total} /><Note aria-live="polite">{progress.stage}: {progress.done} of {progress.total}</Note></div></>
+                  ? <><Fixed><Button onClick={() => { cancelled.current = true; }}>Cancel</Button></Fixed><div className="vg-progress"><Meter value={progress.done / progress.total} label="Conversion progress" /><Note aria-live="polite">{progress.stage}: {progress.done} of {progress.total}</Note></div></>
                   : <Button variant="primary" icon="play" disabled={!!rangeError || tooMany} onClick={make}>Make GIF</Button>}
               </Row>
             </Stack>

@@ -137,7 +137,7 @@ export default function FocusTimer() {
       <Panel className={`ft-face ft-${t.phase}`}>
         <div className="ft-phase" data-testid="ft-phase">{PHASE_NAME[t.phase]}</div>
         <div className="ft-time" role="timer" aria-label={`${fmt(left)} left`} data-testid="ft-time">{fmt(left)}</div>
-        <Meter value={1 - left / total} color="var(--ft-accent)" />
+        <Meter value={1 - left / total} color="var(--ft-accent)" label="Time elapsed" />
         <div className="ft-round muted" data-testid="ft-round">Round {roundOf(t, s)} of {s.every} · {t.done} {t.done === 1 ? 'session' : 'sessions'} done</div>
         <Row align="center" className="ft-controls">
           {t.running

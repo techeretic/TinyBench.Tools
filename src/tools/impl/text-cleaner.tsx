@@ -92,7 +92,7 @@ export default function TextCleaner() {
             <label className="flush">Result · {count(out)} lines{find && !error ? ` · ${replaced} replaced` : ''}</label>
             <span className="shrink push"><CopyButton text={out} /></span>
           </Row>
-          <textarea className="u-minh-340" readOnly value={out} spellCheck={false} />
+          <textarea className="u-minh-340" readOnly aria-label="Result" value={out} spellCheck={false} />
         </div>
       </Grid2>
       <Button className="u-self-flex-start" onClick={() => setText(out)}>Use result as input</Button>

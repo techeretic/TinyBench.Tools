@@ -40,7 +40,7 @@ export default function HashGenerator() {
     <Stack>
       <Segmented value={src} onChange={setSrc} options={[{ value: 'text', label: 'Text' }, { value: 'file', label: 'File' }]} />
       {src === 'text' ? (
-        <textarea className="u-minh-120" value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea className="u-minh-120" aria-label="Text to hash" value={text} onChange={(e) => setText(e.target.value)} />
       ) : (
         <Dropzone multiple={false} onFiles={(f) => setFile(f[0] ?? null)}>{file ? `${file.name} · ${formatBytes(file.size)} — drop another to replace` : <>Drop a file to hash, or <u>browse</u></>}</Dropzone>
       )}

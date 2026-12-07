@@ -46,7 +46,8 @@ export default function MarkdownEditor() {
     return () => clearTimeout(t);
   }, [md]);
 
-  const html = useMemo(() => DOMPurify.sanitize(marked.parse(md, { gfm: true, breaks: false, async: false }) as string), [md]);
+  // Code blocks scroll sideways, so they take keyboard focus (tabindex) to be scrollable without a mouse.
+  const html = useMemo(() => DOMPurify.sanitize(marked.parse(md, { gfm: true, breaks: false, async: false }) as string).replace(/<pre>/g, '<pre tabindex="0">').replace(/<input ([^>]*type="checkbox")/g, '<input aria-label="Task" $1'), [md]);
   const words = md.trim() ? md.trim().split(/\s+/).length : 0;
   const title = (/^#\s+(.+)$/m.exec(md)?.[1] ?? 'document').trim();
   const fileBase = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'document';

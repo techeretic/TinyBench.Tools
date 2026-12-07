@@ -153,8 +153,9 @@ export function Chip({ className, type = 'button', ...rest }: ButtonHTMLAttribut
   return <button type={type} className={cx('chip', className)} {...rest} />;
 }
 
-export function Meter({ value, color }: { value: number; color?: string }) {
-  return <div className="meter" role="meter" aria-valuemin={0} aria-valuemax={1} aria-valuenow={value}><div style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%`, background: color ?? 'var(--cat)' }} /></div>;
+/** A horizontal meter. `label` names it for screen readers. */
+export function Meter({ value, color, label }: { value: number; color?: string; label: string }) {
+  return <div className="meter" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={1} aria-valuenow={value}><div style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%`, background: color ?? 'var(--cat)' }} /></div>;
 }
 
 /** On/off switch (role="switch"). Use for settings that apply immediately. */

@@ -21,12 +21,12 @@ export default function KVTable({ rows, onChange, label, keyPlaceholder = 'Name'
     onChange(next.filter((r, j) => j < next.length - 1 || r.k || r.v));
   };
   return (
-    <div className="kvt" role="table" aria-label={label}>
+    <div className="kvt" role="group" aria-label={label}>
       {all.map((r, i) => {
         const extra = i < rows.length ? note?.(r) : null;
         const n = i + 1;
         return (
-          <div key={i} className={`kvt-row${r.on ? '' : ' off'}`} role="row">
+          <div key={i} className={`kvt-row${r.on ? '' : ' off'}`}>
             {toggles && <input type="checkbox" aria-label={`${label} row ${n} on`} checked={r.on} disabled={i === rows.length} onChange={(e) => set(i, { on: e.target.checked })} />}
             <input aria-label={`${label} row ${n} name`} placeholder={keyPlaceholder} value={r.k} spellCheck={false} onChange={(e) => set(i, { k: e.target.value })} />
             <input aria-label={`${label} row ${n} value`} placeholder={valuePlaceholder} value={r.v} spellCheck={false} type={secret?.(r) ? 'password' : 'text'} autoComplete="off" onChange={(e) => set(i, { v: e.target.value })} />

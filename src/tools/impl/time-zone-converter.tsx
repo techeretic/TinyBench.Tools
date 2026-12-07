@@ -82,7 +82,7 @@ export default function TimeZoneConverter() {
         </Panel>
       )}
       {!isNaN(dayStart) && (
-        <Panel className="u-maxw-100pc-ox-auto">
+        <Panel className="u-maxw-100pc-ox-auto" tabIndex={0} role="region" aria-label="Meeting planner">
           <label>Meeting planner · green = 9:00–17:00 local, amber = early/late</label>
           <table className="u-border-collapse-separate-border-spacing-2-fs-12">
             <tbody>

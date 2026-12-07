@@ -280,7 +280,7 @@ function ToolCall({ tool, client }: { tool: Tool; client: McpClient }) {
             ? <Button onClick={() => abort.current?.abort()}>Cancel</Button>
             : <Button variant="primary" icon="play" disabled={missing.length > 0} onClick={call}>Call {tool.name}</Button>}
           {out.busy && out.progress && (
-            <div className="vg-progress"><Meter value={out.progress.total ? out.progress.progress / out.progress.total : 0} /><Note>{out.progress.message ?? `Progress: ${out.progress.progress}${out.progress.total ? ` of ${out.progress.total}` : ''}`}</Note></div>
+            <div className="vg-progress"><Meter value={out.progress.total ? out.progress.progress / out.progress.total : 0} label="Progress" /><Note>{out.progress.message ?? `Progress: ${out.progress.progress}${out.progress.total ? ` of ${out.progress.total}` : ''}`}</Note></div>
           )}
           {out.busy && !out.progress && <Note>Waiting for the server…</Note>}
         </Row>

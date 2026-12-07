@@ -37,7 +37,7 @@ const md = new Marked({
     code({ text, lang }) {
       const l = (lang ?? '').trim().split(/\s/)[0].toLowerCase();
       const body = l && hljs.getLanguage(l) ? hljs.highlight(text, { language: l, ignoreIllegals: true }).value : esc(text);
-      return `<div class="md-code"><div class="md-code-bar"><span>${esc(l || 'text')}</span><button type="button" class="btn ghost compact md-copy" aria-label="Copy code">Copy</button></div><pre><code class="hljs">${body}</code></pre></div>`;
+      return `<div class="md-code"><div class="md-code-bar"><span>${esc(l || 'text')}</span><button type="button" class="btn ghost compact md-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code class="hljs">${body}</code></pre></div>`;
     },
   },
 });

@@ -99,7 +99,7 @@ export default function UnitConverter() {
         <label>{value || '—'} {fu.name.toLowerCase()} in every unit</label>
         <table className="list"><tbody>
           {all.map(([x, s]) => (
-            <tr key={x.id} style={x.id === fu.id ? { opacity: 0.5 } : undefined}>
+            <tr key={x.id} className={x.id === fu.id ? 'uc-from' : undefined} aria-current={x.id === fu.id ? 'true' : undefined}>
               <td className="muted u-w-45pc">{x.name}</td>
               <td className="mono"><Button className="u-p-0-6px-h-auto-font-inherit" type="button" variant="ghost" onClick={() => setTo(x.id)} title="Show as result">{s}</Button></td>
             </tr>

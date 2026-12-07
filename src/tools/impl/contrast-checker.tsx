@@ -8,8 +8,8 @@ function ColorInput({ label, value, onChange }: { label: string; value: string; 
     <div>
       <label>{label}</label>
       <Row className="u-gap-8">
-        <input type="color" className="shrink color-md" value={rgb ? toHex({ ...rgb, a: 1 }) : '#000000'} onChange={(e) => onChange(e.target.value)} />
-        <input type="text" className="mono" value={value} onChange={(e) => onChange(e.target.value)} spellCheck={false} />
+        <input type="color" className="shrink color-md" aria-label={`${label}: pick a color`} value={rgb ? toHex({ ...rgb, a: 1 }) : '#000000'} onChange={(e) => onChange(e.target.value)} />
+        <input type="text" className="mono" aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} spellCheck={false} />
       </Row>
     </div>
   );

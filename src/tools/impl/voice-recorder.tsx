@@ -121,7 +121,7 @@ export default function VoiceRecorder() {
             {state !== 'idle' && <Button variant="primary" icon="stop" onClick={stopRec}>Stop</Button>}
             <span className={`vr-time${state === 'recording' ? ' live' : ''}`} aria-hidden="true">{fmtTime(elapsed)}</span>
           </Row>
-          <div className="vr-meter" aria-hidden="true"><Meter value={state === 'recording' ? level : 0} /></div>
+          <div className="vr-meter" aria-hidden="true"><Meter value={state === 'recording' ? level : 0} label="Input level" /></div>
           <p className="sr-only" role="status" aria-live="polite">{status}</p>
           {state === 'idle' && (
             <Row>

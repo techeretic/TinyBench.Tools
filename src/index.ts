@@ -4,3 +4,4 @@ export { configureTools, toolsConfig, assetUrl, type ToolsConfig, type HrefTarge
 export { tools, categories, toolBySlug, categoryById, toolsIn, liveCategories, type ToolMeta, type Category, type CategoryId, type Faq } from './tools/registry.js';
 export { loaders } from './tools/loaders';
 export { default as Tool } from './tools/Tool';
+export { linkLabels, observeLabels } from './lib/label-links';

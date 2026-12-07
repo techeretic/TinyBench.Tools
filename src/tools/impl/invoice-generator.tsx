@@ -145,16 +145,16 @@ export default function InvoiceGenerator() {
 
           <Panel>
             <Stack>
-              <div className="inv-items" role="table" aria-label="Line items">
-                <div className="inv-item inv-head" role="row">
-                  <span role="columnheader">Description</span><span role="columnheader">Qty</span><span role="columnheader">Unit price</span><span role="columnheader" className="num">Amount</span><span />
+              <div className="inv-items" role="group" aria-label="Line items">
+                <div className="inv-item inv-head" aria-hidden="true">
+                  <span>Description</span><span>Qty</span><span>Unit price</span><span className="num">Amount</span><span />
                 </div>
                 {inv.items.map((it, i) => (
-                  <div className="inv-item" role="row" key={i}>
+                  <div className="inv-item" key={i}>
                     <input aria-label={`Item ${i + 1} description`} placeholder="What you did or sold" value={it.desc} onChange={(e) => setItem(i, { desc: e.target.value })} />
                     <input aria-label={`Item ${i + 1} quantity`} type="number" min={0} step="any" inputMode="decimal" value={it.qty} onChange={(e) => setItem(i, { qty: e.target.valueAsNumber || 0 })} />
                     <input aria-label={`Item ${i + 1} unit price`} type="number" min={0} step="any" inputMode="decimal" value={it.price} onChange={(e) => setItem(i, { price: e.target.valueAsNumber || 0 })} />
-                    <span className="num inv-amt" role="cell">{fmt(t.lines[i])}</span>
+                    <span className="num inv-amt" aria-label={`Item ${i + 1} amount`}>{fmt(t.lines[i])}</span>
                     <IconButton icon="trash" label={`Remove item ${i + 1}`} disabled={inv.items.length === 1} onClick={() => set({ items: inv.items.filter((_, k) => k !== i) })} />
                   </div>
                 ))}
