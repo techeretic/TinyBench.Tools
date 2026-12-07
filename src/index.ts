@@ -5,5 +5,5 @@ export { tools, categories, toolBySlug, categoryById, toolsIn, liveCategories, t
 export { loaders } from './tools/loaders';
 export { default as Tool } from './tools/Tool';
 export { linkLabels, observeLabels } from './lib/label-links';
-export { handOffFiles, hasHandOff, takeHandOff, isTextFile } from './lib/handoff';
+export { keepFiles, keptFiles, handOffTo, handOffFiles, hasHandOff, takeHandOff, purgeExpiredFiles, clearKeptFiles, isTextFile, KEEP_MS, type KeptFiles } from './lib/handoff';
 export { useToolSlug, useHandOffPending } from './lib/tool-context';

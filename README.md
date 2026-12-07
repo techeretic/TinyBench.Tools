@@ -95,7 +95,7 @@ export const Page = () => <Tool slug="merge-pdf" />;
 
 Render tools on the client only (in Astro, `client:only="react"`). Requires **React 19**, **Vite** (or Astro) and **Node 22+**.
 
-Render tools through `<Tool>`: besides lazy loading, it connects each tool's visible labels to their controls for screen readers, and opens files handed over from another page. To hand files to a tool (say, from a "drop any file" page), call `await handOffFiles(slug, files)` and then navigate to that tool's page: its drop area takes them, or a text tool gets the file's text. They're kept in this browser's IndexedDB only, deleted once taken and ignored after 10 minutes. If you render from `loaders` yourself, call `observeLabels(element)` on the element that holds the tool. Every tool passes an automated WCAG 2.1 AA scan in light and dark (`tests/a11y.spec.ts`).
+Render tools through `<Tool>`: besides lazy loading, it connects each tool's visible labels to their controls for screen readers, and opens files handed over from another page. To hand files to a tool (say, from a "drop any file" page), call `await handOffFiles(slug, files)` and then navigate to that tool's page: its drop area takes them, or a text tool gets the file's text. Dropped files are kept in this browser's IndexedDB for 10 minutes (`keepFiles`, then `handOffTo(slug)` for each tool chosen), so the user can try more than one tool; after that they're deleted. Call `purgeExpiredFiles()` on every page load and `clearKeptFiles()` from "erase my data" buttons. If you render from `loaders` yourself, call `observeLabels(element)` on the element that holds the tool. Every tool passes an automated WCAG 2.1 AA scan in light and dark (`tests/a11y.spec.ts`).
 
 ## 📦 Entry points
 
