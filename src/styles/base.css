@@ -15,8 +15,8 @@ body {
 }
 a { color: var(--color-accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5rem; }
-h1 { font-size: 1.4rem; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; margin: 0 0 0.5rem; }
+h1 { font-size: 1.4rem; letter-spacing: var(--heading-tracking); }
 h2 { font-size: 1.1rem; margin-top: 1.25rem; }
 p { margin: 0 0 0.75rem; }
 code, pre, textarea.mono, .mono { font-family: var(--font-mono); font-size: 0.875rem; }

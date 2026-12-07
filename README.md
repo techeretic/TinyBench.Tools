@@ -117,6 +117,17 @@ Components never hard-code a color: they read tokens (`--color-*`, `--space-*`, 
 @import './my-tokens.css';
 ```
 
+Besides colors, a theme can restyle lines and type without touching any component:
+
+| Token | Default | Used by |
+|---|---|---|
+| `--border-w` | `1px` | panels, rules, dividers, tables |
+| `--control-border-w` / `--color-control-border` | `1px` / `--color-border` | buttons, inputs, selects, segmented controls |
+| `--dropzone-border-w` | `2px` | file drop areas |
+| `--control-h` / `--control-h-sm` | `34px` / `32px` | button and segmented-control height |
+| `--font-display` / `--heading-tracking` | `--font-sans` / `-0.01em` | `h1`–`h3` |
+| `--radius-sm` … `--radius-xl` | `6`–`16px` | corners (set to `0` for a square look) |
+
 The default `tokens.css` comes with five themes, set on `<html data-theme="…">`: **light**, **dark**, **paper**, **midnight** and **contrast**.
 
 ## 🧑‍💻 Development

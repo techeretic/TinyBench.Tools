@@ -48,6 +48,13 @@
   --control-h: 34px;
   --control-h-sm: 32px;
 
+  /* Lines and type a theme can restyle without touching components. */
+  --border-w: 1px;            /* panels, rules, dividers, tables */
+  --control-border-w: 1px;    /* buttons, inputs, selects, segmented controls */
+  --dropzone-border-w: 2px;
+  --font-display: var(--font-sans);  /* h1-h3 */
+  --heading-tracking: -0.01em;
+
   --shadow-sm: 0 1px 4px rgb(0 0 0 / 0.25);
   --shadow-md: 0 1px 6px rgb(0 0 0 / 0.2);
   --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.3);
@@ -116,6 +123,7 @@
   --color-term-link: #a5b4fc;
   --color-term-border: #2a2a3a;
 
+  --color-control-border: var(--color-border);
   --cat-ink: #ffffff;
   color-scheme: light;
 }
@@ -147,6 +155,7 @@
   --color-heat-good: #14532d;
   --color-heat-mid: #4d3b0c;
   --color-heat-ink: #ececf3;
+  --color-control-border: var(--color-border);
   --cat-ink: #0b0b12;
   color-scheme: dark;
 }
