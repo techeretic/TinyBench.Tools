@@ -88,7 +88,19 @@ def main():
     os.makedirs(SIGN_DIR, mode=0o700, exist_ok=True)
     os.umask(0o077)
 
-    # 1. The Developer ID Application certificate.
+    # 1. The Developer ID Application certificate. Only the Account Holder can create one, so
+    # if the API refuses, upload ~/Desktop/TinyBench-DeveloperID.csr at developer.apple.com and
+    # leave the downloaded developerID_application.cer in ~/Downloads; this picks it up.
+    downloaded = os.path.join(HOME, "Downloads", "developerID_application.cer")
+    if not os.path.exists(path("devid.id")) and os.path.exists(downloaded) and os.path.exists(path("devid.key")):
+        with open(downloaded, "rb") as src, open(path("devid.cer"), "wb") as dst:
+            dst.write(src.read())
+        mod = lambda *a: run("openssl", *a, text=True).stdout.split("=", 1)[-1].strip()
+        if mod("x509", "-inform", "DER", "-in", path("devid.cer"), "-noout", "-modulus") != mod("rsa", "-in", path("devid.key"), "-noout", "-modulus"):
+            raise SystemExit("signing-setup: ~/Downloads/developerID_application.cer was not made from TinyBench-DeveloperID.csr")
+        with open(path("devid.id"), "w") as f:
+            f.write("uploaded-csr")
+        print("signing-setup: using the certificate downloaded from developer.apple.com")
     if os.path.exists(path("devid.id")):
         print("signing-setup: reusing the certificate made earlier (devid.id)")
     else:
@@ -106,8 +118,13 @@ def main():
             err = (j.get("errors") or [{}])[0]
             print(f"signing-setup: {ctype} refused (HTTP {st}): {err.get('title')} - {err.get('detail')}")
         else:
-            raise SystemExit("signing-setup: Apple refused to create a Developer ID certificate with this API key. "
-                             "Create it in Xcode (Settings > Accounts > Manage Certificates > + > Developer ID Application).")
+            desk = os.path.join(HOME, "Desktop", "TinyBench-DeveloperID.csr")
+            with open(path("devid.csr")) as src, open(desk, "w") as dst:
+                dst.write(src.read())
+            os.chmod(desk, 0o644)
+            raise SystemExit("signing-setup: only the Account Holder can create a Developer ID certificate. "
+                             "Upload ~/Desktop/TinyBench-DeveloperID.csr at developer.apple.com "
+                             "(Certificates > + > Developer ID Application), download the certificate to ~/Downloads, then run this again.")
         with open(path("devid.cer"), "wb") as f:
             f.write(base64.b64decode(j["data"]["attributes"]["certificateContent"]))
         with open(path("devid.id"), "w") as f:
