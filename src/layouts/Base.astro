@@ -92,5 +92,8 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
         });
       }
     </script>
+    {import.meta.env.PROD && (
+      <Fragment set:html={`<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1344db3d19d5429e87b29804014b6a30"}'></script><!-- End Cloudflare Web Analytics -->`} />
+    )}
   </body>
 </html>

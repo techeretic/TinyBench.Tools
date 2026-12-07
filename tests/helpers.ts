@@ -9,7 +9,8 @@ export const test = base.extend<{ errors: string[] }>({
     async ({ page }, use) => {
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(`${page.url()} PAGEERROR ${e.message}`));
-      page.on('console', (m) => { if (m.type() === 'error') errors.push(`${page.url()} ${m.text()} ${m.location().url}`); });
+      // The analytics beacon only accepts tinybench.tools, so its errors on localhost are not ours.
+      page.on('console', (m) => { if (m.type() === 'error' && !/cloudflareinsights/.test(m.text() + m.location().url)) errors.push(`${page.url()} ${m.text()} ${m.location().url}`); });
       await use(errors);
       expect(errors, 'page errors').toEqual([]);
     },
