@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DropRouter from '../components/DropRouter';
+import MyBench from '../components/MyBench';
 import Bento from '../../design-system/components/Bento';
 import { SearchButton } from '../../design-system/components/CommandPalette';
 import { tools, liveCategories, toolsIn } from '@pshetye/tools/registry';
@@ -33,6 +34,8 @@ const jsonLd = {
         <p class="tb-hero-note">Everything runs in your browser. No account, no upload, and it keeps working offline.</p>
       </div>
     </section>
+
+    <MyBench client:only="react" />
 
     <section class="tb-container tb-section">
       <DropRouter client:idle />

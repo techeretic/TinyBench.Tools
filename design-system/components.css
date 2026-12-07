@@ -154,3 +154,14 @@ a:hover { text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .tb-block:hover, .btn.primary:hover { transform: none; }
 }
+
+/* Favorites and recent tools at the top of the side panel */
+.tb-side-bench { padding-bottom: var(--space-2); }
+.tb-side-label { margin: 0; padding: var(--space-3) var(--space-5) var(--space-1); font-size: var(--text-2xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.tb-side-tool.tb-side-mine { gap: var(--space-3); padding-left: var(--space-5); }
+
+/* Favorite button */
+.tb-fav { gap: var(--space-2); }
+
+/* Text for screen readers only */
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

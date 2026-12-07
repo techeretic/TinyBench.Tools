@@ -71,6 +71,7 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
         });
       };
       sync();
+      window.addEventListener('tb:scheme', sync);
       document.addEventListener('click', (e) => {
         if (!(e.target as Element).closest?.('[data-scheme-toggle]')) return;
         root.dataset.scheme = root.dataset.scheme === 'dark' ? 'light' : 'dark';

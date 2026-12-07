@@ -1,13 +1,17 @@
 ---
 // Thin bar above the content on side-panel pages: where you are, and the scheme switch.
 import SchemeButton from './SchemeButton.astro';
-interface Props { crumbs: { href?: string; label: string }[] }
-const { crumbs } = Astro.props;
+import FavButton from '../../design-system/components/FavButton';
+interface Props { crumbs: { href?: string; label: string }[]; fav?: string }
+const { crumbs, fav } = Astro.props;
 ---
 <div class="tb-topbar">
   <nav class="tb-crumbs" aria-label="Breadcrumb">
     <a href="/">Home</a>
     {crumbs.map((c) => (<><span aria-hidden="true">/</span>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>))}
   </nav>
-  <SchemeButton />
+  <div class="tb-header-actions">
+    {fav && <FavButton client:only="react" slug={fav} />}
+    <SchemeButton />
+  </div>
 </div>

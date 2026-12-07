@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Settings from '../components/Settings';
+---
+<Base title="Settings · TinyBench.Tools" description="Light or dark, favorites, history, offline copy and the data tools keep in this browser." noindex>
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">Settings</h1>
+    <p class="tb-lead">Everything here lives in this browser only. Nothing is synced or sent anywhere.</p>
+    <Settings client:only="react">
+      <p slot="fallback" class="tool-loading">Loading settings…</p>
+    </Settings>
+  </main>
+  <Footer />
+</Base>

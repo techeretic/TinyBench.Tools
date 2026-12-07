@@ -7,6 +7,7 @@ const path = Astro.url.pathname;
   <a class="tb-wordmark" href="/" aria-label="TinyBench.Tools home">TinyBench<span class="tb-dot">.</span>Tools</a>
   <nav class="tb-nav" aria-label="Main">
     <a href="/#tools">All tools</a>
+    <a href="/settings/" aria-current={path.startsWith('/settings') ? 'page' : undefined}>Settings</a>
     <a href="/privacy/" aria-current={path.startsWith('/privacy') ? 'page' : undefined}>Privacy</a>
   </nav>
   <span class="tb-push"></span>

@@ -26,7 +26,7 @@ const jsonLd = {
   <div class="tb-shell">
     <SidePanel client:idle current={tool.slug} open={tool.category} />
     <div class="tb-main">
-      <ShellTop crumbs={[{ href: categoryHref(cat.id), label: cat.name }, { label: tool.name }]} />
+      <ShellTop crumbs={[{ href: categoryHref(cat.id), label: cat.name }, { label: tool.name }]} fav={tool.slug} />
       <main id="content">
         <ToolBand tool={tool} categoryHref={categoryHref(cat.id)} />
         <div class="tb-container tb-tool-grid">

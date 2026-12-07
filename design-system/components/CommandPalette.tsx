@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { tools, categoryById, type ToolMeta } from '@pshetye/tools';
 import { toolHref, POPULAR } from './links';
+import { getRecent } from './personal';
 
 /** Rank tools for a query: name prefix > name contains > keyword > summary. Empty query = popular first. */
 export function searchTools(q: string, popular: string[] = []): ToolMeta[] {
@@ -25,17 +26,21 @@ export default function CommandPalette({ href = toolHref, popular = POPULAR }: {
   const ref = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(0);
-  const results = useMemo(() => searchTools(q, popular), [q, popular]);
+  // Before anything is typed: recently used tools first, then popular ones.
+  const [recent, setRecent] = useState<string[]>([]);
+  const start = useMemo(() => [...new Set([...recent, ...popular])].slice(0, 8), [recent, popular]);
+  const results = useMemo(() => searchTools(q, start), [q, start]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable]');
       if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
         e.preventDefault();
-        ref.current?.showModal();
+        open();
       }
     };
-    const onOpen = () => ref.current?.showModal();
+    const open = () => { setRecent(getRecent()); ref.current?.showModal(); };
+    const onOpen = open;
     window.addEventListener('keydown', onKey);
     window.addEventListener('tb:search', onOpen);
     return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('tb:search', onOpen); };

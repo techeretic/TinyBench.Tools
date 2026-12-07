@@ -16,7 +16,7 @@ test.describe('every tool page', () => {
 });
 
 test.describe('site pages', () => {
-  for (const path of ['/', '/privacy/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
+  for (const path of ['/', '/privacy/', '/settings/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
     test(`${path} desktop + 390px`, async ({ page, errors }) => {
       const res = await page.goto(path, { waitUntil: 'networkidle' });
       expect(res!.status()).toBe(path === '/nope/' ? 404 : 200);
