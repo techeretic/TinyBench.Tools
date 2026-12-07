@@ -1,0 +1,7 @@
+{
+  "name": "tinybench-macos-tauri-spike",
+  "private": true,
+  "description": "TOOL-96 spike, prototype B: Tauri 2 shell around the bundled site.",
+  "scripts": { "tauri": "tauri" },
+  "devDependencies": { "@tauri-apps/cli": "^2" }
+}

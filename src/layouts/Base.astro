@@ -89,7 +89,8 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
         sync();
       });
 
-      if ('serviceWorker' in navigator && import.meta.env.PROD) {
+      // The macOS app (PUBLIC_TB_APP=1, macos/) ships the site inside the app: no service worker.
+      if ('serviceWorker' in navigator && import.meta.env.PROD && import.meta.env.PUBLIC_TB_APP !== '1') {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('/sw.js');
           // Then fetch the big engine files in the background so every tool works offline.
@@ -97,7 +98,7 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
         });
       }
     </script>
-    {import.meta.env.PROD && (
+    {import.meta.env.PROD && import.meta.env.PUBLIC_TB_APP !== '1' && (
       <Fragment set:html={`<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1344db3d19d5429e87b29804014b6a30"}'></script><!-- End Cloudflare Web Analytics -->`} />
     )}
   </body>

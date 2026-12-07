@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TinyBench-Tauri",
+  "version": "0.0.1",
+  "identifier": "tools.tinybench.spike.tauri",
+  "build": { "frontendDist": "../../build/web" },
+  "app": { "windows": [], "security": { "csp": null } },
+  "bundle": { "active": true, "targets": ["app"], "icon": ["icons/icon.icns", "icons/icon.png"], "macOS": { "minimumSystemVersion": "14.0" } }
+}
