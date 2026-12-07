@@ -5,5 +5,6 @@ import PackageDescription
 let package = Package(
   name: "TinyBench",
   platforms: [.macOS(.v14)],
-  targets: [.executableTarget(name: "TinyBench", path: "Sources/TinyBench")]
+  targets: [.executableTarget(name: "TinyBench", path: "Sources/TinyBench")],
+  swiftLanguageModes: [.v5]
 )

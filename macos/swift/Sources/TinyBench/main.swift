@@ -36,6 +36,7 @@ final class SiteSchemeHandler: NSObject, WKURLSchemeHandler {
   func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
 }
 
+@MainActor
 final class Controller: NSObject, WKUIDelegate, WKNavigationDelegate, WKDownloadDelegate, WKScriptMessageHandler {
   let window: NSWindow
   let web: WKWebView
@@ -67,35 +68,33 @@ final class Controller: NSObject, WKUIDelegate, WKNavigationDelegate, WKDownload
 
   // <input type=file>
   func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
-               initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping ([URL]?) -> Void) {
+               initiatedByFrame frame: WKFrameInfo) async -> [URL]? {
     let panel = NSOpenPanel()
     panel.allowsMultipleSelection = parameters.allowsMultipleSelection
     panel.canChooseDirectories = parameters.allowsDirectories
-    panel.beginSheetModal(for: window) { completionHandler($0 == .OK ? panel.urls : nil) }
+    return await panel.beginSheetModal(for: window) == .OK ? panel.urls : nil
   }
 
   // Links: the site's own pages stay here; everything else opens in the default browser.
-  func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
-               decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-    if action.shouldPerformDownload { decisionHandler(.download); return }
+  func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
+    if action.shouldPerformDownload { return .download }
     if let url = action.request.url, url.scheme != scheme, url.scheme != "blob", url.scheme != "data", url.scheme != "about" {
-      NSWorkspace.shared.open(url); decisionHandler(.cancel); return
+      NSWorkspace.shared.open(url); return .cancel
     }
-    decisionHandler(.allow)
+    return .allow
   }
-  func webView(_ webView: WKWebView, decidePolicyFor response: WKNavigationResponse,
-               decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
-    decisionHandler(response.canShowMIMEType ? .allow : .download)
+  func webView(_ webView: WKWebView, decidePolicyFor response: WKNavigationResponse) async -> WKNavigationResponsePolicy {
+    response.canShowMIMEType ? .allow : .download
   }
   func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) { download.delegate = self }
   func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) { download.delegate = self }
 
   // Downloads (<a download> with blob: URLs): ask where to save.
   func download(_ download: WKDownload, decideDestinationUsing response: URLResponse,
-                suggestedFilename: String, completionHandler: @escaping (URL?) -> Void) {
+                suggestedFilename: String) async -> URL? {
     let panel = NSSavePanel()
     panel.nameFieldStringValue = suggestedFilename
-    panel.beginSheetModal(for: window) { completionHandler($0 == .OK ? panel.url : nil) }
+    return await panel.beginSheetModal(for: window) == .OK ? panel.url : nil
   }
 
   // Open windows from window.open / target=_blank in the browser.
