@@ -1,0 +1,436 @@
+// Interaction tests for individual tools (ported from the batch 2 and batch 3 scripts).
+// PDF tools live in pdf.spec.ts.
+import { readFileSync } from 'node:fs';
+import { createHmac } from 'node:crypto';
+import { test, expect, openTool, toolText, download, unzip, imageSize, jpegMarkers, FIXTURES as F } from './helpers';
+
+const out = (page: import('@playwright/test').Page, i = 1) => page.locator('textarea').nth(i);
+
+test('timestamp converter', async ({ page }) => {
+  await openTool(page, 'timestamp-converter');
+  const input = page.locator('input[type=text]').first();
+  await input.fill('1700000000');
+  await expect(page.locator('.tool-root')).toContainText('2023-11-14T22:13:20.000Z');
+  await expect(page.locator('.tool-root')).toContainText('read as seconds');
+  await input.fill('1700000000123');
+  await expect(page.locator('.tool-root')).toContainText('2023-11-14T22:13:20.123Z');
+  await input.fill('2024-02-29T12:00:00Z');
+  await expect(page.locator('.tool-root')).toContainText('1709208000');
+});
+
+test('YAML ⇄ JSON', async ({ page }) => {
+  await openTool(page, 'yaml-json');
+  expect(JSON.parse(await out(page).inputValue()).env[1].value).toBe('8080');
+  await out(page, 0).fill('a: [1, 2\nb: ok');
+  await expect(page.locator('.error')).toBeVisible();
+  await out(page, 0).fill('x: &a {k: 1}\ny: *a\n---\nz: 2');
+  await expect(out(page)).toHaveValue(/"y":\s*\{\s*"k":\s*1/);
+  await page.getByRole('radio', { name: 'JSON → YAML' }).click();
+  await expect(out(page)).toHaveValue(/\S/);
+});
+
+test('SQL formatter: format and minify', async ({ page }) => {
+  await openTool(page, 'sql-formatter');
+  expect((await out(page).inputValue()).split('\n').length).toBeGreaterThan(3);
+  await page.getByRole('radio', { name: 'Minify' }).click();
+  await out(page, 0).fill("SELECT a, -- comment\n  'x  y' AS s\nFROM t /* c */ WHERE b = 1;");
+  const min = await out(page).inputValue();
+  expect(min).not.toContain('\n');
+  expect(min).toContain("'x  y'"); // string literals keep their spaces
+  expect(min).not.toContain('comment');
+});
+
+test('cron explainer', async ({ page }) => {
+  await openTool(page, 'cron-explainer');
+  const input = page.locator('input[type=text]');
+  await input.fill('*/15 9-17 * * MON-FRI');
+  await expect(page.locator('.result-card div').first()).toContainText(/15 minutes/);
+  expect(await page.locator('table.list td').count()).toBeGreaterThan(0);
+  await input.fill('0 0 30 2 *');
+  await expect(page.locator('.tool-root')).toContainText('never runs');
+  await input.fill('61 * * * *');
+  await expect(page.locator('.error')).toBeVisible();
+});
+
+test('text cleaner', async ({ page }) => {
+  await openTool(page, 'text-cleaner');
+  await page.locator('input[type=text]').first().fill('(\\w+) pie');
+  await page.locator('input[type=text]').nth(1).fill('$1 tart');
+  await page.getByLabel('Regex').check();
+  await expect(out(page)).toHaveValue(/cherry tart/);
+});
+
+test('markdown editor: preview, sanitizing, draft, export', async ({ page, errors }) => {
+  await openTool(page, 'markdown-editor');
+  await expect(page.locator('.md-preview table')).toHaveCount(1);
+  await page.locator('textarea').fill('# XSS\n<img src=x onerror="window.__x=1"><script>window.__y=1</script>');
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => !(window as any).__x && !(window as any).__y && !document.querySelector('.md-preview script'))).toBe(true);
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.locator('textarea')).toHaveValue(/^# XSS/);
+  await page.evaluate(() => localStorage.removeItem('pa:markdown-draft'));
+  await page.reload({ waitUntil: 'networkidle' });
+  const { path } = await download(page, () => page.getByRole('button', { name: '.html' }).click());
+  expect(readFileSync(path, 'utf8')).toContain('<h1');
+  // The sanitized <img src=x> still requests "x" and 404s; that's the test input, not a bug.
+  errors.splice(0, errors.length, ...errors.filter((e) => !/status of 404/.test(e)));
+});
+
+test('image resizer: percent, zip', async ({ page }) => {
+  await openTool(page, 'image-resizer');
+  await page.setInputFiles('input[type=file]', [F + 'landscape.jpg', F + 'portrait.webp']);
+  await page.locator('table.list tr').first().waitFor();
+  await page.getByRole('radio', { name: 'Percent' }).click();
+  await page.getByRole('button', { name: /Resize 2 images/ }).click();
+  const { path } = await download(page, () => page.getByRole('button', { name: /Download all/ }).click());
+  const files = unzip(path);
+  expect(Object.keys(files)).toHaveLength(2);
+  for (const bytes of Object.values(files)) expect(imageSize(bytes).w).toBeLessThan(1600);
+});
+
+test('image cropper: 1:1, drag, rotate, crop', async ({ page }) => {
+  await openTool(page, 'image-cropper');
+  await page.setInputFiles('input[type=file]', F + 'landscape.jpg');
+  await page.locator('.crop-box').waitFor();
+  await page.getByRole('radio', { name: '1:1' }).click();
+  const box = (await page.locator('.crop-box').boundingBox())!;
+  await page.mouse.move(box.x + box.width - 1, box.y + box.height - 1);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width - 100, box.y + box.height - 60, { steps: 5 });
+  await page.mouse.up();
+  await page.getByRole('button', { name: 'Rotate right' }).click();
+  await page.getByRole('button', { name: 'Crop', exact: true }).click();
+  const { path } = await download(page, () => page.locator('.result-card').getByRole('button', { name: 'Download' }).click());
+  const { w, h } = imageSize(readFileSync(path));
+  expect(Math.abs(w - h)).toBeLessThanOrEqual(1);
+  expect(w).toBeLessThanOrEqual(1000);
+});
+
+test('remove image metadata: shows GPS, strips EXIF', async ({ page }) => {
+  await openTool(page, 'remove-image-metadata');
+  await page.setInputFiles('input[type=file]', [F + 'gps.jpg', F + 'noise.png']);
+  await page.locator('.kv').first().waitFor();
+  const t = await toolText(page);
+  for (const s of ['37.7749', '-122.4194', 'TestCam', 'GPS location']) expect(t).toContain(s);
+  const { path } = await download(page, () => page.getByRole('button', { name: 'Clean copy' }).first().click());
+  const clean = readFileSync(path);
+  expect(jpegMarkers(clean)).not.toContain(0xfe); // comment gone
+  // Only a minimal orientation-only EXIF block survives, so the photo doesn't turn sideways.
+  for (const s of ['TestCam', 'Model X', '2026:07:04', 'secret']) expect(clean.includes(s)).toBe(false);
+  const app1 = clean.indexOf(Buffer.from([0xff, 0xe1]));
+  expect(clean.readUInt16BE(app1 + 2)).toBeLessThan(64);
+  expect(imageSize(clean)).toMatchObject({ w: 1600, h: 1000 });
+});
+
+test('unit converter', async ({ page }) => {
+  await openTool(page, 'unit-converter');
+  await page.locator('input[type=text]').fill('10');
+  await expect(page.locator('.result-card')).toContainText('6.21');
+  await page.getByRole('button', { name: 'Temperature' }).click();
+  await page.locator('input[type=text]').fill('100');
+  await expect(page.locator('.result-card')).toContainText('212');
+  await page.getByRole('button', { name: 'Data' }).click();
+  await page.locator('input[type=text]').fill('1');
+  await expect(page.locator('.result-card')).toContainText(/953\.67\d* Mebibyte/);
+});
+
+test('encrypt/decrypt: text and file round-trip', async ({ page }) => {
+  await openTool(page, 'encrypt-decrypt');
+  await page.locator('textarea').fill('top secret ✓ 日本');
+  await page.locator('input[type=password]').nth(0).fill('hunter22');
+  await page.locator('input[type=password]').nth(1).fill('hunter22');
+  await page.getByRole('button', { name: 'Encrypt', exact: true }).click();
+  const ct = await page.locator('.result-card textarea').inputValue();
+  await page.getByRole('radio', { name: 'Decrypt' }).click();
+  await page.locator('textarea').first().fill(ct);
+  await page.locator('input[type=password]').fill('wrong');
+  await page.getByRole('button', { name: 'Decrypt', exact: true }).click();
+  await expect(page.locator('.error')).toBeVisible();
+  await page.locator('input[type=password]').fill('hunter22');
+  await page.getByRole('button', { name: 'Decrypt', exact: true }).click();
+  await expect(page.locator('.result-card textarea')).toHaveValue('top secret ✓ 日本');
+
+  await page.getByRole('radio', { name: 'File' }).click();
+  await page.getByRole('radio', { name: 'Encrypt' }).click();
+  await page.setInputFiles('input[type=file]', F + 'alpha.pdf');
+  await page.locator('input[type=password]').nth(0).fill('pw');
+  await page.locator('input[type=password]').nth(1).fill('pw');
+  await page.getByRole('button', { name: 'Encrypt', exact: true }).click();
+  const enc = await download(page, () => page.locator('.result-card').getByRole('button', { name: 'Download' }).click());
+  await page.setInputFiles('input[type=file]', enc.path);
+  await expect(page.getByRole('radio', { name: 'Decrypt' })).toHaveAttribute('aria-checked', 'true');
+  await page.locator('input[type=password]').first().fill('pw');
+  await page.getByRole('button', { name: 'Decrypt', exact: true }).click();
+  const dec = await download(page, () => page.locator('.result-card').getByRole('button', { name: 'Download' }).click());
+  expect(readFileSync(dec.path).equals(readFileSync(F + 'alpha.pdf'))).toBe(true);
+});
+
+test('cURL converter', async ({ page }) => {
+  await openTool(page, 'curl-converter');
+  await expect(out(page)).toHaveValue(/fetch\(/);
+  await page.getByRole('radio', { name: 'Python requests' }).click();
+  await expect(out(page)).toHaveValue(/import requests/);
+  await page.locator('#curl-in').fill(`curl -u admin:pw -F 'file=@a.png' -F name=x https://x.io/up`);
+  await page.getByRole('radio', { name: 'axios' }).click();
+  await expect(out(page)).toHaveValue(/FormData/);
+});
+
+test('HTML entities round-trip', async ({ page }) => {
+  await openTool(page, 'html-entities');
+  const encoded = await page.locator('#he-out').inputValue();
+  expect(encoded).toMatch(/&(lt|amp|quot);/);
+  await page.getByRole('radio', { name: 'Decode' }).click();
+  await expect(page.locator('#he-out')).not.toHaveValue(/&lt;/);
+});
+
+test('JSON to TypeScript', async ({ page }) => {
+  await openTool(page, 'json-to-typescript');
+  await expect(page.locator('#j2t-out')).toHaveValue(/interface \w+ \{/);
+});
+
+test('subnet calculator', async ({ page }) => {
+  await openTool(page, 'subnet-calculator');
+  const t = await toolText(page);
+  for (const s of ['192.168.8.0/22', '255.255.252.0', '192.168.11.255', '1,022 usable', 'Private']) expect(t).toContain(s);
+  await page.locator('#sn-in').fill('10.0.0.1 255.255.0.255');
+  await expect(page.locator('.error')).toBeVisible();
+});
+
+test('chmod calculator', async ({ page }) => {
+  await openTool(page, 'chmod-calculator');
+  await page.locator('#ch-in').fill('-rw-r-----');
+  await expect(page.locator('.tool-root')).toContainText('640');
+  await page.locator('#ch-in').fill('4755');
+  await expect(page.locator('.tool-root')).toContainText('rwsr-xr-x');
+});
+
+test('lorem ipsum and slug generator', async ({ page }) => {
+  await openTool(page, 'lorem-ipsum');
+  await expect(page.locator('textarea')).toHaveValue(/^Lorem ipsum/);
+  await openTool(page, 'slug-generator');
+  for (const s of await page.locator('td.mono').allInnerTexts()) expect(s).toMatch(/^[a-z0-9_.-]*$/i);
+});
+
+test('favicon generator: zip with ico and apple icon', async ({ page }) => {
+  await openTool(page, 'favicon-generator');
+  await page.waitForTimeout(300);
+  const { path } = await download(page, () => page.getByRole('button', { name: /Download favicon set/ }).click());
+  const files = unzip(path);
+  expect(Object.keys(files)).toEqual(expect.arrayContaining(['favicon.ico', 'apple-touch-icon.png']));
+  const ico = Buffer.from(files['favicon.ico']);
+  expect(ico.readUInt16LE(2)).toBe(1); // type: icon
+  expect(ico.readUInt16LE(4)).toBeGreaterThanOrEqual(2); // several sizes
+  expect(imageSize(files['apple-touch-icon.png'])).toMatchObject({ w: 180, h: 180 });
+});
+
+test('gradient, palette, box-shadow generators', async ({ page }) => {
+  await openTool(page, 'gradient-generator');
+  await page.getByRole('button', { name: '+ Add stop' }).click();
+  await expect(page.locator('code.output')).toContainText('gradient(');
+  await openTool(page, 'palette-generator');
+  expect(await page.locator('.result-card b.mono').count()).toBeGreaterThan(2);
+  await openTool(page, 'box-shadow-generator');
+  await page.getByRole('button', { name: 'Card' }).click();
+  await expect(page.locator('pre.output')).toContainText('box-shadow');
+});
+
+test('date calculator', async ({ page }) => {
+  await openTool(page, 'date-calculator');
+  await page.locator('#dc-a').fill('2024-01-31');
+  await page.locator('#dc-b').fill('2024-03-01');
+  await expect(page.locator('.tool-root')).toContainText('30 days');
+  await expect(page.locator('.tool-root')).toContainText('1 month, 1 day');
+  await page.getByRole('radio', { name: 'Add or subtract' }).click();
+  await page.locator('#dc-base').fill('2024-01-31');
+  await page.locator('#dc-months').fill('1');
+  await page.locator('#dc-days').fill('0');
+  await expect(page.locator('.result-card p')).toContainText('2024-02-29');
+  await page.getByLabel('Working days only').check();
+  await page.locator('#dc-base').fill('2026-12-04'); // a Friday
+  await page.locator('#dc-days').fill('1');
+  await expect(page.locator('.result-card p')).toContainText('2026-12-07');
+});
+
+test('time zone converter handles DST', async ({ page }) => {
+  await openTool(page, 'time-zone-converter');
+  await page.locator('#tz-d').fill('2026-03-08');
+  await page.locator('#tz-t').fill('03:30');
+  await page.locator('#tz-f').selectOption('America/New_York');
+  await expect(page.locator('.tool-root')).toContainText('UTC−04:00');
+});
+
+test('barcode generator: EAN-13 check digit, PNG', async ({ page }) => {
+  await openTool(page, 'barcode-generator');
+  await page.locator('#bc-f').selectOption('EAN13');
+  await page.locator('#bc-v').fill('5901234123458');
+  await expect(page.locator('.error')).toBeVisible();
+  await page.locator('#bc-v').fill('590123412345');
+  await expect(page.locator('.error')).toHaveCount(0);
+  const { path } = await download(page, () => page.getByRole('button', { name: 'PNG' }).click());
+  expect(imageSize(readFileSync(path)).w).toBeGreaterThan(100);
+});
+
+test('TOTP matches an RFC 6238 reference', async ({ page }) => {
+  await openTool(page, 'totp-generator');
+  await page.locator('#tp-s').fill('JBSWY3DPEHPK3PXP');
+  const ref = () => {
+    const key = Buffer.from([0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x21, 0xde, 0xad, 0xbe, 0xef]);
+    const ctr = Buffer.alloc(8);
+    ctr.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000)));
+    const h = createHmac('sha1', key).update(ctr).digest();
+    const o = h[19] & 15;
+    return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, '0');
+  };
+  // Retry across a 30 s boundary.
+  await expect(async () => {
+    const shown = (await page.locator('.result-card .mono').first().innerText()).replace(/\s/g, '');
+    expect(shown).toBe(ref());
+  }).toPass({ timeout: 5000 });
+  await page.locator('#tp-c').fill(ref());
+  await expect(page.locator('.ok')).toBeVisible();
+  await expect(page.locator('img[alt^="QR"]')).toHaveCount(1);
+});
+
+test('number base converter (TOOL-65)', async ({ page }) => {
+  await openTool(page, 'number-base-converter');
+  await expect(page.locator('#nb-hex')).toHaveValue('ff');
+  await expect(page.locator('#nb-bin')).toHaveValue('11111111');
+  await page.locator('#nb-hex').fill('0xDEAD_BEEF');
+  await expect(page.locator('#nb-dec')).toHaveValue('3735928559');
+  await expect(page.locator('#nb-oct')).toHaveValue('33653337357');
+  await page.locator('#nb-base').fill('36');
+  await expect(page.locator('#nb-custom')).toHaveValue('1ps9wxb');
+  await page.locator('#nb-hex').fill('0b101'); // in hex these are digits, not a prefix
+  await expect(page.locator('#nb-dec')).toHaveValue('45313');
+  await page.locator('#nb-bin').fill('0x1');
+  await expect(page.locator('.error')).toContainText('0x prefix is for base 16');
+  await page.locator('#nb-hex').fill('fg');
+  await expect(page.locator('.error')).toContainText('isn’t a base-16 digit');
+
+  // two's complement
+  await page.locator('#nb-width').selectOption('8');
+  await page.locator('#nb-dec').fill('-1');
+  await expect(page.locator('#nb-hex')).toHaveValue('ff');
+  await expect(page.locator('#nb-bin')).toHaveValue('11111111');
+  await page.locator('#nb-bin').fill('10000000');
+  await expect(page.locator('#nb-dec')).toHaveValue('-128');
+  await page.locator('#nb-dec').fill('128');
+  await expect(page.locator('.error')).toContainText('doesn’t fit in 8 bits signed');
+  await page.getByLabel('Signed (two’s complement)').uncheck();
+  await expect(page.locator('.error')).toHaveCount(0);
+  await expect(page.locator('#nb-bin')).toHaveValue('10000000');
+  await page.locator('#nb-width').selectOption('16');
+  await page.locator('#nb-dec').fill('-2');
+  await expect(page.locator('.error')).toContainText('doesn’t fit in 16 bits unsigned');
+
+  // any size: a 100-digit number converts exactly
+  await page.locator('#nb-width').selectOption('0');
+  const big = 10n ** 99n + 12345n;
+  await page.locator('#nb-dec').fill(big.toString());
+  await expect(page.locator('#nb-hex')).toHaveValue(big.toString(16));
+  await expect(page.locator('#nb-bin')).toHaveValue(big.toString(2));
+  await page.getByLabel('Group digits').check();
+  const b = big.toString(2);
+  const head = b.length % 4 || 4;
+  const grouped = [b.slice(0, head), ...(b.slice(head).match(/.{4}/g) ?? [])].join(' ');
+  await expect(page.locator('#nb-bin')).toHaveValue(grouped);
+  await expect(page.locator('#nb-dec')).toHaveValue(big.toString()); // the box being typed in keeps the text as typed
+  await page.locator('#nb-hex').fill('ffffff');
+  await expect(page.locator('#nb-dec')).toHaveValue('16,777,215');
+});
+
+test('find and replace (TOOL-66)', async ({ page }) => {
+  await openTool(page, 'find-replace');
+  // the sample rule reformats dates with capture groups
+  await expect(page.getByTestId('fr-count-0')).toHaveText('3 matches');
+  await expect(page.getByTestId('fr-output')).toContainText('shipped on 01/12/2026 and should arrive by 05/12/2026');
+  await expect(page.getByTestId('fr-matches').locator('mark')).toHaveCount(3);
+
+  // plain text: special characters are literal, replacement $1 is literal too
+  await page.locator('#fr-text').fill('Price: $5.00 (approx.) a.b axb');
+  await page.getByLabel('Regular expression').uncheck();
+  await page.locator('#fr-find-0').fill('a.b');
+  await page.locator('#fr-repl-0').fill('$1');
+  await expect(page.getByTestId('fr-output')).toHaveText('Price: $5.00 (approx.) $1 axb');
+  await page.locator('#fr-find-0').fill('(approx.)');
+  await page.locator('#fr-repl-0').fill('~');
+  await expect(page.getByTestId('fr-output')).toHaveText('Price: $5.00 ~ a.b axb');
+
+  // case and whole word
+  await page.locator('#fr-text').fill('Cat cat concatenate CAT café caféine');
+  await page.locator('#fr-find-0').fill('cat');
+  await page.locator('#fr-repl-0').fill('dog');
+  await expect(page.getByTestId('fr-output')).toHaveText('dog dog condogenate dog café caféine');
+  await page.getByLabel('Whole word').check();
+  await expect(page.getByTestId('fr-output')).toHaveText('dog dog concatenate dog café caféine');
+  await page.getByLabel('Match case').check();
+  await expect(page.getByTestId('fr-output')).toHaveText('Cat dog concatenate CAT café caféine');
+  await page.locator('#fr-find-0').fill('café');
+  await page.locator('#fr-repl-0').fill('tea');
+  await expect(page.getByTestId('fr-output')).toHaveText('Cat cat concatenate CAT tea caféine');
+
+  // chained rules, named groups, escapes
+  await page.locator('#fr-text').fill('alice=1\nbob=2');
+  await page.getByLabel('Whole word').uncheck();
+  await page.getByLabel('Regular expression').check();
+  await page.locator('#fr-find-0').fill('(?<k>\\w+)=(?<v>\\d)');
+  await page.locator('#fr-repl-0').fill('$<v>:$<k>');
+  await page.getByRole('button', { name: 'Add rule' }).click();
+  await page.locator('#fr-find-1').fill('\\n');
+  await page.locator('#fr-repl-1').fill(', ');
+  await page.getByLabel('Regular expression').nth(1).check();
+  await expect(page.getByTestId('fr-output')).toHaveText('1:alice, 2:bob');
+  await expect(page.getByTestId('fr-count-1')).toHaveText('1 match');
+  await page.getByLabel('Regular expression').nth(1).uncheck(); // plain "\n" is two characters until escapes are on
+  await expect(page.getByTestId('fr-count-1')).toHaveText('0 matches');
+  await page.getByLabel(/as new line and tab/).check();
+  await expect(page.getByTestId('fr-output')).toHaveText('1:alice, 2:bob');
+
+  // a bad pattern is reported, not thrown
+  await page.locator('#fr-find-0').fill('(unclosed');
+  await expect(page.getByTestId('fr-count-0')).toHaveText('Invalid');
+  await expect(page.locator('.error').first()).toContainText(/Invalid regular expression/i);
+  await page.getByRole('button', { name: 'Remove rule 1' }).click();
+  await expect(page.locator('#fr-find-1')).toHaveCount(0);
+  await expect(page.locator('#fr-find-0')).toHaveValue('\\n');
+  await page.getByRole('button', { name: 'Use as input' }).click();
+  await expect(page.locator('#fr-text')).toHaveValue('alice=1, bob=2');
+});
+
+test('image color picker (TOOL-67)', async ({ page }) => {
+  await openTool(page, 'image-color-picker');
+  await page.locator('input[type=file]').setInputFiles(F + 'blocks.png');
+  const cv = page.locator('canvas.icp-canvas');
+  await expect(cv).toBeVisible();
+  // main colors: three flat blocks, exact values and shares, even when asking for more
+  const pal = page.getByTestId('icp-palette');
+  await expect(pal.locator('.icp-swatch')).toHaveCount(3);
+  await expect(pal.locator('.icp-swatch').nth(0)).toContainText('#e63946');
+  await expect(pal.locator('.icp-swatch').nth(0)).toContainText('50%');
+  await expect(pal).toContainText('#457b9d');
+  await expect(pal).toContainText('#2a9d8f');
+  await expect(page.getByTestId('icp-export')).toContainText('--color-1: #e63946;');
+
+  // click picks the exact pixel
+  const box = (await cv.boundingBox())!;
+  await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.25);
+  await expect(page.getByTestId('icp-current')).toContainText('#457b9d');
+  await expect(page.getByTestId('icp-current')).toContainText('rgb(69, 123, 157)');
+  await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.9);
+  await expect(page.getByRole('list', { name: 'Picked colors' }).locator('li')).toHaveCount(2);
+
+  // keyboard: move left across the boundary at x=100 and pick with Enter
+  await page.mouse.click(box.x + box.width * 0.505, box.y + box.height * 0.1); // around x=101
+  await cv.focus();
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowLeft');
+  await expect(page.getByTestId('icp-current')).toContainText('#e63946');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('list', { name: 'Picked colors' }).locator('li')).toHaveCount(3);
+
+  // JSON export
+  await page.getByRole('radio', { name: 'JSON' }).click();
+  const json = JSON.parse(await page.getByTestId('icp-export').innerText());
+  expect(json[0].hex).toBe('#e63946');
+  expect(json.slice(1).map((c: { hex: string }) => c.hex).sort()).toEqual(['#2a9d8f', '#457b9d']);
+  expect(json[0].share).toBe(0.5);
+});

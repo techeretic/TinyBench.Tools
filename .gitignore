@@ -1,0 +1,8 @@
+node_modules/
+playground/public/vendor/
+playground/public/qpdf-worker.js
+playground/dist/
+test-results/
+playwright-report/
+tests/.fixtures/
+*.tgz

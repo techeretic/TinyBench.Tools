@@ -1,0 +1,177 @@
+/**
+ * @pshetye/tools design system: React building blocks for tools.
+ *
+ * Every component renders the shared CSS classes in src/styles/global.css, which
+ * read only tokens from src/styles/tokens.css. So a component never sets a color
+ * itself, and a theme restyles all of them by redefining tokens.
+ *
+ * Use these in new tools (and when touching old ones) instead of inline styles.
+ * Live reference: /design/
+ */
+import type { ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes, ReactNode } from 'react';
+import Icon from '../Icon';
+import type { IconName } from '../../lib/icons';
+
+export { CopyButton, Segmented, Dropzone, SizeResult, downloadBlob, formatBytes } from '../ui';
+
+const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
+
+/* ---------- Actions ---------- */
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: 'default' | 'primary' | 'ghost';
+  /** Icon name from src/lib/icons.ts, shown before the label. */
+  icon?: IconName;
+  compact?: boolean;
+  active?: boolean;
+};
+export function Button({ variant = 'default', icon, compact, active, className, children, type = 'button', ...rest }: ButtonProps) {
+  return (
+    <button type={type} className={cx('btn', variant !== 'default' && variant, compact && 'compact', active && 'active', className)} {...rest}>
+      {icon && <Icon name={icon} size={15} />}
+      {children}
+    </button>
+  );
+}
+
+/** Icon-only button. `label` is required: it becomes the accessible name and tooltip. */
+export function IconButton({ icon, label, className, ...rest }: Omit<ButtonProps, 'children' | 'icon'> & { icon: IconName; label: string }) {
+  return <Button variant="ghost" compact className={className} aria-label={label} title={label} {...rest}><Icon name={icon} size={16} /></Button>;
+}
+
+/* ---------- Layout ---------- */
+
+/** Vertical flow with the standard gap. */
+export function Stack({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cx('stack', className)} {...rest} />;
+}
+
+/**
+ * Wrapping horizontal row. Children grow to fill; `Fixed` children (and buttons) keep
+ * their size. Aligns to the bottom by default so labels above inputs line up.
+ */
+export function Row({ align = 'end', spaced, bar, className, ...rest }: HTMLAttributes<HTMLDivElement> & { align?: 'end' | 'center' | 'start'; spaced?: boolean; bar?: boolean }) {
+  return <div className={cx('row', align === 'center' && 'center', align === 'start' && 'start', spaced && 'mt', bar && 'bar', className)} {...rest} />;
+}
+
+/** A child of Row that keeps its natural (or given) width instead of growing. */
+export function Fixed({ width, push, className, style, ...rest }: HTMLAttributes<HTMLDivElement> & { width?: number; push?: boolean }) {
+  return <div className={cx('shrink', push && 'push', className)} style={width ? { width, ...style } : style} {...rest} />;
+}
+
+export function Grid2({ top, className, ...rest }: HTMLAttributes<HTMLDivElement> & { top?: boolean }) {
+  return <div className={cx('grid-2', top && 'top', className)} {...rest} />;
+}
+
+/* ---------- Surfaces ---------- */
+
+/** A bordered card. `result` animates in (use for outputs); `bleed` removes padding. */
+export function Panel({ result, bleed, className, ...rest }: HTMLAttributes<HTMLDivElement> & { result?: boolean; bleed?: boolean }) {
+  return <div className={cx('panel', result && 'result-card', bleed && 'bleed', className)} {...rest} />;
+}
+
+/* ---------- Text ---------- */
+
+/** Small muted helper text. */
+export function Note({ className, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
+  return <p className={cx('note', className)} {...rest} />;
+}
+
+export function ErrorText({ children }: { children?: ReactNode }) {
+  return children ? <p className="error" role="alert">{children}</p> : null;
+}
+
+export function OkText({ children }: { children?: ReactNode }) {
+  return children ? <p className="ok">{children}</p> : null;
+}
+
+/** Preformatted output block (wraps, breaks long tokens). */
+export function Output({ className, ...rest }: HTMLAttributes<HTMLPreElement>) {
+  return <pre className={cx('output', className)} {...rest} />;
+}
+
+/* ---------- Form fields ---------- */
+
+/** Label + control. Pass the control's id as `htmlFor`. */
+export function Field({ label, htmlFor, hint, children, className }: { label: ReactNode; htmlFor?: string; hint?: ReactNode; children: ReactNode; className?: string }) {
+  return (
+    <div className={className}>
+      <label htmlFor={htmlFor}>{label}</label>
+      {children}
+      {hint && <p className="note" style={{ marginTop: 4 }}>{hint}</p>}
+    </div>
+  );
+}
+
+/** Checkbox with its label to the right. `atInput` lines it up with inputs in a Row. */
+export function Checkbox({ label, atInput, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: ReactNode; atInput?: boolean }) {
+  return (
+    <label className={cx('check shrink', atInput && 'at-input', className)}>
+      <input type="checkbox" {...rest} /> {label}
+    </label>
+  );
+}
+
+/** Range input whose label shows the current value. */
+export function Slider({ id, label, value, unit = '', onValue, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange'> & { id: string; label: string; value: number; unit?: string; onValue: (v: number) => void }) {
+  return (
+    <div>
+      <label htmlFor={id}>{label}: {value}{unit}</label>
+      <input id={id} type="range" value={value} onChange={(e) => onValue(Number(e.target.value))} {...rest} />
+    </div>
+  );
+}
+
+/** Native color picker in one of three sizes, optionally with an inline label. */
+export function ColorInput({ size = 'sm', label, value, onValue, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'onChange'> & { size?: 'sm' | 'md' | 'lg'; label?: ReactNode; value: string; onValue: (v: string) => void }) {
+  const input = <input type="color" className={`color-${size}`} value={value} onChange={(e) => onValue(e.target.value)} {...rest} />;
+  return label ? <label className="check shrink">{label} {input}</label> : input;
+}
+
+/* ---------- Data display ---------- */
+
+export function StatGrid({ children }: { children: ReactNode }) {
+  return <div className="stat-grid">{children}</div>;
+}
+export function Stat({ value, label }: { value: ReactNode; label: ReactNode }) {
+  return <div className="stat"><b>{value}</b><span>{label}</span></div>;
+}
+
+/** Key/value list. */
+export function KV({ items }: { items: [ReactNode, ReactNode][] }) {
+  return (
+    <dl className="kv">
+      {items.map(([k, v], i) => <div key={i} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  );
+}
+
+export function Chips({ children, flush = true }: { children: ReactNode; flush?: boolean }) {
+  return <div className={cx('chips', flush && 'flush')}>{children}</div>;
+}
+export function Chip({ className, type = 'button', ...rest }: ButtonHTMLAttributes<HTMLButtonElement>) {
+  return <button type={type} className={cx('chip', className)} {...rest} />;
+}
+
+export function Meter({ value, color }: { value: number; color?: string }) {
+  return <div className="meter" role="meter" aria-valuemin={0} aria-valuemax={1} aria-valuenow={value}><div style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%`, background: color ?? 'var(--cat)' }} /></div>;
+}
+
+/** On/off switch (role="switch"). Use for settings that apply immediately. */
+export function Switch({ checked, onChange, label, id }: { checked: boolean; onChange: (on: boolean) => void; label: string; id?: string }) {
+  return (
+    <button type="button" id={id} role="switch" aria-checked={checked} aria-label={label} className="switch" onClick={() => onChange(!checked)}>
+      <span className="switch-knob" />
+    </button>
+  );
+}
+
+/** A settings row: title and description on the left, control on the right. */
+export function SettingRow({ title, children, control }: { title: ReactNode; children?: ReactNode; control: ReactNode }) {
+  return (
+    <div className="setting-row">
+      <div className="setting-txt"><b>{title}</b>{children && <span>{children}</span>}</div>
+      <div className="setting-ctl">{control}</div>
+    </div>
+  );
+}

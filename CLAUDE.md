@@ -1,0 +1,25 @@
+# @pshetye/tools: working notes
+
+The tools library behind prathamesh.tools and TinyBench.Tools. Planning lives in Jira, space TOOL (epic TOOL-74). Decisions: TOOL-77 (npm package from a private repo), TOOL-79 (ship TS source, token theming, configureTools, games stay in the site), TOOL-80 (release via trusted publishing).
+
+## Rules
+
+- **No site names in tool code.** Anything site-specific goes through `toolsConfig()` (`src/config.ts`): siteName, origin, assetBase, href. `grep -r prathamesh src/` must stay empty.
+- **Design system only.** Tools use components from `src/components/ds`; colors come from tokens. `npm run check:ds` fails on hard-coded colors and on fixed-value style props in `src/tools/impl`.
+- **Runtime files** load through `assetUrl()`, never an absolute `/vendor/...` path.
+- **Privacy:** no network calls except in tools whose job is a user-directed request (API Tester, MCP Server Tester, AI Chat), and those show `NetworkNote`.
+- **No trademarks** in tool names, registry text or keywords. API-format names (e.g. "OpenAI-compatible") are the exception.
+- Keep the source layout (`src/components`, `src/lib`, `src/tools/impl`): it mirrors where the code lived in the site, so imports didn't change during the move.
+
+## Gates before pushing
+
+```sh
+export PATH=$HOME/.nvm/versions/node/v22.23.5/bin:$PATH   # Node >= 22.23.4 locally
+npm run typecheck && npm run check:ds && npm run build && npm test
+```
+
+## Releasing
+
+`npm version <patch|minor|major>` then `git push --follow-tags`. The tag runs release.yml (tests + `npm publish` over OIDC). Then bump `@pshetye/tools` in each site.
+
+Breaking changes (a tool removed or renamed, an export or config key changed, stored-data format changed) need a major version and the user's OK first.
