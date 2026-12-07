@@ -1,26 +1,40 @@
 # TinyBench for macOS
 
-Native app for the TinyBench tools (Jira epic TOOL-76). This folder is the **TOOL-96 spike**:
-two throwaway prototypes that run the same bundled site, so we can pick a shell.
+The TinyBench tools as a native Mac app, built with [Tauri 2](https://tauri.app) (Jira epic TOOL-76).
+The whole site ships inside the app, so every tool works offline. The app build has no service
+worker and no analytics (`PUBLIC_TB_APP=1`). Why Tauri: see [SPIKE.md](SPIKE.md) (TOOL-96, TOOL-104).
 
-| | Prototype A: Swift + WKWebView (`swift/`) | Prototype B: Tauri 2 (`tauri/`) |
-|---|---|---|
-| Language | Swift (AppKit), ~180 lines | Rust, ~50 lines + config |
-| Web engine | System WebKit (WKWebView) | System WebKit (WKWebView via wry) |
-| How the site is served | Custom scheme `tinybench://app/` from `Contents/Resources/web` | `tauri://localhost/`, files embedded in the binary |
+## What the app adds
 
-Results are in [SPIKE.md](SPIKE.md).
+- **Menu bar icon** with every tool, grouped by category, plus "Find a Tool…" and "Open File…".
+- **⌥Space anywhere** brings TinyBench up with the tool search open.
+- **Open files from Finder**: drop them on the Dock icon, use "Open With → TinyBench", or press ⌘O.
+  They land on the home page's drop area, which suggests the tools that take them.
+- **Downloads** go to ~/Downloads, never overwriting a file, with a "Show in Finder" notice.
+- **Menus**: Settings (⌘,), Home (⇧⌘H), Back/Forward (⌘[ / ⌘]), Reload (⌘R), Full Screen.
+- Links to other sites open in your browser. The window remembers its size and position.
+  Closing it keeps TinyBench in the menu bar; ⌘Q quits.
 
-## Build and run (on the Mac)
+## Build, test and run (on a Mac)
+
+Needs Node and Rust (`rustup`).
 
 ```sh
-./macos/build-web.sh          # site for the app (PUBLIC_TB_APP=1: no service worker, no analytics) → macos/build/web
-./macos/swift/build-app.sh    # → macos/build/TinyBench-Swift.app (ad-hoc signed)
-./macos/tauri/build-app.sh    # → macos/build/TinyBench-Tauri.app (needs Rust: rustup)
-./macos/probe.sh              # runs both against /macos-probe/ and prints the API checks
-open macos/build/TinyBench-Swift.app
+./macos/build-web.sh    # site for the app → macos/build/web (+ tools.json for the menu)
+./macos/build-app.sh    # → macos/build/TinyBench.app (ad-hoc signed until TOOL-98)
+./macos/test-app.sh     # Web API probe, 4 tools, a download, opening a PDF (cold and running)
+open macos/build/TinyBench.app
 ```
 
-`/macos-probe/` (`probe/index.html`) checks the Web APIs the tools rely on (secure context,
-WebCrypto, WebAssembly incl. streaming, module workers, IndexedDB, OffscreenCanvas,
-MediaRecorder, media capture, clipboard…) and loads four real tools.
+## Files
+
+| Path | What |
+|---|---|
+| `src-tauri/src/main.rs` | The shell: window, menus, menu bar icon, hotkey, file open, downloads |
+| `src-tauri/src/app.js` | Added to every page: notices, outside links, hand-off of opened files |
+| `src-tauri/Info.plist` | Camera/mic reasons; accepts any file from Finder and the Dock |
+| `src-tauri/icons/` | `app-icon.png` (source of the app icons) and `tray.png` (menu bar) |
+| `probe/index.html` | Test page at `/macos-probe/` used by `test-app.sh` |
+| `scripts/tools-json.mjs` | Tool list for the menu bar menu |
+
+Signing, notarization, the DMG and auto-update are TOOL-98.

@@ -1,5 +1,7 @@
 # TOOL-96 spike: Swift/WKWebView vs Tauri 2
 
+> **Decided (TOOL-104, 2026-12-07): Tauri 2.** The Swift prototype was removed after the decision; this page keeps the comparison.
+
 Both prototypes were built and measured on the Mac build host (Apple Silicon, macOS 27.2.1, Xcode 27.2) on 2026-12-07. Both ship the TinyBench site inside the app: it works offline, with no network calls, no service worker and no analytics (`PUBLIC_TB_APP=1`). Both use the system WebKit, so the tools behave the same in both.
 
 ## Measured
