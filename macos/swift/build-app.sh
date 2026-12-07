@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 swift build -c release --arch arm64 2>&1 | tail -1
 APP=../build/TinyBench-Swift.app
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp .build/arm64-apple-macosx/release/TinyBench "$APP/Contents/MacOS/TinyBench"
+cp "$(swift build -c release --arch arm64 --show-bin-path)/TinyBench" "$APP/Contents/MacOS/TinyBench"
 cp -R ../build/web "$APP/Contents/Resources/web"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
