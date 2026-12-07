@@ -1,0 +1,298 @@
+{
+ "merge-pdf": {
+  "phone": 117,
+  "wide": 728
+ },
+ "split-pdf": {
+  "phone": 117,
+  "wide": 708
+ },
+ "organize-pdf": {
+  "phone": 117,
+  "wide": 708
+ },
+ "compress-pdf": {
+  "phone": 562,
+  "wide": 726
+ },
+ "images-to-pdf": {
+  "phone": 117,
+  "wide": 663
+ },
+ "pdf-to-images": {
+  "phone": 229,
+  "wide": 686
+ },
+ "json-formatter": {
+  "phone": 803,
+  "wide": 686
+ },
+ "json-query": {
+  "phone": 804,
+  "wide": 860
+ },
+ "base64": {
+  "phone": 443,
+  "wide": 663
+ },
+ "url-encoder": {
+  "phone": 621,
+  "wide": 663
+ },
+ "jwt-decoder": {
+  "phone": 685,
+  "wide": 728
+ },
+ "regex-tester": {
+  "phone": 728,
+  "wide": 686
+ },
+ "diff-checker": {
+  "phone": 505,
+  "wide": 663
+ },
+ "uuid-generator": {
+  "phone": 390,
+  "wide": 686
+ },
+ "word-counter": {
+  "phone": 605,
+  "wide": 640
+ },
+ "case-converter": {
+  "phone": 1525,
+  "wide": 891
+ },
+ "color-converter": {
+  "phone": 543,
+  "wide": 640
+ },
+ "contrast-checker": {
+  "phone": 561,
+  "wide": 640
+ },
+ "image-compressor": {
+  "phone": 284,
+  "wide": 663
+ },
+ "image-converter": {
+  "phone": 224,
+  "wide": 663
+ },
+ "qr-code-generator": {
+  "phone": 729,
+  "wide": 663
+ },
+ "password-generator": {
+  "phone": 297,
+  "wide": 728
+ },
+ "certificate-decoder": {
+  "phone": 346,
+  "wide": 880
+ },
+ "ssh-key-generator": {
+  "phone": 146,
+  "wide": 903
+ },
+ "hash-generator": {
+  "phone": 902,
+  "wide": 663
+ },
+ "rotate-pdf": {
+  "phone": 117,
+  "wide": 728
+ },
+ "pdf-page-numbers": {
+  "phone": 117,
+  "wide": 749
+ },
+ "watermark-pdf": {
+  "phone": 117,
+  "wide": 791
+ },
+ "sign-pdf": {
+  "phone": 164,
+  "wide": 923
+ },
+ "redact-pdf": {
+  "phone": 201,
+  "wide": 877
+ },
+ "protect-pdf": {
+  "phone": 117,
+  "wide": 834
+ },
+ "unlock-pdf": {
+  "phone": 117,
+  "wide": 812
+ },
+ "csv-viewer": {
+  "phone": 268,
+  "wide": 880
+ },
+ "api-tester": {
+  "phone": 623,
+  "wide": 926
+ },
+ "ai-chat": {
+  "phone": 871,
+  "wide": 838
+ },
+ "mcp-tester": {
+  "phone": 533,
+  "wide": 838
+ },
+ "timestamp-converter": {
+  "phone": 659,
+  "wide": 708
+ },
+ "yaml-json": {
+  "phone": 880,
+  "wide": 663
+ },
+ "sql-formatter": {
+  "phone": 848,
+  "wide": 686
+ },
+ "cron-explainer": {
+  "phone": 710,
+  "wide": 705
+ },
+ "text-cleaner": {
+  "phone": 1011,
+  "wide": 663
+ },
+ "find-replace": {
+  "phone": 900,
+  "wide": 857
+ },
+ "markdown-editor": {
+  "phone": 1117,
+  "wide": 705
+ },
+ "image-resizer": {
+  "phone": 401,
+  "wide": 663
+ },
+ "image-cropper": {
+  "phone": 117,
+  "wide": 686
+ },
+ "image-color-picker": {
+  "phone": 117,
+  "wide": 794
+ },
+ "remove-image-metadata": {
+  "phone": 193,
+  "wide": 726
+ },
+ "unit-converter": {
+  "phone": 621,
+  "wide": 663
+ },
+ "encrypt-decrypt": {
+  "phone": 425,
+  "wide": 771
+ },
+ "pdf-to-text": {
+  "phone": 117,
+  "wide": 705
+ },
+ "pdf-metadata": {
+  "phone": 117,
+  "wide": 663
+ },
+ "curl-converter": {
+  "phone": 554,
+  "wide": 708
+ },
+ "html-entities": {
+  "phone": 753,
+  "wide": 663
+ },
+ "json-to-typescript": {
+  "phone": 941,
+  "wide": 686
+ },
+ "subnet-calculator": {
+  "phone": 948,
+  "wide": 760
+ },
+ "chmod-calculator": {
+  "phone": 569,
+  "wide": 663
+ },
+ "number-base-converter": {
+  "phone": 754,
+  "wide": 794
+ },
+ "lorem-ipsum": {
+  "phone": 508,
+  "wide": 640
+ },
+ "slug-generator": {
+  "phone": 656,
+  "wide": 663
+ },
+ "favicon-generator": {
+  "phone": 1025,
+  "wide": 731
+ },
+ "svg-optimizer": {
+  "phone": 488,
+  "wide": 860
+ },
+ "gradient-generator": {
+  "phone": 680,
+  "wide": 663
+ },
+ "palette-generator": {
+  "phone": 787,
+  "wide": 743
+ },
+ "box-shadow-generator": {
+  "phone": 984,
+  "wide": 663
+ },
+ "focus-timer": {
+  "phone": 579,
+  "wide": 840
+ },
+ "date-calculator": {
+  "phone": 448,
+  "wide": 686
+ },
+ "time-zone-converter": {
+  "phone": 974,
+  "wide": 876
+ },
+ "invoice-generator": {
+  "phone": 1698,
+  "wide": 1269
+ },
+ "barcode-generator": {
+  "phone": 466,
+  "wide": 663
+ },
+ "totp-generator": {
+  "phone": 893,
+  "wide": 749
+ },
+ "audio-trimmer": {
+  "phone": 117,
+  "wide": 752
+ },
+ "voice-recorder": {
+  "phone": 184,
+  "wide": 749
+ },
+ "screen-recorder": {
+  "phone": 221,
+  "wide": 752
+ },
+ "video-to-gif": {
+  "phone": 117,
+  "wide": 771
+ }
+}

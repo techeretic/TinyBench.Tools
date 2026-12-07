@@ -125,3 +125,9 @@ test('service worker activates and caches the site', async ({ page }) => {
   expect(await page.evaluate(async () => !!(await navigator.serviceWorker.ready).active)).toBe(true);
   expect(await page.evaluate(async () => (await caches.keys()).some((k) => k.startsWith('tb-')))).toBe(true);
 });
+
+test('every tool has a measured height, so its page does not jump while loading (TOOL-95)', async () => {
+  const { default: heights } = await import('../src/data/tool-heights.json', { with: { type: 'json' } });
+  const { tools } = await import('@pshetye/tools/registry');
+  for (const t of tools) expect(heights[t.slug as keyof typeof heights], t.slug).toEqual({ phone: expect.any(Number), wide: expect.any(Number) });
+});

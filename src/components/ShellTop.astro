@@ -11,7 +11,7 @@ const { crumbs, fav } = Astro.props;
     {crumbs.map((c) => (<><span aria-hidden="true">/</span>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>))}
   </nav>
   <div class="tb-header-actions">
-    {fav && <FavButton client:only="react" slug={fav} />}
+    {fav && <FavButton client:load slug={fav} />}
     <SchemeButton />
   </div>
 </div>

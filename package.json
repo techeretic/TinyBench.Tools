@@ -20,7 +20,8 @@
     "build:ds": "vite build --config design-system/preview/vite.config.ts",
     "preview:ds": "vite preview --config design-system/preview/vite.config.ts",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "measure": "node --experimental-strip-types scripts/measure-tools.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -35,6 +36,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",

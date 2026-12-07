@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import ShellTop from '../../components/ShellTop.astro';
 import ToolHost from '../../components/ToolHost';
+import heights from '../../data/tool-heights.json';
 import SidePanel from '../../../design-system/components/SidePanel';
 import ToolBand from '../../../design-system/components/ToolBand';
 import { tools, toolsIn, categoryById, type ToolMeta } from '@pshetye/tools/registry';
@@ -21,6 +22,9 @@ const jsonLd = {
     ...(tool.faq?.length ? [{ '@type': 'FAQPage', mainEntity: tool.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
   ],
 };
+// Space the tool takes once loaded (npm run measure), kept free while its code loads.
+const h = (heights as Record<string, { phone: number; wide: number }>)[tool.slug];
+const reserve = h ? `--tool-h-phone: ${h.phone}px; --tool-h-wide: ${h.wide}px` : undefined;
 ---
 <Base title={`${tool.name}: free, private, no upload · TinyBench.Tools`} description={tool.description} cat={tool.category} ogCard={tool.slug} jsonLd={jsonLd}>
   <div class="tb-shell">
@@ -30,7 +34,7 @@ const jsonLd = {
       <main id="content">
         <ToolBand tool={tool} categoryHref={categoryHref(cat.id)} />
         <div class="tb-container tb-tool-grid">
-          <div class="tool-root">
+          <div class="tool-root" style={reserve}>
             <ToolHost client:only="react" slug={tool.slug}>
               <div class="tool-loading" slot="fallback">Loading tool…</div>
             </ToolHost>

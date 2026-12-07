@@ -4,6 +4,9 @@ import '../styles/site.css';
 import CommandPalette from '../../design-system/components/CommandPalette';
 import { ogImageUrl } from '../lib/og';
 import type { CategoryId } from '@pshetye/tools/registry';
+// Preload the two Latin fonts every page shows above the fold, so text doesn't reflow when they arrive.
+import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -28,6 +31,8 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
