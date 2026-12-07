@@ -60,8 +60,16 @@
       window.tbReport(JSON.stringify({ openedFiles: files.map((f) => `${f.name} ${f.size}B ${f.type}`), hit: document.querySelector('.tb-drop-hit')?.innerText.slice(0, 300) ?? null }));
     }
   }
-  if (location.pathname === '/' && new URLSearchParams(location.search).has('opened')) {
-    history.replaceState(null, '', '/');
-    addEventListener('DOMContentLoaded', () => { takeOpened(); });
-  }
+  // Called by the app when files arrive, and on every page load (a file can arrive before the page is ready).
+  let taking = false;
+  window.__tbCheckOpened = async () => {
+    if (taking) return;
+    const list = await invoke('opened_files');
+    if (!list.length) return;
+    if (location.pathname !== '/') { location.href = '/'; return; }
+    taking = true;
+    try { await takeOpened(); } finally { taking = false; }
+  };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => window.__tbCheckOpened());
+  else window.__tbCheckOpened();
 })();

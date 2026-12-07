@@ -82,7 +82,8 @@ fn queue_files(app: &AppHandle, paths: Vec<PathBuf>) {
   eprintln!("TinyBench: opened {:?}", files);
   if files.is_empty() { return; }
   *app.state::<Opened>().0.lock().unwrap() = files;
-  go(app, "/?opened=1");
+  // The page picks them up now, or when it finishes loading.
+  run(app, "window.__tbCheckOpened?.();");
 }
 
 #[tauri::command]
