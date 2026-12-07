@@ -17,4 +17,13 @@ cp ../../tests/fixtures/alpha.pdf "$PWD/alpha.pdf"
 open -n -a "$APP" --stderr "$PWD/open.log" --env TB_PROBE="$out" --env TB_PROBE_START=/ "$PWD/alpha.pdf"
 for _ in $(seq 1 60); do [ -s "$out" ] && break; sleep 1; done
 echo "== open file"; cat "$out" 2>/dev/null || { echo "(no report)"; cat "$PWD/open.log"; }; echo
+pkill -f "$EXE" 2>/dev/null; sleep 1
+
+# Already running, on another page: the file still lands on the home page.
+out="$PWD/probe-open-warm.json"; rm -f "$out"
+open -n -a "$APP" --stderr "$PWD/open-warm.log" --env TB_PROBE="$out" --env TB_PROBE_START=/privacy/
+sleep 4; open -a "$APP" "$PWD/alpha.pdf"
+for _ in $(seq 1 60); do [ -s "$out" ] && break; sleep 1; done
+echo "== open file (running)"; cat "$out" 2>/dev/null || { echo "(no report)"; cat "$PWD/open-warm.log"; }; echo
+grep -h "could not register" "$PWD"/open*.log 2>/dev/null
 pkill -f "$EXE" 2>/dev/null; true
