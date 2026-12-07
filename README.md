@@ -1,23 +1,61 @@
-# @pshetye/tools
+<p align="center">
+  <img src="docs/banner.svg" alt="@pshetye/tools: 74 private tools that run in your browser" width="100%">
+</p>
 
-74 privacy-first browser tools as React components: PDF, images, media, developer, text, design, security, utilities and AI. Every tool runs on the user's device. Files are never uploaded, and the only tools that use the network are the ones whose job is to send a request the user writes (API Tester, MCP Server Tester, AI Chat).
+<p align="center">
+  <a href="https://www.npmjs.com/package/@pshetye/tools"><img src="https://img.shields.io/npm/v/@pshetye/tools?style=flat-square&color=4f46e5&label=npm" alt="npm version"></a>
+  <img src="https://img.shields.io/badge/tools-74-db2777?style=flat-square" alt="74 tools">
+  <img src="https://img.shields.io/badge/uploads-zero-047857?style=flat-square" alt="Zero uploads">
+  <img src="https://img.shields.io/badge/works-offline-0e7490?style=flat-square" alt="Works offline">
+  <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square" alt="React 19">
+  <img src="https://img.shields.io/badge/Vite-ready-b45309?style=flat-square" alt="Vite ready">
+</p>
 
-This package powers [prathamesh.tools](https://prathamesh.tools) and TinyBench.Tools.
+<p align="center">
+  <b>A small workbench of everyday tools: PDF, images, media, developer, text, design, security and AI.</b><br>
+  Every tool is a lazy-loaded React component that does its work <i>on the user's device</i>.
+</p>
 
-## Requirements
+---
 
-The package ships **TypeScript source**, not a bundle, so the tools keep their Vite features: worker imports, `?url` assets and one lazy chunk per tool. You need:
+> [!TIP]
+> ### 🛠️ TinyBench.Tools is coming soon
+> A brand-new home for every tool in this package, with a fresh design, built on this library.
+> Until it launches, you can use them all at **[prathamesh.tools](https://prathamesh.tools)**.
 
-- **Vite** (Astro works too) and **React 19**
-- Node 22+
+## ✨ Why it's different
 
-## Install
+| | |
+| --- | --- |
+| 🔒 **Private by design** | Files never leave the browser. There's no server to upload to. |
+| ✈️ **Offline-friendly** | No CDN scripts: pdf.js, the qpdf engine and fonts ship with the package. |
+| ⚡ **Lazy by default** | Each tool is its own chunk, so a page loads only the tool it shows. |
+| 🎨 **Themeable** | Every component reads design tokens. Swap one CSS file and every tool follows. |
+| 🧩 **Drop-in** | `<Tool slug="merge-pdf" />` plus a registry with names, icons, how-tos and FAQs for building pages. |
+
+## 🧰 What's in the box
+
+| | Category | Tools |
+| --- | --- | --- |
+| 📄 | **PDF** (15) | Merge · Split · Organize Pages · Compress · Images to PDF · PDF to Images · Rotate · Page Numbers · Watermark · Sign & Fill · Redact · Protect · Unlock · PDF to Text · Metadata Editor |
+| 💻 | **Developer** (20) | JSON Formatter · JSON Query · Base64 · URL Encode · JWT Decoder · Regex Tester · Diff Checker · UUID Generator · CSV Viewer & Converter · API Tester · Timestamp Converter · YAML ⇄ JSON · SQL Formatter · Cron Explainer · cURL Converter · HTML Entities · JSON to TypeScript · Subnet Calculator · chmod Calculator · Number Base Converter |
+| ✍️ | **Text** (7) | Word Counter · Case Converter · Text Cleaner · Find and Replace · Markdown Editor · Lorem Ipsum · Slug Generator |
+| 🎨 | **Design** (6) | Color Converter · Contrast Checker · SVG Optimizer · Gradient Generator · Palette Generator · Box Shadow Generator |
+| 🖼️ | **Images** (7) | Compressor · Converter · Resizer · Crop & Rotate · Color Picker · EXIF Viewer & Remover · Favicon Generator |
+| 🧮 | **Utilities** (7) | QR Code · Unit Converter · Focus Timer · Date Calculator · Time Zone Converter · Invoice Generator · Barcode Generator |
+| 🛡️ | **Security** (6) | Password Generator · Certificate Decoder · SSH Key Generator · Hash Generator · Encrypt / Decrypt · TOTP / 2FA Codes |
+| 🎬 | **Media** (4) | Audio Trimmer · Voice Recorder · Screen Recorder · Video to GIF |
+| 🤖 | **AI** (2) | AI Chat · MCP Server Tester |
+
+> Only three tools touch the network, and only because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen.
+
+## 🚀 Quick start
 
 ```sh
 npm install @pshetye/tools
 ```
 
-Vite config (in Astro, put this under `vite:`):
+**1. Tell Vite to compile the package.** It ships TypeScript source, so its workers, `?url` assets and per-tool chunks keep working. In Astro, put this under `vite:`.
 
 ```ts
 export default defineConfig({
@@ -27,7 +65,7 @@ export default defineConfig({
 });
 ```
 
-Runtime files (pdf.js data, the qpdf WASM engine and Noto font chunks for non-Latin text in PDFs) are copied into your public folder by a CLI. Run it before dev and build:
+**2. Copy the runtime files** (pdf.js data, the qpdf WASM engine, Noto font chunks) into your public folder:
 
 ```jsonc
 // package.json
@@ -39,75 +77,78 @@ Runtime files (pdf.js data, the qpdf WASM engine and Noto font chunks for non-La
 
 Add `public/vendor/` and `public/qpdf-worker.js` to `.gitignore`.
 
-## Use
+**3. Render a tool:**
 
 ```tsx
 import '@pshetye/tools/styles/index.css';
-import { configureTools, Tool, tools, categories } from '@pshetye/tools';
+import { configureTools, Tool } from '@pshetye/tools';
 
 configureTools({
   siteName: 'TinyBench',
   origin: 'https://tinybench.tools',
-  assetBase: '/',                            // where tools-assets output is served
+  assetBase: '/',                     // where tools-assets output is served
   href: (t) => ('tool' in t ? `/tools/${t.tool}/` : `/${t.page}/`),
 });
 
-<Tool slug="merge-pdf" />                    // loads only that tool's code
+export const Page = () => <Tool slug="merge-pdf" />;
 ```
 
-Render tools on the client only (in Astro, `client:only="react"`).
+Render tools on the client only (in Astro, `client:only="react"`). Requires **React 19**, **Vite** (or Astro) and **Node 22+**.
 
-The `tools` registry carries everything a site needs to build pages: name, icon, category, summary, description, keywords, how-to steps and FAQ.
+## 📦 Entry points
 
-### Entry points
-
-| Import | What |
+| Import | What you get |
 | --- | --- |
-| `@pshetye/tools` | `configureTools`, `Tool`, `loaders`, registry (`tools`, `categories`, `toolBySlug`, `toolsIn`, …) |
-| `@pshetye/tools/ds` | Design-system components (Button, Field, Panel, Dropzone, …) for site UI that should match the tools |
+| `@pshetye/tools` | `configureTools`, `Tool`, `loaders`, and the registry (`tools`, `categories`, `toolBySlug`, `toolsIn`, …) |
+| `@pshetye/tools/registry` | Just the data: plain JS, so build scripts in Node can read it too |
+| `@pshetye/tools/ds` | Design-system components (Button, Field, Panel, Dropzone, …) so your site UI matches the tools |
 | `@pshetye/tools/components/<Name>` | Icon, ui, JsonView, KVTable, NetworkNote, SchemaForm, ChatMarkdown, SortableList |
 | `@pshetye/tools/lib/<name>` | Tool logic (pdf, image, color, icons, …) |
 | `@pshetye/tools/styles/*.css` | `index.css` = `tokens.css` + `base.css` + `components.css` + `utilities.css` |
 
-## Theming
+## 🎨 Theming
 
-Every component reads design tokens (CSS custom properties) only, never fixed colors. To restyle every tool, load your own tokens after the package CSS, or instead of `tokens.css`:
+Components never hard-code a color: they read tokens (`--color-*`, `--space-*`, `--radius-*`, `--font-*`, …). Bring your own look by loading your tokens instead of the defaults:
 
 ```css
 @import '@pshetye/tools/styles/base.css';
 @import '@pshetye/tools/styles/components.css';
 @import '@pshetye/tools/styles/utilities.css';
-@import './my-tokens.css';   /* --color-*, --space-*, --radius-*, --font-*, … */
+@import './my-tokens.css';
 ```
 
-`tokens.css` defines the default themes as `[data-theme='light' | 'dark' | 'paper' | 'midnight' | 'contrast']` blocks on `<html>`.
+The default `tokens.css` comes with five themes, set on `<html data-theme="…">`: **light**, **dark**, **paper**, **midnight** and **contrast**.
 
-## Development
+## 🧑‍💻 Development
 
 ```sh
 npm install
-npm run dev          # playground at http://localhost:4322: every tool at /tools/<slug>/
+npm run dev                 # playground at http://localhost:4322: every tool at /tools/<slug>/
 npm run typecheck
-npm run check:ds     # design-system lint
-npm run build && npm test   # Playwright against the built playground
+npm run check:ds            # design-system lint: no hard-coded colors or fixed inline styles
+npm run build && npm test   # Playwright against the built playground (~210 tests)
 ```
 
-Add `?theme=dark` (or any theme id) to a playground URL to check a theme.
+Add `?theme=dark` (or any theme id) to a playground URL to try a theme.
 
-### Adding a tool
+### ➕ Adding a tool
 
-1. Create `src/tools/impl/<slug>.tsx` with a default-exported React component. Use DS components from `src/components/ds`; no fixed-value inline styles (`check:ds` fails on them).
-2. Add its entry to `src/tools/registry.ts`.
-3. Add a Playwright test in `tests/`.
-4. Release (below), then bump the version in the sites.
+1. Create `src/tools/impl/<slug>.tsx` with a default-exported React component built from `src/components/ds`.
+2. Add its entry to `src/tools/registry.js`: name, icon, category, summary, description, keywords, how-to and FAQ.
+3. Add a Playwright test in `tests/`. The smoke test already checks that it renders and fits a phone screen.
+4. Release, then bump the version in each site.
 
-### Releasing
-
-Bump `version` in package.json, commit, then push a matching tag:
+### 🚢 Releasing
 
 ```sh
-npm version minor          # or patch/major: commits and tags vX.Y.Z
+npm version minor           # or patch / major: commits and tags vX.Y.Z
 git push --follow-tags
 ```
 
-`.github/workflows/release.yml` tests and publishes the tag to npm through trusted publishing.
+The tag runs [`release.yml`](.github/workflows/release.yml), which tests and publishes to npm through trusted publishing (no tokens stored anywhere).
+
+---
+
+<p align="center">
+  Made with ☕ by <a href="https://prathamesh.dev">Prathamesh Shetye</a> · Powers <a href="https://prathamesh.tools">prathamesh.tools</a> · <b>TinyBench.Tools: coming soon</b>
+</p>

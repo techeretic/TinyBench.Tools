@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="@pshetye/tools: 74 private tools that run in your browser">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.55" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.15" r="0.6">
+      <stop offset="0" stop-color="#f472b6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.1" cy="1" r="0.55">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#glow)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#glow2)"/>
+
+  <!-- a little workbench of tiles -->
+  <g transform="translate(905 92)">
+    <rect x="0" y="0" width="92" height="92" rx="20" fill="#f87171"/>
+    <rect x="108" y="0" width="92" height="92" rx="20" fill="#818cf8"/>
+    <rect x="216" y="0" width="92" height="92" rx="20" fill="#22d3ee"/>
+    <rect x="0" y="108" width="92" height="92" rx="20" fill="#f472b6"/>
+    <rect x="108" y="108" width="92" height="92" rx="20" fill="#34d399"/>
+    <rect x="216" y="108" width="92" height="92" rx="20" fill="#fbbf24"/>
+    <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 26h22l14 14v28H30z M52 26v14h14"/>
+      <path d="M140 34l-14 12 14 12 M168 34l14 12-14 12"/>
+      <path d="M240 30h44 M240 46h44 M240 62h28"/>
+      <circle cx="46" cy="154" r="20"/>
+      <path d="M128 176l20-26 14 16 10-10 16 20z"/>
+      <rect x="242" y="136" width="40" height="40" rx="8"/>
+    </g>
+  </g>
+
+  <text x="72" y="150" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff" letter-spacing="-1.5">@pshetye/tools</text>
+  <text x="74" y="205" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="500" fill="#c7d2fe">74 private tools that run in your browser.</text>
+  <text x="74" y="245" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="500" fill="#c7d2fe">No uploads. No accounts. Works offline.</text>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700">
+    <rect x="72" y="292" width="74" height="38" rx="19" fill="#f87171"/><text x="109" y="317" text-anchor="middle" fill="#1e1b4b">PDF</text>
+    <rect x="156" y="292" width="122" height="38" rx="19" fill="#818cf8"/><text x="217" y="317" text-anchor="middle" fill="#1e1b4b">Developer</text>
+    <rect x="288" y="292" width="76" height="38" rx="19" fill="#22d3ee"/><text x="326" y="317" text-anchor="middle" fill="#1e1b4b">Text</text>
+    <rect x="374" y="292" width="94" height="38" rx="19" fill="#f472b6"/><text x="421" y="317" text-anchor="middle" fill="#1e1b4b">Design</text>
+    <rect x="478" y="292" width="98" height="38" rx="19" fill="#34d399"/><text x="527" y="317" text-anchor="middle" fill="#1e1b4b">Images</text>
+    <rect x="586" y="292" width="102" height="38" rx="19" fill="#fbbf24"/><text x="637" y="317" text-anchor="middle" fill="#1e1b4b">Utilities</text>
+    <rect x="698" y="292" width="104" height="38" rx="19" fill="#a78bfa"/><text x="750" y="317" text-anchor="middle" fill="#1e1b4b">Security</text>
+    <rect x="812" y="292" width="88" height="38" rx="19" fill="#a3e635"/><text x="856" y="317" text-anchor="middle" fill="#1e1b4b">Media</text>
+    <rect x="910" y="292" width="56" height="38" rx="19" fill="#cbd5e1"/><text x="938" y="317" text-anchor="middle" fill="#1e1b4b">AI</text>
+  </g>
+</svg>
