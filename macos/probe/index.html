@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- TOOL-96 spike: checks the Web APIs the tools need inside a native shell, then reports the
+     results to the shell (window.tbReport, set by each prototype) and shows them. -->
+<html lang="en"><head><meta charset="utf-8"><title>TinyBench app probe</title>
+<style>body{font:14px system-ui;margin:2rem}td{padding:2px 12px 2px 0}.ok{color:green}.no{color:#c00}</style></head>
+<body><h1>App probe</h1><table id="t"></table>
+<script type="module">
+const results = {};
+const row = (k, ok, info = '') => { results[k] = { ok, info: String(info).slice(0, 200) }; document.getElementById('t').insertAdjacentHTML('beforeend', `<tr><td>${k}</td><td class="${ok ? 'ok' : 'no'}">${ok ? 'yes' : 'no'}</td><td>${String(info).slice(0, 120)}</td></tr>`); };
+const time = (p, ms = 8000) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('timeout')), ms))]);
+async function check(k, fn) { try { const v = await time(fn()); row(k, v !== false, v === true || v === false ? '' : v); } catch (e) { row(k, false, e?.message ?? e); } }
+
+await check('origin', async () => location.origin);
+await check('isSecureContext', async () => window.isSecureContext);
+await check('crypto.subtle (SHA-256)', async () => { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('abc')); return [...new Uint8Array(h)].slice(0, 4).map((b) => b.toString(16).padStart(2, '0')).join('') === 'ba7816bf'; });
+await check('crypto.randomUUID', async () => typeof crypto.randomUUID === 'function' && crypto.randomUUID().length === 36);
+await check('WebAssembly', async () => { const m = await WebAssembly.instantiate(new Uint8Array([0,97,115,109,1,0,0,0,1,7,1,96,2,127,127,1,127,3,2,1,0,7,7,1,3,97,100,100,0,0,10,9,1,7,0,32,0,32,1,106,11])); return m.instance.exports.add(2, 3) === 5; });
+await check('Worker (module, blob)', async () => { const w = new Worker(URL.createObjectURL(new Blob(['onmessage=(e)=>postMessage(e.data*2)'], { type: 'text/javascript' })), { type: 'module' }); return await new Promise((r) => { w.onmessage = (e) => r(e.data === 42); w.onerror = (e) => r(e.message || 'error'); w.postMessage(21); }); });
+await check('fetch same-origin asset (qpdf.wasm)', async () => { const r = await fetch('/vendor/qpdf/qpdf.wasm'); const b = await r.arrayBuffer(); return r.ok && b.byteLength > 100000 ? `${b.byteLength} bytes` : false; });
+await check('WebAssembly.instantiateStreaming', async () => { const r = await WebAssembly.compileStreaming(fetch('/vendor/qpdf/qpdf.wasm')); return !!r; });
+await check('IndexedDB', async () => await new Promise((res, rej) => { const q = indexedDB.open('probe', 1); q.onupgradeneeded = () => q.result.createObjectStore('s'); q.onerror = () => rej(q.error); q.onsuccess = () => { const tx = q.result.transaction('s', 'readwrite'); tx.objectStore('s').put(new File(['x'], 'x.txt'), 'k'); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); }; }));
+await check('localStorage', async () => { localStorage.setItem('probe', '1'); return localStorage.getItem('probe') === '1'; });
+await check('OffscreenCanvas + convertToBlob', async () => { const c = new OffscreenCanvas(4, 4); c.getContext('2d').fillRect(0, 0, 4, 4); const b = await c.convertToBlob({ type: 'image/webp' }); return `${b.type} ${b.size}B`; });
+await check('createImageBitmap', async () => !!(await createImageBitmap(new ImageData(2, 2))));
+await check('CompressionStream', async () => typeof CompressionStream === 'function');
+await check('MediaRecorder', async () => typeof MediaRecorder === 'function' ? (MediaRecorder.isTypeSupported('video/mp4') ? 'mp4' : '') + (MediaRecorder.isTypeSupported('video/webm') ? ' webm' : '') || true : false);
+await check('getUserMedia (exists)', async () => !!navigator.mediaDevices?.getUserMedia);
+await check('getDisplayMedia (exists)', async () => !!navigator.mediaDevices?.getDisplayMedia);
+await check('AudioContext.decodeAudioData', async () => typeof AudioContext === 'function');
+await check('navigator.clipboard.writeText (no gesture)', async () => { await navigator.clipboard.writeText('probe'); return true; });
+await check('showSaveFilePicker (File System Access)', async () => typeof window.showSaveFilePicker === 'function');
+await check('serviceWorker (exists)', async () => 'serviceWorker' in navigator);
+await check('Intl.DateTimeFormat timeZone list', async () => typeof Intl.supportedValuesOf === 'function' ? `${Intl.supportedValuesOf('timeZone').length} zones` : false);
+
+// Real tools render inside the app (same document flow as the site).
+async function tool(slug, test) {
+  await check(`tool: ${slug}`, () => new Promise((res) => {
+    const f = document.createElement('iframe'); f.style.cssText = 'width:900px;height:600px;position:absolute;left:-9999px';
+    f.src = `/tools/${slug}/`; document.body.append(f);
+    const t0 = Date.now();
+    const poll = setInterval(() => { try {
+      const d = f.contentDocument; const r = d?.querySelector('.tool-root');
+      const ok = r && !d.querySelector('.tool-loading') && test(d);
+      if (ok) { clearInterval(poll); res(`${Date.now() - t0} ms`); } else if (Date.now() - t0 > 7000) { clearInterval(poll); res(false); }
+    } catch (e) { clearInterval(poll); res(e.message); } }, 100);
+  }));
+}
+await tool('json-formatter', (d) => d.querySelectorAll('textarea').length >= 1);
+await tool('hash-generator', (d) => /[0-9a-f]{64}/.test(d.querySelector('.tool-root').innerText));
+await tool('merge-pdf', (d) => !!d.querySelector('.dropzone'));
+await tool('qr-code-generator', (d) => !!d.querySelector('.tool-root canvas, .tool-root svg, .tool-root img'));
+
+// Download through the shell (the app saves it to its download folder).
+await check('download (a[download] blob)', async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['probe'], { type: 'text/plain' })); a.download = 'tb-probe-download.txt'; document.body.append(a); a.click(); await new Promise((r) => setTimeout(r, 2500)); return !!document.querySelector('[role=status]') ? document.querySelector('[role=status]').textContent : 'no notice'; });
+
+window.tbReport?.(JSON.stringify(results));
+document.title = 'probe done';
+</script></body></html>

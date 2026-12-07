@@ -9,3 +9,8 @@ playwright-report/
 # Runtime files copied by tools-assets (@pshetye/tools)
 public/vendor/
 public/qpdf-worker.js
+
+# macOS app (macos/)
+macos/build/
+macos/src-tauri/target/
+macos/src-tauri/gen/
