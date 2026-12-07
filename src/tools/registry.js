@@ -1,38 +1,17 @@
 // Every tool in the library. To add a tool: add an entry here and create
 // src/tools/impl/<slug>.tsx exporting a default React component. Sites generate their
 // pages, search, categories and sitemap from this list.
+//
+// Plain JS (type-checked through JSDoc, types in types.ts) so Node can import it straight
+// from node_modules: sites read it in build scripts and tests.
 
-import type { IconName } from '../lib/icons';
+/** @typedef {import('./types').Category} Category */
+/** @typedef {import('./types').CategoryId} CategoryId */
+/** @typedef {import('./types').Faq} Faq */
+/** @typedef {import('./types').ToolMeta} ToolMeta */
 
-export type CategoryId = 'pdf' | 'developer' | 'text' | 'design' | 'images' | 'utilities' | 'security' | 'media' | 'ai';
-
-export interface Category {
-  id: CategoryId;
-  name: string;
-  blurb: string;
-  icon: IconName;
-}
-
-export interface Faq {
-  q: string;
-  a: string;
-}
-
-export interface ToolMeta {
-  slug: string;
-  name: string;
-  icon: IconName;
-  category: CategoryId;
-  /** One line, shown on cards and in search. */
-  summary: string;
-  /** Longer description for the tool page and meta description. */
-  description: string;
-  keywords: string[];
-  howTo: string[];
-  faq?: Faq[];
-}
-
-export const categories: Category[] = [
+/** @type {Category[]} */
+export const categories = [
   { id: 'pdf', name: 'PDF', icon: 'pdf', blurb: 'Merge, split, rotate, number, compress, and convert PDFs privately.' },
   { id: 'developer', name: 'Developer', icon: 'developer', blurb: 'Formatters, converters, and decoders for everyday dev work.' },
   { id: 'text', name: 'Text', icon: 'text', blurb: 'Count, clean, and transform text.' },
@@ -44,19 +23,23 @@ export const categories: Category[] = [
   { id: 'ai', name: 'AI', icon: 'ai', blurb: 'Chat with any model and test AI servers, straight from your browser with your own key.' },
 ];
 
-const scriptsFaq: Faq = { q: 'Can I use Hindi, Chinese, Arabic or other languages?', a: 'Yes. Plain English text uses the standard PDF font. Other scripts (Devanagari and other Indian scripts, Chinese, Japanese, Korean, Arabic, Hebrew, Thai, Cyrillic, Greek and more) use Noto Sans, and only the parts of the font your text needs are downloaded the first time. Emoji are not supported.' };
-const privacyFaq: Faq = {
+/** @type {Faq} */
+const scriptsFaq = { q: 'Can I use Hindi, Chinese, Arabic or other languages?', a: 'Yes. Plain English text uses the standard PDF font. Other scripts (Devanagari and other Indian scripts, Chinese, Japanese, Korean, Arabic, Hebrew, Thai, Cyrillic, Greek and more) use Noto Sans, and only the parts of the font your text needs are downloaded the first time. Emoji are not supported.' };
+/** @type {Faq} */
+const privacyFaq = {
   q: 'Is my data uploaded anywhere?',
   a: 'No. This tool runs entirely in your browser. Nothing you enter or open is sent to a server.',
 };
 
 /** Tools that send requests the user directs (TOOL-56/57/58). */
-const networkFaq: Faq = {
+/** @type {Faq} */
+const networkFaq = {
   q: 'Does this tool send my data anywhere?',
   a: 'Only where you point it. Requests go straight from your browser to the address you enter. There is no proxy, nothing is logged, and nothing is sent anywhere else or in the background. This is the one kind of tool on this site that uses the network, because that is its job.',
 };
 
-export const tools: ToolMeta[] = [
+/** @type {ToolMeta[]} */
+export const tools = [
   {
     slug: 'merge-pdf',
     name: 'Merge PDF',
@@ -983,7 +966,8 @@ export const tools: ToolMeta[] = [
 
 export const toolBySlug = new Map(tools.map((t) => [t.slug, t]));
 export const categoryById = new Map(categories.map((c) => [c.id, c]));
-export const toolsIn = (id: CategoryId) => tools.filter((t) => t.category === id);
+/** @param {CategoryId} id */
+export const toolsIn = (id) => tools.filter((t) => t.category === id);
 
 /** Categories with at least one tool. */
 export const liveCategories = categories.filter((c) => tools.some((t) => t.category === c.id));

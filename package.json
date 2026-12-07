@@ -11,7 +11,7 @@
     ".": "./src/index.ts",
     "./ds": "./src/components/ds/index.tsx",
     "./config": "./src/config.ts",
-    "./registry": "./src/tools/registry.ts",
+    "./registry": { "types": "./src/tools/registry.d.ts", "default": "./src/tools/registry.js" },
     "./loaders": "./src/tools/loaders.ts",
     "./Tool": "./src/tools/Tool.tsx",
     "./components/*": "./src/components/*.tsx",

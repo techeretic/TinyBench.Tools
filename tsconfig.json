@@ -16,12 +16,19 @@
       "node"
     ],
     "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "allowJs": true,
+    "checkJs": true
   },
   "include": [
     "src",
     "playground",
     "tests",
     "playwright.config.ts"
+  ],
+  "exclude": [
+    "playground/dist",
+    "playground/public",
+    "node_modules"
   ]
 }
