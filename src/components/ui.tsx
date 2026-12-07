@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { confettiFrom, countTo } from '../lib/celebrate';
 import Icon from './Icon';
+import { useToolSlug } from '../lib/tool-context';
+import { takeHandOff } from '../lib/handoff';
 
 export function CopyButton({ text, label = 'Copy', className = 'btn' }: { text: string; label?: string; className?: string }) {
   const [done, setDone] = useState(0); // non-zero = copied; changes each copy to replay the animation
@@ -48,6 +50,16 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
 
 export function Dropzone({ accept, multiple = true, onFiles, children }: { accept?: string; multiple?: boolean; onFiles: (files: File[]) => void; children?: ReactNode }) {
   const input = useRef<HTMLInputElement>(null);
+  // Files handed over from another page (e.g. a site's "drop a file" router) open here, once.
+  const slug = useToolSlug();
+  const got = useRef(onFiles);
+  got.current = onFiles;
+  useEffect(() => {
+    if (!slug) return;
+    let live = true;
+    takeHandOff(slug).then((files) => { if (live && files) got.current(multiple ? files : files.slice(0, 1)); });
+    return () => { live = false; };
+  }, [slug, multiple]);
   const depth = useRef(0); // dragenter/leave fire for children too; count to avoid flicker
   const [over, setOver] = useState(false);
   const isPdf = accept?.includes('pdf');

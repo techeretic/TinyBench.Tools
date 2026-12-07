@@ -3,12 +3,14 @@ import Icon from '../../components/Icon';
 import { CopyButton, downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
 import { decrypt, encrypt, fromB64, kindOf, packFile, toB64, unpackFile } from '../../lib/crypt';
 import { Button, Checkbox, Panel, Row, Stack } from '../../components/ds';
+import { useHandOffPending } from '../../lib/tool-context';
 
 type Src = 'text' | 'file';
 type Dir = 'enc' | 'dec';
 
 export default function EncryptDecrypt() {
   const [src, setSrc] = useState<Src>('text');
+  useHandOffPending(() => setSrc('file')); // a file handed over from another page: encrypt the file
   const [dir, setDir] = useState<Dir>('enc');
   const [text, setText] = useState('');
   const [file, setFile] = useState<File | null>(null);

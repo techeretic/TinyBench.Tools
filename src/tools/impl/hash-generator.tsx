@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CopyButton, Dropzone, formatBytes, Segmented } from '../../components/ui';
 import { Checkbox, Fixed, Panel, Row, Stack } from '../../components/ds';
+import { useHandOffPending } from '../../lib/tool-context';
 
 const ALGOS = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'] as const;
 const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -8,6 +9,7 @@ const b64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf
 
 export default function HashGenerator() {
   const [src, setSrc] = useState<'text' | 'file'>('text');
+  useHandOffPending(() => setSrc('file')); // a file handed over from another page: hash the file
   const [text, setText] = useState('hello world');
   const [file, setFile] = useState<File | null>(null);
   const [key, setKey] = useState('');
