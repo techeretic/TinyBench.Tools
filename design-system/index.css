@@ -1,0 +1,8 @@
+/* TinyBench design system: everything a page needs, in cascade order. */
+@import './fonts.css';
+@import '@pshetye/tools/styles/tokens.css';
+@import './tokens.css';
+@import '@pshetye/tools/styles/base.css';
+@import '@pshetye/tools/styles/components.css';
+@import '@pshetye/tools/styles/utilities.css';
+@import './components.css';

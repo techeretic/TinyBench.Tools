@@ -1,0 +1,5 @@
+node_modules/
+dist/
+design-system/preview/public/
+test-results/
+playwright-report/
