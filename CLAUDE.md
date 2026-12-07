@@ -1,6 +1,6 @@
 # @pshetye/tools: working notes
 
-The tools library behind prathamesh.tools and TinyBench.Tools. Planning lives in Jira, space TOOL (epic TOOL-74). Decisions: TOOL-77 (npm package from a private repo), TOOL-79 (ship TS source, token theming, configureTools, games stay in the site), TOOL-80 (releases: tag verified in CI, the user publishes).
+The tools library behind prathamesh.tools and TinyBench.Tools. Planning lives in Jira, space TOOL (epic TOOL-74). Decisions: TOOL-77 (npm package; repo made public 2026-12-07), TOOL-79 (ship TS source, token theming, configureTools, games stay in the site), TOOL-80 (releases: tag verified in CI, the user publishes).
 
 ## Rules
 
