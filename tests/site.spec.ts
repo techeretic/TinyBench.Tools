@@ -131,3 +131,8 @@ test('every tool has a measured height, so its page does not jump while loading 
   const { tools } = await import('@pshetye/tools/registry');
   for (const t of tools) expect(heights[t.slug as keyof typeof heights], t.slug).toEqual({ phone: expect.any(Number), wide: expect.any(Number) });
 });
+
+test('footer credit: "Made by Prathamesh Shetye" links to the blog (TOOL-102)', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.locator('footer a', { hasText: 'Made by Prathamesh Shetye' })).toHaveAttribute('href', 'https://prathamesh.dev');
+});
