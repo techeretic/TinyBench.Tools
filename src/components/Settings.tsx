@@ -6,6 +6,7 @@ import {
   toolKeys, bytesOf, removeKeys, siteKeys, exportData, importData, onPersonalChange,
 } from '../../design-system/components/personal';
 import { toolHref } from '../../design-system/components/links';
+import { clearKeptFiles } from '@pshetye/tools/lib/handoff';
 
 type SchemeChoice = 'light' | 'dark' | 'system';
 interface Offline { have: number; total: number; bytes: number }
@@ -76,6 +77,7 @@ export default function Settings() {
 
   const eraseAll = async () => {
     removeKeys(siteKeys());
+    await clearKeptFiles(); // a file dropped on the home page (TOOL-103)
     if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k);
     setConfirmErase(false);
     setScheme('system');

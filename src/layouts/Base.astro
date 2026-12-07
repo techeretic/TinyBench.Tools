@@ -66,6 +66,11 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
     <slot />
     <CommandPalette client:idle />
     <script>
+      // A file dropped on the home page is kept 10 minutes (TOOL-103); delete it once it's older.
+      import { purgeExpiredFiles } from '@pshetye/tools/lib/handoff';
+      purgeExpiredFiles();
+    </script>
+    <script>
       // Scheme switch: every [data-scheme-toggle] button flips and saves the choice.
       const root = document.documentElement;
       const sync = () => {

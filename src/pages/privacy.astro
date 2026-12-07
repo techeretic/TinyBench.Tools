@@ -16,6 +16,7 @@ import Footer from '../components/Footer.astro';
     <ul>
       <li>Your light or dark choice, favorites and recently used tools.</li>
       <li>A few tools keep your work so it's there next time, for example a Markdown draft, invoice details or API requests.</li>
+      <li>A file you drop on the home page, for 10 minutes, so it opens in the tool you pick. It's deleted after that.</li>
       <li>The site itself, cached so it works offline.</li>
     </ul>
     <p>None of it is synced or sent anywhere. See and manage it in <a href="/settings/">Settings</a>, or erase it all here:</p>
@@ -25,7 +26,9 @@ import Footer from '../components/Footer.astro';
   </main>
   <Footer />
   <script>
+    import { clearKeptFiles } from '@pshetye/tools/lib/handoff';
     document.getElementById('erase')!.addEventListener('click', async () => {
+      await clearKeptFiles();
       Object.keys(localStorage).filter((k) => k.startsWith('pa:') || k.startsWith('tb-')).forEach((k) => localStorage.removeItem(k));
       if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k);
       document.getElementById('erased')!.hidden = false;

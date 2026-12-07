@@ -136,3 +136,58 @@ test('footer credit: "Made by Prathamesh Shetye" links to the blog (TOOL-102)', 
   await page.goto('/', { waitUntil: 'commit' });
   await expect(page.locator('footer a', { hasText: 'Made by Prathamesh Shetye' })).toHaveAttribute('href', 'https://prathamesh.dev');
 });
+
+test('a file dropped on the home page opens in the chosen tool without dropping it again (TOOL-103)', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.locator('.tb-drop input[type=file]').setInputFiles('tests/fixtures/alpha.pdf');
+  await expect(page.locator('.tb-drop-hit')).toContainText('alpha.pdf is a PDF');
+  await expect(page.locator('.tb-drop-hit')).toContainText('Kept in this browser for 10 minutes');
+  await page.locator('.tb-drop-tool', { hasText: 'Merge PDF' }).click();
+  await page.waitForURL('**/tools/merge-pdf/');
+  await expect(page.locator('.tool-root')).toContainText('alpha.pdf');
+
+  // Back on the home page within 10 minutes: the same file, ready for another tool.
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('.tb-drop-hit')).toContainText('alpha.pdf is a PDF');
+  await page.locator('.tb-drop-tool', { hasText: 'Compress PDF' }).click();
+  await page.waitForURL('**/tools/compress-pdf/');
+  await expect(page.locator('.tool-root')).toContainText('alpha.pdf');
+
+  // Opening a tool directly doesn't load the kept file into it.
+  await page.goto('/tools/split-pdf/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(600);
+  await expect(page.locator('.tool-root')).not.toContainText('alpha.pdf');
+
+  // A text tool gets the text.
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Try another file' }).click();
+  await page.locator('.tb-drop input[type=file]').setInputFiles({ name: 'data.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
+  await page.locator('.tb-drop-tool', { hasText: 'JSON Formatter' }).click();
+  await page.waitForURL('**/tools/json-formatter/');
+  await expect(page.locator('.tool-root textarea').first()).toHaveValue('{"a":1}');
+});
+
+test('a dropped file is removed after 10 minutes, and the home page says so', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.locator('.tb-drop input[type=file]').setInputFiles('tests/fixtures/alpha.pdf');
+  await expect(page.locator('.tb-drop-hit')).toContainText('alpha.pdf');
+  await page.clock.fastForward('10:01');
+  await expect(page.locator('.tb-drop-note[role=status]')).toContainText('10 minutes are up: alpha.pdf was removed from this browser');
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.locator('.tb-drop-hit')).toHaveCount(0);
+});
+
+test('"Forget it now" and "Erase local data" remove a dropped file', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.locator('.tb-drop input[type=file]').setInputFiles('tests/fixtures/alpha.pdf');
+  await page.getByRole('button', { name: 'Forget it now' }).click();
+  await expect(page.locator('.tb-drop-note[role=status]')).toContainText('alpha.pdf was removed from this browser');
+  await page.locator('.tb-drop input[type=file]').setInputFiles('tests/fixtures/alpha.pdf');
+  await page.goto('/privacy/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Erase local data' }).click();
+  await expect(page.locator('#erased')).toBeVisible();
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
+  await expect(page.locator('.tb-drop-hit')).toHaveCount(0);
+});
