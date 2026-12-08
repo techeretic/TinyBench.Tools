@@ -216,7 +216,13 @@ export function useModel(id: string): ModelState {
     job.current = h;
     h.done
       .then(() => { job.current = null; return refresh(); })
-      .catch((e: Error) => { job.current = null; setS((p) => ({ ...p, status: 'error', message: e.message })); });
+      .catch(async (e: Error) => {
+        job.current = null;
+        // What is really on disk now: a file that failed its checksum was discarded, so don't
+        // offer to resume from the bytes that were downloaded.
+        const loaded = await savedBytes(spec.id).catch(() => 0);
+        setS((p) => ({ ...p, status: 'error', message: e.message, loaded }));
+      });
   }, [spec, refresh]);
 
   const cancel = useCallback(() => job.current?.cancel(), []);
