@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T15:41:40Z',
+    title: 'Object Eraser',
+    text: 'Paint over people, wires or blemishes and AI on your device fills in the background, keeping the photo’s full resolution.',
+    tool: 'object-eraser',
+  },
+  {
     date: '2026-12-08T14:59:41Z',
     title: 'Alt Text Generator',
     text: 'AI on your device writes alt text, a longer description and tags for your images, with CSV and JSON export for whole batches.',

@@ -88,6 +88,22 @@ export const models = [
     webgpu: 'cpu',
     license: 'Apache-2.0',
   },
+  // Object Eraser (TOOL-117): an inpainting model (Apache-2.0) for 512 × 512 squares, with
+  // 8-bit weights and float maths. WebGPU when available (a fill takes about 12 s on one
+  // processor thread), the processor otherwise.
+  {
+    id: 'inpaint-v1',
+    name: 'inpainting model',
+    source: 'hub',
+    repo: 'opencv/inpainting_lama',
+    revision: 'aee6d22f0a13e5e35af1c9a1c3afd62841fc6f3f',
+    files: [
+      { path: 'inpainting_lama_2025jan.onnx', bytes: 92591623, sha256: '7df918ac3921d3daf0aae1d219776cf0dc4e4935f035af81841b40adcf74fdf2' },
+    ],
+    memoryMB: 1200,
+    webgpu: 'preferred',
+    license: 'Apache-2.0',
+  },
   // Alt Text (TOOL-116): a 230M-parameter vision-language model (MIT), 8-bit weights, run on the
   // processor: image encoder, token embeddings, text encoder and decoder.
   {

@@ -504,6 +504,22 @@ export const tools = [
     ],
   },
   {
+    slug: 'object-eraser',
+    name: 'Object Eraser',
+    icon: 'objectErase',
+    category: 'images',
+    summary: 'Remove people, objects, wires and blemishes from photos with AI on your device.',
+    description: 'Paint over anything you want gone, such as a person in the background, a power line, a sign or a blemish, and an AI inpainting model fills in what would be behind it. It runs in your browser, so your photo is never uploaded. Each area is filled at the photo’s own resolution and blended in, so the photo keeps its full size. Undo and redo, compare with the original, zoom in for detail, and download the edited photo.',
+    keywords: ['remove object from photo', 'object remover', 'remove person from photo', 'photo eraser', 'inpainting', 'remove unwanted objects', 'remove wires from photo', 'remove blemishes', 'erase background objects', 'ai photo cleanup', 'remove text from image', 'private photo editor'],
+    howTo: ['Download the inpainting model once (it is then used offline).', 'Drop a photo and set the brush size; zoom in for small things.', 'Paint over what you want removed and let go: it is filled in. Undo, compare with the original, then download.'],
+    faq: [
+      { q: 'Is my photo uploaded?', a: 'No. The model runs in your browser, so the photo never leaves your device. Only the model is downloaded, once.' },
+      { q: 'Does the photo lose quality?', a: 'No. Only the area around what you paint is filled, at the photo’s own resolution for small areas, and blended back; the rest of the photo is unchanged. Photos over 16 megapixels are scaled down to that, the most phones can edit.' },
+      { q: 'What works best?', a: 'Things against a fairly regular background: people or cars in the distance, wires against the sky, litter on grass, spots and blemishes. Paint a little beyond the edges and include shadows. Large areas or detailed backgrounds can need a second pass; undo is always there.' },
+      { q: 'Which model does it use?', a: 'An open inpainting model (Apache-2.0) with 8-bit weights, about 88 MB, run on the processor.' },
+    ],
+  },
+  {
     slug: 'alt-text',
     name: 'Alt Text Generator',
     icon: 'altText',

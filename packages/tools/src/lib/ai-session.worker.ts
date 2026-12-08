@@ -36,11 +36,11 @@ self.onmessage = async (e: MessageEvent) => {
       const bytes = new Uint8Array(await (await (await dir.getFileHandle(m.file)).getFile()).arrayBuffer());
       let backend: 'webgpu' | 'wasm' = m.backend;
       try {
-        session = await ort.InferenceSession.create(bytes, { executionProviders: [backend], graphOptimizationLevel: 'all' });
+        session = await ort.InferenceSession.create(bytes, { executionProviders: [backend], graphOptimizationLevel: 'all', logSeverityLevel: 3 });
       } catch (err) {
         if (backend !== 'webgpu') throw err;
         backend = 'wasm'; // the GPU path failed on this device: use the processor instead
-        session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+        session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'], graphOptimizationLevel: 'all', logSeverityLevel: 3 });
       }
       self.postMessage({ type: 'opened', backend, inputs: session.inputNames, outputs: session.outputNames });
     } else if (m.type === 'run') {
