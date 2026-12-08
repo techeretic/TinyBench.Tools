@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
-import { Checkbox, Grid2, Row, Stack } from '../../components/ds';
+import { Button, Checkbox, Grid2, Row, Stack } from '../../components/ds';
+import { openInTool } from '../../lib/handoff';
+import { toolsConfig } from '../../config';
 import { jsonErrorAt } from '../../lib/json-error';
 
 type Mode = '2' | '4' | 'tab' | 'min';
@@ -42,7 +44,7 @@ export default function JsonFormatter() {
       <Row>
         <Segmented<Mode> value={mode} onChange={setMode} options={[{ value: '2', label: '2 spaces' }, { value: '4', label: '4 spaces' }, { value: 'tab', label: 'Tab' }, { value: 'min', label: 'Minify' }]} />
         <Checkbox label="Sort keys" checked={sort} onChange={(e) => setSort(e.target.checked)} />
-        <span className="shrink push"><CopyButton text={output} /></span>
+        <span className="shrink push"><Row><Button compact disabled={!!error || !input.trim()} onClick={() => openInTool('json-schema-validator', toolsConfig().href({ tool: 'json-schema-validator' }), [new File([input], 'data.json', { type: 'application/json' })])}>Validate against a schema</Button><CopyButton text={output} /></Row></span>
       </Row>
       <Grid2>
         <div>

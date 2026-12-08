@@ -669,6 +669,13 @@ textarea.sf-json { min-height: 5rem; }
 .oe-view { display: block; width: 100%; height: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 button.chip[aria-pressed='true'] { background: var(--cat); color: var(--color-surface); }
+.js-box { min-height: 22rem; width: 100%; font-size: 0.85rem; line-height: 1.45; white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+.js-box[aria-invalid='true'] { border-color: var(--color-danger); }
+.js-bad { margin: 0; color: var(--color-danger); }
+.js-problems { margin: 0; padding-left: var(--space-4); display: grid; gap: var(--space-1); }
+.js-problems li { display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; }
+.js-at { font: inherit; font-size: 0.8rem; font-variant-numeric: tabular-nums; padding: 0 var(--space-1); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); cursor: pointer; }
+.js-at:disabled { cursor: default; }
 .hr-raw { border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); margin: 0; }
 .hr-raw legend { padding: 0 var(--space-1); font-weight: 600; }
 .hr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }

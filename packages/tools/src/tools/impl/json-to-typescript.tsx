@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
-import { Checkbox, Fixed, Grid2, Note, Row, Stack } from '../../components/ds';
+import { Button, Checkbox, Fixed, Grid2, Note, Row, Stack } from '../../components/ds';
+import { openInTool } from '../../lib/handoff';
+import { toolsConfig } from '../../config';
 
 type T =
   | { k: 'prim'; n: 'string' | 'number' | 'boolean' | 'null' }
@@ -103,7 +105,7 @@ export default function JsonToTypescript() {
         <Segmented value={style} onChange={setStyle} options={[{ value: 'interface', label: 'interface' }, { value: 'type', label: 'type' }]} />
         <Checkbox label="readonly" checked={readonly} onChange={(e) => setReadonly(e.target.checked)} />
         <Checkbox label="Treat null as optional" checked={nullOpt} onChange={(e) => setNullOpt(e.target.checked)} />
-        <span className="shrink push"><CopyButton text={out} /></span>
+        <span className="shrink push"><Row><Button compact disabled={!!error || !input.trim()} onClick={() => openInTool('json-schema-validator', toolsConfig().href({ tool: 'json-schema-validator' }), [new File([input], 'samples.json', { type: 'application/json' })])}>Make a JSON Schema</Button><CopyButton text={out} /></Row></span>
       </Row>
       <Grid2>
         <div><label htmlFor="j2t-in">JSON</label><textarea className="u-minh-400" id="j2t-in" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} /></div>

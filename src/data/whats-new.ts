@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T22:53:17Z',
+    title: 'JSON Schema Validator & Generator',
+    tool: 'json-schema-validator',
+    text: 'Check JSON against a schema (2020-12, 2019-09 or draft 7) with every problem on its exact line, or generate a schema from sample documents.',
+  },
+  {
     date: '2026-12-08T22:36:55Z',
     title: 'HEIC & RAW Converter',
     tool: 'heic-raw-converter',

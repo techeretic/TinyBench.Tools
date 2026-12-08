@@ -406,5 +406,9 @@
  "heic-raw-converter": {
   "phone": 401,
   "wide": 1156
+ },
+ "json-schema-validator": {
+  "phone": 1178,
+  "wide": 1263
  }
 }

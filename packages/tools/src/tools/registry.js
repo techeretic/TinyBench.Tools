@@ -142,7 +142,23 @@ export const tools = [
       privacyFaq,
     ],
   },
-
+  {
+    slug: 'json-schema-validator',
+    name: 'JSON Schema Validator & Generator',
+    icon: 'braces-check',
+    category: 'developer',
+    summary: 'Validate JSON against a schema (2020-12, 2019-09, draft 7) with exact error lines, or generate a schema from sample JSON.',
+    description: 'Check JSON against a JSON Schema and see every problem in plain English, with the line and column of the value it’s about: click one to jump to it. Supports drafts 2020-12, 2019-09 and 7, including $ref, $defs, $dynamicRef, unevaluatedProperties and formats such as email, date-time and URI. Or paste sample documents to generate a schema: types, required fields, formats and enums are worked out from the samples. Everything runs in your browser, and no schema is ever downloaded.',
+    keywords: ['json schema validator', 'json schema', 'validate json', 'json validator', 'schema validation', 'generate json schema', 'json to json schema', 'json schema generator', 'draft 2020-12', 'draft-07', 'openapi schema', 'ajv alternative'],
+    howTo: ['Paste a JSON Schema and the JSON to check. The draft comes from the schema’s $schema, or pick one.', 'Read the problems: each one says what’s wrong and where; click it to jump to the value.', 'To make a schema, switch to Generate, paste one or more sample documents, choose the options and copy the schema.'],
+    faq: [
+      { q: 'Which drafts does it support, and how complete is it?', a: 'Drafts 2020-12, 2019-09 and 7. It passes the official JSON Schema Test Suite for those drafts, apart from a few cases listed in its tests: schemas that claim a file: address (refused for safety) and two edge cases of $ref next to $id in draft 7.' },
+      { q: 'Can my schema use $ref to other schemas?', a: 'Yes, within the pasted schema: #/$defs/…, anchors and embedded $id schemas all work. A $ref to a schema on the web isn’t downloaded, so nothing leaves your device; the tool tells you which reference is missing so you can paste it under $defs.' },
+      { q: 'Are formats like email and date checked?', a: 'Yes, by default: email, date, date-time, time, duration, URI, UUID, IPv4, IPv6, hostname, JSON pointer and regex. In draft 2020-12 formats are only annotations unless a validator chooses to check them; turn off “Check formats” for that behaviour.' },
+      { q: 'How is a schema generated from samples?', a: 'Every sample is read together: a field gets the types it has across them (for example string or null), it is required if every sample has it, strings that all look like dates, emails, URIs or UUIDs get a format, and, if you ask, fields with a few repeated values become enums. Review it before use: samples can’t show every rule.' },
+      privacyFaq,
+    ],
+  },
   {
     slug: 'base64',
     name: 'Base64 Encode / Decode',
