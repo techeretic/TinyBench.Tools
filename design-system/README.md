@@ -2,7 +2,7 @@
 
 **Direction:** Swiss Blocks + the command palette from Command (Jira TOOL-100). Built in TOOL-91.
 
-The tools come from [`@pshetye/tools`](https://github.com/techeretic/tools) and are styled through its token
+The tools come from `@pshetye/tools` (this repo, `packages/tools`) and are styled through its token
 contract. This folder overrides those tokens and adds the site shell. No tool code changes.
 
 ## Principles

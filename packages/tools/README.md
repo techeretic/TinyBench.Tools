@@ -4,7 +4,6 @@
 
 <p align="center">
   <a href="https://tinybench.tools"><img src="https://img.shields.io/badge/try_it-tinybench.tools-4f46e5?style=flat-square" alt="Try it at tinybench.tools"></a>
-  <a href="https://www.npmjs.com/package/@pshetye/tools"><img src="https://img.shields.io/npm/v/@pshetye/tools?style=flat-square&color=4f46e5&label=npm" alt="npm version"></a>
   <img src="https://img.shields.io/badge/tools-74-db2777?style=flat-square" alt="74 tools">
   <img src="https://img.shields.io/badge/uploads-zero-047857?style=flat-square" alt="Zero uploads">
   <img src="https://img.shields.io/badge/works-offline-0e7490?style=flat-square" alt="Works offline">
@@ -22,7 +21,9 @@
 > [!TIP]
 > ### 🛠️ TinyBench.Tools is live
 > Every tool in this package, with a fresh design, at **[tinybench.tools](https://tinybench.tools)**.
-> Free, no account, nothing uploaded, and it works offline. The tools also power **[prathamesh.tools](https://prathamesh.tools)**.
+> Free, no account, nothing uploaded, and it works offline.
+>
+> Since TOOL-140 this library lives inside the TinyBench.Tools repo (`packages/tools`, an npm workspace) and is no longer published to npm. The site imports it as `@pshetye/tools`.
 
 ## ✨ Why it's different
 
@@ -52,9 +53,7 @@
 
 ## 🚀 Quick start
 
-```sh
-npm install @pshetye/tools
-```
+In TinyBench.Tools it is already a workspace dependency (`"@pshetye/tools": "*"` plus `"workspaces": ["packages/*"]`), so `npm install` at the repo root links it. What a site needs:
 
 **1. Tell Vite to compile the package.** It ships TypeScript source, so its workers, `?url` assets and per-tool chunks keep working. In Astro, put this under `vite:`.
 
@@ -156,23 +155,14 @@ Add `?theme=dark` (or any theme id) to a playground URL to try a theme. `/ai-sel
 1. Create `src/tools/impl/<slug>.tsx` with a default-exported React component built from `src/components/ds`.
 2. Add its entry to `src/tools/registry.js`: name, icon, category, summary, description, keywords, how-to and FAQ.
 3. Add a Playwright test in `tests/`. The smoke test already checks that it renders and fits a phone screen.
-4. Release, then bump the version in each site.
+4. Push to main: the deploy runs the library's checks and tests and the site's, then publishes tinybench.tools.
 
-### 🚢 Releasing
+### 🚢 Shipping
 
-```sh
-npm version minor           # or patch / major: commits and tags vX.Y.Z
-git push --follow-tags
-```
-
-The tag runs [`release.yml`](.github/workflows/release.yml), which re-runs every check on the tagged commit. When it's green, the maintainer publishes:
-
-```sh
-git checkout vX.Y.Z && npm ci && npm publish   # passkey 2FA prompt
-```
+No releases. A push to TinyBench.Tools `main` runs, in its deploy workflow, this package's typecheck, design-system check, playground build and tests next to the site's own, and deploys when all pass. From the repo root: `npm run typecheck:tools`, `npm run check:ds`, `npm run build:tools`, `npm run test:tools`.
 
 ---
 
 <p align="center">
-  Made with ☕ by <a href="https://prathamesh.dev">Prathamesh Shetye</a> · Powers <a href="https://tinybench.tools"><b>TinyBench.Tools</b></a> and <a href="https://prathamesh.tools">prathamesh.tools</a>
+  Made with ☕ by <a href="https://prathamesh.dev">Prathamesh Shetye</a> · Powers <a href="https://tinybench.tools"><b>TinyBench.Tools</b></a>
 </p>

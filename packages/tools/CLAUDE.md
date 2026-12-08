@@ -1,6 +1,6 @@
 # @pshetye/tools: working notes
 
-The tools library behind prathamesh.tools and TinyBench.Tools. Planning lives in Jira, space TOOL (epic TOOL-74). Decisions: TOOL-77 (npm package; repo made public 2026-12-07), TOOL-79 (ship TS source, token theming, configureTools, games stay in the site), TOOL-80 (releases: tag verified in CI, the user publishes).
+The tools library behind TinyBench.Tools. Since TOOL-140 it lives in the TinyBench.Tools repo at `packages/tools` (npm workspace, imported as `@pshetye/tools`) and is not published to npm. Planning lives in Jira, space TOOL (epic TOOL-74). Decisions: TOOL-77 (npm package; repo made public 2026-12-07), TOOL-79 (ship TS source, token theming, configureTools, games stay in the site), TOOL-80 (releases: tag verified in CI, the user publishes).
 
 ## Rules
 
@@ -14,13 +14,14 @@ The tools library behind prathamesh.tools and TinyBench.Tools. Planning lives in
 
 ## Gates before pushing
 
+From the TinyBench.Tools repo root:
+
 ```sh
 export PATH=$HOME/.nvm/versions/node/v22.23.5/bin:$PATH   # Node >= 22.23.4 locally
-npm run typecheck && npm run check:ds && npm run build && npm test
+npm run typecheck:tools && npm run check:ds && npm run build:tools && npm run test:tools
+npx astro check && npm run build && npm test               # the site, which uses the library
 ```
 
-## Releasing
+## Shipping
 
-`npm version <patch|minor|major>` then `git push --follow-tags`. The tag runs release.yml (all checks on the tagged commit). **The user publishes** (`npm publish`, passkey 2FA): Claude can't. Ask them once the tag is green, then bump `@pshetye/tools` in each site.
-
-Breaking changes (a tool removed or renamed, an export or config key changed, stored-data format changed) need a major version and the user's OK first.
+No versions, tags or npm publish (TOOL-140 supersedes TOOL-80). Commit in TinyBench.Tools and push to main: the deploy workflow runs the library and site checks, then deploys. The `version` field in package.json is frozen at 0.5.0 and means nothing.

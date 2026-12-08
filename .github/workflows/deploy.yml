@@ -15,6 +15,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The tools library (packages/tools): its checks and its own browser tests.
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck:tools
+      - run: npm run check:ds
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run build:tools
+      - run: npm run test:tools
+        env:
+          CI: true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: tools-playwright-report
+          path: |
+            packages/tools/playwright-report/
+            packages/tools/test-results/
+          retention-days: 14
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -44,7 +70,7 @@ jobs:
           path: dist
 
   deploy:
-    needs: build
+    needs: [tools, build]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -1,13 +1,14 @@
 {
   "name": "@pshetye/tools",
   "version": "0.5.0",
-  "description": "Privacy-first browser tools (PDF, images, media, developer, text, design, security, AI) as lazy-loaded React components. Everything runs on the user's device.",
+  "description": "The TinyBench tools (PDF, images, media, developer, text, design, security, AI) as lazy-loaded React components. Everything runs on the user's device. Lives in the TinyBench.Tools repo (TOOL-140); not published.",
   "type": "module",
   "license": "UNLICENSED",
   "author": "Prathamesh Shetye",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/techeretic/tools.git"
+    "url": "git+https://github.com/techeretic/TinyBench.Tools.git",
+    "directory": "packages/tools"
   },
   "sideEffects": [
     "**/*.css"
@@ -29,16 +30,6 @@
   },
   "bin": {
     "tools-assets": "./bin/tools-assets.mjs"
-  },
-  "files": [
-    "src",
-    "bin",
-    "assets",
-    "scripts/build-pdf-fonts.mjs",
-    "README.md"
-  ],
-  "publishConfig": {
-    "access": "public"
   },
   "engines": {
     "node": ">=22"
@@ -109,5 +100,6 @@
     "react-dom": "^19.3.1",
     "typescript": "^6.0.3",
     "vite": "^8.4.1"
-  }
+  },
+  "private": true
 }
