@@ -15,3 +15,4 @@ public/qpdf-worker.js
 macos/build/
 macos/src-tauri/target/
 macos/src-tauri/gen/
+tests/.fixtures/

@@ -14,7 +14,17 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: `http://localhost:${PORT}`, colorScheme: 'light', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 1000 } } }],
+  // Large test files for tests/top10 (TOOL-145), made once into tests/.fixtures/.
+  globalSetup: './tests/top10/fixtures.ts',
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 1000 } } },
+    // The top 10 tools in other browsers and on phones (TOOL-145). Not part of `npm test`, which
+    // deploys run; `npm run test:browsers` runs them, and CI does so nightly (browsers.yml).
+    { name: 'firefox', testMatch: /top10\/.*\.spec\.ts/, use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 1000 } } },
+    { name: 'webkit', testMatch: /top10\/.*\.spec\.ts/, use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 1000 } } },
+    { name: 'iphone', testMatch: /top10\/.*\.spec\.ts/, use: { ...devices['iPhone 15'] } },
+    { name: 'android', testMatch: /top10\/.*\.spec\.ts/, use: { ...devices['Pixel 7'] } },
+  ],
   webServer: {
     command: `npx astro preview --port ${PORT}`,
     url: `http://localhost:${PORT}/`,

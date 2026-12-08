@@ -1,0 +1,42 @@
+# The top 10 tools in Firefox, WebKit, and on iPhone and Android phone sizes (TOOL-145).
+# Nightly and on demand, so deploys stay fast: deploys run the same tests in Chromium only.
+name: Browsers
+
+on:
+  schedule:
+    - cron: '41 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [firefox, webkit, iphone, android]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build reads git history (sitemap dates, "New" badges)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Chromium makes the test files and the social cards; the project's own browser runs the tests.
+      - run: npx playwright install --with-deps chromium ${{ matrix.project == 'iphone' && 'webkit' || matrix.project == 'android' && 'chromium' || matrix.project }}
+      - run: npm run build
+      - run: npx playwright test --project=${{ matrix.project }}
+        env:
+          CI: true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
