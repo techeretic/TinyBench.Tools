@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="@pshetye/tools: 100 private tools that run in your browser" width="100%">
+  <img src="docs/banner.svg" alt="@pshetye/tools: 101 private tools that run in your browser" width="100%">
 </p>
 
 <p align="center">
   <a href="https://tinybench.tools"><img src="https://img.shields.io/badge/try_it-tinybench.tools-4f46e5?style=flat-square" alt="Try it at tinybench.tools"></a>
-  <img src="https://img.shields.io/badge/tools-100-db2777?style=flat-square" alt="100 tools">
+  <img src="https://img.shields.io/badge/tools-101-db2777?style=flat-square" alt="101 tools">
   <img src="https://img.shields.io/badge/uploads-zero-047857?style=flat-square" alt="Zero uploads">
   <img src="https://img.shields.io/badge/works-offline-0e7490?style=flat-square" alt="Works offline">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square" alt="React 19">
@@ -43,7 +43,7 @@
 | 💻 | **Developer** (20) | JSON Formatter · JSON Query · Base64 · URL Encode · JWT Decoder · Regex Tester · Diff Checker · UUID Generator · CSV Viewer & Converter · API Tester · Timestamp Converter · YAML ⇄ JSON · SQL Formatter · Cron Explainer · cURL Converter · HTML Entities · JSON to TypeScript · Subnet Calculator · chmod Calculator · Number Base Converter |
 | ✍️ | **Text** (7) | Word Counter · Case Converter · Text Cleaner · Find and Replace · Markdown Editor · Lorem Ipsum · Slug Generator |
 | 🎨 | **Design** (6) | Color Converter · Contrast Checker · SVG Optimizer · Gradient Generator · Palette Generator · Box Shadow Generator |
-| 🖼️ | **Images** (19) | Photo Editor · Collage Maker · Passport & ID Photo · Add Text & Watermark · Image Compare · Screenshot Beautifier · Background Remover · Object Eraser · Portrait Blur · Blur Faces & Plates · Image to Text (OCR) · Image Upscaler · Compressor · Converter · Resizer · Crop & Rotate · Color Picker · EXIF Viewer & Remover · Favicon Generator |
+| 🖼️ | **Images** (20) | Photo Editor · Collage Maker · Passport & ID Photo · Add Text & Watermark · Image Compare · Image Splitter · Screenshot Beautifier · Background Remover · Object Eraser · Portrait Blur · Blur Faces & Plates · Image to Text (OCR) · Image Upscaler · Compressor · Converter · Resizer · Crop & Rotate · Color Picker · EXIF Viewer & Remover · Favicon Generator |
 | 🧮 | **Utilities** (7) | QR Code · Unit Converter · Focus Timer · Date Calculator · Time Zone Converter · Invoice Generator · Barcode Generator |
 | 🛡️ | **Security** (7) | Find Personal Info · Password Generator · Certificate Decoder · SSH Key Generator · Hash Generator · Encrypt / Decrypt · TOTP / 2FA Codes |
 | 🎬 | **Media** (9) | Compress Video · Trim & Cut Video · Convert Video · Extract Audio from Video · Audio Trimmer · Noise Remover · Voice Recorder · Screen Recorder · Video to GIF |
