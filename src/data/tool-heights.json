@@ -390,5 +390,9 @@
  "id-photo": {
   "phone": 700,
   "wide": 1228
+ },
+ "add-text-watermark": {
+  "phone": 671,
+  "wide": 1200
  }
 }

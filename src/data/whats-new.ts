@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T20:13:20Z',
+    title: 'Add Text & Watermark to Images',
+    tool: 'add-text-watermark',
+    text: 'Put your name, a copyright line or your logo on one photo or a whole batch, in a corner or tiled, or add top and bottom captions.',
+  },
+  {
     date: '2026-12-08T19:29:50Z',
     title: 'Passport & ID Photo Maker',
     tool: 'id-photo',

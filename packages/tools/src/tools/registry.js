@@ -878,6 +878,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'add-text-watermark',
+    name: 'Add Text & Watermark to Images',
+    icon: 'watermarkImage',
+    category: 'images',
+    summary: 'Put a text or logo watermark, a copyright line or top and bottom captions on one photo or a whole batch.',
+    description: 'Add a watermark to your photos before you share them: your name, a copyright line, a website or your logo. Place it in a corner, the centre or tiled across the whole photo, and set its size, opacity, rotation, font, colour and shadow. Sizes are relative to each photo, so the watermark looks the same on every photo in a batch, whatever its size. Drop one photo or a hundred and download them all in a ZIP, with the original file names or a suffix. There is also a caption mode for bold white top and bottom text. Text in any script works, with the fonts this site already bundles. Everything happens in your browser: your photos never leave your device.',
+    keywords: ['add watermark to photo', 'watermark images online', 'batch watermark photos', 'add text to image', 'add logo to photo', 'copyright watermark', 'photo watermark free', 'watermark multiple images', 'tiled watermark', 'meme caption maker', 'add caption to picture', 'text on photo'],
+    howTo: ['Drop one photo or many.', 'Choose text, logo or top and bottom captions, then set the text or logo, its position (a corner, the centre or tiled), size, opacity, rotation, font and colour while watching the preview.', 'Download the photo, or all of them in a ZIP, with the original names or “-watermarked” added.'],
+    faq: [
+      { q: 'Are my photos uploaded?', a: 'No. The watermark is drawn in your browser, and the photos never leave your device. The only download is a small font file when you type in a new script.' },
+      { q: 'Will the watermark look the same on photos of different sizes?', a: 'Yes. Size, distance from the edge and spacing are set as a share of each photo, so a batch of large and small photos gets the same look.' },
+      { q: 'Does it keep the photo quality and format?', a: 'JPEG, PNG and WebP photos are saved in the same format at full size (JPEG and WebP at 92% quality). Other formats, such as HEIC or AVIF, are saved as JPEG. Photos above 16 megapixels are scaled down to 16, the most phone browsers can draw, and the tool says so.' },
+      { q: 'Can I use my logo?', a: 'Yes. Choose Logo and drop an image of it. A PNG with a transparent background looks best. It can be placed, sized, faded, rotated and tiled like text.' },
+      { q: 'How many photos can I do at once?', a: 'As many as you like. They are processed two at a time and added to the ZIP as they finish, so a batch of 50 large photos works without running out of memory.' },
+    ],
+  },
+  {
     slug: 'screenshot-beautifier',
     name: 'Screenshot Beautifier',
     icon: 'screenshot',
