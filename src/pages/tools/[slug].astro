@@ -9,6 +9,7 @@ import SidePanel from '../../../design-system/components/SidePanel';
 import ToolBand from '../../../design-system/components/ToolBand';
 import { tools, toolsIn, categoryById, type ToolMeta } from '@pshetye/tools/registry';
 import { toolHref, categoryHref } from '../../../design-system/components/links';
+import { newSlugs } from '../../lib/added';
 
 export function getStaticPaths() {
   return tools.map((t) => ({ params: { slug: t.slug }, props: { tool: t } }));
@@ -29,7 +30,7 @@ const reserve = h ? `--tool-h-phone: ${h.phone}px; --tool-h-wide: ${h.wide}px` :
 ---
 <Base title={`${tool.name}: free, private, no upload · TinyBench.Tools`} description={tool.description} cat={tool.category} ogCard={tool.slug} jsonLd={jsonLd}>
   <div class="tb-shell">
-    <SidePanel client:idle current={tool.slug} open={tool.category} />
+    <SidePanel client:idle current={tool.slug} open={tool.category} newSlugs={newSlugs} />
     <div class="tb-main">
       <ShellTop crumbs={[{ href: categoryHref(cat.id), label: cat.name }, { label: tool.name }]} fav={tool.slug} />
       <main id="content">

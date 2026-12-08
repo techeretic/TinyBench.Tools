@@ -9,6 +9,9 @@ import { SearchButton } from '../../design-system/components/CommandPalette';
 import { tools, liveCategories, toolsIn } from '@pshetye/tools/registry';
 import { toolHref, categoryHref } from '../../design-system/components/links';
 import { GAMES_URL, GAMES_COUNT } from '../lib/games';
+import { newSlugs } from '../lib/added';
+import { entries, entryId, FEED_PATH } from '../data/whats-new';
+const latest = entries[0];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -53,7 +56,7 @@ const jsonLd = {
         {liveCategories.map((c) => (
           <div class={`tb-index-col cat-${c.id}`}>
             <a class="tb-index-head" href={categoryHref(c.id)}><span class="tb-swatch" aria-hidden="true"></span>{c.name}</a>
-            <ul>{toolsIn(c.id).map((t) => <li><a href={toolHref(t.slug)}>{t.name}</a></li>)}</ul>
+            <ul>{toolsIn(c.id).map((t) => <li><a href={toolHref(t.slug)}>{t.name}{newSlugs.includes(t.slug) && <span class="tb-new">New</span>}</a></li>)}</ul>
           </div>
         ))}
       </div>
@@ -64,6 +67,19 @@ const jsonLd = {
         <p><b class="tb-num">01</b><b>Open a tool.</b> Nothing to install, no sign-up.</p>
         <p><b class="tb-num">02</b><b>Drop your file.</b> It's read on your device, never uploaded.</p>
         <p><b class="tb-num">03</b><b>Save the result.</b> Install the site and it works offline.</p>
+      </div>
+    </section>
+
+    <section class="tb-container tb-section">
+      <div class="tb-games tb-latest">
+        <div>
+          <h2 class="tb-display sm">What's new</h2>
+          <p><a href={`/whats-new/#${entryId(latest)}`}>{latest.title}</a>: {latest.text}</p>
+        </div>
+        <div class="tb-latest-links">
+          <a class="tb-arrow-link" href="/whats-new/">All changes</a>
+          <a href={FEED_PATH}>Subscribe to the feed</a>
+        </div>
       </div>
     </section>
 

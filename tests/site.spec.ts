@@ -16,7 +16,7 @@ test.describe('every tool page', () => {
 });
 
 test.describe('site pages', () => {
-  for (const path of ['/', '/privacy/', '/settings/', '/about/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
+  for (const path of ['/', '/privacy/', '/settings/', '/about/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
     test(`${path} desktop + 390px`, async ({ page, errors }) => {
       const res = await page.goto(path, { waitUntil: 'networkidle' });
       expect(res!.status()).toBe(path === '/nope/' ? 404 : 200);
@@ -233,4 +233,86 @@ test('About page is linked from the header and footer (TOOL-146)', async ({ page
 test('About page counts come from the registry (TOOL-146)', async ({ page }) => {
   await page.goto('/about/');
   await expect(page.locator('main')).toContainText(`grew to ${tools.length} tools`);
+});
+
+test.describe("What's new (TOOL-155)", () => {
+  test('page lists the entries newest first and is linked from home and footer', async ({ page }) => {
+    const { entries } = await import('../src/data/whats-new');
+    await page.goto('/');
+    await expect(page.locator('footer a[href="/whats-new/"]')).toHaveCount(1);
+    await expect(page.locator('footer a[href="/whats-new/feed.xml"]')).toHaveCount(1);
+    await expect(page.locator('main a[href="/whats-new/feed.xml"]')).toHaveCount(1);
+    await page.locator('main').getByRole('link', { name: 'All changes' }).click();
+    await expect(page.locator('h1')).toHaveText("What's new");
+    const titles = await page.locator('.tb-changes h2').allInnerTexts();
+    expect(titles).toEqual(entries.map((e) => e.title));
+    const dates = await page.locator('.tb-changes time').evaluateAll((ts) => ts.map((t) => Date.parse(t.getAttribute('datetime')!)));
+    expect(dates).toEqual([...dates].sort((a, b) => b - a));
+  });
+
+  test('launch entry counts come from git and the registry', async ({ page }) => {
+    const { launchTools } = await import('../src/lib/added');
+    expect(launchTools.length, 'every launch tool has a git date').toBeGreaterThan(0);
+    await page.goto('/whats-new/');
+    await expect(page.locator('.tb-changes')).toContainText(`${launchTools.length} tools in`);
+  });
+
+  test('feed is a well-formed Atom feed, linked from every page head', async ({ page, request }) => {
+    const { entries } = await import('../src/data/whats-new');
+    await page.goto('/tools/merge-pdf/');
+    await expect(page.locator('head link[rel="alternate"][type="application/atom+xml"]')).toHaveAttribute('href', '/whats-new/feed.xml');
+    const res = await request.get('/whats-new/feed.xml');
+    expect(res.status()).toBe(200);
+    const xml = await res.text();
+    const parsed = await page.evaluate((s) => {
+      const d = new DOMParser().parseFromString(s, 'application/xml');
+      if (d.querySelector('parsererror')) return null;
+      const f = d.documentElement;
+      const kids = (el: Element, n: string) => [...el.children].filter((c) => c.localName === n);
+      return {
+        ns: f.namespaceURI, root: f.localName,
+        id: kids(f, 'id')[0]?.textContent, self: kids(f, 'link').find((l) => l.getAttribute('rel') === 'self')?.getAttribute('href'),
+        author: kids(f, 'author').length, updated: kids(f, 'updated')[0]?.textContent,
+        entries: kids(f, 'entry').map((e) => ({ id: kids(e, 'id')[0]?.textContent, title: kids(e, 'title')[0]?.textContent, updated: kids(e, 'updated')[0]?.textContent, link: kids(e, 'link')[0]?.getAttribute('href') })),
+      };
+    }, xml);
+    expect(parsed, 'XML parses').not.toBeNull();
+    expect(parsed!.ns).toBe('http://www.w3.org/2005/Atom');
+    expect(parsed!.root).toBe('feed');
+    expect(parsed!.self).toBe('https://tinybench.tools/whats-new/feed.xml');
+    expect(parsed!.author).toBe(1);
+    expect(Date.parse(parsed!.updated!)).toBe(Date.parse(entries[0].date));
+    expect(parsed!.entries.map((e) => e.title)).toEqual(entries.map((e) => e.title));
+    const ids = parsed!.entries.map((e) => e.id);
+    expect(new Set(ids).size, 'entry ids are unique').toBe(ids.length);
+    for (const e of parsed!.entries) {
+      expect(e.link).toMatch(/^https:\/\/tinybench\.tools\//);
+      expect(Number.isNaN(Date.parse(e.updated!))).toBe(false);
+    }
+  });
+
+  test('"New" rule: after launch and within 30 days', async () => {
+    const { isNew, LAUNCHED, NEW_DAYS } = await import('../src/lib/added');
+    const launch = new Date(LAUNCHED);
+    const day = 24 * 3600 * 1000;
+    const added = new Date(launch.getTime() + 5 * day);
+    expect(isNew(undefined, new Date())).toBe(false);
+    expect(isNew(launch, new Date(launch.getTime() + day))).toBe(false); // launch tools are never new
+    expect(isNew(added, new Date(added.getTime() + day))).toBe(true);
+    expect(isNew(added, new Date(added.getTime() + (NEW_DAYS - 1) * day))).toBe(true);
+    expect(isNew(added, new Date(added.getTime() + NEW_DAYS * day))).toBe(false);
+  });
+
+  test('"New" badges match the computed list on home, category and side panel', async ({ page }) => {
+    const { newSlugs } = await import('../src/lib/added');
+    await page.goto('/');
+    await expect(page.locator('.tb-index .tb-new')).toHaveCount(newSlugs.length);
+    for (const s of newSlugs) await expect(page.locator(`.tb-index a[href="/tools/${s}/"] .tb-new`)).toHaveCount(1);
+    for (const c of liveCategories) {
+      const inCat = tools.filter((t) => t.category === c.id && newSlugs.includes(t.slug)).length;
+      await page.goto(`/category/${c.id}/`);
+      await expect(page.locator('.tb-tool-list .tb-new'), c.id).toHaveCount(inCat);
+      await expect(page.locator('.tb-side .tb-new'), c.id).toHaveCount(inCat);
+    }
+  });
 });

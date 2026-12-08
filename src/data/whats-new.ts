@@ -1,0 +1,65 @@
+// "What's new" (TOOL-155): new tools and notable changes, shown on /whats-new/ and in the feed.
+// Add an entry at the top for each new tool or notable change. Dates are commit times (UTC).
+// Counts come from the registry or git (src/lib/added.ts), never typed in.
+import { categories } from '@pshetye/tools/registry';
+import { launchTools, LAUNCHED } from '../lib/added';
+import { GAMES_COUNT } from '../lib/games';
+
+export interface Entry {
+  /** ISO date-time, from the commit that shipped it. */
+  date: string;
+  title: string;
+  /** One line. */
+  text: string;
+  /** The tool it's about, if any: links to /tools/<slug>/. */
+  tool?: string;
+  /** A page on this site it's about, if not a tool. */
+  href?: string;
+  /** Who asked for it, if someone did. */
+  credit?: string;
+}
+
+const launchCats = categories.filter((c) => launchTools.some((t) => t.category === c.id)).length;
+
+const list: Entry[] = [
+  {
+    date: '2026-12-08T05:47:11Z',
+    title: 'About page',
+    text: 'Why TinyBench exists, what makes it different, and how it is built.',
+    href: '/about/',
+  },
+  {
+    date: '2026-12-08T03:41:51Z',
+    title: 'Games on prathamesh.tools',
+    text: `The home page and footer link to ${GAMES_COUNT} quick games by the same maker, including a daily word puzzle and a daily Sudoku.`,
+  },
+  {
+    date: '2026-12-08T03:38:04Z',
+    title: 'Install button',
+    text: 'Install TinyBench like an app from the header: one click where the browser offers it, short steps where it doesn\'t.',
+  },
+  {
+    date: '2026-12-08T03:33:48Z',
+    title: 'Live upload meter',
+    text: 'Every tool page counts what it sends while you use it, and shows whether you are online. It stays at 0 bytes.',
+  },
+  {
+    date: '2026-12-08T03:30:36Z',
+    title: 'Room on wide screens',
+    text: 'On big monitors, pages now use more of the screen instead of stopping at a narrow column.',
+  },
+  {
+    date: LAUNCHED,
+    title: 'TinyBench.Tools launches',
+    text: `${launchTools.length} tools in ${launchCats} categories that run in your browser: nothing is uploaded, no account, and they keep working offline.`,
+    href: '/',
+  },
+];
+
+/** Newest first. */
+export const entries: Entry[] = [...list].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+
+/** Stable anchor for an entry: its date and title. */
+export const entryId = (e: Entry) => `${e.date.slice(0, 10)}-${e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
+export const FEED_PATH = '/whats-new/feed.xml';

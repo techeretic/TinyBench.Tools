@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild: "New" badges expire on time even when nothing is pushed (TOOL-155).
+  schedule:
+    - cron: '17 9 * * *'
 
 permissions:
   contents: read

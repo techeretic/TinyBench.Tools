@@ -1,0 +1,33 @@
+---
+// What's new (TOOL-155): new tools and notable changes, newest first, from src/data/whats-new.ts.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { toolBySlug } from '@pshetye/tools/registry';
+import { toolHref } from '../../design-system/components/links';
+import { entries, entryId, FEED_PATH } from '../data/whats-new';
+
+const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const link = (e: (typeof entries)[number]) => (e.tool && toolBySlug.has(e.tool) ? toolHref(e.tool) : e.href);
+---
+<Base title="What's new · TinyBench.Tools" description="New tools and notable changes on TinyBench.Tools, newest first. Follow along with the feed.">
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">What's new</h1>
+    <p class="tb-lead">New tools and notable changes, newest first. Follow along in your feed reader: <a href={FEED_PATH}>subscribe to the feed</a>.</p>
+    <ol class="tb-changes">
+      {entries.map((e) => {
+        const href = link(e);
+        return (
+          <li id={entryId(e)}>
+            <time class="tb-eyebrow" datetime={e.date}>{day(e.date)}</time>
+            <h2 class="tb-display sm">{href ? <a href={href}>{e.title}</a> : e.title}</h2>
+            <p>{e.text}</p>
+            {e.credit && <p class="tb-change-credit">Thanks to {e.credit} for asking.</p>}
+          </li>
+        );
+      })}
+    </ol>
+  </main>
+  <Footer />
+</Base>

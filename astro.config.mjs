@@ -10,7 +10,7 @@ export default defineConfig({
   site: SITE,
   trailingSlash: 'always',
   integrations: [react(), sitemap({
-      filter: (page) => !page.includes('/og/'),
+      filter: (page) => !page.includes('/og/') && !page.endsWith('.xml'),
       // Last-changed dates from git (TOOL-150).
       serialize(item) {
         const d = lastmod.get(item.url);

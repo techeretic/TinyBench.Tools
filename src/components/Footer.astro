@@ -2,6 +2,7 @@
 import { tools, liveCategories } from '@pshetye/tools/registry';
 import { categoryHref } from '../../design-system/components/links';
 import { GAMES_URL } from '../lib/games';
+import { FEED_PATH } from '../data/whats-new';
 ---
 <footer class="tb-footer">
   <div class="tb-container tb-footer-inner">
@@ -15,6 +16,8 @@ import { GAMES_URL } from '../lib/games';
     <nav aria-label="Site">
       <a href="/privacy/">Privacy</a>
       <a href="/about/">About</a>
+      <a href="/whats-new/">What's new</a>
+      <a href={FEED_PATH}>Feed</a>
       <a href={GAMES_URL}>Games on prathamesh.tools</a>
       <a href="https://prathamesh.dev" rel="me">Made by Prathamesh Shetye</a>
     </nav>

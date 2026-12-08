@@ -4,9 +4,12 @@ import { getFavorites, getRecent, onPersonalChange } from './personal';
 import { SearchButton } from './CommandPalette';
 import { toolHref, categoryHref } from './links';
 
-/** Ruled-index side panel. The open category fills with its block color; the current tool gets a square marker. */
-export default function SidePanel({ current, open, href = toolHref, catHref = categoryHref, home = '/' }: {
-  current?: string; open?: CategoryId; href?: (slug: string) => string; catHref?: (id: CategoryId) => string; home?: string;
+/**
+ * Ruled-index side panel. The open category fills with its block color; the current tool gets a square marker.
+ * Tools in `newSlugs` (recently added; the site computes it) get a "New" badge.
+ */
+export default function SidePanel({ current, open, href = toolHref, catHref = categoryHref, home = '/', newSlugs = [] }: {
+  current?: string; open?: CategoryId; href?: (slug: string) => string; catHref?: (id: CategoryId) => string; home?: string; newSlugs?: string[];
 }) {
   const [shown, setShown] = useState(false);
   // Favorites, then recent tools that aren't favorites. Read after mount (localStorage).
@@ -51,7 +54,7 @@ export default function SidePanel({ current, open, href = toolHref, catHref = ca
               <span className="tb-swatch" aria-hidden="true" />{c.name}<span className="tb-count">{list.length}</span>
             </a>
             {isOpen && list.map((t) => (
-              <a key={t.slug} className="tb-side-tool" href={href(t.slug)} aria-current={t.slug === current ? 'page' : undefined}>{t.name}</a>
+              <a key={t.slug} className="tb-side-tool" href={href(t.slug)} aria-current={t.slug === current ? 'page' : undefined}>{t.name}{newSlugs.includes(t.slug) && <span className="tb-new">New</span>}</a>
             ))}
           </div>
         );

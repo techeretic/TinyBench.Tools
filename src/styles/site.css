@@ -65,7 +65,7 @@
 .tb-tool-list a:hover { background: var(--cat-soft); }
 .tb-tool-list b { font-family: var(--font-display); font-size: var(--tb-display-sm); letter-spacing: -0.03em; line-height: 1.05; }
 .tb-tool-list a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
-.tb-tool-list span { color: var(--color-text-2); font-size: 1.0625rem; }
+.tb-tool-list a > span { color: var(--color-text-2); font-size: 1.0625rem; }
 @media (max-width: 700px) { .tb-tool-list a { grid-template-columns: minmax(0, 1fr); } }
 
 /* Text pages */
@@ -131,3 +131,13 @@
 .tb-games { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4) var(--tb-gutter); padding-top: var(--space-4); border-top: var(--tb-rule) solid var(--color-text); }
 .tb-games h2, .tb-games p { margin: 0; }
 .tb-games p { margin-top: var(--space-2); max-width: 36rem; }
+
+/* What's new (TOOL-155) */
+.tb-new { display: inline-block; margin-left: var(--space-2); padding: 1px 6px; vertical-align: middle; background: var(--color-accent); color: var(--color-accent-ink); font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: 700; letter-spacing: 0.08em; line-height: 1.5; text-transform: uppercase; }
+.tb-changes { list-style: none; margin: var(--space-8) 0 0; padding: 0; }
+.tb-changes li { padding-block: var(--space-5); border-top: var(--border-w) solid var(--color-text); }
+.tb-prose .tb-changes h2 { margin: var(--space-2) 0; padding-top: 0; border-top: 0; }
+.tb-changes p { margin: 0; }
+.tb-changes .tb-change-credit { margin-top: var(--space-2); color: var(--color-text-2); }
+.tb-latest p a { font-weight: 700; }
+.tb-latest-links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }

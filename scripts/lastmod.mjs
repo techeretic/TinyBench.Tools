@@ -22,6 +22,7 @@ export function lastmodMap(site) {
   for (const t of tools) map.set(`${site}/tools/${t.slug}/`, toolDate.get(t.slug));
   for (const c of liveCategories) map.set(`${site}/category/${c.id}/`, newest(tools.filter((t) => t.category === c.id).map((t) => toolDate.get(t.slug))));
   map.set(`${site}/`, newest([...toolDate.values(), last('src/pages/index.astro', 'src/components', 'design-system')]));
-  for (const page of ['privacy', 'settings', 'about', 'whats-new']) map.set(`${site}/${page}/`, last(`src/pages/${page}.astro`));
+  for (const page of ['privacy', 'settings', 'about']) map.set(`${site}/${page}/`, last(`src/pages/${page}.astro`));
+  map.set(`${site}/whats-new/`, last('src/pages/whats-new.astro', 'src/data/whats-new.ts'));
   return map;
 }

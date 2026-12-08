@@ -4,6 +4,7 @@ import '../styles/site.css';
 import CommandPalette from '../../design-system/components/CommandPalette';
 import InstallDialog from '../components/InstallDialog.astro';
 import { ogImageUrl } from '../lib/og';
+import { FEED_PATH } from '../data/whats-new';
 import type { CategoryId } from '@pshetye/tools/registry';
 // Preload the two Latin fonts every page shows above the fold, so text doesn't reflow when they arrive.
 import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -56,6 +57,7 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/atom+xml" title="TinyBench.Tools: what's new" href={FEED_PATH} />
     <script is:inline>
       // Light/dark before first paint: the saved choice, else the system setting.
       try {
