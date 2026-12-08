@@ -6,7 +6,7 @@
 interface TokenizerJson {
   model: { type: string; vocab: Record<string, number>; merges?: (string | [string, string])[]; unk_token?: string; continuing_subword_prefix?: string; max_input_chars_per_word?: number };
   added_tokens?: { id: number; content: string; special: boolean }[];
-  pre_tokenizer?: { pretokenizers?: { type: string; pattern?: { Regex?: string } }[] };
+  pre_tokenizer?: { type?: string; pretokenizers?: { type: string; pattern?: { Regex?: string } }[] };
 }
 
 // ---- WordPiece ------------------------------------------------------------------------------
@@ -109,7 +109,9 @@ export class Bpe {
     (json.model.merges ?? []).forEach((m, i) => this.ranks.set(Array.isArray(m) ? m.join(' ') : m, i));
     this.special = new Map((json.added_tokens ?? []).map((t) => [t.content, t.id]));
     for (const [k, v] of this.special) this.byId[v] = k;
-    const pattern = json.pre_tokenizer?.pretokenizers?.find((p) => p.type === 'Split')?.pattern?.Regex;
+    // A byte-level pre-tokenizer on its own (Alt Text's model) uses the standard GPT-2 pattern.
+    const pattern = json.pre_tokenizer?.pretokenizers?.find((p) => p.type === 'Split')?.pattern?.Regex
+      ?? (json.pre_tokenizer?.type === 'ByteLevel' ? "'s|'t|'re|'ve|'m|'ll|'d| ?\\p{L}+| ?\\p{N}+| ?[^\\s\\p{L}\\p{N}]+|\\s+(?!\\S)|\\s+" : undefined);
     if (!pattern) throw new Error('Tokenizer has no split pattern.');
     // The pattern uses a scoped flag group, (?i:…), which JavaScript writes differently.
     this.split = new RegExp(pattern.replace("(?i:'s|'t|'re|'ve|'m|'ll|'d)", "(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])"), 'gu');
@@ -162,12 +164,13 @@ export class Bpe {
     return ids;
   }
 
-  /** Text for ids; special tokens are left out. Incomplete UTF-8 at the end is held back. */
-  decode(ids: number[]): string {
+  /** Text for ids; special tokens are left out unless `keepSpecial`. Incomplete UTF-8 at the end is held back. */
+  decode(ids: number[], keepSpecial = false): string {
     const bytes: number[] = [];
     for (const id of ids) {
       const t = this.byId[id];
-      if (t === undefined || this.special.has(t)) continue;
+      if (t === undefined) continue;
+      if (this.special.has(t)) { if (keepSpecial) bytes.push(...new TextEncoder().encode(t)); continue; }
       for (const ch of t) bytes.push(this.bytes.dec.get(ch) ?? 32);
     }
     return new TextDecoder().decode(new Uint8Array(bytes));

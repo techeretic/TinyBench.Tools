@@ -50,6 +50,7 @@ export const ICONS = {
   resize: '<rect x="3.5" y="9.5" width="11" height="11" rx="1.5"/><path d="M13 4h7v7M20 4l-7 7"/>',
   crop: '<path d="M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13"/>',
   translate: '<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.5 3-3 6-6.5 7.5"/><path d="m12 21 4.5-10L21 21M13.5 17.5h6"/>',
+  altText: '<rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 14-4.5-4.5L9 17"/><path d="M7 21h10"/>',
   speak: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   summarize: '<path d="M4 6h16M4 10h16M4 14h9M4 18h6"/><path d="m17 14 1.2 2.8L21 18l-2.8 1.2L17 22l-1.2-2.8L13 18l2.8-1.2z"/>',
   askDocs: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5M14 3l5 5v3"/><circle cx="17" cy="17" r="3"/><path d="M19.5 19.5 22 22"/>',

@@ -358,5 +358,9 @@
  "text-to-speech": {
   "phone": 687,
   "wide": 1182
+ },
+ "alt-text": {
+  "phone": 479,
+  "wide": 1159
  }
 }

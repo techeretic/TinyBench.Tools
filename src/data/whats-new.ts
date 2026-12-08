@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T14:59:41Z',
+    title: 'Alt Text Generator',
+    text: 'AI on your device writes alt text, a longer description and tags for your images, with CSV and JSON export for whole batches.',
+    tool: 'alt-text',
+  },
+  {
     date: '2026-12-08T14:22:33Z',
     title: 'Text to Speech',
     text: 'Natural-sounding voices that run on your device: read text aloud sentence by sentence, then download it as WAV or MP3.',

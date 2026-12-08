@@ -504,6 +504,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'alt-text',
+    name: 'Alt Text Generator',
+    icon: 'altText',
+    category: 'ai',
+    summary: 'Write alt text, descriptions and keyword tags for your images with AI on your device.',
+    description: 'Drop images and get alt text for the web, a longer description and keyword tags, written by a small AI model that runs in your browser: your images are never uploaded. Alt text is kept within 125 characters so screen readers read it in one go, and you can edit it before you copy it, on its own or as a ready <img> tag. Describe a whole folder at once and export the results as CSV or JSON.',
+    keywords: ['alt text generator', 'image alt text', 'ai alt text', 'image description generator', 'image caption generator', 'describe image', 'image to text description', 'image keywords', 'image tags generator', 'accessibility alt text', 'bulk alt text', 'private image captioning', 'offline image captioning'],
+    howTo: ['Download the image description model once (it is then used offline).', 'Drop one image or many, choose whether you also want a longer description and tags, and press Describe.', 'Edit the alt text if needed, then copy it or the <img> tag, or export everything as CSV or JSON.'],
+    faq: [
+      { q: 'Are my images uploaded?', a: 'No. The model runs in your browser, so your images never leave your device. Only the model is downloaded, once.' },
+      { q: 'Why 125 characters?', a: 'Screen readers read alt text in one go, and many guides suggest keeping it short, about 125 characters. The tool always stays within that, cutting at a natural break, and you can edit it.' },
+      { q: 'Is the alt text always right?', a: 'It is a good first draft. The model can miss details or misread text in the image, and it doesn’t know why the image is on your page, so check it and add what matters, such as names or the point the image makes.' },
+      { q: 'Can I do many images at once?', a: 'Yes. Drop a batch; they are described one after another, and you can export the file names with their alt text, descriptions and tags as CSV or JSON.' },
+      { q: 'Which model does it use?', a: 'An open vision-language model of about 230 million parameters, licensed MIT, with 8-bit weights (about 260 MB), run on the processor.' },
+    ],
+  },
+  {
     slug: 'text-to-speech',
     name: 'Text to Speech',
     icon: 'speak',

@@ -656,3 +656,9 @@ textarea.sf-json { min-height: 5rem; }
 .tts-sentence:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
 .tts-sentence:disabled { cursor: default; opacity: 0.7; }
 .tts-sentence.current { background: var(--color-accent-soft); opacity: 1; }
+
+/* Alt Text (TOOL-116): a thumbnail beside each image's results. */
+.alt-item { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: start; }
+.alt-thumb { width: 9rem; max-height: 9rem; object-fit: contain; border-radius: var(--radius-sm); background: var(--color-surface-sunken); }
+.alt-name { overflow-wrap: anywhere; }
+@media (max-width: 34rem) { .alt-item { grid-template-columns: 1fr; } .alt-thumb { width: 100%; max-height: 14rem; } }

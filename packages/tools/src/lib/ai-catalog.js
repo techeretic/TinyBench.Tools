@@ -88,6 +88,26 @@ export const models = [
     webgpu: 'cpu',
     license: 'Apache-2.0',
   },
+  // Alt Text (TOOL-116): a 230M-parameter vision-language model (MIT), 8-bit weights, run on the
+  // processor: image encoder, token embeddings, text encoder and decoder.
+  {
+    id: 'describe-image-v1',
+    name: 'image description model',
+    source: 'hub',
+    repo: 'onnx-community/Florence-2-base-ft',
+    revision: 'e88a44eaf3791a35eae0c5a47b3dbcd36e67eb6f',
+    files: [
+      { path: 'onnx/vision_encoder_quantized.onnx', bytes: 93746540, sha256: '3b79d54f23f666f731549db23cb070c35a979ce19cbd9720e90e67a78dc9768c' },
+      { path: 'onnx/embed_tokens_quantized.onnx', bytes: 39390433, sha256: '6b2258db1c8ee9b160576ccde3cd3814d83a2edaed0dd1c6ca9ff3c38fa62214' },
+      { path: 'onnx/encoder_model_quantized.onnx', bytes: 43651493, sha256: 'f4ad7a68f1fb875d3bcf735ea14a7021b7ba7e83baf7cf10289881b4ed6d9b85' },
+      { path: 'onnx/decoder_model_merged_quantized.onnx', bytes: 98177697, sha256: 'f22f52f980c33df0efa15932c2f3db6d9d3595ce6387eca938b8cfe23dc4c641' },
+      { path: 'tokenizer.json', bytes: 2297961, sha256: 'd69dcdb2323e124ac4f800cb9863ddccea0d7bb11e16125e8df3bd60f2f8aeac' },
+      { path: 'config.json', bytes: 5432, sha256: 'd90c22ed72eb55291f183fcd9b98ebd3bd3d92bfcffb6c7f6e1606085e793525' },
+    ],
+    memoryMB: 1000,
+    webgpu: 'cpu',
+    license: 'MIT',
+  },
   // Text to Speech (TOOL-115): an 82M-parameter speech model (Apache-2.0), 8-bit weights, run on
   // the processor, with six voices (each a 510 × 256 table of style vectors).
   {
