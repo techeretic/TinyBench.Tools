@@ -80,3 +80,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tell search engines which pages changed (TOOL-151). Never blocks a deploy.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/indexnow.mjs
+          sparse-checkout-cone-mode: false
+      - name: IndexNow
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          since=""
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            since=$(gh api "repos/${{ github.repository }}/commits/$BEFORE" -q .commit.committer.date || true)
+          fi
+          sleep 30
+          node scripts/indexnow.mjs --since "$since"
