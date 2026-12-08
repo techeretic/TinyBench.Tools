@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T16:07:39Z',
+    title: 'Portrait Blur',
+    text: 'Give any photo a portrait-lens look: AI depth on your device blurs the background more the farther it is, and you tap what stays sharp.',
+    tool: 'portrait-blur',
+  },
+  {
     date: '2026-12-08T15:41:40Z',
     title: 'Object Eraser',
     text: 'Paint over people, wires or blemishes and AI on your device fills in the background, keeping the photo’s full resolution.',

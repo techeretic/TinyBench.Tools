@@ -366,5 +366,9 @@
  "object-eraser": {
   "phone": 348,
   "wide": 1070
+ },
+ "portrait-blur": {
+  "phone": 396,
+  "wide": 1136
  }
 }

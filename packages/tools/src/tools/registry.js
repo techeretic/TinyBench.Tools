@@ -520,6 +520,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'portrait-blur',
+    name: 'Portrait Blur',
+    icon: 'portrait',
+    category: 'images',
+    summary: 'Blur the background of any photo like a portrait lens, with AI depth on your device.',
+    description: 'Give any photo the look of a portrait lens: an AI depth model works out how far away each part of the photo is, and the background gets a soft blur that grows with distance, while what you tap stays sharp. It runs in your browser, so your photo is never uploaded. Set the blur strength and how gradually it falls off, check the depth map, optionally sharpen the subject’s edges, and download a full-resolution JPEG or PNG.',
+    keywords: ['portrait mode', 'blur background', 'background blur', 'bokeh effect', 'depth of field', 'blur photo background', 'portrait blur', 'depth map', 'ai background blur', 'fake bokeh', 'lens blur', 'private photo editor'],
+    howTo: ['Download the depth model once (it is then used offline).', 'Drop a photo: the nearest subject is put in focus. Tap anywhere to focus there instead.', 'Set the blur strength and falloff, check the depth map if you like, then download as JPEG or PNG.'],
+    faq: [
+      { q: 'Is my photo uploaded?', a: 'No. The depth model runs in your browser, so the photo never leaves your device. Only the model is downloaded, once.' },
+      { q: 'How does it know what to blur?', a: 'A depth model estimates how near each part of the photo is. Whatever is at the depth you focus on stays sharp; things farther away blur more and more, and nearer things blur gently, much like a real lens.' },
+      { q: 'What do the controls do?', a: 'Blur strength sets how soft the farthest background gets. Falloff sets how gradually the blur grows away from the focus: low makes a sharp cut-off, high a gentle fade. Sharper subject edges adds a small subject model so hair and outlines stay crisp.' },
+      { q: 'Does the photo lose resolution?', a: 'No. It is saved at its full size, up to 16 megapixels, the most phones can draw; larger photos are scaled to that.' },
+      { q: 'Which model does it use?', a: 'An open depth model (Apache-2.0) with 8-bit weights, about 26 MB, run on the processor.' },
+    ],
+  },
+  {
     slug: 'alt-text',
     name: 'Alt Text Generator',
     icon: 'altText',

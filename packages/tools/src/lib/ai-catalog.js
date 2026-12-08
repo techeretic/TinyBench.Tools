@@ -104,6 +104,19 @@ export const models = [
     webgpu: 'preferred',
     license: 'Apache-2.0',
   },
+  // Portrait Blur (TOOL-118): a small monocular depth model (Apache-2.0), 8-bit weights, input
+  // about 518 px on the short side. Output matches full precision closely (correlation 0.999).
+  {
+    id: 'depth-v1',
+    name: 'depth model',
+    source: 'site',
+    repo: 'onnx-community/depth-anything-v2-small',
+    revision: '4472b7362082ad9968fee890ca0f1e5aca36b93d',
+    files: [{ path: 'onnx/model_quantized.onnx', bytes: 27258801, sha256: 'fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d' }],
+    memoryMB: 400,
+    webgpu: 'cpu',
+    license: 'Apache-2.0',
+  },
   // Alt Text (TOOL-116): a 230M-parameter vision-language model (MIT), 8-bit weights, run on the
   // processor: image encoder, token embeddings, text encoder and decoder.
   {

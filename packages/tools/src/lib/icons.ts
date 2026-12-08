@@ -51,6 +51,7 @@ export const ICONS = {
   crop: '<path d="M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13"/>',
   translate: '<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.5 3-3 6-6.5 7.5"/><path d="m12 21 4.5-10L21 21M13.5 17.5h6"/>',
   altText: '<rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 14-4.5-4.5L9 17"/><path d="M7 21h10"/>',
+  portrait: '<circle cx="12" cy="9" r="3.5"/><path d="M5.5 20c.8-3.3 3.4-5.5 6.5-5.5s5.7 2.2 6.5 5.5"/><path d="M3 5v2M3 11v2M21 5v2M21 11v2M3 17v2M21 17v2" stroke-dasharray="1 2"/>',
   objectErase: '<path d="m4 20 9.5-9.5M15 4v3M19.5 6.5l-2 2M20 11h-3M12.5 5.5l1.5 1.5"/><path d="M7 9.5c-1.5 0-3 1-3 3s1.5 3 3 3" stroke-dasharray="2 2"/>',
   speak: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   summarize: '<path d="M4 6h16M4 10h16M4 14h9M4 18h6"/><path d="m17 14 1.2 2.8L21 18l-2.8 1.2L17 22l-1.2-2.8L13 18l2.8-1.2z"/>',
