@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T21:25:10Z',
+    title: 'Image Splitter',
+    tool: 'image-splitter',
+    text: 'Cut an image into a grid, carousel slides or sprite-sheet frames with pixel-exact tiles, or join several images into one.',
+  },
+  {
     date: '2026-12-08T20:42:57Z',
     title: 'Image Compare',
     tool: 'image-compare',

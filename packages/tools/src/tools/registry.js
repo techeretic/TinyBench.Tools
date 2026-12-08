@@ -912,6 +912,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'image-splitter',
+    name: 'Image Splitter',
+    icon: 'imageSplit',
+    category: 'images',
+    summary: 'Cut one image into a grid, carousel slides or sprite-sheet frames, or join several images into one.',
+    description: 'Split a picture into a grid for a seamless carousel post or a profile grid, into equal slices, or into tiles to print a poster on several pages. A live preview shows every cut, and a gutter setting leaves out a strip between tiles so the picture still lines up when the tiles are shown with gaps. Cut a sprite sheet into its frames by frame size, offset and spacing, leaving out empty frames. Tiles are numbered in reading order or by row and column, and download as a ZIP of PNG (pixel-exact), JPEG or WebP files. The second mode does the reverse: join images top to bottom or side by side into one long image, with a gap and background colour. Nothing is uploaded.',
+    keywords: ['image splitter', 'split image into grid', 'grid maker', 'carousel splitter', 'seamless carousel', 'split image into 9', 'photo grid splitter', 'image slicer', 'sprite sheet cutter', 'split sprite sheet', 'poster tiles', 'join images', 'stitch images', 'combine images vertically', 'merge images side by side'],
+    howTo: ['Drop an image and choose a grid (3 × 3, 1 × 3 for a carousel, or your own rows and columns) or sprite-sheet frames.', 'Check the cut lines in the preview; add a gutter if the tiles will be shown with gaps, and pick the format and file names.', 'Download the tiles as a ZIP. To go the other way, switch to Join images, drop several and download one combined image.'],
+    faq: [
+      { q: 'Are my images uploaded?', a: 'No. Cutting and joining happen in your browser, and your images never leave your device.' },
+      { q: 'Will the tiles line up exactly?', a: 'Yes. Every cut is on a whole pixel and no tile is resized, so PNG tiles put back together give the original pixel for pixel. When the size does not divide evenly, some tiles are one pixel larger.' },
+      { q: 'What is the gutter for?', a: 'Some apps show grid posts with a thin gap between them, and printed tiles may lose a margin. A gutter leaves out a strip of that width between tiles, so the picture continues naturally across the gaps instead of looking shifted.' },
+      { q: 'How do I post a seamless carousel?', a: 'Use a wide image, choose 1 × 3 (or 1 × as many slides as you want), download, and post the numbered tiles in order. For a square carousel, make the image three times as wide as it is tall.' },
+      { q: 'Can it cut sprite sheets?', a: 'Yes. Choose Sprite sheet frames and set the frame size, the offset of the first frame and any spacing between frames. Empty, fully transparent frames can be left out.' },
+    ],
+  },
+  {
     slug: 'screenshot-beautifier',
     name: 'Screenshot Beautifier',
     icon: 'screenshot',

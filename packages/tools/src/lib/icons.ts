@@ -53,6 +53,7 @@ export const ICONS = {
   altText: '<rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 14-4.5-4.5L9 17"/><path d="M7 21h10"/>',
   portrait: '<circle cx="12" cy="9" r="3.5"/><path d="M5.5 20c.8-3.3 3.4-5.5 6.5-5.5s5.7 2.2 6.5 5.5"/><path d="M3 5v2M3 11v2M21 5v2M21 11v2M3 17v2M21 17v2" stroke-dasharray="1 2"/>',
   denoise: '<path d="M3 12h2l2-5 3 10 3-12 3 9 2-2h3"/><path d="M4 20 20 4" stroke-dasharray="2 2"/>',
+  imageSplit: '<rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/>',
   imageCompare: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 2v20"/><path d="m7 10-2 2 2 2"/><path d="m17 10 2 2-2 2"/>',
   watermarkImage: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 16 5-5 4 4"/><path d="M12 19l3-8 3 8"/><path d="M13.2 16.5h3.6"/>',
   idPhoto: '<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M7 18.5c.9-2.4 2.8-3.6 5-3.6s4.1 1.2 5 3.6"/>',

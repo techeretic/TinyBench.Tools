@@ -398,5 +398,9 @@
  "image-compare": {
   "phone": 242,
   "wide": 1179
+ },
+ "image-splitter": {
+  "phone": 636,
+  "wide": 1205
  }
 }
