@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://tinybench.tools"><img src="https://img.shields.io/badge/try_it-tinybench.tools-4f46e5?style=flat-square" alt="Try it at tinybench.tools"></a>
   <a href="https://www.npmjs.com/package/@pshetye/tools"><img src="https://img.shields.io/npm/v/@pshetye/tools?style=flat-square&color=4f46e5&label=npm" alt="npm version"></a>
   <img src="https://img.shields.io/badge/tools-74-db2777?style=flat-square" alt="74 tools">
   <img src="https://img.shields.io/badge/uploads-zero-047857?style=flat-square" alt="Zero uploads">
@@ -19,9 +20,9 @@
 ---
 
 > [!TIP]
-> ### 🛠️ TinyBench.Tools is coming soon
-> A brand-new home for every tool in this package, with a fresh design, built on this library.
-> Until it launches, you can use them all at **[prathamesh.tools](https://prathamesh.tools)**.
+> ### 🛠️ TinyBench.Tools is live
+> Every tool in this package, with a fresh design, at **[tinybench.tools](https://tinybench.tools)**.
+> Free, no account, nothing uploaded, and it works offline. The tools also power **[prathamesh.tools](https://prathamesh.tools)**.
 
 ## ✨ Why it's different
 
@@ -173,5 +174,5 @@ git checkout vX.Y.Z && npm ci && npm publish   # passkey 2FA prompt
 ---
 
 <p align="center">
-  Made with ☕ by <a href="https://prathamesh.dev">Prathamesh Shetye</a> · Powers <a href="https://prathamesh.tools">prathamesh.tools</a> · <b>TinyBench.Tools: coming soon</b>
+  Made with ☕ by <a href="https://prathamesh.dev">Prathamesh Shetye</a> · Powers <a href="https://tinybench.tools"><b>TinyBench.Tools</b></a> and <a href="https://prathamesh.tools">prathamesh.tools</a>
 </p>
