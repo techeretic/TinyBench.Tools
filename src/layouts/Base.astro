@@ -2,6 +2,7 @@
 import '../../design-system/index.css';
 import '../styles/site.css';
 import CommandPalette from '../../design-system/components/CommandPalette';
+import InstallDialog from '../components/InstallDialog.astro';
 import { ogImageUrl } from '../lib/og';
 import type { CategoryId } from '@pshetye/tools/registry';
 // Preload the two Latin fonts every page shows above the fold, so text doesn't reflow when they arrive.
@@ -29,6 +30,7 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Counts what the page sends (TOOL-143). Deferred scripts run in order, so this one runs before every module script. -->
     <script is:inline defer src="/upload-meter.js"></script>
+    <script is:inline defer src="/install.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -67,6 +69,7 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
     <a class="skip-link" href="#content">Skip to content</a>
     <slot />
     <CommandPalette client:idle />
+    <InstallDialog />
     <script>
       // A file dropped on the home page is kept 10 minutes (TOOL-103); delete it once it's older.
       import { purgeExpiredFiles } from '@pshetye/tools/lib/handoff';

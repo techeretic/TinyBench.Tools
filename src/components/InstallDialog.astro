@@ -1,0 +1,14 @@
+---
+// Steps for browsers without an install prompt (TOOL-144). Opened by public/install.js.
+const app = import.meta.env.PUBLIC_TB_APP === '1';
+---
+{!app && (
+  <dialog id="tb-install" class="tb-install" aria-labelledby="tb-install-title">
+    <form method="dialog" class="tb-install-body">
+      <h2 id="tb-install-title" class="tb-display sm">Install TinyBench</h2>
+      <p>Keep it on your home screen or dock. It opens like an app and works with no connection.</p>
+      <ol></ol>
+      <button class="btn" value="close">Close</button>
+    </form>
+  </dialog>
+)}

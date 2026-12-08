@@ -16,7 +16,7 @@ const DIST = new URL('../dist/', import.meta.url).pathname;
 // Noto chunks) only for non-Latin text in PDF tools: both cached on first use, not up front.
 // vendor/ort (the 28 MB on-device AI engine) is cached on first use too. models/ never goes
 // through this cache: AI tools keep models in OPFS themselves (TOOL-106).
-const SKIP = [/^vendor\/pdfjs\/(cmaps|wasm|iccs)\//, /^vendor\/qpdf\//, /^vendor\/ort\//, /^models\//, /^vendor\/fonts\/.*\.ttf$/, /^og\//, /^sw\.js$/, /^CNAME$/, /^robots\.txt$/, /^sitemap.*\.xml$/, /\.map$/, /(^|\/)LICENSE[^/]*$/];
+const SKIP = [/^vendor\/pdfjs\/(cmaps|wasm|iccs)\//, /^vendor\/qpdf\//, /^vendor\/ort\//, /^models\//, /^vendor\/fonts\/.*\.ttf$/, /^og\//, /^screenshots\//, /^sw\.js$/, /^CNAME$/, /^robots\.txt$/, /^sitemap.*\.xml$/, /\.map$/, /(^|\/)LICENSE[^/]*$/];
 // Files larger than this are cached on first use instead of up front.
 const MAX_PRECACHE_BYTES = 2 * 1024 * 1024;
 // Non-page files at least this big go in the background tier.

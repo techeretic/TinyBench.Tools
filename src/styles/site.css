@@ -44,7 +44,7 @@
 .tb-index li a:hover { text-decoration: underline; }
 
 /* Side-panel pages */
-.tb-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--tb-pad); border-bottom: var(--border-w) solid var(--color-text); }
+.tb-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--tb-pad); border-bottom: var(--border-w) solid var(--color-text); }
 .tb-crumbs { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--text-sm); font-weight: 600; }
 .tb-crumbs a { text-decoration: none; }
 .tb-crumbs a:hover { text-decoration: underline; }
@@ -112,3 +112,17 @@
 .tb-meter[data-offline] .tb-meter-dot { background: var(--color-text-muted); }
 .tb-meter[data-sent] .tb-stat { border-color: var(--color-warn); }
 .tb-meter-small { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+/* Install (TOOL-144) */
+.tb-install-btn[hidden] { display: none; }
+.tb-install { width: min(520px, calc(100vw - 32px)); margin: 12vh auto auto; padding: 0; border: var(--tb-rule) solid var(--color-text); background: var(--color-surface); color: var(--color-text); box-shadow: var(--tb-offset); }
+.tb-install::backdrop { background: var(--color-backdrop); }
+.tb-install-body { display: grid; gap: var(--space-4); padding: var(--space-6); }
+.tb-install-body h2, .tb-install-body p, .tb-install-body ol { margin: 0; }
+.tb-install-body ol { padding-left: 1.25rem; line-height: 1.7; }
+.tb-install-body .btn { justify-self: start; }
+/* Phones: the breadcrumb gets its own line, and Install shows just its icon. */
+@media (max-width: 600px) {
+  .tb-topbar .tb-crumbs { flex: 1 1 100%; }
+  .tb-install-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

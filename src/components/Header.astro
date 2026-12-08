@@ -1,6 +1,7 @@
 ---
 import { SearchButton } from '../../design-system/components/CommandPalette';
 import SchemeButton from './SchemeButton.astro';
+import InstallButton from './InstallButton.astro';
 const path = Astro.url.pathname;
 ---
 <header class="tb-container tb-header">
@@ -13,6 +14,7 @@ const path = Astro.url.pathname;
   <span class="tb-push"></span>
   <div class="tb-header-actions">
     <SearchButton client:load />
+    <InstallButton />
     <SchemeButton />
   </div>
 </header>

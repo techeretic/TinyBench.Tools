@@ -1,0 +1,11 @@
+---
+// Install button (TOOL-144); wired up by public/install.js. Hidden until that script shows it,
+// and never in the macOS app, which is already an app.
+const app = import.meta.env.PUBLIC_TB_APP === '1';
+---
+{!app && (
+  <button type="button" class="btn tb-install-btn" data-install hidden title="Install TinyBench">
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" /></svg>
+    <span>Install</span>
+  </button>
+)}
