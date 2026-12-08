@@ -283,6 +283,12 @@ textarea.inv-addr { min-height: 4.5rem; font-family: inherit; font-size: inherit
 .inv-logo { max-height: 2.5rem; max-width: 8rem; object-fit: contain; }
 .inv-logo-btn { cursor: pointer; }
 
+/* On-device AI: model notice, download and device line (TOOL-106) */
+.model-panel { display: flex; flex-direction: column; gap: var(--space-2); }
+.model-progress { flex: 1 1 12rem; display: flex; flex-direction: column; gap: var(--space-1); }
+.model-ready { display: flex; gap: var(--space-1); align-items: center; flex-wrap: wrap; }
+.model-ready svg { color: var(--cat); }
+
 /* Media: Video to GIF */
 .vg-player { display: block; width: 100%; max-height: 24rem; border-radius: var(--radius-md); background: var(--color-surface-sunken); }
 .vg-progress { flex: 1 1 12rem; display: flex; flex-direction: column; gap: var(--space-1); }

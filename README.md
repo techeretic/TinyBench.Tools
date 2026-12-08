@@ -65,7 +65,7 @@ export default defineConfig({
 });
 ```
 
-**2. Copy the runtime files** (pdf.js data, the qpdf WASM engine, Noto font chunks) into your public folder:
+**2. Copy the runtime files** (pdf.js data, the qpdf WASM engine, Noto font chunks, the on-device AI runtime and the small AI models) into your public folder:
 
 ```jsonc
 // package.json
@@ -75,7 +75,7 @@ export default defineConfig({
 }
 ```
 
-Add `public/vendor/` and `public/qpdf-worker.js` to `.gitignore`.
+Add `public/vendor/`, `public/models/` and `public/qpdf-worker.js` to `.gitignore`. If your site has an offline service worker, cache `vendor/ort/` (a 28 MB engine) and `models/` on use, not at install.
 
 **3. Render a tool:**
 
@@ -95,16 +95,16 @@ export const Page = () => <Tool slug="merge-pdf" />;
 
 Render tools on the client only (in Astro, `client:only="react"`). Requires **React 19**, **Vite** (or Astro) and **Node 22+**.
 
-Render tools through `<Tool>`: besides lazy loading, it connects each tool's visible labels to their controls for screen readers, and opens files handed over from another page. To hand files to a tool (say, from a "drop any file" page), call `await handOffFiles(slug, files)` and then navigate to that tool's page: its drop area takes them, or a text tool gets the file's text. Dropped files are kept in this browser's IndexedDB for 10 minutes (`keepFiles`, then `handOffTo(slug)` for each tool chosen), so the user can try more than one tool; after that they're deleted. Call `purgeExpiredFiles()` on every page load and `clearKeptFiles()` from "erase my data" buttons. If you render from `loaders` yourself, call `observeLabels(element)` on the element that holds the tool. Every tool passes an automated WCAG 2.1 AA scan in light and dark (`tests/a11y.spec.ts`).
+Render tools through `<Tool>`: besides lazy loading, it connects each tool's visible labels to their controls for screen readers, and opens files handed over from another page. To hand files to a tool (say, from a "drop any file" page), call `await handOffFiles(slug, files)` and then navigate to that tool's page: its drop area takes them, or a text tool gets the file's text. Dropped files are kept in this browser's IndexedDB for 10 minutes (`keepFiles`, then `handOffTo(slug)` for each tool chosen), so the user can try more than one tool; after that they're deleted. Call `purgeExpiredFiles()` on every page load and `clearKeptFiles()` from "erase my data" buttons. AI tools run their models on the device: the model downloads once, after the user presses Download under a visible notice, and is kept in the browser's private file storage (OPFS). Show a "Downloaded AI models" list in your settings page with `listSavedModels()` and `deleteModel(id)` (listen with `onModelsChange`), and call `clearModels()` from "erase my data" buttons. If you render from `loaders` yourself, call `observeLabels(element)` on the element that holds the tool. Every tool passes an automated WCAG 2.1 AA scan in light and dark (`tests/a11y.spec.ts`).
 
 ## 📦 Entry points
 
 | Import | What you get |
 | --- | --- |
-| `@pshetye/tools` | `configureTools`, `Tool`, `loaders`, `observeLabels`, `handOffFiles`, and the registry (`tools`, `categories`, `toolBySlug`, `toolsIn`, …) |
+| `@pshetye/tools` | `configureTools`, `Tool`, `loaders`, `observeLabels`, `handOffFiles`, the AI model API (`useModel`, `ModelPanel`, `ModelSession`, `listSavedModels`, `deleteModel`, `clearModels`), and the registry (`tools`, `categories`, `toolBySlug`, `toolsIn`, …) |
 | `@pshetye/tools/registry` | Just the data: plain JS, so build scripts in Node can read it too |
 | `@pshetye/tools/ds` | Design-system components (Button, Field, Panel, Dropzone, …) so your site UI matches the tools |
-| `@pshetye/tools/components/<Name>` | Icon, ui, JsonView, KVTable, NetworkNote, SchemaForm, ChatMarkdown, SortableList |
+| `@pshetye/tools/components/<Name>` | Icon, ui, JsonView, KVTable, NetworkNote, ModelPanel, SchemaForm, ChatMarkdown, SortableList |
 | `@pshetye/tools/lib/<name>` | Tool logic (pdf, image, color, icons, …) |
 | `@pshetye/tools/styles/*.css` | `index.css` = `tokens.css` + `base.css` + `components.css` + `utilities.css` |
 
@@ -139,10 +139,16 @@ npm install
 npm run dev                 # playground at http://localhost:4322: every tool at /tools/<slug>/
 npm run typecheck
 npm run check:ds            # design-system lint: no hard-coded colors or fixed inline styles
-npm run build && npm test   # Playwright against the built playground (~210 tests)
+npm run build && npm test   # Playwright against the built playground (~230 tests)
 ```
 
-Add `?theme=dark` (or any theme id) to a playground URL to try a theme.
+Add `?theme=dark` (or any theme id) to a playground URL to try a theme. `/ai-selftest/` runs the on-device AI path end to end with a tiny test model, and shows whether the browser uses WebGPU or WebAssembly.
+
+### 🤖 Adding an AI tool
+
+1. Add the model to `src/lib/ai-catalog.js`: a plain description as its name, the repo and pinned revision, and every file's exact size and SHA-256. Under ~50 MB → `source: 'site'` (the site serves it; `tools-assets` fetches and checks it at build time); larger → `source: 'hub'` (decision TOOL-139).
+2. In the tool: `const model = useModel(id)`, render `<ModelPanel model={model} />` above the tool's own UI, and once `model.status === 'ready'` run it with `ModelSession.open(model.spec, model.backend!)` (a worker; WebGPU when available, WebAssembly otherwise).
+3. Say in the tool's FAQ what downloads, how big, and that files stay on the device.
 
 ### ➕ Adding a tool
 

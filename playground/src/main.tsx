@@ -3,6 +3,9 @@ import '../../src/styles/index.css';
 import './playground.css';
 import { categories, toolBySlug, toolsIn, Tool } from '../../src';
 import * as handoff from '../../src/lib/handoff';
+import { lazy, Suspense } from 'react';
+
+const AiSelfTest = lazy(() => import('./ai-selftest'));
 
 // Theme: ?theme=<id> (any [data-theme] block in tokens.css).
 const theme = new URLSearchParams(location.search).get('theme');
@@ -39,4 +42,7 @@ function ToolPage({ slug }: { slug: string }) {
 const m = location.pathname.match(/^\/tools\/([^/]+)\/?$/);
 // Tests hand files over like a site's drop router would (tests/handoff.spec.ts).
 (window as unknown as { handoff: typeof handoff }).handoff = handoff;
-createRoot(document.getElementById('app')!).render(m ? <ToolPage slug={m[1]} /> : <Index />);
+const page = location.pathname.startsWith('/ai-selftest')
+  ? <Suspense fallback={null}><AiSelfTest /></Suspense>
+  : m ? <ToolPage slug={m[1]} /> : <Index />;
+createRoot(document.getElementById('app')!).render(page);
