@@ -1,11 +1,22 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { lastmodMap } from './scripts/lastmod.mjs';
+
+const SITE = 'https://tinybench.tools';
+const lastmod = lastmodMap(SITE);
 
 export default defineConfig({
-  site: 'https://tinybench.tools',
+  site: SITE,
   trailingSlash: 'always',
-  integrations: [react(), sitemap({ filter: (page) => !page.includes('/og/') })],
+  integrations: [react(), sitemap({
+      filter: (page) => !page.includes('/og/'),
+      // Last-changed dates from git (TOOL-150).
+      serialize(item) {
+        const d = lastmod.get(item.url);
+        return d ? { ...item, lastmod: d.toISOString() } : item;
+      },
+    })],
   // @pshetye/tools ships TypeScript source: Vite compiles it like our own code,
   // so its workers, ?url assets and per-tool chunks keep working.
   vite: {

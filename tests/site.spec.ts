@@ -206,3 +206,13 @@ test.describe('wide screens', () => {
     });
   }
 });
+
+test('sitemap: every page has a last-changed date (TOOL-150)', async ({ request }) => {
+  const xml = await (await request.get('/sitemap-0.xml')).text();
+  const urls = [...xml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)];
+  for (const t of tools) expect(urls.some(([, loc]) => loc.endsWith(`/tools/${t.slug}/`)), t.slug).toBe(true);
+  for (const [, loc, mod] of urls) {
+    expect(mod, `${loc} lastmod`).toBeTruthy();
+    expect(Date.parse(mod!), loc).toBeLessThanOrEqual(Date.now() + 60_000);
+  }
+});
