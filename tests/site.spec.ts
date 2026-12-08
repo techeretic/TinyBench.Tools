@@ -7,7 +7,9 @@ test.describe('every tool page', () => {
       await openTool(page, t.slug);
       await expect(page.locator('h1').first()).toHaveText(t.name);
       expect((await page.locator('.tool-root').innerText()).trim().length, 'tool rendered something').toBeGreaterThan(0);
-      await expect(page.locator(`.tb-side-tool[aria-current="page"]`)).toHaveText(t.name);
+      // A recently added tool carries a "New" badge in the side panel (TOOL-155).
+      const name = t.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      await expect(page.locator(`.tb-side-tool[aria-current="page"]`)).toHaveText(new RegExp(`^${name}(New)?$`));
       await page.setViewportSize({ width: 390, height: 844 });
       await page.waitForTimeout(150);
       expect(await overflow(page), 'no sideways scroll at 390px').toBeLessThanOrEqual(0);
