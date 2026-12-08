@@ -23,6 +23,30 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T11:42:45Z',
+    title: 'Extract Audio from Video',
+    tool: 'extract-audio',
+    text: 'Save the sound from a video as MP3, M4A or WAV, without uploading it.',
+  },
+  {
+    date: '2026-12-08T11:42:45Z',
+    title: 'Convert Video',
+    tool: 'convert-video',
+    text: 'Convert videos between MP4, WebM, MOV and MKV, copying the streams with no quality loss when they fit.',
+  },
+  {
+    date: '2026-12-08T11:42:45Z',
+    title: 'Trim & Cut Video',
+    tool: 'trim-video',
+    text: 'Cut a video to the exact frame, or keep several parts and join them; rotate or mute it too.',
+  },
+  {
+    date: '2026-12-08T11:42:45Z',
+    title: 'Compress Video',
+    tool: 'compress-video',
+    text: 'Shrink a video to a target size like 25 MB, or a quality you choose, using your device’s video encoder.',
+  },
+  {
     date: '2026-12-08T11:19:24Z',
     title: 'Screenshot Beautifier',
     tool: 'screenshot-beautifier',

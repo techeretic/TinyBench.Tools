@@ -330,5 +330,21 @@
  "screenshot-beautifier": {
   "phone": 163,
   "wide": 1091
+ },
+ "compress-video": {
+  "phone": 117,
+  "wide": 1005
+ },
+ "trim-video": {
+  "phone": 117,
+  "wide": 1028
+ },
+ "convert-video": {
+  "phone": 117,
+  "wide": 936
+ },
+ "extract-audio": {
+  "phone": 117,
+  "wide": 916
  }
 }

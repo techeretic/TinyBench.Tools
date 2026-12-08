@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="@pshetye/tools: 83 private tools that run in your browser" width="100%">
+  <img src="docs/banner.svg" alt="@pshetye/tools: 87 private tools that run in your browser" width="100%">
 </p>
 
 <p align="center">
   <a href="https://tinybench.tools"><img src="https://img.shields.io/badge/try_it-tinybench.tools-4f46e5?style=flat-square" alt="Try it at tinybench.tools"></a>
-  <img src="https://img.shields.io/badge/tools-83-db2777?style=flat-square" alt="83 tools">
+  <img src="https://img.shields.io/badge/tools-87-db2777?style=flat-square" alt="87 tools">
   <img src="https://img.shields.io/badge/uploads-zero-047857?style=flat-square" alt="Zero uploads">
   <img src="https://img.shields.io/badge/works-offline-0e7490?style=flat-square" alt="Works offline">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square" alt="React 19">
@@ -46,7 +46,7 @@
 | 🖼️ | **Images** (13) | Photo Editor · Screenshot Beautifier · Background Remover · Blur Faces & Plates · Image to Text (OCR) · Image Upscaler · Compressor · Converter · Resizer · Crop & Rotate · Color Picker · EXIF Viewer & Remover · Favicon Generator |
 | 🧮 | **Utilities** (7) | QR Code · Unit Converter · Focus Timer · Date Calculator · Time Zone Converter · Invoice Generator · Barcode Generator |
 | 🛡️ | **Security** (6) | Password Generator · Certificate Decoder · SSH Key Generator · Hash Generator · Encrypt / Decrypt · TOTP / 2FA Codes |
-| 🎬 | **Media** (4) | Audio Trimmer · Voice Recorder · Screen Recorder · Video to GIF |
+| 🎬 | **Media** (8) | Compress Video · Trim & Cut Video · Convert Video · Extract Audio from Video · Audio Trimmer · Voice Recorder · Screen Recorder · Video to GIF |
 | 🤖 | **AI** (4) | Transcribe Audio & Video · Ask Your Documents · AI Chat · MCP Server Tester |
 
 > Only three tools touch the network, and only because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen.
