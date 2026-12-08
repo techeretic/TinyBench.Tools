@@ -92,11 +92,13 @@ jobs:
         name: Run the published image (amd64 and arm64)
         run: |
           docker rm -f tinybench
+          docker buildx imagetools inspect ${{ env.IMAGE }} | grep 'Platform:'
+          # --platform fails if the image has no variant for it, so each run proves that variant.
           for arch in amd64 arm64; do
             docker run -d --name tb-$arch --platform linux/$arch --pull always -p 8080:80 ${{ env.IMAGE }}
             ok=""
             for i in $(seq 1 30); do curl -fsS http://localhost:8080/tools/merge-pdf/ | grep -q 'Merge PDF' && ok=1 && break; sleep 1; done
             [ -n "$ok" ] || { docker logs tb-$arch; exit 1; }
-            echo "$arch: container runs $(docker image inspect "$(docker inspect tb-$arch --format '{{.Image}}')" --format '{{.Architecture}}') and serves the site"
+            echo "linux/$arch image serves the site"
             docker rm -f tb-$arch
           done
