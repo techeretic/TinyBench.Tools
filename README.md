@@ -1,6 +1,6 @@
 # TinyBench.Tools
 
-**Tiny tools for everyday work.** 90 browser tools for PDFs, images, code, text and more. Every tool runs on your device: no uploads, no accounts, works offline.
+**Tiny tools for everyday work.** 91 browser tools for PDFs, images, code, text and more. Every tool runs on your device: no uploads, no accounts, works offline.
 
 This repo is the **tinybench.tools** website. The tools themselves live in this repo too, as the `@pshetye/tools` workspace package in `packages/tools`. The site adds the TinyBench design, pages, search and offline support.
 
