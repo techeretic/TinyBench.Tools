@@ -26,6 +26,8 @@ export interface ModelSpec {
   name: string;
   /** 'site': served by the site (`tools-assets` copies it). 'hub': the model-hosting service. */
   source: 'site' | 'hub';
+  /** Where `tools-assets` fetches a 'site' model from: the model hub (default) or a GitHub repo. */
+  from?: 'hub' | 'github';
   /** For 'hub' (and for `tools-assets` fetching a 'site' model): the repo and pinned commit. */
   repo?: string;
   revision?: string;

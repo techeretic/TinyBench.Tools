@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T14:22:33Z',
+    title: 'Text to Speech',
+    text: 'Natural-sounding voices that run on your device: read text aloud sentence by sentence, then download it as WAV or MP3.',
+    tool: 'text-to-speech',
+  },
+  {
     date: '2026-12-08T13:39:18Z',
     title: 'Translate',
     tool: 'translate',

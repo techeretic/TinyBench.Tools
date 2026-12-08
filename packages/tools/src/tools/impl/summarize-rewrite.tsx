@@ -3,6 +3,7 @@
 // handled part by part. Rewrites can be shown as a word diff of the change.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ChatMarkdown from '../../components/ChatMarkdown';
+import ListenButton from '../../components/ListenButton';
 import { LlmSettings, useLlm } from '../../components/LlmEngine';
 import { Button, Checkbox, CopyButton, Dropzone, ErrorText, Field, Meter, Note, Panel, Row, Segmented, Stack } from '../../components/ds';
 import { ACTIONS, SYSTEM, action, maxTokens, promptFor, split, tidy, words, type ActionId } from '../../lib/rewrite';
@@ -153,7 +154,7 @@ export default function SummarizeRewrite() {
           <Row align="center" spaced>
             <h3 className="sr-h">{a!.label}</h3>
             <Row align="center">
-              {busy ? <Button onClick={stop}>Stop</Button> : out && <CopyButton text={out} />}
+              {busy ? <Button onClick={stop}>Stop</Button> : out && <><CopyButton text={out} /><ListenButton text={out} /></>}
             </Row>
           </Row>
           {step && <Meter value={(step.n - 1) / step.of} label={`Part ${step.n} of ${step.of}`} />}

@@ -504,6 +504,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'text-to-speech',
+    name: 'Text to Speech',
+    icon: 'speak',
+    category: 'ai',
+    summary: 'Turn text into natural-sounding speech on your device, then play it or download it as WAV or MP3.',
+    description: 'Type or paste text and hear it read aloud in a natural voice. A small speech model runs in your browser, so your text stays private: choose from American and British voices and set the speed. Long text is read sentence by sentence with the current sentence highlighted, and you can start from any sentence. Download the whole reading as one WAV or MP3 file. For other languages, or to start instantly with no download, use your browser’s built-in voices.',
+    keywords: ['text to speech', 'tts', 'read aloud', 'text to audio', 'text to mp3', 'text to wav', 'natural voice generator', 'ai voice', 'offline text to speech', 'private text to speech', 'free tts', 'read text out loud', 'speech synthesis'],
+    howTo: ['Choose a voice and a speed, and download the speech model once (it is then used offline).', 'Type or paste your text and press Read aloud. Speech starts after the first sentence is ready; the sentence being read is highlighted.', 'Select any sentence to read from there, then download the whole reading as WAV or MP3.'],
+    faq: [
+      { q: 'Is my text sent anywhere?', a: 'Not with natural voices: the speech model runs in your browser and the text never leaves your device. Only the model is downloaded, once. Some browser voices are online services, so for private text use natural voices.' },
+      { q: 'Which languages can it read?', a: 'Natural voices read English, with American and British accents. Browser voices cover whatever languages your device offers, so they work for text from Translate too.' },
+      { q: 'Can I download the audio?', a: 'Yes, with natural voices: the whole reading downloads as one WAV file or a smaller MP3, which play on any device. Browser voices can only be played, not saved.' },
+      { q: 'How long can the text be?', a: 'As long as you like. It is read sentence by sentence, and playback starts as soon as the first sentence is ready, while the rest is made.' },
+      { q: 'Which model does it use?', a: 'An open 82-million-parameter speech model with an open English pronunciation dictionary, both licensed Apache-2.0, run on the processor.' },
+    ],
+  },
+  {
     slug: 'summarize-rewrite',
     name: 'Summarize & Rewrite',
     icon: 'summarize',

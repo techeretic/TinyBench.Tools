@@ -88,6 +88,60 @@ export const models = [
     webgpu: 'cpu',
     license: 'Apache-2.0',
   },
+  // Text to Speech (TOOL-115): an 82M-parameter speech model (Apache-2.0), 8-bit weights, run on
+  // the processor, with six voices (each a 510 × 256 table of style vectors).
+  {
+    id: 'tts-voice-v1',
+    name: 'speech model and voices',
+    source: 'hub',
+    repo: 'onnx-community/Kokoro-82M-v1.0-ONNX',
+    revision: '1939ad2a8e416c0acfeecc08a694d14ef25f2231',
+    files: [
+      { path: 'onnx/model_quantized.onnx', bytes: 92361116, sha256: 'fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478' },
+      { path: 'tokenizer.json', bytes: 3497, sha256: '77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34' },
+      { path: 'voices/af_heart.bin', bytes: 522240, sha256: 'd583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b' },
+      { path: 'voices/af_bella.bin', bytes: 522240, sha256: 'f69d836209b78eb8c66e75e3cda491e26ea838a3674257e9d4e5703cbaf55c8b' },
+      { path: 'voices/am_michael.bin', bytes: 522240, sha256: '1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1' },
+      { path: 'voices/am_fenrir.bin', bytes: 522240, sha256: 'c27989f741f7ee34d273a39d8a595cc0837d35f5ced9a29b7cc162614616df43' },
+      { path: 'voices/bf_emma.bin', bytes: 522240, sha256: '669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73' },
+      { path: 'voices/bm_george.bin', bytes: 522240, sha256: 'c4b235a4c1f2cd3b939fed08b899ce9385638b763f7b73a59616c4fc9bd6c9bc' },
+    ],
+    memoryMB: 600,
+    webgpu: 'cpu',
+    license: 'Apache-2.0',
+  },
+  // Text to Speech (TOOL-115): English pronunciation dictionaries (Apache-2.0), American and
+  // British, from the speech model's own text tools; served by the site.
+  {
+    id: 'tts-lexicon-us-v1',
+    name: 'American English pronunciation dictionary',
+    source: 'site',
+    from: 'github',
+    repo: 'hexgrad/misaki',
+    revision: 'fba1236595f2d2bf21d414ba6e57d25256afada3',
+    files: [
+      { path: 'misaki/data/us_gold.json', bytes: 3000469, sha256: 'dc414872a49a28ae6c141463d502fd945f3b2fde040484fdc47d00cc4612686f' },
+      { path: 'misaki/data/us_silver.json', bytes: 3099517, sha256: 'de8f67be911bb6c659187b4a65fd966b6a30e56350e0f790d763210b053ac475' },
+    ],
+    memoryMB: 100,
+    webgpu: 'cpu',
+    license: 'Apache-2.0',
+  },
+  {
+    id: 'tts-lexicon-gb-v1',
+    name: 'British English pronunciation dictionary',
+    source: 'site',
+    from: 'github',
+    repo: 'hexgrad/misaki',
+    revision: 'fba1236595f2d2bf21d414ba6e57d25256afada3',
+    files: [
+      { path: 'misaki/data/gb_gold.json', bytes: 2838552, sha256: '29e62f4b60261c88f7f3c2c7811ca3825978948090b72d2b27d565b729282f71' },
+      { path: 'misaki/data/gb_silver.json', bytes: 3663898, sha256: '48131e2d92ccc41655f4543e87e0f938e71463eb5a54be7f0693bb712ebb6bce' },
+    ],
+    memoryMB: 100,
+    webgpu: 'cpu',
+    license: 'Apache-2.0',
+  },
   // Translate (TOOL-114): one small encoder-decoder model per language pair (Apache-2.0; English to
   // German is CC-BY-4.0, credited in the tool). 8-bit weights, run on the processor.
   // Files: encoder, decoder (merged, with cache), tokenizer, model dimensions.

@@ -3,6 +3,7 @@
 // when first needed; other pairs go through English. Subtitles keep their timing exactly, and
 // Markdown keeps its code and markup.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import ListenButton from '../../components/ListenButton';
 import ModelPanel from '../../components/ModelPanel';
 import { Button, CopyButton, Dropzone, ErrorText, Field, Grid2, Meter, Note, Panel, Row, Segmented, Stack, downloadBlob } from '../../components/ds';
 import { useModel, type ModelState } from '../../lib/ai-runtime';
@@ -202,7 +203,7 @@ export default function Translate() {
       <Row>
         <Button variant="primary" icon="translate" onClick={run} disabled={busy || !ready || !pairs?.length || !source.trim()}>Translate</Button>
         {busy && <Button onClick={() => tr.current?.cancel()}>Stop</Button>}
-        {mode === 'text' && output && !busy && <CopyButton text={output} />}
+        {mode === 'text' && output && !busy && <><CopyButton text={output} /><ListenButton text={output} /></>}
       </Row>
       {busy && <Meter value={progress} label="Translating" />}
       {error && <ErrorText>{error}</ErrorText>}

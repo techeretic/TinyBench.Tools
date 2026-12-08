@@ -354,5 +354,9 @@
  "translate": {
   "phone": 786,
   "wide": 1113
+ },
+ "text-to-speech": {
+  "phone": 687,
+  "wide": 1182
  }
 }

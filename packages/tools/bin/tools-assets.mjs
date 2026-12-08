@@ -60,7 +60,9 @@ for (const m of models.filter((x) => x.source === 'site')) {
   for (const f of m.files) {
     const cached = resolve(cache, f.sha256);
     if (!existsSync(cached)) {
-      const url = `https://huggingface.co/${m.repo}/resolve/${m.revision}/${f.path}`;
+      const url = m.from === 'github'
+        ? `https://raw.githubusercontent.com/${m.repo}/${m.revision}/${f.path}`
+        : `https://huggingface.co/${m.repo}/resolve/${m.revision}/${f.path}`;
       console.log(`tools-assets: fetching ${m.id}/${f.path} (${(f.bytes / 2 ** 20).toFixed(1)} MB)`);
       const res = await fetch(url);
       if (!res.ok) throw new Error(`tools-assets: ${url} → HTTP ${res.status}`);

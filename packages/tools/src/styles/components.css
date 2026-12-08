@@ -648,3 +648,11 @@ textarea.sf-json { min-height: 5rem; }
 
 /* Translate (TOOL-114). */
 .tr-preview { margin: 0; max-height: 50vh; overflow: auto; white-space: pre-wrap; font-size: 0.85rem; }
+
+/* Text to Speech (TOOL-115): the text being read, one button per sentence. */
+.tts-reading { max-height: 50vh; overflow: auto; line-height: 1.7; }
+.tts-sentence { all: unset; cursor: pointer; border-radius: var(--radius-sm); padding: 0 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tts-sentence:hover:not(:disabled) { background: var(--color-surface-sunken); }
+.tts-sentence:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.tts-sentence:disabled { cursor: default; opacity: 0.7; }
+.tts-sentence.current { background: var(--color-accent-soft); opacity: 1; }
