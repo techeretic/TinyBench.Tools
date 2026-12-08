@@ -8,6 +8,7 @@ import Bento from '../../design-system/components/Bento';
 import { SearchButton } from '../../design-system/components/CommandPalette';
 import { tools, liveCategories, toolsIn } from '@pshetye/tools/registry';
 import { toolHref, categoryHref } from '../../design-system/components/links';
+import { GAMES_URL, GAMES_COUNT } from '../lib/games';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -63,6 +64,16 @@ const jsonLd = {
         <p><b class="tb-num">01</b><b>Open a tool.</b> Nothing to install, no sign-up.</p>
         <p><b class="tb-num">02</b><b>Drop your file.</b> It's read on your device, never uploaded.</p>
         <p><b class="tb-num">03</b><b>Save the result.</b> Install the site and it works offline.</p>
+      </div>
+    </section>
+
+    <section class="tb-container tb-section">
+      <div class="tb-games">
+        <div>
+          <h2 class="tb-display sm">Need a break?</h2>
+          <p>{GAMES_COUNT} quick games by the same maker, including a daily word puzzle and a daily Sudoku. They run in your browser and work offline too.</p>
+        </div>
+        <a class="tb-arrow-link" href={GAMES_URL}>Play on prathamesh.tools</a>
       </div>
     </section>
   </main>

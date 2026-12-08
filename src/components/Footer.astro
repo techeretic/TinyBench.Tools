@@ -1,6 +1,7 @@
 ---
 import { tools, liveCategories } from '@pshetye/tools/registry';
 import { categoryHref } from '../../design-system/components/links';
+import { GAMES_URL } from '../lib/games';
 ---
 <footer class="tb-footer">
   <div class="tb-container tb-footer-inner">
@@ -13,6 +14,7 @@ import { categoryHref } from '../../design-system/components/links';
     </nav>
     <nav aria-label="Site">
       <a href="/privacy/">Privacy</a>
+      <a href={GAMES_URL}>Games on prathamesh.tools</a>
       <a href="https://prathamesh.dev" rel="me">Made by Prathamesh Shetye</a>
     </nav>
   </div>

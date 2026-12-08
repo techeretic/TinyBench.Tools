@@ -216,3 +216,9 @@ test('sitemap: every page has a last-changed date (TOOL-150)', async ({ request 
     expect(Date.parse(mod!), loc).toBeLessThanOrEqual(Date.now() + 60_000);
   }
 });
+
+test('links to the games on prathamesh.tools (TOOL-157)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.tb-games a[href="https://prathamesh.tools/category/games/"]')).toBeVisible();
+  await expect(page.locator('footer a[href="https://prathamesh.tools/category/games/"]')).toHaveCount(1);
+});

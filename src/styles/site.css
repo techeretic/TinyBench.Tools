@@ -126,3 +126,8 @@
   .tb-topbar .tb-crumbs { flex: 1 1 100%; }
   .tb-install-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* Games link (TOOL-157) */
+.tb-games { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4) var(--tb-gutter); padding-top: var(--space-4); border-top: var(--tb-rule) solid var(--color-text); }
+.tb-games h2, .tb-games p { margin: 0; }
+.tb-games p { margin-top: var(--space-2); max-width: 36rem; }
