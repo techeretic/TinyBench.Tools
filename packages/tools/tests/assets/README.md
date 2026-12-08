@@ -6,3 +6,7 @@
   Resized to 2400 px wide, metadata removed, and stored turned a quarter turn counter-clockwise:
   the test fixture adds EXIF orientation 6, so it displays upright (and orientation is tested too).
   Ten people, all faces visible: used by the Blur Faces tests.
+- `portrait.jpg`: "Jessica Watkins official portrait" (NASA), a work of the U.S. federal government in the
+  public domain. Source: https://commons.wikimedia.org/wiki/File:Jessica_Watkins_official_portrait.jpg
+  Resized to 1200 × 1500, metadata removed. One front-facing person on a busy background: used by the
+  ID Photo Maker tests.

@@ -4,7 +4,11 @@
 // of a larger copy of the photo; the boxes from all runs are merged.
 import type { ModelSession } from './ai-runtime';
 
-export interface Box { x: number; y: number; w: number; h: number; score: number; kind: 'face' | 'plate' | 'manual' }
+export interface Box {
+  x: number; y: number; w: number; h: number; score: number; kind: 'face' | 'plate' | 'manual';
+  /** Faces: five landmarks as x, y pairs (the eyes, nose tip and mouth corners), in the same pixels as the box. */
+  points?: number[];
+}
 
 export const FACE_MODEL = 'face-detect-v1';
 export const PLATE_MODEL = 'plate-detect-v1';
@@ -52,7 +56,9 @@ export function decodeFaces(out: Record<string, Float32Array>, size = FACE.w, th
       if (score < threshold) continue;
       const cx = ((i % cols) + bb[i * 4]) * s, cy = (Math.floor(i / cols) + bb[i * 4 + 1]) * s;
       const w = Math.exp(bb[i * 4 + 2]) * s, h = Math.exp(bb[i * 4 + 3]) * s;
-      boxes.push({ x: cx - w / 2, y: cy - h / 2, w, h, score, kind: 'face' });
+      const kps = out[`kps_${s}`];
+      const points = kps ? Array.from({ length: 10 }, (_, k) => ((k % 2 ? Math.floor(i / cols) : i % cols) + kps[i * 10 + k]) * s) : undefined;
+      boxes.push({ x: cx - w / 2, y: cy - h / 2, w, h, score, kind: 'face', ...(points ? { points } : {}) });
     }
   }
   return boxes;
@@ -141,7 +147,12 @@ export async function detect(image: ImageBitmap, session: ModelSession, kind: 'f
     const res = await session.run({ [session.inputs[0]]: { type: 'float32', dims: [1, 3, cfg.h, cfg.w], data } });
     const outs = Object.fromEntries(Object.entries(res).map(([k, v]) => [k, v.data as Float32Array]));
     const boxes = kind === 'face' ? decodeFaces(outs) : decodePlates(outs);
-    for (const b of boxes) found.push({ ...b, x: r.x + b.x / r.scale, y: r.y + b.y / r.scale, w: b.w / r.scale, h: b.h / r.scale });
+    for (const b of boxes) {
+      found.push({
+        ...b, x: r.x + b.x / r.scale, y: r.y + b.y / r.scale, w: b.w / r.scale, h: b.h / r.scale,
+        ...(b.points ? { points: b.points.map((v, k) => (k % 2 ? r.y : r.x) + v / r.scale) } : {}),
+      });
+    }
     onProgress?.((n + 1) / plan.length);
   }
   return nms(found).map((b) => clip(b, image.width, image.height)).filter((b) => b.w > 2 && b.h > 2);

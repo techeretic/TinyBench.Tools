@@ -386,5 +386,9 @@
  "collage-maker": {
   "phone": 117,
   "wide": 1159
+ },
+ "id-photo": {
+  "phone": 700,
+  "wide": 1228
  }
 }

@@ -861,6 +861,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'id-photo',
+    name: 'Passport & ID Photo Maker',
+    icon: 'idPhoto',
+    category: 'images',
+    summary: 'Turn a photo of your face into a passport, visa or ID photo at the right size, with a print sheet.',
+    description: 'Make a passport, visa or ID photo from any photo of your face. Pick the document, and the tool finds your eyes and the top of your head, levels the head, sizes and places it by the document’s rules, and replaces the background with white or light grey. A checklist shows the measured head height and eye line against the allowed ranges and warns about tilt, uneven light and low detail. Download the photo at 300 DPI, or a 4 × 6 in or 10 × 15 cm print sheet with several copies and cut marks. Presets for the United States, United Kingdom, EU and Schengen, India, Canada and China. Your photo never leaves your device.',
+    keywords: ['passport photo maker', 'passport photo online', 'id photo maker', 'visa photo', '2x2 photo', '35x45 photo', 'passport photo size', 'us passport photo', 'uk passport photo', 'schengen visa photo', 'indian passport photo', 'canada passport photo', 'china visa photo', 'passport photo print sheet 4x6', 'white background photo'],
+    howTo: ['Choose the document, and download the two small models once (face finder and background remover, under 5 MB together).', 'Drop a photo of your face: straight on, eyes open, even light, head and shoulders in the picture.', 'Check the preview and the checklist, adjust head size or position if needed, then download the photo or a 4 × 6 in / 10 × 15 cm print sheet and print it at actual size.'],
+    faq: [
+      { q: 'Is my photo uploaded?', a: 'No. Face finding, background removal and the layout all run in your browser. Only the two small models are downloaded, once.' },
+      { q: 'Will it be accepted?', a: 'The size, head height and eye line follow each issuer’s published rules, and the checklist shows the measured values. Acceptance also depends on things only you can check, such as expression, glasses glare and lighting, and offices can be strict, so compare with the issuer’s current rules.' },
+      { q: 'How do I print it?', a: 'Download the print sheet and print it at 100% (actual size) on 4 × 6 in or 10 × 15 cm photo paper, at home or at any photo counter, then cut along the marks.' },
+      { q: 'What size is the file?', a: 'The exact document size at 300 DPI, for example 600 × 600 pixels for a 2 × 2 in photo and 413 × 531 pixels for 35 × 45 mm, with 300 DPI written into the file.' },
+      { q: 'Which documents are included?', a: 'United States passport and visa (2 × 2 in), United Kingdom passport, EU and Schengen passport, ID card and visa (35 × 45 mm), India passport (35 × 45 mm) and visa or OCI (2 × 2 in), Canada passport (50 × 70 mm), and China passport and visa (33 × 48 mm).' },
+    ],
+  },
+  {
     slug: 'screenshot-beautifier',
     name: 'Screenshot Beautifier',
     icon: 'screenshot',

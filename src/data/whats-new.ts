@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T19:29:50Z',
+    title: 'Passport & ID Photo Maker',
+    tool: 'id-photo',
+    text: 'Turn a photo of your face into a passport, visa or ID photo for the US, UK, EU, India, Canada or China, with a print sheet of copies.',
+  },
+  {
     date: '2026-12-08T18:45:41Z',
     title: 'Collage Maker',
     tool: 'collage-maker',
