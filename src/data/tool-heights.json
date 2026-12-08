@@ -410,5 +410,9 @@
  "json-schema-validator": {
   "phone": 1178,
   "wide": 1263
+ },
+ "fake-data-generator": {
+  "phone": 2574,
+  "wide": 1599
  }
 }

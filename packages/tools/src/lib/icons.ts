@@ -18,6 +18,7 @@ export const ICONS = {
   imagesToPdf: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M20.5 16l-5-5-9 8.5"/>',
   pdfToImages: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><circle cx="10" cy="12" r="1.5"/><path d="M18 17l-4-4-7 7"/>',
   'braces-check': '<path d="M8 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v3"/><path d="m13 16 2.5 2.5L21 13"/>',
+  'table-dice': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/><circle cx="14" cy="13" r="0.9" fill="currentColor"/><circle cx="17" cy="17" r="0.9" fill="currentColor"/>',
   braces: '<path d="M8 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-1"/>',
   radix: '<ellipse cx="8" cy="12" rx="3.2" ry="5.5"/><path d="M14.5 8.5L17 6.5v11M14.5 17.5h5"/>',
   replace: '<circle cx="9.5" cy="9.5" r="5.5"/><path d="M13.5 13.5L16 16M13 20h7M17.5 17.5L20 20l-2.5 2.5"/>',

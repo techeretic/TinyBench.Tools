@@ -669,6 +669,13 @@ textarea.sf-json { min-height: 5rem; }
 .oe-view { display: block; width: 100%; height: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 button.chip[aria-pressed='true'] { background: var(--cat); color: var(--color-surface); }
+.fd-fields { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.fd-fields li { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: flex-end; padding-bottom: var(--space-2); border-bottom: var(--border-w) solid var(--color-border); }
+.fd-grow { flex: 1 1 12rem; }
+.fd-import summary { cursor: pointer; font-weight: 600; }
+.fd-import textarea { min-height: 9rem; }
+.fd-preview { overflow: auto; max-height: 24rem; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); }
+.fd-preview table { font-size: 0.85rem; white-space: nowrap; }
 .js-box { min-height: 22rem; width: 100%; font-size: 0.85rem; line-height: 1.45; white-space: pre; overflow-wrap: normal; overflow-x: auto; }
 .js-box[aria-invalid='true'] { border-color: var(--color-danger); }
 .js-bad { margin: 0; color: var(--color-danger); }

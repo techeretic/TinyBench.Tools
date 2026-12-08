@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T23:19:18Z',
+    title: 'Fake Data Generator',
+    tool: 'fake-data-generator',
+    text: 'Realistic test data (names, emails, addresses, dates, numbers, linked tables) as JSON, CSV, NDJSON or SQL, up to 100,000 rows, the same every time for a seed.',
+  },
+  {
     date: '2026-12-08T22:53:17Z',
     title: 'JSON Schema Validator & Generator',
     tool: 'json-schema-validator',
