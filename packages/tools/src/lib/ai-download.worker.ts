@@ -4,11 +4,14 @@
 // part already there first). Verifies every file's size and SHA-256; a mismatch deletes the
 // file. meta.json is written last, so its presence means "complete and verified".
 //
-// In:  { type: 'start', id, name, files: [{ path, url, bytes, sha256 }] } | { type: 'cancel' }
+// Each file has a list of URLs, tried in order (the model's own copy first, then its fallback):
+// a failed request or a checksum mismatch moves on to the next one.
+//
+// In:  { type: 'start', id, name, files: [{ path, urls, bytes, sha256 }] } | { type: 'cancel' }
 // Out: { type: 'progress', loaded, total } | { type: 'done' } | { type: 'cancelled' } | { type: 'error', error }
 import { Sha256 } from './sha256';
 
-interface Job { id: string; name: string; files: { path: string; url: string; bytes: number; sha256: string }[] }
+interface Job { id: string; name: string; files: { path: string; urls: string[]; bytes: number; sha256: string }[] }
 
 let ctrl: AbortController | null = null;
 
@@ -56,37 +59,52 @@ async function run(job: Job, signal: AbortSignal) {
         hash.update(part);
       }
       report(have, true);
-      if (have < f.bytes) {
-        const res = await fetch(f.url, { signal, headers: have ? { Range: `bytes=${have}-` } : {}, cache: 'no-store' });
-        if (!res.ok) throw new Error(`The download failed (HTTP ${res.status}). Check your connection and try again.`);
-        if (have && res.status !== 206) {
-          // The server ignored the Range and sent the whole file: start this file over.
-          io.truncate(0);
-          have = 0;
-          hash = new Sha256();
-        }
-        const reader = res.body!.getReader();
-        let at = have;
-        for (;;) {
-          const { done: end, value } = await reader.read();
-          if (end) break;
-          if (at + value.length > f.bytes) {
-            io.truncate(0);
-            throw new Error('The download was larger than expected, so it was discarded.');
+      let lastError: Error | null = null;
+      for (let k = 0; k < f.urls.length; k++) {
+        try {
+          if (have < f.bytes) {
+            const res = await fetch(f.urls[k], { signal, headers: have ? { Range: `bytes=${have}-` } : {}, cache: 'no-store' });
+            if (!res.ok) throw new Error(`The download failed (HTTP ${res.status}). Check your connection and try again.`);
+            if (have && res.status !== 206) {
+              // The server ignored the Range and sent the whole file: start this file over.
+              io.truncate(0);
+              have = 0;
+              hash = new Sha256();
+            }
+            const reader = res.body!.getReader();
+            let at = have;
+            try {
+              for (;;) {
+                const { done: end, value } = await reader.read();
+                if (end) break;
+                if (at + value.length > f.bytes) {
+                  io.truncate(0); at = 0; hash = new Sha256();
+                  throw new Error('The download was larger than expected, so it was discarded.');
+                }
+                io.write(value, { at });
+                hash.update(value);
+                at += value.length;
+                report(at);
+              }
+            } finally {
+              io.flush();
+              have = at;
+            }
           }
-          io.write(value, { at });
-          hash.update(value);
-          at += value.length;
-          report(at);
+          if (have !== f.bytes) throw new Error('The download stopped early. Try again to resume it.');
+          if (hash.hex() !== f.sha256) {
+            io.truncate(0); have = 0; hash = new Sha256();
+            throw new Error('The downloaded file did not match its published checksum, so it was discarded. Try again.');
+          }
+          lastError = null;
+          break;
+        } catch (err) {
+          if (signal.aborted) throw err;
+          lastError = err as Error;
+          // The same bytes come from every source, so a partial file resumes from the next one.
         }
-        io.flush();
-        have = at;
       }
-      if (have !== f.bytes) throw new Error('The download stopped early. Try again to resume it.');
-      if (hash.hex() !== f.sha256) {
-        io.truncate(0);
-        throw new Error('The downloaded file did not match its published checksum, so it was discarded. Try again.');
-      }
+      if (lastError) throw lastError;
       done += f.bytes;
     } finally {
       io.close();

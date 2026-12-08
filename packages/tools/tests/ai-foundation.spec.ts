@@ -87,6 +87,51 @@ test('a file that fails its checksum is discarded', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Download the model (586 KB)' })).toBeVisible(); // can retry
 });
 
+test('a large (hub) model tries TinyBench’s copy first, and the original repo is the fallback', async ({ page }) => {
+  const COPY = '**/huggingface.co/tinybench/test-double/resolve/' + 'b'.repeat(40) + '/model.onnx';
+  const cors = { 'access-control-allow-origin': '*' };
+  const hits: string[] = [];
+  await page.route('**/huggingface.co/test/test-double/resolve/' + 'a'.repeat(40) + '/model.onnx', (route) => { hits.push('site'); return route.fulfill({ body: MODEL, headers: cors }); });
+  // 1. The copy works: the site isn't asked.
+  await page.route(COPY, (route) => { hits.push('copy'); return route.fulfill({ body: MODEL, headers: cors }); });
+  await open(page, 'test-double-mirror');
+  await expect(page.getByTestId('model-note')).toContainText('from huggingface.co, once.');
+  await expect(page.getByTestId('model-source').getByRole('link', { name: 'TinyBench’s copy' })).toHaveAttribute('href', 'https://huggingface.co/tinybench/test-double/tree/' + 'b'.repeat(40));
+  await page.getByRole('button', { name: /Download the model/ }).click();
+  await expect(panel(page)).toHaveAttribute('data-status', 'ready');
+  expect(hits).toEqual(['copy']);
+  // 2. The copy is down: the source is used.
+  await page.evaluate(() => (window as any).ai.deleteModel('test-double-mirror'));
+  await page.unroute(COPY);
+  await page.route(COPY, (route) => { hits.push('copy-404'); return route.fulfill({ status: 404, headers: cors, body: 'gone' }); });
+  hits.length = 0;
+  await page.getByRole('button', { name: /Download the model/ }).click();
+  await expect(panel(page)).toHaveAttribute('data-status', 'ready');
+  expect(hits).toEqual(['copy-404', 'site']);
+  // 3. The copy sends wrong bytes: they're discarded and the source is used.
+  await page.evaluate(() => (window as any).ai.deleteModel('test-double-mirror'));
+  await page.unroute(COPY);
+  await page.route(COPY, (route) => { hits.push('copy-bad'); return route.fulfill({ body: Buffer.from(MODEL).fill(7, 1000, 2000), headers: cors }); });
+  hits.length = 0;
+  await page.getByRole('button', { name: /Download the model/ }).click();
+  await expect(panel(page)).toHaveAttribute('data-status', 'ready');
+  expect(hits).toEqual(['copy-bad', 'site']);
+  await page.getByRole('button', { name: 'Run x + x on [1, 2, 3]' }).click();
+  await expect(page.getByTestId('ai-out')).toHaveText(/: 2, 4, 6$/);
+});
+
+test('a small (site) model with a copy still downloads only from the site', async ({ page }) => {
+  const offsite: string[] = [];
+  page.on('request', (r) => { if (!r.url().startsWith('http://localhost')) offsite.push(r.url()); });
+  await page.route('**/models/test-double-site-copy/model.onnx', (route) => route.fulfill({ body: MODEL }));
+  await open(page, 'test-double-site-copy');
+  await expect(page.getByTestId('model-note')).toContainText('from localhost:4322, once.');
+  await expect(page.getByTestId('model-source').getByRole('link', { name: 'TinyBench’s copy' })).toHaveCount(0);
+  await page.getByRole('button', { name: /Download the model/ }).click();
+  await expect(panel(page)).toHaveAttribute('data-status', 'ready');
+  expect(offsite).toEqual([]);
+});
+
 test('cancel stops the download and keeps the button', async ({ page }) => {
   let release!: () => void;
   const held = new Promise<void>((r) => { release = r; });
@@ -116,6 +161,7 @@ test('a model that needs WebGPU says so on a device without it', async ({ page }
 test('a device that reports too little memory gets a clear message', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'deviceMemory', { get: () => 0.25 }); });
   await page.goto('/ai-selftest/');
+  await page.waitForFunction(() => (window as any).ai); // set when the page's module has run
   await page.evaluate(() => {
     const ai = (window as any).ai;
     ai.registerModels({ ...ai.modelSpec('test-double'), id: 'test-big', memoryMB: 4096 });
@@ -154,7 +200,7 @@ test('the notice names exactly which model downloads, linked to its page at the 
   await openTool(page, 'portrait-blur');
   const src = page.getByTestId('model-note').getByTestId('model-source');
   await expect(src).toHaveText('Model: onnx-community/depth-anything-v2-small · Apache-2.0 license · version 4472b73');
-  await expect(src.getByRole('link')).toHaveAttribute('href', 'https://huggingface.co/onnx-community/depth-anything-v2-small/tree/4472b7362082ad9968fee890ca0f1e5aca36b93d');
+  await expect(src.getByRole('link', { name: 'onnx-community/depth-anything-v2-small' })).toHaveAttribute('href', 'https://huggingface.co/onnx-community/depth-anything-v2-small/tree/4472b7362082ad9968fee890ca0f1e5aca36b93d');
 });
 
 test('every catalog model can be named exactly: repo, license and pinned version', () => {
@@ -164,5 +210,13 @@ test('every catalog model can be named exactly: repo, license and pinned version
     expect(s!.license, m.id).toBeTruthy();
     expect(s!.version, m.id).toMatch(/^[0-9a-f]{7}$/);
     expect(s!.url, m.id).toMatch(m.from === 'github' ? /^https:\/\/github\.com\// : /^https:\/\/huggingface\.co\//);
+  }
+});
+
+test('every catalog model has TinyBench’s copy on the model hub (TOOL-159)', () => {
+  for (const m of catalogModels) {
+    expect(m.mirror, `${m.id}: copy it with mirror.py and add it to MIRRORS in ai-catalog.js`).toBeTruthy();
+    expect(m.mirror!.repo, m.id).toMatch(/^pshetye\/[\w.-]+$/);
+    expect(m.mirror!.revision, m.id).toMatch(/^[0-9a-f]{40}$/);
   }
 });

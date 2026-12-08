@@ -52,7 +52,7 @@ async function getModel(page: Page, label: RegExp) {
 test('photo 4×: right size, matches the original, nothing sent off the page', async ({ page }) => {
   test.setTimeout(240_000);
   const offsite: string[] = [];
-  page.on('request', (r) => { if (!/^(blob:)?http:\/\/localhost/.test(r.url())) offsite.push(r.url()); });
+  page.on('request', (r) => { if (!/^(blob:)?http:\/\/localhost|^https:\/\/huggingface\.co\/pshetye\/[^/]+\/resolve\//.test(r.url())) offsite.push(r.url()); }); // model copies: refused in tests (helpers.ts)
   await openTool(page, 'image-upscaler');
   await getModel(page, /photo upscaling model \(4\.\d MB\)/);
   const img = await picture(page, 300, 200); // two tile columns, so tile seams are checked too

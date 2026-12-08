@@ -13,6 +13,10 @@ export const testModels: ModelSpec[] = [
   { ...base, id: 'test-double', webgpu: 'preferred' },
   { ...base, id: 'test-double-gpu', webgpu: 'required' },
   { ...base, id: 'test-double-bad', webgpu: 'cpu', files: [{ ...file, sha256: '0'.repeat(64) }] },
+  // A site model with a copy: browsers still use only the site (the copy is for the build).
+  { ...base, id: 'test-double-site-copy', webgpu: 'cpu', repo: 'test/test-double', revision: 'a'.repeat(40), license: 'MIT', mirror: { repo: 'tinybench/test-double', revision: 'b'.repeat(40) } },
+  // A hub model with TinyBench's copy tried first; tests route both URLs.
+  { ...base, id: 'test-double-mirror', source: 'hub', webgpu: 'cpu', repo: 'test/test-double', revision: 'a'.repeat(40), license: 'MIT', mirror: { repo: 'tinybench/test-double', revision: 'b'.repeat(40) } },
 ];
 registerModels(...testModels);
 Object.assign(window, { ai: { ...models, ...runtime } });

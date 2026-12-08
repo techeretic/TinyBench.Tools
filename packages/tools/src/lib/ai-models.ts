@@ -46,6 +46,13 @@ export interface ModelSpec {
   /** Largest single weight in MB, for models in one big file (the GPU loads weights one by one). */
   tensorMB?: number;
   license: string;
+  /**
+   * TinyBench's own copy of the files on the model-hosting service (the same bytes, at the same
+   * paths). For 'hub' models browsers try it first and fall back to the original repo. 'site'
+   * models are always served by the site itself (no third-party request); for them the copy is
+   * only where the build (`tools-assets`) fetches the files from.
+   */
+  mirror?: { repo: string; revision: string };
 }
 
 /** The model-hosting service. Only reached for 'hub' models, and only after the user asks. */
@@ -67,21 +74,31 @@ export function fileUrl(m: ModelSpec, f: ModelFile): string {
   return `${HUB}/${m.repo}/resolve/${m.revision}/${f.path}`;
 }
 
+/** Where a browser fetches a file from, in order: for 'hub' models TinyBench's copy (if any), then the original. */
+export function fileUrls(m: ModelSpec, f: ModelFile): string[] {
+  const own = m.mirror && m.source === 'hub' ? [`${HUB}/${m.mirror.repo}/resolve/${m.mirror.revision}/${f.path}`] : [];
+  return [...own, fileUrl(m, f)];
+}
+
 /**
  * Exactly which model this is, for the download notice and Settings: its published name (the
  * repo, as its authors named it), license, pinned version and public page at that version.
  */
-export function modelSource(m: ModelSpec): { name: string; license: string; version: string; url: string } | null {
+export function modelSource(m: ModelSpec): { name: string; license: string; version: string; url: string; copyUrl?: string } | null {
   if (!m.repo || !m.revision) return null;
   const url = m.from === 'github' ? `https://github.com/${m.repo}/tree/${m.revision}` : `${HUB}/${m.repo}/tree/${m.revision}`;
-  return { name: m.repo, license: m.license, version: m.revision.slice(0, 7), url };
+  const copyUrl = m.mirror && m.source === 'hub' ? `${HUB}/${m.mirror.repo}/tree/${m.mirror.revision}` : undefined;
+  return { name: m.repo, license: m.license, version: m.revision.slice(0, 7), url, ...(copyUrl ? { copyUrl } : {}) };
 }
 
-/** The host a model downloads from, as the notice names it. */
-export function modelHost(m: ModelSpec): string {
-  const url = fileUrl(m, m.files[0]);
-  try { return new URL(url, location.href).host; } catch { return url; }
+/** The hosts a model downloads from, as the notice names them: the first choice, then the fallback. */
+export function modelHosts(m: ModelSpec): string[] {
+  const host = (url: string) => { try { return new URL(url, location.href).host; } catch { return url; } };
+  return [...new Set(fileUrls(m, m.files[0]).map(host))];
 }
+
+/** The host a model downloads from first, as the notice names it. */
+export const modelHost = (m: ModelSpec): string => modelHosts(m)[0];
 
 // ---- Storage ------------------------------------------------------------------------------
 

@@ -22,6 +22,9 @@ const IGNORED = /cloudflareinsights|ERR_FAILED|Transition was aborted because of
 export const test = base.extend<{ errors: string[] }>({
   errors: [
     async ({ page }, use) => {
+      // TinyBench's model copies on the hub (TOOL-159) are refused, so AI tests use the files the
+      // test server serves (the fallback) and never depend on the network.
+      await page.route('https://huggingface.co/pshetye/**', (r) => r.abort('failed'));
       const errors: string[] = [];
       page.on('pageerror', (e) => { if (!IGNORED.test(e.message)) errors.push(`${page.url()} PAGEERROR ${e.message}`); });
       page.on('console', (m) => {

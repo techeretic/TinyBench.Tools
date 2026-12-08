@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { assetUrl } from '../config';
 import {
-  fileUrl, isModelSaved, modelBytes, modelSpec, notify, onModelsChange, savedBytes, storageSupported, storedName,
+  fileUrls, isModelSaved, modelBytes, modelSpec, notify, onModelsChange, savedBytes, storageSupported, storedName,
   deleteModel, type ModelSpec,
 } from './ai-models';
 import type { PlainTensor } from './ai-session.worker';
@@ -109,7 +109,7 @@ export function downloadModel(m: ModelSpec, onProgress: (loaded: number, total: 
         type: 'start',
         id: m.id,
         name: m.name,
-        files: m.files.map((f) => ({ path: storedName(f.path), url: new URL(fileUrl(m, f), location.href).href, bytes: f.bytes, sha256: f.sha256 })),
+        files: m.files.map((f) => ({ path: storedName(f.path), urls: fileUrls(m, f).map((u) => new URL(u, location.href).href), bytes: f.bytes, sha256: f.sha256 })),
       });
     });
   })().finally(() => worker.terminate());

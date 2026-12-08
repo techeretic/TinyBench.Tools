@@ -58,7 +58,7 @@ async function seedDouble(page: Page) {
 test('search only: a 50-page PDF is indexed, the answer page is found and linked', async ({ page }) => {
   test.setTimeout(180_000);
   const offsite: string[] = [];
-  page.on('request', (r) => { if (!/^(blob:)?http:\/\/localhost/.test(r.url())) offsite.push(r.url()); });
+  page.on('request', (r) => { if (!/^(blob:)?http:\/\/localhost|^https:\/\/huggingface\.co\/pshetye\/[^/]+\/resolve\//.test(r.url())) offsite.push(r.url()); }); // model copies: refused in tests (helpers.ts)
   await openTool(page, 'ask-documents');
   await searchModel(page);
   await page.locator('.dropzone input[type=file]').first().setInputFiles([

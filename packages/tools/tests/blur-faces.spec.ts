@@ -37,7 +37,7 @@ const exifIn = (b: Buffer) => b.includes(Buffer.from('Exif\0\0')) || b.includes(
 test('group photo: all 10 faces found and blurred, GPS removed, nothing sent off the page', async ({ page }) => {
   test.setTimeout(180_000);
   const offsite: string[] = [];
-  page.on('request', (r) => { if (!/^(blob:)?http:\/\/localhost/.test(r.url())) offsite.push(r.url()); });
+  page.on('request', (r) => { if (!/^(blob:)?http:\/\/localhost|^https:\/\/huggingface\.co\/pshetye\/[^/]+\/resolve\//.test(r.url())) offsite.push(r.url()); }); // model copies: refused in tests (helpers.ts)
   const input = readFileSync(GROUP);
   expect(exifIn(input)).toBe(true);
   await openTool(page, 'blur-faces');

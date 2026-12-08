@@ -8,7 +8,7 @@ export { linkLabels, observeLabels } from './lib/label-links';
 export { keepFiles, keptFiles, handOffTo, handOffFiles, hasHandOff, takeHandOff, purgeExpiredFiles, clearKeptFiles, isTextFile, KEEP_MS, type KeptFiles } from './lib/handoff';
 export { useToolSlug, useHandOffPending } from './lib/tool-context';
 export {
-  registerModels, modelSpec, modelBytes, modelHost, listSavedModels, deleteModel, clearModels, onModelsChange, isModelSaved,
+  registerModels, modelSpec, modelBytes, modelHost, modelHosts, listSavedModels, deleteModel, clearModels, onModelsChange, isModelSaved,
   type ModelSpec, type ModelFile, type SavedModel,
 } from './lib/ai-models';
 export { useModel, ModelSession, deviceInfo, checkModel, downloadModel, backendLabel, type ModelState, type Backend, type DeviceInfo, type PlainTensor } from './lib/ai-runtime';

@@ -1,7 +1,7 @@
 import Icon from './Icon';
 import { Button, ErrorText, Meter, Note, Row } from './ds';
 import { backendLabel, fmtMB, type ModelState } from '../lib/ai-runtime';
-import { modelHost, modelSource, type ModelSpec } from '../lib/ai-models';
+import { modelHosts, modelSource, type ModelSpec } from '../lib/ai-models';
 import { toolsConfig } from '../config';
 
 /**
@@ -17,6 +17,7 @@ export function ModelSource({ spec }: { spec: ModelSpec }) {
   return (
     <span className="model-source" data-testid="model-source">
       Model: <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> · {s.license} license · version {s.version}
+      {s.copyUrl && <> · <a href={s.copyUrl} target="_blank" rel="noopener noreferrer">TinyBench’s copy</a></>}
     </span>
   );
 }
@@ -27,7 +28,7 @@ export function ModelNote({ model }: { model: ModelState }) {
     <p className="net-note model-note" data-testid="model-note">
       <Icon name="ai" size={15} />
       <span>
-        This tool runs an AI model on your device. The first time, it downloads the {spec.name} ({fmtMB(total)}) from {modelHost(spec)}, once.
+        This tool runs an AI model on your device. The first time, it downloads the {spec.name} ({fmtMB(total)}) from {modelHosts(spec)[0]}{modelHosts(spec)[1] ? ` (or ${modelHosts(spec)[1]} if that’s unavailable)` : ''}, once.
         It’s saved in this browser, so the tool then works offline. Your files never leave your device.
         {' '}<ModelSource spec={spec} />
       </span>

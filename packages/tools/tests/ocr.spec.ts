@@ -51,7 +51,7 @@ async function getData(page: Page, select = '#ocr-lang') {
 test('image to text: lines, paragraphs and a table, nothing sent off the page', async ({ page }) => {
   test.setTimeout(120_000);
   const offsite: string[] = [];
-  page.on('request', (r) => { if (!/^(blob:)?http:\/\/localhost/.test(r.url())) offsite.push(r.url()); });
+  page.on('request', (r) => { if (!/^(blob:)?http:\/\/localhost|^https:\/\/huggingface\.co\/pshetye\/[^/]+\/resolve\//.test(r.url())) offsite.push(r.url()); }); // model copies: refused in tests (helpers.ts)
   await openTool(page, 'image-to-text');
   await getData(page);
   const img = await page.evaluate(async () => {

@@ -73,14 +73,28 @@ for (const m of models.filter((x) => x.source === 'site')) {
   for (const f of m.files) {
     const cached = resolve(cache, f.sha256);
     if (!existsSync(cached)) {
-      const url = m.from === 'github'
-        ? `https://raw.githubusercontent.com/${m.repo}/${m.revision}/${f.path}`
-        : `https://huggingface.co/${m.repo}/resolve/${m.revision}/${f.path}`;
+      // TinyBench's copy on the model hub first (TOOL-159), then the original source.
+      const urls = [
+        ...(m.mirror ? [`https://huggingface.co/${m.mirror.repo}/resolve/${m.mirror.revision}/${f.path}`] : []),
+        m.from === 'github'
+          ? `https://raw.githubusercontent.com/${m.repo}/${m.revision}/${f.path}`
+          : `https://huggingface.co/${m.repo}/resolve/${m.revision}/${f.path}`,
+      ];
       console.log(`tools-assets: fetching ${m.id}/${f.path} (${(f.bytes / 2 ** 20).toFixed(1)} MB)`);
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`tools-assets: ${url} → HTTP ${res.status}`);
-      const bytes = Buffer.from(await res.arrayBuffer());
-      if (bytes.length !== f.bytes || sha(bytes) !== f.sha256) throw new Error(`tools-assets: ${m.id}/${f.path} does not match its size or SHA-256`);
+      let bytes = null;
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const b = Buffer.from(await res.arrayBuffer());
+          if (b.length !== f.bytes || sha(b) !== f.sha256) throw new Error('size or SHA-256 mismatch');
+          bytes = b;
+          break;
+        } catch (e) {
+          console.warn(`tools-assets: ${url} failed (${e.message})${url === urls.at(-1) ? '' : ', trying the next source'}`);
+        }
+      }
+      if (!bytes) throw new Error(`tools-assets: ${m.id}/${f.path} could not be fetched from any source`);
       await mkdir(cache, { recursive: true });
       await writeFile(cached, bytes);
     }

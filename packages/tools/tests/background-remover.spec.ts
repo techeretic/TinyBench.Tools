@@ -40,7 +40,7 @@ const alphaAt = async (png: Buffer, fx: number, fy: number) => {
 
 test('cuts the figure out into a transparent PNG, with nothing sent off the page', async ({ page }) => {
   const offsite: string[] = [];
-  page.on('request', (r) => { if (!/^(blob:)?http:\/\/localhost/.test(r.url())) offsite.push(r.url()); });
+  page.on('request', (r) => { if (!/^(blob:)?http:\/\/localhost|^https:\/\/huggingface\.co\/pshetye\/[^/]+\/resolve\//.test(r.url())) offsite.push(r.url()); }); // model copies: refused in tests (helpers.ts)
   await ready(page);
   await page.locator('.dropzone input[type=file]').first().setInputFiles({ name: 'figure.jpg', mimeType: 'image/jpeg', buffer: await figure(page) });
   await page.getByRole('button', { name: 'Remove background' }).click();
@@ -110,6 +110,7 @@ test('fine edges explain that they need WebGPU on a device without it', async ({
 
 test('fine edges need 16-bit floats on the graphics chip', async ({ page }) => {
   await page.goto('/ai-selftest/');
+  await page.waitForFunction(() => (window as any).ai); // set when the page's module has run
   const check = (d: object) => page.evaluate((d) => { const ai = (window as any).ai; return ai.checkModel(ai.modelSpec('cutout-fine-v1'), d); }, d);
   expect(await check({ webgpu: true, opfs: true, gpuBufferMB: 4096, gpuF16: false })).toEqual({ ok: false, reason: expect.stringContaining('16-bit numbers') });
   expect(await check({ webgpu: true, opfs: true, gpuBufferMB: 4096, gpuF16: true })).toEqual({ ok: true, backend: 'webgpu' });

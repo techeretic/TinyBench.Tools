@@ -608,3 +608,49 @@ for (const [code, bytes, sha256] of ocrPacks) {
     license: 'Apache-2.0',
   });
 }
+
+// TinyBench's own copies on the model hub (TOOL-159): the same files, byte for byte, in the
+// pshetye account. Large (hub) models: browsers try the copy first, then the original repo. Small (site)
+// models: browsers only ever use the site; the build fetches them from the copy first. Key:
+// "<original repo>@<pinned revision>". A new model must be copied there too (mirror.py).
+/** @type {Record<string, [string, string]>} */
+const MIRRORS = {
+  'BritishWerewolf/U-2-Netp@7112208dbac3a3642496c8d54e2f0f9bb3dc1dc8': ['pshetye/BritishWerewolf-U-2-Netp', 'a31100776fc2b2dcf0ef57454f6d1f5c567ef4fe'],
+  'CoderViking/realesr-general-x4v3-onnx@c6a971706797c7502945a2b4c4274fce4900d4ab': ['pshetye/CoderViking-realesr-general-x4v3-onnx', '25ad41990ff708538e69dead6aa1e94c89e87f3f'],
+  'Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775': ['pshetye/Qwen-Qwen2.5-0.5B-Instruct', '7241e5c9aa271bbcf1ad8d5f8ba7056ab6dd05ec'],
+  'Tomoali/realesr-animevideov3-onnx@903f497f80951d432ca187d50d4df7ccddf822bb': ['pshetye/Tomoali-realesr-animevideov3-onnx', 'b2522af7ec00e6751758e1f2d3d860a15bb18b05'],
+  'Xenova/all-MiniLM-L6-v2@751bff37182d3f1213fa05d7196b954e230abad9': ['pshetye/Xenova-all-MiniLM-L6-v2', 'be82b066feb871efcfb0ad71250b229683b6a380'],
+  'Xenova/gpt-4@1d9f1f1b1fae88c0e4df1dab0a397f8de6229075': ['pshetye/Xenova-gpt-4', 'bd9469836b4655f587f6fe931dd0e3fdbc95c605'],
+  'Xenova/gpt-4o@7956d98f2a83b2751a98ea7136fdf7fe6cf54e69': ['pshetye/Xenova-gpt-4o', '22b63d1aa9d0a8b1ac56257acf15a08b1a7bfefc'],
+  'Xenova/opus-mt-de-en@399dfd68706739fffd503f876093e455ae268a06': ['pshetye/Xenova-opus-mt-de-en', '40ed876af2092b17376cc952e9283caaba3d43ba'],
+  'Xenova/opus-mt-en-de@1ca130c44c4c5441ef16d48aae521a424ab644f7': ['pshetye/Xenova-opus-mt-en-de', '19b1c79832327176a15e98cb7a2190de89ae5f0c'],
+  'Xenova/opus-mt-en-es@4b002a4c7edd54a7ced58877258b87f7efd3f892': ['pshetye/Xenova-opus-mt-en-es', '0e751b5caa24060463bd92dcb0884329e571036f'],
+  'Xenova/opus-mt-en-fr@28726206f80896b90035bd99cccd5cc1e151f916': ['pshetye/Xenova-opus-mt-en-fr', '62d066d186e896ebc38c8405610aa148836d24b9'],
+  'Xenova/opus-mt-en-hi@7aad72006a1588a9c3485ed6203aed99eebbc872': ['pshetye/Xenova-opus-mt-en-hi', '7914e9bee805d118039697b586530150ff59e689'],
+  'Xenova/opus-mt-es-en@eadfd7c658a9d8929ac3b8e996b68a68e2c7d480': ['pshetye/Xenova-opus-mt-es-en', 'f3386521c5e27f04cc1e5ac2420c38a9a52985a4'],
+  'Xenova/opus-mt-fr-en@6b166a182780e118c997879d0ad5be4b53671644': ['pshetye/Xenova-opus-mt-fr-en', '0cbd85b2251bfeb69ed79711f074c9df62980ca1'],
+  'Xenova/opus-mt-hi-en@99853100ed9d932987a6816e8cf7b1b6742a6116': ['pshetye/Xenova-opus-mt-hi-en', '35f3b7e8bf7f3d7185dd717064c27756c64b7be7'],
+  'Xenova/opus-mt-ja-en@1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16': ['pshetye/Xenova-opus-mt-ja-en', 'a0f2ca881aff0461a63b995a4ba1f8802431e482'],
+  'deepseek-ai/DeepSeek-V3-0324@e9b33add76883f293d6bf61f6bd89b497e80e335': ['pshetye/deepseek-ai-DeepSeek-V3-0324', '26b2ba6babcca7f7eb983a261df1064d89bc5879'],
+  'hexgrad/misaki@fba1236595f2d2bf21d414ba6e57d25256afada3': ['pshetye/hexgrad-misaki', '1132b0613415238e932e00a5e4e3f02018de8914'],
+  'lm-kit/tessdata-fast@bc1f3580293f86fabee4b57cdff0c96a7d15bef0': ['pshetye/lm-kit-tessdata-fast', '475c4e151e5c9a088f6d8cb26295f2b0d4251136'],
+  'mistralai/Mistral-Nemo-Instruct-2407@04d8a90549d23fc6bd7f642064003592df51e9b3': ['pshetye/mistralai-Mistral-Nemo-Instruct-2407', 'c39c0a5daf09eaa22f81bac20756e7867681bc7e'],
+  'onnx-community/BiRefNet_lite-ONNX@de15b22ba131738a16dff04aab8bdf8dc32e3ac1': ['pshetye/onnx-community-BiRefNet_lite-ONNX', '6dc5c185450b820cc3ddc271204b2eeb6fc67a74'],
+  'onnx-community/Florence-2-base-ft@e88a44eaf3791a35eae0c5a47b3dbcd36e67eb6f': ['pshetye/onnx-community-Florence-2-base-ft', 'a98317f5ae13ce0a6b4b875271b248ee51c822df'],
+  'onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a8e416c0acfeecc08a694d14ef25f2231': ['pshetye/onnx-community-Kokoro-82M-v1.0-ONNX', '6b653569b14e4cd12fedf0813761ddbf6bed4b8f'],
+  'onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e': ['pshetye/onnx-community-Qwen2.5-0.5B-Instruct', '73dd92965f606ecc42ec07a7c4ce4b7b4a55db1d'],
+  'onnx-community/Qwen2.5-1.5B-Instruct@d54957e3af1be04546436e874a60fe386041b244': ['pshetye/onnx-community-Qwen2.5-1.5B-Instruct', '107d40291708752e831577a172e397b8fe1b6bf2'],
+  'onnx-community/depth-anything-v2-small@4472b7362082ad9968fee890ca0f1e5aca36b93d': ['pshetye/onnx-community-depth-anything-v2-small', '8a4b05f91560352b99c7b7256cd95f5efb7c5543'],
+  'onnx-community/distilbert-NER-ONNX@3a19fe9404a4469d91aa3d551558a97f68872f67': ['pshetye/onnx-community-distilbert-NER-ONNX', 'ad971cafc544a29a37124c515d4bb86cffedc99e'],
+  'onnx-community/whisper-base@27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c': ['pshetye/onnx-community-whisper-base', 'ddf06dba70ae8f672a0dbfe41194e2484fa64457'],
+  'onnx-community/whisper-small@36050c46d777d46dc4b5f43f6d90574fc38f8732': ['pshetye/onnx-community-whisper-small', 'dc11ba432f711bc23a6ff7247ce2f5e225e9a2ba'],
+  'onnx-community/whisper-tiny@ff4177021cc41f7db950912b73ea4fdf7d01d8e7': ['pshetye/onnx-community-whisper-tiny', 'd446d8113e85980e19cddf332d8d201ff7e1d752'],
+  'opencv/face_detection_yunet@3cc26e7f1014a5ee5d74a42acee58bafc9d0a310': ['pshetye/opencv-face_detection_yunet', 'c8a8ac8fd23287bbfa6f35a1464d02344ebf23a7'],
+  'opencv/inpainting_lama@aee6d22f0a13e5e35af1c9a1c3afd62841fc6f3f': ['pshetye/opencv-inpainting_lama', '89ae8ba4b26e4f496f7fc13366b7df237303384a'],
+  'opencv/license_plate_detection_yunet@962e8d8849878106cb84039dab61cf97bb683b31': ['pshetye/opencv-license_plate_detection_yunet', 'b6dc7b917de0d2a58b1a6ecf5a2eeca20f86842e'],
+  'soniqo/DeepFilterNet3-ONNX@63d8ba442ba900143c468b798e94a04009b2f0c9': ['pshetye/soniqo-DeepFilterNet3-ONNX', '207bc55e0ecd352d8088efaa7c1bb34fa2024048'],
+};
+for (const m of models) {
+  const copy = MIRRORS[`${m.repo}@${m.revision}`];
+  if (copy) m.mirror = { repo: copy[0], revision: copy[1] };
+}
