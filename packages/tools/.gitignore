@@ -6,3 +6,5 @@ test-results/
 playwright-report/
 tests/.fixtures/
 *.tgz
+playground/public/models/*
+!playground/public/models/test-double/

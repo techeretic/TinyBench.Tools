@@ -22,6 +22,8 @@ export interface DeviceInfo {
   webgpu: boolean;
   /** Largest single GPU buffer, MB, when WebGPU is available. */
   gpuBufferMB?: number;
+  /** The graphics chip offers 16-bit floats in shaders ('shader-f16'). */
+  gpuF16?: boolean;
   /** navigator.deviceMemory (GB, rounded and capped by the browser), when the browser reports it. */
   memoryGB?: number;
   opfs: boolean;
@@ -34,13 +36,14 @@ export function deviceInfo(): Promise<DeviceInfo> {
     const info: DeviceInfo = { webgpu: false, opfs: storageSupported() };
     const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
     if (typeof mem === 'number') info.memoryGB = mem;
-    const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<{ limits: { maxBufferSize: number } } | null> } }).gpu;
+    const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<{ limits: { maxBufferSize: number }; features: { has(f: string): boolean } } | null> } }).gpu;
     if (gpu) {
       try {
         const adapter = await gpu.requestAdapter();
         if (adapter) {
           info.webgpu = true;
           info.gpuBufferMB = Math.round(adapter.limits.maxBufferSize / 2 ** 20);
+          info.gpuF16 = adapter.features.has('shader-f16');
         }
       } catch { /* no adapter */ }
     }
@@ -61,8 +64,12 @@ export function checkModel(m: ModelSpec, d: DeviceInfo): Check {
     return { ok: false, reason: `This model needs about ${fmtGB(m.memoryMB)} of memory to run, and this device reports ${d.memoryGB} GB.` };
   }
   const biggest = Math.max(...m.files.map((f) => f.bytes)) / 2 ** 20;
-  const gpuFits = d.webgpu && (d.gpuBufferMB === undefined || d.gpuBufferMB >= biggest);
-  if (m.webgpu === 'required' && !gpuFits) return { ok: false, reason: 'This device’s graphics chip can’t hold this model.' };
+  const gpuFits = d.webgpu && (d.gpuBufferMB === undefined || d.gpuBufferMB >= biggest) && (!m.f16 || d.gpuF16 !== false);
+  if (m.webgpu === 'required' && !gpuFits) {
+    return { ok: false, reason: m.f16 && d.gpuF16 === false
+      ? 'This device’s graphics chip doesn’t support the 16-bit numbers this model uses.'
+      : 'This device’s graphics chip can’t hold this model.' };
+  }
   return { ok: true, backend: m.webgpu !== 'cpu' && gpuFits ? 'webgpu' : 'wasm' };
 }
 

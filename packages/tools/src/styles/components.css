@@ -548,3 +548,13 @@ textarea.sf-json { min-height: 5rem; }
 .tool-body :is(p, li, .note, .prose) a:not(.btn) { text-decoration: underline; text-underline-offset: 0.15em; }
 /* A button drawn on a color swatch takes the swatch's own text color (palette generator). */
 .btn.on-swatch, .btn.on-swatch:hover { color: inherit; border-color: currentColor; background: transparent; }
+
+/* Background remover (TOOL-107): photo strip, and the result over a checkerboard with a before/after split. */
+.bgr-list { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.bgr-thumb { position: relative; width: 64px; height: 64px; padding: 0; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-sunken); overflow: hidden; cursor: pointer; }
+.bgr-thumb.active { outline: 2px solid var(--cat); outline-offset: 1px; }
+.bgr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bgr-done { position: absolute; right: 2px; bottom: 2px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: var(--radius-pill); background: var(--color-ok); color: var(--color-paper); }
+.bgr-stage { position: relative; display: grid; border-radius: var(--radius-md); overflow: hidden; max-height: 70vh; }
+.bgr-img { grid-area: 1 / 1; width: 100%; height: 100%; max-height: 70vh; object-fit: contain; display: block; }
+.bgr-before { pointer-events: none; }

@@ -171,6 +171,10 @@
   "phone": 1117,
   "wide": 705
  },
+ "background-remover": {
+  "phone": 413,
+  "wide": 1160
+ },
  "image-resizer": {
   "phone": 401,
   "wide": 663

@@ -39,6 +39,8 @@ export interface ModelSpec {
    * more than it saves).
    */
   webgpu: 'required' | 'preferred' | 'cpu';
+  /** Half-precision weights: on WebGPU the graphics chip must offer 16-bit floats ('shader-f16'). */
+  f16?: boolean;
   license: string;
 }
 

@@ -31,6 +31,13 @@ const privacyFaq = {
   a: 'No. This tool runs entirely in your browser. Nothing you enter or open is sent to a server.',
 };
 
+/** On-device AI tools (TOOL-105): the model downloads once, then runs on the device. */
+/** @type {Faq} */
+const onDeviceAiFaq = {
+  q: 'Are my photos uploaded to an AI service?',
+  a: 'No. The AI model runs inside your browser, on your own device. The first time you use the tool it downloads the model file once, from the address shown on the page, and saves it in this browser; after that the tool works offline. Your photos are never sent anywhere. You can delete saved models in Settings.',
+};
+
 /** Tools that send requests the user directs (TOOL-56/57/58). */
 /** @type {Faq} */
 const networkFaq = {
@@ -577,6 +584,22 @@ export const tools = [
     keywords: ['markdown', 'md', 'editor', 'preview', 'html', 'readme', 'gfm'],
     howTo: ['Type or paste Markdown on the left.', 'See the preview on the right.', 'Copy the HTML or download the .md file.'],
     faq: [privacyFaq, { q: 'Is my draft saved?', a: 'Yes, in this browser’s local storage, so it is still here when you come back. It never leaves your device.' }],
+  },
+  {
+    slug: 'background-remover',
+    name: 'Background Remover',
+    icon: 'cutout',
+    category: 'images',
+    summary: 'Remove the background from photos on your device, with AI. Transparent PNG or a new background.',
+    description: 'Cut the subject out of a photo (a person, a product, a pet) with an AI model that runs in your browser, so your photos are never uploaded. Save a transparent PNG or WebP, or put the subject on a solid color, a blurred copy of the original, or an image of your own. Adjust the edge, compare before and after, and process a batch into one ZIP.',
+    keywords: ['remove background', 'background remover', 'transparent background', 'cut out image', 'png maker', 'product photo background', 'ai background removal', 'offline background remover'],
+    howTo: ['Pick Quick (a small model that works on any device) or Fine edges (a larger model that needs WebGPU), and download the model once.', 'Drop one or more photos and press Remove background.', 'Adjust the edge, pick a transparent, color, blurred or image background, then download, save all as a ZIP, or send the result to another tool.'],
+    faq: [
+      onDeviceAiFaq,
+      { q: 'Which model should I use?', a: 'Quick is a small model (about 4 MB) that runs on any device in about a second per photo; its edges around hair and fur are softer. Fine edges is a larger model (about 110 MB) that keeps strands of hair and fine detail, and it needs WebGPU (the browser’s access to the graphics chip), which most recent desktop browsers have. Both are free to download once and work offline afterwards.' },
+      { q: 'How big can my photos be?', a: 'Any size your browser can open. Results are saved at full size up to 16 megapixels; larger photos are scaled down to that, because phone browsers can’t draw anything bigger. The page tells you when that happens.' },
+      { q: 'The edge isn’t quite right. What can I do?', a: 'Raise Edge hardness for a crisp cut (products, logos) or lower it for soft hair and fur. Use Grow or shrink the edge to bring back a trimmed edge or remove a thin halo of the old background. Fine edges gives cleaner results on hair than Quick.' },
+    ],
   },
   {
     slug: 'image-resizer',

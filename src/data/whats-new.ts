@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T08:46:16Z',
+    title: 'Background Remover',
+    text: 'Cut people, products and pets out of photos with an AI model that runs on your device. Save a transparent PNG, or put the subject on a color, a blur of the photo, or your own image.',
+    tool: 'background-remover',
+  },
+  {
     date: '2026-12-08T05:47:11Z',
     title: 'About page',
     text: 'Why TinyBench exists, what makes it different, and how it is built.',
