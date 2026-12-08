@@ -104,3 +104,11 @@
 .tb-prose .tb-set h2 { margin: 0; padding-top: 0; border-top: 0; }
 /* Placeholder for content drawn only in the browser: keeps the footer below the fold till it arrives. */
 .tb-fill-screen { min-height: 100vh; }
+
+/* Upload meter (TOOL-143) */
+.tb-meter .tb-stat { margin-top: var(--space-2); }
+.tb-meter-net { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--text-sm); font-weight: 600; }
+.tb-meter-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-ok); }
+.tb-meter[data-offline] .tb-meter-dot { background: var(--color-text-muted); }
+.tb-meter[data-sent] .tb-stat { border-color: var(--color-warn); }
+.tb-meter-small { font-size: var(--text-sm); color: var(--color-text-muted); }

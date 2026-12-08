@@ -27,6 +27,8 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Counts what the page sends (TOOL-143). Deferred scripts run in order, so this one runs before every module script. -->
+    <script is:inline defer src="/upload-meter.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
