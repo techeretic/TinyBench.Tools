@@ -8,7 +8,7 @@
 const results = {};
 const row = (k, ok, info = '') => { results[k] = { ok, info: String(info).slice(0, 200) }; document.getElementById('t').insertAdjacentHTML('beforeend', `<tr><td>${k}</td><td class="${ok ? 'ok' : 'no'}">${ok ? 'yes' : 'no'}</td><td>${String(info).slice(0, 120)}</td></tr>`); };
 const time = (p, ms = 8000) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('timeout')), ms))]);
-async function check(k, fn) { try { const v = await time(fn()); row(k, v !== false, v === true || v === false ? '' : v); } catch (e) { row(k, false, e?.message ?? e); } }
+async function check(k, fn, ms) { try { const v = await time(fn(), ms); row(k, v !== false, v === true || v === false ? '' : v); } catch (e) { row(k, false, e?.message ?? e); } }
 
 await check('origin', async () => location.origin);
 await check('isSecureContext', async () => window.isSecureContext);
@@ -31,6 +31,29 @@ await check('navigator.clipboard.writeText (no gesture)', async () => { await na
 await check('showSaveFilePicker (File System Access)', async () => typeof window.showSaveFilePicker === 'function');
 await check('serviceWorker (exists)', async () => 'serviceWorker' in navigator);
 await check('Intl.DateTimeFormat timeZone list', async () => typeof Intl.supportedValuesOf === 'function' ? `${Intl.supportedValuesOf('timeZone').length} zones` : false);
+
+// On-device AI (TOOL-106): what the library's model download and runtime rely on.
+await check('WebGPU adapter', async () => { if (!navigator.gpu) return false; const a = await navigator.gpu.requestAdapter(); if (!a) return false; return `maxBufferSize ${Math.round(a.limits.maxBufferSize / 2 ** 20)} MB${a.info?.vendor ? ', ' + a.info.vendor : ''}`; });
+await check('OPFS sync access in a worker', async () => {
+  const src = `onmessage = async () => { try { const d = await (await navigator.storage.getDirectory()).getDirectoryHandle('probe', { create: true }); const h = await (await d.getFileHandle('x.bin', { create: true })).createSyncAccessHandle(); h.truncate(0); h.write(new Uint8Array([1,2,3]), { at: 0 }); h.flush(); const b = new Uint8Array(3); h.read(b, { at: 0 }); h.close(); postMessage(b.join(',') === '1,2,3'); } catch (e) { postMessage(String(e)); } };`;
+  const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), { type: 'module' });
+  return await new Promise((r, j) => { w.onmessage = (e) => e.data === true ? r(true) : j(new Error(e.data)); w.onerror = (e) => j(new Error(e.message || 'error')); w.postMessage(0); });
+});
+for (const ep of ['webgpu', 'wasm']) {
+  await check(`ONNX Runtime (${ep}): x + x`, () => new Promise((res, rej) => {
+    const base = `${location.origin}/vendor/ort/`;
+    const src = `onmessage = async () => { try { const ort = await import('${base}ort.webgpu.min.mjs'); ort.env.wasm.wasmPaths = '${base}'; ort.env.wasm.numThreads = 1; const bytes = new Uint8Array(await (await fetch('${location.origin}/models/test-double/model.onnx')).arrayBuffer()); const s = await ort.InferenceSession.create(bytes, { executionProviders: ['${ep}'] }); const r = await s.run({ x: new ort.Tensor('float32', Float32Array.from([1, 2, 3]), [3]) }); postMessage(Array.from(r.y.data).join(',') === '2,4,6' ? 'y = 2,4,6' : 'wrong: ' + Array.from(r.y.data)); } catch (e) { postMessage('error: ' + (e?.message ?? e)); } };`;
+    const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), { type: 'module' });
+    w.onmessage = (e) => String(e.data).startsWith('y =') ? res(e.data) : rej(new Error(e.data));
+    w.onerror = (e) => rej(new Error(e.message || 'worker error'));
+    w.postMessage(0);
+  }), 30000);
+}
+await check('OPFS keeps data across app launches', async () => {
+  const d = await (await navigator.storage.getDirectory()).getDirectoryHandle('probe-persist', { create: true });
+  try { const f = await (await d.getFileHandle('since')).getFile(); return `kept from ${await f.text()}`; }
+  catch { const w = await (await d.getFileHandle('since', { create: true })).createWritable(); await w.write(new Date().toISOString()); await w.close(); return 'first launch: marker written'; }
+});
 
 // Real tools render inside the app (same document flow as the site).
 async function tool(slug, test) {
