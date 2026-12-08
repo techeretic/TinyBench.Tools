@@ -694,6 +694,22 @@ export const tools = [
     faq: [privacyFaq],
   },
   {
+    slug: 'photo-editor',
+    name: 'Photo Editor',
+    icon: 'photoEdit',
+    category: 'images',
+    summary: 'Edit photos with live adjustments, looks and color grading, then save as JPEG, PNG, WebP or AVIF.',
+    description: 'A free photo editor that runs in your browser. Adjust exposure, contrast, highlights, shadows, white balance, saturation, sharpness, clarity, vignette and grain with live sliders, even on large photos, because the work is done by your graphics chip. Start from one of the built-in looks or your own saved ones, add color grading with a .cube LUT, crop and rotate, and compare with the original. Apply the same edits to a whole batch and download a ZIP. Your photos never leave your device.',
+    keywords: ['photo editor', 'online photo editor', 'edit photo online', 'adjust brightness contrast', 'photo filters', 'image filters online', 'white balance', 'cube lut online', 'apply lut to photo', 'batch photo editor', 'photo exposure', 'vignette', 'film grain', 'avif converter'],
+    howTo: ['Drop one or more photos.', 'Pick a look, or move the sliders; hold “Hold to compare” to see the original. Crop & rotate is a mode at the top.', 'Choose a format and quality, then download the photo, or apply the same edits to all photos as a ZIP.'],
+    faq: [
+      { q: 'Are my photos uploaded?', a: 'No. Editing and saving happen in your browser, so the photos stay on your device. It works offline once the page has loaded.' },
+      { q: 'Does it keep the camera info?', a: 'By default the saved photo has no camera info or location. Tick “Keep camera info” to copy it into JPEG files (the embedded thumbnail, which would still show the unedited photo, is left out).' },
+      { q: 'What is a .cube LUT?', a: 'A color lookup table: a file that maps every color to a new one, used for color grading in video and photo apps. Many free and paid “looks” come as .cube files. Add one and set its strength.' },
+      { q: 'Is there a size limit?', a: 'Saved photos are capped at about 16 megapixels, the most an iPhone browser can draw; bigger photos are scaled down to that, and the tool says so. Previews are always live.' },
+    ],
+  },
+  {
     slug: 'image-cropper',
     name: 'Crop & Rotate Image',
     icon: 'crop',

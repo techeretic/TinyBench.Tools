@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T11:06:42Z',
+    title: 'Photo Editor',
+    tool: 'photo-editor',
+    text: 'Live adjustments, looks, .cube color grading, crop and batch edits, saved as JPEG, PNG, WebP or AVIF.',
+  },
+  {
     date: '2026-12-08T10:52:16Z',
     title: 'Ask Your Documents',
     tool: 'ask-documents',

@@ -50,6 +50,7 @@ export const ICONS = {
   resize: '<rect x="3.5" y="9.5" width="11" height="11" rx="1.5"/><path d="M13 4h7v7M20 4l-7 7"/>',
   crop: '<path d="M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13"/>',
   askDocs: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5M14 3l5 5v3"/><circle cx="17" cy="17" r="3"/><path d="M19.5 19.5 22 22"/>',
+  photoEdit: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
   faceBlur: '<circle cx="12" cy="10" r="5"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M9 8h.01M12 8h.01M15 8h.01M9 11h.01M12 11h.01M15 11h.01"/>',
   upscale: '<rect x="3" y="12" width="9" height="9" rx="1"/><path d="M14 3h7v7M21 3l-8 8M3 8V4a1 1 0 0 1 1-1h4"/>',
   ocr: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M12 9v7"/>',

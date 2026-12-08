@@ -7,6 +7,7 @@
 //   <publicDir>/vendor/fonts/   Noto Sans chunks for non-Latin text in PDF tools
 //   <publicDir>/vendor/ort/     ONNX Runtime Web (module, glue and WebAssembly engine) for on-device AI tools
 //   <publicDir>/vendor/tesseract/ the OCR engine (worker + WebAssembly), for Image to Text and Make PDF Searchable
+//   <publicDir>/vendor/avif/    an AVIF encoder (WebAssembly), for browsers that can't encode AVIF themselves
 //   <publicDir>/models/<id>/    the small AI models the site serves itself (decision TOOL-139),
 //                               fetched once at their pinned revision, SHA-256 checked, cached
 // Usage: tools-assets [publicDir]   (default: ./public). Serve them under configureTools({ assetBase }).
@@ -45,6 +46,12 @@ for (const f of ['ort.webgpu.min.mjs', 'ort-wasm-simd-threaded.asyncify.mjs', 'o
 const tess = resolve(vendor, 'tesseract');
 await mkdir(tess, { recursive: true });
 for (const f of ['tesseract-worker.js', 'tesseract-core.wasm', 'tesseract-core-fallback.wasm']) await cp(resolve(dirname(require.resolve('tesseract-wasm')), f), resolve(tess, f));
+
+// AVIF encoder (TOOL-122): the single-thread build; its module loads the .wasm next to itself.
+const avif = resolve(vendor, 'avif');
+await mkdir(avif, { recursive: true });
+const avifEnc = resolve(dirname(require.resolve('@jsquash/avif')), 'codec/enc');
+for (const f of ['avif_enc.js', 'avif_enc.wasm']) await cp(resolve(avifEnc, f), resolve(avif, f));
 
 const { models } = await import('../src/lib/ai-catalog.js');
 const cache = resolve(process.env.TOOLS_MODELS_CACHE ?? 'node_modules/.cache/tools-models');

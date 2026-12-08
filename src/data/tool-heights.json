@@ -322,5 +322,9 @@
  "ask-documents": {
   "phone": 561,
   "wide": 1025
+ },
+ "photo-editor": {
+  "phone": 117,
+  "wide": 1070
  }
 }

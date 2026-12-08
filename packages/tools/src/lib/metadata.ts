@@ -223,3 +223,56 @@ export function strip(buf: ArrayBuffer): Uint8Array {
   }
   return out;
 }
+
+/**
+ * Copy the camera info (the EXIF block) from a source JPEG into an edited JPEG (TOOL-122).
+ * The orientation is set to 1, since the edited pixels are already upright, and the embedded
+ * thumbnail is dropped, since it would still show the unedited photo. Returns `dst` unchanged
+ * when either file isn't a JPEG or the source has no EXIF.
+ */
+export function copyExif(src: ArrayBuffer, dst: Uint8Array): Uint8Array {
+  const s = new Uint8Array(src);
+  if (detect(s) !== 'JPEG' || detect(dst) !== 'JPEG') return dst;
+  const sv = new DataView(src);
+  let exif: Uint8Array | null = null;
+  for (let i = 2; i + 4 <= s.length && s[i] === 0xff;) {
+    const m = s[i + 1];
+    if (m === 0xda) break;
+    const len = sv.getUint16(i + 2);
+    if (m === 0xe1 && ascii(s, i + 4, 6) === 'Exif\0\0') { exif = s.slice(i, i + 2 + len); break; }
+    i += 2 + len;
+  }
+  if (!exif) return dst;
+  const dv = new DataView(exif.buffer);
+  const base = 10, le = dv.getUint16(base) === 0x4949;
+  const ifd0 = base + dv.getUint32(base + 4, le);
+  if (ifd0 + 2 <= exif.length) {
+    const n = dv.getUint16(ifd0, le);
+    for (let k = 0; k < n; k++) {
+      const e = ifd0 + 2 + k * 12;
+      if (e + 12 > exif.length) break;
+      if (dv.getUint16(e, le) === 0x0112) dv.setUint16(e + 8, 1, le);
+    }
+    const next = ifd0 + 2 + n * 12;
+    if (next + 4 <= exif.length) dv.setUint32(next, 0, le); // no IFD1: no thumbnail
+  }
+  // Drop the destination's own EXIF (the browser writes none, but be safe), then insert after
+  // SOI and JFIF (APP0), which must come first.
+  const parts: Uint8Array[] = [dst.subarray(0, 2)];
+  const ddv = new DataView(dst.buffer, dst.byteOffset, dst.byteLength);
+  let i = 2, placed = false;
+  while (i + 4 <= dst.length && dst[i] === 0xff) {
+    const m = dst[i + 1];
+    if (m === 0xda) break;
+    const len = ddv.getUint16(i + 2);
+    if (m !== 0xe0 && !placed) { parts.push(exif); placed = true; }
+    if (!(m === 0xe1 && ascii(dst, i + 4, 6) === 'Exif\0\0')) parts.push(dst.subarray(i, i + 2 + len));
+    i += 2 + len;
+  }
+  if (!placed) parts.push(exif);
+  parts.push(dst.subarray(i));
+  const out = new Uint8Array(parts.reduce((t, p) => t + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}

@@ -597,3 +597,23 @@ textarea.sf-json { min-height: 5rem; }
 .ask-sources { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-3); }
 .ask-snippet { margin: var(--space-1) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.5; }
 .ask-snippet mark { background: var(--color-mark); color: var(--color-text); border-radius: 2px; }
+
+/* Photo Editor (TOOL-122). */
+.pe-strip { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-1); }
+.pe-thumb { flex: 0 0 auto; padding: 0; border: 2px solid transparent; border-radius: var(--radius-sm); background: none; cursor: pointer; line-height: 0; }
+.pe-thumb[aria-pressed='true'] { border-color: var(--cat); }
+.pe-thumb img { width: 72px; height: 54px; object-fit: cover; border-radius: calc(var(--radius-sm) - 2px); }
+.pe-layout { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) { .pe-layout { grid-template-columns: minmax(0, 1fr) 300px; } }
+.pe-view { position: relative; display: grid; place-items: center; background: var(--color-surface-sunken); border-radius: var(--radius-md); overflow: hidden; }
+.pe-canvas { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; }
+.pe-badge { position: absolute; top: var(--space-2); left: var(--space-2); padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--color-scrim); color: var(--color-on-image); font-size: var(--text-sm); }
+.pe-hist { width: 100%; height: 80px; border-radius: var(--radius-sm); background: var(--color-surface-sunken); }
+.pe-group { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-1); }
+.pe-group legend { padding: 0; margin-bottom: var(--space-1); font-weight: 600; font-size: var(--text-sm); }
+.pe-slider { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 2.75rem; gap: var(--space-2); align-items: center; font-size: var(--text-sm); }
+.pe-slider output { text-align: right; }
+.pe-h { margin: 0; font-size: var(--text-base); }
+.pe-file { position: relative; cursor: pointer; }
+.pe-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.pe-file:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
