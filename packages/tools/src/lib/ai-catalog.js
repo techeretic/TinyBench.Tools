@@ -117,6 +117,20 @@ export const models = [
     webgpu: 'cpu',
     license: 'Apache-2.0',
   },
+  // Noise Remover (TOOL-119), studio: a deep filtering network for 48 kHz speech (MIT), the
+  // neural graph only; lib/denoise.ts does the processing around it. Matches the original model
+  // to 70 dB on a 23 s clip (see the ticket).
+  {
+    id: 'denoise-studio-v1',
+    name: 'studio noise removal model',
+    source: 'site',
+    repo: 'soniqo/DeepFilterNet3-ONNX',
+    revision: '63d8ba442ba900143c468b798e94a04009b2f0c9',
+    files: [{ path: 'deepfilter.onnx', bytes: 8608859, sha256: 'e1157049059434ae0d5857e32c812abea227b975e946b2eb64d001abbce156d3' }],
+    memoryMB: 400,
+    webgpu: 'cpu',
+    license: 'MIT',
+  },
   // Alt Text (TOOL-116): a 230M-parameter vision-language model (MIT), 8-bit weights, run on the
   // processor: image encoder, token embeddings, text encoder and decoder.
   {

@@ -370,5 +370,9 @@
  "portrait-blur": {
   "phone": 396,
   "wide": 1136
+ },
+ "noise-remover": {
+  "phone": 339,
+  "wide": 1225
  }
 }

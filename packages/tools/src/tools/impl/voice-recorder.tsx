@@ -156,6 +156,7 @@ export default function VoiceRecorder() {
                   <Button compact icon="download" onClick={() => downloadBlob(t.blob, `${t.name.replace(/\s+/g, '-').toLowerCase()}-${stamp()}.${t.ext}`)}>Download .{t.ext}</Button>
                   <Button compact onClick={() => toWav(t)}>Download .wav</Button>
                   <Button compact icon="ai" onClick={() => openInTool('transcribe-audio', toolsConfig().href({ tool: 'transcribe-audio' }), [new File([t.blob], `${t.name.replace(/\s+/g, '-').toLowerCase()}.${t.ext}`, { type: t.blob.type })])}>Transcribe</Button>
+                  <Button compact icon="denoise" onClick={() => openInTool('noise-remover', toolsConfig().href({ tool: 'noise-remover' }), [new File([t.blob], `${t.name.replace(/\s+/g, '-').toLowerCase()}.${t.ext}`, { type: t.blob.type })])}>Remove noise</Button>
                   <IconButton icon="trash" label={`Delete ${t.name}`} onClick={() => { URL.revokeObjectURL(t.url); setTakes((all) => all.filter((x) => x.id !== t.id)); }} />
                 </Row>
               </li>
