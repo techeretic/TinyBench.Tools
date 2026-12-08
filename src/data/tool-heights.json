@@ -310,5 +310,9 @@
  "searchable-pdf": {
   "phone": 384,
   "wide": 1045
+ },
+ "image-upscaler": {
+  "phone": 394,
+  "wide": 1091
  }
 }

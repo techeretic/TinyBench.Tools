@@ -23,13 +23,19 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
-    date: '2026-12-08T09:59:37Z',
+    date: '2026-12-08T10:16:13Z',
+    title: 'Image Upscaler',
+    text: 'Enlarge photos and illustrations 2× or 4× with an AI model that adds real detail, on your device, then compare before and after at actual pixels.',
+    tool: 'image-upscaler',
+  },
+  {
+    date: '2026-12-08T10:04:11Z',
     title: 'Make PDF Searchable',
     text: 'Adds an invisible text layer to scanned PDFs with OCR on your device, so you can search, select and copy their text. PDF to Text now offers OCR for scanned pages too.',
     tool: 'searchable-pdf',
   },
   {
-    date: '2026-12-08T09:59:37Z',
+    date: '2026-12-08T10:04:11Z',
     title: 'Image to Text (OCR)',
     text: 'Copy the text out of screenshots, photos and scans, on your device, in dozens of languages, with lines and simple tables kept.',
     tool: 'image-to-text',

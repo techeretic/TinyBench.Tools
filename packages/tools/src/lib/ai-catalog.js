@@ -90,6 +90,34 @@ export const models = [
   },
 ];
 
+// Image Upscaler (TOOL-110): 4× super-resolution, small compact networks (BSD-3-Clause, from the
+// official Real-ESRGAN weights), both served by the site. "Photo" is the general model (any
+// input size); "illustration" is the anime/art model, exported for fixed 256×256 tiles.
+models.push(
+  {
+    id: 'upscale-photo-v1',
+    name: 'photo upscaling model',
+    source: 'site',
+    repo: 'CoderViking/realesr-general-x4v3-onnx',
+    revision: 'c6a971706797c7502945a2b4c4274fce4900d4ab',
+    files: [{ path: 'realesr-general-x4v3.onnx', bytes: 4866417, sha256: '1940a93ee08283a0a7286183186357b1688fe9fa8ede74604b424586aaddf112' }],
+    memoryMB: 600,
+    webgpu: 'preferred',
+    license: 'BSD-3-Clause',
+  },
+  {
+    id: 'upscale-art-v1',
+    name: 'illustration upscaling model',
+    source: 'site',
+    repo: 'Tomoali/realesr-animevideov3-onnx',
+    revision: '903f497f80951d432ca187d50d4df7ccddf822bb',
+    files: [{ path: 'animevideov3_nchw_256x256_fp32.onnx', bytes: 2494775, sha256: '139f166bd2b955c7d4cd31ca2616eb97dacc4365c1c315d880735ce72a0663d9' }],
+    memoryMB: 600,
+    webgpu: 'preferred',
+    license: 'BSD-3-Clause',
+  },
+);
+
 // Image to Text and Make PDF Searchable (TOOL-109): text recognition data for the OCR engine,
 // one small file per language (the engine's "fast" models, Apache-2.0, 1-4 MB each), all served
 // by the site. [code, bytes, sha256]; ids are ocr-<code>-v1. Plain names are set in ocr.ts.

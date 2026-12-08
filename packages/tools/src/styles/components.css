@@ -570,3 +570,13 @@ textarea.sf-json { min-height: 5rem; }
 
 /* Image to Text (TOOL-109): the recognized text. */
 .ocr-text { width: 100%; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.5; resize: vertical; }
+
+/* Image Upscaler (TOOL-110): before/after preview, fitted or at actual pixels (scrollable). */
+.up-stage { border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface-sunken); }
+.up-stage.up-actual { overflow: auto; max-height: 70vh; }
+.up-layers { position: relative; display: grid; }
+.up-img { grid-area: 1 / 1; display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+.up-before { pointer-events: none; }
+.up-actual .up-layers { width: max-content; }
+.up-actual .up-img { width: auto; max-width: none; max-height: none; }
+.up-actual .up-before { width: 100%; height: 100%; }

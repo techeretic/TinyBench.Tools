@@ -635,6 +635,22 @@ export const tools = [
     ],
   },
   {
+    slug: 'image-upscaler',
+    name: 'Image Upscaler',
+    icon: 'upscale',
+    category: 'images',
+    summary: 'Enlarge photos and illustrations 2× or 4× with AI that adds real detail, on your device.',
+    description: 'Make small or blurry images bigger and sharper with an AI super-resolution model that runs in your browser, so the image is never uploaded. Unlike ordinary resizing, which only stretches the pixels, the model fills in edges and texture, and cleans up noise and compression blocks. Pick the photo model for photos and screenshots, or the illustration model for drawings and anime. Compare before and after at actual pixels, then save as PNG, JPEG or WebP.',
+    keywords: ['image upscaler', 'upscale image', 'ai upscaler', 'enlarge image', 'super resolution', 'increase image resolution', 'enhance photo', 'upscale anime', '4x upscale', 'make image bigger without losing quality', 'offline upscaler'],
+    howTo: ['Choose Photo or Illustration, and download that model once (2–5 MB).', 'Drop an image and pick 2× or 4×, then press Upscale.', 'Compare with the original, then download it or send it to Image Compressor.'],
+    faq: [
+      onDeviceAi('images'),
+      { q: 'How big can the result be?', a: 'Up to about 16 megapixels, the most that phone browsers can reliably hold; for example a 1000 × 1000 image enlarged 4×. Larger requests are made as big as fits, and the tool tells you. For very large photos, use 2× or crop first.' },
+      { q: 'How long does it take?', a: 'The image is enlarged in small overlapping tiles, with progress shown as it goes. With a graphics chip the browser can use (WebGPU), a 1-megapixel photo takes seconds; on the processor alone it can take a minute or two.' },
+      { q: 'Can it recover any detail?', a: 'It makes convincing detail from what is there, which works well for edges, text, hair and textures. It can’t restore detail that’s completely missing, such as a face that is only a few pixels across, and what it adds is the model’s best guess, not the original scene.' },
+    ],
+  },
+  {
     slug: 'image-resizer',
     name: 'Image Resizer',
     icon: 'resize',
