@@ -8,6 +8,7 @@ playwright-report/
 
 # Runtime files copied by tools-assets (@pshetye/tools)
 public/vendor/
+public/models/
 public/qpdf-worker.js
 
 # macOS app (macos/)

@@ -95,3 +95,50 @@ test('the invoice generator links to Settings', async ({ page }) => {
   await openTool(page, 'invoice-generator');
   await expect(page.locator('.tool-root a', { hasText: 'Settings' })).toHaveAttribute('href', '/settings/');
 });
+
+/** Puts a fake downloaded AI model in OPFS, the way the library's downloader leaves one (TOOL-106). */
+async function saveFakeModel(page: import('@playwright/test').Page, id: string, name: string, bytes: number) {
+  await page.evaluate(async ([id, name, bytes]) => {
+    const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('ai-models', { create: true });
+    const dir = await root.getDirectoryHandle(id as string, { create: true });
+    let w = await (await dir.getFileHandle('model.onnx', { create: true })).createWritable();
+    await w.write(new Uint8Array(bytes as number)); await w.close();
+    w = await (await dir.getFileHandle('meta.json', { create: true })).createWritable();
+    await w.write(JSON.stringify({ id, name, bytes, savedAt: new Date().toISOString() })); await w.close();
+  }, [id, name, bytes]);
+}
+
+test('downloaded AI models: listed in settings with Delete, removed by Erase', async ({ page }) => {
+  await page.goto('/settings/', { waitUntil: 'networkidle' });
+  const section = page.locator('#set-models').locator('..');
+  await expect(section).toContainText('None. AI tools download their model');
+  await saveFakeModel(page, 'test-a', 'test model a', 3 * 1024 * 1024);
+  await saveFakeModel(page, 'test-b', 'test model b', 2048);
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(section.locator('tbody tr')).toHaveCount(2);
+  await expect(section).toContainText('Test model a');
+  await expect(section).toContainText('3.00 MB');
+  await page.getByRole('button', { name: 'Delete the test model a' }).click();
+  await expect(section.locator('tbody tr')).toHaveCount(1);
+
+  await page.getByRole('button', { name: 'Erase all data' }).click();
+  await page.getByRole('button', { name: 'Yes, erase it all' }).click();
+  await expect(section).toContainText('None.');
+  expect(await page.evaluate(async () => {
+    const names: string[] = [];
+    for await (const k of (await navigator.storage.getDirectory() as any).keys()) names.push(k);
+    return names;
+  })).toEqual([]);
+});
+
+test('privacy page Erase removes downloaded AI models', async ({ page }) => {
+  await page.goto('/privacy/', { waitUntil: 'networkidle' });
+  await saveFakeModel(page, 'test-a', 'test model a', 1024);
+  await page.getByRole('button', { name: 'Erase local data' }).click();
+  await expect(page.locator('#erased')).toBeVisible();
+  expect(await page.evaluate(async () => {
+    const names: string[] = [];
+    for await (const k of (await navigator.storage.getDirectory() as any).keys()) names.push(k);
+    return names;
+  })).toEqual([]);
+});

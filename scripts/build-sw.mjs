@@ -14,7 +14,9 @@ import { join, relative, sep } from 'node:path';
 const DIST = new URL('../dist/', import.meta.url).pathname;
 // vendor/qpdf (1.3 MB WASM) is only for Protect/Unlock PDF, and vendor/fonts/*.ttf (~30 MB of
 // Noto chunks) only for non-Latin text in PDF tools: both cached on first use, not up front.
-const SKIP = [/^vendor\/pdfjs\/(cmaps|wasm|iccs)\//, /^vendor\/qpdf\//, /^vendor\/fonts\/.*\.ttf$/, /^og\//, /^sw\.js$/, /^CNAME$/, /^robots\.txt$/, /^sitemap.*\.xml$/, /\.map$/, /(^|\/)LICENSE[^/]*$/];
+// vendor/ort (the 28 MB on-device AI engine) is cached on first use too. models/ never goes
+// through this cache: AI tools keep models in OPFS themselves (TOOL-106).
+const SKIP = [/^vendor\/pdfjs\/(cmaps|wasm|iccs)\//, /^vendor\/qpdf\//, /^vendor\/ort\//, /^models\//, /^vendor\/fonts\/.*\.ttf$/, /^og\//, /^sw\.js$/, /^CNAME$/, /^robots\.txt$/, /^sitemap.*\.xml$/, /\.map$/, /(^|\/)LICENSE[^/]*$/];
 // Files larger than this are cached on first use instead of up front.
 const MAX_PRECACHE_BYTES = 2 * 1024 * 1024;
 // Non-page files at least this big go in the background tier.
@@ -103,7 +105,10 @@ self.addEventListener('message', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  // AI models: the tool downloads them (with Range resumes) into its own storage.
+  if (url.pathname.startsWith('/models/')) return;
 
   // Pages: network first so updates show up, cache as offline fallback.
   if (req.mode === 'navigate') {

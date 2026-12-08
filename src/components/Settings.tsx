@@ -7,6 +7,7 @@ import {
 } from '../../design-system/components/personal';
 import { toolHref } from '../../design-system/components/links';
 import { clearKeptFiles } from '@pshetye/tools/lib/handoff';
+import { listSavedModels, deleteModel, clearModels, onModelsChange, type SavedModel } from '@pshetye/tools/lib/ai-models';
 
 type SchemeChoice = 'light' | 'dark' | 'system';
 interface Offline { have: number; total: number; bytes: number }
@@ -41,6 +42,7 @@ export default function Settings() {
   const [offline, setOffline] = useState<Offline | null | 'loading'>('loading');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirmErase, setConfirmErase] = useState(false);
+  const [models, setModels] = useState<SavedModel[] | null>(null);
   const file = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -48,7 +50,10 @@ export default function Settings() {
     setScheme(s === 'light' || s === 'dark' ? s : 'system');
     const off = onPersonalChange(() => tick((n) => n + 1));
     offlineStatus().then(setOffline);
-    return off;
+    const loadModels = () => { listSavedModels().then(setModels); };
+    loadModels();
+    const offModels = onModelsChange(loadModels);
+    return () => { off(); offModels(); };
   }, []);
 
   const applyScheme = (c: SchemeChoice) => {
@@ -78,6 +83,7 @@ export default function Settings() {
   const eraseAll = async () => {
     removeKeys(siteKeys());
     await clearKeptFiles(); // a file dropped on the home page (TOOL-103)
+    await clearModels(); // downloaded AI models (TOOL-106)
     if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k);
     setConfirmErase(false);
     setScheme('system');
@@ -136,6 +142,21 @@ export default function Settings() {
         ) : <p className="muted">No tool has saved anything. Some do, for example a Markdown draft, invoice details or API requests, so they're there next time.</p>}
       </section>
 
+      <section className="tb-set" aria-labelledby="set-models">
+        <h2 id="set-models" className="tb-display sm">Downloaded AI models</h2>
+        {models === null ? <p className="muted">Checking…</p> : models.length ? (
+          <table className="list">
+            <thead><tr><th>Model</th><th className="num">Size</th><th><span className="visually-hidden">Delete</span></th></tr></thead>
+            <tbody>
+              {models.map((m) => (
+                <tr key={m.id}><td>{m.name[0].toUpperCase() + m.name.slice(1)}</td><td className="num">{formatBytes(m.bytes)}</td>
+                  <td className="num"><button type="button" className="btn ghost" aria-label={`Delete the ${m.name}`} onClick={() => deleteModel(m.id)}>Delete</button></td></tr>
+              ))}
+            </tbody>
+          </table>
+        ) : <p className="muted">None. AI tools download their model the first time you use them, after you press Download, and keep it here so they work offline.</p>}
+      </section>
+
       <section className="tb-set" aria-labelledby="set-backup">
         <h2 id="set-backup" className="tb-display sm">Back up and move</h2>
         <p>Download your favorites, history and tool data as a file, and restore it in another browser.</p>
@@ -148,7 +169,7 @@ export default function Settings() {
 
       <section className="tb-set" aria-labelledby="set-erase">
         <h2 id="set-erase" className="tb-display sm">Erase everything</h2>
-        <p>Removes favorites, history, tool data, your light or dark choice and the offline copy from this browser. Nothing else is affected: nothing was ever stored anywhere else.</p>
+        <p>Removes favorites, history, tool data, downloaded AI models, your light or dark choice and the offline copy from this browser. Nothing else is affected: nothing was ever stored anywhere else.</p>
         {!confirmErase
           ? <button type="button" className="btn" onClick={() => setConfirmErase(true)}>Erase all data</button>
           : <div className="row"><button type="button" className="btn tb-solid-danger" onClick={eraseAll}>Yes, erase it all</button><button type="button" className="btn ghost" onClick={() => setConfirmErase(false)}>Cancel</button></div>}
