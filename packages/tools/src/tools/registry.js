@@ -487,6 +487,22 @@ export const tools = [
     ],
   },
   {
+    slug: 'summarize-rewrite',
+    name: 'Summarize & Rewrite',
+    icon: 'summarize',
+    category: 'ai',
+    summary: 'Summarize, rewrite, fix grammar or turn text into an email, with AI on your device.',
+    description: 'Paste text or drop a document, then pick an action: a short summary, key points or a TL;DR; rewrite it shorter, friendlier or more formal; fix the grammar; turn it into an email or a short post; or pull out the action items. A language model runs on your device, so your text stays private, or use the AI provider you set up in AI Chat. Rewrites show exactly what changed, word by word. Long documents are handled part by part.',
+    keywords: ['summarize text', 'ai summarizer', 'text summarizer', 'rewrite text', 'paraphrase', 'fix grammar', 'grammar checker', 'make text formal', 'text to email', 'extract action items', 'tldr generator', 'private ai writing', 'offline ai summarizer'],
+    howTo: ['Choose AI on this device (download the model once) or your own AI provider.', 'Paste your text, or drop a PDF, text or Markdown file.', 'Pick an action, such as Key points, Fix grammar or Email. The result appears as it is written; stop it at any time, then copy it.'],
+    faq: [
+      { q: 'Is my text sent anywhere?', a: 'Not with AI on this device: the model runs in your browser and the text never leaves it. If you choose your own AI provider, the text goes straight from your browser to that provider and nowhere else.' },
+      { q: 'How long can the text be?', a: 'As long as you like. Long texts are worked through in parts: summaries are built from each part’s key points, and rewrites are done part by part.' },
+      { q: 'Which model runs on my device?', a: 'A small open language model (Apache-2.0), downloaded once and stored in your browser. It is shared with Ask Your Documents, so you only download it once. It is fastest with WebGPU.' },
+      { q: 'Can I see what a rewrite changed?', a: 'Yes. Rewrites and grammar fixes are shown with the removed words struck through and the new ones highlighted. Untick Show changes for the clean text.' },
+    ],
+  },
+  {
     slug: 'ask-documents',
     name: 'Ask Your Documents',
     icon: 'askDocs',

@@ -166,7 +166,7 @@ models.push(
   },
   {
     id: 'ask-small-v1',
-    name: 'small answer model',
+    name: 'small language model',
     source: 'hub',
     repo: 'onnx-community/Qwen2.5-0.5B-Instruct',
     revision: '22942cb7d7ba4cc81bb4673549ca4d4614469b5e',
@@ -184,7 +184,7 @@ models.push(
   },
   {
     id: 'ask-better-v1',
-    name: 'better answer model',
+    name: 'larger language model',
     source: 'hub',
     repo: 'onnx-community/Qwen2.5-1.5B-Instruct',
     revision: 'd54957e3af1be04546436e874a60fe386041b244',

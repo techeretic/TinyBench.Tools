@@ -346,5 +346,9 @@
  "extract-audio": {
   "phone": 117,
   "wide": 916
+ },
+ "summarize-rewrite": {
+  "phone": 1046,
+  "wide": 1049
  }
 }

@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T12:54:10Z',
+    title: 'Summarize & Rewrite',
+    tool: 'summarize-rewrite',
+    text: 'Summarize, rewrite, fix grammar or turn text into an email or action items, with AI on your device or your own provider.',
+  },
+  {
     date: '2026-12-08T11:42:45Z',
     title: 'Extract Audio from Video',
     tool: 'extract-audio',

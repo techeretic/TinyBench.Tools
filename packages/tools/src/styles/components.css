@@ -636,3 +636,12 @@ textarea.sf-json { min-height: 5rem; }
 .vt-segs { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
 .vt-seg { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
 .vt-seg input[type=number] { width: 7.5rem; }
+
+/* Summarize & Rewrite (TOOL-113). */
+.sr-actions { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.sr-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sr-group legend { padding: 0; margin-bottom: var(--space-2); font-size: 0.85rem; color: var(--color-text-2); }
+.sr-h { margin: 0; font-size: var(--text-base); }
+.sr-diff { margin: 0; white-space: pre-wrap; line-height: 1.6; }
+.sr-diff ins { background: var(--color-diff-add); text-decoration: none; }
+.sr-diff del { background: var(--color-diff-del); text-decoration: line-through; }

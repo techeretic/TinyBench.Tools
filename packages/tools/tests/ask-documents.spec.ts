@@ -51,7 +51,7 @@ async function seedDouble(page: Page) {
     const put = async (name: string, bytes: Uint8Array) => { const w = await (await dir.getFileHandle(name, { create: true })).createWritable(); await w.write(bytes as BlobPart); await w.close(); };
     await put('onnx__model_q4f16.onnx', new Uint8Array(files['model.onnx']));
     for (const f of ['config.json', 'generation_config.json', 'tokenizer.json']) await put(f, new Uint8Array(files[f]));
-    await put('meta.json', new TextEncoder().encode(JSON.stringify({ id: 'ask-small-v1', name: 'small answer model', bytes: 1, savedAt: new Date().toISOString() })));
+    await put('meta.json', new TextEncoder().encode(JSON.stringify({ id: 'ask-small-v1', name: 'small language model', bytes: 1, savedAt: new Date().toISOString() })));
   }, files);
 }
 

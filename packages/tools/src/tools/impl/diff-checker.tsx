@@ -1,25 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Checkbox, Grid2, Row, Stack } from '../../components/ds';
-
-type Op = { t: ' ' | '+' | '-'; line: string; a?: number; b?: number };
-
-// Line diff via LCS (Myers would be faster; this is fine for a few thousand lines).
-function diffLines(a: string[], b: string[]): Op[] {
-  const n = a.length, m = b.length;
-  if (n * m > 25_000_000) return [{ t: '-', line: '(Inputs too large to diff in the browser.)' }];
-  const dp = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-  const ops: Op[] = [];
-  let i = 0, j = 0;
-  while (i < n && j < m) {
-    if (a[i] === b[j]) { ops.push({ t: ' ', line: a[i], a: i + 1, b: j + 1 }); i++; j++; }
-    else if (dp[i + 1][j] >= dp[i][j + 1]) { ops.push({ t: '-', line: a[i], a: i + 1 }); i++; }
-    else { ops.push({ t: '+', line: b[j], b: j + 1 }); j++; }
-  }
-  while (i < n) { ops.push({ t: '-', line: a[i], a: i + 1 }); i++; }
-  while (j < m) { ops.push({ t: '+', line: b[j], b: j + 1 }); j++; }
-  return ops;
-}
+import { diffLines } from '../../lib/diff';
 
 export default function DiffChecker() {
   const [left, setLeft] = useState('The quick brown fox\njumps over\nthe lazy dog.\nThe end.');
