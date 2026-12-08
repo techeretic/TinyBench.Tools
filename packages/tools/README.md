@@ -1,0 +1,178 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="@pshetye/tools: 74 private tools that run in your browser" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://tinybench.tools"><img src="https://img.shields.io/badge/try_it-tinybench.tools-4f46e5?style=flat-square" alt="Try it at tinybench.tools"></a>
+  <a href="https://www.npmjs.com/package/@pshetye/tools"><img src="https://img.shields.io/npm/v/@pshetye/tools?style=flat-square&color=4f46e5&label=npm" alt="npm version"></a>
+  <img src="https://img.shields.io/badge/tools-74-db2777?style=flat-square" alt="74 tools">
+  <img src="https://img.shields.io/badge/uploads-zero-047857?style=flat-square" alt="Zero uploads">
+  <img src="https://img.shields.io/badge/works-offline-0e7490?style=flat-square" alt="Works offline">
+  <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square" alt="React 19">
+  <img src="https://img.shields.io/badge/Vite-ready-b45309?style=flat-square" alt="Vite ready">
+</p>
+
+<p align="center">
+  <b>A small workbench of everyday tools: PDF, images, media, developer, text, design, security and AI.</b><br>
+  Every tool is a lazy-loaded React component that does its work <i>on the user's device</i>.
+</p>
+
+---
+
+> [!TIP]
+> ### 🛠️ TinyBench.Tools is live
+> Every tool in this package, with a fresh design, at **[tinybench.tools](https://tinybench.tools)**.
+> Free, no account, nothing uploaded, and it works offline. The tools also power **[prathamesh.tools](https://prathamesh.tools)**.
+
+## ✨ Why it's different
+
+| | |
+| --- | --- |
+| 🔒 **Private by design** | Files never leave the browser. There's no server to upload to. |
+| ✈️ **Offline-friendly** | No CDN scripts: pdf.js, the qpdf engine and fonts ship with the package. |
+| ⚡ **Lazy by default** | Each tool is its own chunk, so a page loads only the tool it shows. |
+| 🎨 **Themeable** | Every component reads design tokens. Swap one CSS file and every tool follows. |
+| 🧩 **Drop-in** | `<Tool slug="merge-pdf" />` plus a registry with names, icons, how-tos and FAQs for building pages. |
+
+## 🧰 What's in the box
+
+| | Category | Tools |
+| --- | --- | --- |
+| 📄 | **PDF** (15) | Merge · Split · Organize Pages · Compress · Images to PDF · PDF to Images · Rotate · Page Numbers · Watermark · Sign & Fill · Redact · Protect · Unlock · PDF to Text · Metadata Editor |
+| 💻 | **Developer** (20) | JSON Formatter · JSON Query · Base64 · URL Encode · JWT Decoder · Regex Tester · Diff Checker · UUID Generator · CSV Viewer & Converter · API Tester · Timestamp Converter · YAML ⇄ JSON · SQL Formatter · Cron Explainer · cURL Converter · HTML Entities · JSON to TypeScript · Subnet Calculator · chmod Calculator · Number Base Converter |
+| ✍️ | **Text** (7) | Word Counter · Case Converter · Text Cleaner · Find and Replace · Markdown Editor · Lorem Ipsum · Slug Generator |
+| 🎨 | **Design** (6) | Color Converter · Contrast Checker · SVG Optimizer · Gradient Generator · Palette Generator · Box Shadow Generator |
+| 🖼️ | **Images** (7) | Compressor · Converter · Resizer · Crop & Rotate · Color Picker · EXIF Viewer & Remover · Favicon Generator |
+| 🧮 | **Utilities** (7) | QR Code · Unit Converter · Focus Timer · Date Calculator · Time Zone Converter · Invoice Generator · Barcode Generator |
+| 🛡️ | **Security** (6) | Password Generator · Certificate Decoder · SSH Key Generator · Hash Generator · Encrypt / Decrypt · TOTP / 2FA Codes |
+| 🎬 | **Media** (4) | Audio Trimmer · Voice Recorder · Screen Recorder · Video to GIF |
+| 🤖 | **AI** (2) | AI Chat · MCP Server Tester |
+
+> Only three tools touch the network, and only because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen.
+
+## 🚀 Quick start
+
+```sh
+npm install @pshetye/tools
+```
+
+**1. Tell Vite to compile the package.** It ships TypeScript source, so its workers, `?url` assets and per-tool chunks keep working. In Astro, put this under `vite:`.
+
+```ts
+export default defineConfig({
+  optimizeDeps: { exclude: ['@pshetye/tools'] },
+  ssr: { noExternal: ['@pshetye/tools'] },
+  worker: { format: 'es' },
+});
+```
+
+**2. Copy the runtime files** (pdf.js data, the qpdf WASM engine, Noto font chunks, the on-device AI runtime and the small AI models) into your public folder:
+
+```jsonc
+// package.json
+"scripts": {
+  "predev": "tools-assets public",
+  "prebuild": "tools-assets public"
+}
+```
+
+Add `public/vendor/`, `public/models/` and `public/qpdf-worker.js` to `.gitignore`. If your site has an offline service worker, cache `vendor/ort/` (a 28 MB engine) and `models/` on use, not at install.
+
+**3. Render a tool:**
+
+```tsx
+import '@pshetye/tools/styles/index.css';
+import { configureTools, Tool } from '@pshetye/tools';
+
+configureTools({
+  siteName: 'TinyBench',
+  origin: 'https://tinybench.tools',
+  assetBase: '/',                     // where tools-assets output is served
+  href: (t) => ('tool' in t ? `/tools/${t.tool}/` : `/${t.page}/`),
+});
+
+export const Page = () => <Tool slug="merge-pdf" />;
+```
+
+Render tools on the client only (in Astro, `client:only="react"`). Requires **React 19**, **Vite** (or Astro) and **Node 22+**.
+
+Render tools through `<Tool>`: besides lazy loading, it connects each tool's visible labels to their controls for screen readers, and opens files handed over from another page. To hand files to a tool (say, from a "drop any file" page), call `await handOffFiles(slug, files)` and then navigate to that tool's page: its drop area takes them, or a text tool gets the file's text. Dropped files are kept in this browser's IndexedDB for 10 minutes (`keepFiles`, then `handOffTo(slug)` for each tool chosen), so the user can try more than one tool; after that they're deleted. Call `purgeExpiredFiles()` on every page load and `clearKeptFiles()` from "erase my data" buttons. AI tools run their models on the device: the model downloads once, after the user presses Download under a visible notice, and is kept in the browser's private file storage (OPFS). Show a "Downloaded AI models" list in your settings page with `listSavedModels()` and `deleteModel(id)` (listen with `onModelsChange`), and call `clearModels()` from "erase my data" buttons. If you render from `loaders` yourself, call `observeLabels(element)` on the element that holds the tool. Every tool passes an automated WCAG 2.1 AA scan in light and dark (`tests/a11y.spec.ts`).
+
+## 📦 Entry points
+
+| Import | What you get |
+| --- | --- |
+| `@pshetye/tools` | `configureTools`, `Tool`, `loaders`, `observeLabels`, `handOffFiles`, the AI model API (`useModel`, `ModelPanel`, `ModelSession`, `listSavedModels`, `deleteModel`, `clearModels`), and the registry (`tools`, `categories`, `toolBySlug`, `toolsIn`, …) |
+| `@pshetye/tools/registry` | Just the data: plain JS, so build scripts in Node can read it too |
+| `@pshetye/tools/ds` | Design-system components (Button, Field, Panel, Dropzone, …) so your site UI matches the tools |
+| `@pshetye/tools/components/<Name>` | Icon, ui, JsonView, KVTable, NetworkNote, ModelPanel, SchemaForm, ChatMarkdown, SortableList |
+| `@pshetye/tools/lib/<name>` | Tool logic (pdf, image, color, icons, …) |
+| `@pshetye/tools/styles/*.css` | `index.css` = `tokens.css` + `base.css` + `components.css` + `utilities.css` |
+
+## 🎨 Theming
+
+Components never hard-code a color: they read tokens (`--color-*`, `--space-*`, `--radius-*`, `--font-*`, …). Bring your own look by loading your tokens instead of the defaults:
+
+```css
+@import '@pshetye/tools/styles/base.css';
+@import '@pshetye/tools/styles/components.css';
+@import '@pshetye/tools/styles/utilities.css';
+@import './my-tokens.css';
+```
+
+Besides colors, a theme can restyle lines and type without touching any component:
+
+| Token | Default | Used by |
+|---|---|---|
+| `--border-w` | `1px` | panels, rules, dividers, tables |
+| `--control-border-w` / `--color-control-border` | `1px` / `--color-border` | buttons, inputs, selects, segmented controls |
+| `--dropzone-border-w` | `2px` | file drop areas |
+| `--control-h` / `--control-h-sm` | `34px` / `32px` | button and segmented-control height |
+| `--font-display` / `--heading-tracking` | `--font-sans` / `-0.01em` | `h1`–`h3` |
+| `--radius-sm` … `--radius-xl` | `6`–`16px` | corners (set to `0` for a square look) |
+
+The default `tokens.css` comes with five themes, set on `<html data-theme="…">`: **light**, **dark**, **paper**, **midnight** and **contrast**.
+
+## 🧑‍💻 Development
+
+```sh
+npm install
+npm run dev                 # playground at http://localhost:4322: every tool at /tools/<slug>/
+npm run typecheck
+npm run check:ds            # design-system lint: no hard-coded colors or fixed inline styles
+npm run build && npm test   # Playwright against the built playground (~230 tests)
+```
+
+Add `?theme=dark` (or any theme id) to a playground URL to try a theme. `/ai-selftest/` runs the on-device AI path end to end with a tiny test model, and shows whether the browser uses WebGPU or WebAssembly.
+
+### 🤖 Adding an AI tool
+
+1. Add the model to `src/lib/ai-catalog.js`: a plain description as its name, the repo and pinned revision, and every file's exact size and SHA-256. Under ~50 MB → `source: 'site'` (the site serves it; `tools-assets` fetches and checks it at build time); larger → `source: 'hub'` (decision TOOL-139).
+2. In the tool: `const model = useModel(id)`, render `<ModelPanel model={model} />` above the tool's own UI, and once `model.status === 'ready'` run it with `ModelSession.open(model.spec, model.backend!)` (a worker; WebGPU when available, WebAssembly otherwise).
+3. Say in the tool's FAQ what downloads, how big, and that files stay on the device.
+
+### ➕ Adding a tool
+
+1. Create `src/tools/impl/<slug>.tsx` with a default-exported React component built from `src/components/ds`.
+2. Add its entry to `src/tools/registry.js`: name, icon, category, summary, description, keywords, how-to and FAQ.
+3. Add a Playwright test in `tests/`. The smoke test already checks that it renders and fits a phone screen.
+4. Release, then bump the version in each site.
+
+### 🚢 Releasing
+
+```sh
+npm version minor           # or patch / major: commits and tags vX.Y.Z
+git push --follow-tags
+```
+
+The tag runs [`release.yml`](.github/workflows/release.yml), which re-runs every check on the tagged commit. When it's green, the maintainer publishes:
+
+```sh
+git checkout vX.Y.Z && npm ci && npm publish   # passkey 2FA prompt
+```
+
+---
+
+<p align="center">
+  Made with ☕ by <a href="https://prathamesh.dev">Prathamesh Shetye</a> · Powers <a href="https://tinybench.tools"><b>TinyBench.Tools</b></a> and <a href="https://prathamesh.tools">prathamesh.tools</a>
+</p>

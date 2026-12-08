@@ -1,0 +1,31 @@
+name: Release
+
+# Push a tag vX.Y.Z (matching package.json) to verify a release candidate.
+# Publishing is done by the maintainer from their machine (npm account uses passkey 2FA):
+#   git checkout vX.Y.Z && npm ci && npm publish
+# To automate later, set up npm trusted publishing for this workflow and restore the publish step.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run check:ds
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run build
+      - run: npm test
+      - run: npm pack --dry-run

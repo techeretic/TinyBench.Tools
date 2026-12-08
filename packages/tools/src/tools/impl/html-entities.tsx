@@ -1,0 +1,55 @@
+import { useMemo, useState } from 'react';
+import { CopyButton, Segmented } from '../../components/ui';
+import { Checkbox, Grid2, Note, Row, Stack } from '../../components/ds';
+
+type Mode = 'encode' | 'decode';
+type Scope = 'minimal' | 'nonascii' | 'all';
+
+const NAMED: Record<string, string> = { '&': 'amp', '<': 'lt', '>': 'gt', '"': 'quot', "'": '#39', ' ': 'nbsp', '©': 'copy', '®': 'reg', '™': 'trade', '€': 'euro', '£': 'pound', '¥': 'yen', '—': 'mdash', '–': 'ndash', '…': 'hellip', '“': 'ldquo', '”': 'rdquo', '‘': 'lsquo', '’': 'rsquo', '°': 'deg', '±': 'plusmn', '×': 'times', '÷': 'divide', '·': 'middot', '§': 'sect', '¶': 'para', '•': 'bull' };
+
+function encode(s: string, scope: Scope, named: boolean) {
+  let out = '';
+  for (const ch of s) {
+    const cp = ch.codePointAt(0)!;
+    const special = '&<>"\''.includes(ch);
+    const need = special || (scope === 'nonascii' && cp > 126) || (scope === 'all' && (cp > 126 || /[^A-Za-z0-9\s]/.test(ch)));
+    if (!need) { out += ch; continue; }
+    out += named && NAMED[ch] ? `&${NAMED[ch]};` : `&#${cp > 255 ? 'x' + cp.toString(16).toUpperCase() : cp};`;
+  }
+  return out;
+}
+
+/** Decode using the browser's own HTML parser, which knows all ~2,200 named entities. */
+function decode(s: string) {
+  const t = document.createElement('textarea');
+  t.innerHTML = s;
+  return t.value;
+}
+
+export default function HtmlEntities() {
+  const [mode, setMode] = useState<Mode>('encode');
+  const [scope, setScope] = useState<Scope>('minimal');
+  const [named, setNamed] = useState(true);
+  const [input, setInput] = useState('<p class="note">Fish & chips — “£4.50” © 2026 😀</p>');
+  const output = useMemo(() => (mode === 'encode' ? encode(input, scope, named) : decode(input)), [input, mode, scope, named]);
+
+  return (
+    <Stack>
+      <Row align="center">
+        <Segmented<Mode> value={mode} onChange={(m) => { if (m !== mode) { setInput(output); setMode(m); } }} options={[{ value: 'encode', label: 'Encode' }, { value: 'decode', label: 'Decode' }]} />
+        {mode === 'encode' && (
+          <>
+            <Segmented<Scope> value={scope} onChange={setScope} options={[{ value: 'minimal', label: '& < > " \' only' }, { value: 'nonascii', label: '+ non-ASCII' }, { value: 'all', label: 'All symbols' }]} />
+            <Checkbox label="Use names like &amp;copy;" checked={named} onChange={(e) => setNamed(e.target.checked)} />
+          </>
+        )}
+        <span className="shrink push"><CopyButton text={output} /></span>
+      </Row>
+      <Grid2>
+        <div><label htmlFor="he-in">{mode === 'encode' ? 'Text' : 'HTML with entities'}</label><textarea className="u-minh-260" id="he-in" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} /></div>
+        <div><label htmlFor="he-out">{mode === 'encode' ? 'Encoded' : 'Decoded'}</label><textarea className="u-minh-260" id="he-out" readOnly value={output} spellCheck={false} /></div>
+      </Grid2>
+      <Note>Switching between Encode and Decode carries the output over. Escaping just <code>&amp; &lt; &gt; " '</code> is enough to make text safe inside HTML; the other levels are for systems that can’t handle UTF-8.</Note>
+    </Stack>
+  );
+}

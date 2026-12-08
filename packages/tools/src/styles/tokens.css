@@ -1,0 +1,241 @@
+/*
+ * @pshetye/tools design tokens (the default theme set).
+ *
+ * Three layers:
+ *   1. Primitives: spacing, radii, type scale, shadows, motion. Theme-independent.
+ *   2. Semantic colors (--color-*): what a color is FOR. Themes redefine only these.
+ *   3. Category colors (--cat, --cat-soft, --cat-ink): set by .cat-<id> on any ancestor.
+ *
+ * Rules (enforced by scripts/check-ds.mjs):
+ *   - Components and tools use tokens, never raw hex/rgb colors.
+ *   - Raw color values live only in this file.
+ *   - Every theme sits on a base scheme: data-scheme='light' (the :root values) or
+ *     'dark' (the [data-scheme='dark'] block). A named theme is a [data-theme='<id>']
+ *     block after those that overrides only what differs, and is registered in
+ *     src/lib/themes.ts with its scheme. Category colors follow the scheme.
+ */
+
+:root {
+  /* ---------- 1. Primitives ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  /* Widest the main column gets; rem, so it grows with the wide-screen type scale. */
+  --content-max: 105rem;
+
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  --text-2xs: 0.72rem;
+  --text-xs: 0.78rem;
+  --text-sm: 0.82rem;
+  --text-md: 0.875rem;
+  --text-base: 0.9rem;
+  --text-lg: 1rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.75rem;
+
+  --control-h: 34px;
+  --control-h-sm: 32px;
+
+  /* Lines and type a theme can restyle without touching components. */
+  --border-w: 1px;            /* panels, rules, dividers, tables */
+  --control-border-w: 1px;    /* buttons, inputs, selects, segmented controls */
+  --dropzone-border-w: 2px;
+  --font-display: var(--font-sans);  /* h1-h3 */
+  --heading-tracking: -0.01em;
+
+  --shadow-sm: 0 1px 4px rgb(0 0 0 / 0.25);
+  --shadow-md: 0 1px 6px rgb(0 0 0 / 0.2);
+  --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 12px 24px -14px rgb(0 0 0 / 0.35);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 0.15s;
+  --dur-base: 0.25s;
+
+  /* ---------- 3. Category defaults (overridden by .cat-*) ---------- */
+  --cat: var(--color-accent);
+  --cat-soft: var(--color-accent-soft);
+  --cat-ink: #ffffff;
+
+  color-scheme: light;
+}
+
+/* Light scheme: the default, and any subtree marked data-scheme='light'. */
+:root,
+[data-scheme='light'] {
+  --color-bg: #f7f7fb;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f0f0f6;
+  --color-border: #e2e2ec;
+  --color-border-strong: #d4d4e0;
+  --color-text: #16161d;
+  --color-text-2: #3f3f50;
+  --color-text-muted: #62627a;
+  --color-accent: #4f46e5;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #eef0ff;
+  --color-highlight: #22d3ee;
+  --color-ok: #166534;
+  --color-ok-soft: #e6f6ea;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fdeaea;
+  --color-warn: #92400e;
+  --color-warn-soft: #fde68a;
+  --color-diff-add: #e6f6ea;
+  --color-diff-del: #fdeaea;
+  --color-mark: #fde68a;
+  --color-backdrop: rgb(0 0 0 / 0.45);
+  --color-star: #d97706;
+  /* Chart series (validated: lightness band, chroma, CVD separation, contrast on the surface). */
+  --chart-1: #1d4ed8;
+  --chart-2: #d97706;
+  --color-star-fill: #fbbf24;
+  /* Things that are always light, whatever the theme: paper, image overlays. */
+  --color-paper: #ffffff;
+  --color-on-image: #ffffff;
+  --color-scrim: rgb(0 0 0 / 0.5);
+  --color-on-image-faint: rgb(255 255 255 / 0.45);
+  --color-sheen: rgb(255 255 255 / 0.5);
+  /* Heat scale (e.g. meeting planner): good / acceptable / off, with readable text. */
+  --color-heat-good: #bbf7d0;
+  --color-heat-mid: #fde68a;
+  --color-heat-ink: #16161d;
+  /* Mock browser chrome (favicon preview). Intentionally fixed. */
+  --color-chrome-tab: #dee1e6;
+  --color-chrome-text: #202124;
+  /* Terminal (404 page). Intentionally dark in every theme. */
+  --color-term-bg: #14141d;
+  --color-term-text: #ececf3;
+  --color-term-dim: #9a9ab0;
+  --color-term-err: #f87171;
+  --color-term-link: #a5b4fc;
+  --color-term-border: #2a2a3a;
+
+  --color-control-border: var(--color-border);
+  --cat-ink: #ffffff;
+  color-scheme: light;
+}
+
+/* Dark scheme. Scoped to any element so /design can show themes side by side. */
+[data-scheme='dark'] {
+  --color-bg: #0b0b12;
+  --color-surface: #14141d;
+  --color-surface-sunken: #1c1c28;
+  --color-border: #2a2a3a;
+  --color-border-strong: #3a3a4e;
+  --color-text: #ececf3;
+  --color-text-2: #c4c4d4;
+  --color-text-muted: #9a9ab0;
+  --chart-1: #3b8bef;
+  --chart-2: #d97706;
+  --color-accent: #818cf8;
+  --color-accent-ink: #0b0b12;
+  --color-accent-soft: #1e1f3a;
+  --color-ok: #4ade80;
+  --color-ok-soft: #12301c;
+  --color-danger: #f87171;
+  --color-danger-soft: #3a1616;
+  --color-warn: #fbbf24;
+  --color-warn-soft: #33270f;
+  --color-diff-add: #12301c;
+  --color-diff-del: #3a1616;
+  --color-mark: #6b5a12;
+  --color-heat-good: #14532d;
+  --color-heat-mid: #4d3b0c;
+  --color-heat-ink: #ececf3;
+  --color-control-border: var(--color-border);
+  --cat-ink: #0b0b12;
+  color-scheme: dark;
+}
+
+/* Category colors. Text-safe on the surface color of each theme. */
+.cat-pdf { --cat: #dc2626; --cat-soft: #fde8e8; }
+.cat-developer { --cat: #4f46e5; --cat-soft: #eceafd; }
+.cat-text { --cat: #0e7490; --cat-soft: #e0f5fa; }
+.cat-design { --cat: #be185d; --cat-soft: #fce7f1; }
+.cat-images { --cat: #047857; --cat-soft: #dcf5ec; }
+.cat-utilities { --cat: #b45309; --cat-soft: #fdf0dc; }
+.cat-security { --cat: #7c3aed; --cat-soft: #efe7fd; }
+.cat-games { --cat: #1d4ed8; --cat-soft: #e3ebfd; }
+.cat-media { --cat: #4d7c0f; --cat-soft: #ecf5dc; }
+.cat-ai { --cat: #475569; --cat-soft: #e8edf3; }
+[data-scheme='dark'] .cat-pdf, [data-scheme='dark'].cat-pdf { --cat: #f87171; --cat-soft: #3a1a1d; }
+[data-scheme='dark'] .cat-developer, [data-scheme='dark'].cat-developer { --cat: #818cf8; --cat-soft: #1e1f3a; }
+[data-scheme='dark'] .cat-text, [data-scheme='dark'].cat-text { --cat: #22d3ee; --cat-soft: #0f2e36; }
+[data-scheme='dark'] .cat-design, [data-scheme='dark'].cat-design { --cat: #f472b6; --cat-soft: #3a1a2c; }
+[data-scheme='dark'] .cat-images, [data-scheme='dark'].cat-images { --cat: #34d399; --cat-soft: #0f2e24; }
+[data-scheme='dark'] .cat-utilities, [data-scheme='dark'].cat-utilities { --cat: #fbbf24; --cat-soft: #33270f; }
+[data-scheme='dark'] .cat-security, [data-scheme='dark'].cat-security { --cat: #a78bfa; --cat-soft: #261d3d; }
+[data-scheme='dark'] .cat-games, [data-scheme='dark'].cat-games { --cat: #60a5fa; --cat-soft: #142542; }
+[data-scheme='dark'] .cat-media, [data-scheme='dark'].cat-media { --cat: #a3e635; --cat-soft: #233010; }
+[data-scheme='dark'] .cat-ai, [data-scheme='dark'].cat-ai { --cat: #cbd5e1; --cat-soft: #1f2733; }
+
+/* ---------- Named themes (overrides on top of their scheme) ---------- */
+
+/* Paper: warm cream, ink text, terracotta accent. Scheme: light. */
+[data-theme='paper'] {
+  --color-bg: #f4eee2;
+  --color-surface: #fffaf0;
+  --color-surface-sunken: #efe6d6;
+  --color-border: #e2d6bf;
+  --color-border-strong: #cfbe9f;
+  --color-text: #2b2118;
+  --color-text-2: #4a3c2e;
+  --color-text-muted: #6b5c4b;
+  --color-accent: #a33c16;
+  --color-accent-ink: #fffaf0;
+  --color-accent-soft: #f6e2d3;
+  --color-highlight: #e8a33a;
+  --color-chrome-tab: #e9e1d3;
+}
+
+/* Midnight: deep navy, cyan accent. Scheme: dark. */
+[data-theme='midnight'] {
+  --color-bg: #070d1c;
+  --color-surface: #0e182d;
+  --color-surface-sunken: #142139;
+  --color-border: #1f2e4c;
+  --color-border-strong: #2d4068;
+  --color-text: #e6edf9;
+  --color-text-2: #bcc8de;
+  --color-text-muted: #8e9cb9;
+  --color-accent: #38bdf8;
+  --color-accent-ink: #04111f;
+  --color-accent-soft: #0d2b42;
+  --color-highlight: #f472b6;
+  --cat-ink: #04111f;
+}
+
+/* High contrast: pure black on white, strong borders, deep accent. Scheme: light. */
+[data-theme='contrast'] {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f0f0f0;
+  --color-border: #1a1a1a;
+  --color-border-strong: #000000;
+  --color-text: #000000;
+  --color-text-2: #111111;
+  --color-text-muted: #333333;
+  --color-accent: #1d1db8;
+  --color-accent-soft: #e4e4ff;
+  --color-highlight: #0057b8;
+  --color-ok: #0a5a24;
+  --color-danger: #9b0000;
+  --color-warn: #7a3a00;
+}
+
+/* A subtree rendered in another theme (theme previews, /design) re-derives the
+   category defaults from its own accent. */
+[data-theme] { --cat: var(--color-accent); --cat-soft: var(--color-accent-soft); }
