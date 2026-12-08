@@ -667,6 +667,23 @@ textarea.sf-json { min-height: 5rem; }
 .oe-stage { overflow: auto; max-height: 75vh; border-radius: var(--radius-md); background: var(--color-surface-sunken); }
 .oe-layers { position: relative; min-width: 100%; }
 .oe-view { display: block; width: 100%; height: auto; }
+.cm-layouts { border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); margin: 0; }
+.cm-layouts legend { padding: 0 var(--space-1); font-weight: 600; }
+.cm-layout-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cm-layout { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text-2); cursor: pointer; }
+.cm-layout svg { fill: currentColor; opacity: 0.55; }
+.cm-layout.on { border-color: var(--cat); color: var(--cat); box-shadow: 0 0 0 2px color-mix(in srgb, var(--cat) 35%, transparent); }
+.cm-layout.on svg { opacity: 1; }
+.cm-layout:focus-visible { outline: 2px solid var(--cat); outline-offset: 2px; }
+.cm-stage { position: relative; width: 100%; max-width: 640px; margin: 0 auto; touch-action: none; user-select: none; }
+.cm-canvas { display: block; width: 100%; height: 100%; border-radius: var(--radius-md); box-shadow: 0 1px 4px color-mix(in srgb, var(--color-text) 18%, transparent); }
+.cm-cell { position: absolute; padding: 0; margin: 0; border: 0; background: transparent; cursor: grab; border-radius: 2px; }
+.cm-cell:active { cursor: grabbing; }
+.cm-cell.on { box-shadow: inset 0 0 0 3px var(--cat); }
+.cm-cell:focus-visible { outline: 3px solid var(--cat); outline-offset: -3px; }
+.cm-photos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.cm-photos li { display: flex; align-items: center; gap: var(--space-2); }
+.cm-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1 auto; }
 .tc-h { margin: 0; font-size: 1rem; }
 .tc-windows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .tc-windows li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 7.5rem; gap: var(--space-2); align-items: center; }

@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T18:45:41Z',
+    title: 'Collage Maker',
+    tool: 'collage-maker',
+    text: 'Lay out 2 to 12 photos in a grid, mosaic or film strip, frame each one, and download a PNG or JPEG up to 4096 px.',
+  },
+  {
     date: '2026-12-08T18:02:41Z',
     title: 'Token Counter',
     tool: 'token-counter',

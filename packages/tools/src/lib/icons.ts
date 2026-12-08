@@ -53,6 +53,7 @@ export const ICONS = {
   altText: '<rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 14-4.5-4.5L9 17"/><path d="M7 21h10"/>',
   portrait: '<circle cx="12" cy="9" r="3.5"/><path d="M5.5 20c.8-3.3 3.4-5.5 6.5-5.5s5.7 2.2 6.5 5.5"/><path d="M3 5v2M3 11v2M21 5v2M21 11v2M3 17v2M21 17v2" stroke-dasharray="1 2"/>',
   denoise: '<path d="M3 12h2l2-5 3 10 3-12 3 9 2-2h3"/><path d="M4 20 20 4" stroke-dasharray="2 2"/>',
+  collage: '<rect x="3" y="3" width="10" height="18" rx="1.5"/><rect x="15" y="3" width="6" height="8" rx="1.5"/><rect x="15" y="13" width="6" height="8" rx="1.5"/>',
   tokens: '<rect x="3" y="7" width="5" height="10" rx="1.5"/><rect x="10" y="7" width="4" height="10" rx="1.5"/><rect x="16" y="7" width="5" height="10" rx="1.5"/>',
   personalInfo: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2"/><path d="M14 10h4M14 13h4" stroke-width="2.4"/>',
   objectErase: '<path d="m4 20 9.5-9.5M15 4v3M19.5 6.5l-2 2M20 11h-3M12.5 5.5l1.5 1.5"/><path d="M7 9.5c-1.5 0-3 1-3 3s1.5 3 3 3" stroke-dasharray="2 2"/>',

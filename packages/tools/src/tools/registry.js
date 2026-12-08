@@ -844,6 +844,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'collage-maker',
+    name: 'Collage Maker',
+    icon: 'collage',
+    category: 'images',
+    summary: 'Make a photo collage: grids, mosaics and film strips for 2 to 12 photos, up to 4096 px.',
+    description: 'Drop 2 to 12 photos and lay them out in a grid, a mosaic that keeps each photo’s shape, a film strip or one of many fixed layouts. Pick square, 4:5, 9:16 story or 16:9, then drag photos to pan them or swap cells, zoom each one, and set spacing, rounded corners and a color or blurred background. Download a PNG or JPEG up to 4096 pixels on the long side. Your photos never leave your device.',
+    keywords: ['collage maker', 'photo collage', 'photo grid', 'picture collage', 'make a collage online', 'instagram collage', 'story collage', 'photo mosaic', 'film strip photos', 'combine photos', 'photo layout', 'collage without watermark'],
+    howTo: ['Drop 2 to 12 photos (more can be added later).', 'Pick a layout and a shape, then drag each photo to frame it or drop it on another cell to swap; zoom with the slider, the mouse wheel or + and −.', 'Set spacing, corner radius and background, choose the size and format, and download.'],
+    faq: [
+      { q: 'Are my photos uploaded?', a: 'No. The collage is drawn in your browser and saved straight to your device.' },
+      { q: 'Can I use it with the keyboard?', a: 'Yes. Tab to a cell, then use the arrow keys to move the photo in it, + and − to zoom, and [ and ] to swap it with the previous or next cell. Layouts, shapes and settings are ordinary buttons and fields.' },
+      { q: 'What size is the result?', a: 'You choose 1080, 2048 or 4096 pixels on the long side; the short side follows the shape. 4096 is the largest canvas some phones can draw.' },
+      { q: 'Is there a watermark?', a: 'No watermark and no sign-up.' },
+      { q: 'What does Mosaic do?', a: 'It arranges photos in rows at their own proportions, choosing the number of rows that fills the frame with the least cropping.' },
+    ],
+  },
+  {
     slug: 'screenshot-beautifier',
     name: 'Screenshot Beautifier',
     icon: 'screenshot',
