@@ -1,0 +1,1 @@
+{"decoder_layers": 1, "decoder_attention_heads": 1, "d_model": 2, "decoder_start_token_id": 212, "eos_token_id": 0, "pad_token_id": 212, "vocab_size": 213}

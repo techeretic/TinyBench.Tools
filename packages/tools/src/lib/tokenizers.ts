@@ -173,3 +173,87 @@ export class Bpe {
     return new TextDecoder().decode(new Uint8Array(bytes));
   }
 }
+
+// ---- SentencePiece Unigram (Translate, TOOL-114) ----------------------------------------------
+// The translation models' tokenizer: text split on whitespace, each word prefixed with "▁", then
+// cut into the vocabulary pieces with the highest total score (Viterbi). Characters the
+// vocabulary lacks become the unknown token. Their normalizer is empty, so none is applied.
+
+interface UnigramJson {
+  model: { type: string; vocab: [string, number][]; unk_id: number | null };
+  added_tokens?: { id: number; content: string; special: boolean }[];
+}
+
+export class Unigram {
+  private ids = new Map<string, number>();
+  private scores: number[];
+  private pieces: string[];
+  private maxLen = 0;
+  readonly unk: number;
+  readonly eos: number;
+  private special: Set<number>;
+
+  constructor(json: UnigramJson) {
+    if (json.model.type !== 'Unigram') throw new Error(`Expected a Unigram tokenizer, got ${json.model.type}`);
+    this.pieces = json.model.vocab.map((v) => v[0]);
+    this.scores = json.model.vocab.map((v) => v[1]);
+    this.pieces.forEach((p, i) => { if (!this.ids.has(p)) this.ids.set(p, i); this.maxLen = Math.max(this.maxLen, [...p].length); });
+    // The <unk> piece itself: some exported files give a wrong unk_id (the comma, in the translation
+    // models), which would turn every unknown character into a comma.
+    this.unk = this.ids.get('<unk>') ?? json.model.unk_id ?? 1;
+    this.eos = this.ids.get('</s>') ?? 0;
+    this.special = new Set((json.added_tokens ?? []).filter((t) => t.special).map((t) => t.id));
+    // Below every real piece, so a known piece always wins; as in the reference implementation.
+    // (A loop: spreading 65,000 scores into Math.min overflows the call stack in browsers.)
+    let min = 0;
+    for (const v of this.scores) if (v < min) min = v;
+    this.unkScore = min - 10;
+  }
+  private unkScore: number;
+
+  /** One "▁word": the best-scoring split into pieces. */
+  private word(w: string): number[] {
+    const chars = [...w];
+    const n = chars.length;
+    const best = new Float64Array(n + 1).fill(-Infinity);
+    const from = new Int32Array(n + 1).fill(-1);
+    const via = new Int32Array(n + 1).fill(-1);
+    best[0] = 0;
+    for (let i = 0; i < n; i++) {
+      if (best[i] === -Infinity) continue;
+      let s = '';
+      let matched = false;
+      for (let j = i; j < Math.min(n, i + this.maxLen); j++) {
+        s += chars[j];
+        const id = this.ids.get(s);
+        if (id === undefined || this.special.has(id)) continue;
+        if (j === i) matched = true;
+        const score = best[i] + this.scores[id];
+        if (score > best[j + 1]) { best[j + 1] = score; from[j + 1] = i; via[j + 1] = id; }
+      }
+      // A character the vocabulary doesn't have: one unknown token.
+      if (!matched) {
+        const score = best[i] + this.unkScore;
+        if (score > best[i + 1]) { best[i + 1] = score; from[i + 1] = i; via[i + 1] = this.unk; }
+      }
+    }
+    const out: number[] = [];
+    for (let k = n; k > 0; k = from[k]) out.push(via[k]);
+    out.reverse();
+    // Neighbouring unknowns merge into one, as in the reference.
+    return out.filter((id, i) => !(id === this.unk && out[i - 1] === this.unk));
+  }
+
+  /** Token ids for a text, ending with the end-of-sentence token. */
+  encode(text: string): number[] {
+    const ids: number[] = [];
+    for (const w of text.split(/[\s\u200b-\u200d\u2060\ufeff]+/).filter(Boolean)) ids.push(...this.word(`▁${w}`));
+    ids.push(this.eos);
+    return ids;
+  }
+
+  decode(ids: number[]): string {
+    return ids.filter((id) => !this.special.has(id) && id !== this.unk).map((id) => this.pieces[id] ?? '').join('').replace(/▁/g, ' ')
+      .replace(/ +([.,!?;:%)\]}»”])/g, '$1').replace(/ {2,}/g, ' ').trim();
+  }
+}

@@ -487,6 +487,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'translate',
+    name: 'Translate',
+    icon: 'translate',
+    category: 'ai',
+    summary: 'Translate text, documents and subtitles on your device: English to and from Spanish, French, German, Hindi and Japanese.',
+    description: 'Translate text privately, in your browser: nothing is uploaded. Paste text or drop a .txt, Markdown, .srt or .vtt file. The language is detected for you. Subtitles keep their numbers and timings exactly, so you can transcribe a video and then translate its subtitles; Markdown keeps its code blocks, links and formatting. Each language pair is a small translation model, downloaded once and then used offline.',
+    keywords: ['translate', 'translator', 'offline translator', 'private translation', 'translate subtitles', 'translate srt', 'translate vtt', 'english to spanish', 'spanish to english', 'english to french', 'english to german', 'english to hindi', 'japanese to english', 'translate markdown', 'on-device translation'],
+    howTo: ['Choose the language to translate to (the language of your text is detected).', 'Download the translation model for that pair, once.', 'Paste text, or drop a .txt, .md, .srt or .vtt file, and press Translate. Copy the text or download the translated file.'],
+    faq: [
+      { q: 'Is my text sent anywhere?', a: 'No. Translation runs on your device. Only the model is downloaded, once, from the model hub; after that it works offline.' },
+      { q: 'Which languages are supported?', a: 'English to and from Spanish, French, German and Hindi, and Japanese to English. Other combinations, such as Spanish to French, go through English with two models.' },
+      { q: 'Do subtitles keep their timing?', a: 'Yes. Cue numbers, timings and settings are kept exactly; only the words change, split over the same number of lines.' },
+      { q: 'How good is it?', a: 'Good for getting the meaning across and for everyday text. It works sentence by sentence and can get idioms, names or context wrong, so have important translations checked by a person.' },
+      { q: 'Which models does it use?', a: 'OPUS-MT translation models from the University of Helsinki, licensed Apache-2.0 (English to German: CC-BY-4.0).' },
+    ],
+  },
+  {
     slug: 'summarize-rewrite',
     name: 'Summarize & Rewrite',
     icon: 'summarize',

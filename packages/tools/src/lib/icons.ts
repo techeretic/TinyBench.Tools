@@ -49,6 +49,7 @@ export const ICONS = {
   markdown: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M6.5 15V9l2.5 3 2.5-3v6M17 9v6M15 13l2 2 2-2"/>',
   resize: '<rect x="3.5" y="9.5" width="11" height="11" rx="1.5"/><path d="M13 4h7v7M20 4l-7 7"/>',
   crop: '<path d="M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13"/>',
+  translate: '<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.5 3-3 6-6.5 7.5"/><path d="m12 21 4.5-10L21 21M13.5 17.5h6"/>',
   summarize: '<path d="M4 6h16M4 10h16M4 14h9M4 18h6"/><path d="m17 14 1.2 2.8L21 18l-2.8 1.2L17 22l-1.2-2.8L13 18l2.8-1.2z"/>',
   askDocs: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5M14 3l5 5v3"/><circle cx="17" cy="17" r="3"/><path d="M19.5 19.5 22 22"/>',
   photoEdit: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',

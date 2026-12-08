@@ -350,5 +350,9 @@
  "summarize-rewrite": {
   "phone": 1046,
   "wide": 1049
+ },
+ "translate": {
+  "phone": 786,
+  "wide": 1113
  }
 }

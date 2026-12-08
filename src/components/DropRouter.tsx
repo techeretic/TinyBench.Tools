@@ -62,8 +62,10 @@ export default function DropRouter() {
     if (!files.length) return;
     setNote(null);
     try { await keepFiles(files); } catch { /* tools then open empty */ }
-    setNow(Date.now());
-    setHit(describe(files, Date.now() + 10 * 60 * 1000));
+    // One clock reading: two could differ by a millisecond, and 10 minutes + 1 ms reads as 11.
+    const t = Date.now();
+    setNow(t);
+    setHit(describe(files, t + 10 * 60 * 1000));
   };
   // Hand the kept files to the chosen tool, then go there. A new tab or window gets them too.
   const open = async (e: React.MouseEvent<HTMLAnchorElement>, slug: string) => {

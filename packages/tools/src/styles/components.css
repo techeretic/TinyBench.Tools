@@ -645,3 +645,6 @@ textarea.sf-json { min-height: 5rem; }
 .sr-diff { margin: 0; white-space: pre-wrap; line-height: 1.6; }
 .sr-diff ins { background: var(--color-diff-add); text-decoration: none; }
 .sr-diff del { background: var(--color-diff-del); text-decoration: line-through; }
+
+/* Translate (TOOL-114). */
+.tr-preview { margin: 0; max-height: 50vh; overflow: auto; white-space: pre-wrap; font-size: 0.85rem; }

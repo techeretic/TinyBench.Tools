@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T13:39:18Z',
+    title: 'Translate',
+    tool: 'translate',
+    text: 'Translate text, Markdown and subtitles on your device, between English and Spanish, French, German, Hindi or Japanese.',
+  },
+  {
     date: '2026-12-08T12:54:10Z',
     title: 'Summarize & Rewrite',
     tool: 'summarize-rewrite',
