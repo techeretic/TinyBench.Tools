@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T22:36:55Z',
+    title: 'HEIC & RAW Converter',
+    tool: 'heic-raw-converter',
+    text: 'Turn phone HEIC photos and camera RAW files into JPEG, PNG, WebP or AVIF in any browser, in batches, keeping the EXIF (with a one-click location remover).',
+  },
+  {
     date: '2026-12-08T21:25:10Z',
     title: 'Image Splitter',
     tool: 'image-splitter',

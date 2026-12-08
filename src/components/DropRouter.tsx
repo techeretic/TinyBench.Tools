@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { toolBySlug, type ToolMeta } from '@pshetye/tools';
 import { clearKeptFiles, handOffTo, keepFiles, keptFiles } from '@pshetye/tools/lib/handoff';
+import { kindOf } from '@pshetye/tools/lib/photo-kind';
 import { toolHref } from '../../design-system/components/links';
 
 // Which tools take which kind of file, most likely first.
 const ROUTES: { test: (f: File) => boolean; label: string; slugs: string[] }[] = [
   { test: (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name), label: 'PDF', slugs: ['merge-pdf', 'compress-pdf', 'split-pdf', 'organize-pdf', 'rotate-pdf', 'pdf-to-images', 'pdf-to-text', 'pdf-page-numbers', 'watermark-pdf', 'pdf-metadata', 'sign-pdf', 'protect-pdf', 'unlock-pdf'] },
   { test: (f) => f.type === 'image/svg+xml' || /\.svg$/i.test(f.name), label: 'SVG', slugs: ['svg-optimizer', 'image-converter', 'favicon-generator', 'base64'] },
+  { test: (f) => kindOf(f) !== 'other', label: 'phone or camera photo', slugs: ['heic-raw-converter'] },
   { test: (f) => f.type.startsWith('image/'), label: 'image', slugs: ['image-compressor', 'image-converter', 'image-resizer', 'image-cropper', 'remove-image-metadata', 'images-to-pdf', 'favicon-generator'] },
   { test: (f) => f.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|mkv)$/i.test(f.name), label: 'video', slugs: ['video-to-gif', 'audio-trimmer'] },
   { test: (f) => f.type.startsWith('audio/') || /\.(mp3|wav|ogg|oga|opus|m4a|aac|flac)$/i.test(f.name), label: 'audio', slugs: ['audio-trimmer', 'hash-generator'] },

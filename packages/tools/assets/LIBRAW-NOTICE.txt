@@ -1,0 +1,13 @@
+LibRaw (https://www.libraw.org/), compiled to WebAssembly by libraw-wasm 1.6.0
+(https://github.com/ybouane/LibRaw-Wasm, ISC licence).
+
+LibRaw is Copyright 2008-2024 LibRaw LLC (info@libraw.org) and is distributed under your
+choice of the GNU Lesser General Public License version 2.1
+(https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html) or the Common Development and
+Distribution License version 1.0 (https://opensource.org/licenses/CDDL-1.0).
+
+LibRaw is based on dcraw by Dave Coffin.
+
+These files (worker.js, libraw.wasm) are the unmodified files published in the libraw-wasm
+npm package. Source code: https://github.com/LibRaw/LibRaw and
+https://github.com/ybouane/LibRaw-Wasm. You may replace them with your own build of LibRaw.

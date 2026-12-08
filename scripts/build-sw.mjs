@@ -15,8 +15,9 @@ const DIST = new URL('../dist/', import.meta.url).pathname;
 // vendor/qpdf (1.3 MB WASM) is only for Protect/Unlock PDF, and vendor/fonts/*.ttf (~30 MB of
 // Noto chunks) only for non-Latin text in PDF tools: both cached on first use, not up front.
 // vendor/ort (the 28 MB on-device AI engine) is cached on first use too. models/ never goes
-// through this cache: AI tools keep models in OPFS themselves (TOOL-106).
-const SKIP = [/^vendor\/pdfjs\/(cmaps|wasm|iccs)\//, /^vendor\/qpdf\//, /^vendor\/ort\//, /^vendor\/tesseract\//, /^vendor\/avif\//, /^models\//, /^vendor\/fonts\/.*\.ttf$/, /^og\//, /^screenshots\//, /^[0-9a-f]{32}\.txt$/, /^sw\.js$/, /^CNAME$/, /^robots\.txt$/, /^sitemap.*\.xml$/, /\.map$/, /(^|\/)LICENSE[^/]*$/];
+// through this cache: AI tools keep models in OPFS themselves (TOOL-106). vendor/heif and
+// vendor/libraw (the HEIC and RAW decoders, TOOL-129) are cached on first use as well.
+const SKIP = [/^vendor\/pdfjs\/(cmaps|wasm|iccs)\//, /^vendor\/qpdf\//, /^vendor\/ort\//, /^vendor\/tesseract\//, /^vendor\/avif\//, /^vendor\/heif\//, /^vendor\/libraw\//, /^models\//, /^vendor\/fonts\/.*\.ttf$/, /^og\//, /^screenshots\//, /^[0-9a-f]{32}\.txt$/, /^sw\.js$/, /^CNAME$/, /^robots\.txt$/, /^sitemap.*\.xml$/, /\.map$/, /(^|\/)LICENSE[^/]*$/];
 // Files larger than this are cached on first use instead of up front.
 const MAX_PRECACHE_BYTES = 2 * 1024 * 1024;
 // Non-page files at least this big go in the background tier.

@@ -10,3 +10,6 @@
   public domain. Source: https://commons.wikimedia.org/wiki/File:Jessica_Watkins_official_portrait.jpg
   Resized to 1200 × 1500, metadata removed. One front-facing person on a busy background: used by the
   ID Photo Maker tests.
+- `phone-rotated.heic`: a 400 × 300 two-colour test picture (red left, blue right) saved as HEIC
+  with orientation 6 (turn 90° clockwise) and made-up EXIF (TestMaker Phone 12, a GPS position).
+  Drawn for these tests (TOOL-129).

@@ -402,5 +402,9 @@
  "image-splitter": {
   "phone": 636,
   "wide": 1205
+ },
+ "heic-raw-converter": {
+  "phone": 401,
+  "wide": 1156
  }
 }

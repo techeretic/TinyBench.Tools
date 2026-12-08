@@ -8,6 +8,8 @@
 //   <publicDir>/vendor/ort/     ONNX Runtime Web (module, glue and WebAssembly engine) for on-device AI tools
 //   <publicDir>/vendor/tesseract/ the OCR engine (worker + WebAssembly), for Image to Text and Make PDF Searchable
 //   <publicDir>/vendor/avif/    an AVIF encoder (WebAssembly), for browsers that can't encode AVIF themselves
+//   <publicDir>/vendor/heif/    the HEIC/HEIF decoder (libheif, LGPL-3.0), for HEIC & RAW Converter
+//   <publicDir>/vendor/libraw/  the camera RAW decoder (LibRaw, LGPL-2.1/CDDL-1.0), for HEIC & RAW Converter
 //   <publicDir>/models/<id>/    the small AI models the site serves itself (decision TOOL-139),
 //                               fetched once at their pinned revision, SHA-256 checked, cached
 // Usage: tools-assets [publicDir]   (default: ./public). Serve them under configureTools({ assetBase }).
@@ -52,6 +54,17 @@ const avif = resolve(vendor, 'avif');
 await mkdir(avif, { recursive: true });
 const avifEnc = resolve(dirname(require.resolve('@jsquash/avif')), 'codec/enc');
 for (const f of ['avif_enc.js', 'avif_enc.wasm']) await cp(resolve(avifEnc, f), resolve(avif, f));
+
+// HEIC & RAW Converter (TOOL-129): the decoders, unmodified, with their licence notices (LGPL).
+const heif = resolve(vendor, 'heif');
+await mkdir(heif, { recursive: true });
+await cp(resolve(pkgDir('libheif-js'), 'libheif-wasm/libheif-bundle.mjs'), resolve(heif, 'libheif-bundle.mjs'));
+await cp(resolve(pkgDir('libheif-js'), 'libheif-wasm/LICENSE'), resolve(heif, 'COPYING-LGPL-3.0.txt'));
+await cp(new URL('../assets/LIBHEIF-NOTICE.txt', import.meta.url), resolve(heif, 'NOTICE.txt'));
+const libraw = resolve(vendor, 'libraw');
+await mkdir(libraw, { recursive: true });
+for (const f of ['worker.js', 'libraw.wasm']) await cp(resolve(pkgDir('libraw-wasm'), 'dist', f), resolve(libraw, f));
+await cp(new URL('../assets/LIBRAW-NOTICE.txt', import.meta.url), resolve(libraw, 'NOTICE.txt'));
 
 const { models } = await import('../src/lib/ai-catalog.js');
 const cache = resolve(process.env.TOOLS_MODELS_CACHE ?? 'node_modules/.cache/tools-models');

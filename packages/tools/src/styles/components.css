@@ -669,6 +669,13 @@ textarea.sf-json { min-height: 5rem; }
 .oe-view { display: block; width: 100%; height: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 button.chip[aria-pressed='true'] { background: var(--cat); color: var(--color-surface); }
+.hr-raw { border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); margin: 0; }
+.hr-raw legend { padding: 0 var(--space-1); font-weight: 600; }
+.hr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.hr-list li { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: var(--space-2); align-items: center; }
+.hr-list img, .hr-ph { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: var(--radius-md); }
+.hr-ph { display: grid; place-items: center; background: var(--color-surface); border: var(--border-w) dashed var(--color-border); color: var(--color-text-2); }
+.hr-err { color: var(--color-danger); }
 .sp-figure { margin: 0; }
 .sp-stage { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
 .sp-img { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; }

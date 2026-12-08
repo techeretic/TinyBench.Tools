@@ -1,0 +1,9 @@
+libheif (https://github.com/strukturag/libheif) with the libde265 HEVC decoder
+(https://github.com/strukturag/libde265), compiled to WebAssembly by libheif-js 1.23.7
+(https://github.com/catdad-experiments/libheif-js).
+
+libheif and libde265 are distributed under the GNU Lesser General Public License version 3
+(see COPYING-LGPL-3.0.txt in this folder, and https://www.gnu.org/licenses/lgpl-3.0.html).
+
+libheif-bundle.mjs is the unmodified file published in the libheif-js npm package; the source
+code is at the links above. You may replace it with your own build of libheif.

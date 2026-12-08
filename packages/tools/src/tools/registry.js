@@ -929,6 +929,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'heic-raw-converter',
+    name: 'HEIC & RAW Converter',
+    icon: 'heicRaw',
+    category: 'images',
+    summary: 'Convert phone HEIC photos and camera RAW files to JPEG, PNG, WebP or AVIF, keeping EXIF, in batches.',
+    description: 'Open the photos other tools can’t: HEIC and HEIF from phones, and RAW files from cameras (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF and more). Convert them to JPEG, PNG, WebP or AVIF, one at a time or a whole batch in a ZIP. The camera, date and exposure settings (EXIF) are kept, with one click to remove the location. RAW files can be developed with the camera’s white balance, auto or daylight, an exposure change, and a fast half-size mode. The open-source decoders download the first time you need them and then work offline; your photos are never uploaded.',
+    keywords: ['heic to jpg', 'heic to jpeg', 'convert heic', 'heic converter', 'heif to jpg', 'heic to png', 'raw to jpg', 'raw converter', 'dng to jpg', 'cr2 to jpg', 'cr3 to jpg', 'nef to jpg', 'arw to jpg', 'raf to jpg', 'open heic on windows', 'batch heic to jpg', 'camera raw to jpeg'],
+    howTo: ['Drop HEIC photos from a phone or RAW files from a camera, one or many.', 'Choose JPEG, PNG, WebP or AVIF and the quality; keep the EXIF or remove just the location. For RAW, pick the white balance and exposure.', 'Convert: one photo downloads directly, several download as a ZIP.'],
+    faq: [
+      { q: 'Are my photos uploaded?', a: 'No. The decoders run in your browser, so your photos never leave your device. Only the decoders themselves are downloaded, once: about 2 MB for HEIC and 1.5 MB for RAW.' },
+      { q: 'Which RAW formats work?', a: 'Most cameras from the last two decades: Adobe DNG (including phone RAW), Canon CR2, CR3 and CRW, Nikon NEF, Sony ARW, Fujifilm RAF, Panasonic RW2, Olympus ORF, Pentax PEF, Samsung SRW, Hasselblad, Phase One, Leica and others supported by the open-source LibRaw library.' },
+      { q: 'Is the photo information kept?', a: 'Yes, by default: camera, lens, date and time, exposure, ISO and, unless you remove it, the location. It is written into JPEG, PNG and WebP files; AVIF files are saved without it. The photo is turned upright, so the orientation tag is reset.' },
+      { q: 'How good is the RAW conversion?', a: 'It is a straightforward development with the camera’s white balance (or auto or daylight), standard colour and brightness, and an optional exposure change. For careful editing of highlights, colour and noise, use a dedicated photo editor; for quick sharing it gives a clean JPEG.' },
+      { q: 'Why can’t my browser open HEIC already?', a: 'HEIC uses the HEVC video codec, which most browsers outside Apple devices don’t include. This tool brings its own open-source decoder, so it works in any modern browser.' },
+    ],
+  },
+  {
     slug: 'screenshot-beautifier',
     name: 'Screenshot Beautifier',
     icon: 'screenshot',
