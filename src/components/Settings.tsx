@@ -7,7 +7,7 @@ import {
 } from '../../design-system/components/personal';
 import { toolHref } from '../../design-system/components/links';
 import { clearKeptFiles } from '@pshetye/tools/lib/handoff';
-import { listSavedModels, deleteModel, clearModels, onModelsChange, type SavedModel } from '@pshetye/tools/lib/ai-models';
+import { listSavedModels, deleteModel, clearModels, onModelsChange, modelSource, modelSpec, type SavedModel } from '@pshetye/tools/lib/ai-models';
 
 type SchemeChoice = 'light' | 'dark' | 'system';
 interface Offline { have: number; total: number; bytes: number }
@@ -149,7 +149,10 @@ export default function Settings() {
             <thead><tr><th>Model</th><th className="num">Size</th><th><span className="visually-hidden">Delete</span></th></tr></thead>
             <tbody>
               {models.map((m) => (
-                <tr key={m.id}><td>{m.name[0].toUpperCase() + m.name.slice(1)}</td><td className="num">{formatBytes(m.bytes)}</td>
+                <tr key={m.id}><td>{m.name[0].toUpperCase() + m.name.slice(1)}{(() => {
+                  const src = modelSpec(m.id) && modelSource(modelSpec(m.id)!);
+                  return src && <><br /><span className="muted small"><a href={src.url} target="_blank" rel="noopener noreferrer">{src.name}</a> · {src.license} · version {src.version}</span></>;
+                })()}</td><td className="num">{formatBytes(m.bytes)}</td>
                   <td className="num"><button type="button" className="btn ghost" aria-label={`Delete the ${m.name}`} onClick={() => deleteModel(m.id)}>Delete</button></td></tr>
               ))}
             </tbody>

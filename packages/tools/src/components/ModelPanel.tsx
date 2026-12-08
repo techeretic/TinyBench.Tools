@@ -1,7 +1,7 @@
 import Icon from './Icon';
 import { Button, ErrorText, Meter, Note, Row } from './ds';
 import { backendLabel, fmtMB, type ModelState } from '../lib/ai-runtime';
-import { modelHost } from '../lib/ai-models';
+import { modelHost, modelSource, type ModelSpec } from '../lib/ai-models';
 import { toolsConfig } from '../config';
 
 /**
@@ -10,6 +10,17 @@ import { toolsConfig } from '../config';
  * user's files stay on the device. Then the download button, progress with Cancel, and the
  * device line once the model is ready. The tool renders its own UI below it.
  */
+/** The model's published name (linked to its page at the pinned version), license and version. */
+export function ModelSource({ spec }: { spec: ModelSpec }) {
+  const s = modelSource(spec);
+  if (!s) return null;
+  return (
+    <span className="model-source" data-testid="model-source">
+      Model: <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> · {s.license} license · version {s.version}
+    </span>
+  );
+}
+
 export function ModelNote({ model }: { model: ModelState }) {
   const { spec, total } = model;
   return (
@@ -18,6 +29,7 @@ export function ModelNote({ model }: { model: ModelState }) {
       <span>
         This tool runs an AI model on your device. The first time, it downloads the {spec.name} ({fmtMB(total)}) from {modelHost(spec)}, once.
         It’s saved in this browser, so the tool then works offline. Your files never leave your device.
+        {' '}<ModelSource spec={spec} />
       </span>
     </p>
   );
@@ -50,7 +62,7 @@ export default function ModelPanel({ model }: { model: ModelState }) {
       )}
       {status === 'ready' && backend && (
         <Note className="model-ready" data-testid="model-ready">
-          <Icon name="ai" size={14} /> {backendLabel(backend)}. The {model.spec.name} is saved in this browser ({fmtMB(total)}); you can delete it in <a href={toolsConfig().href({ page: 'settings' })}>Settings</a>.
+          <Icon name="ai" size={14} /> {backendLabel(backend)}. The {model.spec.name} is saved in this browser ({fmtMB(total)}); you can delete it in <a href={toolsConfig().href({ page: 'settings' })}>Settings</a>. <ModelSource spec={model.spec} />
         </Note>
       )}
     </div>

@@ -67,6 +67,16 @@ export function fileUrl(m: ModelSpec, f: ModelFile): string {
   return `${HUB}/${m.repo}/resolve/${m.revision}/${f.path}`;
 }
 
+/**
+ * Exactly which model this is, for the download notice and Settings: its published name (the
+ * repo, as its authors named it), license, pinned version and public page at that version.
+ */
+export function modelSource(m: ModelSpec): { name: string; license: string; version: string; url: string } | null {
+  if (!m.repo || !m.revision) return null;
+  const url = m.from === 'github' ? `https://github.com/${m.repo}/tree/${m.revision}` : `${HUB}/${m.repo}/tree/${m.revision}`;
+  return { name: m.repo, license: m.license, version: m.revision.slice(0, 7), url };
+}
+
 /** The host a model downloads from, as the notice names it. */
 export function modelHost(m: ModelSpec): string {
   const url = fileUrl(m, m.files[0]);

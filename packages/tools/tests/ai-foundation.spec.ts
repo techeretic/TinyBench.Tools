@@ -4,7 +4,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
-import { test, expect } from './helpers';
+import { test, expect, openTool } from './helpers';
+import { modelSource } from '../src/lib/ai-models';
+import { models as catalogModels } from '../src/lib/ai-catalog.js';
 
 const MODEL = readFileSync(fileURLToPath(new URL('../playground/public/models/test-double/model.onnx', import.meta.url)));
 
@@ -147,3 +149,20 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(await scan()).toEqual([]);
   });
 }
+
+test('the notice names exactly which model downloads, linked to its page at the pinned version', async ({ page }) => {
+  await openTool(page, 'portrait-blur');
+  const src = page.getByTestId('model-note').getByTestId('model-source');
+  await expect(src).toHaveText('Model: onnx-community/depth-anything-v2-small · Apache-2.0 license · version 4472b73');
+  await expect(src.getByRole('link')).toHaveAttribute('href', 'https://huggingface.co/onnx-community/depth-anything-v2-small/tree/4472b7362082ad9968fee890ca0f1e5aca36b93d');
+});
+
+test('every catalog model can be named exactly: repo, license and pinned version', () => {
+  for (const m of catalogModels) {
+    const s = modelSource(m);
+    expect(s, m.id).not.toBeNull();
+    expect(s!.license, m.id).toBeTruthy();
+    expect(s!.version, m.id).toMatch(/^[0-9a-f]{7}$/);
+    expect(s!.url, m.id).toMatch(m.from === 'github' ? /^https:\/\/github\.com\// : /^https:\/\/huggingface\.co\//);
+  }
+});
