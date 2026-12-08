@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T20:42:57Z',
+    title: 'Image Compare',
+    tool: 'image-compare',
+    text: 'Compare two images with a before/after slider, side by side, onion skin or a pixel difference map, with SSIM and PSNR.',
+  },
+  {
     date: '2026-12-08T20:13:20Z',
     title: 'Add Text & Watermark to Images',
     tool: 'add-text-watermark',

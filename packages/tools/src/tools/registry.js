@@ -895,6 +895,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'image-compare',
+    name: 'Image Compare',
+    icon: 'imageCompare',
+    category: 'images',
+    summary: 'Compare two images with a before/after slider, side by side, onion skin or a pixel difference map, with SSIM and PSNR.',
+    description: 'See exactly what changed between two images. Drag a before/after slider, view them side by side, fade one over the other, or show the difference: a heat map of how much each pixel changed, or the differing pixels marked the way screenshot tests mark them. You get the share of pixels that differ, SSIM (how alike they look) and PSNR (how much noise was added), so you can check how much a compression setting costs, catch a visual regression in a screenshot, or see what an edit touched. Images of different sizes are scaled to fit or lined up at the top-left. Download the difference or a side-by-side image to share. Both images stay on your device.',
+    keywords: ['image compare', 'compare two images', 'image diff', 'image difference', 'before and after slider', 'compare images side by side', 'pixel diff', 'visual regression', 'screenshot diff', 'ssim calculator', 'psnr calculator', 'onion skin', 'compression quality comparison', 'spot the difference'],
+    howTo: ['Drop the first image (before) and the second (after), or both at once.', 'Switch between the slider, side by side, onion skin and difference views, and read the share of differing pixels, SSIM and PSNR.', 'Adjust the threshold to ignore tiny changes, then download the difference or a side-by-side PNG.'],
+    faq: [
+      { q: 'Are my images uploaded?', a: 'No. The images are compared in your browser and never leave your device.' },
+      { q: 'What do SSIM and PSNR mean?', a: 'SSIM (structural similarity) scores how alike two images look, from 0 to 1; above about 0.98 the difference is usually invisible. PSNR (peak signal-to-noise ratio) measures how much the pixels changed, in decibels; above 40 dB is excellent and 30 to 40 dB is good. Identical images have an SSIM of 1 and an infinite PSNR.' },
+      { q: 'How is the share of differing pixels counted?', a: 'With the same method as common screenshot testing tools: a pixel counts when its colour difference is above the threshold (0.1 by default, on a scale where black against white is 1). Anti-aliased edges, which shift slightly between renderers, are ignored unless you choose to count them.' },
+      { q: 'What if the images are different sizes?', a: 'Choose whether to scale the second image to the size of the first, for example a resized or recompressed copy, or to line both up at the top-left at actual size, for example two screenshots where one page grew. Areas only one image covers count as different.' },
+      { q: 'How do I compare compression quality?', a: 'Compress a photo with Image Compressor, then drop the original and the compressed copy here. The heat map shows where detail was lost, and SSIM and PSNR put a number on it.' },
+    ],
+  },
+  {
     slug: 'screenshot-beautifier',
     name: 'Screenshot Beautifier',
     icon: 'screenshot',

@@ -668,6 +668,16 @@ textarea.sf-json { min-height: 5rem; }
 .oe-layers { position: relative; min-width: 100%; }
 .oe-view { display: block; width: 100%; height: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.ic-drops > .ic-drop { flex: 1 1 16rem; }
+.ic-stage { display: grid; justify-items: center; }
+.ic-stage.ic-side { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-3); align-items: start; }
+.ic-stage figure { margin: 0; display: grid; gap: var(--space-1); }
+.ic-canvas { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; background: repeating-conic-gradient(var(--color-border) 0 25%, var(--color-surface) 0 50%) 0 0 / 16px 16px; }
+.ic-stack { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.ic-top { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; }
+.ic-divider { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--color-surface); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text) 40%, transparent); pointer-events: none; }
+.ic-drag { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.ic-drag:focus-visible + *, .ic-stack:has(.ic-drag:focus-visible) { outline: 2px solid var(--cat); outline-offset: 2px; }
 .wm-grid { display: grid; grid-template-columns: repeat(3, 2.5rem); gap: var(--space-1); margin-top: var(--space-1); }
 .wm-grid button { height: 2.5rem; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .wm-grid button span { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--color-border); }

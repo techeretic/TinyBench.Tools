@@ -87,6 +87,7 @@
     "papaparse": "^5.7.1",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
+    "pixelmatch": "8.0.0",
     "qrcode": "^1.5.4",
     "regenerator-runtime": "^0.14.1",
     "sql-formatter": "^15.10.0",

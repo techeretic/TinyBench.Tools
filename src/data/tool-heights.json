@@ -394,5 +394,9 @@
  "add-text-watermark": {
   "phone": 671,
   "wide": 1200
+ },
+ "image-compare": {
+  "phone": 242,
+  "wide": 1179
  }
 }
