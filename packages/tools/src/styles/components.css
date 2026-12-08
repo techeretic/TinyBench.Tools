@@ -667,6 +667,11 @@ textarea.sf-json { min-height: 5rem; }
 .oe-stage { overflow: auto; max-height: 75vh; border-radius: var(--radius-md); background: var(--color-surface-sunken); }
 .oe-layers { position: relative; min-width: 100%; }
 .oe-view { display: block; width: 100%; height: auto; }
+.pi-kinds { display: flex; flex-wrap: wrap; gap: 6px 16px; border: 1px solid var(--color-border); border-radius: var(--radius, 8px); padding: 8px 12px; }
+.pi-kinds legend { padding: 0 4px; font-weight: 600; }
+.pi-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 360px; overflow: auto; }
+.pi-list mark { background: var(--color-mark); color: inherit; border-radius: 3px; padding: 0 2px; overflow-wrap: anywhere; }
+.pi-tag { display: inline-block; font-size: 0.72em; font-weight: 700; letter-spacing: 0.04em; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--color-border); }
 .nr-wave { display: block; width: 100%; height: 80px; }
 .pb-view { display: block; width: 100%; height: auto; border-radius: var(--radius, 8px); cursor: crosshair; }
 .oe-mask { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }

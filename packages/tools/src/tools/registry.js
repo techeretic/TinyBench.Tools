@@ -299,6 +299,23 @@ export const tools = [
     faq: [privacyFaq, { q: 'How random are the passwords?', a: 'They use the browser’s cryptographic random generator (crypto.getRandomValues).' }],
   },
   {
+    slug: 'find-personal-info',
+    name: 'Find Personal Info',
+    icon: 'personalInfo',
+    category: 'security',
+    summary: 'Find and redact names, emails, phone numbers, card numbers and other personal data in text or PDFs.',
+    description: 'Scan text or a PDF for personal information before you share it: names, emails, phone numbers, street addresses, card and bank account numbers, ID numbers such as social security and national insurance numbers, IP addresses, API keys and passwords. Strict patterns with checksums catch numbers and keys at once; a small AI model on your device adds names, places and organizations. Review every finding, untick what to keep, then copy redacted text or send a PDF to Redact PDF with boxes already placed. Nothing is uploaded.',
+    keywords: ['find personal information', 'pii detection', 'redact personal data', 'pii redaction', 'anonymize text', 'remove personal information', 'gdpr redaction', 'find credit card numbers', 'find social security numbers', 'detect api keys', 'data masking', 'privacy scanner', 'redact names from document'],
+    howTo: ['Paste text or drop a PDF or text file. Download the name recognition model once to find names and places anywhere; patterns work without it.', 'Press Find personal info, choose which categories to redact, and untick any finding you want to keep.', 'Copy or download the redacted text, or for a PDF, send it to Redact PDF with a box over each finding, check the boxes and save.'],
+    faq: [
+      { q: 'Is my document uploaded?', a: 'No. Everything runs in your browser: the patterns and the AI model work on your device, and the text never leaves it. Only the model is downloaded, once.' },
+      { q: 'What does it find?', a: 'Names, emails, phone numbers, street addresses and postcodes, places and organizations, card numbers, IBANs and bank account and routing numbers, ID numbers (US social security, UK national insurance, Canadian SIN, Indian Aadhaar and PAN, passport and license numbers after a label), IP addresses, API keys, tokens, private keys, passwords and dates of birth.' },
+      { q: 'How accurate is it?', a: 'On our test set of synthetic letters, forms, emails, chat logs, config files and invoices it finds over 99% of the planted items with the model, and about 85% with patterns alone. Card numbers, IBANs, routing and Aadhaar numbers must pass their checksums, which avoids most false alarms. No detector is perfect, so read the result before sharing.' },
+      { q: 'Is a redacted PDF really safe?', a: 'Yes, when saved with Redact PDF: pages with boxes are rebuilt as images with the boxes burned in, so the text underneath is gone from the file, not just hidden under a black rectangle.' },
+      { q: 'Which model does it use?', a: 'An open named-entity recognition model (Apache-2.0) with 8-bit weights, about 66 MB, run on the processor. It reads English best.' },
+    ],
+  },
+  {
     slug: 'certificate-decoder',
     name: 'Certificate Decoder',
     icon: 'certificate',

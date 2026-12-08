@@ -131,6 +131,22 @@ export const models = [
     webgpu: 'cpu',
     license: 'MIT',
   },
+  // Find Personal Info (TOOL-120): a small named-entity model (upstream Apache-2.0), cased,
+  // 8-bit weights: names, places and organizations. Same answers as full precision on our checks.
+  {
+    id: 'ner-v1',
+    name: 'name recognition model',
+    source: 'hub',
+    repo: 'onnx-community/distilbert-NER-ONNX',
+    revision: '3a19fe9404a4469d91aa3d551558a97f68872f67',
+    files: [
+      { path: 'onnx/model_quantized.onnx', bytes: 65772734, sha256: '9419a876387ff2bbe5f21ab7429c7bef93eac86c50353390d4d8fca6e4a210d8' },
+      { path: 'tokenizer.json', bytes: 669021, sha256: 'cb26b43c98e8266ae3e99c2a583cf8315d73b33a17e6b20b4df7ff1f22392d34' },
+    ],
+    memoryMB: 400,
+    webgpu: 'cpu',
+    license: 'Apache-2.0',
+  },
   // Alt Text (TOOL-116): a 230M-parameter vision-language model (MIT), 8-bit weights, run on the
   // processor: image encoder, token embeddings, text encoder and decoder.
   {

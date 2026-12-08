@@ -47,11 +47,13 @@ export async function findMatches(doc: PDFDocumentProxy, pageNo: number, query: 
 }
 
 /** Text of a page, for checking what a redaction removed. */
-export async function pageText(doc: PDFDocumentProxy, pageNo: number): Promise<string> {
+export async function pageText(doc: PDFDocumentProxy, pageNo: number, lines = false): Promise<string> {
   const page = await doc.getPage(pageNo);
   const c = await page.getTextContent();
   page.cleanup();
-  return c.items.map((it) => ('str' in it ? it.str : '')).join(' ');
+  if (!lines) return c.items.map((it) => ('str' in it ? it.str : '')).join(' ');
+  // With line breaks where the PDF has them, so separate lines don't read as one.
+  return c.items.map((it) => ('str' in it ? it.str + (it.hasEOL ? '\n' : ' ') : '')).join('').replace(/ +\n/g, '\n');
 }
 
 /**

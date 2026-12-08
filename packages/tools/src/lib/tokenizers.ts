@@ -7,6 +7,7 @@ interface TokenizerJson {
   model: { type: string; vocab: Record<string, number>; merges?: (string | [string, string])[]; unk_token?: string; continuing_subword_prefix?: string; max_input_chars_per_word?: number };
   added_tokens?: { id: number; content: string; special: boolean }[];
   pre_tokenizer?: { type?: string; pretokenizers?: { type: string; pattern?: { Regex?: string } }[] };
+  normalizer?: { type?: string; lowercase?: boolean } | null;
 }
 
 // ---- WordPiece ------------------------------------------------------------------------------
@@ -20,60 +21,79 @@ const isCjk = (cp: number) =>
 export class WordPiece {
   private vocab: Map<string, number>;
   readonly cls: number; readonly sep: number; readonly pad: number; readonly unk: number;
-  private prefix: string; private maxChars: number;
+  private prefix: string; private maxChars: number; private lower: boolean;
 
   constructor(json: TokenizerJson) {
     this.vocab = new Map(Object.entries(json.model.vocab));
     this.prefix = json.model.continuing_subword_prefix ?? '##';
     this.maxChars = json.model.max_input_chars_per_word ?? 100;
+    this.lower = json.normalizer?.lowercase ?? true;
     const id = (t: string) => { const v = this.vocab.get(t); if (v === undefined) throw new Error(`Tokenizer has no ${t}`); return v; };
     this.cls = id('[CLS]'); this.sep = id('[SEP]'); this.pad = id('[PAD]'); this.unk = id(json.model.unk_token ?? '[UNK]');
   }
 
-  /** BERT normalization: drop control characters, space out CJK, lowercase, strip accents. */
-  private words(text: string): string[] {
-    let clean = '';
+  /** BERT normalization: lowercase and strip accents, unless the tokenizer is cased. */
+  private norm(ch: string) {
+    return this.lower ? ch.toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '') : ch;
+  }
+
+  /**
+   * BERT pre-tokenization: drop control characters, split on spaces, and make each punctuation
+   * mark and CJK character a word of its own. Each word keeps its place in `text` (UTF-16 offsets).
+   */
+  private words(text: string): { w: string; start: number; end: number }[] {
+    const out: { w: string; start: number; end: number }[] = [];
+    let cur = '', cs = 0, ce = 0, i = 0;
+    const flush = () => { if (cur) out.push({ w: cur, start: cs, end: ce }); cur = ''; };
     for (const ch of text) {
-      const cp = ch.codePointAt(0)!;
-      if (cp === 0 || cp === 0xfffd || (/\p{C}/u.test(ch) && !/[\t\n\r]/.test(ch))) continue;
-      clean += /\s/u.test(ch) ? ' ' : isCjk(cp) ? ` ${ch} ` : ch;
+      const cp = ch.codePointAt(0)!, len = ch.length;
+      if (cp === 0 || cp === 0xfffd || (/\p{C}/u.test(ch) && !/[\t\n\r]/.test(ch))) { i += len; continue; }
+      if (/\s/u.test(ch)) flush();
+      else if (isCjk(cp) || isPunct(cp)) { flush(); const n = this.norm(ch); if (n) out.push({ w: n, start: i, end: i + len }); }
+      else { const n = this.norm(ch); if (n) { if (!cur) cs = i; cur += n; ce = i + len; } }
+      i += len;
     }
-    clean = clean.toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
-    const out: string[] = [];
-    for (const w of clean.split(' ')) {
-      if (!w) continue;
-      let cur = '';
-      for (const ch of w) {
-        if (isPunct(ch.codePointAt(0)!)) { if (cur) out.push(cur); out.push(ch); cur = ''; } else cur += ch;
+    flush();
+    return out;
+  }
+
+  /** Word pieces of one word: [id, offset in the word, length] each, or null if it can't be split. */
+  private pieces(w: string): [number, number, number][] | null {
+    if ([...w].length > this.maxChars) return null;
+    const out: [number, number, number][] = [];
+    let start = 0;
+    while (start < w.length) {
+      let end = w.length, found = -1;
+      while (start < end) {
+        const v = this.vocab.get((start > 0 ? this.prefix : '') + w.slice(start, end));
+        if (v !== undefined) { found = v; break; }
+        end--;
       }
-      if (cur) out.push(cur);
+      if (found < 0) return null;
+      out.push([found, start, end - start]);
+      start = end;
     }
     return out;
   }
 
   /** Token ids for `text`, wrapped in [CLS] … [SEP], at most `max` long. */
   encode(text: string, max = 256): number[] {
-    const ids = [this.cls];
-    for (const w of this.words(text)) {
-      if ([...w].length > this.maxChars) { ids.push(this.unk); continue; }
-      const pieces: number[] = [];
-      let start = 0, bad = false;
-      while (start < w.length) {
-        let end = w.length, found = -1;
-        while (start < end) {
-          const sub = (start > 0 ? this.prefix : '') + w.slice(start, end);
-          const v = this.vocab.get(sub);
-          if (v !== undefined) { found = v; break; }
-          end--;
-        }
-        if (found < 0) { bad = true; break; }
-        pieces.push(found);
-        start = end;
-      }
-      ids.push(...(bad ? [this.unk] : pieces));
+    return this.encodeWithOffsets(text, max).ids;
+  }
+
+  /**
+   * Token ids with each token's [start, end) in `text` ([CLS] and [SEP] get [0, 0]), at most
+   * `max` long, so a model's per-token answers can be mapped back onto the text.
+   */
+  encodeWithOffsets(text: string, max = 256): { ids: number[]; offsets: [number, number][] } {
+    const ids = [this.cls], offsets: [number, number][] = [[0, 0]];
+    for (const { w, start, end } of this.words(text)) {
+      const ps = this.pieces(w);
+      if (!ps) { ids.push(this.unk); offsets.push([start, end]); }
+      else for (const [id, o, n] of ps) { ids.push(id); offsets.push(this.lower ? [Math.min(end, start + o), Math.min(end, start + o + n)] : [start + o, start + o + n]); }
       if (ids.length >= max - 1) break;
     }
-    return [...ids.slice(0, max - 1), this.sep];
+    return { ids: [...ids.slice(0, max - 1), this.sep], offsets: [...offsets.slice(0, max - 1), [0, 0]] };
   }
 }
 

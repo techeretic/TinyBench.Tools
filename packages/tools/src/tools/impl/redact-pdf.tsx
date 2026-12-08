@@ -21,13 +21,34 @@ export default function RedactPdf() {
   const [result, setResult] = useState<{ size: number; pages: number } | null>(null);
   const stage = useRef<HTMLDivElement>(null);
 
-  const load = async (f: File) => {
+  /**
+   * Opens the first PDF. Another tool (Find Personal Info) can send a box list with it: a
+   * `.redact.json` file of { pages: { [page]: [{ x, y, w, h }] } }, placed for review.
+   */
+  const openFiles = async (fs: File[]) => {
+    const pdf = fs.find((f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
+    const list = fs.find((f) => /\.redact\.json$/i.test(f.name));
+    if (!pdf) { setError('Choose a PDF file.'); return; }
+    let placed: Map<number, Box[]> | null = null;
+    if (list) {
+      try {
+        const j = JSON.parse(await list.text()) as { pages?: Record<string, { x: number; y: number; w: number; h: number }[]> };
+        placed = new Map(Object.entries(j.pages ?? {}).map(([p, bs]) => [Number(p), bs.map((b) => ({ id: boxId(), x: +b.x, y: +b.y, w: +b.w, h: +b.h }))] as [number, Box[]]).filter(([p, bs]) => p > 0 && bs.length));
+      } catch { placed = null; }
+    }
+    await load(pdf, placed);
+  };
+
+  const load = async (f: File, placed: Map<number, Box[]> | null = null) => {
     setError(''); setResult(null);
     try {
       const data = await f.arrayBuffer();
       const d = await openPdf(data);
       await doc?.close();
-      setFile({ name: f.name, data }); setDoc(d); setPageNo(1); setBoxes(new Map()); setSel(null); setFound('');
+      const n = placed ? [...placed.values()].reduce((k, l) => k + l.length, 0) : 0;
+      const first = placed && placed.size ? Math.min(...placed.keys()) : 1;
+      setFile({ name: f.name, data }); setDoc(d); setPageNo(first); setBoxes(placed ?? new Map()); setSel(null);
+      setFound(n ? `${n} ${n === 1 ? 'box was' : 'boxes were'} placed over personal information found by Find Personal Info. Check each one, and add or remove boxes, before saving.` : '');
     } catch (e) {
       const msg = String((e as Error).message);
       setError(/password/i.test(msg) ? 'This PDF is password-protected. Remove the password first with Unlock PDF.' : 'Could not read this PDF. It may be damaged.');
@@ -143,7 +164,7 @@ export default function RedactPdf() {
   if (!doc || !file) {
     return (
       <Stack>
-        <Dropzone accept="application/pdf" multiple={false} onFiles={(f) => f[0] && load(f[0])}>Drop a PDF here, or <u>browse</u></Dropzone>
+        <Dropzone accept="application/pdf" multiple onFiles={openFiles}>Drop a PDF here, or <u>browse</u></Dropzone>
         {error && <ErrorText>{error}</ErrorText>}
         <Note>Draw black boxes over anything you need to hide. When you save, each page with a box is rebuilt as an image with the boxes burned in, so the hidden text and images are gone from the file, not just covered.</Note>
       </Stack>

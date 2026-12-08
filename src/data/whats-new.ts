@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T17:15:24Z',
+    title: 'Find Personal Info',
+    tool: 'find-personal-info',
+    text: 'Find names, emails, phone numbers, card and ID numbers, keys and addresses in text or a PDF, then redact them or send the PDF to Redact PDF with boxes already placed.',
+  },
+  {
     date: '2026-12-08T16:33:18Z',
     title: 'Noise Remover',
     text: 'Remove fans, hum, keyboards and traffic from voice recordings and video sound, on your device, with loudness normalization for podcasts.',

@@ -374,5 +374,9 @@
  "noise-remover": {
   "phone": 339,
   "wide": 1225
+ },
+ "find-personal-info": {
+  "phone": 721,
+  "wide": 1205
  }
 }
