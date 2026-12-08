@@ -191,3 +191,18 @@ test('"Forget it now" and "Erase local data" remove a dropped file', async ({ pa
   await page.waitForTimeout(300);
   await expect(page.locator('.tb-drop-hit')).toHaveCount(0);
 });
+
+// Big monitors (TOOL-142): pages grow instead of sitting in a narrow strip.
+test.describe('wide screens', () => {
+  for (const [width, min] of [[1920, 1500], [2560, 1700]] as const) {
+    test(`home and a tool page use the width at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 1200 });
+      for (const path of ['/', '/tools/merge-pdf/']) {
+        await page.goto(path);
+        const w = await page.locator('main .tb-container').first().evaluate((el) => el.getBoundingClientRect().width);
+        expect(w, `${path} content width`).toBeGreaterThanOrEqual(min);
+        expect(await overflow(page)).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+});

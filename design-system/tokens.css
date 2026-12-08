@@ -63,6 +63,11 @@
   --dur-base: 0.2s;
 }
 
+/* Big monitors: let pages grow so they don't sit in a narrow strip (TOOL-142).
+   Reading pages keep their own measure (.tb-prose). */
+@media (min-width: 1800px) { :root { --content-max: 96rem; --tb-gutter: 32px; } }   /* 1536px */
+@media (min-width: 2400px) { :root { --content-max: 110rem; } }                     /* 1760px */
+
 /* ---------- Light (default) ---------- */
 :root,
 [data-scheme='light'] {
