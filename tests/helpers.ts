@@ -8,6 +8,9 @@ export const test = base.extend<{ errors: string[] }>({
   errors: [
     async ({ page }, use) => {
       const errors: string[] = [];
+      // Stub the analytics beacon: it only accepts tinybench.tools, and WebKit reports its refusal
+      // on localhost as page errors without the beacon's URL (TOOL-145).
+      await page.route('https://static.cloudflareinsights.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: '' }));
       page.on('pageerror', (e) => errors.push(`${page.url()} PAGEERROR ${e.message}`));
       // The analytics beacon only accepts tinybench.tools, so its errors on localhost are not ours.
       page.on('console', (m) => { if (m.type() === 'error' && !/cloudflareinsights/.test(m.text() + m.location().url)) errors.push(`${page.url()} ${m.text()} ${m.location().url}`); });
