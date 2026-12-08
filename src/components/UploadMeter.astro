@@ -1,5 +1,6 @@
 ---
 // Live "Uploaded" count for the page (TOOL-143). The numbers come from public/upload-meter.js.
+import { ANALYTICS } from '../lib/build';
 ---
 <div class="tb-meter" data-tb-meter>
   <div class="tb-stat">
@@ -8,5 +9,5 @@
     <span class="tb-meter-net"><span class="tb-meter-dot" aria-hidden="true"></span><span data-tb-online>Online</span></span>
   </div>
   <p>Your files and text stay in your browser. This counts every byte the page sends while you use it. <b>Try it with Wi-Fi off:</b> the tool keeps working.</p>
-  <p class="tb-meter-small">Not counted: the anonymous visit count described on the <a href="/privacy/#analytics">Privacy</a> page.</p>
+  {ANALYTICS && <p class="tb-meter-small">Not counted: the anonymous visit count described on the <a href="/privacy/#analytics">Privacy</a> page.</p>}
 </div>

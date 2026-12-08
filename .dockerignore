@@ -1,0 +1,14 @@
+# Docker build context (TOOL-153). .git stays in: the build reads history for sitemap dates,
+# "New" badges and the What's new launch count.
+**/node_modules
+dist
+.astro
+test-results
+playwright-report
+tests/.fixtures
+macos
+design-system/preview/public
+public/vendor
+public/models
+public/qpdf-worker.js
+**/.DS_Store

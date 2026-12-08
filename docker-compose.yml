@@ -1,0 +1,12 @@
+# Self-host TinyBench (TOOL-153): docker compose up -d, then open http://localhost:8080
+services:
+  tinybench:
+    image: ghcr.io/techeretic/tinybench:latest
+    # Or build it from this repo instead:
+    # build: .
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true

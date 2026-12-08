@@ -11,6 +11,8 @@
     "predev": "tools-assets public",
     "build": "astro build && node scripts/og-cards.mjs && node scripts/build-sw.mjs",
     "prebuild": "tools-assets public",
+    "build:selfhost": "astro build && node scripts/build-sw.mjs",
+    "prebuild:selfhost": "tools-assets public",
     "preview": "astro preview",
     "check": "astro check",
     "icons": "node scripts/make-icons.mjs",

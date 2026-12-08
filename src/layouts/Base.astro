@@ -5,6 +5,7 @@ import CommandPalette from '../../design-system/components/CommandPalette';
 import InstallDialog from '../components/InstallDialog.astro';
 import { ogImageUrl } from '../lib/og';
 import { FEED_PATH } from '../data/whats-new';
+import { ANALYTICS } from '../lib/build';
 import type { CategoryId } from '@pshetye/tools/registry';
 // Preload the two Latin fonts every page shows above the fold, so text doesn't reflow when they arrive.
 import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -105,7 +106,7 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
         });
       }
     </script>
-    {import.meta.env.PROD && import.meta.env.PUBLIC_TB_APP !== '1' && (
+    {ANALYTICS && (
       <Fragment set:html={`<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1344db3d19d5429e87b29804014b6a30"}'></script><!-- End Cloudflare Web Analytics -->`} />
     )}
   </body>
