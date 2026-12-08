@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T09:25:33Z',
+    title: 'Transcribe Audio & Video',
+    text: 'Speech to text and subtitles with an AI model that runs on your device: drop a file or record, then save text, Markdown, SRT or VTT.',
+    tool: 'transcribe-audio',
+  },
+  {
     date: '2026-12-08T08:47:49Z',
     title: 'Background Remover',
     text: 'Cut people, products and pets out of photos with an AI model that runs on your device. Save a transparent PNG, or put the subject on a color, a blur of the photo, or your own image.',

@@ -1,3 +1,4 @@
+import { openInTool } from '../../lib/handoff';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Checkbox, ErrorText, Note, Panel, Row, Stack, Stat, StatGrid, downloadBlob, formatBytes } from '../../components/ds';
 import { captureError, fmtTime, pickMime, stamp } from '../../lib/media';
@@ -109,6 +110,7 @@ export default function ScreenRecorder() {
             </StatGrid>
             <Row align="center">
               <Button variant="primary" icon="download" onClick={() => downloadBlob(result.blob, `screen-recording-${stamp()}.${result.ext}`)}>Download .{result.ext}</Button>
+              <Button icon="ai" onClick={() => openInTool('transcribe-audio', toolsConfig().href({ tool: 'transcribe-audio' }), [new File([result.blob], `screen-recording-${stamp()}.${result.ext}`, { type: result.blob.type })])}>Transcribe</Button>
             </Row>
             <Note>Want a short GIF of it? Download the recording, then open it in <a href={toolsConfig().href({ tool: 'video-to-gif' })}>Video to GIF</a>.</Note>
           </Stack>

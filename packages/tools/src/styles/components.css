@@ -558,3 +558,12 @@ textarea.sf-json { min-height: 5rem; }
 .bgr-stage { position: relative; display: grid; border-radius: var(--radius-md); overflow: hidden; max-height: 70vh; }
 .bgr-img { grid-area: 1 / 1; width: 100%; height: 100%; max-height: 70vh; object-fit: contain; display: block; }
 .bgr-before { pointer-events: none; }
+
+/* Transcribe (TOOL-108): the player and the clickable transcript lines. */
+.tr-media { width: 100%; }
+.tr-video { max-height: 50vh; border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.tr-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 60vh; overflow: auto; }
+.tr-line { display: flex; gap: var(--space-3); width: 100%; text-align: left; padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-text); font: inherit; cursor: pointer; }
+.tr-line:hover { background: var(--color-surface-sunken); }
+.tr-line.active { background: var(--cat-soft); }
+.tr-time { flex: none; min-width: 3.5em; font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-text-muted); padding-top: 2px; }

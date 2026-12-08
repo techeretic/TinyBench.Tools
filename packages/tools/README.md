@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="@pshetye/tools: 75 private tools that run in your browser" width="100%">
+  <img src="docs/banner.svg" alt="@pshetye/tools: 76 private tools that run in your browser" width="100%">
 </p>
 
 <p align="center">
   <a href="https://tinybench.tools"><img src="https://img.shields.io/badge/try_it-tinybench.tools-4f46e5?style=flat-square" alt="Try it at tinybench.tools"></a>
-  <img src="https://img.shields.io/badge/tools-75-db2777?style=flat-square" alt="75 tools">
+  <img src="https://img.shields.io/badge/tools-76-db2777?style=flat-square" alt="76 tools">
   <img src="https://img.shields.io/badge/uploads-zero-047857?style=flat-square" alt="Zero uploads">
   <img src="https://img.shields.io/badge/works-offline-0e7490?style=flat-square" alt="Works offline">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square" alt="React 19">
@@ -47,7 +47,7 @@
 | 🧮 | **Utilities** (7) | QR Code · Unit Converter · Focus Timer · Date Calculator · Time Zone Converter · Invoice Generator · Barcode Generator |
 | 🛡️ | **Security** (6) | Password Generator · Certificate Decoder · SSH Key Generator · Hash Generator · Encrypt / Decrypt · TOTP / 2FA Codes |
 | 🎬 | **Media** (4) | Audio Trimmer · Voice Recorder · Screen Recorder · Video to GIF |
-| 🤖 | **AI** (2) | AI Chat · MCP Server Tester |
+| 🤖 | **AI** (3) | Transcribe Audio & Video · AI Chat · MCP Server Tester |
 
 > Only three tools touch the network, and only because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen.
 

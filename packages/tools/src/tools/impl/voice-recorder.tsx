@@ -1,3 +1,5 @@
+import { openInTool } from '../../lib/handoff';
+import { toolsConfig } from '../../config';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Checkbox, ErrorText, Field, IconButton, Meter, Note, Panel, Row, Stack, downloadBlob, formatBytes } from '../../components/ds';
 import { captureError, encodeWav, fmtTime, pickMime, stamp } from '../../lib/media';
@@ -153,6 +155,7 @@ export default function VoiceRecorder() {
                 <Row align="center">
                   <Button compact icon="download" onClick={() => downloadBlob(t.blob, `${t.name.replace(/\s+/g, '-').toLowerCase()}-${stamp()}.${t.ext}`)}>Download .{t.ext}</Button>
                   <Button compact onClick={() => toWav(t)}>Download .wav</Button>
+                  <Button compact icon="ai" onClick={() => openInTool('transcribe-audio', toolsConfig().href({ tool: 'transcribe-audio' }), [new File([t.blob], `${t.name.replace(/\s+/g, '-').toLowerCase()}.${t.ext}`, { type: t.blob.type })])}>Transcribe</Button>
                   <IconButton icon="trash" label={`Delete ${t.name}`} onClick={() => { URL.revokeObjectURL(t.url); setTakes((all) => all.filter((x) => x.id !== t.id)); }} />
                 </Row>
               </li>

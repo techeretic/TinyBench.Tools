@@ -20,7 +20,7 @@ export const categories = [
   { id: 'utilities', name: 'Utilities', icon: 'utilities', blurb: 'Converters, calculators, and code generators.' },
   { id: 'security', name: 'Security', icon: 'security', blurb: 'Passwords, hashes, and encryption — all done locally.' },
   { id: 'media', name: 'Media', icon: 'media', blurb: 'Record, trim and convert audio and video on your device.' },
-  { id: 'ai', name: 'AI', icon: 'ai', blurb: 'Chat with any model and test AI servers, straight from your browser with your own key.' },
+  { id: 'ai', name: 'AI', icon: 'ai', blurb: 'Run AI models on your own device, chat with any model using your own key, and test AI servers.' },
 ];
 
 /** @type {Faq} */
@@ -32,11 +32,11 @@ const privacyFaq = {
 };
 
 /** On-device AI tools (TOOL-105): the model downloads once, then runs on the device. */
-/** @type {Faq} */
-const onDeviceAiFaq = {
-  q: 'Are my photos uploaded to an AI service?',
-  a: 'No. The AI model runs inside your browser, on your own device. The first time you use the tool it downloads the model file once, from the address shown on the page, and saves it in this browser; after that the tool works offline. Your photos are never sent anywhere. You can delete saved models in Settings.',
-};
+/** @type {(things: string) => Faq} */
+const onDeviceAi = (things) => ({
+  q: `Are my ${things} uploaded to an AI service?`,
+  a: `No. The AI model runs inside your browser, on your own device. The first time you use the tool it downloads the model file once, from the address shown on the page, and saves it in this browser; after that the tool works offline. Your ${things} are never sent anywhere. You can delete saved models in Settings.`,
+});
 
 /** Tools that send requests the user directs (TOOL-56/57/58). */
 /** @type {Faq} */
@@ -470,6 +470,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'transcribe-audio',
+    name: 'Transcribe Audio & Video',
+    icon: 'mic',
+    category: 'ai',
+    summary: 'Speech to text and subtitles with AI that runs on your device. Nothing is uploaded.',
+    description: 'Turn speech in an audio or video file, or a recording from your microphone, into a transcript with timestamps, using a speech-recognition model that runs in your browser. It detects the language (nearly 100 are supported) or uses the one you pick, can translate into English, and saves plain text, Markdown, or SRT and VTT subtitles. Click any line to play the audio from there.',
+    keywords: ['transcribe audio', 'speech to text', 'audio to text', 'video to text', 'subtitle generator', 'srt generator', 'vtt subtitles', 'transcription', 'offline transcription', 'private transcription', 'translate audio to english'],
+    howTo: ['Pick Fast, Balanced or Accurate and download that model once.', 'Drop an audio or video file, or record from the microphone, then choose the language (or let it detect it) and press Transcribe.', 'Click a line to play from there; copy the text or download it as text, Markdown, SRT or VTT.'],
+    faq: [
+      onDeviceAi('recordings'),
+      { q: 'Which model should I pick?', a: 'Fast (about 41 MB) is quickest and fine for clear speech. Balanced (about 76 MB) makes noticeably fewer mistakes. Accurate (about 240 MB) is best for names, accents, background noise and less common languages, and is slower; it suits a desktop computer. Each is downloaded once and then works offline.' },
+      { q: 'How long can a recording be?', a: 'Long recordings are transcribed 30 seconds at a time, with progress shown as it goes, and lines appear as soon as they are ready. The limit is your device’s memory: an hour of audio needs roughly 250 MB while it is being transcribed. Stop at any time and keep what is done.' },
+      { q: 'Can it make subtitles for a video?', a: 'Yes. Drop the video, transcribe it, and download SRT or VTT. Most video players and editors, and video sites, accept both. Lines are timed to the speech, to a few tenths of a second.' },
+      { q: 'Can it translate?', a: 'It can translate speech in any supported language into English: choose “Translate to English”. Other target languages aren’t supported by these models.' },
+    ],
+  },
+  {
     slug: 'ai-chat',
     name: 'AI Chat',
     icon: 'chat',
@@ -595,7 +612,7 @@ export const tools = [
     keywords: ['remove background', 'background remover', 'transparent background', 'cut out image', 'png maker', 'product photo background', 'ai background removal', 'offline background remover'],
     howTo: ['Pick Quick (a small model that works on any device) or Fine edges (a larger model that needs WebGPU), and download the model once.', 'Drop one or more photos and press Remove background.', 'Adjust the edge, pick a transparent, color, blurred or image background, then download, save all as a ZIP, or send the result to another tool.'],
     faq: [
-      onDeviceAiFaq,
+      onDeviceAi('photos'),
       { q: 'Which model should I use?', a: 'Quick is a small model (about 4 MB) that runs on any device in about a second per photo; its edges around hair and fur are softer. Fine edges is a larger model (about 110 MB) that keeps strands of hair and fine detail, and it needs WebGPU (the browser’s access to the graphics chip), which most recent desktop browsers have. Both are free to download once and work offline afterwards.' },
       { q: 'How big can my photos be?', a: 'Any size your browser can open. Results are saved at full size up to 16 megapixels; larger photos are scaled down to that, because phone browsers can’t draw anything bigger. The page tells you when that happens.' },
       { q: 'The edge isn’t quite right. What can I do?', a: 'Raise Edge hardness for a crisp cut (products, logos) or lower it for soft hair and fur. Use Grow or shrink the edge to bring back a trimmed edge or remove a thin halo of the old background. Fine edges gives cleaner results on hair than Quick.' },

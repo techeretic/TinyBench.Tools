@@ -135,6 +135,10 @@
   "phone": 623,
   "wide": 926
  },
+ "transcribe-audio": {
+  "phone": 460,
+  "wide": 1047
+ },
  "ai-chat": {
   "phone": 871,
   "wide": 838

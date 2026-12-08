@@ -86,3 +86,11 @@ export const clearKeptFiles = (): Promise<void> => safe(() => withEntry((_, put)
 export const isTextFile = (f: File) =>
   f.type.startsWith('text/') || /json|xml|yaml|javascript|sql|svg/.test(f.type) ||
   /\.(txt|log|md|markdown|csv|tsv|json|ya?ml|sql|svg|xml|html?|css|js|ts)$/i.test(f.name);
+
+/** Hands `files` to the tool `slug` and opens it in a new tab, so this page keeps its state. */
+export async function openInTool(slug: string, href: string, files: File[]): Promise<void> {
+  const tab = window.open('about:blank', '_blank'); // opened now, while the click still counts
+  await handOffFiles(slug, files);
+  if (tab) tab.location.href = href;
+  else location.href = href;
+}
