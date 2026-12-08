@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T10:52:16Z',
+    title: 'Ask Your Documents',
+    tool: 'ask-documents',
+    text: 'Ask questions about your PDFs and notes. Answers come with the page they came from, from a model on your device or your own AI provider.',
+  },
+  {
     date: '2026-12-08T10:34:47Z',
     title: 'Blur Faces & Plates',
     text: 'Find and blur, pixelate or cover faces and license plates in photos before you share them, on your device; saved photos lose their location data too.',

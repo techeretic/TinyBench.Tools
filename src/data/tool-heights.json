@@ -318,5 +318,9 @@
  "blur-faces": {
   "phone": 330,
   "wide": 1114
+ },
+ "ask-documents": {
+  "phone": 561,
+  "wide": 1025
  }
 }

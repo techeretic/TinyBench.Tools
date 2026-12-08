@@ -487,6 +487,22 @@ export const tools = [
     ],
   },
   {
+    slug: 'ask-documents',
+    name: 'Ask Your Documents',
+    icon: 'askDocs',
+    category: 'ai',
+    summary: 'Ask questions about your PDFs and notes and get answers with the page they came from, on your device.',
+    description: 'Drop PDFs, text or Markdown files and ask questions about them. A small AI search model reads your documents in the browser and finds the passages that answer your question, each linked to its page. For a written answer, use a language model that runs on your device, or the AI provider you set up in AI Chat, which is sent only your question and the matching passages. Scanned PDFs can be read with OCR first.',
+    keywords: ['chat with pdf', 'ask pdf questions', 'ask your documents', 'pdf question answering', 'search pdf by meaning', 'semantic search documents', 'local rag', 'private document ai', 'offline pdf ai', 'summarize pdf'],
+    howTo: ['Download the search model once (about 24 MB) and drop your documents; they are indexed in the browser.', 'Choose how to answer: search only, an AI model on this device, or your own AI provider.', 'Ask a question. The answer lists its sources; open one to go to that page.'],
+    faq: [
+      onDeviceAi('documents'),
+      { q: 'Do my documents get uploaded?', a: 'No. Reading, indexing and searching all happen in your browser, and the index is kept only in this tab. With “AI on this device” nothing leaves your computer at all. With “Your AI provider”, only your question and the few matching passages are sent, to the address you set up in AI Chat, never the whole files.' },
+      { q: 'How good are the answers?', a: 'The on-device models are small: good at finding and restating facts that are in your documents, weaker at long reasoning. The sources are always shown, so check them. For harder questions, use your own AI provider, or Search only to read the passages yourself.' },
+      { q: 'What can it read?', a: 'PDFs with text, plain text and Markdown files. Scanned PDF pages can be read with OCR first, right in the tool. Search works best in English.' },
+    ],
+  },
+  {
     slug: 'ai-chat',
     name: 'AI Chat',
     icon: 'chat',

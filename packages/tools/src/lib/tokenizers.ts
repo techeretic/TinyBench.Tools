@@ -1,0 +1,175 @@
+// Tokenizers for Ask Your Documents (TOOL-112), read from a model's tokenizer.json.
+// - WordPiece (BERT-style, uncased) for the sentence-embedding model.
+// - Byte-level BPE (GPT-2 style, with a split regex and special tokens) for the language model.
+// No browser APIs: unit-tested in Node against the reference tokenizer's output.
+
+interface TokenizerJson {
+  model: { type: string; vocab: Record<string, number>; merges?: (string | [string, string])[]; unk_token?: string; continuing_subword_prefix?: string; max_input_chars_per_word?: number };
+  added_tokens?: { id: number; content: string; special: boolean }[];
+  pre_tokenizer?: { pretokenizers?: { type: string; pattern?: { Regex?: string } }[] };
+}
+
+// ---- WordPiece ------------------------------------------------------------------------------
+
+const isPunct = (cp: number) =>
+  (cp >= 33 && cp <= 47) || (cp >= 58 && cp <= 64) || (cp >= 91 && cp <= 96) || (cp >= 123 && cp <= 126) || /\p{P}/u.test(String.fromCodePoint(cp));
+const isCjk = (cp: number) =>
+  (cp >= 0x4e00 && cp <= 0x9fff) || (cp >= 0x3400 && cp <= 0x4dbf) || (cp >= 0x20000 && cp <= 0x2a6df) || (cp >= 0x2a700 && cp <= 0x2b73f) ||
+  (cp >= 0x2b740 && cp <= 0x2b81f) || (cp >= 0x2b820 && cp <= 0x2ceaf) || (cp >= 0xf900 && cp <= 0xfaff) || (cp >= 0x2f800 && cp <= 0x2fa1f);
+
+export class WordPiece {
+  private vocab: Map<string, number>;
+  readonly cls: number; readonly sep: number; readonly pad: number; readonly unk: number;
+  private prefix: string; private maxChars: number;
+
+  constructor(json: TokenizerJson) {
+    this.vocab = new Map(Object.entries(json.model.vocab));
+    this.prefix = json.model.continuing_subword_prefix ?? '##';
+    this.maxChars = json.model.max_input_chars_per_word ?? 100;
+    const id = (t: string) => { const v = this.vocab.get(t); if (v === undefined) throw new Error(`Tokenizer has no ${t}`); return v; };
+    this.cls = id('[CLS]'); this.sep = id('[SEP]'); this.pad = id('[PAD]'); this.unk = id(json.model.unk_token ?? '[UNK]');
+  }
+
+  /** BERT normalization: drop control characters, space out CJK, lowercase, strip accents. */
+  private words(text: string): string[] {
+    let clean = '';
+    for (const ch of text) {
+      const cp = ch.codePointAt(0)!;
+      if (cp === 0 || cp === 0xfffd || (/\p{C}/u.test(ch) && !/[\t\n\r]/.test(ch))) continue;
+      clean += /\s/u.test(ch) ? ' ' : isCjk(cp) ? ` ${ch} ` : ch;
+    }
+    clean = clean.toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
+    const out: string[] = [];
+    for (const w of clean.split(' ')) {
+      if (!w) continue;
+      let cur = '';
+      for (const ch of w) {
+        if (isPunct(ch.codePointAt(0)!)) { if (cur) out.push(cur); out.push(ch); cur = ''; } else cur += ch;
+      }
+      if (cur) out.push(cur);
+    }
+    return out;
+  }
+
+  /** Token ids for `text`, wrapped in [CLS] … [SEP], at most `max` long. */
+  encode(text: string, max = 256): number[] {
+    const ids = [this.cls];
+    for (const w of this.words(text)) {
+      if ([...w].length > this.maxChars) { ids.push(this.unk); continue; }
+      const pieces: number[] = [];
+      let start = 0, bad = false;
+      while (start < w.length) {
+        let end = w.length, found = -1;
+        while (start < end) {
+          const sub = (start > 0 ? this.prefix : '') + w.slice(start, end);
+          const v = this.vocab.get(sub);
+          if (v !== undefined) { found = v; break; }
+          end--;
+        }
+        if (found < 0) { bad = true; break; }
+        pieces.push(found);
+        start = end;
+      }
+      ids.push(...(bad ? [this.unk] : pieces));
+      if (ids.length >= max - 1) break;
+    }
+    return [...ids.slice(0, max - 1), this.sep];
+  }
+}
+
+// ---- Byte-level BPE -------------------------------------------------------------------------
+
+/** GPT-2's map from bytes to printable characters, and back. */
+function byteMaps() {
+  const bs: number[] = [];
+  for (let i = 33; i <= 126; i++) bs.push(i);
+  for (let i = 161; i <= 172; i++) bs.push(i);
+  for (let i = 174; i <= 255; i++) bs.push(i);
+  const cs = [...bs];
+  let n = 0;
+  for (let b = 0; b < 256; b++) if (!bs.includes(b)) { bs.push(b); cs.push(256 + n++); }
+  const enc: string[] = new Array(256), dec = new Map<string, number>();
+  bs.forEach((b, i) => { enc[b] = String.fromCharCode(cs[i]); dec.set(String.fromCharCode(cs[i]), b); });
+  return { enc, dec };
+}
+
+export class Bpe {
+  private vocab: Map<string, number>;
+  private byId: string[] = [];
+  private ranks = new Map<string, number>();
+  private split: RegExp;
+  private special: Map<string, number>;
+  private specialRe: RegExp;
+  private bytes = byteMaps();
+  private cache = new Map<string, number[]>();
+
+  constructor(json: TokenizerJson) {
+    this.vocab = new Map(Object.entries(json.model.vocab));
+    for (const [k, v] of this.vocab) this.byId[v] = k;
+    (json.model.merges ?? []).forEach((m, i) => this.ranks.set(Array.isArray(m) ? m.join(' ') : m, i));
+    this.special = new Map((json.added_tokens ?? []).map((t) => [t.content, t.id]));
+    for (const [k, v] of this.special) this.byId[v] = k;
+    const pattern = json.pre_tokenizer?.pretokenizers?.find((p) => p.type === 'Split')?.pattern?.Regex;
+    if (!pattern) throw new Error('Tokenizer has no split pattern.');
+    // The pattern uses a scoped flag group, (?i:…), which JavaScript writes differently.
+    this.split = new RegExp(pattern.replace("(?i:'s|'t|'re|'ve|'m|'ll|'d)", "(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])"), 'gu');
+    const esc = [...this.special.keys()].sort((a, b) => b.length - a.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    this.specialRe = new RegExp(`(${esc.join('|')})`);
+  }
+
+  id(token: string): number {
+    const v = this.special.get(token) ?? this.vocab.get(token);
+    if (v === undefined) throw new Error(`Tokenizer has no ${token}`);
+    return v;
+  }
+
+  private bpe(word: string): number[] {
+    const hit = this.cache.get(word);
+    if (hit) return hit;
+    let parts = [...word];
+    for (;;) {
+      let best = -1, rank = Infinity;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const r = this.ranks.get(parts[i] + ' ' + parts[i + 1]);
+        if (r !== undefined && r < rank) { rank = r; best = i; }
+      }
+      if (best < 0) break;
+      const a = parts[best], b = parts[best + 1];
+      const next: string[] = [];
+      for (let i = 0; i < parts.length; i++) {
+        if (i < parts.length - 1 && parts[i] === a && parts[i + 1] === b) { next.push(a + b); i++; } else next.push(parts[i]);
+      }
+      parts = next;
+    }
+    const ids = parts.map((p) => this.vocab.get(p) ?? 0);
+    if (this.cache.size < 50_000) this.cache.set(word, ids);
+    return ids;
+  }
+
+  /** Token ids. Special tokens written in the text (like <|im_start|>) become their ids. */
+  encode(text: string): number[] {
+    const ids: number[] = [];
+    const utf8 = new TextEncoder();
+    for (const part of text.normalize('NFC').split(this.specialRe)) {
+      if (!part) continue;
+      const sp = this.special.get(part);
+      if (sp !== undefined) { ids.push(sp); continue; }
+      for (const m of part.matchAll(this.split)) {
+        const mapped = Array.from(utf8.encode(m[0]), (b) => this.bytes.enc[b]).join('');
+        ids.push(...this.bpe(mapped));
+      }
+    }
+    return ids;
+  }
+
+  /** Text for ids; special tokens are left out. Incomplete UTF-8 at the end is held back. */
+  decode(ids: number[]): string {
+    const bytes: number[] = [];
+    for (const id of ids) {
+      const t = this.byId[id];
+      if (t === undefined || this.special.has(t)) continue;
+      for (const ch of t) bytes.push(this.bytes.dec.get(ch) ?? 32);
+    }
+    return new TextDecoder().decode(new Uint8Array(bytes));
+  }
+}

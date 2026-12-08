@@ -63,7 +63,8 @@ export function checkModel(m: ModelSpec, d: DeviceInfo): Check {
   if (d.memoryGB !== undefined && d.memoryGB * 1024 < m.memoryMB) {
     return { ok: false, reason: `This model needs about ${fmtGB(m.memoryMB)} of memory to run, and this device reports ${d.memoryGB} GB.` };
   }
-  const biggest = Math.max(...m.files.map((f) => f.bytes)) / 2 ** 20;
+  // The largest GPU buffer the model needs: its biggest weight if known, else its biggest file.
+  const biggest = m.tensorMB ?? Math.max(...m.files.map((f) => f.bytes)) / 2 ** 20;
   const gpuFits = d.webgpu && (d.gpuBufferMB === undefined || d.gpuBufferMB >= biggest) && (!m.f16 || d.gpuF16 !== false);
   if (m.webgpu === 'required' && !gpuFits) {
     return { ok: false, reason: m.f16 && d.gpuF16 === false

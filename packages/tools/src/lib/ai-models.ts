@@ -41,6 +41,8 @@ export interface ModelSpec {
   webgpu: 'required' | 'preferred' | 'cpu';
   /** Half-precision weights: on WebGPU the graphics chip must offer 16-bit floats ('shader-f16'). */
   f16?: boolean;
+  /** Largest single weight in MB, for models in one big file (the GPU loads weights one by one). */
+  tensorMB?: number;
   license: string;
 }
 

@@ -590,3 +590,10 @@ textarea.sf-json { min-height: 5rem; }
 .fb-box.manual { border-color: var(--color-ok); }
 .fb-box.draft { pointer-events: none; border-style: dashed; }
 .fb-box:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+/* Ask Your Documents (TOOL-112): document list and sources. */
+.ask-docs { margin: 0; padding-left: var(--space-5); }
+.ask-h { margin: 0; font-size: var(--text-base); }
+.ask-sources { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-3); }
+.ask-snippet { margin: var(--space-1) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.5; }
+.ask-snippet mark { background: var(--color-mark); color: var(--color-text); border-radius: 2px; }

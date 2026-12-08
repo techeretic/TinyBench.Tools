@@ -146,6 +146,62 @@ models.push(
   },
 );
 
+// Ask Your Documents (TOOL-112). Search: a sentence-embedding model (Apache-2.0, 23 MB, 8-bit),
+// served by the site. Answers: two chat models from the model hub (Apache-2.0, 4-bit weights
+// with 16-bit math); the small one can fall back to the processor, slowly.
+models.push(
+  {
+    id: 'embed-minilm-v1',
+    name: 'document search model',
+    source: 'site',
+    repo: 'Xenova/all-MiniLM-L6-v2',
+    revision: '751bff37182d3f1213fa05d7196b954e230abad9',
+    files: [
+      { path: 'onnx/model_quantized.onnx', bytes: 22972370, sha256: 'afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1' },
+      { path: 'tokenizer.json', bytes: 711661, sha256: 'da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0' },
+    ],
+    memoryMB: 400,
+    webgpu: 'cpu',
+    license: 'Apache-2.0',
+  },
+  {
+    id: 'ask-small-v1',
+    name: 'small answer model',
+    source: 'hub',
+    repo: 'onnx-community/Qwen2.5-0.5B-Instruct',
+    revision: '22942cb7d7ba4cc81bb4673549ca4d4614469b5e',
+    files: [
+      { path: 'onnx/model_q4f16.onnx', bytes: 483003582, sha256: 'b11c1dd99efd57e6c6e5bc4443a019931a5fbd5dd500d48644d8225f5ce0b2cb' },
+      { path: 'tokenizer.json', bytes: 7031673, sha256: 'a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf' },
+      { path: 'config.json', bytes: 678, sha256: '777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5' },
+      { path: 'generation_config.json', bytes: 242, sha256: 'f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3' },
+    ],
+    memoryMB: 1500,
+    tensorMB: 280,
+    webgpu: 'preferred',
+    f16: true,
+    license: 'Apache-2.0',
+  },
+  {
+    id: 'ask-better-v1',
+    name: 'better answer model',
+    source: 'hub',
+    repo: 'onnx-community/Qwen2.5-1.5B-Instruct',
+    revision: 'd54957e3af1be04546436e874a60fe386041b244',
+    files: [
+      { path: 'onnx/model_q4f16.onnx', bytes: 1221878940, sha256: '19dec9f63488016185ba997d5e4492b5ac5b4f7ef1abb45243a91de958838dcd' },
+      { path: 'tokenizer.json', bytes: 7031673, sha256: 'a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf' },
+      { path: 'config.json', bytes: 809, sha256: '215eb99c4955b0c42ea9f6e0980d922c228950c5dbc09bde6dc451fbba4d21f3' },
+      { path: 'generation_config.json', bytes: 242, sha256: 'f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3' },
+    ],
+    memoryMB: 3000,
+    tensorMB: 450,
+    webgpu: 'required',
+    f16: true,
+    license: 'Apache-2.0',
+  },
+);
+
 // Image to Text and Make PDF Searchable (TOOL-109): text recognition data for the OCR engine,
 // one small file per language (the engine's "fast" models, Apache-2.0, 1-4 MB each), all served
 // by the site. [code, bytes, sha256]; ids are ocr-<code>-v1. Plain names are set in ocr.ts.
