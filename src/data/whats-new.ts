@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T11:19:24Z',
+    title: 'Screenshot Beautifier',
+    tool: 'screenshot-beautifier',
+    text: 'Paste a screenshot to put it on a background with padding, a shadow and a window frame, then copy it back.',
+  },
+  {
     date: '2026-12-08T11:06:42Z',
     title: 'Photo Editor',
     tool: 'photo-editor',

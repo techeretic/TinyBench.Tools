@@ -326,5 +326,9 @@
  "photo-editor": {
   "phone": 117,
   "wide": 1070
+ },
+ "screenshot-beautifier": {
+  "phone": 163,
+  "wide": 1091
  }
 }

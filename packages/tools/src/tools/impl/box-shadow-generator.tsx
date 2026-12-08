@@ -1,22 +1,8 @@
 import { useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Button, Checkbox, Grid2, Panel, Row, Stack } from '../../components/ds';
+import { SHADOWS as PRESETS, layerCss, type ShadowLayer as Layer } from '../../lib/design-presets';
 
-interface Layer { x: number; y: number; blur: number; spread: number; color: string; alpha: number; inset: boolean }
-const L = (x: number, y: number, blur: number, spread: number, alpha: number, color = '#000000', inset = false): Layer => ({ x, y, blur, spread, color, alpha, inset });
-
-const PRESETS: [string, Layer[]][] = [
-  ['Subtle', [L(0, 1, 2, 0, 0.06), L(0, 1, 3, 0, 0.1)]],
-  ['Card', [L(0, 1, 3, 0, 0.08), L(0, 4, 12, -2, 0.1)]],
-  ['Soft lift', [L(0, 2, 4, 0, 0.04), L(0, 8, 16, -4, 0.08), L(0, 24, 48, -12, 0.14)]],
-  ['Floating', [L(0, 30, 60, -12, 0.25), L(0, 18, 36, -18, 0.3)]],
-  ['Sharp', [L(6, 6, 0, 0, 1, '#16161d')]],
-  ['Inset', [L(0, 2, 6, 0, 0.12, '#000000', true)]],
-  ['Glow', [L(0, 0, 0, 3, 0.35, '#4f46e5'), L(0, 0, 24, 4, 0.35, '#4f46e5')]],
-];
-
-const rgba = (hex: string, a: number) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ')} / ${+a.toFixed(2)})`;
-const layerCss = (l: Layer) => `${l.inset ? 'inset ' : ''}${l.x}px ${l.y}px ${l.blur}px ${l.spread}px ${rgba(l.color, l.alpha)}`;
 
 export default function BoxShadowGenerator() {
   const [layers, setLayers] = useState<Layer[]>(PRESETS[2][1]);

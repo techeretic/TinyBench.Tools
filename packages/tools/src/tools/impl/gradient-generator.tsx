@@ -1,17 +1,10 @@
 import { useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
 import { Button, Fixed, Grid2, Panel, Row, Stack } from '../../components/ds';
+import { GRADIENTS as PRESETS, type GradientKind as Kind } from '../../lib/design-presets';
 
-type Kind = 'linear' | 'radial' | 'conic';
 interface Stop { id: number; color: string; pos: number }
 
-const PRESETS: { name: string; kind: Kind; angle: number; stops: [string, number][] }[] = [
-  { name: 'Dusk', kind: 'linear', angle: 135, stops: [['#4f46e5', 0], ['#db2777', 100]] },
-  { name: 'Lagoon', kind: 'linear', angle: 160, stops: [['#0ea5e9', 0], ['#14b8a6', 55], ['#a3e635', 100]] },
-  { name: 'Ember', kind: 'radial', angle: 0, stops: [['#fde68a', 0], ['#f97316', 45], ['#7c2d12', 100]] },
-  { name: 'Prism', kind: 'conic', angle: 0, stops: [['#ef4444', 0], ['#f59e0b', 25], ['#10b981', 50], ['#6366f1', 75], ['#ef4444', 100]] },
-  { name: 'Mist', kind: 'linear', angle: 180, stops: [['#f8fafc', 0], ['#cbd5e1', 100]] },
-];
 
 let nextId = 10;
 

@@ -710,6 +710,22 @@ export const tools = [
     ],
   },
   {
+    slug: 'screenshot-beautifier',
+    name: 'Screenshot Beautifier',
+    icon: 'screenshot',
+    category: 'images',
+    summary: 'Paste a screenshot, add a background, padding, shadow and window frame, then copy or download it.',
+    description: 'Make screenshots ready to share. Paste one with ⌘V or Ctrl+V and it is placed on a gradient with padding, rounded corners and a soft shadow; copy the result straight back to the clipboard. Change the background to a color or your own image, add a light or dark window frame, pick a size for social posts or slides, blur or pixelate anything private, draw arrows, boxes and text, and add a watermark. Saves a sharp PNG at 1×, 2× or 3×. Everything happens in your browser.',
+    keywords: ['screenshot beautifier', 'beautify screenshot', 'screenshot background', 'screenshot frame', 'screenshot mockup', 'add padding to screenshot', 'screenshot shadow', 'pretty screenshot', 'code screenshot background', 'blur screenshot', 'annotate screenshot', 'screenshot for twitter'],
+    howTo: ['Paste a screenshot (⌘V or Ctrl+V) or drop an image. It is styled right away.', 'Adjust the background, padding, corners, shadow, frame and size; drag on it to blur, pixelate, box, point or label.', 'Copy the image to paste it anywhere, or download the PNG.'],
+    faq: [
+      { q: 'Is my screenshot uploaded?', a: 'No. It is styled in your browser, and copying uses your own clipboard. Nothing is sent anywhere.' },
+      { q: 'Will the text in my screenshot stay sharp?', a: 'Yes. Screenshots from high-density screens (most laptops and phones) are taken at 2×; saved at 2×, every pixel is kept exactly. Pick “Standard screen” for screenshots taken on a 1× display.' },
+      { q: 'Is blurred text safe?', a: 'Blur and pixelate change the pixels of the saved image, and the original pixels are not kept in it. For anything very sensitive, use Pixelate over a generous area, or a solid box.' },
+      { q: 'What sizes can I make?', a: 'Fit (just the padding you choose), square, 4:5 portrait, 16:9 for slides and video, 9:16 for stories, 4:3, and a wide link-card shape. The screenshot is centred and the background fills the rest.' },
+    ],
+  },
+  {
     slug: 'image-cropper',
     name: 'Crop & Rotate Image',
     icon: 'crop',
