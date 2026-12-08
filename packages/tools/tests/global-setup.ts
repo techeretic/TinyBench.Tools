@@ -2,7 +2,7 @@
 // Images are drawn on a canvas in headless Chromium; PDFs are made with pdf-lib.
 import { chromium } from '@playwright/test';
 import { PDFDocument, StandardFonts, degrees } from 'pdf-lib';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { FIXTURES } from './helpers';
 
@@ -126,6 +126,8 @@ export default async function globalSetup() {
   put('noise.png', img.noise);
   put('blocks.png', img.blocks);
   put('gps.jpg', withExif(img.landscape));
+  // A public-domain group photo (tests/assets/README.md) with GPS added, for Blur Faces.
+  put('group-gps.jpg', withExif(readFileSync(new URL('./assets/group-photo.jpg', import.meta.url))));
 
   put('alpha.pdf', await textPdf(5, [595, 842], 'Alpha'));
   put('beta.pdf', await textPdf(3, [612, 792], 'Beta'));

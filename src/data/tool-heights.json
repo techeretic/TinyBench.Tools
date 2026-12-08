@@ -314,5 +314,9 @@
  "image-upscaler": {
   "phone": 394,
   "wide": 1091
+ },
+ "blur-faces": {
+  "phone": 330,
+  "wide": 1114
  }
 }

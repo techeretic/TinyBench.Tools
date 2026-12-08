@@ -580,3 +580,13 @@ textarea.sf-json { min-height: 5rem; }
 .up-actual .up-layers { width: max-content; }
 .up-actual .up-img { width: auto; max-width: none; max-height: none; }
 .up-actual .up-before { width: 100%; height: 100%; }
+
+/* Blur Faces & Plates (TOOL-111): the photo with selectable boxes over it; drag to add one. */
+.fb-stage { position: relative; display: grid; border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface-sunken); }
+.fb-canvas { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.fb-layer { grid-area: 1 / 1; position: relative; cursor: crosshair; touch-action: none; }
+.fb-box { position: absolute; padding: 0; border: 2px solid var(--color-accent); border-radius: var(--radius-sm); background: transparent; cursor: pointer; box-shadow: 0 0 0 1px var(--color-paper); }
+.fb-box.off { border-style: dashed; border-color: var(--color-paper); box-shadow: 0 0 0 1px var(--color-text); }
+.fb-box.manual { border-color: var(--color-ok); }
+.fb-box.draft { pointer-events: none; border-style: dashed; }
+.fb-box:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }

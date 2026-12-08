@@ -619,6 +619,22 @@ export const tools = [
     ],
   },
   {
+    slug: 'blur-faces',
+    name: 'Blur Faces & Plates',
+    icon: 'faceBlur',
+    category: 'images',
+    summary: 'Find and blur faces and license plates in photos before you share them, on your device.',
+    description: 'Blur, pixelate or cover faces and license plates in photos before you post or send them. A small AI model finds the faces (and, if you like, plates) in your browser, so the photos are never uploaded. Leave any face uncovered with one click, drag boxes over anything else, and save. Saved photos also have their location and camera details removed. Works on several photos at once.',
+    keywords: ['blur faces', 'blur face in photo', 'anonymize photo', 'blur license plate', 'pixelate face', 'hide faces', 'face blur online', 'privacy photo', 'censor faces', 'remove gps from photo'],
+    howTo: ['Download the face model once (about 0.2 MB); tick “Also find license plates” for the plate model.', 'Drop photos and press Find faces; each face gets a box and is covered.', 'Select a box to leave that face uncovered, drag to cover more, then download.'],
+    faq: [
+      onDeviceAi('photos'),
+      { q: 'Does it find every face?', a: 'It finds clear faces of most sizes, including small faces in group photos, which it looks for in overlapping parts of the photo. Faces that are turned away, tiny, or partly hidden can be missed, so check the result and drag a box over anything it missed.' },
+      { q: 'Can a blur be undone?', a: 'No. The covered area is shrunk to a few pixels and enlarged again, so the detail is gone from the saved file, not just hidden. For the most certainty, use Solid color.' },
+      { q: 'What about location data?', a: 'Saved photos are new image files with no metadata: GPS location, camera, date and other EXIF details are all left out.' },
+    ],
+  },
+  {
     slug: 'image-to-text',
     name: 'Image to Text (OCR)',
     icon: 'ocr',

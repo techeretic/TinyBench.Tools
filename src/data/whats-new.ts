@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T10:34:47Z',
+    title: 'Blur Faces & Plates',
+    text: 'Find and blur, pixelate or cover faces and license plates in photos before you share them, on your device; saved photos lose their location data too.',
+    tool: 'blur-faces',
+  },
+  {
     date: '2026-12-08T10:16:13Z',
     title: 'Image Upscaler',
     text: 'Enlarge photos and illustrations 2× or 4× with an AI model that adds real detail, on your device, then compare before and after at actual pixels.',

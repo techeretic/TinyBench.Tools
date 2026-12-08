@@ -118,6 +118,34 @@ models.push(
   },
 );
 
+// Blur Faces & Plates (TOOL-111): small detectors from the OpenCV model zoo, served by the site.
+// Faces: 640×640 anchor-free detector (MIT). Plates: 320×240 detector trained on Chinese plates
+// (Apache-2.0): it finds many other plates too, but less reliably, and the tool says so.
+models.push(
+  {
+    id: 'face-detect-v1',
+    name: 'face detection model',
+    source: 'site',
+    repo: 'opencv/face_detection_yunet',
+    revision: '3cc26e7f1014a5ee5d74a42acee58bafc9d0a310',
+    files: [{ path: 'face_detection_yunet_2023mar.onnx', bytes: 232589, sha256: '8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4' }],
+    memoryMB: 200,
+    webgpu: 'cpu',
+    license: 'MIT',
+  },
+  {
+    id: 'plate-detect-v1',
+    name: 'license plate detection model',
+    source: 'site',
+    repo: 'opencv/license_plate_detection_yunet',
+    revision: '962e8d8849878106cb84039dab61cf97bb683b31',
+    files: [{ path: 'license_plate_detection_lpd_yunet_2023mar.onnx', bytes: 4146213, sha256: '6d4978a7b6d25514d5e24811b82bfb511d166bdd8ca3b03aa63c1623d4d039c7' }],
+    memoryMB: 200,
+    webgpu: 'cpu',
+    license: 'Apache-2.0',
+  },
+);
+
 // Image to Text and Make PDF Searchable (TOOL-109): text recognition data for the OCR engine,
 // one small file per language (the engine's "fast" models, Apache-2.0, 1-4 MB each), all served
 // by the site. [code, bytes, sha256]; ids are ocr-<code>-v1. Plain names are set in ocr.ts.

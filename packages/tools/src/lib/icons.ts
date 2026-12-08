@@ -49,6 +49,7 @@ export const ICONS = {
   markdown: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M6.5 15V9l2.5 3 2.5-3v6M17 9v6M15 13l2 2 2-2"/>',
   resize: '<rect x="3.5" y="9.5" width="11" height="11" rx="1.5"/><path d="M13 4h7v7M20 4l-7 7"/>',
   crop: '<path d="M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13"/>',
+  faceBlur: '<circle cx="12" cy="10" r="5"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M9 8h.01M12 8h.01M15 8h.01M9 11h.01M12 11h.01M15 11h.01"/>',
   upscale: '<rect x="3" y="12" width="9" height="9" rx="1"/><path d="M14 3h7v7M21 3l-8 8M3 8V4a1 1 0 0 1 1-1h4"/>',
   ocr: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M12 9v7"/>',
   cutout: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="9.5" r="2.5"/><path d="M7.5 17c.8-2.3 2.5-3.5 4.5-3.5s3.7 1.2 4.5 3.5"/>',

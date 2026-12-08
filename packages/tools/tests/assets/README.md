@@ -1,0 +1,8 @@
+# Test assets
+
+- `group-photo.jpg`: "Astronaut Candidate Group Photo - ASCAN Class of 2025" (NASA/JSC, jsc2025e075905),
+  a work of the U.S. federal government in the public domain. Source:
+  https://commons.wikimedia.org/wiki/File:Astronaut_Candidate_Group_Photo_-_ASCAN_Class_of_2025_-_September_17,_2025_(jsc2025e075905_alt).jpg
+  Resized to 2400 px wide, metadata removed, and stored turned a quarter turn counter-clockwise:
+  the test fixture adds EXIF orientation 6, so it displays upright (and orientation is tested too).
+  Ten people, all faces visible: used by the Blur Faces tests.
