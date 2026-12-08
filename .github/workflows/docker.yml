@@ -87,3 +87,16 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
+      # The published image works as the README says: docker run -p 8080:80 ghcr.io/techeretic/tinybench
+      - if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')
+        name: Run the published image (amd64 and arm64)
+        run: |
+          docker rm -f tinybench
+          for arch in amd64 arm64; do
+            docker run -d --name tb-$arch --platform linux/$arch --pull always -p 8080:80 ${{ env.IMAGE }}
+            ok=""
+            for i in $(seq 1 30); do curl -fsS http://localhost:8080/tools/merge-pdf/ | grep -q 'Merge PDF' && ok=1 && break; sleep 1; done
+            [ -n "$ok" ] || { docker logs tb-$arch; exit 1; }
+            echo "$arch: $(docker image inspect ${{ env.IMAGE }} --format '{{.Architecture}}') serves the site"
+            docker rm -f tb-$arch
+          done
