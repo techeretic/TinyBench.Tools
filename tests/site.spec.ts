@@ -16,7 +16,7 @@ test.describe('every tool page', () => {
 });
 
 test.describe('site pages', () => {
-  for (const path of ['/', '/privacy/', '/settings/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
+  for (const path of ['/', '/privacy/', '/settings/', '/about/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
     test(`${path} desktop + 390px`, async ({ page, errors }) => {
       const res = await page.goto(path, { waitUntil: 'networkidle' });
       expect(res!.status()).toBe(path === '/nope/' ? 404 : 200);
@@ -221,4 +221,16 @@ test('links to the games on prathamesh.tools (TOOL-157)', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.tb-games a[href="https://prathamesh.tools/category/games/"]')).toBeVisible();
   await expect(page.locator('footer a[href="https://prathamesh.tools/category/games/"]')).toHaveCount(1);
+});
+
+test('About page is linked from the header and footer (TOOL-146)', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('header').getByRole('link', { name: 'About' }).click();
+  await expect(page.locator('h1')).toHaveText('About TinyBench');
+  await expect(page.locator('footer a[href="/about/"]')).toHaveCount(1);
+});
+
+test('About page counts come from the registry (TOOL-146)', async ({ page }) => {
+  await page.goto('/about/');
+  await expect(page.locator('main')).toContainText(`grew to ${tools.length} tools`);
 });

@@ -1,0 +1,29 @@
+---
+// About (TOOL-146): who built TinyBench, why, and how. Wording approved by the user 2026-12-08.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { tools } from '@pshetye/tools/registry';
+import { GAMES_COUNT } from '../lib/games';
+---
+<Base title="About · TinyBench.Tools" description="Why TinyBench exists: small tools that run on your device, so nothing is uploaded. Built by one engineer with AI coding agents.">
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">About TinyBench</h1>
+    <p class="tb-lead">TinyBench is a set of small tools that run in your browser. One person built it, with help from AI coding agents.</p>
+
+    <h2 class="tb-display sm">Why</h2>
+    <p>Most "free online" tools ask you to upload your file to someone's server. For a bank statement, a contract or a photo of your passport, that's a lot of trust for a quick job. TinyBench does the work on your own device instead. Nothing is uploaded, there's no account, and once a page has loaded it keeps working with no connection.</p>
+
+    <h2 class="tb-display sm">What's different</h2>
+    <ul>
+      <li><b>Nothing leaves your device.</b> Each tool page shows a running count of what it sends: 0 bytes. Turn off Wi-Fi to check.</li>
+      <li><b>One place.</b> PDFs, images, audio and video, text, developer and security tools.</li>
+      <li><b>Install it.</b> Keep it on your phone or laptop like an app. It works on a plane.</li>
+    </ul>
+
+    <h2 class="tb-display sm">How it's built</h2>
+    <p>TinyBench started as a handful of tools on Prathamesh Shetye's personal site. He builds it with Claude Code, an AI coding agent, one ticket at a time: he decides what to build and in what order, and checks the result; the agent writes the code and the tests, runs them, and ships. It grew to {tools.length} tools and {GAMES_COUNT} games. Then the tools moved into their own library, and this site got its own home, a new design and offline support. He writes about the build on <a href="https://prathamesh.dev" rel="me">prathamesh.dev</a>.</p>
+  </main>
+  <Footer />
+</Base>
