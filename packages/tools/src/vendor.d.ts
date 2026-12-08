@@ -16,3 +16,18 @@ declare module 'gifenc' {
   export function quantize(rgba: Uint8Array | Uint8ClampedArray, maxColors: number, opts?: { format?: 'rgb565' | 'rgb444' | 'rgba4444'; oneBitAlpha?: boolean | number; clearAlpha?: boolean }): Palette;
   export function applyPalette(rgba: Uint8Array | Uint8ClampedArray, palette: Palette, format?: 'rgb565' | 'rgb444' | 'rgba4444'): Uint8Array;
 }
+
+// The OCR engine (TOOL-109) ships types, but its package "exports" map doesn't point to them.
+declare module 'tesseract-wasm' {
+  export interface IntRect { left: number; top: number; right: number; bottom: number }
+  export interface TextItem { rect: IntRect; flags: number; confidence: number; text: string }
+  export class OCRClient {
+    constructor(init?: { workerURL?: string; wasmBinary?: Uint8Array | ArrayBuffer; createWorker?: (url: string) => Worker });
+    destroy(): Promise<void>;
+    loadModel(model: string | ArrayBuffer): Promise<void>;
+    loadImage(image: ImageBitmap | ImageData): Promise<void>;
+    clearImage(): Promise<void>;
+    getTextBoxes(unit: 'line' | 'word', onProgress?: (progress: number) => void): Promise<TextItem[]>;
+    getText(onProgress?: (progress: number) => void): Promise<string>;
+  }
+}

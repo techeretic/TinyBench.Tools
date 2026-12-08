@@ -1,17 +1,25 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import Icon from '../../components/Icon';
 import { CopyButton, downloadBlob, Dropzone, formatBytes } from '../../components/ui';
 import { baseName, loadPdfLib, openPdf } from '../../lib/pdf';
 import { Button, Checkbox, Row, Stack } from '../../components/ds';
 
+// OCR for scanned pages (TOOL-109), loaded only when a PDF has pages without text.
+const OcrFallback = lazy(() => import('../../components/OcrFallback'));
+
 interface TextItem { str: string; hasEOL?: boolean; transform: number[] }
 
-/** Join pdf.js text items into lines, inserting breaks when the baseline moves. */
+/**
+ * Join pdf.js text items into lines, inserting breaks when the baseline moves. The baseline's
+ * position is measured across the text's own direction, so text running up or down a turned
+ * page (such as a searchable scan on a page with /Rotate 90) still reads as lines.
+ */
 function itemsToText(items: TextItem[]) {
   let out = '';
   let lastY: number | null = null;
   for (const it of items) {
-    const y = it.transform[5];
+    const [a, b, , , e, f] = it.transform;
+    const y = (a * f - b * e) / (Math.hypot(a, b) || 1);
     if (lastY !== null && Math.abs(y - lastY) > 2 && !out.endsWith('\n')) out += '\n';
     out += it.str;
     if (it.hasEOL) out += '\n';
@@ -22,6 +30,7 @@ function itemsToText(items: TextItem[]) {
 
 export default function PdfToText() {
   const [file, setFile] = useState<File | null>(null);
+  const [data, setData] = useState<ArrayBuffer | null>(null);
   const [pages, setPages] = useState<string[]>([]);
   const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
@@ -31,7 +40,7 @@ export default function PdfToText() {
   const load = async (files: File[]) => {
     const f = files.find((x) => x.type === 'application/pdf' || /\.pdf$/i.test(x.name));
     if (!f) return;
-    setError(''); setPages([]); setFile(f);
+    setError(''); setPages([]); setFile(f); setData(null);
     try {
       const data = await f.arrayBuffer();
       await loadPdfLib(data);
@@ -46,6 +55,7 @@ export default function PdfToText() {
       }
       await doc.close();
       setPages(out);
+      setData(data);
     } catch (e) { setError((e as Error).message); setFile(null); }
     setProgress('');
   };
@@ -53,6 +63,7 @@ export default function PdfToText() {
   const text = useMemo(() => pages.map((p, i) => (markers ? `--- Page ${i + 1} ---\n${p}` : p)).join('\n\n'), [pages, markers]);
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   const empty = pages.length > 0 && pages.every((p) => !p.trim());
+  const scanned = pages.map((p, i) => (p.trim() ? 0 : i + 1)).filter(Boolean);
   const hits = useMemo(() => {
     if (!query.trim()) return [];
     const q = query.toLowerCase();
@@ -66,7 +77,11 @@ export default function PdfToText() {
       </Dropzone>
       {progress && <p className="muted">{progress}</p>}
       {error && <p className="error">{error}</p>}
-      {empty && <p className="error">No text found. This looks like a scanned PDF (pages are images), which needs OCR to read.</p>}
+      {scanned.length > 0 && data && (
+        <Suspense fallback={<p className="muted">Loading OCR…</p>}>
+          <OcrFallback data={data} pages={scanned} onText={(n, t) => setPages((cur) => cur.map((p, i) => (i === n - 1 ? t || ' ' : p)))} />
+        </Suspense>
+      )}
       {pages.length > 0 && !empty && (
         <>
           <Row align="center">

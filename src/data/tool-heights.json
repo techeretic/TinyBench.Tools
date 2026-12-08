@@ -302,5 +302,13 @@
  "video-to-gif": {
   "phone": 117,
   "wide": 771
+ },
+ "image-to-text": {
+  "phone": 384,
+  "wide": 1091
+ },
+ "searchable-pdf": {
+  "phone": 384,
+  "wide": 1045
  }
 }

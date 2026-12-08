@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+env:
+  TOOLS_MODELS_CACHE: /home/runner/.cache/tools-models
+
 jobs:
   browsers:
     runs-on: ubuntu-latest
@@ -26,6 +29,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Model files that tools-assets copies into the site (TOOL-109: ~150 MB), kept between runs.
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/tools-models
+          key: tools-models-${{ hashFiles('packages/tools/src/lib/ai-catalog.js') }}
+          restore-keys: tools-models-
       # Chromium makes the test files and the social cards; the project's own browser runs the tests.
       - run: npx playwright install --with-deps chromium ${{ matrix.project == 'iphone' && 'webkit' || matrix.project == 'android' && 'chromium' || matrix.project }}
       - run: npm run build

@@ -6,6 +6,7 @@
 //   <publicDir>/qpdf-worker.js  runs qpdf off the main thread
 //   <publicDir>/vendor/fonts/   Noto Sans chunks for non-Latin text in PDF tools
 //   <publicDir>/vendor/ort/     ONNX Runtime Web (module, glue and WebAssembly engine) for on-device AI tools
+//   <publicDir>/vendor/tesseract/ the OCR engine (worker + WebAssembly), for Image to Text and Make PDF Searchable
 //   <publicDir>/models/<id>/    the small AI models the site serves itself (decision TOOL-139),
 //                               fetched once at their pinned revision, SHA-256 checked, cached
 // Usage: tools-assets [publicDir]   (default: ./public). Serve them under configureTools({ assetBase }).
@@ -39,6 +40,11 @@ await mkdir(ort, { recursive: true });
 // Loaded at run time from here, never bundled: one copy of the 28 MB engine, served by the site.
 const ortDist = dirname(require.resolve('onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm'));
 for (const f of ['ort.webgpu.min.mjs', 'ort-wasm-simd-threaded.asyncify.mjs', 'ort-wasm-simd-threaded.asyncify.wasm']) await cp(resolve(ortDist, f), resolve(ort, f));
+
+// OCR engine (TOOL-109): its worker loads the WebAssembly build next to itself.
+const tess = resolve(vendor, 'tesseract');
+await mkdir(tess, { recursive: true });
+for (const f of ['tesseract-worker.js', 'tesseract-core.wasm', 'tesseract-core-fallback.wasm']) await cp(resolve(dirname(require.resolve('tesseract-wasm')), f), resolve(tess, f));
 
 const { models } = await import('../src/lib/ai-catalog.js');
 const cache = resolve(process.env.TOOLS_MODELS_CACHE ?? 'node_modules/.cache/tools-models');

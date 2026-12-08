@@ -23,7 +23,19 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
-    date: '2026-12-08T09:25:33Z',
+    date: '2026-12-08T09:59:37Z',
+    title: 'Make PDF Searchable',
+    text: 'Adds an invisible text layer to scanned PDFs with OCR on your device, so you can search, select and copy their text. PDF to Text now offers OCR for scanned pages too.',
+    tool: 'searchable-pdf',
+  },
+  {
+    date: '2026-12-08T09:59:37Z',
+    title: 'Image to Text (OCR)',
+    text: 'Copy the text out of screenshots, photos and scans, on your device, in dozens of languages, with lines and simple tables kept.',
+    tool: 'image-to-text',
+  },
+  {
+    date: '2026-12-08T09:27:04Z',
     title: 'Transcribe Audio & Video',
     text: 'Speech to text and subtitles with an AI model that runs on your device: drop a file or record, then save text, Markdown, SRT or VTT.',
     tool: 'transcribe-audio',

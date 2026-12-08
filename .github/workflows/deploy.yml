@@ -17,6 +17,9 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  TOOLS_MODELS_CACHE: /home/runner/.cache/tools-models
+
 jobs:
   # The tools library (packages/tools): its checks and its own browser tests.
   tools:
@@ -28,6 +31,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Model files that tools-assets copies into the site (TOOL-109: ~150 MB), kept between runs.
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/tools-models
+          key: tools-models-${{ hashFiles('packages/tools/src/lib/ai-catalog.js') }}
+          restore-keys: tools-models-
       - run: npm run typecheck:tools
       - run: npm run check:ds
       - run: npx playwright install --with-deps --only-shell chromium
@@ -55,6 +64,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Model files that tools-assets copies into the site (TOOL-109: ~150 MB), kept between runs.
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/tools-models
+          key: tools-models-${{ hashFiles('packages/tools/src/lib/ai-catalog.js') }}
+          restore-keys: tools-models-
       - run: npx astro check
       # Chromium renders the social cards during the build and runs the tests after it.
       - run: npx playwright install --with-deps --only-shell chromium

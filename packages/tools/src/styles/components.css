@@ -567,3 +567,6 @@ textarea.sf-json { min-height: 5rem; }
 .tr-line:hover { background: var(--color-surface-sunken); }
 .tr-line.active { background: var(--cat-soft); }
 .tr-time { flex: none; min-width: 3.5em; font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-text-muted); padding-top: 2px; }
+
+/* Image to Text (TOOL-109): the recognized text. */
+.ocr-text { width: 100%; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.5; resize: vertical; }

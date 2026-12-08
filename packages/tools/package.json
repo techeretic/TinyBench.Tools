@@ -86,6 +86,7 @@
     "regenerator-runtime": "^0.14.1",
     "sql-formatter": "^15.10.0",
     "svgo": "^4.1.0",
+    "tesseract-wasm": "0.11.0",
     "wawoff2": "^2.0.1",
     "yaml": "^2.9.1"
   },
