@@ -131,6 +131,76 @@ export const models = [
     webgpu: 'cpu',
     license: 'MIT',
   },
+  // Token Counter (TOOL-121): tokenizer files only (no network weights), served by this site.
+  // Counts match the reference tokenizers exactly on our test set.
+  {
+    id: 'tok-200k-v1',
+    name: '200k-vocabulary tokenizer',
+    source: 'site',
+    repo: 'Xenova/gpt-4o',
+    revision: '7956d98f2a83b2751a98ea7136fdf7fe6cf54e69',
+    files: [
+      { path: 'tokenizer.json', bytes: 9729051, sha256: '43a3ad4618a6a938f8c2614154ea10c31ad53a62d5683ae0b0e6133575cef07e' },
+    ],
+    memoryMB: 100,
+    webgpu: 'cpu',
+    license: 'MIT',
+  },
+  {
+    id: 'tok-100k-v1',
+    name: '100k-vocabulary tokenizer',
+    source: 'site',
+    repo: 'Xenova/gpt-4',
+    revision: '1d9f1f1b1fae88c0e4df1dab0a397f8de6229075',
+    files: [
+      { path: 'tokenizer.json', bytes: 4233780, sha256: '239eb2359f79c38497476671aaa835e01fb43d42743c612a8514a0dfa2ac93a2' },
+    ],
+    memoryMB: 100,
+    webgpu: 'cpu',
+    license: 'MIT',
+  },
+  {
+    id: 'tok-152k-v1',
+    name: '152k-vocabulary tokenizer',
+    source: 'site',
+    repo: 'Qwen/Qwen2.5-0.5B-Instruct',
+    revision: '7ae557604adf67be50417f59c2c2f167def9a775',
+    files: [
+      { path: 'tokenizer.json', bytes: 7031645, sha256: 'c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539' },
+      { path: 'tokenizer_config.json', bytes: 7305, sha256: '5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583' },
+    ],
+    memoryMB: 100,
+    webgpu: 'cpu',
+    license: 'Apache-2.0',
+  },
+  {
+    id: 'tok-131k-v1',
+    name: '131k-vocabulary tokenizer',
+    source: 'site',
+    repo: 'mistralai/Mistral-Nemo-Instruct-2407',
+    revision: '04d8a90549d23fc6bd7f642064003592df51e9b3',
+    files: [
+      { path: 'tokenizer.json', bytes: 9264445, sha256: 'e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db' },
+      { path: 'tokenizer_config.json', bytes: 181297, sha256: '67f3aeef765b7d78012a081dba98efd4900cd2bac24eac182296841c7e2aef2a' },
+    ],
+    memoryMB: 100,
+    webgpu: 'cpu',
+    license: 'Apache-2.0',
+  },
+  {
+    id: 'tok-128k-v1',
+    name: '128k-vocabulary tokenizer',
+    source: 'site',
+    repo: 'deepseek-ai/DeepSeek-V3-0324',
+    revision: 'e9b33add76883f293d6bf61f6bd89b497e80e335',
+    files: [
+      { path: 'tokenizer.json', bytes: 7847652, sha256: '621ac2e32d0dba658404412318818aaa8ce8cda492e59830109d8da6b517fb41' },
+      { path: 'tokenizer_config.json', bytes: 3883, sha256: '7f1394a1791473968ebf8ca25adc2c7f4678388a85c4aff1d4cffca881828734' },
+    ],
+    memoryMB: 100,
+    webgpu: 'cpu',
+    license: 'MIT',
+  },
   // Find Personal Info (TOOL-120): a small named-entity model (upstream Apache-2.0), cased,
   // 8-bit weights: names, places and organizations. Same answers as full precision on our checks.
   {

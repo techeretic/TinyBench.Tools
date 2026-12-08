@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-08T18:02:41Z',
+    title: 'Token Counter',
+    tool: 'token-counter',
+    text: 'Count the tokens in a prompt or chat messages, exactly as several AI model tokenizers do, with context-window bars, cost from your own prices and the tokens shown in color.',
+  },
+  {
     date: '2026-12-08T17:15:24Z',
     title: 'Find Personal Info',
     tool: 'find-personal-info',

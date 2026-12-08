@@ -667,6 +667,19 @@ textarea.sf-json { min-height: 5rem; }
 .oe-stage { overflow: auto; max-height: 75vh; border-radius: var(--radius-md); background: var(--color-surface-sunken); }
 .oe-layers { position: relative; min-width: 100%; }
 .oe-view { display: block; width: 100%; height: auto; }
+.tc-h { margin: 0; font-size: 1rem; }
+.tc-windows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.tc-windows li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 7.5rem; gap: var(--space-2); align-items: center; }
+.tc-wl { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tc-wv { font-variant-numeric: tabular-nums; text-align: right; color: var(--color-text-2); font-size: 0.875rem; }
+.tc-prices input { width: 100%; min-width: 6rem; }
+.tc-tokens { font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-2); }
+.tc-t { border-radius: 3px; color: var(--color-text); }
+.tc-c0 { background: color-mix(in srgb, var(--chart-1) 22%, transparent); }
+.tc-c1 { background: color-mix(in srgb, var(--chart-2) 22%, transparent); }
+.tc-c2 { background: color-mix(in srgb, var(--color-ok) 22%, transparent); }
+.tc-c3 { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+.tc-c4 { background: color-mix(in srgb, var(--color-danger) 22%, transparent); }
 .pi-kinds { display: flex; flex-wrap: wrap; gap: 6px 16px; border: 1px solid var(--color-border); border-radius: var(--radius, 8px); padding: 8px 12px; }
 .pi-kinds legend { padding: 0 4px; font-weight: 600; }
 .pi-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 360px; overflow: auto; }

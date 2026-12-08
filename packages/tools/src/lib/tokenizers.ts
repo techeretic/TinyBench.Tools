@@ -4,10 +4,10 @@
 // No browser APIs: unit-tested in Node against the reference tokenizer's output.
 
 interface TokenizerJson {
-  model: { type: string; vocab: Record<string, number>; merges?: (string | [string, string])[]; unk_token?: string; continuing_subword_prefix?: string; max_input_chars_per_word?: number };
+  model: { type: string; vocab: Record<string, number>; merges?: (string | [string, string])[]; unk_token?: string; continuing_subword_prefix?: string; max_input_chars_per_word?: number; ignore_merges?: boolean };
   added_tokens?: { id: number; content: string; special: boolean }[];
-  pre_tokenizer?: { type?: string; pretokenizers?: { type: string; pattern?: { Regex?: string } }[] };
-  normalizer?: { type?: string; lowercase?: boolean } | null;
+  pre_tokenizer?: { type?: string; pretokenizers?: { type: string; pattern?: { Regex?: string }; behavior?: string; invert?: boolean }[] };
+  normalizer?: { type?: string; lowercase?: boolean; normalizers?: { type?: string }[] } | null;
 }
 
 // ---- WordPiece ------------------------------------------------------------------------------
@@ -117,7 +117,10 @@ export class Bpe {
   private vocab: Map<string, number>;
   private byId: string[] = [];
   private ranks = new Map<string, number>();
-  private split: RegExp;
+  /** The split patterns, applied in turn: each cuts the pieces the one before made. */
+  private splits: { re: RegExp; keepGaps: boolean }[];
+  private ignoreMerges: boolean;
+  private nfc: boolean;
   private special: Map<string, number>;
   private specialRe: RegExp;
   private bytes = byteMaps();
@@ -130,11 +133,18 @@ export class Bpe {
     this.special = new Map((json.added_tokens ?? []).map((t) => [t.content, t.id]));
     for (const [k, v] of this.special) this.byId[v] = k;
     // A byte-level pre-tokenizer on its own (Alt Text's model) uses the standard GPT-2 pattern.
-    const pattern = json.pre_tokenizer?.pretokenizers?.find((p) => p.type === 'Split')?.pattern?.Regex
-      ?? (json.pre_tokenizer?.type === 'ByteLevel' ? "'s|'t|'re|'ve|'m|'ll|'d| ?\\p{L}+| ?\\p{N}+| ?[^\\s\\p{L}\\p{N}]+|\\s+(?!\\S)|\\s+" : undefined);
-    if (!pattern) throw new Error('Tokenizer has no split pattern.');
-    // The pattern uses a scoped flag group, (?i:…), which JavaScript writes differently.
-    this.split = new RegExp(pattern.replace("(?i:'s|'t|'re|'ve|'m|'ll|'d)", "(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])"), 'gu');
+    const stages = (json.pre_tokenizer?.pretokenizers ?? []).filter((p) => p.type === 'Split' && p.pattern?.Regex);
+    if (!stages.length && json.pre_tokenizer?.type === 'ByteLevel') stages.push({ type: 'Split', pattern: { Regex: "'s|'t|'re|'ve|'m|'ll|'d| ?\\p{L}+| ?\\p{N}+| ?[^\\s\\p{L}\\p{N}]+|\\s+(?!\\S)|\\s+" }, behavior: 'Removed', invert: true });
+    if (!stages.length) throw new Error('Tokenizer has no split pattern.');
+    // Patterns may use a scoped flag group, (?i:…), which JavaScript writes differently.
+    this.splits = stages.map((p) => ({
+      re: new RegExp(p.pattern!.Regex!.replaceAll("(?i:'s|'t|'re|'ve|'m|'ll|'d)", "(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])"), 'gu'),
+      // "Isolated" keeps the text between matches as pieces too; "Removed" + invert keeps only matches.
+      keepGaps: p.behavior !== 'Removed',
+    }));
+    this.ignoreMerges = !!json.model.ignore_merges;
+    const norm = json.normalizer;
+    this.nfc = norm?.type === 'NFC' || !!norm?.normalizers?.some((n) => n.type === 'NFC');
     const esc = [...this.special.keys()].sort((a, b) => b.length - a.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     this.specialRe = new RegExp(`(${esc.join('|')})`);
   }
@@ -148,6 +158,7 @@ export class Bpe {
   private bpe(word: string): number[] {
     const hit = this.cache.get(word);
     if (hit) return hit;
+    if (this.ignoreMerges) { const whole = this.vocab.get(word); if (whole !== undefined) return [whole]; }
     let parts = [...word];
     for (;;) {
       let best = -1, rank = Infinity;
@@ -172,16 +183,60 @@ export class Bpe {
   encode(text: string): number[] {
     const ids: number[] = [];
     const utf8 = new TextEncoder();
-    for (const part of text.normalize('NFC').split(this.specialRe)) {
+    for (const part of (this.nfc ? text.normalize('NFC') : text).split(this.specialRe)) {
       if (!part) continue;
       const sp = this.special.get(part);
       if (sp !== undefined) { ids.push(sp); continue; }
-      for (const m of part.matchAll(this.split)) {
-        const mapped = Array.from(utf8.encode(m[0]), (b) => this.bytes.enc[b]).join('');
+      for (const w of this.words(part)) {
+        const mapped = Array.from(utf8.encode(w), (b) => this.bytes.enc[b]).join('');
         ids.push(...this.bpe(mapped));
       }
     }
     return ids;
+  }
+
+  /** Token count for text, special-token markers counted as plain text. */
+  count(text: string): number {
+    return this.encodeText(text).length;
+  }
+
+  /** Ids for text with any special-token markers in it treated as plain text (a token counter's view). */
+  encodeText(text: string): number[] {
+    const ids: number[] = [];
+    const utf8 = new TextEncoder();
+    for (const w of this.words(this.nfc ? text.normalize('NFC') : text)) ids.push(...this.bpe(Array.from(utf8.encode(w), (b) => this.bytes.enc[b]).join('')));
+    return ids;
+  }
+
+  /** The bytes a token stands for. */
+  tokenBytes(id: number): Uint8Array {
+    const t = this.byId[id];
+    if (t === undefined) return new Uint8Array();
+    if (this.special.has(t)) return new TextEncoder().encode(t);
+    return Uint8Array.from([...t], (ch) => this.bytes.dec.get(ch) ?? 32);
+  }
+
+  /** Vocabulary size, special tokens included. */
+  get size() { return this.byId.length; }
+
+  /** The pre-tokenizer's pieces, each split pattern cutting the pieces of the one before. */
+  private words(text: string): string[] {
+    let pieces = [text];
+    for (const { re, keepGaps } of this.splits) {
+      const next: string[] = [];
+      for (const p of pieces) {
+        let at = 0;
+        for (const m of p.matchAll(re)) {
+          if (!m[0]) continue;
+          if (keepGaps && m.index > at) next.push(p.slice(at, m.index));
+          next.push(m[0]);
+          at = m.index + m[0].length;
+        }
+        if (keepGaps && at < p.length) next.push(p.slice(at));
+      }
+      pieces = next;
+    }
+    return pieces;
   }
 
   /** Text for ids; special tokens are left out unless `keepSpecial`. Incomplete UTF-8 at the end is held back. */

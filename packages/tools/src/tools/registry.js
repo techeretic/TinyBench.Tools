@@ -571,6 +571,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'token-counter',
+    name: 'Token Counter',
+    icon: 'tokens',
+    category: 'ai',
+    summary: 'Count the tokens in a prompt or chat messages for several AI model tokenizers, with context and cost.',
+    description: 'Paste a prompt, a document or chat messages and see exactly how many tokens it is for the tokenizers used by common large chat models and open-weight models. See how much of an 8k to 1M context window it fills, estimate cost from prices you enter, and view the tokens themselves, colored one by one. Counts match the published tokenizers exactly. The tokenizer files download once from this site and your text never leaves your device.',
+    keywords: ['token counter', 'count tokens', 'prompt token counter', 'llm token counter', 'tokenizer online', 'token calculator', 'prompt cost calculator', 'context window calculator', 'chat messages token count', 'bpe tokenizer', 'tokens per word', 'how many tokens'],
+    howTo: ['Choose a tokenizer and download it once (4 to 10 MB). Others you download are counted side by side.', 'Paste text or drop a file, or switch to Chat messages and paste a JSON list of messages.', 'Read the count, the context-window bars and the cost for the prices you enter, and tick Show tokens to see how the text was split.'],
+    faq: [
+      { q: 'Are the counts exact?', a: 'Yes, for each published tokenizer: the counts match the reference implementations token for token on our test set of prose, code, many languages and emoji. A service may add a few tokens of its own, for tool definitions, images or hidden instructions.' },
+      { q: 'How are chat messages counted?', a: 'For the open-weight tokenizers, messages are wrapped by the model’s own published chat template, exactly as the model sees them. Where no template is published, each message adds an estimated 3 tokens and the reply 3 more, and the result is marked as estimated.' },
+      { q: 'Why are there no prices?', a: 'Prices change often and differ by plan, so none are built in. Enter the prices per million tokens you pay; they are saved in this browser only.' },
+      { q: 'Is my text uploaded?', a: 'No. Counting runs in your browser. Only the tokenizer files are downloaded, once, from this site.' },
+      { q: 'Why does the same text give different counts?', a: 'Each tokenizer has its own vocabulary. Larger vocabularies usually need fewer tokens, and languages other than English, code and emoji vary the most.' },
+    ],
+  },
+  {
     slug: 'text-to-speech',
     name: 'Text to Speech',
     icon: 'speak',

@@ -378,5 +378,9 @@
  "find-personal-info": {
   "phone": 721,
   "wide": 1205
+ },
+ "token-counter": {
+  "phone": 714,
+  "wide": 1202
  }
 }
