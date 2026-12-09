@@ -56,7 +56,17 @@ export const tools = [
     description: 'Combine multiple PDF files into a single document. Reorder files before merging. Your files never leave your device.',
     keywords: ['merge', 'combine', 'join', 'pdf', 'append', 'concatenate'],
     howTo: ['Add two or more PDF files.', 'Drag or use the arrows to set their order.', 'Click Merge and download the combined PDF.'],
-    faq: [privacyFaq, { q: 'Is there a file size limit?', a: 'Only your device’s memory. Very large files (hundreds of MB) may be slow on phones.' }],
+    about: [
+      'Merge PDF joins two or more PDF files into one document, in the order you choose. Add as many files as you like, drag them into place or use the arrows, and click Merge. The pages are copied as they are, so text stays selectable and nothing is re-compressed or blurred.',
+      'Most free sites that merge PDFs ask you to upload your files to their server first. That is a lot of trust for a contract, a bank statement or a medical form. Here the merging happens inside your browser, on your own device. The files are never uploaded, and the counter on this page shows 0 bytes sent while you use it, so you can check that yourself.',
+      'Each file shows its page count as soon as you add it, so you can see what you are about to combine. A file that cannot be read is marked, so you can remove it before merging. Password-protected PDFs need their password removed first, with Unlock PDF. Bookmarks from the original files are not carried over to the merged file.',
+    ],
+    faq: [
+      privacyFaq, { q: 'Is there a file size limit?', a: 'Only your device’s memory. Very large files (hundreds of MB) may be slow on phones.' },
+      { q: 'Can I merge PDFs without uploading them?', a: 'Yes, that is how this tool works. Your browser reads the files and builds the merged PDF on your device. Nothing is sent to a server, which the 0 bytes counter on this page shows.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+      { q: 'Does it work on a phone?', a: 'Yes, in any recent phone browser. Big files take longer on a phone, and very large ones (hundreds of MB) can run out of memory there; a computer handles those better.' },
+    ],
   },
   {
     slug: 'split-pdf',
@@ -89,9 +99,17 @@ export const tools = [
     description: 'Reduce PDF file size in your browser. Choose lossless cleanup, or strong compression that re-renders pages as optimized images.',
     keywords: ['compress', 'reduce', 'shrink', 'smaller', 'pdf size', 'optimize'],
     howTo: ['Add a PDF.', 'Pick a compression level.', 'Compare sizes and download.'],
+    about: [
+      'Compress PDF makes a PDF smaller so it fits under an email or upload limit. Pick one of four levels and compare the new size with the original before you download. If the result is not smaller, the tool says so, and you can keep the original.',
+      'Lossless rewrites the file’s structure and keeps everything: text stays selectable, links and form fields keep working. Savings are usually small. Balanced, Strong and Extreme turn each page into an image at 150, 110 or 72 DPI. That is what shrinks scans and photo-heavy PDFs the most, but the text is no longer selectable and links and form fields are removed. You can also convert the pages to grayscale for an even smaller file.',
+      'Many compression sites upload your PDF to their server and send back the result. This one does all the work in your browser, so the file never leaves your device, and the counter on the page shows 0 bytes uploaded. That matters for documents like payslips, contracts and ID scans.',
+    ],
     faq: [
       privacyFaq,
       { q: 'Why can’t I select text after strong compression?', a: 'Strong compression turns each page into an image, which is what makes scans and image-heavy PDFs much smaller. Use the lossless level to keep text selectable.' },
+      { q: 'Which level should I pick?', a: 'Start with Balanced for scans and photos, which keeps pages readable when printed. Use Strong or Extreme if you need a much smaller file and will only read it on screen. Use Lossless for text documents where selectable text and links matter.' },
+      { q: 'Can I compress a PDF without uploading it?', a: 'Yes. The compression runs in your browser, so the PDF never leaves your device. The 0 bytes counter on this page shows that nothing is sent.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
     ],
   },
   {
@@ -125,7 +143,17 @@ export const tools = [
     description: 'Pretty-print, validate, and minify JSON with clear error locations. Sort keys and choose your indentation.',
     keywords: ['json', 'format', 'beautify', 'validate', 'minify', 'pretty print', 'lint'],
     howTo: ['Paste your JSON into the input.', 'Pick an indent size, or choose Minify.', 'Copy the result. Errors show the line and column.'],
-    faq: [privacyFaq],
+    about: [
+      'JSON Formatter makes JSON readable. Paste it in and it is indented with 2 spaces, 4 spaces or tabs, or minified to one line. It checks the JSON as you type: when something is wrong, it tells you what and where, with the line and column, so you can find the missing comma or quote.',
+      'Sort keys puts every object’s keys in alphabetical order, which makes two versions easier to compare. When the JSON is valid you can copy the result, or send it to JSON Schema Validator to check it against a schema. The input follows standard JSON: comments and trailing commas are errors, as they would be in most programs that read it.',
+      'API responses and config files often hold tokens, keys and personal data. Many online formatters send what you paste to their server. This one formats it in your browser, so nothing you paste leaves your device, and the counter on the page shows 0 bytes sent.',
+    ],
+    faq: [
+      privacyFaq,
+      { q: 'Is it safe to paste API keys or private data?', a: 'The JSON is formatted in your browser and never sent anywhere, as the 0 bytes counter on this page shows. It is still good practice to rotate any key you have shared outside a password manager.' },
+      { q: 'Why does it say my JSON is invalid?', a: 'Common causes are a missing comma, a trailing comma, single quotes instead of double quotes, or comments, which standard JSON does not allow. The error gives the line and column to look at.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+    ],
   },  {
     slug: 'json-query',
     name: 'JSON Query',
@@ -203,7 +231,17 @@ export const tools = [
     description: 'Convert text to and from Base64, including URL-safe Base64. Handles Unicode correctly.',
     keywords: ['base64', 'encode', 'decode', 'btoa', 'atob', 'url safe'],
     howTo: ['Choose Encode or Decode.', 'Type or paste your input.', 'Copy the output.'],
-    faq: [privacyFaq],
+    about: [
+      'Base64 Encode / Decode turns text into Base64 and back. Base64 writes any data using only letters, digits and a few symbols, so it can travel through email, URLs, JSON and HTTP headers. You see it in data URLs, basic authentication headers and the parts of a JWT.',
+      'Text is encoded as UTF-8 first, so accents, non-Latin scripts and emoji survive the round trip, which the browser’s own btoa function cannot do. Switch on URL-safe to use - and _ instead of + and /, and to leave out the = padding, as URLs and JWTs do. Decoding accepts both kinds, with or without padding, and tells you if the input is not valid Base64 or does not decode to text.',
+      'Base64 is an encoding, not encryption: anyone can decode it, so it does not hide anything. If you need to protect text, use Encrypt / Decrypt instead. Whatever you paste stays in your browser and is never sent to a server; the counter on the page shows 0 bytes sent.',
+    ],
+    faq: [
+      privacyFaq,
+      { q: 'Is Base64 encryption?', a: 'No. Base64 only changes how data is written, and anyone can decode it. To keep text secret, use Encrypt / Decrypt, which uses a password.' },
+      { q: 'What is URL-safe Base64?', a: 'A variant that uses - and _ instead of + and /, and usually leaves out the = padding, so the result can go in a URL or file name without escaping. JWTs use it.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+    ],
   },
   {
     slug: 'url-encoder',
@@ -314,7 +352,17 @@ export const tools = [
     description: 'Compress images locally with a quality slider and max dimensions. Compare sizes before downloading.',
     keywords: ['image', 'compress', 'shrink', 'jpeg', 'png', 'webp', 'reduce size', 'optimize'],
     howTo: ['Drop one or more images.', 'Adjust quality and max size.', 'Download the compressed files.'],
-    faq: [privacyFaq],
+    about: [
+      'Image Compressor makes JPEG, PNG and WebP images smaller, for a website, an email or an upload form with a size limit. Drop one image or a whole batch, move the quality slider and set a maximum width or height, and the new sizes show next to the originals before you download.',
+      'Quality matters most for JPEG and WebP: around 70 to 80% usually looks the same as the original at a fraction of the size. PNG is lossless, so the quality slider has no effect on it; convert it to WebP or JPEG for big savings, or shrink its dimensions. Saving a photo again also removes its hidden details (EXIF), such as the camera and the location where it was taken.',
+      'The work happens in your browser, so your photos are never uploaded. Many compression sites send each image to their server and back. Here the counter on the page shows 0 bytes sent, and you can turn Wi-Fi off and keep going.',
+    ],
+    faq: [
+      privacyFaq,
+      { q: 'Can I compress images without uploading them?', a: 'Yes. Your browser re-encodes the images on your device, so they never leave it. The 0 bytes counter on this page shows that nothing is sent.' },
+      { q: 'Does it remove the location from photos?', a: 'Yes. Compressed copies are saved without the photo’s hidden details (EXIF), including the GPS location. The original file on your device is not changed.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+    ],
   },
   {
     slug: 'image-converter',
@@ -325,7 +373,17 @@ export const tools = [
     description: 'Convert images between PNG, JPEG, and WebP right in your browser, in batches.',
     keywords: ['image', 'convert', 'png', 'jpg', 'jpeg', 'webp', 'format'],
     howTo: ['Drop images.', 'Pick an output format.', 'Download the converted files.'],
-    faq: [privacyFaq],
+    about: [
+      'Image Converter turns images into PNG, JPEG or WebP, one at a time or a whole batch. It reads any format your browser can open, which usually includes PNG, JPEG, WebP, GIF, BMP, AVIF and SVG. Pick the format, drop the files and download them, separately or all at once.',
+      'Choose WebP for the web: it is usually much smaller than JPEG or PNG at the same quality. Choose JPEG for the widest support, and PNG when you need sharp edges or transparency. JPEG has no transparency, so transparent areas get the background color you pick. Converting also leaves out the photo’s hidden details, such as the location.',
+      'Phone HEIC photos and camera RAW files need decoders most browsers do not have. When the tool cannot read one, it offers to open it in HEIC & RAW Converter instead. The files never leave your device in either tool: there is no upload, and the counter on the page shows 0 bytes sent.',
+    ],
+    faq: [
+      privacyFaq,
+      { q: 'Can I convert images without uploading them?', a: 'Yes. The conversion runs in your browser on your device, so the images never leave it. The 0 bytes counter on this page shows that nothing is sent.' },
+      { q: 'Can it convert HEIC photos from a phone?', a: 'Only if your browser can read HEIC, which only some can. Otherwise the tool offers to open the photos in HEIC & RAW Converter, which brings its own decoder, downloaded once.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+    ],
   },
   {
     slug: 'qr-code-generator',
@@ -336,7 +394,17 @@ export const tools = [
     description: 'Generate QR codes for URLs, text, or Wi-Fi networks, with custom colors, and download them as PNG or SVG.',
     keywords: ['qr', 'qr code', 'generator', 'wifi', 'barcode', 'svg', 'png'],
     howTo: ['Enter a link or text, or fill in Wi-Fi details.', 'Adjust size and colors.', 'Download PNG or SVG.'],
-    faq: [privacyFaq],
+    about: [
+      'QR Code Generator makes a QR code for a link, any text, or a Wi-Fi network. For Wi-Fi, enter the network name, security type and password, and phones that scan the code can join without typing. Pick the colors, the PNG size from 128 to 2048 pixels, and the error correction level, then download a PNG or an SVG.',
+      'Higher error correction lets a code still scan when part of it is damaged, dirty or covered by a logo, at the cost of a denser pattern. Medium suits most uses; choose High for print that might get scuffed. Use SVG for print and signs, since it stays sharp at any size. Keep strong contrast between the colors, with the dark color on a light background, so every phone can read it.',
+      'The codes are static: what you type is stored in the pattern itself. There is no redirect through someone else’s server, so they never expire, cannot be switched off, and nobody tracks who scans them. Your Wi-Fi password and links stay on your device while you make the code; nothing is uploaded, as the counter on the page shows.',
+    ],
+    faq: [
+      privacyFaq,
+      { q: 'Do these QR codes expire?', a: 'No. The link or text is stored in the code itself, with no redirect service in between, so the code works for as long as what it points to exists.' },
+      { q: 'Is it safe to put my Wi-Fi password in?', a: 'The code is made in your browser and the password is never sent anywhere. Anyone who scans the code can read the password, though, so only show it to people you would give the password to.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+    ],
   },
   {
     slug: 'password-generator',
@@ -347,7 +415,17 @@ export const tools = [
     description: 'Generate cryptographically random passwords or word-based passphrases, with an entropy estimate.',
     keywords: ['password', 'generator', 'passphrase', 'random', 'secure', 'strong'],
     howTo: ['Choose length and character sets, or passphrase mode.', 'Click Generate.', 'Copy the password.'],
-    faq: [privacyFaq, { q: 'How random are the passwords?', a: 'They use the browser’s cryptographic random generator (crypto.getRandomValues).' }],
+    about: [
+      'Password Generator makes strong random passwords and passphrases. For a password, pick a length from 6 to 128 characters and which kinds of characters to use: lowercase, uppercase, digits and symbols. Each kind you pick appears at least once, and you can leave out look-alike characters such as I, l, 1, O and 0. A passphrase is 3 to 12 short common words joined by a separator, easier to type and remember.',
+      'The strength meter shows the entropy in bits, worked out from the length and the pool of characters or words. Each word adds 8 bits. As a rough guide, 64 bits or more is strong for an online account, and 100 bits or more is very strong. The default 20-character password has about 130 bits.',
+      'Passwords come from your browser’s cryptographic random generator, the same source used for encryption keys, not from a predictable sequence. They are made on your device and never sent anywhere or stored, as the counter on the page shows. Save the password in a password manager before you close the page.',
+    ],
+    faq: [
+      privacyFaq, { q: 'How random are the passwords?', a: 'They use the browser’s cryptographic random generator (crypto.getRandomValues).' },
+      { q: 'Is it safe to generate passwords online?', a: 'Here, yes: the password is made in your browser, on your device, and never sent to a server or saved. The 0 bytes counter on this page shows that nothing is sent, and it works the same with Wi-Fi off.' },
+      { q: 'Password or passphrase?', a: 'A passphrase of 5 or more words is easier to type and remember and is still strong. Use a long random password when a password manager fills it in for you.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+    ],
   },
   {
     slug: 'find-personal-info',
@@ -913,7 +991,17 @@ export const tools = [
     description: 'Resize one or many images to exact pixel dimensions or a percentage, keeping the aspect ratio. Download singly or as a ZIP.',
     keywords: ['resize', 'scale', 'image', 'dimensions', 'width', 'height', 'smaller', 'batch'],
     howTo: ['Drop images.', 'Set a width, height, or percentage.', 'Download the resized images.'],
-    faq: [privacyFaq],
+    about: [
+      'Image Resizer changes the size of one image or a whole batch. Set a width or a height and the other side follows the aspect ratio, fit the images inside a box, scale them by a percentage from 5 to 200%, or stretch them to exact dimensions. Smaller images are never made larger unless you allow it.',
+      'You can keep each image’s format or save as JPEG, PNG or WebP, with a quality slider for JPEG and WebP. Download the images one at a time, or all of them at once as a ZIP. Photos are turned the right way up from their orientation tag, and the resized copies leave out hidden details like the location.',
+      'Everything happens on your device. The images are never uploaded to a server, which many resizing sites do, and the counter on the page shows 0 bytes sent. Large photos, like 20 megapixels from a phone camera, work too; on an older phone a big batch can take a little while.',
+    ],
+    faq: [
+      privacyFaq,
+      { q: 'Can I resize images without uploading them?', a: 'Yes. Your browser resizes them on your device, so they never leave it. The 0 bytes counter on this page shows that nothing is sent.' },
+      { q: 'Can I resize many images at once?', a: 'Yes. Drop as many as you like; they all get the same settings, and Download all saves them as one ZIP.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the site has loaded in your browser it keeps working with no connection, and installing TinyBench as an app makes that easy to come back to.' },
+    ],
   },
   {
     slug: 'photo-editor',
@@ -1142,7 +1230,16 @@ export const tools = [
     description: 'Extract the text layer of a PDF as plain text, with page markers, ready to copy or download. Works on PDFs with selectable text.',
     keywords: ['pdf to text', 'extract text', 'copy text', 'pdf', 'txt', 'convert'],
     howTo: ['Add a PDF.', 'Read or search the extracted text.', 'Copy it or download a .txt file.'],
-    faq: [privacyFaq, { q: 'Why is the text empty?', a: 'Scanned PDFs are pictures of pages with no text layer. Extracting text from them needs OCR, which this tool does not do.' }],
+    about: [
+      'PDF to Text pulls the text out of a PDF, page by page, with page markers, so you can read it, search it, copy it or save it as a .txt file. It is handy for quoting a report, reusing the words from a brochure or feeding a document to another tool.',
+      'Most PDFs made on a computer have a text layer, and the tool reads it directly. Scanned PDFs are pictures of pages, with no text layer. When some pages have no text, the tool offers to read them with text recognition (OCR), on your device. Pick the language of the document, and the recognition data for it downloads once, the first time; it is between about 0.4 and 8 MB, depending on which of the 35 languages you pick. After that, scanned pages work offline too.',
+      'Everything happens in your browser. Your PDF is never uploaded, which is why this works for private documents like statements and letters, and the counter on the page shows 0 bytes sent. Layout is kept simple: the output is plain text in reading order, without fonts, columns or tables.',
+    ],
+    faq: [
+      privacyFaq, { q: "Why is some of the text missing?", a: "A page with no text layer is a picture, usually a scan. Use the text recognition step the tool offers for those pages, and check the language is right." },
+      { q: 'Can it read scanned PDFs?', a: 'Yes. Pages without a text layer are offered to text recognition (OCR), which runs on your device. Its language data downloads once, the first time, and is then kept in this browser.' },
+      { q: 'Can I convert a PDF to text without uploading it?', a: 'Yes. The text is extracted in your browser, so the PDF never leaves your device. The 0 bytes counter on this page shows that nothing is sent.' },
+    ],
   },
   {
     slug: 'pdf-metadata',

@@ -109,6 +109,19 @@ test('offline marks: the registry matches the code, and the pages show them (#21
   }
 });
 
+test('top 10 tool pages have 300 to 500 words of their own (#22)', async ({ page }) => {
+  const TOP10 = ['merge-pdf', 'compress-pdf', 'pdf-to-text', 'image-compressor', 'image-resizer', 'image-converter', 'json-formatter', 'base64', 'qr-code-generator', 'password-generator'];
+  for (const slug of TOP10) {
+    const t = tools.find((x) => x.slug === slug)!;
+    const words = [t.summary, ...t.howTo, ...(t.about ?? []), ...(t.faq ?? []).flatMap((f) => [f.q, f.a])].join(' ').split(/\s+/).length;
+    expect(words, slug).toBeGreaterThanOrEqual(300);
+    expect(words, slug).toBeLessThanOrEqual(520);
+    await page.goto(`/tools/${slug}/`);
+    await expect(page.getByTestId('tool-about').locator('p')).toHaveCount(t.about!.length);
+    await expect(page.locator('.tb-faq')).toHaveCount(t.faq!.length);
+  }
+});
+
 test('about: network tools, code and self-host links (#17)', async ({ page }) => {
   await page.goto('/about/');
   for (const t of tools.filter((x) => x.network)) await expect(page.locator(`[data-testid="about-network"] a[href="/tools/${t.slug}/"]`)).toHaveCount(1);

@@ -71,6 +71,12 @@ const reserve = h ? `--tool-h-phone: ${h.phone}px; --tool-h-wide: ${h.wide}px` :
             )}
           </aside>
         </div>
+        {tool.about && (
+          <section class="tb-container tb-section tb-tool-about" data-testid="tool-about" aria-labelledby="tool-about-h">
+            <h2 id="tool-about-h" class="tb-display sm">About {tool.name}</h2>
+            {tool.about.map((p) => <p>{p}</p>)}
+          </section>
+        )}
       </main>
       <Footer />
     </div>

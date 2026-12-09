@@ -163,3 +163,8 @@
 .tb-offline-mark { display: inline-flex; margin-left: var(--space-2); vertical-align: middle; color: var(--color-text-muted, currentColor); }
 .tb-offline-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: calc(-1 * var(--space-3)) 0 var(--space-5); font-size: var(--text-sm); color: var(--color-text-muted, currentColor); }
 .tb-offline-legend .tb-offline-mark { margin: 0 var(--space-1) 0 0; }
+
+/* Longer text under the top tools (#22) */
+.tb-tool-about { max-width: 72ch; }
+.tb-tool-about h2 { margin: 0 0 var(--space-4); padding-top: var(--space-4); border-top: var(--tb-rule) solid var(--color-text); }
+.tb-tool-about p { margin: 0 0 var(--space-4); }

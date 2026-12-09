@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-09T10:00:00Z',
+    title: 'More help on the most-used tools',
+    href: '/tools/merge-pdf/',
+    text: 'Merge PDF, Compress PDF, PDF to Text, the image compressor, resizer and converter, JSON Formatter, Base64, QR codes and passwords now explain what each option does, what the limits are, and whether they work offline and on a phone.',
+  },
+  {
     date: '2026-12-09T09:00:00Z',
     title: 'See which tools are ready offline',
     href: '/#tools',

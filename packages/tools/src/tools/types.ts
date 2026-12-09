@@ -29,6 +29,8 @@ export interface ToolMeta {
   keywords: string[];
   howTo: string[];
   faq?: Faq[];
+  /** Longer text for the tool page, one string per paragraph, shown under the tool (#22). */
+  about?: string[];
   /** Sends requests to an address the user enters (API Tester, AI Chat, MCP Server Tester). Listed on the site's Privacy page. */
   network?: true;
   /**
