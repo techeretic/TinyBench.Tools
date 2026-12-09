@@ -259,6 +259,12 @@ test('About page counts come from the registry (TOOL-146)', async ({ page }) => 
   await expect(page.locator('main')).toContainText(`grew to ${tools.length} tools`);
 });
 
+test('About page says TinyBench started as a test of the guide, and links to it (#14)', async ({ page }) => {
+  await page.goto('/about/');
+  await expect(page.getByTestId('guide')).toHaveAttribute('href', 'https://prathamesh.dev/2026/12/07/idea-to-app-store-with-an-ai-agent/');
+  await expect(page.locator('main')).toContainText('began as a test');
+});
+
 test.describe("What's new (TOOL-155)", () => {
   test('page lists the entries newest first and is linked from home and footer', async ({ page }) => {
     const { entries } = await import('../src/data/whats-new');
