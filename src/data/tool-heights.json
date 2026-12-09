@@ -418,5 +418,9 @@
  "xml-formatter": {
   "phone": 1006,
   "wide": 1255
+ },
+ "photo-noise-remover": {
+  "phone": 467,
+  "wide": 1133
  }
 }

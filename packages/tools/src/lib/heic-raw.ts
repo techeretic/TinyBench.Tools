@@ -46,7 +46,7 @@ export interface Result {
 type Job = { resolve: (r: HeicOut) => void; reject: (e: Error) => void };
 type HeicOut = { w: number; h: number; scaled: boolean; bytes?: ArrayBuffer; pixels?: ArrayBuffer };
 
-class HeicPool {
+export class HeicPool {
   private workers: { w: Worker; busy: boolean }[] = [];
   private queue: { msg: Record<string, unknown>; transfer: Transferable[]; job: Job }[] = [];
   private jobs = new Map<number, Job>();
@@ -87,7 +87,7 @@ class HeicPool {
 
 /* ---------------- RAW: LibRaw's worker ---------------- */
 
-class RawWorker {
+export class RawWorker {
   private w = new Worker(new URL(assetUrl('vendor/libraw/worker.js'), location.href).href, { type: 'module' });
   private pending = new Map<number, { resolve: (v: unknown) => void; reject: (e: Error) => void }>();
   private next = 0;
@@ -110,7 +110,7 @@ class RawWorker {
   close() { this.w.terminate(); }
 }
 
-interface RawMeta {
+export interface RawMeta {
   camera_make?: string; camera_model?: string; iso_speed?: number; shutter?: number; aperture?: number; focal_len?: number;
   timestamp?: Date | number; artist?: string; desc?: string; software?: string;
   lens?: { Lens?: string; LensMake?: string; FocalLengthIn35mmFormat?: number };
@@ -187,7 +187,7 @@ function canvasFits(w: number, h: number) {
   } catch { return false; }
 }
 
-async function encodePixels(rgba: Uint8ClampedArray, w: number, h: number, type: OutType, quality: number) {
+export async function encodePixels(rgba: Uint8ClampedArray, w: number, h: number, type: OutType, quality: number) {
   let W = w, H = h, scaled = false;
   let src: ImageData | ImageBitmap = new ImageData(rgba as Uint8ClampedArray<ArrayBuffer>, w, h);
   if (!canvasFits(w, h)) {

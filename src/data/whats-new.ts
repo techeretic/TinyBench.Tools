@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-09T04:48:00Z',
+    title: 'Photo Noise Remover',
+    tool: 'photo-noise-remover',
+    text: 'Clean grain and colour speckles out of high-ISO and low-light photos, camera RAW included (cleaned at 16 bits), with an on-device AI model or a fast classic filter, a 100% before/after view, and 16-bit PNG or TIFF output with the EXIF kept.',
+  },
+  {
     date: '2026-12-09T00:03:27Z',
     title: 'XML Formatter & XPath Tester',
     tool: 'xml-formatter',

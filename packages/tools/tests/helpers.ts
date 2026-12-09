@@ -139,3 +139,47 @@ export async function makeWebm(page: Page, seconds = 2, w = 320, h = 180): Promi
 
 /** Drop expected console lines (e.g. Chrome logging a 404 the test caused on purpose). */
 export const allowConsole = (errors: string[], re: RegExp) => errors.splice(0, errors.length, ...errors.filter((e) => !re.test(e)));
+
+/**
+ * A tiny camera RAW: a 64 × 48 DNG with a Bayer (RGGB) sensor, uncompressed 16-bit, left half
+ * lit only through the red filters and right half only through the blue ones. Made here so the
+ * test needs no multi-megabyte camera file.
+ */
+export function dng(): Buffer {
+  const W = 64, H = 48;
+  const entries: [number, number, number[] | string][] = [];
+  const pix = Buffer.alloc(W * H * 2);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const red = y % 2 === 0 && x % 2 === 0, blue = y % 2 === 1 && x % 2 === 1;
+    const v = x < W / 2 ? (red ? 50_000 : 3_000) : (blue ? 50_000 : 3_000);
+    pix.writeUInt16LE(v, (y * W + x) * 2);
+  }
+  // [tag, type, values]: type 1 BYTE, 2 ASCII, 3 SHORT, 4 LONG, 5 RATIONAL, 10 SRATIONAL
+  entries.push([254, 4, [0]], [256, 4, [W]], [257, 4, [H]], [258, 3, [16]], [259, 3, [1]], [262, 3, [32803]],
+    [271, 2, 'TestCam'], [272, 2, 'Model 1'], [273, 4, [0]], [274, 3, [1]], [277, 3, [1]], [278, 4, [H]], [279, 4, [pix.length]],
+    [284, 3, [1]], [306, 2, '2025:03:04 05:06:07'], [33421, 3, [2, 2]], [33422, 1, [0, 1, 1, 2]], [50706, 1, [1, 4, 0, 0]],
+    [50708, 2, 'TestCam Model 1'], [50714, 4, [0]], [50717, 4, [65535]],
+    [50721, 10, [1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1]], [50728, 5, [1, 1, 1, 1, 1, 1]], [50778, 3, [21]]);
+  entries.sort((a, b) => a[0] - b[0]);
+  const SIZE: Record<number, number> = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 4, 10: 4 };
+  const ifdLen = 2 + entries.length * 12 + 4;
+  let extra = 8 + ifdLen;
+  const blobs: Buffer[] = [];
+  const ifd = Buffer.alloc(ifdLen);
+  ifd.writeUInt16LE(entries.length, 0);
+  const pixAt = () => extra;
+  entries.forEach(([tag, type, vals], i) => {
+    const data = typeof vals === 'string' ? Buffer.from(vals + '\0', 'latin1') : Buffer.alloc(vals.length * SIZE[type]);
+    if (typeof vals !== 'string') vals.forEach((v, k) => { if (type === 1) data.writeUInt8(v, k); else if (type === 3) data.writeUInt16LE(v, k * 2); else if (type === 10) data.writeInt32LE(v, k * 4); else data.writeUInt32LE(v, k * 4); });
+    const count = typeof vals === 'string' ? data.length : type === 5 || type === 10 ? vals.length / 2 : vals.length;
+    const o = 2 + i * 12;
+    ifd.writeUInt16LE(tag, o); ifd.writeUInt16LE(type, o + 2); ifd.writeUInt32LE(count, o + 4);
+    if (data.length <= 4) data.copy(ifd, o + 8);
+    else { ifd.writeUInt32LE(extra, o + 8); blobs.push(data); extra += data.length + (data.length & 1); if (data.length & 1) blobs.push(Buffer.alloc(1)); }
+  });
+  const stripAt = pixAt();
+  const stripEntry = entries.findIndex((e) => e[0] === 273);
+  ifd.writeUInt32LE(stripAt, 2 + stripEntry * 12 + 8);
+  const head = Buffer.from([0x49, 0x49, 42, 0, 8, 0, 0, 0]);
+  return Buffer.concat([head, ifd, ...blobs, pix]);
+}

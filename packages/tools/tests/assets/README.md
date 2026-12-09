@@ -13,3 +13,6 @@
 - `phone-rotated.heic`: a 400 × 300 two-colour test picture (red left, blue right) saved as HEIC
   with orientation 6 (turn 90° clockwise) and made-up EXIF (TestMaker Phone 12, a GPS position).
   Drawn for these tests (TOOL-129).
+- `photo-denoise-double/`: a 656-byte stand-in for the Photo Noise Remover's model (#12), made by
+  `make.py` (PyTorch): the same input and output names and shape as the real model, but a 5 × 5 box
+  blur with zero padding, so its tile edges come out dark and the tiling test can catch seams.

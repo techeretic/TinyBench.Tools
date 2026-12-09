@@ -468,6 +468,20 @@ models.push(
   },
 );
 
+// Photo Noise Remover (#12): a denoising network trained on real camera noise (MIT), fixed
+// 256×256 input in float32, run in overlapping tiles. 118 MB, so it comes from the model hub.
+models.push({
+  id: 'photo-denoise-v1',
+  name: 'photo noise removal model',
+  source: 'hub',
+  repo: 'mlboydaisuke/NAFNet-SIDD-width32-OpenVINO',
+  revision: 'ccea65867e9e54460335054c81eea25524edac4d',
+  files: [{ path: 'nafnet_sidd_width32_fp16.onnx', bytes: 123972868, sha256: 'a9ca266868fad47ce1d19ae2677809e8e69a3c131afbe54ba24c431fe0dc069a' }],
+  memoryMB: 1024,
+  webgpu: 'preferred',
+  license: 'MIT',
+});
+
 // Blur Faces & Plates (TOOL-111): small detectors from the OpenCV model zoo, served by the site.
 // Faces: 640×640 anchor-free detector (MIT). Plates: 320×240 detector trained on Chinese plates
 // (Apache-2.0): it finds many other plates too, but less reliably, and the tool says so.
@@ -635,6 +649,7 @@ const MIRRORS = {
   'hexgrad/misaki@fba1236595f2d2bf21d414ba6e57d25256afada3': ['pshetye/hexgrad-misaki', '1132b0613415238e932e00a5e4e3f02018de8914'],
   'lm-kit/tessdata-fast@bc1f3580293f86fabee4b57cdff0c96a7d15bef0': ['pshetye/lm-kit-tessdata-fast', '475c4e151e5c9a088f6d8cb26295f2b0d4251136'],
   'mistralai/Mistral-Nemo-Instruct-2407@04d8a90549d23fc6bd7f642064003592df51e9b3': ['pshetye/mistralai-Mistral-Nemo-Instruct-2407', 'c39c0a5daf09eaa22f81bac20756e7867681bc7e'],
+  'mlboydaisuke/NAFNet-SIDD-width32-OpenVINO@ccea65867e9e54460335054c81eea25524edac4d': ['pshetye/mlboydaisuke-NAFNet-SIDD-width32-OpenVINO', 'c57104e6e97104369b47def757484e69200b9301'],
   'onnx-community/BiRefNet_lite-ONNX@de15b22ba131738a16dff04aab8bdf8dc32e3ac1': ['pshetye/onnx-community-BiRefNet_lite-ONNX', '6dc5c185450b820cc3ddc271204b2eeb6fc67a74'],
   'onnx-community/Florence-2-base-ft@e88a44eaf3791a35eae0c5a47b3dbcd36e67eb6f': ['pshetye/onnx-community-Florence-2-base-ft', 'a98317f5ae13ce0a6b4b875271b248ee51c822df'],
   'onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a8e416c0acfeecc08a694d14ef25f2231': ['pshetye/onnx-community-Kokoro-82M-v1.0-ONNX', '6b653569b14e4cd12fedf0813761ddbf6bed4b8f'],

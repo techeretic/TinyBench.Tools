@@ -29,6 +29,7 @@ self.onmessage = async (e: MessageEvent) => {
     if (m.type === 'open') {
       ort ??= await import(/* @vite-ignore */ `${m.ortBase}ort.webgpu.min.mjs`);
       ort.env.wasm.wasmPaths = m.ortBase;
+      ort.env.logLevel = 'error'; // model-load warnings (e.g. deprecated attributes) aren't the visitor's concern
       // Threads need cross-origin isolation, which static hosting can't turn on.
       ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
       const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('ai-models');

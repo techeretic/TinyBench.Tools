@@ -868,6 +868,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'photo-noise-remover',
+    name: 'Photo Noise Remover',
+    icon: 'photoDenoise',
+    category: 'images',
+    summary: 'Clean grain and colour speckles out of night, indoor and high-ISO photos, camera RAW included.',
+    description: 'Remove noise from photos shot in low light or at high ISO, on your own device. Camera RAW files (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF and more) are cleaned from the decoder’s 16-bit data, before anything is rounded to 8 bits, where grain is easiest to tell from detail. Choose the AI model for the best quality or the classic filter for speed, set how much grain and how many colour speckles to remove, and check the result at 100%. Save as JPEG, PNG, WebP, AVIF, or 16-bit PNG or TIFF for further editing, with the EXIF kept. Several photos at once come as a ZIP. Nothing is uploaded.',
+    keywords: ['photo noise remover', 'denoise photo', 'remove noise from photo', 'raw denoise', 'high iso noise reduction', 'ai denoise', 'reduce grain', 'night photo noise', 'noise reduction online', 'dng denoise', 'remove color noise', 'low light photo fix'],
+    howTo: ['Choose AI (download the model once, 118 MB) or Classic.', 'Drop one or more RAW files or photos and press Remove noise.', 'Compare at 100%, adjust grain, colour and detail, then download, or save all photos as a ZIP.'],
+    faq: [
+      onDeviceAi('photos'),
+      { q: 'How long does it take?', a: 'It depends entirely on your device. The AI model runs on the graphics chip when the browser can use it (WebGPU) and on the processor otherwise, which is many times slower. As a rough guide, a 24-megapixel RAW file takes well under a minute on a fast graphics chip and can take many minutes on a phone or an older computer. The tool shows progress and the time left as it works, and you can stop it. Classic mode is much faster.' },
+      { q: 'Why does RAW give better results?', a: 'A RAW file keeps the sensor’s full data. The tool cleans it at 16 bits, before it is rounded to the 8 bits of a JPEG, so faint detail in the shadows survives and the noise hasn’t been sharpened and compressed into blotches by the camera.' },
+      { q: 'Where does the strength come from?', a: 'From the ISO the photo was shot at, read from its EXIF: more at high ISO, less at low ISO. Move the sliders to change it; they update the preview without running the model again. "Keep detail" gives back fine texture on edges, hair and fabric.' },
+      { q: 'Is the EXIF kept?', a: 'Yes, in JPEG, PNG, WebP and the 16-bit files: camera, lens, date and exposure settings, with an option to remove the location. AVIF files are saved without EXIF.' },
+    ],
+  },
+  {
     slug: 'image-resizer',
     name: 'Image Resizer',
     icon: 'resize',

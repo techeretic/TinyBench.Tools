@@ -56,6 +56,7 @@ export const ICONS = {
   altText: '<rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 14-4.5-4.5L9 17"/><path d="M7 21h10"/>',
   portrait: '<circle cx="12" cy="9" r="3.5"/><path d="M5.5 20c.8-3.3 3.4-5.5 6.5-5.5s5.7 2.2 6.5 5.5"/><path d="M3 5v2M3 11v2M21 5v2M21 11v2M3 17v2M21 17v2" stroke-dasharray="1 2"/>',
   denoise: '<path d="M3 12h2l2-5 3 10 3-12 3 9 2-2h3"/><path d="M4 20 20 4" stroke-dasharray="2 2"/>',
+  photoDenoise: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M20.5 16l-5-5-9 8.5"/><path d="M7 8.5h.01M10 7.5h.01M7.5 12h.01M11 10.5h.01M14 8h.01" stroke-width="2.4"/>',
   heicRaw: '<path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.2"/><path d="M18.5 4.5h2m-1-1v2"/>',
   imageSplit: '<rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/>',
   imageCompare: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 2v20"/><path d="m7 10-2 2 2 2"/><path d="m17 10 2 2-2 2"/>',

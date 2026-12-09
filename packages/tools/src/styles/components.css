@@ -691,6 +691,11 @@ button.chip[aria-pressed='true'] { background: var(--cat); color: var(--color-su
 .js-problems li { display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; }
 .js-at { font: inherit; font-size: 0.8rem; font-variant-numeric: tabular-nums; padding: 0 var(--space-1); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); cursor: pointer; }
 .js-at:disabled { cursor: default; }
+.pn-stage { cursor: crosshair; }
+.pn-format { min-width: 0; max-width: 100%; }
+.pn-loupe { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-2); }
+.pn-loupe figure { margin: 0; display: grid; gap: var(--space-1); justify-items: start; }
+.pn-loupe canvas { display: block; width: 100%; max-width: 240px; height: auto; image-rendering: pixelated; border-radius: var(--radius-md); background: var(--color-surface-sunken); }
 .hr-raw { border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); margin: 0; }
 .hr-raw legend { padding: 0 var(--space-1); font-weight: 600; }
 .hr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
