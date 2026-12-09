@@ -247,6 +247,8 @@ test('shows the speed note, the model notice, and passes an accessibility check'
 });
 
 test('AI mode on a JPEG: cleaner result, ISO-based strength, EXIF kept, 100% view moves', async ({ page }) => {
+  // The AI runs on the processor in CI (no graphics chip there), so allow it more time.
+  test.setTimeout(180_000);
   await open(page);
   const { noisy } = await noisyPng(page, 900, 600, 0.05);
   // Make it a JPEG shot at ISO 6400 by a known camera.
@@ -272,9 +274,16 @@ test('AI mode on a JPEG: cleaner result, ISO-based strength, EXIF kept, 100% vie
   expect(isoOf(x)).toBe(6400);
   expect(new TextDecoder().decode(x.ifd0.find((e) => e.tag === 0x0110)!.bytes)).toContain('Night 1');
   // Smoother than what went in (the stand-in model blurs).
-  const rough = (b: number[]) => { let s = 0; for (let i = 4; i < b.length; i += 4) s += Math.abs(b[i] - b[i - 4]); return s / (b.length / 4); };
-  const px = (buf: Buffer) => page.evaluate(async (b) => { const bmp = await createImageBitmap(new Blob([new Uint8Array(b)])); const c = new OffscreenCanvas(bmp.width, bmp.height); const x = c.getContext('2d')!; x.drawImage(bmp, 0, 0); return Array.from(x.getImageData(0, 0, c.width, c.height).data); }, Array.from(buf));
-  expect(rough(await px(out))).toBeLessThan(rough(await px(Buffer.from(withIso))) * 0.8);
+  // Measured in the page, so only one number comes back (not every pixel).
+  const rough = (buf: Uint8Array) => page.evaluate(async (b64) => {
+    const bytes = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
+    const bmp = await createImageBitmap(new Blob([bytes]));
+    const c = new OffscreenCanvas(bmp.width, bmp.height); const x = c.getContext('2d')!; x.drawImage(bmp, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    let s = 0; for (let i = 4; i < d.length; i += 4) s += Math.abs(d[i] - d[i - 4]);
+    return s / (d.length / 4);
+  }, Buffer.from(buf).toString('base64'));
+  expect(await rough(out)).toBeLessThan((await rough(withIso)) * 0.8);
 });
 
 test('a camera RAW (DNG) is cleaned at 16 bits and saved as a 16-bit TIFF with its camera data', async ({ page }) => {
