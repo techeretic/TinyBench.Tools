@@ -414,5 +414,9 @@
  "fake-data-generator": {
   "phone": 2574,
   "wide": 1599
+ },
+ "xml-formatter": {
+  "phone": 1006,
+  "wide": 1255
  }
 }

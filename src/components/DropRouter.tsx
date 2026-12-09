@@ -8,6 +8,7 @@ import { toolHref } from '../../design-system/components/links';
 const ROUTES: { test: (f: File) => boolean; label: string; slugs: string[] }[] = [
   { test: (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name), label: 'PDF', slugs: ['merge-pdf', 'compress-pdf', 'split-pdf', 'organize-pdf', 'rotate-pdf', 'pdf-to-images', 'pdf-to-text', 'pdf-page-numbers', 'watermark-pdf', 'pdf-metadata', 'sign-pdf', 'protect-pdf', 'unlock-pdf'] },
   { test: (f) => f.type === 'image/svg+xml' || /\.svg$/i.test(f.name), label: 'SVG', slugs: ['svg-optimizer', 'image-converter', 'favicon-generator', 'base64'] },
+  { test: (f) => /\.(xml|xsd|xsl|xslt|rss|atom|gpx|kml|plist|xhtml)$/i.test(f.name) || /^(application|text)\/([\w.+-]+\+)?xml$/.test(f.type), label: 'XML', slugs: ['xml-formatter', 'diff-checker', 'hash-generator'] },
   { test: (f) => kindOf(f) !== 'other', label: 'phone or camera photo', slugs: ['heic-raw-converter'] },
   { test: (f) => f.type.startsWith('image/'), label: 'image', slugs: ['image-compressor', 'image-converter', 'image-resizer', 'image-cropper', 'remove-image-metadata', 'images-to-pdf', 'favicon-generator'] },
   { test: (f) => f.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|mkv)$/i.test(f.name), label: 'video', slugs: ['video-to-gif', 'audio-trimmer'] },

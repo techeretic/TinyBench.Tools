@@ -160,6 +160,23 @@ export const tools = [
     ],
   },
   {
+    slug: 'xml-formatter',
+    name: 'XML Formatter & XPath Tester',
+    icon: 'code-tree',
+    category: 'developer',
+    summary: 'Format, minify and validate XML, test XPath queries with highlighted matches, and convert XML ⇄ JSON.',
+    description: 'Pretty-print or minify XML and check that it’s well-formed: an error comes with its line and column, and one click shows it. Test XPath 1.0 expressions and see every match listed with its path and highlighted in the document, including attributes, text and namespaced elements. Convert XML to JSON (attributes, text and namespaces your way) and JSON back to XML. It uses your browser’s own XML parser and XPath engine, so results match what your code’s browser does, and nothing is uploaded.',
+    keywords: ['xml formatter', 'xml beautifier', 'pretty print xml', 'xml minify', 'xml validator', 'well-formed xml', 'xpath tester', 'xpath online', 'xpath evaluator', 'xml to json', 'json to xml', 'xml viewer', 'format xml'],
+    howTo: ['Paste XML or drop an .xml file. The status line says whether it’s well-formed, with the line and column of any error.', 'Pick Format to pretty-print or minify it, or XPath to run a query and see the matches highlighted.', 'Pick XML → JSON or JSON → XML to convert, choose how attributes and text are named, then copy or download the result.'],
+    faq: [
+      { q: 'Which XPath does it support?', a: 'XPath 1.0, run by your browser’s built-in engine: axes, predicates, functions such as count(), contains() and normalize-space(), and expressions that return a number, text or true/false. Prefixes declared in the document can be used as they are; an element in the default namespace is reached with the prefix d:, for example //d:item.' },
+      { q: 'Does formatting change my data?', a: 'No text is changed. Elements that mix text and child elements (such as a paragraph with <em> inside) are kept exactly as written, and elements that hold only text stay on one line. Whitespace between elements is replaced by the indentation you choose, and Minify removes it.' },
+      { q: 'How are attributes and repeated elements turned into JSON?', a: 'Attributes become keys with a prefix (@ by default), text next to attributes or children goes under #text, and elements with the same name become an array. An element with just text becomes a plain string. You can drop namespace prefixes and turn numbers and true/false into JSON values.' },
+      { q: 'Is it safe with untrusted XML?', a: 'Yes. Nothing is uploaded, and the browser’s parser never loads external entities, DTDs or other files, so XML bombs that rely on them don’t work here.' },
+      privacyFaq,
+    ],
+  },
+  {
     slug: 'fake-data-generator',
     name: 'Fake Data Generator',
     icon: 'table-dice',

@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-09T00:03:27Z',
+    title: 'XML Formatter & XPath Tester',
+    tool: 'xml-formatter',
+    text: 'Format, minify and check XML with exact error lines, test XPath queries with highlighted matches, and convert XML to JSON and back.',
+  },
+  {
     date: '2026-12-08T23:19:18Z',
     title: 'Fake Data Generator',
     tool: 'fake-data-generator',
