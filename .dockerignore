@@ -6,7 +6,6 @@ dist
 test-results
 playwright-report
 tests/.fixtures
-macos
 design-system/preview/public
 public/vendor
 public/models

@@ -97,7 +97,7 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
         sync();
       });
 
-      // The macOS app (PUBLIC_TB_APP=1, macos/) ships the site inside the app: no service worker.
+      // The macOS app (PUBLIC_TB_APP=1, built by the TinyBench.macOS repo) ships the site inside the app: no service worker.
       if ('serviceWorker' in navigator && import.meta.env.PROD && import.meta.env.PUBLIC_TB_APP !== '1') {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('/sw.js');

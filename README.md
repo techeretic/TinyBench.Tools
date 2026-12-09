@@ -23,6 +23,8 @@ Design canvas and decisions are tracked in Jira (space TOOL, epic TOOL-75).
 | `scripts/` | Post-build: social cards (`og-cards.mjs`) and the offline service worker (`build-sw.mjs`); `make-icons.mjs` renders the PNG icons |
 | `tests/` | Browser tests against the production build |
 
+The Mac app, which ships this site inside a native window, lives in its own repo, TinyBench.macOS.
+
 ## Develop
 
 Needs Node 22.
