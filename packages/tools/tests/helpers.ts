@@ -183,3 +183,12 @@ export function dng(): Buffer {
   const head = Buffer.from([0x49, 0x49, 42, 0, 8, 0, 0, 0]);
   return Buffer.concat([head, ifd, ...blobs, pix]);
 }
+
+/**
+ * Per-tool loops run only these tools when TB_TOOLS is set (a comma-separated list of slugs).
+ * scripts/test-changed.mjs sets it so a change to one tool doesn't re-test all of them.
+ */
+export function selected<T extends { slug: string }>(list: readonly T[]): T[] {
+  const only = (process.env.TB_TOOLS ?? '').split(',').filter(Boolean);
+  return only.length ? list.filter((t) => only.includes(t.slug)) : [...list];
+}

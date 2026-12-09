@@ -1,8 +1,8 @@
 import { tools, liveCategories } from '@pshetye/tools/registry';
-import { test, expect, openTool, overflow, pngSize } from './helpers';
+import { test, expect, openTool, overflow, pngSize, selected } from './helpers';
 
 test.describe('every tool page', () => {
-  for (const t of tools) {
+  for (const t of selected(tools)) {
     test(t.slug, async ({ page }) => {
       await openTool(page, t.slug);
       await expect(page.locator('h1').first()).toHaveText(t.name);

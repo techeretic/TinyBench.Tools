@@ -1,7 +1,7 @@
 // Every tool in the registry mounts, renders something and fits a 390 px phone.
 import { tools } from '../src/tools/registry';
 import { readdirSync } from 'node:fs';
-import { test, expect, openTool, toolText, overflow, FIXTURES } from './helpers';
+import { test, expect, openTool, toolText, overflow, FIXTURES, selected } from './helpers';
 
 test('registry and implementations match', () => {
   const impl = readdirSync(new URL('../src/tools/impl/', import.meta.url)).map((f) => f.replace(/\.tsx$/, ''));
@@ -9,7 +9,7 @@ test('registry and implementations match', () => {
 });
 
 test.describe('every tool', () => {
-  for (const t of tools) {
+  for (const t of selected(tools)) {
     test(t.slug, async ({ page }) => {
       await openTool(page, t.slug);
       await expect(page.locator('h1').first()).toContainText(t.name);

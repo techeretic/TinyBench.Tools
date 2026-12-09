@@ -24,6 +24,7 @@
     "preview:ds": "vite preview --config design-system/preview/vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "playwright test --project=chromium",
+    "test:changed": "node scripts/test-changed.mjs",
     "test:browsers": "playwright test --project=firefox --project=webkit --project=iphone --project=android",
     "measure": "node --experimental-strip-types scripts/measure-tools.mjs",
     "new-tool": "node scripts/new-tool.mjs",

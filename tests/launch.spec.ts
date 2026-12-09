@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { tools } from '@pshetye/tools/registry';
-import { test, expect, openTool } from './helpers';
+import { test, expect, openTool, selected } from './helpers';
 
 // Launch checklist (TOOL-95): accessibility on every kind of page in both schemes, and offline use.
 const PAGES = ['/', '/privacy/', '/settings/', '/self-host/', '/category/pdf/', '/tools/merge-pdf/', '/tools/json-formatter/', '/tools/image-compressor/', '/tools/password-generator/', '/nope/'];
@@ -21,7 +21,7 @@ for (const scheme of ['light', 'dark']) {
 test('accessibility: every tool page in light mode', async ({ page }) => {
   test.setTimeout(300_000);
   const fails: string[] = [];
-  for (const t of tools) {
+  for (const t of selected(tools)) {
     await openTool(page, t.slug);
     const { violations } = await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze();
     for (const v of violations) fails.push(`${t.slug} ${v.id}: ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`);

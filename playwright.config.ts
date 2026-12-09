@@ -28,7 +28,7 @@ export default defineConfig({
     { name: 'android', testMatch: /top10\/.*\.spec\.ts/, use: { ...devices['Pixel 7'] } },
   ],
   webServer: EXTERNAL ? undefined : {
-    command: `npx astro preview --port ${PORT}`,
+    command: `npx astro preview --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

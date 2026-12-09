@@ -30,6 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # test-changed.mjs compares with the previous commit
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
@@ -45,9 +47,12 @@ jobs:
       - run: npm run check:ds
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run build:tools
-      - run: npm run test:tools
+      # Only the tests this push or pull request can affect (scripts/test-changed.mjs); the daily
+      # run and manual runs test everything.
+      - run: node scripts/test-changed.mjs --suite tools --no-build $SELECT
         env:
           CI: true
+          SELECT: ${{ (github.event_name == 'push' && format('--base {0}', github.event.before)) || (github.event_name == 'pull_request' && format('--base {0}', github.event.pull_request.base.sha)) || '--all' }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
@@ -84,8 +89,11 @@ jobs:
         env:
           # Reads the repo's star count for the Star button (TOOL-161).
           GITHUB_TOKEN: ${{ github.token }}
-      # Browser tests against `astro preview` of this build; a failure blocks the deploy.
-      - run: npm test
+      # Browser tests against `astro preview` of this build; a failure blocks the deploy. Only the
+      # tests this change can affect; the daily run and manual runs test everything.
+      - run: node scripts/test-changed.mjs --suite site --no-build $SELECT
+        env:
+          SELECT: ${{ (github.event_name == 'push' && format('--base {0}', github.event.before)) || (github.event_name == 'pull_request' && format('--base {0}', github.event.pull_request.base.sha)) || '--all' }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:

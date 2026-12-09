@@ -93,13 +93,14 @@ Needs Node 22.23.4 or later.
 ```sh
 npm ci
 npm run dev                  # site at localhost:4321
-npm run build && npm test    # production build, then the browser tests in Chromium (port 4331)
+npm run test:changed         # builds, then only the tests your change can affect (--dry shows the plan)
+npm run build && npm test    # production build, then every site browser test in Chromium (port 4331)
 npm run test:browsers        # the top 10 tools in Firefox, WebKit, iPhone and Android (nightly in CI)
 npm run dev:tools            # tools playground at localhost:4322
 npm run dev:ds               # design-system preview at localhost:4330
 ```
 
-The tools live in [`packages/tools`](packages/tools) (imported as `@pshetye/tools`); edit them there and push. Every push to `main`, and every pull request, runs the type checks, the design-system check, both builds and every browser test. Pushes to `main` then deploy to [tinybench.tools](https://tinybench.tools).
+The tools live in [`packages/tools`](packages/tools) (imported as `@pshetye/tools`); edit them there and push. Every push to `main`, and every pull request, runs the type checks, the design-system check, both builds and the browser tests the change can affect; the daily run tests everything. Pushes to `main` then deploy to [tinybench.tools](https://tinybench.tools).
 
 ```sh
 npm run typecheck:tools && npm run check:ds && npm run build:tools && npm run test:tools

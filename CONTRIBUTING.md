@@ -114,9 +114,10 @@ These are what CI runs on your pull request. Run them before you push:
 
 ```sh
 npm run typecheck:tools && npm run check:ds         # types and design-system rules
-npm run build:tools && npm run test:tools           # the library's tests (~10 minutes for all of them)
-npm run build && npm test                           # the site's tests
+npm run test:changed                                # builds, then only the tests your change can affect
 ```
+
+`test:changed` compares your branch with its upstream (uncommitted files included) and follows the import graph, so a change to one tool runs that tool's tests, and a change to a shared file runs the tests of every tool that uses it. Add `--dry` to see the plan. To run everything: `npm run build:tools && npm run test:tools` (the library, ~10 minutes) and `npm run build && npm test` (the site). CI tests only what changed on pushes and pull requests, and everything once a day.
 
 While you work, run just your tool's tests:
 
