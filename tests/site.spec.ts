@@ -32,6 +32,39 @@ test.describe('site pages', () => {
   }
 });
 
+test('structured data: tool and category pages (#13)', async ({ page }) => {
+  type Node = Record<string, any>;
+  const ld = async (path: string): Promise<Node[]> => {
+    await page.goto(path);
+    const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
+    const data = JSON.parse(raw!);
+    return data['@graph'] ?? [data];
+  };
+  const trail = async () => page.locator('.tb-crumbs a, .tb-crumbs [aria-current]').allTextContents();
+  const absolute = (n: Node[]) => JSON.stringify(n).match(/"(https?:[^"]+)"/g)!.every((u) => u.startsWith('"https://tinybench.tools/'));
+  for (const t of selected(tools)) {
+    const graph = await ld(`/tools/${t.slug}/`);
+    const app = graph.find((n) => n['@type'] === 'WebApplication')!;
+    expect(app, t.slug).toBeTruthy();
+    expect(app.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'USD' });
+    expect(app.url).toBe(`https://tinybench.tools/tools/${t.slug}/`);
+    expect(app.isAccessibleForFree).toBe(true);
+    const crumbs = graph.find((n) => n['@type'] === 'BreadcrumbList')!;
+    expect(crumbs.itemListElement.map((i: Node) => i.name), t.slug).toEqual(await trail());
+    expect(absolute(graph), t.slug).toBe(true);
+    if (t.faq?.length) {
+      const faq = graph.find((n) => n['@type'] === 'FAQPage')!;
+      const shown = await page.locator('.tb-faq').evaluateAll((els) => els.map((e) => ({ q: e.querySelector('summary')!.textContent, a: e.querySelector('p')!.textContent })));
+      expect(faq.mainEntity.map((q: Node) => ({ q: q.name, a: q.acceptedAnswer.text })), t.slug).toEqual(shown);
+    }
+  }
+  for (const c of liveCategories) {
+    const [crumbs] = await ld(`/category/${c.id}/`);
+    expect(crumbs['@type']).toBe('BreadcrumbList');
+    expect(crumbs.itemListElement.map((i: Node) => i.name)).toEqual(await trail());
+  }
+});
+
 test('privacy: lists every tool that uses the network (#16)', async ({ page }) => {
   // A tool that shows the network note must be flagged `network` in the registry, so the Privacy page lists it.
   const impl = new URL('../packages/tools/src/tools/impl/', import.meta.url);

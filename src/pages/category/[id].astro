@@ -6,14 +6,16 @@ import SidePanel from '../../../design-system/components/SidePanel';
 import { liveCategories, toolsIn, type Category } from '@pshetye/tools/registry';
 import { toolHref } from '../../../design-system/components/links';
 import { newSlugs } from '../../lib/added';
+import { breadcrumbs } from '../../lib/jsonld';
 
 export function getStaticPaths() {
   return liveCategories.map((c) => ({ params: { id: c.id }, props: { category: c } }));
 }
 const { category } = Astro.props as { category: Category };
 const list = toolsIn(category.id);
+const jsonLd = { '@context': 'https://schema.org', ...breadcrumbs(category) };
 ---
-<Base title={`Free ${category.name} tools, no upload · TinyBench.Tools`} description={`${category.blurb} ${list.length} free tools that run entirely in your browser.`} cat={category.id}>
+<Base title={`Free ${category.name} tools, no upload · TinyBench.Tools`} description={`${category.blurb} ${list.length} free tools that run entirely in your browser.`} cat={category.id} jsonLd={jsonLd}>
   <div class="tb-shell">
     <SidePanel client:idle open={category.id} newSlugs={newSlugs} />
     <div class="tb-main">

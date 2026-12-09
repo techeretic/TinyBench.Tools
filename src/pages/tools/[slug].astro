@@ -10,6 +10,7 @@ import ToolBand from '../../../design-system/components/ToolBand';
 import { tools, toolsIn, categoryById, type ToolMeta } from '@pshetye/tools/registry';
 import { toolHref, categoryHref } from '../../../design-system/components/links';
 import { newSlugs } from '../../lib/added';
+import { breadcrumbs, webApplication } from '../../lib/jsonld';
 
 export function getStaticPaths() {
   return tools.map((t) => ({ params: { slug: t.slug }, props: { tool: t } }));
@@ -20,7 +21,8 @@ const more = toolsIn(tool.category).filter((t) => t.slug !== tool.slug).slice(0,
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebApplication', name: tool.name, description: tool.description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0' } },
+    webApplication(tool),
+    breadcrumbs(cat, tool),
     ...(tool.faq?.length ? [{ '@type': 'FAQPage', mainEntity: tool.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
   ],
 };
