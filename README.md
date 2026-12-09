@@ -125,7 +125,7 @@ npm run typecheck:tools && npm run check:ds && npm run build:tools && npm run te
 
 </details>
 
-Ticket numbers such as TOOL-75 in commits and code comments point to the maintainer's private tracker; the commit message or comment next to each one says what changed and why.
+Work is tracked in [GitHub Issues](https://github.com/techeretic/TinyBench.Tools/issues). Before 2026-12-09 it lived in a private tracker, so older commits and code comments mention ticket numbers like TOOL-75; the commit message or comment next to each one says what changed and why. See [#11](https://github.com/techeretic/TinyBench.Tools/issues/11) for the move.
 
 ## 🔐 Security
 
