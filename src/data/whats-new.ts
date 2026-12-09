@@ -23,6 +23,11 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-09T05:29:00Z',
+    title: 'Release 1.0.0: the source is public, and a self-hosted image to match',
+    text: 'The code is now public on GitHub (source available), and version 1.0.0 of the self-hosted container image has every tool released so far: run ghcr.io/techeretic/tinybench:1.0.0 on your own server. Missing a tool? Request it from the footer, where others can vote for it.',
+  },
+  {
     date: '2026-12-09T04:48:00Z',
     title: 'Photo Noise Remover',
     tool: 'photo-noise-remover',
