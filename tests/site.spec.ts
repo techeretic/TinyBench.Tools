@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { tools, liveCategories } from '@pshetye/tools/registry';
 import { test, expect, openTool, overflow, pngSize, selected } from './helpers';
 
@@ -29,6 +30,18 @@ test.describe('site pages', () => {
       expect(await overflow(page)).toBeLessThanOrEqual(0);
     });
   }
+});
+
+test('privacy: lists every tool that uses the network (#16)', async ({ page }) => {
+  // A tool that shows the network note must be flagged `network` in the registry, so the Privacy page lists it.
+  const impl = new URL('../packages/tools/src/tools/impl/', import.meta.url);
+  const withNote = readdirSync(impl).filter((f) => readFileSync(new URL(f, impl), 'utf8').includes('<NetworkNote')).map((f) => f.replace(/\.tsx$/, '')).sort();
+  const flagged = tools.filter((t) => t.network).map((t) => t.slug).sort();
+  expect(flagged).toEqual(withNote);
+  expect(flagged.length).toBeGreaterThan(0);
+  await page.goto('/privacy/');
+  for (const slug of flagged) await expect(page.locator(`[data-testid="network-tools"] a[href="/tools/${slug}/"]`)).toHaveCount(1);
+  await expect(page.locator('[data-testid="network-tools"]')).toContainText('model-hosting site');
 });
 
 test('home: self-host button opens the self-host page (#15)', async ({ page }) => {

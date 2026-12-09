@@ -35,6 +35,7 @@ const SUITES = opt('--suite') ? [opt('--suite')] : ['tools', 'site'];
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim();
 
 // ---------- what changed ----------
+let DIFF_BASE, DIFF_HEAD; // kept for registryEntries()
 function changedFiles() {
   if (flag('--all')) return null;
   let base = opt('--base');
@@ -46,6 +47,7 @@ function changedFiles() {
       base = git('merge-base', 'HEAD', upstream);
     }
     const head = opt('--head');
+    DIFF_BASE = base; DIFF_HEAD = head;
     const files = new Set(head
       ? git('diff', '--name-only', base, head).split('\n')
       : [
@@ -174,6 +176,45 @@ const libShell = reach(LIB_SHELL_FILES.filter((f) => existsSync(join(ROOT, f))),
 // What the site itself imports from the library.
 const siteShell = reach([...walk('src'), ...walk('design-system/components')], { intoTools: false });
 
+// A change inside tool entries of the registry: the slugs of those entries, or null if any changed
+// line is outside an entry (shared FAQ text, categories, exports) or adds/removes a tool.
+const REGISTRY = `${LIB_SRC}/tools/registry.js`;
+function registryEntries() {
+  try {
+    const range = DIFF_HEAD ? [DIFF_BASE, DIFF_HEAD] : [DIFF_BASE];
+    const diff = git('diff', '-U0', ...range, '--', REGISTRY);
+    const text = DIFF_HEAD ? git('show', `${DIFF_HEAD}:${REGISTRY}`) : readFileSync(join(ROOT, REGISTRY), 'utf8');
+    const lines = text.split('\n');
+    if (/^[-+]\s+slug: /m.test(diff)) return null; // a tool added, removed or renamed
+    const slugs = new Set();
+    for (const m of diff.matchAll(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm)) {
+      const start = Number(m[1]);
+      const count = m[2] === undefined ? 1 : Number(m[2]);
+      for (let n = Math.max(start, 1); n <= start + Math.max(count, 1) - 1; n++) {
+        let i = n - 1; // 0-based; walk up to the entry's slug line
+        let slug = null;
+        for (let j = i; j >= 0; j--) {
+          if (j < i && /^  \}/.test(lines[j])) break; // passed the end of an earlier entry
+          const s = /^    slug: '([^']+)'/.exec(lines[j]);
+          if (s) { if (/^  \{\s*$/.test(lines[j - 1] ?? '')) slug = s[1]; break; }
+        }
+        if (!slug) return null;
+        slugs.add(slug);
+      }
+    }
+    return slugs.size ? slugs : null;
+  } catch {
+    return null;
+  }
+}
+
+/** A .ts or .d.ts file with only types and interfaces in it changes nothing at runtime. */
+function typesOnly(f) {
+  if (!/\.ts$/.test(f) || !existsSync(join(ROOT, f))) return false;
+  const code = readFileSync(join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  return !/^\s*(export\s+)?(default\b|const\b|let\b|var\b|function\b|async\b|class\b|enum\b|\{|\*)|^\s*export\s*\{|^\s*export\s*\*|^\s*import\s+(?!type\b)/m.test(code);
+}
+
 // ---------- the plan ----------
 const DOCS = (f) => /\.md$/i.test(f) || /^(docs|packages\/tools\/docs)\//.test(f) || /^(LICENSE|NOTICE)/.test(f) || f === '.gitignore';
 // Only the container image's own workflow tests these.
@@ -192,6 +233,16 @@ function plan(changed) {
       if (f.startsWith(IMPL) && f.endsWith('.tsx')) {
         if (!existsSync(join(ROOT, f))) { p.tools.all = p.site.all = true; why.push(`${f} removed`); continue; }
         p.tools.slugs.add(slugOf(f)); p.site.slugs.add(slugOf(f)); continue;
+      }
+      if (typesOnly(f)) continue; // no runtime code: the type check covers it
+      if (f === REGISTRY) {
+        const entries = registryEntries();
+        if (entries) {
+          // Tool metadata only: those tools' library tests; the site shows the registry everywhere.
+          entries.forEach((s) => p.tools.slugs.add(s));
+          p.site.all = true; why.push(`${f}: tool entries (${[...entries].join(', ')}) feed every site page`);
+          continue;
+        }
       }
       if (f.startsWith(`${LIB_SRC}/`)) {
         const users = [...toolDeps].filter(([, d]) => d.has(f)).map(([s]) => s);

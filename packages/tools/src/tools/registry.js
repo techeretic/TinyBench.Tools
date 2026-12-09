@@ -523,6 +523,7 @@ export const tools = [
   },
   {
     slug: 'api-tester',
+    network: true,
     name: 'API Tester',
     icon: 'api',
     category: 'developer',
@@ -689,6 +690,7 @@ export const tools = [
   },
   {
     slug: 'ai-chat',
+    network: true,
     name: 'AI Chat',
     icon: 'chat',
     category: 'ai',
@@ -706,6 +708,7 @@ export const tools = [
   },
   {
     slug: 'mcp-tester',
+    network: true,
     name: 'MCP Server Tester',
     icon: 'mcp',
     category: 'ai',

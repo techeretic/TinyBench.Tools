@@ -3,13 +3,35 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SELF_HOSTED } from '../lib/build';
+import { tools } from '@pshetye/tools/registry';
+import { toolHref } from '../../design-system/components/links';
+// Tools that send requests to an address the user enters (#16): flagged `network` in the registry.
+const netTools = tools.filter((t) => t.network);
 ---
 <Base title="Privacy · TinyBench.Tools" description="How TinyBench.Tools handles your data: it doesn't. Every tool runs locally in your browser.">
   <Header />
   <main id="content" class="tb-container tb-prose">
     <h1 class="tb-display lg">Privacy</h1>
     <p class="tb-lead"><b>Your files and text never leave your device.</b> Every tool runs in your browser with JavaScript and the browser's own features. No server receives your data, and there is no account.</p>
-    <p>You don't have to take our word for it: every tool page shows a live count of the bytes it sends, which stays at 0 unless you use a tool that talks to a server you choose, such as the API Tester. Turn Wi-Fi off and the tools keep working.</p>
+    <p>You don't have to take our word for it: every tool page shows a live count of the bytes it sends, which stays at 0 unless you use one of the {netTools.length} tools below that talk to a server you choose. Turn Wi-Fi off and the tools keep working.</p>
+
+    <h2 class="tb-display sm" id="network">Tools that use the network</h2>
+    <p>Almost every tool works fully on your device. These are the exceptions:</p>
+    <ul data-testid="network-tools">
+      <li>
+        {netTools.map((t, i) => <>{i > 0 && (i === netTools.length - 1 ? ' and ' : ', ')}<a href={toolHref(t.slug)}>{t.name}</a></>)}
+        {' '}send requests to the address you type in, because that's what they're for. Requests go straight from your browser to that address. Point them at a server on your own machine and nothing leaves it.
+      </li>
+      <li>
+        AI tools download a model the first time you choose one. Small models come from {SELF_HOSTED ? 'this server' : 'this site'} itself. Large ones come from TinyBench's own copies on a public model-hosting site, and from the original publisher's copy only if those can't be reached. It's a download to your device, not an upload, and after that the model runs on your device, even offline. <a href="/credits/#models">Credits</a> names every model and where it comes from.
+      </li>
+      <li>
+        The counter on each tool counts what the page sends: the body of every request, and the address details of requests to other sites. Downloads of the site's own files and of models aren't counted, because nothing of yours goes out with them.
+      </li>
+      <li>
+        {SELF_HOSTED ? 'This self-hosted copy has no visit counter at all.' : <>The visit counter described under <a href="#analytics">Analytics</a> isn't in the tool counter either. The self-hosted version has no visit counter at all.</>}
+      </li>
+    </ul>
     {SELF_HOSTED ? (
       <>
         <h2 class="tb-display sm">Hosting</h2>

@@ -29,4 +29,6 @@ export interface ToolMeta {
   keywords: string[];
   howTo: string[];
   faq?: Faq[];
+  /** Sends requests to an address the user enters (API Tester, AI Chat, MCP Server Tester). Listed on the site's Privacy page. */
+  network?: true;
 }
