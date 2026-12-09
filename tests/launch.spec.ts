@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { tools } from '@pshetye/tools/registry';
-import { test, expect, openTool, selected } from './helpers';
+import { test, expect, openTool, selected, waitForOfflineCopy } from './helpers';
 
 // Launch checklist (TOOL-95): accessibility on every kind of page in both schemes, and offline use.
 const PAGES = ['/', '/privacy/', '/settings/', '/self-host/', '/category/pdf/', '/tools/merge-pdf/', '/tools/json-formatter/', '/tools/image-compressor/', '/tools/password-generator/', '/nope/'];
@@ -31,17 +31,7 @@ test('accessibility: every tool page in light mode', async ({ page }) => {
 
 test('offline: after one visit, home and tool pages load with no network', async ({ page, context }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
-  // Let the worker finish caching (core install + background warm).
-  await page.waitForFunction(async () => {
-    const reg = await navigator.serviceWorker.getRegistration();
-    return new Promise<boolean>((res) => {
-      const on = (e: MessageEvent) => { if (e.data?.type === 'tb:offline') { navigator.serviceWorker.removeEventListener('message', on); res(e.data.have === e.data.total); } };
-      navigator.serviceWorker.addEventListener('message', on);
-      reg?.active?.postMessage('status');
-      setTimeout(() => res(false), 2000);
-    });
-  }, null, { timeout: 60_000, polling: 1000 });
+  await waitForOfflineCopy(page);
   await context.setOffline(true);
   for (const slug of ['merge-pdf', 'json-formatter', 'qr-code-generator']) {
     await page.goto(`/tools/${slug}/`);

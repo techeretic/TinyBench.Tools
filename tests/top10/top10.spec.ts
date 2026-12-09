@@ -2,11 +2,41 @@
 // desktop, WebKit on an iPhone and Chromium on an Android phone. Each tool: load, run on a
 // sample, get a result. PDF and image tools also get a large file (~50 MB PDF, 20 MP photo).
 // Deploys run these in Chromium only; .github/workflows/browsers.yml runs every project nightly.
+//
+// Privacy claims (#19): every test records each request the page and its workers make, and fails
+// on an upload (a request with a body) or any request to another site. With TB_OFFLINE=1 (npm run
+// test:offline) each test starts from a fresh browser, visits the site once, waits for the offline
+// copy, goes offline, and only then uses the tool. Large-file tests are skipped offline.
 import { readFileSync, statSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import type { Download, Page } from '@playwright/test';
-import { test, expect, openTool } from '../helpers';
+import { test, expect, openTool, waitForOfflineCopy } from '../helpers';
 import { BIG_PDF, BIG_PDF_PAGES, PHOTO_20MP, PHOTO_W, PHOTO_H, SMALL_JPG, TEXT_PDF } from './fixtures';
+
+const OFFLINE = process.env.TB_OFFLINE === '1';
+// The anonymous visit counter named on the Privacy page; it carries nothing from the tools.
+const VISIT_COUNTER = /(^|\.)cloudflareinsights\.com$/;
+let sent: string[] = [];
+
+test.beforeEach(async ({ page, context, baseURL }, info) => {
+  sent = [];
+  const home = new URL(baseURL!).origin;
+  context.on('request', (r) => {
+    const u = new URL(r.url());
+    if (!/^https?:$/.test(u.protocol) || VISIT_COUNTER.test(u.hostname)) return;
+    if (u.origin !== home) sent.push(`request to another site: ${r.method()} ${r.url()}`);
+    else if (r.postDataBuffer()?.length) sent.push(`upload: ${r.method()} ${u.pathname} (${r.postDataBuffer()!.length} bytes)`);
+  });
+  if (OFFLINE) {
+    test.skip(/large/.test(info.title), 'large files run online only');
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await waitForOfflineCopy(page);
+    await context.setOffline(true);
+  }
+});
+test.afterEach(() => {
+  expect(sent, 'nothing leaves the device').toEqual([]);
+});
 
 const ALPHA = new URL('../fixtures/alpha.pdf', import.meta.url).pathname;
 const LARGE = { timeout: 300_000 };
