@@ -22,20 +22,21 @@ const jsonLd = {
 ---
 <Base
   title="TinyBench.Tools: tiny tools that run in your browser"
-  description={`${tools.length} free tools for PDFs, images, code, text and design. Everything runs on your device: nothing is uploaded, no account, and it works offline.`}
+  description={`${tools.length} free browser tools for PDFs, images, code and text. Nothing is uploaded, they work offline, and you can self-host the whole site.`}
   jsonLd={jsonLd}
 >
   <Header />
   <main id="content">
     <section class="tb-container tb-hero">
-      <h1 class="tb-display xl">Tiny tools<br />for everyday<br />work.</h1>
+      <h1 class="tb-display xl">The toolbox <br />you actually <br />own.</h1>
       <div class="tb-hero-side">
         <div class="tb-hero-search"><SearchButton client:load label={`Search ${tools.length} tools`} /></div>
         <div class="tb-stats">
           <div class="tb-stat ink"><span class="tb-eyebrow">Tools</span><b>{tools.length}</b></div>
           <div class="tb-stat"><span class="tb-eyebrow">Uploaded</span><b data-tb-sent>0 bytes</b></div>
         </div>
-        <p class="tb-hero-note">Everything runs in your browser. No account, no upload, and it keeps working offline.</p>
+        <p class="tb-hero-note">{tools.length} free tools for PDFs, images, media, code and text. Use them in your browser, take them offline, or run them on your own server. Your files stay on your device. No account, no ads.</p>
+        <a class="btn tb-hero-selfhost" href="/self-host/" data-testid="selfhost-link">Self-host TinyBench</a>
       </div>
     </section>
 

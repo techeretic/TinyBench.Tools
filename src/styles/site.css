@@ -17,6 +17,7 @@
 .tb-hero-search .tb-search { width: 100%; min-height: 64px; font-size: 1.25rem; color: var(--color-text); box-shadow: var(--tb-offset); }
 .tb-hero-search .tb-search:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--color-text); }
 .tb-hero-note { margin: 0; font-weight: 500; }
+.tb-hero-selfhost { align-self: flex-start; display: inline-flex; align-items: center; min-height: var(--tb-touch); text-decoration: none; }
 @media (max-width: 900px) { .tb-hero > h1, .tb-hero-side { grid-column: 1 / -1; } }
 .tb-section { padding-block: var(--space-8); }
 .tb-section-title { margin: 0 0 var(--space-5); padding-top: var(--space-4); border-top: var(--tb-rule) solid var(--color-text); }
@@ -74,6 +75,7 @@
 .tb-prose > *, .tb-prose > astro-island > * { max-width: 46rem; }
 .tb-prose h2 { margin: var(--space-10) 0 var(--space-3); padding-top: var(--space-3); border-top: var(--tb-rule) solid var(--color-text); }
 .tb-prose p, .tb-prose li { font-size: 1.0625rem; line-height: 1.65; }
+.tb-code { overflow-x: auto; padding: var(--space-4); border: var(--border-w) solid var(--color-text); background: var(--color-surface-sunken); font-size: 0.9375rem; }
 .tb-lead { font-size: 1.25rem; margin-top: var(--space-6); }
 .tb-notfound { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--tb-gutter); align-items: end; padding-block: var(--space-10); }
 .tb-notfound .tb-display.xl { margin: 0; font-size: clamp(6rem, 4rem + 10vw, 14rem); }

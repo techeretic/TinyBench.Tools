@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-09T07:00:00Z',
+    title: 'Self-host TinyBench',
+    href: '/self-host/',
+    text: 'A new page with everything you need to run the whole site on your own server: one command, the HTTPS note for other devices, versions and updates.',
+  },
+  {
     date: '2026-12-09T05:29:00Z',
     title: 'Release 1.0.0: the source is public, and a self-hosted image to match',
     text: 'The code is now public on GitHub (source available), and version 1.0.0 of the self-hosted container image has every tool released so far: run ghcr.io/techeretic/tinybench:1.0.0 on your own server. Missing a tool? Request it from the footer, where others can vote for it.',

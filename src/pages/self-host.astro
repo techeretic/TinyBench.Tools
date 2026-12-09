@@ -1,0 +1,36 @@
+---
+// Self-host (#15): run the whole site from the container image. Every fact here matches the
+// README's Self-host section; change both together.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { tools } from '@pshetye/tools/registry';
+import { REPO_URL } from '../lib/repo';
+const IMAGE = 'ghcr.io/techeretic/tinybench';
+---
+<Base title="Self-host TinyBench · TinyBench.Tools" description={`Run all ${tools.length} TinyBench tools on your own server: one small container image for amd64 and arm64, with no visit counter and no outside requests.`}>
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">Self-host TinyBench</h1>
+    <p class="tb-lead">Run the whole site on your own machine. The container image is about 33 MB, works on amd64 and arm64, has no visit counter, and makes no requests to other sites on its own.</p>
+
+    <h2 class="tb-display sm" id="start">Start it</h2>
+    <pre class="tb-code"><code>docker run -d -p 8080:80 --name tinybench {IMAGE}</code></pre>
+    <p>Then open <code>http://localhost:8080</code>. Or use <a href={`${REPO_URL}/blob/main/docker-compose.yml`}>the compose file</a> from the repo:</p>
+    <pre class="tb-code"><code>docker compose up -d</code></pre>
+
+    <h2 class="tb-display sm" id="https">From other devices, use HTTPS</h2>
+    <p>Browsers allow the AI tools (they save models on the device) and offline use only on <code>https://</code> or <code>localhost</code>. At a plain <code>http://</code> network address, like <code>http://192.168.1.20:8080</code>, the other tools work but the AI tools won't run. Put the container behind your HTTPS reverse proxy; any domain or port works.</p>
+
+    <h2 class="tb-display sm" id="updates">Versions and updates</h2>
+    <p>Every release is published as <code>X.Y.Z</code>, <code>X.Y</code> and <code>latest</code>. To update, pull the image and restart the container. To stay on one version, use its tag, like <code>{IMAGE}:1.0.0</code>, and to go back, run the tag you had before. <a href={`${REPO_URL}/releases`}>Releases</a> lists every version.</p>
+
+    <h2 class="tb-display sm" id="offline">Offline</h2>
+    <p>Once your browser has loaded it over HTTPS or <code>localhost</code>, the tools keep working with no internet, just like on tinybench.tools.</p>
+
+    <h2 class="tb-display sm" id="build">Build it yourself</h2>
+    <pre class="tb-code"><code>docker build -t tinybench .</code></pre>
+    <p>The <a href={REPO_URL} data-testid="selfhost-source">code</a> is public under the Functional Source License (FSL-1.1-ALv2), and each release becomes Apache-2.0 two years after it ships. <a href="/credits/">Credits</a> lists the software and models it includes.</p>
+  </main>
+  <Footer />
+</Base>

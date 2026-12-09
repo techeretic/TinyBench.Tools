@@ -2,7 +2,7 @@
   <a href="https://tinybench.tools">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/readme/home-dark.png">
-      <img src="docs/readme/home-light.png" alt="TinyBench.Tools home page: Tiny tools for everyday work. 106 tools, 0 bytes uploaded." width="100%">
+      <img src="docs/readme/home-light.png" alt="TinyBench.Tools home page: The toolbox you actually own. 106 tools, 0 bytes uploaded, and a Self-host TinyBench button." width="100%">
     </picture>
   </a>
 </p>
@@ -10,9 +10,9 @@
 <h1 align="center">TinyBench<span>.</span>Tools</h1>
 
 <p align="center">
-  <b>Tiny tools for everyday work.</b><br>
+  <b>The toolbox you actually own.</b><br>
   106 tools for PDFs, images, media, code, text and on-device AI.<br>
-  They run on your device: nothing is uploaded, there's no account, and they keep working offline.
+  Use them in your browser, take them offline, or <a href="https://tinybench.tools/self-host/">run them on your own server</a>. Nothing is uploaded and there's no account.
 </p>
 
 <p align="center">

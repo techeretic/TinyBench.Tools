@@ -18,7 +18,7 @@ test.describe('every tool page', () => {
 });
 
 test.describe('site pages', () => {
-  for (const path of ['/', '/privacy/', '/settings/', '/about/', '/credits/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
+  for (const path of ['/', '/privacy/', '/settings/', '/about/', '/self-host/', '/credits/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
     test(`${path} desktop + 390px`, async ({ page, errors }) => {
       const res = await page.goto(path, { waitUntil: 'networkidle' });
       expect(res!.status()).toBe(path === '/nope/' ? 404 : 200);
@@ -29,6 +29,16 @@ test.describe('site pages', () => {
       expect(await overflow(page)).toBeLessThanOrEqual(0);
     });
   }
+});
+
+test('home: self-host button opens the self-host page (#15)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveText('The toolbox you actually own.');
+  await page.getByTestId('selfhost-link').click();
+  await page.waitForURL('**/self-host/');
+  await expect(page.locator('h1')).toHaveText('Self-host TinyBench');
+  await expect(page.locator('pre').first()).toContainText('ghcr.io/techeretic/tinybench');
+  await expect(page.locator('footer a[href="/self-host/"]')).toHaveCount(1);
 });
 
 test('home links to every tool and category', async ({ page }) => {

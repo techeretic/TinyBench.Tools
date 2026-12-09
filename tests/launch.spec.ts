@@ -3,7 +3,7 @@ import { tools } from '@pshetye/tools/registry';
 import { test, expect, openTool } from './helpers';
 
 // Launch checklist (TOOL-95): accessibility on every kind of page in both schemes, and offline use.
-const PAGES = ['/', '/privacy/', '/settings/', '/category/pdf/', '/tools/merge-pdf/', '/tools/json-formatter/', '/tools/image-compressor/', '/tools/password-generator/', '/nope/'];
+const PAGES = ['/', '/privacy/', '/settings/', '/self-host/', '/category/pdf/', '/tools/merge-pdf/', '/tools/json-formatter/', '/tools/image-compressor/', '/tools/password-generator/', '/nope/'];
 
 for (const scheme of ['light', 'dark']) {
   for (const path of PAGES) {
@@ -49,6 +49,6 @@ test('offline: after one visit, home and tool pages load with no network', async
     await expect(page.locator('.tool-root')).not.toBeEmpty();
   }
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText('Tiny tools');
+  await expect(page.locator('h1')).toContainText('The toolbox you actually own');
   await context.setOffline(false);
 });
