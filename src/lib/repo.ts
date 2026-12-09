@@ -1,5 +1,6 @@
-// The source repository (TOOL-161). The "Star" button and the footer's source link only appear
-// once the repo is public: builds set PUBLIC_TB_REPO_PUBLIC=1 from then on (TOOL-147).
+// The source repository (TOOL-161). The "Star" button, the footer's source link and the request
+// links appear when PUBLIC_TB_REPO_PUBLIC=1: the deploy and the container image set it since the
+// repo went public on 2026-12-09 (TOOL-147).
 import { APP } from './build';
 
 export const REPO = 'techeretic/TinyBench.Tools';

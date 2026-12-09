@@ -13,6 +13,8 @@ COPY . .
 RUN npm ci --no-audit --no-fund
 # No visit counter in this build; no social card images (pages point at tinybench.tools' cards).
 ENV PUBLIC_TB_SELFHOST=1
+# The source is public: self-hosted copies link to it too (TOOL-161, TOOL-147).
+ENV PUBLIC_TB_REPO_PUBLIC=1
 RUN npm run build:selfhost
 
 FROM joseluisq/static-web-server:2
