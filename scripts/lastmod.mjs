@@ -4,12 +4,17 @@
 // Home: the newest of everything. Other pages: their source file.
 // Without git history (a shallow clone) entries simply get no date.
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { tools, liveCategories } from '@pshetye/tools/registry';
 
 const last = (...paths) => {
   try {
     const out = execFileSync('git', ['log', '-1', '--no-merges', '--format=%cI', '--', ...paths], { encoding: 'utf8' }).trim();
-    return out ? new Date(out) : undefined;
+    if (out) return new Date(out);
+    // Not committed yet (a new tool in progress): it changed just now.
+    const existing = paths.filter((f) => existsSync(f));
+    const tracked = existing.length && execFileSync('git', ['ls-files', '--', ...existing], { encoding: 'utf8' }).trim();
+    return existing.length && !tracked ? new Date() : undefined;
   } catch {
     return undefined;
   }

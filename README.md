@@ -84,7 +84,10 @@ Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.ym
 
 ## 🧑‍💻 Develop
 
-Needs Node 22.
+> [!TIP]
+> **Want to add a tool?** `npm run new-tool -- <slug> --name "Tool Name" --category <category>` creates a working starter, and **[CONTRIBUTING.md](CONTRIBUTING.md)** walks you from there to a pull request.
+
+Needs Node 22.23.4 or later.
 
 ```sh
 npm ci

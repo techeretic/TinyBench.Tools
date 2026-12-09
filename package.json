@@ -26,6 +26,7 @@
     "test": "playwright test --project=chromium",
     "test:browsers": "playwright test --project=firefox --project=webkit --project=iphone --project=android",
     "measure": "node --experimental-strip-types scripts/measure-tools.mjs",
+    "new-tool": "node scripts/new-tool.mjs",
     "typecheck:tools": "npm run typecheck -w @pshetye/tools",
     "check:ds": "npm run check:ds -w @pshetye/tools",
     "build:tools": "npm run build -w @pshetye/tools",

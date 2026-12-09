@@ -152,10 +152,13 @@ Add `?theme=dark` (or any theme id) to a playground URL to try a theme. `/ai-sel
 
 ### ➕ Adding a tool
 
+The quickest start is `npm run new-tool -- <slug> --name "Tool Name" --category <category>` from the repo root, which does steps 1 to 3 for you; [CONTRIBUTING.md](../../CONTRIBUTING.md) has the full walk-through. By hand:
+
 1. Create `src/tools/impl/<slug>.tsx` with a default-exported React component built from `src/components/ds`.
 2. Add its entry to `src/tools/registry.js`: name, icon, category, summary, description, keywords, how-to and FAQ.
 3. Add a Playwright test in `tests/`. The smoke test already checks that it renders and fits a phone screen.
-4. Push to main: the deploy runs the library's checks and tests and the site's, then publishes tinybench.tools.
+4. Record its size for the site: `npm run measure -- <slug>` from the repo root, against a running preview (see [CONTRIBUTING.md](../../CONTRIBUTING.md#5-size-it-for-the-site)).
+5. Push to main: the deploy runs the library's checks and tests and the site's, then publishes tinybench.tools.
 
 ### 🚢 Shipping
 
