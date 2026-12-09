@@ -22,7 +22,7 @@ export function searchTools(q: string, popular: string[] = []): ToolMeta[] {
  * Command palette: ⌘K / Ctrl+K or "/" opens it; ↑↓ move; Enter opens; Esc closes.
  * B's interaction in C's look (see components.css .tb-palette).
  */
-export default function CommandPalette({ href = toolHref, popular = POPULAR }: { href?: (slug: string) => string; popular?: string[] }) {
+export default function CommandPalette({ href = toolHref, popular = POPULAR, request }: { href?: (slug: string) => string; popular?: string[]; request?: { url: string; note: string } }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(0);
@@ -73,7 +73,11 @@ export default function CommandPalette({ href = toolHref, popular = POPULAR }: {
             <span className="tb-cat-name">{categoryById.get(t.category)?.name}</span>
           </li>
         ))}
-        {!results.length && <li className="tb-palette-item"><span>No tool matches “{q}”.</span></li>}
+        {!results.length && (
+          <li className="tb-palette-item">
+            <span>No tool matches “{q}”.{request && <> <a href={request.url} target="_blank" rel="noopener noreferrer" data-testid="request-tool">Request a tool</a><small>{request.note}</small></>}</span>
+          </li>
+        )}
       </ul>
       <div className="tb-palette-foot"><span>↑↓ move</span><span>↵ open</span><span>esc close</span><span>/ or ⌘K opens this</span></div>
     </dialog>

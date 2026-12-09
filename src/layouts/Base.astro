@@ -2,6 +2,7 @@
 import '../../design-system/index.css';
 import '../styles/site.css';
 import CommandPalette from '../../design-system/components/CommandPalette';
+import { REQUEST_NOTE, REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
 import InstallDialog from '../components/InstallDialog.astro';
 import { ogImageUrl } from '../lib/og';
 import { FEED_PATH } from '../data/whats-new';
@@ -71,7 +72,7 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
   <body class={cat ? `cat-${cat}` : undefined}>
     <a class="skip-link" href="#content">Skip to content</a>
     <slot />
-    <CommandPalette client:idle />
+    <CommandPalette client:idle request={SHOW_REQUEST ? { url: REQUEST_URL, note: REQUEST_NOTE } : undefined} />
     <InstallDialog />
     <script>
       // A file dropped on the home page is kept 10 minutes (TOOL-103); delete it once it's older.

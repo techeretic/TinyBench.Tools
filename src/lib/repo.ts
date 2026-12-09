@@ -7,6 +7,11 @@ export const REPO_URL = `https://github.com/${REPO}`;
 export const REPO_PUBLIC = import.meta.env.PUBLIC_TB_REPO_PUBLIC === '1';
 /** The star button: public repo, and not inside the macOS app. */
 export const SHOW_STAR = REPO_PUBLIC && !APP;
+/** Tool requests go to the repo's Discussions, category "Ideas", where requests can be upvoted (TOOL-149). Same rule as the star. */
+export const REQUEST_URL = `${REPO_URL}/discussions/new?category=ideas`;
+export const SHOW_REQUEST = REPO_PUBLIC && !APP;
+/** Said wherever the request link appears: it opens another site and needs an account there. */
+export const REQUEST_NOTE = 'Opens GitHub, where you need a free account. Nothing is sent from this site.';
 
 let stars: Promise<number | null> | undefined;
 /**

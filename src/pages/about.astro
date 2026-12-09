@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { tools } from '@pshetye/tools/registry';
 import { GAMES_COUNT } from '../lib/games';
+import { REQUEST_NOTE, REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
 ---
 <Base title="About · TinyBench.Tools" description="Why TinyBench exists: small tools that run on your device, so nothing is uploaded. Built by one engineer with AI coding agents.">
   <Header />
@@ -24,6 +25,10 @@ import { GAMES_COUNT } from '../lib/games';
 
     <h2 class="tb-display sm">How it's built</h2>
     <p>TinyBench started as a handful of tools on Prathamesh Shetye's personal site. He builds it with Claude Code, an AI coding agent, one ticket at a time: he decides what to build and in what order, and checks the result; the agent writes the code and the tests, runs them, and ships. It grew to {tools.length} tools and {GAMES_COUNT} games. Then the tools moved into their own library, and this site got its own home, a new design and offline support. He writes about the build on <a href="https://prathamesh.dev" rel="me">prathamesh.dev</a>.</p>
+    {SHOW_REQUEST && <>
+      <h2 class="tb-display sm">Missing a tool?</h2>
+      <p>Ask for it: <a href={REQUEST_URL} data-testid="request-tool">request a tool</a>, or vote for one someone else asked for. The most wanted ones get built first, and the person who asked is credited on the What's new page. {REQUEST_NOTE}</p>
+    </>}
   </main>
   <Footer />
 </Base>

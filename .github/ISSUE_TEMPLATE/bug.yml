@@ -1,0 +1,33 @@
+name: Bug report
+description: A tool gives a wrong result, breaks, or doesn't work in your browser.
+labels: [bug]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Which tool?
+      description: Its name or address, like https://tinybench.tools/tools/pdf-merge/
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps to see it, if you can. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: For example "Chrome 131 on Windows 11" or "Safari on iPhone 15, iOS 18".
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: About the file
+      description: Type and rough size (for example "scanned PDF, 40 pages, 12 MB"). Please don't attach private files; a sample that shows the problem is best.
+  - type: markdown
+    attributes:
+      value: Found a security problem? Don't open an issue; report it privately as described in SECURITY.md.

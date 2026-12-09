@@ -1,0 +1,32 @@
+title: "Tool request: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Describe the job you want to get done; you don't need to know how it would be built.
+        Before posting, search the existing requests and vote for one if it's already here: the most wanted ones are built first.
+  - type: textarea
+    id: job
+    attributes:
+      label: What do you want to do?
+      description: The task in a sentence or two, like "turn a folder of photos into one PDF, smallest file possible".
+    validations:
+      required: true
+  - type: input
+    id: input
+    attributes:
+      label: An example file type or input
+      description: For example PDF, a CSV export from a bank, a camera RAW file, a JSON API response.
+  - type: input
+    id: today
+    attributes:
+      label: What do you use for it today?
+      description: A website, an app, or a command, if any. It helps to know what it should do at least as well.
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options:
+        - label: My example contains no personal or confidential data (this page is public).
+          required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Request a new tool
+    url: https://github.com/techeretic/TinyBench.Tools/discussions/new?category=ideas
+    about: Ideas for tools go to Discussions, where others can vote for them.
+  - name: Report a security problem
+    url: https://github.com/techeretic/TinyBench.Tools/security/policy
+    about: Please report vulnerabilities privately, not in a public issue.
