@@ -1336,7 +1336,7 @@ export const tools = [
     category: 'security',
     summary: 'Generate and test two-factor authentication codes.',
     description: 'Create a TOTP secret and QR code for an authenticator app, or enter an existing secret to see its current 6-digit codes. Useful for testing 2FA.',
-    keywords: ['totp', '2fa', 'otp', 'authenticator', 'google authenticator', 'two factor', 'mfa', 'secret'],
+    keywords: ['totp', '2fa', 'otp', 'authenticator', 'authenticator app', 'two factor', 'mfa', 'secret'],
     howTo: ['Generate a new secret, or paste one.', 'Scan the QR code with an authenticator app.', 'Compare the codes.'],
     faq: [privacyFaq, { q: 'Should I paste my real 2FA secrets here?', a: 'It is safe in the sense that nothing leaves your browser, but treat 2FA secrets like passwords: only paste them on a device you trust.' }],
   },
