@@ -1,31 +1,88 @@
-# TinyBench.Tools
+<p align="center">
+  <a href="https://tinybench.tools">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/readme/home-dark.png">
+      <img src="docs/readme/home-light.png" alt="TinyBench.Tools home page: Tiny tools for everyday work. 105 tools, 0 bytes uploaded." width="100%">
+    </picture>
+  </a>
+</p>
 
-**Tiny tools for everyday work.** 104 browser tools for PDFs, images, code, text and more. Every tool runs on your device: no uploads, no accounts, works offline.
+<h1 align="center">TinyBench<span>.</span>Tools</h1>
 
-This repo is the **tinybench.tools** website. The tools themselves live in this repo too, as the `@pshetye/tools` workspace package in `packages/tools`. The site adds the TinyBench design, pages, search and offline support.
+<p align="center">
+  <b>Tiny tools for everyday work.</b><br>
+  105 tools for PDFs, images, media, code, text and on-device AI.<br>
+  They run on your device: nothing is uploaded, there's no account, and they keep working offline.
+</p>
 
-## Design
+<p align="center">
+  <a href="https://tinybench.tools"><img src="https://img.shields.io/badge/try_it-tinybench.tools-e5372b?style=flat-square" alt="Try it at tinybench.tools"></a>
+  <img src="https://img.shields.io/badge/tools-105-111111?style=flat-square" alt="105 tools">
+  <img src="https://img.shields.io/badge/uploads-0_bytes-111111?style=flat-square" alt="0 bytes uploaded">
+  <img src="https://img.shields.io/badge/works-offline-111111?style=flat-square" alt="Works offline">
+  <a href="#-self-host"><img src="https://img.shields.io/badge/self--host-docker-111111?style=flat-square" alt="Self-host with Docker"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-FSL--1.1--ALv2-111111?style=flat-square" alt="License: FSL-1.1-ALv2"></a>
+</p>
 
-Direction: **Swiss Blocks**, with the **command palette search** from the Command direction.
-- Bold Space Grotesk headlines, a strict 12-column grid, and solid color blocks per category.
-- A side panel for browsing, plus a keyboard command palette (⌘K, `/`) for jumping straight to a tool.
+---
 
-Ticket numbers such as TOOL-75 in commits and code comments point to the maintainer's private tracker; the commit messages and comments next to them say what changed and why.
+## ✨ Why it's different
 
-## Layout
+| | |
+| --- | --- |
+| 🔒 **Nothing leaves your device** | Every tool does its work in your browser. There's no server to upload to. |
+| 📟 **Proof on every page** | Each tool page shows a live count of the bytes it sends. It stays at 0. |
+| ✈️ **Works offline** | After one visit the whole site works with Wi-Fi off. Install it like an app. |
+| 🤖 **AI that runs locally** | Background removal, transcription, translation, OCR and more run on your device. Models download only when you ask. |
+| 🙅 **No account, no ads** | Open a tool and use it. Favorites and recent tools stay in your browser. |
+| 🏠 **Self-hostable** | One small Docker image serves the whole site from your own machine. |
 
-| Path | What |
-|---|---|
-| `src/` | The Astro site: pages, layout, tool host, file drop, social card template |
-| `packages/tools/` | The tools library: every tool, its registry entry (SEO text), tests and playground. See its README |
-| `design-system/` | Tokens, component styles and React shell pieces (side panel, search palette, category blocks, tool band), plus a preview app |
-| `public/` | Icons, manifest, `CNAME`. `tools-assets` copies the PDF engine and fonts into `public/vendor/` (gitignored) |
-| `scripts/` | Post-build: social cards (`og-cards.mjs`) and the offline service worker (`build-sw.mjs`); `make-icons.mjs` renders the PNG icons |
-| `tests/` | Browser tests against the production build |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/tool-dark.png">
+    <img src="docs/readme/tool-light.png" alt="A tool page: QR Code Generator with the side panel of categories and the live 'Uploaded from this page: 0 bytes' counter." width="100%">
+  </picture>
+</p>
 
-The Mac app, which ships this site inside a native window, lives in its own repo, TinyBench.macOS.
+## 🧰 What's inside
 
-## Develop
+| | Category | Tools |
+| --- | --- | --- |
+| 📄 | **PDF** (16) | Merge · Split · Organize Pages · Compress · Images to PDF · PDF to Images · Rotate · Page Numbers · Watermark · Sign & Fill · Redact · Protect · Unlock · PDF to Text · Make PDF Searchable · Metadata Editor |
+| 💻 | **Developer** (23) | JSON Formatter · JSON Query · Base64 · URL Encode · JWT Decoder · Regex Tester · Diff Checker · UUID Generator · CSV Viewer & Converter · API Tester · Timestamp Converter · YAML ⇄ JSON · SQL Formatter · XML Formatter & XPath · Cron Explainer · cURL Converter · HTML Entities · JSON to TypeScript · Subnet Calculator · chmod Calculator · Number Base Converter · JSON Schema Validator · Fake Data Generator |
+| 🖼️ | **Images** (21) | Photo Editor · Collage Maker · Passport & ID Photo · Add Text & Watermark · Image Compare · Image Splitter · HEIC & RAW Converter · Screenshot Beautifier · Background Remover · Object Eraser · Portrait Blur · Blur Faces & Plates · Image to Text (OCR) · Image Upscaler · Compressor · Converter · Resizer · Crop & Rotate · Color Picker · EXIF Viewer & Remover · Favicon Generator |
+| 🎬 | **Media** (9) | Compress Video · Trim & Cut Video · Convert Video · Extract Audio · Audio Trimmer · Noise Remover · Voice Recorder · Screen Recorder · Video to GIF |
+| 🤖 | **AI** (9) | Transcribe Audio & Video · Ask Your Documents · Summarize & Rewrite · Translate · Text to Speech · Alt Text Generator · Token Counter · AI Chat · MCP Server Tester |
+| ✍️ | **Text** (7) | Word Counter · Case Converter · Text Cleaner · Find and Replace · Markdown Editor · Lorem Ipsum · Slug Generator |
+| 🎨 | **Design** (6) | Color Converter · Contrast Checker · SVG Optimizer · Gradient Generator · Palette Generator · Box Shadow Generator |
+| 🛡️ | **Security** (7) | Find Personal Info · Password Generator · Certificate Decoder · SSH Key Generator · Hash Generator · Encrypt / Decrypt · TOTP / 2FA Codes |
+| 🧮 | **Utilities** (7) | QR Code · Unit Converter · Focus Timer · Date Calculator · Time Zone Converter · Invoice Generator · Barcode Generator |
+
+> [!NOTE]
+> Only three tools use the network, because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen, and its byte counter shows what it sent.
+
+## 🏠 Self-host
+
+The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. About 33 MB, for amd64 and arm64.
+
+```sh
+docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
+```
+
+Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build it yourself: `docker build -t tinybench .`
+
+<details>
+<summary><b>Details: offline use, server, updates</b></summary>
+
+- **Offline:** browsers only run the offline service worker on `localhost` or over HTTPS. To use TinyBench offline from other devices, put it behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
+- **Server:** [static-web-server](https://static-web-server.net) with the settings in `docker/sws.toml`: correct types for `.wasm` and workers, long caching for hashed files, `no-cache` for everything else. No tool needs cross-origin isolation headers.
+- **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`. Pull and restart to update.
+- The image is private until the repository is public; until then, `docker login ghcr.io` first.
+- CI (`.github/workflows/docker.yml`) builds the image, starts it and runs the browser tests against it before publishing.
+
+</details>
+
+## 🧑‍💻 Develop
 
 Needs Node 22.
 
@@ -34,38 +91,47 @@ npm ci
 npm run dev                  # site at localhost:4321
 npm run build && npm test    # production build, then the browser tests in Chromium (port 4331)
 npm run test:browsers        # the top 10 tools in Firefox, WebKit, iPhone and Android (nightly in CI)
+npm run dev:tools            # tools playground at localhost:4322
 npm run dev:ds               # design-system preview at localhost:4330
-npm run icons                # after changing the mark in scripts/make-icons.mjs
 ```
 
-A push to `main` runs the type check, the build and every test, then deploys to GitHub Pages at [tinybench.tools](https://tinybench.tools).
-
-## Self-host
-
-The Docker image serves the same site from your own machine, with no visit counter, and it makes no requests to other sites on its own. It's about 33 MB, for amd64 and arm64.
-
-```sh
-docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
-```
-
-Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build the image yourself: `docker build -t tinybench .`
-
-- **Offline:** browsers only run the offline service worker on `localhost` or over HTTPS. To use TinyBench offline from other devices, put it behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
-- **Server:** [static-web-server](https://static-web-server.net) with the settings in `docker/sws.toml`: correct types for `.wasm` and workers, long caching for hashed files, `no-cache` for everything else. No tool needs cross-origin isolation headers.
-- **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`. Pull and restart to update.
-- The image is private until the repository is public; until then, `docker login ghcr.io` first.
-
-CI (`.github/workflows/docker.yml`) builds the image, starts it and runs the browser tests against it before publishing.
-
-## Changing the tools
-
-Edit `packages/tools` and push to `main`; there is nothing to publish. The deploy runs the library's checks and tests alongside the site's:
+The tools live in [`packages/tools`](packages/tools) (imported as `@pshetye/tools`); edit them there and push. Every push to `main`, and every pull request, runs the type checks, the design-system check, both builds and every browser test. Pushes to `main` then deploy to [tinybench.tools](https://tinybench.tools).
 
 ```sh
 npm run typecheck:tools && npm run check:ds && npm run build:tools && npm run test:tools
-npm run dev:tools            # tools playground at localhost:4322
 ```
 
-## License
+<details>
+<summary><b>Repository layout</b></summary>
 
-[Functional Source License 1.1, Apache 2.0 future](LICENSE.md) (FSL-1.1-ALv2): source available. You can read, run, change and share the code for anything except a competing commercial product or service, and each version becomes Apache-2.0 two years after its release. See [NOTICE](NOTICE). Third-party libraries, fonts and AI models keep their own licences (listed on the site's Credits page). The licence gives no rights to the TinyBench name or logo.
+| Path | What |
+|---|---|
+| `src/` | The Astro site: pages, layout, tool host, file drop, social card template |
+| `packages/tools/` | The tools library: every tool, its registry entry (SEO text), tests and playground. See its README |
+| `design-system/` | Tokens, component styles and React shell pieces (side panel, search palette, category blocks, tool band), plus a preview app |
+| `public/` | Icons, manifest, `CNAME`. `tools-assets` copies the PDF engine, AI runtime and fonts into `public/vendor/` (gitignored) |
+| `scripts/` | Build steps: social cards, offline service worker, sitemap dates, third-party notices, icons |
+| `tests/` | Browser tests against the production build |
+
+</details>
+
+<details>
+<summary><b>Design</b></summary>
+
+**Swiss Blocks** with a **command palette**: bold Space Grotesk headlines, a strict 12-column grid and a solid color block per category; a side panel for browsing, and ⌘K or `/` to jump straight to a tool. Light and dark.
+
+</details>
+
+Ticket numbers such as TOOL-75 in commits and code comments point to the maintainer's private tracker; the commit message or comment next to each one says what changed and why.
+
+## 🔐 Security
+
+Found a vulnerability? Please report it privately: see [SECURITY.md](.github/SECURITY.md).
+
+## 📜 License
+
+**Source available** under the [Functional Source License 1.1, Apache 2.0 future](LICENSE.md) (FSL-1.1-ALv2). You can read, run, change and share the code for anything except a competing commercial product or service, and each version becomes Apache-2.0 two years after its release. See [NOTICE](NOTICE). The licence gives no rights to the TinyBench name or logo.
+
+TinyBench is built on a lot of open-source work: the libraries, fonts and AI models it uses keep their own licences, listed on the [Credits](https://tinybench.tools/credits/) page.
+
+<p align="center"><sub>Made by <a href="https://prathamesh.dev">Prathamesh Shetye</a>.</sub></p>
