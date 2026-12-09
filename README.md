@@ -12,7 +12,7 @@
 <p align="center">
   <b>The toolbox you actually own.</b><br>
   106 tools for PDFs, images, media, code, text and on-device AI.<br>
-  Use them in your browser, take them offline, or <a href="https://tinybench.tools/self-host/">run them on your own server</a>. Nothing is uploaded and there's no account.
+  Use them in your browser, take them offline, or <a href="https://tinybench.tools/self-host/">run them on your own server</a>. Nothing is uploaded, there's no account, and it's free forever.
 </p>
 
 <p align="center">

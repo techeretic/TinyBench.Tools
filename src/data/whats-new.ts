@@ -26,7 +26,7 @@ const list: Entry[] = [
     date: '2026-12-09T07:20:00Z',
     title: 'Release 1.0.2: clearer About and Privacy pages',
     href: '/privacy/#network',
-    text: 'The Privacy page now lists every tool that uses the network and where AI models download from, and the About page covers the licence, why it is free and how to run it yourself. Self-hosted copies get the same pages, plus the new self-host guide, in image 1.0.2.',
+    text: 'The Privacy page now lists every tool that uses the network and where AI models download from, and the About page covers the licence, why it is free (and will stay free) and how to run it yourself. Self-hosted copies get the same pages, plus the new self-host guide, in image 1.0.2.',
   },
   {
     date: '2026-12-09T07:00:00Z',

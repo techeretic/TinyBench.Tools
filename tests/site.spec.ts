@@ -57,6 +57,7 @@ test('about: network tools, code and self-host links (#17)', async ({ page }) =>
 test('home: self-host button opens the self-host page (#15)', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('The toolbox you actually own.');
+  await expect(page.locator('.tb-hero-note')).toContainText('Free forever.');
   await page.getByTestId('selfhost-link').click();
   await page.waitForURL('**/self-host/');
   await expect(page.locator('h1')).toHaveText('Self-host TinyBench');
