@@ -46,7 +46,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps --only-shell chromium
+      # The test browser and its system packages, cached between runs (#20, scripts/ci-browser.sh).
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/pw-debs
+          key: browser-${{ runner.os }}-${{ hashFiles('node_modules/playwright-core/package.json') }}
+      - run: scripts/ci-browser.sh
       - name: Browser tests against the container
         run: npx playwright test tests/selfhost tests/top10 --project=chromium
         env:

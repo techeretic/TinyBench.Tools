@@ -45,7 +45,14 @@ jobs:
           restore-keys: tools-models-
       - run: npm run typecheck:tools
       - run: npm run check:ds
-      - run: npx playwright install --with-deps --only-shell chromium
+      # The test browser and its system packages, cached between runs (#20, scripts/ci-browser.sh).
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/pw-debs
+          key: browser-${{ runner.os }}-${{ hashFiles('node_modules/playwright-core/package.json') }}
+      - run: scripts/ci-browser.sh
       - run: npm run build:tools
       # Only the tests this push or pull request can affect (scripts/test-changed.mjs); the daily
       # run and manual runs test everything.
@@ -84,7 +91,14 @@ jobs:
           restore-keys: tools-models-
       - run: npx astro check
       # Chromium renders the social cards during the build and runs the tests after it.
-      - run: npx playwright install --with-deps --only-shell chromium
+      # The test browser and its system packages, cached between runs (#20, scripts/ci-browser.sh).
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/pw-debs
+          key: browser-${{ runner.os }}-${{ hashFiles('node_modules/playwright-core/package.json') }}
+      - run: scripts/ci-browser.sh
       - run: npm run build
         env:
           # Reads the repo's star count for the Star button (TOOL-161).
