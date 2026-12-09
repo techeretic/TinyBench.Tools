@@ -10,7 +10,7 @@ Direction: **Swiss Blocks**, with the **command palette search** from the Comman
 - Bold Space Grotesk headlines, a strict 12-column grid, and solid color blocks per category.
 - A side panel for browsing, plus a keyboard command palette (⌘K, `/`) for jumping straight to a tool.
 
-Design canvas and decisions are tracked in Jira (space TOOL, epic TOOL-75).
+Ticket numbers such as TOOL-75 in commits and code comments point to the maintainer's private tracker; the commit messages and comments next to them say what changed and why.
 
 ## Layout
 
