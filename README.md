@@ -71,10 +71,12 @@ docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
 
 Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build it yourself: `docker build -t tinybench .`
 
+**From other devices, use HTTPS.** Browsers allow the AI tools (they save models on the device) and offline use only on `https://` or `localhost`. At a plain `http://` network address, like `http://192.168.1.20:8080`, the other tools work but the AI tools won't run. Put the container behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
+
 <details>
 <summary><b>Details: offline use, server, updates</b></summary>
 
-- **Offline:** browsers only run the offline service worker on `localhost` or over HTTPS. To use TinyBench offline from other devices, put it behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
+- **Offline:** the offline service worker, like the AI tools' model storage, needs `localhost` or HTTPS (see above).
 - **Server:** [static-web-server](https://static-web-server.net) with the settings in `docker/sws.toml`: correct types for `.wasm` and workers, long caching for hashed files, `no-cache` for everything else. No tool needs cross-origin isolation headers.
 - **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`. Pull and restart to update. To stay on one version, use its tag, like `ghcr.io/techeretic/tinybench:1.0.0`; [Releases](https://github.com/techeretic/TinyBench.Tools/releases) lists them.
 - CI (`.github/workflows/docker.yml`) builds the image, starts it and runs the browser tests against it before publishing.

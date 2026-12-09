@@ -27,13 +27,15 @@ export interface DeviceInfo {
   /** navigator.deviceMemory (GB, rounded and capped by the browser), when the browser reports it. */
   memoryGB?: number;
   opfs: boolean;
+  /** A secure page (https:// or localhost). Browsers offer model storage and WebGPU only there. */
+  secure?: boolean;
 }
 
 let deviceP: Promise<DeviceInfo> | null = null;
 
 export function deviceInfo(): Promise<DeviceInfo> {
   deviceP ??= (async () => {
-    const info: DeviceInfo = { webgpu: false, opfs: storageSupported() };
+    const info: DeviceInfo = { webgpu: false, opfs: storageSupported(), secure: typeof isSecureContext === 'undefined' || isSecureContext };
     const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
     if (typeof mem === 'number') info.memoryGB = mem;
     const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<{ limits: { maxBufferSize: number }; features: { has(f: string): boolean } } | null> } }).gpu;
@@ -56,6 +58,11 @@ export type Check = { ok: true; backend: Backend } | { ok: false; reason: string
 
 /** Whether this device can run the model, and on which backend. Never throws. */
 export function checkModel(m: ModelSpec, d: DeviceInfo): Check {
+  // A plain http:// address other than localhost (a self-hosted copy opened from another device):
+  // the browser hides model storage there, whatever the browser. Say so, not "this browser".
+  if (d.secure === false) {
+    return { ok: false, reason: 'AI tools need a secure address, and this page was opened over plain http://. Open it at an https:// address, or at http://localhost on the computer that runs it.' };
+  }
   if (!d.opfs) return { ok: false, reason: 'This browser can’t save AI models on the device, so this tool can’t run here. A current version of any major browser can.' };
   if (m.webgpu === 'required' && !d.webgpu) {
     return { ok: false, reason: 'This tool needs WebGPU (the browser’s access to the graphics chip), and this browser or device doesn’t offer it. A recent desktop browser usually does.' };

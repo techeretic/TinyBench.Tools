@@ -169,6 +169,21 @@ test('a device that reports too little memory gets a clear message', async ({ pa
   }).then((r) => expect(r).toEqual({ ok: false, reason: expect.stringContaining('needs about 4 GB of memory') }));
 });
 
+test('a plain http:// address (not localhost) says why, not "this browser"', async ({ page }) => {
+  await page.goto('/ai-selftest/');
+  await page.waitForFunction(() => (window as any).ai);
+  const r = await page.evaluate(() => {
+    const ai = (window as any).ai;
+    return [
+      ai.checkModel(ai.modelSpec('test-double'), { webgpu: false, opfs: false, secure: false }),
+      ai.checkModel(ai.modelSpec('test-double'), { webgpu: false, opfs: false, secure: true }),
+    ];
+  });
+  expect(r[0]).toEqual({ ok: false, reason: expect.stringContaining('need a secure address') });
+  expect(r[0].reason).toContain('http://localhost');
+  expect(r[1]).toEqual({ ok: false, reason: expect.stringContaining('can’t save AI models') });
+});
+
 test('clearModels erases saved and partial models', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: /Download the model/ }).click();
