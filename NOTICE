@@ -1,0 +1,9 @@
+TinyBench.Tools
+Copyright 2026 Prathamesh Shetye
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The site and tools load third-party software and AI models at run time
+(for example the PDF engine, ONNX Runtime Web, the HEIC and RAW decoders,
+the video and MP3 encoders, and the fonts). Those are not covered by this
+licence: each keeps its own licence, which ships next to its files.

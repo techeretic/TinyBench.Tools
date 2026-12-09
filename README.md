@@ -65,3 +65,7 @@ Edit `packages/tools` and push to `main`; there is nothing to publish. The deplo
 npm run typecheck:tools && npm run check:ds && npm run build:tools && npm run test:tools
 npm run dev:tools            # tools playground at localhost:4322
 ```
+
+## License
+
+[Apache License 2.0](LICENSE). See [NOTICE](NOTICE). Third-party libraries, fonts and AI models keep their own licences, which ship next to their files. The licence gives no rights to the TinyBench name or logo.

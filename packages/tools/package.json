@@ -3,7 +3,7 @@
   "version": "0.5.0",
   "description": "The TinyBench tools (PDF, images, media, developer, text, design, security, AI) as lazy-loaded React components. Everything runs on the user's device. Lives in the TinyBench.Tools repo (TOOL-140); not published.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "author": "Prathamesh Shetye",
   "repository": {
     "type": "git",
