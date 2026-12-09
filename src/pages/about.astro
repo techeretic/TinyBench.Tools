@@ -1,13 +1,16 @@
 ---
 // About (TOOL-146): who built TinyBench, why, and how. Wording approved by the user 2026-12-08;
-// "Run it yourself" added for #15. "How it's built" rewritten for #14: TinyBench started as a test of the idea-to-app guide.
+// "Run it yourself" added for #15; network, code and "Why it's free" for #17. "How it's built" rewritten for #14: TinyBench started as a test of the idea-to-app guide.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { tools } from '@pshetye/tools/registry';
 import { GAMES_COUNT } from '../lib/games';
 const GUIDE_URL = 'https://prathamesh.dev/2026/12/07/idea-to-app-store-with-an-ai-agent/';
-import { REQUEST_NOTE, REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
+import { REPO_PUBLIC, REPO_URL, REQUEST_NOTE, REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
+import { toolHref } from '../../design-system/components/links';
+// Tools that send requests to an address the user enters (#16), named from the registry.
+const netTools = tools.filter((t) => t.network);
 ---
 <Base title="About · TinyBench.Tools" description="Why TinyBench exists: small tools that run on your device, so nothing is uploaded. Built by one engineer with AI coding agents.">
   <Header />
@@ -25,12 +28,21 @@ import { REQUEST_NOTE, REQUEST_URL, SHOW_REQUEST } from '../lib/repo';
       <li><b>Install it.</b> Keep it on your phone or laptop like an app. It works on a plane.</li>
     </ul>
 
+    <h2 class="tb-display sm">A few tools use the network</h2>
+    <p data-testid="about-network">{netTools.map((t, i) => <>{i > 0 && (i === netTools.length - 1 ? ' and ' : ', ')}<a href={toolHref(t.slug)}>{t.name}</a></>)} send requests to the address you type in, because that's their job. AI tools download a model the first time you choose one, and then run it on your device. The <a href="/privacy/#network">Privacy page</a> lists every way the site uses the network.</p>
+
     <h2 class="tb-display sm">How it's built</h2>
     <p>TinyBench began as a test. Prathamesh Shetye had written a guide, <a href={GUIDE_URL} data-testid="guide">From Idea to App Store With an AI Agent</a>, on building software with an AI coding agent: hard rules, small tickets, an agent loop, a strict gate of tests and checks, then publishing. He wanted to see how practical it was on a real project, not a demo.</p>
     <p>The idea came from the many "free online tools" sites, many of which ask you to upload your file to their server. So he picked a first tool and started running the guide's loop with Claude Code, an AI coding agent. He decides what to build and in what order, and checks the result; the agent writes the code and the tests, runs them, and ships once every check passes. Then the next ticket, and the next.</p>
     <p>Loop by loop, a handful of tools on his personal site grew to {tools.length} tools and {GAMES_COUNT} games, then moved into their own library and onto this site, with its own design and offline support. TinyBench is the guide's worked example. He writes about the build on <a href="https://prathamesh.dev" rel="me">prathamesh.dev</a>.</p>
     <h2 class="tb-display sm">Run it yourself</h2>
     <p>One command runs the whole site on your own server, from a small container image with no visit counter. The <a href="/self-host/" data-testid="about-selfhost">self-host page</a> has the steps.</p>
+
+    <h2 class="tb-display sm">The code</h2>
+    <p>{REPO_PUBLIC ? <>The <a href={REPO_URL} data-testid="about-code">code is on GitHub</a></> : 'The code is'} under the Functional Source License (FSL-1.1-ALv2). Anyone can read it, run it and change it for anything except building a competing product, and each release becomes Apache-2.0 two years after it ships. <a href="/credits/">Credits</a> lists the open-source work it's built on.</p>
+
+    <h2 class="tb-display sm">Why it's free</h2>
+    <p>It's a hobby. He doesn't earn anything from it, and there are no ads or accounts.</p>
     {SHOW_REQUEST && <>
       <h2 class="tb-display sm">Missing a tool?</h2>
       <p>Ask for it: <a href={REQUEST_URL} data-testid="request-tool">request a tool</a>, or vote for one someone else asked for. The most wanted ones get built first, and the person who asked is credited on the What's new page. {REQUEST_NOTE}</p>

@@ -44,6 +44,16 @@ test('privacy: lists every tool that uses the network (#16)', async ({ page }) =
   await expect(page.locator('[data-testid="network-tools"]')).toContainText('model-hosting site');
 });
 
+test('about: network tools, code and self-host links (#17)', async ({ page }) => {
+  await page.goto('/about/');
+  for (const t of tools.filter((x) => x.network)) await expect(page.locator(`[data-testid="about-network"] a[href="/tools/${t.slug}/"]`)).toHaveCount(1);
+  await expect(page.locator('[data-testid="about-network"] a[href="/privacy/#network"]')).toHaveCount(1);
+  await expect(page.locator('main')).toContainText('FSL-1.1-ALv2');
+  await expect(page.locator('main')).toContainText("Why it's free");
+  await expect(page.getByTestId('about-selfhost')).toHaveAttribute('href', '/self-host/');
+  if (process.env.PUBLIC_TB_REPO_PUBLIC === '1') await expect(page.getByTestId('about-code')).toHaveAttribute('href', 'https://github.com/techeretic/TinyBench.Tools');
+});
+
 test('home: self-host button opens the self-host page (#15)', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('The toolbox you actually own.');
