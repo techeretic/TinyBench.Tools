@@ -18,7 +18,7 @@ test.describe('every tool page', () => {
 });
 
 test.describe('site pages', () => {
-  for (const path of ['/', '/privacy/', '/settings/', '/about/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
+  for (const path of ['/', '/privacy/', '/settings/', '/about/', '/credits/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
     test(`${path} desktop + 390px`, async ({ page, errors }) => {
       const res = await page.goto(path, { waitUntil: 'networkidle' });
       expect(res!.status()).toBe(path === '/nope/' ? 404 : 200);
@@ -112,6 +112,28 @@ test('sitemap lists every page but not the card templates', async ({ request }) 
   for (const t of tools) expect(xml).toContain(`https://tinybench.tools/tools/${t.slug}/`);
   for (const c of liveCategories) expect(xml).toContain(`https://tinybench.tools/category/${c.id}/`);
   expect(xml).not.toContain('/og/');
+});
+
+// Credits and licences (TOOL-160): generated from the build, so it lists what really ships.
+test('credits: packages that ship, AI models, and the full licence texts', async ({ page, request }) => {
+  await page.goto('/');
+  await page.locator('.tb-footer a[href="/credits/"]').click();
+  await page.waitForURL('**/credits/');
+  const tables = page.locator('.tb-credits-table table');
+  await expect(tables).toHaveCount(2);
+  const software = await tables.nth(0).innerText();
+  // Bundled into page code, copied into vendor/, and pulled in by page CSS (fonts).
+  for (const name of ['react', 'pdf-lib', 'onnxruntime-web', 'pdfjs-dist', 'libheif-js', '@fontsource-variable/inter', '@fontsource/noto-sans']) {
+    expect(software, name).toMatch(new RegExp(`(^|\\n)${name.replace(/[/.]/g, '\\$&')}\\t`));
+  }
+  expect(software).not.toContain('@pshetye/tools');
+  expect(software).not.toContain('astro\t'); // build-only tooling isn't listed
+  const models = await tables.nth(1).innerText();
+  expect(models).toMatch(/\d+ text recognition language packs/);
+  expect(models).toContain('Apache-2.0');
+  const txt = await (await request.get('/third-party-licenses.txt')).text();
+  expect(txt).toContain('onnxruntime-web');
+  expect(txt).toMatch(/Permission is hereby granted/); // MIT texts are included, not just names
 });
 
 test('icons and manifest are served', async ({ request }) => {

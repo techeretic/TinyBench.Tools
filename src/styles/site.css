@@ -141,3 +141,8 @@
 .tb-changes .tb-change-credit { margin-top: var(--space-2); color: var(--color-text-2); }
 .tb-latest p a { font-weight: 700; }
 .tb-latest-links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+
+/* Credits (TOOL-160): long package and model names scroll inside the table on phones. */
+.tb-credits-table { overflow-x: auto; }
+.tb-credits-table table { width: 100%; }
+.tb-credits-table td { overflow-wrap: anywhere; }

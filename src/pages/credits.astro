@@ -1,0 +1,56 @@
+---
+// Credits and licences (TOOL-160): the open-source software and AI models TinyBench uses.
+// The package table is generated at build time by scripts/third-party.mjs, which replaces the
+// placeholder below; the models come straight from the model catalog.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { models } from '../../packages/tools/src/lib/ai-catalog.js';
+import { modelSource } from '@pshetye/tools/lib/ai-models';
+
+// One row per published model; the per-language text recognition packs share one row.
+const rows = new Map<string, { names: string[]; source: NonNullable<ReturnType<typeof modelSource>> }>();
+for (const m of models) {
+  const source = modelSource(m);
+  if (!source) continue;
+  const key = `${source.name}@${source.version}`;
+  const row = rows.get(key) ?? { names: [], source };
+  row.names.push(m.name);
+  rows.set(key, row);
+}
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const modelRows = [...rows.values()].map((r) => ({
+  ...r.source,
+  what: cap(r.names.length > 3 ? `${r.names.length} text recognition language packs` : r.names.join(', ')),
+}));
+---
+<Base title="Credits and licences · TinyBench.Tools" description="The open-source software, fonts and AI models TinyBench.Tools is built on, with their licences.">
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">Credits and licences</h1>
+    <p class="tb-lead">TinyBench stands on a lot of open-source work. Thank you to everyone who wrote and shared it.</p>
+    <p>TinyBench.Tools is released under the Apache License 2.0. The software, fonts and AI models below keep their own licences.</p>
+
+    <h2 class="tb-display sm" id="software">Software and fonts</h2>
+    <p>Everything the site and its tools ship to your browser. The <a href="/third-party-licenses.txt">full licence texts</a> are in one file.</p>
+    <!--tb:third-party-->
+
+    <h2 class="tb-display sm" id="models">AI models</h2>
+    <p>The AI tools download these models only when you ask, and run them on your device. Each is listed under the name its authors published it with, at the exact version used.</p>
+    <div class="tb-credits-table">
+      <table class="list">
+        <thead><tr><th scope="col">Used for</th><th scope="col">Model</th><th scope="col">Licence</th></tr></thead>
+        <tbody>
+          {modelRows.map((r) => (
+            <tr>
+              <td>{r.what}</td>
+              <td><a href={r.url} target="_blank" rel="noopener noreferrer">{r.name}</a> <span class="muted small">{r.version}</span></td>
+              <td>{r.license}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <Footer />
+</Base>
