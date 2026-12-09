@@ -3,6 +3,7 @@ import { tools, liveCategories } from '@pshetye/tools/registry';
 import { categoryHref } from '../../design-system/components/links';
 import { GAMES_URL } from '../lib/games';
 import { FEED_PATH } from '../data/whats-new';
+import { REPO_PUBLIC, REPO_URL } from '../lib/repo';
 ---
 <footer class="tb-footer">
   <div class="tb-container tb-footer-inner">
@@ -17,6 +18,7 @@ import { FEED_PATH } from '../data/whats-new';
       <a href="/privacy/">Privacy</a>
       <a href="/about/">About</a>
       <a href="/credits/">Credits</a>
+      {REPO_PUBLIC && <a href={REPO_URL}>Source code</a>}
       <a href="/whats-new/">What's new</a>
       <a href={FEED_PATH}>Feed</a>
       <a href={GAMES_URL}>Games on prathamesh.tools</a>

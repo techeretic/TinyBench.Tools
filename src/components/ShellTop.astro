@@ -2,6 +2,7 @@
 // Thin bar above the content on side-panel pages: where you are, and the scheme switch.
 import SchemeButton from './SchemeButton.astro';
 import InstallButton from './InstallButton.astro';
+import StarButton from './StarButton.astro';
 import FavButton from '../../design-system/components/FavButton';
 interface Props { crumbs: { href?: string; label: string }[]; fav?: string }
 const { crumbs, fav } = Astro.props;
@@ -13,6 +14,7 @@ const { crumbs, fav } = Astro.props;
   </nav>
   <div class="tb-header-actions">
     {fav && <FavButton client:load slug={fav} />}
+    <StarButton />
     <InstallButton />
     <SchemeButton />
   </div>

@@ -121,9 +121,14 @@
 .tb-install-body h2, .tb-install-body p, .tb-install-body ol { margin: 0; }
 .tb-install-body ol { padding-left: 1.25rem; line-height: 1.7; }
 .tb-install-body .btn { justify-self: start; }
-/* Phones: the breadcrumb gets its own line, and Install shows just its icon. */
+/* Phones: the breadcrumb gets its own line; Install, Star and the scheme switch show just their
+   icons (each keeps its accessible name), and the actions wrap rather than squeeze search. */
 @media (max-width: 600px) {
+  .tb-header-actions { flex-wrap: wrap; }
+  .tb-header-actions .tb-search { white-space: nowrap; }
+  .tb-header-actions .tb-search .kbd { display: none; } /* no keyboard shortcut on a phone */
   .tb-topbar .tb-crumbs { flex: 1 1 100%; }
+  .tb-star-label, .tb-scheme-label,
   .tb-install-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
@@ -146,3 +151,8 @@
 .tb-credits-table { overflow-x: auto; }
 .tb-credits-table table { width: 100%; }
 .tb-credits-table td { overflow-wrap: anywhere; }
+
+/* Star button (TOOL-161): icon, "Star" and the count, which sits after a rule. */
+.tb-star-btn { gap: var(--space-2); text-decoration: none; }
+.tb-star-btn:hover { text-decoration: none; }
+.tb-star-count { padding-left: var(--space-2); border-left: var(--border-w) solid currentColor; font-variant-numeric: tabular-nums; }

@@ -79,6 +79,9 @@ jobs:
       # Chromium renders the social cards during the build and runs the tests after it.
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run build
+        env:
+          # Reads the repo's star count for the Star button (TOOL-161), once PUBLIC_TB_REPO_PUBLIC is set.
+          GITHUB_TOKEN: ${{ github.token }}
       # Browser tests against `astro preview` of this build; a failure blocks the deploy.
       - run: npm test
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

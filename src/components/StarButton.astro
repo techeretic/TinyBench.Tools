@@ -1,0 +1,17 @@
+---
+// "Star" button for the source repository (TOOL-161): a plain link with the count baked in at
+// build time, so no script or request goes to another site. Only once the repo is public, and
+// never in the macOS app (see src/lib/repo.ts).
+import { SHOW_STAR, REPO_URL, starCount, formatStars } from '../lib/repo';
+const n = SHOW_STAR ? await starCount() : null;
+const count = n !== null ? formatStars(n) : null;
+---
+{SHOW_STAR && (
+  <a class="btn tb-star-btn" href={REPO_URL} target="_blank" rel="noopener noreferrer" title="Star TinyBench on GitHub" data-star>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" /></svg>
+    {/* Name read out: the visible words first, then the rest (voice control users say what they see). */}
+    <span class="tb-star-label">Star</span>{' '}
+    {count !== null && <><span class="tb-star-count">{count}</span><span class="sr-only"> stars:</span></>}
+    <span class="sr-only"> TinyBench on GitHub, opens in a new tab</span>
+  </a>
+)}
