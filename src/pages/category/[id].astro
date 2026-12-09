@@ -14,6 +14,7 @@ export function getStaticPaths() {
 const { category } = Astro.props as { category: Category };
 const list = toolsIn(category.id);
 const jsonLd = { '@context': 'https://schema.org', ...breadcrumbs(category) };
+import OfflineMark from '../../components/OfflineMark.astro';
 ---
 <Base title={`Free ${category.name} tools, no upload · TinyBench.Tools`} description={`${category.blurb} ${list.length} free tools that run entirely in your browser.`} cat={category.id} jsonLd={jsonLd}>
   <div class="tb-shell">
@@ -33,7 +34,7 @@ const jsonLd = { '@context': 'https://schema.org', ...breadcrumbs(category) };
         <div class="tb-container tb-section">
           <ul class="tb-tool-list">
             {list.map((t) => (
-              <li><a href={toolHref(t.slug)}><b>{t.name}{newSlugs.includes(t.slug) && <span class="tb-new">New</span>}</b><span>{t.summary}</span></a></li>
+              <li><a href={toolHref(t.slug)}><b>{t.name}<OfflineMark tool={t} />{newSlugs.includes(t.slug) && <span class="tb-new">New</span>}</b><span>{t.summary}</span></a></li>
             ))}
           </ul>
         </div>

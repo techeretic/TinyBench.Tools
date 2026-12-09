@@ -31,4 +31,10 @@ export interface ToolMeta {
   faq?: Faq[];
   /** Sends requests to an address the user enters (API Tester, AI Chat, MCP Server Tester). Listed on the site's Privacy page. */
   network?: true;
+  /**
+   * Works offline only after a one-time download (#21): `needs` says what is downloaded (an AI
+   * model, an engine), and `for`, when given, is the one feature that needs it (the rest of the tool
+   * works offline from the start). Kept in step with the import graph by scripts/offline-tiers.mjs.
+   */
+  offline?: { needs: string; for?: string };
 }

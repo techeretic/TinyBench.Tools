@@ -120,9 +120,9 @@ export default function Settings() {
       <section className="tb-set" aria-labelledby="set-offline">
         <h2 id="set-offline" className="tb-display sm">Offline copy</h2>
         {offline === 'loading' ? <p className="muted">Checking…</p>
-          : offline === null ? <p className="muted">Not set up in this browser yet. It's saved automatically after your first visit, then every tool works without a connection.</p>
+          : offline === null ? <p className="muted">Not set up in this browser yet. It's saved automatically after your first visit, then the tools work without a connection. AI tools and a few others also need a one-time download, the first time you use them.</p>
           : <>
-              <p><b>{offline.have === offline.total ? 'Every tool works offline.' : `${offline.have} of ${offline.total} files saved.`}</b> The full copy is {formatBytes(offline.bytes)}.</p>
+              <p><b>{offline.have === offline.total ? 'The whole site is saved for offline use.' : `${offline.have} of ${offline.total} files saved.`}</b> The full copy is {formatBytes(offline.bytes)}.</p>
               {offline.have < offline.total && <button type="button" className="btn" onClick={async () => { (await navigator.serviceWorker.getRegistration())?.active?.postMessage('warm'); setTimeout(() => offlineStatus().then(setOffline), 3000); }}>Save the rest now</button>}
             </>}
       </section>

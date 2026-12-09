@@ -1,0 +1,18 @@
+---
+// A small mark after a tool's name in lists (#21): a download arrow for tools that need a one-time
+// download to work offline, a globe for tools that need a connection. Ready tools get none.
+import type { ToolMeta } from '@pshetye/tools/registry';
+import { MARK, tier, type Tier } from '../lib/offline';
+// `kind` instead of `tool` draws the mark on its own, for a legend.
+const { tool, kind } = Astro.props as { tool?: ToolMeta; kind?: Tier };
+const t = kind ?? tier(tool!);
+const label = MARK[t];
+---
+{label && (
+  <span class={`tb-offline-mark ${t}`} title={label} data-offline={t}>
+    {t === 'download'
+      ? <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" /></svg>
+      : <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2" /><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2" /></svg>}
+    <span class="visually-hidden">({label})</span>
+  </span>
+)}

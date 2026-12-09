@@ -32,7 +32,7 @@
 | --- | --- |
 | 🔒 **Nothing leaves your device** | Every tool does its work in your browser. There's no server to upload to. |
 | 📟 **Proof on every page** | Each tool page shows a live count of the bytes it sends. It stays at 0. |
-| ✈️ **Works offline** | After one visit the whole site works with Wi-Fi off. Install it like an app. |
+| ✈️ **Works offline** | After one visit most tools work with Wi-Fi off; AI tools and a few others need a one-time download first, and each tool's page says which. Install it like an app. |
 | 🤖 **AI that runs locally** | Background removal, transcription, translation, OCR and more run on your device. Models download only when you ask. |
 | 🙅 **No account, no ads** | Open a tool and use it. Favorites and recent tools stay in your browser. |
 | 🏠 **Self-hostable** | One small Docker image serves the whole site from your own machine. |

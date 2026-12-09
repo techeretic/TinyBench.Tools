@@ -19,6 +19,8 @@ const jsonLd = {
   url: 'https://tinybench.tools/',
   description: `${tools.length} free tools that run in your browser.`,
 };
+import OfflineMark from '../components/OfflineMark.astro';
+import { counts as offline } from '../lib/offline';
 ---
 <Base
   title="TinyBench.Tools: tiny tools that run in your browser"
@@ -53,11 +55,16 @@ const jsonLd = {
 
     <section class="tb-container tb-section">
       <h2 class="tb-display md tb-section-title">Every tool</h2>
+      <p class="tb-offline-legend" data-testid="offline-legend">
+        <span>{offline.ready} of {offline.total} work offline from your first visit</span>
+        <span><OfflineMark kind="download" />{offline.download} need a one-time download first</span>
+        <span><OfflineMark kind="online" />{offline.online} need a connection</span>
+      </p>
       <div class="tb-index">
         {liveCategories.map((c) => (
           <div class={`tb-index-col cat-${c.id}`}>
             <a class="tb-index-head" href={categoryHref(c.id)}><span class="tb-swatch" aria-hidden="true"></span>{c.name}</a>
-            <ul>{toolsIn(c.id).map((t) => <li><a href={toolHref(t.slug)}>{t.name}{newSlugs.includes(t.slug) && <span class="tb-new">New</span>}</a></li>)}</ul>
+            <ul>{toolsIn(c.id).map((t) => <li><a href={toolHref(t.slug)}>{t.name}<OfflineMark tool={t} />{newSlugs.includes(t.slug) && <span class="tb-new">New</span>}</a></li>)}</ul>
           </div>
         ))}
       </div>
@@ -67,7 +74,7 @@ const jsonLd = {
       <div class="tb-steps">
         <p><b class="tb-num">01</b><b>Open a tool.</b> Nothing to install, no sign-up.</p>
         <p><b class="tb-num">02</b><b>Drop your file.</b> It's read on your device, never uploaded.</p>
-        <p><b class="tb-num">03</b><b>Save the result.</b> Install the site and it works offline.</p>
+        <p data-testid="offline-step"><b class="tb-num">03</b><b>Save the result.</b> Install the site and {offline.ready} of {offline.total} tools work offline right away. AI tools and a few others work offline after a one-time download.</p>
       </div>
     </section>
 

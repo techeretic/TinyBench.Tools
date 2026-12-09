@@ -158,3 +158,8 @@
 .tb-star-btn { gap: var(--space-2); text-decoration: none; }
 .tb-star-btn:hover { text-decoration: none; }
 .tb-star-count { padding-left: var(--space-2); border-left: var(--border-w) solid currentColor; font-variant-numeric: tabular-nums; }
+
+/* Offline marks in tool lists (#21) */
+.tb-offline-mark { display: inline-flex; margin-left: var(--space-2); vertical-align: middle; color: var(--color-text-muted, currentColor); }
+.tb-offline-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: calc(-1 * var(--space-3)) 0 var(--space-5); font-size: var(--text-sm); color: var(--color-text-muted, currentColor); }
+.tb-offline-legend .tb-offline-mark { margin: 0 var(--space-1) 0 0; }

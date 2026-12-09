@@ -351,6 +351,7 @@ export const tools = [
   },
   {
     slug: 'find-personal-info',
+    offline: { needs: 'an AI model', for: 'Finding names, places and organizations' },
     name: 'Find Personal Info',
     icon: 'personalInfo',
     category: 'security',
@@ -476,6 +477,7 @@ export const tools = [
   },
   {
     slug: 'protect-pdf',
+    offline: { needs: 'the PDF encryption engine' },
     name: 'Protect PDF',
     icon: 'lock',
     category: 'pdf',
@@ -492,6 +494,7 @@ export const tools = [
   },
   {
     slug: 'unlock-pdf',
+    offline: { needs: 'the PDF encryption engine' },
     name: 'Unlock PDF',
     icon: 'key',
     category: 'pdf',
@@ -540,6 +543,7 @@ export const tools = [
   },
   {
     slug: 'transcribe-audio',
+    offline: { needs: 'an AI model' },
     name: 'Transcribe Audio & Video',
     icon: 'mic',
     category: 'ai',
@@ -557,6 +561,7 @@ export const tools = [
   },
   {
     slug: 'translate',
+    offline: { needs: 'an AI model for each language pair' },
     name: 'Translate',
     icon: 'translate',
     category: 'ai',
@@ -574,6 +579,7 @@ export const tools = [
   },
   {
     slug: 'object-eraser',
+    offline: { needs: 'an AI model' },
     name: 'Object Eraser',
     icon: 'objectErase',
     category: 'images',
@@ -590,6 +596,7 @@ export const tools = [
   },
   {
     slug: 'portrait-blur',
+    offline: { needs: 'an AI model' },
     name: 'Portrait Blur',
     icon: 'portrait',
     category: 'images',
@@ -607,6 +614,7 @@ export const tools = [
   },
   {
     slug: 'alt-text',
+    offline: { needs: 'an AI model' },
     name: 'Alt Text Generator',
     icon: 'altText',
     category: 'ai',
@@ -624,6 +632,7 @@ export const tools = [
   },
   {
     slug: 'token-counter',
+    offline: { needs: 'the tokenizer you pick' },
     name: 'Token Counter',
     icon: 'tokens',
     category: 'ai',
@@ -641,6 +650,7 @@ export const tools = [
   },
   {
     slug: 'text-to-speech',
+    offline: { needs: 'an AI model', for: 'Natural voices' },
     name: 'Text to Speech',
     icon: 'speak',
     category: 'ai',
@@ -658,6 +668,7 @@ export const tools = [
   },
   {
     slug: 'summarize-rewrite',
+    offline: { needs: 'an AI model' },
     name: 'Summarize & Rewrite',
     icon: 'summarize',
     category: 'ai',
@@ -674,6 +685,7 @@ export const tools = [
   },
   {
     slug: 'ask-documents',
+    offline: { needs: 'an AI search model' },
     name: 'Ask Your Documents',
     icon: 'askDocs',
     category: 'ai',
@@ -808,6 +820,7 @@ export const tools = [
   },
   {
     slug: 'background-remover',
+    offline: { needs: 'an AI model' },
     name: 'Background Remover',
     icon: 'cutout',
     category: 'images',
@@ -824,6 +837,7 @@ export const tools = [
   },
   {
     slug: 'blur-faces',
+    offline: { needs: 'an AI model' },
     name: 'Blur Faces & Plates',
     icon: 'faceBlur',
     category: 'images',
@@ -840,6 +854,7 @@ export const tools = [
   },
   {
     slug: 'image-to-text',
+    offline: { needs: 'the text recognition data for your language' },
     name: 'Image to Text (OCR)',
     icon: 'ocr',
     category: 'images',
@@ -856,6 +871,7 @@ export const tools = [
   },
   {
     slug: 'image-upscaler',
+    offline: { needs: 'an AI model' },
     name: 'Image Upscaler',
     icon: 'upscale',
     category: 'images',
@@ -872,6 +888,7 @@ export const tools = [
   },
   {
     slug: 'photo-noise-remover',
+    offline: { needs: 'an AI model or the RAW decoder', for: 'AI mode and camera RAW photos' },
     name: 'Photo Noise Remover',
     icon: 'photoDenoise',
     category: 'images',
@@ -900,6 +917,7 @@ export const tools = [
   },
   {
     slug: 'photo-editor',
+    offline: { needs: 'the AVIF encoder', for: 'Saving as AVIF' },
     name: 'Photo Editor',
     icon: 'photoEdit',
     category: 'images',
@@ -933,6 +951,7 @@ export const tools = [
   },
   {
     slug: 'id-photo',
+    offline: { needs: 'an AI model' },
     name: 'Passport & ID Photo Maker',
     icon: 'idPhoto',
     category: 'images',
@@ -1001,6 +1020,7 @@ export const tools = [
   },
   {
     slug: 'heic-raw-converter',
+    offline: { needs: 'the HEIC and RAW decoders' },
     name: 'HEIC & RAW Converter',
     icon: 'heicRaw',
     category: 'images',
@@ -1097,6 +1117,7 @@ export const tools = [
   },
   {
     slug: 'searchable-pdf',
+    offline: { needs: 'the text recognition data for your language' },
     name: 'Make PDF Searchable',
     icon: 'ocr',
     category: 'pdf',
@@ -1113,6 +1134,7 @@ export const tools = [
   },
   {
     slug: 'pdf-to-text',
+    offline: { needs: 'the text recognition data for your language', for: 'Reading scanned pages' },
     name: 'PDF to Text',
     icon: 'pdfText',
     category: 'pdf',
@@ -1377,6 +1399,7 @@ export const tools = [
   },
   {
     slug: 'noise-remover',
+    offline: { needs: 'an AI model', for: 'Studio quality' },
     name: 'Noise Remover',
     icon: 'denoise',
     category: 'media',

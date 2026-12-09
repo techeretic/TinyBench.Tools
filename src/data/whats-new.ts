@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-09T09:00:00Z',
+    title: 'See which tools are ready offline',
+    href: '/#tools',
+    text: 'Every tool page now says how it works offline: right away, after a one-time download (AI models, text recognition, the HEIC and RAW decoders, PDF encryption), or not at all for the three tools that reach an address you enter. The home page marks the exceptions and counts each kind.',
+  },
+  {
     date: '2026-12-09T07:20:00Z',
     title: 'Release 1.0.2: clearer About and Privacy pages',
     href: '/privacy/#network',

@@ -11,6 +11,7 @@ import { tools, toolsIn, categoryById, type ToolMeta } from '@pshetye/tools/regi
 import { toolHref, categoryHref } from '../../../design-system/components/links';
 import { newSlugs } from '../../lib/added';
 import { breadcrumbs, webApplication } from '../../lib/jsonld';
+import { offlineText, tier } from '../../lib/offline';
 
 export function getStaticPaths() {
   return tools.map((t) => ({ params: { slug: t.slug }, props: { tool: t } }));
@@ -51,6 +52,10 @@ const reserve = h ? `--tool-h-phone: ${h.phone}px; --tool-h-wide: ${h.wide}px` :
             <div>
               <h2 class="tb-eyebrow">Privacy</h2>
               <UploadMeter />
+            </div>
+            <div>
+              <h2 class="tb-eyebrow">Offline</h2>
+              <p class="tb-offline-note" data-testid="offline-note" data-offline={tier(tool)}>{offlineText(tool)}</p>
             </div>
             {tool.faq && tool.faq.length > 0 && (
               <div>

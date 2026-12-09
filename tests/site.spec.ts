@@ -77,6 +77,38 @@ test('privacy: lists every tool that uses the network (#16)', async ({ page }) =
   await expect(page.locator('[data-testid="network-tools"]')).toContainText('model-hosting site');
 });
 
+test('offline marks: the registry matches the code, and the pages show them (#21)', async ({ page }) => {
+  // Every tool whose code can reach a first-use download (AI models, OCR, codecs, PDF encryption)
+  // says so in the registry, and no other tool does.
+  const { check } = await import('../scripts/offline-tiers.mjs');
+  expect(check(tools)).toEqual([]);
+
+  const download = tools.filter((t) => t.offline && !t.offline.for && !t.network);
+  const online = tools.filter((t) => t.network);
+  const ready = tools.length - download.length - online.length;
+  await page.goto('/');
+  const legend = page.getByTestId('offline-legend');
+  await expect(legend).toContainText(`${ready} of ${tools.length} work offline`);
+  await expect(legend).toContainText(`${download.length} need a one-time download`);
+  await expect(legend).toContainText(`${online.length} need a connection`);
+  await expect(page.getByTestId('offline-step')).toContainText(`${ready} of ${tools.length} tools work offline`);
+  const index = page.locator('.tb-index');
+  await expect(index.locator('[data-offline="download"]')).toHaveCount(download.length);
+  await expect(index.locator('[data-offline="online"]')).toHaveCount(online.length);
+
+  for (const [slug, kind, text] of [
+    ['merge-pdf', 'ready', 'Works offline.'],
+    ['background-remover', 'download', 'Works offline after a one-time download of an AI model.'],
+    ['pdf-to-text', 'partly', 'Reading scanned pages needs a one-time download'],
+    ['api-tester', 'online', 'Needs a connection'],
+  ] as const) {
+    await page.goto(`/tools/${slug}/`);
+    const note = page.getByTestId('offline-note');
+    await expect(note).toHaveAttribute('data-offline', kind);
+    await expect(note).toContainText(text);
+  }
+});
+
 test('about: network tools, code and self-host links (#17)', async ({ page }) => {
   await page.goto('/about/');
   for (const t of tools.filter((x) => x.network)) await expect(page.locator(`[data-testid="about-network"] a[href="/tools/${t.slug}/"]`)).toHaveCount(1);
