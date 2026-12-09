@@ -53,7 +53,7 @@ Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.ym
 - **Offline:** browsers only run the offline service worker on `localhost` or over HTTPS. To use TinyBench offline from other devices, put it behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
 - **Server:** [static-web-server](https://static-web-server.net) with the settings in `docker/sws.toml`: correct types for `.wasm` and workers, long caching for hashed files, `no-cache` for everything else. No tool needs cross-origin isolation headers.
 - **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`. Pull and restart to update.
-- The image is private until the repository is open source; until then, `docker login ghcr.io` first.
+- The image is private until the repository is public; until then, `docker login ghcr.io` first.
 
 CI (`.github/workflows/docker.yml`) builds the image, starts it and runs the browser tests against it before publishing.
 
@@ -68,4 +68,4 @@ npm run dev:tools            # tools playground at localhost:4322
 
 ## License
 
-[Apache License 2.0](LICENSE). See [NOTICE](NOTICE). Third-party libraries, fonts and AI models keep their own licences, which ship next to their files. The licence gives no rights to the TinyBench name or logo.
+[Functional Source License 1.1, Apache 2.0 future](LICENSE.md) (FSL-1.1-ALv2): source available. You can read, run, change and share the code for anything except a competing commercial product or service, and each version becomes Apache-2.0 two years after its release. See [NOTICE](NOTICE). Third-party libraries, fonts and AI models keep their own licences (listed on the site's Credits page). The licence gives no rights to the TinyBench name or logo.

@@ -105,7 +105,7 @@ export function writeThirdParty(distDir) {
     'TinyBench.Tools: third-party software',
     '',
     'The site and its tools include the open-source packages below. Each keeps its own licence;',
-    'TinyBench.Tools itself is under the Apache License 2.0. Generated at build time.',
+    'TinyBench.Tools itself is under the Functional Source License (FSL-1.1-ALv2). Generated at build time.',
     '',
   ];
   for (const x of list) {

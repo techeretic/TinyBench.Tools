@@ -1,9 +1,12 @@
 TinyBench.Tools
 Copyright 2026 Prathamesh Shetye
 
-Licensed under the Apache License, Version 2.0 (see LICENSE).
+Licensed under the Functional Source License, Version 1.1, ALv2 Future License
+(FSL-1.1-ALv2; see LICENSE.md). Each version becomes available under the
+Apache License, Version 2.0 on the second anniversary of its release.
 
 The site and tools load third-party software and AI models at run time
 (for example the PDF engine, ONNX Runtime Web, the HEIC and RAW decoders,
 the video and MP3 encoders, and the fonts). Those are not covered by this
-licence: each keeps its own licence, which ships next to its files.
+licence: each keeps its own licence. The full list, with licence texts, is
+generated at build time: /credits/ and /third-party-licenses.txt on the site.
