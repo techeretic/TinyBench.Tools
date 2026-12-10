@@ -1,6 +1,6 @@
 ---
 // About (TOOL-146): who built TinyBench, why, and how. Wording approved by the user 2026-12-08;
-// "Run it yourself" added for #15; network, code and "Why it's free" for #17; "free forever" for #18. "How it's built" rewritten for #14: TinyBench started as a test of the idea-to-app guide.
+// "Run it yourself" added for #15; network, code and "Why it's free" for #17; "free forever" for #18; "What's next" links the README roadmap (#26). "How it's built" rewritten for #14: TinyBench started as a test of the idea-to-app guide.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -43,6 +43,10 @@ const netTools = tools.filter((t) => t.network);
 
     <h2 class="tb-display sm">Why it's free</h2>
     <p>It's a hobby. He doesn't earn anything from it, there are no ads or accounts, and it will stay free: TinyBench is free forever.</p>
+    {REPO_PUBLIC && <>
+      <h2 class="tb-display sm">What's next</h2>
+      <p>The <a href={`${REPO_URL}#roadmap`} data-testid="about-roadmap">roadmap</a> lists what's being built next, what's being considered, and what TinyBench won't do.</p>
+    </>}
     {SHOW_REQUEST && <>
       <h2 class="tb-display sm">Missing a tool?</h2>
       <p>Ask for it: <a href={REQUEST_URL} data-testid="request-tool">request a tool</a>, or vote for one someone else asked for. The most wanted ones get built first, and the person who asked is credited on the What's new page. {REQUEST_NOTE}</p>

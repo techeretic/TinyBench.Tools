@@ -130,6 +130,7 @@ test('about: network tools, code and self-host links (#17)', async ({ page }) =>
   await expect(page.locator('main')).toContainText("Why it's free");
   await expect(page.getByTestId('about-selfhost')).toHaveAttribute('href', '/self-host/');
   if (process.env.PUBLIC_TB_REPO_PUBLIC === '1') await expect(page.getByTestId('about-code')).toHaveAttribute('href', 'https://github.com/techeretic/TinyBench.Tools');
+  if (process.env.PUBLIC_TB_REPO_PUBLIC === '1') await expect(page.getByTestId('about-roadmap')).toHaveAttribute('href', 'https://github.com/techeretic/TinyBench.Tools#roadmap');
 });
 
 test('home: self-host button opens the self-host page (#15)', async ({ page }) => {

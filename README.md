@@ -131,6 +131,27 @@ Want a tool that isn't here? [Request it in Discussions](https://github.com/tech
 
 Work is tracked in [GitHub Issues](https://github.com/techeretic/TinyBench.Tools/issues). Before 2026-12-09 it lived in a private tracker, so older commits and code comments mention ticket numbers like TOOL-75; the commit message or comment next to each one says what changed and why. See [#11](https://github.com/techeretic/TinyBench.Tools/issues/11) for the move.
 
+<a id="roadmap"></a>
+## 🗺️ Roadmap
+
+**Next**
+- Getting more pages into Google search ([#25](https://github.com/techeretic/TinyBench.Tools/issues/25))
+- Checking the ID Photo Maker presets for India, the UK and Canada against official sources ([#1](https://github.com/techeretic/TinyBench.Tools/issues/1))
+- New tools: [Hex Viewer](https://github.com/techeretic/TinyBench.Tools/issues/6), [Color Blindness Simulator](https://github.com/techeretic/TinyBench.Tools/issues/7), [Unicode Inspector](https://github.com/techeretic/TinyBench.Tools/issues/8), [Table Maker](https://github.com/techeretic/TinyBench.Tools/issues/9), [Loan Calculator](https://github.com/techeretic/TinyBench.Tools/issues/10)
+- Good first issues, open to anyone: [#3](https://github.com/techeretic/TinyBench.Tools/issues/3), [#4](https://github.com/techeretic/TinyBench.Tools/issues/4), [#5](https://github.com/techeretic/TinyBench.Tools/issues/5)
+
+**Considering, if people ask for it**
+- One image workflow: remove photo details, compress, then download them all as a ZIP
+- Tools for homelabs: Docker Compose checker, certificate viewer, CIDR calculator, cron explainer
+- Renaming tools to match what people search for ([#2](https://github.com/techeretic/TinyBench.Tools/issues/2), after January 2027)
+
+**Won't do**
+- Accounts, ads or a paid tier. TinyBench is free forever.
+- Uploading your files to a server. Tools run on your device.
+- Adding tools just to grow the count
+
+Ask for something or vote in [Discussions](https://github.com/techeretic/TinyBench.Tools/discussions/categories/ideas).
+
 ## 🔐 Security
 
 Found a vulnerability? Please report it privately: see [SECURITY.md](.github/SECURITY.md).
