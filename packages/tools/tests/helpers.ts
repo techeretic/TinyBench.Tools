@@ -44,6 +44,15 @@ export async function openTool(page: Page, slug: string) {
   await page.waitForFunction(() => !document.querySelector('.tool-loading'));
 }
 
+/** Wait for theme or control transitions before checking the resulting colors. */
+export async function settleToolTransitions(page: Page) {
+  await page.locator('.tool-root').evaluate(async (root) => {
+    root.getBoundingClientRect(); // Apply the new styles before collecting transitions.
+    const transitions = root.getAnimations({ subtree: true }).filter((animation) => animation instanceof CSSTransition);
+    await Promise.allSettled(transitions.map((animation) => animation.finished));
+  });
+}
+
 export const toolText = (page: Page) => page.locator('.tool-root').innerText();
 
 /** Runs `action`, waits for the download it triggers, saves it under the test's output dir. */
