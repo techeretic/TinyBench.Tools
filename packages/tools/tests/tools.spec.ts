@@ -181,6 +181,9 @@ test('HTML entities round-trip', async ({ page }) => {
   expect(encoded).toMatch(/&(lt|amp|quot);/);
   await page.getByRole('radio', { name: 'Decode' }).click();
   await expect(page.locator('#he-out')).not.toHaveValue(/&lt;/);
+  // Named, numeric and hex entities decode; tags and broken entities are left as typed.
+  await page.locator('#he-in').fill('\n<b>&amp;lt;</b> &copy; &#169; &#xA9; &bogus; &notit; & done');
+  await expect(page.locator('#he-out')).toHaveValue('\n<b>&lt;</b> © © © &bogus; ¬it; & done');
 });
 
 test('JSON to TypeScript', async ({ page }) => {

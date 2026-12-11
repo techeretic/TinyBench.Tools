@@ -118,7 +118,7 @@ test('$ref inside the schema works; a $ref to the web is reported, never fetched
   await expect(page.getByTestId('js-result')).toContainText('/2');
   await fill(page, 'Schema', '{"$ref": "https://example.com/address.schema.json"}');
   await expect(page.getByTestId('js-result')).toContainText('refers to another schema that isn’t included');
-  expect(requests.filter((u) => new URL(u).hostname.endsWith('example.com'))).toEqual([]);
+  expect(requests.filter((u) => /(^|\.)example\.com$/.test(new URL(u).hostname))).toEqual([]);
   await fill(page, 'Schema', '{"type": "object",}');
   await expect(page.getByTestId('js-result')).toContainText('The schema isn’t valid JSON');
   await expect(page.getByTestId('js-result')).toContainText('line 1');
