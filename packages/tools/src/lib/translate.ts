@@ -99,7 +99,7 @@ export function plainPieces(text: string): Piece[] {
   for (const part of text.split(/(\n+)/)) {
     if (!part) continue;
     if (/^\n+$/.test(part)) { out.push({ keep: true, text: part }); continue; }
-    const lead = part.match(/^\s*/)![0], trail = part.match(/\s*$/)![0];
+    const lead = part.match(/^\s*/)![0], trail = part.slice(part.trimEnd().length);
     if (lead) out.push({ keep: true, text: lead });
     if (part.trim()) out.push({ keep: false, text: part.trim() });
     if (trail && part.trim()) out.push({ keep: true, text: trail });

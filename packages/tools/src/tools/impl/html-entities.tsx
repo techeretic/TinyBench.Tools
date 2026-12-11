@@ -21,9 +21,9 @@ function encode(s: string, scope: Scope, named: boolean) {
 
 /** Decode using the browser's own HTML parser, which knows all ~2,200 named entities. */
 function decode(s: string) {
-  const t = document.createElement('textarea');
-  t.innerHTML = s;
-  return t.value;
+  // A parsed document is inert: nothing in it loads or runs.
+  const t = new DOMParser().parseFromString(`<textarea>\n${s.replace(/<\/textarea/gi, '&lt;/textarea')}</textarea>`, 'text/html').querySelector('textarea');
+  return t?.value ?? s;
 }
 
 export default function HtmlEntities() {

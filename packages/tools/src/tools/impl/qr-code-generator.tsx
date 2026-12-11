@@ -6,7 +6,7 @@ import { toolsConfig } from '../../config';
 
 type Mode = 'text' | 'wifi';
 type Level = 'L' | 'M' | 'Q' | 'H';
-const esc = (s: string) => s.replace(/([\;,:"])/g, '\\$1');
+const esc = (s: string) => s.replace(/([\\;,:"])/g, '\\$1');
 
 export default function QrCodeGenerator() {
   const [mode, setMode] = useState<Mode>('text');

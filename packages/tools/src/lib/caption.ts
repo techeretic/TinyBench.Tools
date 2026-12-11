@@ -3,6 +3,7 @@
 // asked several things: a one-line caption (the alt text), a detailed description, and the
 // objects in it (the tags). Also the text clean-up that keeps alt text within its limit.
 // No browser APIs: unit-tested in Node, and run natively against the reference implementation.
+import { stripTags } from './strip-tags';
 import type * as Ort from 'onnxruntime-web';
 
 type OrtLike = Pick<typeof Ort, 'Tensor'>;
@@ -126,12 +127,12 @@ export class Describer {
 
 /** Object names from an object-list answer ("dog<loc_76>…<loc_957>cat<loc_…>…"), deduplicated. */
 export function objectNames(text: string): string[] {
-  const names = text.split(/(?:<loc_\d+>)+/).map((s) => s.replace(/<[^>]+>/g, '').trim().toLowerCase()).filter(Boolean);
+  const names = text.split(/(?:<loc_\d+>)+/).map((s) => stripTags(s).trim().toLowerCase()).filter(Boolean);
   return [...new Set(names)];
 }
 
 /** Plain answer text: special tokens removed, spacing tidied. */
-export const plain = (text: string) => text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+export const plain = (text: string) => stripTags(text).replace(/\s+/g, ' ').trim();
 
 /** Most characters alt text should have: screen readers read it in one go. */
 export const ALT_LIMIT = 125;

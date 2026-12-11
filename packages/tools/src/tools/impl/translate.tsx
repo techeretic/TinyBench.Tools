@@ -2,6 +2,7 @@
 // French, German, Hindi or Japanese, on the device. One small model per language pair, downloaded
 // when first needed; other pairs go through English. Subtitles keep their timing exactly, and
 // Markdown keeps its code and markup.
+import { stripTags } from '../../lib/strip-tags';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ListenButton from '../../components/ListenButton';
 import ModelPanel from '../../components/ModelPanel';
@@ -63,7 +64,7 @@ function prepare(doc: Doc): { parts: Piece[]; cueLines?: number[] } {
   if (doc.kind === 'srt' || doc.kind === 'vtt') {
     const { cues } = parseSubtitles(doc.text);
     // One piece per cue (its lines joined), so a sentence split over two lines reads as one.
-    return { parts: cues.map((c) => ({ keep: !c.text.trim(), text: c.text.replace(/<[^>]+>/g, '').replace(/\s*\n\s*/g, ' ').trim() })), cueLines: cues.map((c) => c.text.split('\n').length) };
+    return { parts: cues.map((c) => ({ keep: !c.text.trim(), text: stripTags(c.text).replace(/\s*\n\s*/g, ' ').trim() })), cueLines: cues.map((c) => c.text.split('\n').length) };
   }
   const pieces = doc.kind === 'md' ? markdownPieces(doc.text) : plainPieces(doc.text);
   return { parts: pieces.flatMap((p) => (p.keep ? [p] : sentences(p.text).map((s) => ({ keep: false, text: s })))) };
