@@ -1,3 +1,4 @@
+import { stripTags } from '../../lib/strip-tags';
 import { useMemo, useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
 import { Button, Checkbox, Fixed, Row, Stack } from '../../components/ds';
@@ -44,7 +45,7 @@ export default function LoremIpsum() {
     return html ? paras.map((p) => `<p>${p}</p>`).join('\n\n') : paras.join('\n\n');
   }, [unit, count, classic, html, seed]);
 
-  const words = text.replace(/<[^>]+>/g, '').split(/\s+/).filter(Boolean).length;
+  const words = stripTags(text).split(/\s+/).filter(Boolean).length;
 
   return (
     <Stack>

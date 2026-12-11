@@ -19,11 +19,12 @@ function encode(s: string, scope: Scope, named: boolean) {
   return out;
 }
 
-/** Decode using the browser's own HTML parser, which knows all ~2,200 named entities. */
+/** Decode using the browser's own HTML parser, which knows all ~2,200 named entities.
+ *  Only entity tokens reach it: they can't contain "<", so no markup is ever parsed. */
+const ENTITY = /&(?:#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z][A-Za-z0-9]{0,31});?/g;
 function decode(s: string) {
-  const t = document.createElement('textarea');
-  t.innerHTML = s;
-  return t.value;
+  const parser = new DOMParser();
+  return s.replace(ENTITY, (token) => parser.parseFromString(token, 'text/html').body.textContent ?? token);
 }
 
 export default function HtmlEntities() {

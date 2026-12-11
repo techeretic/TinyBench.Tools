@@ -1,3 +1,4 @@
+import { stripTags } from '../../lib/strip-tags';
 import { useMemo, useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Button, Checkbox, Grid2, Row, Stack } from '../../components/ds';
@@ -40,7 +41,7 @@ export default function TextCleaner() {
     let t = text.replace(/\r\n?/g, '\n');
     let error = '';
     let replaced = 0;
-    if (on.has('html')) t = t.replace(/<[^>]*>/g, '');
+    if (on.has('html')) t = stripTags(t);
     if (on.has('quotes')) t = t.replace(/[‘’‚‛]/g, "'").replace(/[“”„‟]/g, '"');
     let lines = t.split('\n');
     if (on.has('spaces')) lines = lines.map((l) => l.replace(/[ \t]{2,}/g, ' '));

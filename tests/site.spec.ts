@@ -237,7 +237,7 @@ test('credits: packages that ship, AI models, and the full licence texts', async
   const software = await tables.nth(0).innerText();
   // Bundled into page code, copied into vendor/, and pulled in by page CSS (fonts).
   for (const name of ['react', 'pdf-lib', 'onnxruntime-web', 'pdfjs-dist', 'libheif-js', '@fontsource-variable/inter', '@fontsource/noto-sans']) {
-    expect(software, name).toMatch(new RegExp(`(^|\\n)${name.replace(/[/.]/g, '\\$&')}\\t`));
+    expect(software, name).toMatch(new RegExp(`(^|\\n)${name.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\t`));
   }
   expect(software).not.toContain('@pshetye/tools');
   expect(software).not.toContain('astro\t'); // build-only tooling isn't listed

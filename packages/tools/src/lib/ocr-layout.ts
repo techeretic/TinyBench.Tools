@@ -112,7 +112,7 @@ export const toCsv = (rows: string[][]) => rows.map((r) => r.map((c) => (/[",\n]
 
 /** Markdown: paragraphs, with a detected table written as a Markdown table in its place. */
 export const toMarkdown = (lines: Line[]) => withTable(lines, (t) => {
-  const esc = (c: string) => c.replace(/\|/g, '\\|');
+  const esc = (c: string) => c.replace(/[\\|]/g, '\\$&');
   return [`| ${t.rows[0].map(esc).join(' | ')} |`, `|${' --- |'.repeat(t.rows[0].length)}`, ...t.rows.slice(1).map((r) => `| ${r.map(esc).join(' | ')} |`)].join('\n');
 });
 
