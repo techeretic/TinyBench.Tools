@@ -3,7 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { test, expect, openTool, download, unzip, imageSize, FIXTURES } from './helpers';
+import { test, expect, openTool, settleToolTransitions, download, unzip, imageSize, FIXTURES } from './helpers';
 import { LOOKS, NEUTRAL, changed, parseCube, withLook } from '../src/lib/photo-edit';
 import { copyExif, inspect } from '../src/lib/metadata';
 
@@ -190,10 +190,11 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await open(page, [FIXTURES + 'landscape.jpg', FIXTURES + 'portrait.webp']);
     await page.evaluate((s) => { document.documentElement.dataset.scheme = s; }, scheme);
+    await settleToolTransitions(page);
     const v = await new AxeBuilder({ page }).include('.tool-root').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(v.violations.map((x) => `${x.id}: ${x.nodes[0]?.target}`)).toEqual([]);
     await page.getByRole('radio', { name: 'Crop & rotate' }).click();
-    await page.waitForTimeout(400); // let the segment's color transition finish
+    await settleToolTransitions(page);
     const v2 = await new AxeBuilder({ page }).include('.tool-root').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(v2.violations.map((x) => `${x.id}: ${x.nodes[0]?.target}`)).toEqual([]);
   });

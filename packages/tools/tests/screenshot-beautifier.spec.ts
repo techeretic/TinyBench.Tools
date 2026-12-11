@@ -3,7 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { test, expect, openTool, download } from './helpers';
+import { test, expect, openTool, settleToolTransitions, download } from './helpers';
 import { fitScale, layout } from '../src/lib/beautify';
 
 /** Makes a fake screenshot (fine 1-pixel detail) in the page and pastes it, as ⌘V would. */
@@ -166,11 +166,12 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await openTool(page, 'screenshot-beautifier');
     await page.evaluate((s) => { document.documentElement.dataset.scheme = s; }, scheme);
+    await settleToolTransitions(page);
     const empty = await new AxeBuilder({ page }).include('.tool-root').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(empty.violations.map((x) => `${x.id}: ${x.nodes[0]?.target}`)).toEqual([]);
     await paste(page);
     await page.getByRole('radio', { name: 'Light window' }).click();
-    await page.waitForTimeout(400);
+    await settleToolTransitions(page);
     const v = await new AxeBuilder({ page }).include('.tool-root').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(v.violations.map((x) => `${x.id}: ${x.nodes[0]?.target}`)).toEqual([]);
   });
