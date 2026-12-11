@@ -2,6 +2,14 @@ import { Fragment, useMemo, useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
 import { Checkbox, Grid2, Panel, Row, Stack } from '../../components/ds';
 
+function displayPath(pathname: string) {
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return pathname;
+  }
+}
+
 export default function UrlEncoder() {
   const [mode, setMode] = useState<'enc' | 'dec'>('enc');
   const [whole, setWhole] = useState(false);
@@ -40,7 +48,7 @@ export default function UrlEncoder() {
           <dl className="kv">
             <dt>Protocol</dt><dd>{parsed.protocol}</dd>
             <dt>Host</dt><dd>{parsed.host}</dd>
-            <dt>Path</dt><dd>{decodeURIComponent(parsed.pathname)}</dd>
+            <dt>Path</dt><dd>{displayPath(parsed.pathname)}</dd>
             {parsed.hash && (<><dt>Hash</dt><dd>{parsed.hash}</dd></>)}
             {[...parsed.searchParams].map(([k, v], i) => (<Fragment key={i}><dt>?{k}</dt><dd>{v}</dd></Fragment>))}
           </dl>
