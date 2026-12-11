@@ -983,6 +983,17 @@ export const tools = [
     ],
   },
   {
+    slug: 'fit-upload',
+    name: 'Fit This Upload',
+    icon: 'resize',
+    category: 'images',
+    summary: 'Prepare a JPEG that fits a form’s pixel and file size limits.',
+    description: 'Fit a photo to upload requirements on your device. Check the exported dimensions, byte count, and GPS status before downloading.',
+    keywords: ['photo', 'upload limit', '500 KB', 'resize', 'JPEG', 'GPS', 'compress'],
+    howTo: ['Choose a photo.', 'Enter the upload limits and choose which photo details to keep.', 'Prepare the JPEG, check its properties, and download it.'],
+    faq: [privacyFaq],
+  },
+  {
     slug: 'image-resizer',
     name: 'Image Resizer',
     icon: 'resize',
