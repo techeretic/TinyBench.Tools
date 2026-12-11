@@ -115,6 +115,51 @@ export interface JobOptions {
 }
 export interface Result { blob: Blob; notes: string[] }
 
+const aacChecks = new Map<string, Promise<void>>();
+let aacFallback: Promise<void> | undefined;
+
+async function nativeAacWorks(numberOfChannels: number, sampleRate: number) {
+  let encoder: AudioEncoder | undefined;
+  let sample: AudioData | undefined;
+  try {
+    // Capability queries can succeed even when the platform encoder fails on real input.
+    let encoded = false;
+    encoder = new AudioEncoder({
+      output: () => { encoded = true; },
+      error: () => { encoded = false; },
+    });
+    encoder.configure({ codec: 'mp4a.40.2', numberOfChannels, sampleRate, bitrate: 128_000 });
+    const numberOfFrames = 2048;
+    sample = new AudioData({
+      format: 'f32-planar', numberOfChannels, sampleRate, numberOfFrames, timestamp: 0,
+      data: new Float32Array(numberOfFrames * numberOfChannels),
+    });
+    encoder.encode(sample);
+    await encoder.flush();
+    return encoded;
+  } catch {
+    return false;
+  } finally {
+    sample?.close();
+    if (encoder && encoder.state !== 'closed') encoder.close();
+  }
+}
+
+async function ensureAac(numberOfChannels: number, sampleRate: number) {
+  if (aacFallback) return aacFallback;
+  const key = `${numberOfChannels}/${sampleRate}`;
+  let check = aacChecks.get(key);
+  if (!check) {
+    check = (async () => {
+      if (await nativeAacWorks(numberOfChannels, sampleRate)) return;
+      aacFallback ??= import('@mediabunny/aac-encoder').then(({ registerAacEncoder }) => registerAacEncoder());
+      await aacFallback;
+    })();
+    aacChecks.set(key, check);
+  }
+  await check;
+}
+
 async function outputFor(m: typeof MB, kind: OutKind) {
   const target = new m.BufferTarget();
   let format: MB.OutputFormat;
@@ -150,6 +195,13 @@ export async function convert(file: Blob, kind: OutKind, conv: Omit<MB.Conversio
   const { m, input } = await openInput(file);
   const { output, target } = await outputFor(m, kind);
   try {
+    const audioOptions = conv.audio;
+    const forceCopy = conv.copy && conv.copy.mode === 'forced';
+    if (kind !== 'm4a' && output.format.getSupportedAudioCodecs().includes('aac') && !forceCopy && typeof audioOptions !== 'function' && !Array.isArray(audioOptions)
+      && !audioOptions?.discard && (!audioOptions?.codec || audioOptions.codec === 'aac')) {
+      const audio = await input.getPrimaryAudioTrack();
+      if (audio) await ensureAac(audioOptions?.numberOfChannels ?? audio.numberOfChannels, audioOptions?.sampleRate ?? audio.sampleRate);
+    }
     const c = await m.Conversion.init({ input, output, showWarnings: false, ...conv });
     if (!c.isValid) {
       const why = discardNotes(c);
@@ -188,7 +240,9 @@ export async function joinSegments(file: Blob, kind: Container, segs: Segment[],
     if (at) {
       if (!(await at.canDecode())) notes.push('The sound uses a format this browser can’t read, so it was left out.');
       else {
-        const codec = await m.getFirstEncodableAudioCodec(output.format.getSupportedAudioCodecs(), { numberOfChannels: at.numberOfChannels, sampleRate: at.sampleRate });
+        const codecs = output.format.getSupportedAudioCodecs();
+        if (codecs.includes('aac')) await ensureAac(at.numberOfChannels, at.sampleRate);
+        const codec = await m.getFirstEncodableAudioCodec(codecs, { numberOfChannels: at.numberOfChannels, sampleRate: at.sampleRate });
         if (!codec) notes.push('The sound couldn’t be saved in this file type by this browser, so it was left out.');
         else { asrc = new m.AudioSampleSource({ codec, bitrate: m.QUALITY_HIGH }); output.addAudioTrack(asrc); }
       }

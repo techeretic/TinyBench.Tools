@@ -9,7 +9,7 @@
 // AI models are credited on /credits/ straight from the model catalog.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -89,7 +89,14 @@ export function thirdPartyPackages() {
     if (!dir) throw new Error(`third-party: can't find package ${name}`);
     const p = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
     const files = readdirSync(dir, { withFileTypes: true })
-      .filter((e) => e.isFile() && /^(licen[cs]e|copying|notice)/i.test(e.name)).map((e) => e.name).sort();
+      .filter((e) => e.isFile() && /^(licen[cs]e|copying|notice)/i.test(e.name)).map((e) => e.name);
+    const bundledLicenses = join(dir, 'licenses');
+    if (existsSync(bundledLicenses)) {
+      for (const entry of readdirSync(bundledLicenses, { recursive: true, withFileTypes: true })) {
+        if (entry.isFile()) files.push(relative(dir, join(entry.parentPath, entry.name)));
+      }
+    }
+    files.sort();
     list.push({ name, version: p.version, license: licenseOf(p), url: repoUrl(p), dir, files });
   }
   return list.sort((a, b) => a.name.localeCompare(b.name));

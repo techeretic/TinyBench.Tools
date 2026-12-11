@@ -223,6 +223,31 @@ test('convert MP4 → WebM → MKV and back to MP4', async ({ page }) => {
   expect(out.duration).toBeCloseTo(1, 0);
 });
 
+test('MP4 export preserves AAC audio when the native AAC encoder fails', async ({ page }) => {
+  await page.addInitScript(() => {
+    const NativeAudioEncoder = window.AudioEncoder;
+    window.AudioEncoder = class extends NativeAudioEncoder {
+      override encode(data: AudioData) {
+        if (this.useBrokenAac) throw new DOMException('Encoding error.', 'OperationError');
+        super.encode(data);
+      }
+
+      private useBrokenAac = false;
+
+      override configure(config: AudioEncoderConfig) {
+        this.useBrokenAac = config.codec === 'mp4a.40.2';
+        if (!this.useBrokenAac) super.configure(config);
+      }
+    };
+  });
+  await openTool(page, 'trim-video');
+  const clip = await makeVideo(page, { w: 320, h: 180, seconds: 1 });
+  await load(page, 'trim-video', 'clip.mp4', clip);
+  await page.getByLabel('Part 1 start (seconds)').fill('0.25');
+  const mp4 = await run(page, 'Trim video');
+  expect((await inspect(page, mp4.path)).audioCodec).toBe('aac');
+});
+
 test('extract audio as MP3 and WAV; clear messages for M4A without AAC and for AVI', async ({ page }) => {
   test.setTimeout(180_000);
   await openTool(page, 'extract-audio');
