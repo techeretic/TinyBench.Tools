@@ -482,7 +482,7 @@ function LogPane({ log }: { log: LogEntry[] }) {
 
 /* ---------- Sandy ---------- */
 
-const SANDY_URL = 'https://github.com/techeretic/sandy';
+const SANDY_URL = 'https://sandy.prathamesh.dev/';
 
 /** How to try the tester against Sandy, a sandboxed assistant that runs as a stdio MCP server. */
 function SandyHelp() {
@@ -495,7 +495,7 @@ function SandyHelp() {
           This tester is useful in both directions. Sandy gives you a real server with typed tools to try the tester on, and the tester shows you exactly which tools Sandy exposes and every message it sends back, which helps when you are writing or debugging a Sandy configuration.
         </p>
         <ol>
-          <li>Install Sandy: <code>npm install -g @pshetye/sandy</code>. That gives you the <code>sandy</code> and <code>sandy-mcp</code> commands.</li>
+          <li>Install Sandy: <code>npm install -g @pshetye/sandy</code>. That gives you the <code>sandy</code> and <code>sandy-mcp</code> commands, and <code>sandy init</code> writes a starter <code>sandy.json</code> with a demo server. (In Claude Code, Sandy also installs as a plugin that runs in Docker; this tester needs the HTTP mode below.)</li>
           <li>Inside your sandbox, with <code>sandy.json</code> in the working directory, start its MCP server over HTTP and let this site connect: <code>sandy-mcp sandy.json --http 127.0.0.1:7801 --allow-origin {toolsConfig().origin}</code>. Sandy refuses to start outside a sandbox, so run <code>sandy check --config sandy.json</code> first if it exits straight away.</li>
           <li>Connect here to <code>http://127.0.0.1:7801/mcp</code>. If your browser asks whether this site may access devices on your local network, allow it: without that, the browser blocks the connection. Call <code>sandy.status</code> first to see the sandbox and server health, then try <code>sandy.gather</code> or <code>sandy.report</code>. Writes stay refused unless an approval is granted in Sandy.</li>
         </ol>

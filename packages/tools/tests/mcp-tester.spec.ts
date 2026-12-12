@@ -194,7 +194,7 @@ test('connection failure is explained; phone fit', async ({ page }) => {
   await expect(page.locator('.api-fail')).not.toContainText('local network'); // remote URL: no local-network hint
   await page.getByText('Testing Sandy, or another stdio server').click();
   const sandy = page.getByRole('link', { name: 'Sandy' });
-  await expect(sandy).toHaveAttribute('href', 'https://github.com/techeretic/sandy');
+  await expect(sandy).toHaveAttribute('href', 'https://sandy.prathamesh.dev/');
   await expect(sandy).toHaveAttribute('rel', /noopener/);
   await expect(page.locator('.mcp-sandy')).toContainText('sandy-mcp sandy.json --http 127.0.0.1:7801 --allow-origin https://tinybench.tools');
   await expect(page.locator('.mcp-sandy')).toContainText('http://127.0.0.1:7801/mcp');
