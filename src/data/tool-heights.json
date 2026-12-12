@@ -422,5 +422,9 @@
  "photo-noise-remover": {
   "phone": 467,
   "wide": 1133
+ },
+ "fit-upload": {
+  "phone": 452,
+  "wide": 961
  }
 }
