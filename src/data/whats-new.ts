@@ -23,6 +23,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-12T01:18:00Z',
+    title: 'Updated steps for testing Sandy',
+    tool: 'mcp-tester',
+    text: 'The MCP Server Tester’s “Testing Sandy” steps now link to Sandy’s new site, sandy.prathamesh.dev, and show how to write a starter config with a demo server before you connect.',
+  },
+  {
     date: '2026-12-09T10:00:00Z',
     title: 'More help on the most-used tools',
     href: '/tools/merge-pdf/',
