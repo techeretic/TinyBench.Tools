@@ -9,6 +9,7 @@
   "zeroBytes": "0 Byte",
   "note": "{n} kostenlose Tools für PDFs, Bilder, Medien, Code und Text. Nutze sie in deinem Browser, offline oder auf deinem eigenen Server. Deine Dateien bleiben auf deinem Gerät, außer du entscheidest dich, sie zu senden. Für immer kostenlos. Ohne Konto, ohne Werbung.",
   "selfHost": "TinyBench selbst hosten",
+  "dockerDownloads": "{n} Downloads des Docker-Images",
   "categories": "Kategorien",
   "everyTool": "Alle Tools",
   "legendReady": "{ready} von {total} funktionieren ab dem ersten Besuch offline",

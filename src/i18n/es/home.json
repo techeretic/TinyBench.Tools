@@ -9,6 +9,7 @@
   "zeroBytes": "0 bytes",
   "note": "{n} herramientas gratis para PDF, imágenes, audio y video, código y texto. Úsalas en tu navegador, sin conexión o en tu propio servidor. Tus archivos se quedan en tu dispositivo, salvo que tú decidas enviarlos. Gratis para siempre. Sin cuenta y sin anuncios.",
   "selfHost": "TinyBench en tu servidor",
+  "dockerDownloads": "{n} descargas de la imagen Docker",
   "categories": "Categorías",
   "everyTool": "Todas las herramientas",
   "legendReady": "{ready} de {total} funcionan sin conexión desde tu primera visita",

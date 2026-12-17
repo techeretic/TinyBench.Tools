@@ -9,6 +9,7 @@
   "zeroBytes": "0 octet",
   "note": "{n} outils gratuits pour les PDF, les images, les médias, le code et le texte. Utilisez-les dans votre navigateur, emportez-les hors connexion ou installez-les sur votre propre serveur. Vos fichiers restent sur votre appareil, sauf si vous choisissez de les envoyer. Gratuit pour toujours. Sans compte, sans publicité.",
   "selfHost": "Héberger TinyBench vous-même",
+  "dockerDownloads": "{n} téléchargements de l'image Docker",
   "categories": "Catégories",
   "everyTool": "Tous les outils",
   "legendReady": "{ready} sur {total} fonctionnent hors connexion dès votre première visite",

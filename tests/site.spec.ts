@@ -152,6 +152,9 @@ test('home: self-host button opens the self-host page (#15)', async ({ page }) =
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('The toolbox you actually own.');
   await expect(page.locator('.tb-hero-note')).toContainText('Free forever.');
+  // The image's download count, read from GitHub at build time (never by the visitor's browser).
+  await expect(page.getByTestId('docker-downloads')).toHaveText(/^[\d,]+ Docker image downloads$/);
+  await expect(page.getByTestId('docker-downloads')).toHaveAttribute('href', 'https://github.com/techeretic/TinyBench.Tools/pkgs/container/tinybench');
   await page.getByTestId('selfhost-link').click();
   await page.waitForURL('**/self-host/');
   await expect(page.locator('h1')).toHaveText('Self-host TinyBench');

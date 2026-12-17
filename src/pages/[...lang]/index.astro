@@ -15,6 +15,10 @@ import { messages } from '@pshetye/tools/i18n';
 import { registry, versions } from '../../lib/languages';
 import { html } from '../../lib/text';
 import { abs, PERSON } from '../../lib/jsonld';
+import { APP, SELF_HOSTED } from '../../lib/build';
+// Updated at build time by scripts/docker-downloads.mjs; only tinybench.tools shows it.
+import dockerDownloads from '../../data/docker-downloads.json';
+const DOCKER_PAGE = 'https://github.com/techeretic/TinyBench.Tools/pkgs/container/tinybench';
 import en from '../../i18n/en/home';
 import { GAMES_URL, GAMES_COUNT } from '../../lib/games';
 import { newSlugs } from '../../lib/added';
@@ -52,7 +56,14 @@ import { counts as offline } from '../../lib/offline';
           <div class="tb-stat"><span class="tb-eyebrow">{t('uploaded')}</span><b data-tb-sent>{t('zeroBytes')}</b></div>
         </div>
         <p class="tb-hero-note">{t('note', { n: tools.length })}</p>
-        <a class="btn tb-hero-selfhost" {...link('/self-host/')} data-testid="selfhost-link">{t('selfHost')}</a>
+        <div class="tb-hero-selfhost-row">
+          <a class="btn tb-hero-selfhost" {...link('/self-host/')} data-testid="selfhost-link">{t('selfHost')}</a>
+          {!SELF_HOSTED && !APP && (
+            <a class="tb-hero-downloads" href={DOCKER_PAGE} data-testid="docker-downloads">
+              {t('dockerDownloads', { n: new Intl.NumberFormat(language).format(dockerDownloads.count) })}
+            </a>
+          )}
+        </div>
       </div>
     </section>
 

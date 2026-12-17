@@ -10,6 +10,8 @@ export default {
   zeroBytes: '0 bytes',
   note: '{n} free tools for PDFs, images, media, code and text. Use them in your browser, take them offline, or run them on your own server. Your files stay on your device unless you choose to send them. Free forever. No account, no ads.',
   selfHost: 'Self-host TinyBench',
+  /** Next to the self-host button; {n} is already formatted, like 1,234. */
+  dockerDownloads: '{n} Docker image downloads',
   categories: 'Categories',
   everyTool: 'Every tool',
   legendReady: '{ready} of {total} work offline from your first visit',

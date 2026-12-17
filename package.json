@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "predev": "tools-assets public",
-    "build": "astro build && node scripts/og-cards.mjs && node scripts/build-sw.mjs",
+    "build": "node scripts/docker-downloads.mjs && astro build && node scripts/og-cards.mjs && node scripts/build-sw.mjs",
     "prebuild": "node scripts/offline-tiers.mjs >/dev/null && tools-assets public",
     "build:selfhost": "astro build && node scripts/build-sw.mjs",
     "prebuild:selfhost": "node scripts/offline-tiers.mjs >/dev/null && tools-assets public",
