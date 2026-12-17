@@ -9,6 +9,8 @@ import { ogImageUrl } from './og';
 
 export const SITE = 'https://tinybench.tools';
 export const abs = (path: string) => new URL(path, SITE).href;
+/** The maker, as one Person shared by all of his sites, so search engines can tie them together. */
+export const PERSON = { '@type': 'Person', '@id': 'https://prathamesh.dev/about/#person', name: 'Prathamesh Shetye', url: 'https://prathamesh.dev/about/' };
 const tool = messages('tool', en);
 type Faq = NonNullable<ToolMeta['faq']>[number];
 
@@ -46,6 +48,7 @@ function application(name: string, description: string | undefined, href: string
     browserRequirements: tool('needsBrowser'),
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: PERSON,
   };
 }
 export const webApplication = (x: ToolMeta) => // the same card the page's og:image uses

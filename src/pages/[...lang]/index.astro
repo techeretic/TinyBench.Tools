@@ -14,7 +14,7 @@ import { toolsConfig } from '@pshetye/tools/config';
 import { messages } from '@pshetye/tools/i18n';
 import { registry, versions } from '../../lib/languages';
 import { html } from '../../lib/text';
-import { abs } from '../../lib/jsonld';
+import { abs, PERSON } from '../../lib/jsonld';
 import en from '../../i18n/en/home';
 import { GAMES_URL, GAMES_COUNT } from '../../lib/games';
 import { newSlugs } from '../../lib/added';
@@ -30,6 +30,7 @@ const jsonLd = {
   name: 'TinyBench.Tools',
   url: abs(link('/').href),
   description: t('siteDescription', { n: tools.length }),
+  author: PERSON,
 };
 import OfflineMark from '../../components/OfflineMark.astro';
 import { counts as offline } from '../../lib/offline';
