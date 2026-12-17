@@ -41,7 +41,8 @@ test('structured data: tool and category pages (#13)', async ({ page }) => {
     return data['@graph'] ?? [data];
   };
   const trail = async () => page.locator('.tb-crumbs a, .tb-crumbs [aria-current]').allTextContents();
-  const absolute = (n: Node[]) => JSON.stringify(n).match(/"(https?:[^"]+)"/g)!.every((u) => u.startsWith('"https://tinybench.tools/'));
+  // Every link stays on this site, except the maker: one Person shared by all of his sites (#101).
+  const absolute = (n: Node[]) => JSON.stringify(n).match(/"(https?:[^"]+)"/g)!.every((u) => u.startsWith('"https://tinybench.tools/') || u.startsWith('"https://prathamesh.dev/about/'));
   for (const t of selected(tools)) {
     const graph = await ld(`/tools/${t.slug}/`);
     const app = graph.find((n) => n['@type'] === 'WebApplication')!;
@@ -49,6 +50,7 @@ test('structured data: tool and category pages (#13)', async ({ page }) => {
     expect(app.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'USD' });
     expect(app.url).toBe(`https://tinybench.tools/tools/${t.slug}/`);
     expect(app.isAccessibleForFree).toBe(true);
+    expect(app.author?.['@id'], t.slug).toBe('https://prathamesh.dev/about/#person');
     const crumbs = graph.find((n) => n['@type'] === 'BreadcrumbList')!;
     expect(crumbs.itemListElement.map((i: Node) => i.name), t.slug).toEqual(await trail());
     expect(absolute(graph), t.slug).toBe(true);
