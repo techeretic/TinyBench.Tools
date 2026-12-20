@@ -1,33 +1,16 @@
 import { useEffect, useState } from 'react';
-import type { PDFDocument, PDFPage } from 'pdf-lib';
+import type { PDFDocument } from 'pdf-lib';
 import Icon from '../../components/Icon';
 import { downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
 import { baseName, loadPdfLib, pdfBlob } from '../../lib/pdf';
-import { drawTextVisual, hexToRgb, previewPage, visualSize } from '../../lib/pdf-stamp';
-import { prepareText } from '../../lib/pdf-fonts';
+import { previewPage } from '../../lib/pdf-stamp';
+import { PAGE_NUMBER_FORMATS, pageNumbersPdf, stampPageNumbers, type PageNumberH, type PageNumberV, type PageNumbersOpts } from '../../lib/pdf-steps';
 import { Button, Checkbox, Fixed, Grid2, Row, Stack } from '../../components/ds';
 
-type V = 'top' | 'bottom';
-type H = 'left' | 'center' | 'right';
-const FORMATS = ['{n}', 'Page {n}', 'Page {n} of {total}', '{n} / {total}', '- {n} -'];
-
-interface Opts { v: V; h: H; format: string; start: number; size: number; margin: number; skipFirst: boolean; color: string; bold: boolean }
-
-async function stamp(doc: PDFDocument, pages: PDFPage[], o: Opts, firstIndex: number, total: number) {
-  const numbered = total - (o.skipFirst ? 1 : 0);
-  for (let k = 0; k < pages.length; k++) {
-    const idx = firstIndex + k;
-    if (o.skipFirst && idx === 0) continue;
-    const n = o.start + idx - (o.skipFirst ? 1 : 0);
-    const text = o.format.replaceAll('{n}', String(n)).replaceAll('{total}', String(o.start + numbered - 1));
-    const prepared = await prepareText(doc, text, { bold: o.bold });
-    const { w, h } = visualSize(pages[k]);
-    const tw = prepared.width(o.size);
-    const x = o.h === 'left' ? o.margin : o.h === 'right' ? w - o.margin - tw : (w - tw) / 2;
-    const y = o.v === 'bottom' ? o.margin : h - o.margin - o.size * 0.75;
-    await drawTextVisual(pages[k], prepared, { x, y, size: o.size, color: hexToRgb(o.color) });
-  }
-}
+type V = PageNumberV;
+type H = PageNumberH;
+const FORMATS = PAGE_NUMBER_FORMATS;
+type Opts = PageNumbersOpts;
 
 export default function PdfPageNumbers() {
   const [file, setFile] = useState<File | null>(null);
@@ -55,7 +38,7 @@ export default function PdfPageNumbers() {
     let live = true;
     const t = setTimeout(async () => {
       try {
-        url = await previewPage(src, previewIdx, (doc, pages) => stamp(doc, pages, o, previewIdx, total));
+        url = await previewPage(src, previewIdx, (doc, pages) => stampPageNumbers(doc, pages, o, previewIdx, total));
         if (live) { setPreview(url); setError(''); } else URL.revokeObjectURL(url);
       } catch (e) { if (live) setError((e as Error).message); }
     }, 250);
@@ -67,9 +50,7 @@ export default function PdfPageNumbers() {
     if (!file) return;
     setBusy(true); setError('');
     try {
-      const doc = await loadPdfLib(await file.arrayBuffer());
-      await stamp(doc, doc.getPages(), o, 0, doc.getPageCount());
-      downloadBlob(pdfBlob(await doc.save()), `${baseName(file.name)}-numbered.pdf`);
+      downloadBlob(pdfBlob(await pageNumbersPdf(await file.arrayBuffer(), o)), `${baseName(file.name)}-numbered.pdf`);
     } catch (e) { setError((e as Error).message); }
     setBusy(false);
   };

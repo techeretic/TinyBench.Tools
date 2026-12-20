@@ -1,21 +1,16 @@
 import { useState } from 'react';
 import Icon from '../../components/Icon';
 import { downloadBlob, DropText, Dropzone, SizeResult, tu } from '../../components/ui';
-import { baseName, canvasToBlob, loadPdfLib, openPdf, pdfBlob, renderPage } from '../../lib/pdf';
+import { baseName, pdfBlob } from '../../lib/pdf';
+import { COMPRESS_LEVELS, compressPdf, type CompressLevel } from '../../lib/pdf-steps';
 import { Button, Row, Stack } from '../../components/ds';
-import { toolsConfig } from '../../config';
 import { messages } from '../../i18n';
 import en from '../../i18n/en/compress-pdf';
 
 const t = messages('compress-pdf', en);
 
-type Level = 'lossless' | 'balanced' | 'strong' | 'extreme';
-const LEVELS: { id: Level; dpi?: number; q?: number }[] = [
-  { id: 'lossless' },
-  { id: 'balanced', dpi: 150, q: 0.72 },
-  { id: 'strong', dpi: 110, q: 0.6 },
-  { id: 'extreme', dpi: 72, q: 0.5 },
-];
+type Level = CompressLevel;
+const LEVELS = COMPRESS_LEVELS;
 
 export default function CompressPdf() {
   const [file, setFile] = useState<File | null>(null);
@@ -33,36 +28,9 @@ export default function CompressPdf() {
   const run = async () => {
     if (!file) return;
     setError(''); setResult(null);
-    const cfg = LEVELS.find((l) => l.id === level)!;
     try {
-      const data = await file.arrayBuffer();
-      const src = await loadPdfLib(data);
-      let bytes: Uint8Array;
-      if (!cfg.dpi) {
-        setBusy(t('rewriting'));
-        src.setProducer(toolsConfig().siteName);
-        bytes = await src.save({ useObjectStreams: true });
-      } else {
-        const { PDFDocument } = await import('pdf-lib');
-        const doc = await openPdf(data);
-        const out = await PDFDocument.create();
-        for (let i = 1; i <= doc.numPages; i++) {
-          setBusy(t('compressing', { page: i, total: doc.numPages }));
-          const page = await doc.getPage(i);
-          const vp = page.getViewport({ scale: 1, rotation: page.rotate });
-          const canvas = await renderPage(doc, i, cfg.dpi / 72);
-          if (gray) {
-            const ctx = canvas.getContext('2d')!;
-            ctx.globalCompositeOperation = 'saturation';
-            ctx.fillStyle = '#000';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-          }
-          const jpg = await out.embedJpg(await (await canvasToBlob(canvas, 'image/jpeg', cfg.q)).arrayBuffer());
-          out.addPage([vp.width, vp.height]).drawImage(jpg, { x: 0, y: 0, width: vp.width, height: vp.height });
-        }
-        await doc.close();
-        bytes = await out.save({ useObjectStreams: true });
-      }
+      if (level === 'lossless') setBusy(t('rewriting'));
+      const bytes = await compressPdf(await file.arrayBuffer(), level, gray, (page, total) => setBusy(t('compressing', { page, total })));
       setResult({ blob: pdfBlob(bytes), level });
     } catch (e) { setError((e as Error).message); }
     setBusy('');

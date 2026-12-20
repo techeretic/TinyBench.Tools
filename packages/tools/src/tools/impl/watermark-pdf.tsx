@@ -1,39 +1,14 @@
 import { useEffect, useState } from 'react';
-import type { PDFDocument, PDFPage } from 'pdf-lib';
+import type { PDFDocument } from 'pdf-lib';
 import Icon from '../../components/Icon';
 import { downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
 import { baseName, loadPdfLib, pdfBlob } from '../../lib/pdf';
-import { drawTextVisual, hexToRgb, previewPage, visualSize } from '../../lib/pdf-stamp';
-import { prepareText } from '../../lib/pdf-fonts';
+import { previewPage } from '../../lib/pdf-stamp';
+import { stampWatermark, watermarkPdf, type WatermarkLayout, type WatermarkOpts } from '../../lib/pdf-steps';
 import { Button, Checkbox, Fixed, Grid2, Row, Stack } from '../../components/ds';
 
-type Layout = 'center' | 'tile';
-interface Opts { text: string; size: number; color: string; opacity: number; angle: number; layout: Layout; bold: boolean }
-
-async function stamp(doc: PDFDocument, pages: PDFPage[], o: Opts) {
-  if (!o.text.trim()) return;
-  const text = await prepareText(doc, o.text, { bold: o.bold });
-  const tw = text.width(o.size);
-  const th = o.size * 0.7; // approx. cap height
-  const a = (o.angle * Math.PI) / 180;
-  // Offset from the text's centre to its baseline start, rotated with the text.
-  const ox = -tw / 2 * Math.cos(a) + th / 2 * Math.sin(a);
-  const oy = -tw / 2 * Math.sin(a) - th / 2 * Math.cos(a);
-  for (const page of pages) {
-    const { w, h } = visualSize(page);
-    const centres: [number, number][] = [];
-    if (o.layout === 'center') centres.push([w / 2, h / 2]);
-    else {
-      const stepX = Math.max(tw * Math.abs(Math.cos(a)) + o.size * 2, o.size * 4);
-      const stepY = Math.max(tw * Math.abs(Math.sin(a)) + o.size * 2.5, o.size * 3);
-      for (let y = stepY / 2, row = 0; y < h + stepY; y += stepY, row++)
-        for (let x = (row % 2 ? stepX / 2 : 0); x < w + stepX; x += stepX) centres.push([x, y]);
-    }
-    for (const [cx, cy] of centres) {
-      await drawTextVisual(page, text, { x: cx + ox, y: cy + oy, size: o.size, color: hexToRgb(o.color), opacity: o.opacity, angle: o.angle });
-    }
-  }
-}
+type Layout = WatermarkLayout;
+type Opts = WatermarkOpts;
 
 export default function WatermarkPdf() {
   const [file, setFile] = useState<File | null>(null);
@@ -56,7 +31,7 @@ export default function WatermarkPdf() {
     let live = true;
     const t = setTimeout(async () => {
       try {
-        const url = await previewPage(src, 0, (doc, pages) => stamp(doc, pages, o));
+        const url = await previewPage(src, 0, (doc, pages) => stampWatermark(doc, pages, o));
         if (live) { setPreview(url); setError(''); } else URL.revokeObjectURL(url);
       } catch (e) { if (live) setError((e as Error).message); }
     }, 250);
@@ -68,9 +43,7 @@ export default function WatermarkPdf() {
     if (!file) return;
     setBusy(true); setError('');
     try {
-      const doc = await loadPdfLib(await file.arrayBuffer());
-      await stamp(doc, doc.getPages(), o);
-      downloadBlob(pdfBlob(await doc.save()), `${baseName(file.name)}-watermarked.pdf`);
+      downloadBlob(pdfBlob(await watermarkPdf(await file.arrayBuffer(), o)), `${baseName(file.name)}-watermarked.pdf`);
     } catch (e) { setError((e as Error).message); }
     setBusy(false);
   };

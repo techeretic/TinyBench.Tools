@@ -77,7 +77,7 @@
   </picture>
 </p>
 
-[Flows](https://tinybench.tools/flows/) chain tools and run them on many files at once, on your device. **Image Flows** resizes, converts, compresses, watermarks and removes photo details in any order. You can save a flow on your device, export it as JSON, or share it as a link that keeps the recipe after the `#`. PDF Flows ([#54](https://github.com/techeretic/TinyBench.Tools/issues/54)) and making your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53)) are next.
+[Flows](https://tinybench.tools/flows/) chain tools and run them on many files at once, on your device. **Image Flows** resizes, converts, compresses, watermarks and removes photo details in any order. **PDF Flows** rotates, watermarks and numbers pages, compresses, merges files into one PDF, turns pages into images or adds a password. You can save a flow on your device, export it as JSON, or share it as a link that keeps the recipe after the `#`. Making your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53)) is next.
 
 ## 🏠 Self-host
 
@@ -169,7 +169,7 @@ Work is tracked in [GitHub Issues](https://github.com/techeretic/TinyBench.Tools
 ## 🗺️ Roadmap
 
 **Next**
-- Flows: PDF Flows ([#54](https://github.com/techeretic/TinyBench.Tools/issues/54)), text and table steps such as receipts → OCR → CSV ([#50](https://github.com/techeretic/TinyBench.Tools/issues/50)), then making your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53))
+- Flows: text and table steps such as receipts → OCR → CSV ([#50](https://github.com/techeretic/TinyBench.Tools/issues/50)), then making your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53))
 - Getting more pages into Google search ([#25](https://github.com/techeretic/TinyBench.Tools/issues/25))
 - Checking the ID Photo Maker presets for India, the UK and Canada against official sources ([#1](https://github.com/techeretic/TinyBench.Tools/issues/1))
 - New tools: [Hex Viewer](https://github.com/techeretic/TinyBench.Tools/issues/6), [Color Blindness Simulator](https://github.com/techeretic/TinyBench.Tools/issues/7), [Unicode Inspector](https://github.com/techeretic/TinyBench.Tools/issues/8), [Table Maker](https://github.com/techeretic/TinyBench.Tools/issues/9), [Loan Calculator](https://github.com/techeretic/TinyBench.Tools/issues/10)

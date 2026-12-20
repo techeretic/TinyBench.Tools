@@ -2,6 +2,7 @@ import { useState } from 'react';
 import SortableList from '../../components/SortableList';
 import { downloadBlob, Dropzone, formatBytes, MARKS, tu } from '../../components/ui';
 import { loadPdfLib, pdfBlob } from '../../lib/pdf';
+import { mergePdfs } from '../../lib/pdf-steps';
 import { Button, Row, Stack } from '../../components/ds';
 import { messages } from '../../i18n';
 import en from '../../i18n/en/merge-pdf';
@@ -34,14 +35,7 @@ export default function MergePdf() {
   const merge = async () => {
     setBusy(true); setError(''); setResult(null);
     try {
-      const { PDFDocument } = await import('pdf-lib');
-      const out = await PDFDocument.create();
-      for (const it of items) {
-        const src = await loadPdfLib(await it.file.arrayBuffer());
-        const pages = await out.copyPages(src, src.getPageIndices());
-        pages.forEach((p) => out.addPage(p));
-      }
-      const blob = pdfBlob(await out.save());
+      const blob = pdfBlob(await mergePdfs(await Promise.all(items.map((it) => it.file.arrayBuffer()))));
       setResult(blob);
       downloadBlob(blob, t('fileName'));
     } catch (e) {

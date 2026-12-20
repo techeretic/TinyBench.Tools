@@ -29,11 +29,19 @@ export const flows = [
   {
     slug: 'pdf-flows',
     name: 'PDF Flows',
-    status: 'planned',
+    status: 'live',
     kind: 'pdf',
-    summary: 'Chain PDF steps such as merge, compress, page numbers, watermark and protect, and run them on many files.',
-    steps: ['Merge', 'Compress', 'Page numbers', 'Watermark', 'Protect'],
-    issue: 54,
+    summary: 'Chain rotate, watermark, page numbers, compress, merge, PDF to images and protect, then run them on many PDFs at once.',
+    description: 'Build a reusable PDF workflow on your device: rotate, watermark and number pages, compress, merge files into one PDF, turn pages into images or add a password, in any order that fits. Run it on a batch, download the results, and save or share the recipe.',
+    keywords: ['batch PDF processing', 'PDF workflow', 'bulk PDF', 'merge PDFs batch', 'batch watermark PDF', 'batch compress PDF', 'PDF to images batch', 'protect PDF batch', 'PDF pipeline', 'recipe'],
+    steps: ['Rotate', 'Add watermark', 'Page numbers', 'Compress', 'Merge', 'PDF to images', 'Protect'],
+    howTo: ['Pick a starter flow or add steps, and put them in order by dragging or with the arrow buttons.', 'Drop your PDFs and press Run. For a Protect step, type the password first.', 'Download the results, or save, export or share the flow to use again.'],
+    faq: [
+      privacyFaq,
+      { q: 'Is the recipe in a share link sent anywhere?', a: 'No. The recipe is stored after the # in the link, which browsers never send to a server. Opening the link only loads the steps; nothing runs until you drop PDFs.' },
+      { q: 'Where does the Protect password go?', a: 'Nowhere. It is typed when you run the flow and is not saved in the flow, in saved recipes or in a share link. The password only protects the files you download.' },
+      { q: 'How big a batch can I run?', a: 'Up to 20 PDFs and 100 MB in total, because the files are kept in memory while they are processed. Compressing and turning pages into images work on one file at a time, and very large pages are rendered at a lower resolution.' },
+    ],
   },
   {
     slug: 'make-your-own',
