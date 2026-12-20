@@ -38,7 +38,7 @@
   "hideTools": "Masquer les outils",
   "browseTools": "Voir les outils",
   "browseToolsIn": "Voir les outils · {category}",
-  "sideFoot": "Sur votre appareil · Sans compte · Hors connexion",
+  "sideFoot": "Sur votre appareil · Sans compte · Fonctionne hors connexion",
   "findTool": "Trouver un outil",
   "searchTools": "Rechercher un outil",
   "find": "Trouver",
@@ -47,7 +47,7 @@
   "inEnglish": "(en anglais)",
   "keyMove": "↑↓ se déplacer",
   "keyOpen": "↵ ouvrir",
-  "keyClose": "échap fermer",
+  "keyClose": "Échap fermer",
   "keySearch": "/ ou ⌘K ouvre la recherche",
   "star": "Étoile",
   "starTitle": "Ajouter une étoile à TinyBench sur GitHub",
@@ -70,7 +70,7 @@
   "meterNot": "Non compté : le comptage anonyme des visites, décrit sur la page <privacy>Confidentialité</privacy>.",
   "loadingTool": "Chargement de l’outil…",
   "markDownload": "Demande un téléchargement unique pour fonctionner hors connexion",
-  "markOnline": "A besoin d’une connexion",
+  "markOnline": "Nécessite une connexion",
   "toolCount": {
     "one": "{n} outil",
     "other": "{n} outils"

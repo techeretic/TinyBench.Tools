@@ -1,15 +1,15 @@
 {
   "title": "TinyBench.Tools : de petits outils qui fonctionnent dans votre navigateur",
-  "description": "{n} outils gratuits pour PDF, images, code et texte dans votre navigateur. Vos fichiers restent sur votre appareil, et presque tout marche hors ligne.",
+  "description": "{n} outils gratuits pour PDF, images, code et texte dans votre navigateur. Vos fichiers restent sur votre appareil, presque tout fonctionne hors connexion, et vous pouvez héberger le site vous-même.",
   "siteDescription": "{n} outils gratuits qui fonctionnent dans votre navigateur.",
   "headline": "Des outils \nvraiment \nà vous.",
   "search": "Rechercher parmi {n} outils",
   "tools": "Outils",
   "uploaded": "Envoyé",
   "zeroBytes": "0 octet",
-  "note": "{n} outils gratuits pour les PDF, les images, les médias, le code et le texte. Utilisez-les dans votre navigateur, emportez-les hors connexion ou installez-les sur votre propre serveur. Vos fichiers restent sur votre appareil, sauf si vous choisissez de les envoyer. Gratuit pour toujours. Sans compte, sans publicité.",
+  "note": "{n} outils gratuits pour PDF, images, médias, code et texte. Utilisez-les dans votre navigateur, hors connexion, ou hébergez-les sur votre propre serveur. Vos fichiers restent sur votre appareil, sauf si vous choisissez de les envoyer. Gratuits pour toujours. Sans compte, sans publicité.",
   "selfHost": "Héberger TinyBench vous-même",
-  "dockerDownloads": "{n} téléchargements de l'image Docker",
+  "dockerDownloads": "{n} téléchargements de l’image Docker",
   "categories": "Catégories",
   "everyTool": "Tous les outils",
   "legendReady": "{ready} sur {total} fonctionnent hors connexion dès votre première visite",
@@ -22,6 +22,6 @@
   "allChanges": "Tous les changements",
   "subscribe": "S’abonner au flux",
   "break": "Besoin d’une pause ?",
-  "games": "{n} petits jeux du même auteur, dont un jeu de lettres et un sudoku quotidiens. Ils fonctionnent dans votre navigateur, hors connexion aussi.",
+  "games": "{n} petits jeux du même auteur, dont un jeu de lettres quotidien et un sudoku quotidien. Ils fonctionnent eux aussi dans votre navigateur, hors connexion.",
   "play": "Jouer sur prathamesh.tools"
 }

@@ -33,7 +33,7 @@
   "version": "version {version}",
   "delete": "Supprimer",
   "deleteModel": "Supprimer : {model}",
-  "noModels": "Aucun pour l’instant. À la première utilisation, lancez le téléchargement du modèle. Il reste ensuite dans ce navigateur pour que l’outil fonctionne hors connexion.",
+  "noModels": "Aucun pour l’instant. La première fois, appuyez sur « Télécharger » pour télécharger le modèle ; il reste ensuite dans ce navigateur pour que l’outil fonctionne hors connexion.",
   "backup": "Sauvegarder et transférer",
   "backupText": "Téléchargez vos favoris, votre historique, vos réglages et les données des outils dans un fichier, puis restaurez-le dans un autre navigateur. Si vous laissez un outil enregistrer des mots de passe ou des clés, ils sont aussi dans ce fichier : gardez-le en lieu sûr. Les conversations d’AI Chat n’y sont pas : exportez-les dans AI Chat.",
   "download": "Télécharger la sauvegarde",
