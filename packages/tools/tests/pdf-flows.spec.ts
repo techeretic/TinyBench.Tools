@@ -153,3 +153,18 @@ test('step order: Add step and the move buttons only allow orders that can run (
   await page.getByRole('button', { name: 'Move Merge up' }).click();
   await expect(page.locator('.flow-step legend b')).toHaveText(['1. Merge', '2. Rotate', '3. Protect']);
 });
+
+test('results with the same name are all kept, in the list and the ZIP (#116)', async ({ page }) => {
+  await viaLink(page, { v: 1, name: 'Same', output: { pattern: 'output' }, steps: [{ kind: 'rotate', options: { angle: 90 } }] });
+  const alpha = readFileSync(F + 'alpha.pdf');
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', [
+    { name: 'scan.pdf', mimeType: 'application/pdf', buffer: alpha },
+    { name: 'scan.pdf', mimeType: 'application/pdf', buffer: alpha },
+    { name: 'other.pdf', mimeType: 'application/pdf', buffer: alpha },
+  ]);
+  await page.getByRole('button', { name: 'Run on 3 PDFs' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 3 of 3 PDFs.');
+  for (const n of ['output.pdf', 'output (2).pdf', 'output (3).pdf']) await expect(page.getByRole('button', { name: `Download ${n}` })).toBeVisible();
+  const zip = await download(page, () => page.getByRole('button', { name: 'Download all (ZIP)' }).click());
+  expect(Object.keys(unzip(zip.path)).sort()).toEqual(['output (2).pdf', 'output (3).pdf', 'output.pdf']);
+});

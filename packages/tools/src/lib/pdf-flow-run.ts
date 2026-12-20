@@ -3,6 +3,7 @@
 // is a singleton, so files run one at a time. A file that fails doesn't stop the others, and
 // cancelling is checked between files and steps. See docs/flows.md.
 import { encrypt } from './qpdf';
+import { uniqueNames } from './watermark';
 import { pdfBlob } from './pdf';
 import { compressPdf, mergePdfs, pageNumbersPdf, pdfToImages, rotatePdf, watermarkPdf } from './pdf-steps';
 import { chainError, outputName, type Recipe, type Step } from './pdf-flow';
@@ -15,6 +16,12 @@ export type ItemState =
   | { state: 'done' }
   | { state: 'failed'; error: string }
   | { state: 'cancelled' };
+
+/** Gives clashing names " (2)", " (3)"…, so no result overwrites another in the list or the ZIP (#116). */
+const distinct = (results: PdfFlowResult[]): PdfFlowResult[] => {
+  const names = uniqueNames(results.map((r) => r.name));
+  return results.map((r, k) => ({ ...r, name: names[k] }));
+};
 
 const aborted = (signal?: AbortSignal) => { if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError'); };
 
@@ -70,7 +77,7 @@ export async function runBatch(files: File[], recipe: Recipe, onItem: (i: number
         onItem(i, { state: 'done' });
       } catch (e) { fail(i, e); }
     }
-    return results;
+    return distinct(results);
   }
 
   // Merge: steps before it run on each file, steps after it run once on the merged file.
@@ -102,7 +109,7 @@ export async function runBatch(files: File[], recipe: Recipe, onItem: (i: number
   } catch (e) {
     for (const i of contributors) fail(i, e);
   }
-  return results;
+  return distinct(results);
 }
 
 /** All results in one ZIP, stored as they are (they're already compressed). */
