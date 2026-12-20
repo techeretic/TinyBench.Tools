@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import Icon from '../../components/Icon';
 import { downloadBlob, Dropzone, formatBytes } from '../../components/ui';
 import { baseName, canvasToBlob, loadPdfLib, openPdf, pdfBlob, renderPage } from '../../lib/pdf';
+import { rotatePages } from '../../lib/pdf-steps';
 import { Button, Row, Stack } from '../../components/ds';
 
 export default function RotatePdf() {
@@ -41,9 +42,8 @@ export default function RotatePdf() {
     if (!file) return;
     setBusy(true); setError('');
     try {
-      const { degrees } = await import('pdf-lib');
       const doc = await loadPdfLib(await file.arrayBuffer());
-      doc.getPages().forEach((p, i) => { if (rots[i]) p.setRotation(degrees((p.getRotation().angle + rots[i]) % 360)); });
+      await rotatePages(doc, rots);
       downloadBlob(pdfBlob(await doc.save()), `${baseName(file.name)}-rotated.pdf`);
     } catch (e) { setError((e as Error).message); }
     setBusy(false);

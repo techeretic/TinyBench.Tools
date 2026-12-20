@@ -1,0 +1,116 @@
+import { readFileSync, statSync } from 'node:fs';
+import { PDFDocument } from 'pdf-lib';
+import { test, expect, openFlow, download, pdfPages, imageSize, unzip, FIXTURES as F } from './helpers';
+import { decodeShare, encodeShare, fits, outputName, parseRecipe, STARTERS } from '../src/lib/pdf-flow';
+
+const viaLink = async (page: import('@playwright/test').Page, recipe: Record<string, unknown>) => {
+  await page.goto('/flows/pdf-flows/#' + encodeShare(parseRecipe(recipe)), { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+};
+
+test('recipes: checking, terminals, share links and names', () => {
+  const r = parseRecipe({
+    v: 1, name: '  ', output: { pattern: '{name}-{n}' },
+    steps: [
+      { kind: 'rotate', options: { angle: 45 } },
+      { kind: 'compress', options: { level: 'weird', gray: 'yes' } },
+      { kind: 'watermark', options: { opacity: 2 } },
+      { kind: 'merge', options: {} }, { kind: 'merge', options: {} },
+      { kind: 'future-step' },
+    ],
+  });
+  expect(r.name).toBe('Untitled flow');
+  expect(r.steps.map((s) => s.kind)).toEqual(['rotate', 'compress', 'watermark', 'merge']); // second merge dropped
+  expect(r.steps[0].options).toEqual({ angle: 90 });
+  expect(r.steps[1].options).toEqual({ level: 'balanced', gray: false });
+  expect((r.steps[2].options as { opacity: number }).opacity).toBe(1); // clamped, not rounded away
+  expect(() => parseRecipe({ v: 2, steps: [] })).toThrow(/newer version/);
+  expect(() => parseRecipe('nope')).toThrow(/not a PDF Flows recipe/);
+
+  expect(fits(null, 'rotate')).toBe(true);
+  expect(fits('rotate', 'to-images')).toBe(true);
+  expect(fits('to-images', 'rotate')).toBe(false);
+  expect(fits('protect', 'rotate')).toBe(false);
+  expect(fits('merge', 'page-numbers')).toBe(true);
+
+  const back = decodeShare('#' + encodeShare(STARTERS[0]))!;
+  expect(back.name).toBe('Numbered and watermarked');
+  expect(decodeShare('#other=1')).toBeNull();
+  expect(() => decodeShare('#r=bm90IGpzb24')).toThrow(/damaged/);
+
+  expect(outputName('{name}-{n}', 'Report.PDF', 2, 'pdf')).toBe('Report-2.pdf');
+  expect(outputName('{name}', 'a/b', 1, 'png', 3)).toBe('a-b-page-003.png');
+});
+
+test('runs a rotate flow on a PDF', async ({ page }) => {
+  await viaLink(page, { v: 1, name: 'Turn', output: { pattern: '{name}' }, steps: [{ kind: 'rotate', options: { angle: 90 } }] });
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', F + 'alpha.pdf');
+  await page.getByRole('button', { name: 'Run on 1 PDF' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 1 of 1 PDFs.');
+  const { path, name } = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).first().click());
+  expect(name).toBe('alpha.pdf');
+  expect(await pdfPages(path)).toEqual(Array(5).fill('595x842r90'));
+});
+
+test('merges a batch into one PDF with the starter', async ({ page }) => {
+  await openFlow(page, 'pdf-flows');
+  await page.getByLabel('Load a flow').selectOption({ label: 'Merge into one PDF' });
+  await expect(page.getByLabel('Flow name')).toHaveValue('Merge into one PDF');
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', [F + 'alpha.pdf', F + 'beta.pdf']);
+  await page.getByRole('button', { name: 'Run on 2 PDFs' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 2 of 2 PDFs.');
+  const { path, name } = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).first().click());
+  expect(name).toBe('alpha-merged.pdf');
+  const pages = await pdfPages(path);
+  expect(pages).toHaveLength(8);
+  expect(pages[0]).toBe('595x842r0');
+  expect(pages[5]).toBe('612x792r0');
+});
+
+test('compresses and turns pages into images', async ({ page }) => {
+  await viaLink(page, { v: 1, name: 'Small', output: { pattern: '{name}' }, steps: [{ kind: 'compress', options: { level: 'strong', gray: false } }] });
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', F + 'photos.pdf');
+  await page.getByRole('button', { name: 'Run on 1 PDF' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 1 of 1 PDFs.');
+  const { path } = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).first().click());
+  expect(statSync(path).size).toBeLessThan(statSync(F + 'photos.pdf').size / 2);
+  expect(await pdfPages(path)).toHaveLength(3);
+  await page.getByRole('button', { name: 'Clear PDFs' }).click();
+
+  await viaLink(page, { v: 1, name: 'Images', output: { pattern: '{name}' }, steps: [{ kind: 'to-images', options: { format: 'png', dpi: 72 } }] });
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', F + 'alpha.pdf');
+  await page.getByRole('button', { name: 'Run on 1 PDF' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 1 of 1 PDFs.');
+  const zip = await download(page, () => page.getByRole('button', { name: 'Download all (ZIP)' }).click());
+  const files = unzip(zip.path);
+  expect(Object.keys(files).sort()).toEqual(['alpha-page-001.png', 'alpha-page-002.png', 'alpha-page-003.png', 'alpha-page-004.png', 'alpha-page-005.png']);
+  expect(imageSize(files['alpha-page-001.png'])).toEqual({ type: 'png', w: 595, h: 842 });
+});
+
+test('protects with a run-time password that is not saved in the recipe', async ({ page }) => {
+  await viaLink(page, { v: 1, name: 'Locked', output: { pattern: '{name}' }, steps: [{ kind: 'protect', options: { print: true, copy: false, edit: false } }] });
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', F + 'alpha.pdf');
+  await page.getByLabel(/Password for the Protect step/).fill('correct horse');
+  await page.getByRole('button', { name: 'Run on 1 PDF' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 1 of 1 PDFs.');
+  const { path } = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).first().click());
+  const raw = readFileSync(path).toString('latin1');
+  expect(raw).toMatch(/\/Encrypt\s/);
+  expect(raw).toMatch(/\/AESV3/);
+  await expect(PDFDocument.load(readFileSync(path))).rejects.toThrow(/encrypt/i);
+  // The password field is cleared after the run, and nothing about it is in the shared recipe.
+  await expect(page.getByLabel(/Password for the Protect step/)).toHaveValue('');
+  const shared = parseRecipe({ v: 1, name: 'Locked', steps: [{ kind: 'protect', options: { print: true, copy: false, edit: false } }] });
+  expect(JSON.stringify(shared)).not.toContain('correct horse');
+});
+
+test('keeps going past a broken file', async ({ page }) => {
+  await viaLink(page, { v: 1, name: 'Turn', output: { pattern: '{name}' }, steps: [{ kind: 'rotate', options: { angle: 90 } }] });
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', [
+    { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a pdf') },
+    { name: 'alpha.pdf', mimeType: 'application/pdf', buffer: readFileSync(F + 'alpha.pdf') },
+  ]);
+  await page.getByRole('button', { name: 'Run on 2 PDFs' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 1 of 2 PDFs, 1 failed.');
+  await expect(page.getByText('Could not read this PDF. It may be damaged.')).toBeVisible();
+});

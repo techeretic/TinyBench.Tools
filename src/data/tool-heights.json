@@ -430,5 +430,9 @@
  "image-flows": {
   "phone": 1345,
   "wide": 1037
+ },
+ "pdf-flows": {
+  "phone": 1566,
+  "wide": 1186
  }
 }

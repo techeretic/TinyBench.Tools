@@ -81,6 +81,38 @@ step 2 of 4").
 - Name pattern with `{name}` (original name without its extension) and `{n}` (1-based index).
   The extension follows the output format. Clashing names get " (2)" (the shared `uniqueNames`).
 
+## PDF Flows (#54)
+
+A second ready-made flow, in `src/flows/impl/pdf-flows.tsx`, built on the same shape as Image
+Flows but with its own contract (`src/lib/pdf-flow.ts`) and runner (`src/lib/pdf-flow-run.ts`).
+The processing lives in `src/lib/pdf-steps.ts` (rotate, watermark stamp, page-number stamp,
+compress, merge, PDF→images), which the PDF tools now import as well, so a fix lands in both.
+
+| Step | What it does | Options |
+| --- | --- | --- |
+| `rotate` | Turn every page by the same amount | −90°, 90°, 180° or 270° |
+| `watermark` | Draw text on every page (same stamp as Watermark PDF) | text, layout, angle, size, opacity, colour, bold |
+| `page-numbers` | Number pages (same stamp as Page Numbers) | top/bottom, left/centre/right, format, start, size, margin, skip first, colour, bold |
+| `compress` | Same levels as Compress PDF | lossless, balanced, strong, extreme; grayscale |
+| `merge` | Combine all files, in the order dropped, into one PDF | none |
+| `to-images` | Render every page as an image | PNG or JPG, 72/150/300 DPI |
+| `protect` | Encrypt with AES-256 (qpdf, as in Protect PDF) | allow print / copy / edit |
+
+Decisions:
+
+- **Types.** `pdf → pdf` for most steps, `pdf → images` for `to-images` and `pdf → protected`
+  for `protect`, so `fits()` makes both terminal. `merge` keeps type `pdf`: steps before it run
+  on each file, steps after it run once on the merged file.
+- **Protect password.** A password is a secret, so it is typed at Run time only — never in a
+  recipe, saved flow or share link. The field is cleared after the run. Encrypted inputs fail
+  per file; Unlock PDF is the way in.
+- **Runner.** Sequential, not parallel: pdf.js and pdf-lib work on the main thread and the qpdf
+  worker is a singleton. Results are Blobs; `AbortSignal` is checked between files and steps.
+- **Limits.** Batches are capped at 20 PDFs and 100 MB in total, and rendered pages at about
+  25 megapixels (resolution is lowered instead of failing). No PDF tool had limits before.
+- **Recipes.** Same pattern as Image Flows (localStorage under `tb-pdf-flows-recipes`, JSON
+  export/import, `#r=` share links), kept separate so image and PDF recipes never mix.
+
 ## Other checks
 
 - **Self-hosted and offline:** no network use and no new runtime files. The fonts used by the

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
-import { baseName, canvasToBlob, loadPdfLib, openPdf, renderPage, zipFiles } from '../../lib/pdf';
+import { baseName, zipFiles } from '../../lib/pdf';
+import { pdfToImages, type ImageFormat } from '../../lib/pdf-steps';
 import { Button, Fixed, Panel, Row, Stack } from '../../components/ds';
 
-type Fmt = 'png' | 'jpg';
+type Fmt = ImageFormat;
 interface Out { page: number; blob: Blob; url: string; w: number; h: number }
 
 export default function PdfToImages() {
@@ -27,19 +28,8 @@ export default function PdfToImages() {
     const t = ++token.current;
     setError(''); setOuts([]);
     try {
-      const data = await file.arrayBuffer();
-      await loadPdfLib(data);
-      const doc = await openPdf(data);
-      const results: Out[] = [];
-      for (let i = 1; i <= doc.numPages; i++) {
-        if (t !== token.current) return;
-        setProgress(`Rendering page ${i} of ${doc.numPages}…`);
-        const c = await renderPage(doc, i, Number(dpi) / 72);
-        const blob = await canvasToBlob(c, fmt === 'png' ? 'image/png' : 'image/jpeg', 0.9);
-        results.push({ page: i, blob, url: URL.createObjectURL(blob), w: c.width, h: c.height });
-        setOuts([...results]);
-      }
-      await doc.close();
+      const rendered = await pdfToImages(await file.arrayBuffer(), fmt, Number(dpi), (page, total) => setProgress(`Rendering page ${page} of ${total}…`), () => t !== token.current);
+      setOuts(rendered.map((r) => ({ page: r.page, blob: r.blob, url: URL.createObjectURL(r.blob), w: r.width, h: r.height })));
     } catch (e) { setError((e as Error).message); }
     setProgress('');
   };

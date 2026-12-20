@@ -9,6 +9,7 @@ test('flows are not tools: separate slugs, not in the tool count', () => {
   const slugs = new Set(tools.map((t) => t.slug));
   for (const f of flows) expect(slugs.has(f.slug), f.slug).toBe(false);
   expect(liveFlows.map((f) => f.slug)).toContain('image-flows');
+  expect(liveFlows.map((f) => f.slug)).toContain('pdf-flows');
 });
 
 test('the Flows section lists live and planned flows, and is linked from every page', async ({ page }) => {
@@ -55,7 +56,7 @@ test('flow pages are in the sitemap', () => {
 test('flow pages pass axe in light and dark', async ({ page }) => {
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
-    for (const url of ['/flows/', '/flows/image-flows/']) {
+    for (const url of ['/flows/', '/flows/image-flows/', '/flows/pdf-flows/']) {
       await page.goto(url, { waitUntil: 'networkidle' });
       await page.waitForFunction(() => !document.querySelector('.tool-loading'));
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
