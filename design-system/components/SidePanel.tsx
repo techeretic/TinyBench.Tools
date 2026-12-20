@@ -40,7 +40,7 @@ export default function SidePanel({ current, open, href, catHref, home, newSlugs
       <div className="tb-side-search"><SearchButton /></div>
       {/* Narrow screens: the list collapses behind this button. */}
       <button type="button" className="tb-side-toggle" aria-expanded={shown} aria-controls="tb-side-list" onClick={() => setShown(!shown)}>
-        {shown ? t('hideTools') : open ? t('browseToolsIn', { category: open === 'flows' ? t('flows') : categoryName(open) }) : t('browseTools')}<span aria-hidden="true">{shown ? '−' : '+'}</span>
+        {shown ? t('hideTools') : open ? t('browseToolsIn', { category: open === 'flows' ? t('flows') : categoryName(open) }) : t('browseTools')}<svg className="tb-side-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={shown ? { transform: 'rotate(180deg)' } : undefined}><path d="M6 9l6 6 6-6" /></svg>
       </button>
       <div id="tb-side-list" className="tb-side-list" data-shown={shown || undefined}>
       {(mine.fav.length > 0 || mine.recent.length > 0) && (

@@ -181,6 +181,8 @@ html:not([data-scheme]) [data-install] { display: none; }
 /* Languages (#62) */
 .tb-lang { position: relative; }
 .tb-lang > summary { display: inline-flex; align-items: center; gap: var(--space-2); list-style: none; cursor: pointer; }
+.tb-lang-chevron { flex: none; transition: transform var(--dur-fast) var(--ease-out); }
+.tb-lang[open] > summary .tb-lang-chevron { transform: rotate(180deg); }
 .tb-lang > summary::-webkit-details-marker { display: none; }
 .tb-lang > ul { position: absolute; right: 0; top: calc(100% + var(--space-1)); z-index: 20; min-width: 12rem; margin: 0; padding: 0; list-style: none; border: var(--tb-rule) solid var(--color-text); background: var(--color-surface); }
 .tb-lang-link { display: flex; align-items: center; min-height: var(--tb-touch); padding: 0 var(--space-4); color: var(--color-text); font-weight: 600; text-decoration: none; }
