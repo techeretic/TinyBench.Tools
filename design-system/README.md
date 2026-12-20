@@ -61,6 +61,13 @@ Display scale (fluid): XL 56→112px (home), L 44→84px (tool titles), M 32→5
 - **Bento**: `<Bento href>`. Category blocks sized by tool count (the two biggest are 2×2, and leftover cells
   widen the next ones).
 - **Tool band**: `<ToolBand tool categoryHref>`. Category color across the top of a tool page.
+- **Dropdowns**: native `<select>` only, never a hand-rolled menu. The chevron is one
+  16px ink stroke (2.25px, `M6 9l6 6 6-6`, from `chevron-down` in
+  `@pshetye/tools/src/lib/icons.ts`) drawn by the shared rule in
+  `packages/tools/src/styles/components.css` (ink override in `components.css` above),
+  with 2.25rem right padding so long option text never runs under it. Custom dropdowns
+  (`LanguagePicker`, the mobile side-panel toggle) use the same chevron and rotate 180°
+  while open. The native popup itself is left to the browser.
 - **Stats** `.tb-stats > .tb-stat(.ink|.cat)`, **ruled lists** `.tb-ruled`, **arrow links** `.tb-arrow-link`,
   **steps** `.tb-steps`.
 
