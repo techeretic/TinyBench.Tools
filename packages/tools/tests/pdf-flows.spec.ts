@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { test, expect, openFlow, download, pdfPages, imageSize, unzip, FIXTURES as F } from './helpers';
-import { decodeShare, encodeShare, fits, outputName, parseRecipe, STARTERS } from '../src/lib/pdf-flow';
+import { canAdd, chainError, decodeShare, encodeShare, fits, makeStep, outputName, parseRecipe, STARTERS } from '../src/lib/pdf-flow';
 
 const viaLink = async (page: import('@playwright/test').Page, recipe: Record<string, unknown>) => {
   await page.goto('/flows/pdf-flows/#' + encodeShare(parseRecipe(recipe)), { waitUntil: 'networkidle' });
@@ -113,4 +113,43 @@ test('keeps going past a broken file', async ({ page }) => {
   await page.getByRole('button', { name: 'Run on 2 PDFs' }).click();
   await expect(page.getByRole('status')).toHaveText('Done: 1 of 2 PDFs, 1 failed.');
   await expect(page.getByText('Could not read this PDF. It may be damaged.')).toBeVisible();
+});
+
+test('step order: recipes are put in an order that can run (#115)', () => {
+  const kinds = (steps: unknown[]) => parseRecipe({ v: 1, name: 'x', steps }).steps.map((s) => s.kind);
+  expect(kinds([{ kind: 'to-images' }, { kind: 'rotate' }])).toEqual(['rotate', 'to-images']);
+  expect(kinds([{ kind: 'protect' }, { kind: 'merge' }, { kind: 'compress' }])).toEqual(['merge', 'compress', 'protect']);
+  expect(kinds([{ kind: 'to-images' }, { kind: 'protect' }, { kind: 'merge' }, { kind: 'merge' }])).toEqual(['merge', 'to-images']);
+  // A link made by hand, not through encodeShare, is fixed the same way.
+  const raw = Buffer.from(JSON.stringify({ v: 1, name: 'Bad', steps: [{ kind: 'protect' }, { kind: 'rotate' }] })).toString('base64url');
+  expect(decodeShare('#r=' + raw)!.steps.map((s) => s.kind)).toEqual(['rotate', 'protect']);
+
+  const steps = (...k: Parameters<typeof makeStep>[0][]) => k.map(makeStep);
+  expect(chainError(steps('rotate', 'merge', 'to-images'))).toBeNull();
+  expect(chainError(steps('protect', 'rotate'))).toBe('Protect must be the last step.');
+  expect(chainError(steps('to-images', 'merge'))).toBe('PDF to images must be the last step.');
+  expect(chainError(steps('merge', 'rotate', 'merge'))).toBe('A flow can only merge once.');
+  expect(canAdd(steps('protect'), 'protect')).toBe(false);
+  expect(canAdd(steps('merge'), 'merge')).toBe(false);
+  expect(canAdd(steps('merge'), 'rotate')).toBe(true);
+});
+
+test('step order: Add step and the move buttons only allow orders that can run (#115)', async ({ page }) => {
+  await viaLink(page, { v: 1, name: 'Order', output: { pattern: '{name}' }, steps: [{ kind: 'rotate', options: { angle: 90 } }] });
+  const add = page.getByRole('button', { name: 'Add step' });
+  await page.getByLabel('Add a step').selectOption('merge');
+  await add.click();
+  // Merge can't be added twice: the choice moves on to a step that can follow.
+  await expect(page.getByLabel('Add a step')).not.toHaveValue('merge');
+  await page.getByLabel('Add a step').selectOption('protect');
+  await add.click();
+  await expect(page.locator('.flow-step legend b')).toHaveText(['1. Rotate', '2. Merge', '3. Protect']);
+  // Nothing can follow Protect, and pressing Add step again doesn't add a second one.
+  await expect(add).toBeDisabled();
+  await expect(page.getByText('Protect is the last step, so nothing can be added after it.')).toBeVisible();
+  // Protect can't move up, and the step before it can't move below it.
+  await expect(page.getByRole('button', { name: 'Move Protect up' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Move Merge down' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Move Merge up' }).click();
+  await expect(page.locator('.flow-step legend b')).toHaveText(['1. Merge', '2. Rotate', '3. Protect']);
 });

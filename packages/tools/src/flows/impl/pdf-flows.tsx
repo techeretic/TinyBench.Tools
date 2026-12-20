@@ -8,7 +8,7 @@ import { downloadBlob, Dropzone, formatBytes } from '../../components/ui';
 import { Button, Checkbox, ColorInput, ErrorText, Field, Note, Panel, Row, Slider, Stack } from '../../components/ds';
 import {
   DEFAULT_PATTERN, MAX_FILES, MAX_STEPS, MAX_TOTAL_BYTES, ROTATE_ANGLES, STARTERS, STEP_INFO, STEP_KINDS,
-  TO_IMAGE_DPIS, TO_IMAGE_FORMATS, decodeShare, deleteRecipe, encodeShare, fits, flowSummary, loadSaved, makeStep, parseRecipe,
+  TO_IMAGE_DPIS, TO_IMAGE_FORMATS, canAdd, chainError, decodeShare, deleteRecipe, encodeShare, flowSummary, loadSaved, makeStep, parseRecipe,
   recipeJson, saveRecipe, type Recipe, type Step, type StepKind,
 } from '../../lib/pdf-flow';
 import { runBatch, zipResults, type ItemState, type PdfFlowResult } from '../../lib/pdf-flow-run';
@@ -16,7 +16,6 @@ import { COMPRESS_LEVELS, PAGE_NUMBER_FORMATS, type CompressLevel } from '../../
 
 const store = () => { try { return window.localStorage; } catch { return null; } };
 const copy = (r: Recipe): Recipe => parseRecipe(recipeJson(r));
-const hasMerge = (steps: Step[]) => steps.some((s) => s.kind === 'merge');
 
 function StepOptions({ step, onChange }: { step: Step; onChange: (s: Step) => void }) {
   const id = (k: string) => `${step.id}-${k}`;
@@ -235,6 +234,9 @@ export default function PdfFlows() {
   const remove = () => { const s = store(); if (s) { setSaved(deleteRecipe(s, recipe.name)); setSay(`Deleted “${recipe.name}” from this device.`); } };
 
   const last = recipe.steps.length ? recipe.steps[recipe.steps.length - 1].kind : null;
+  // The step to add: the one picked if it can follow, else the first that can (#115).
+  const choice = canAdd(recipe.steps, adding) ? adding : STEP_KINDS.find((k) => canAdd(recipe.steps, k)) ?? adding;
+  const choiceOk = canAdd(recipe.steps, choice);
   const isSaved = saved.some((r) => r.name === recipe.name);
   const summary = useMemo(() => flowSummary(recipe.steps), [recipe.steps]);
 
@@ -270,6 +272,7 @@ export default function PdfFlows() {
             getKey={(s) => s.id}
             label={label}
             onChange={(steps) => edit({ steps })}
+            canReorder={(steps) => !chainError(steps)}
             onMove={(s, to) => setSay(`${label(s)} moved to step ${to + 1} of ${recipe.steps.length}.`)}
             render={(s, i) => (
               <fieldset className="flow-step" disabled={running}>
@@ -281,12 +284,13 @@ export default function PdfFlows() {
         </div>
         <Row>
           <Field label="Add a step" htmlFor="flow-add">
-            <select id="flow-add" value={adding} onChange={(e) => setAdding(e.target.value as StepKind)}>
-              {STEP_KINDS.map((k) => <option key={k} value={k} disabled={!fits(last, k) || (k === 'merge' && hasMerge(recipe.steps))}>{STEP_INFO[k].label}</option>)}
+            <select id="flow-add" value={choice} onChange={(e) => setAdding(e.target.value as StepKind)} disabled={!choiceOk}>
+              {STEP_KINDS.map((k) => <option key={k} value={k} disabled={!canAdd(recipe.steps, k)}>{STEP_INFO[k].label}</option>)}
             </select>
           </Field>
-          <Button disabled={running || recipe.steps.length >= MAX_STEPS} onClick={() => { edit({ steps: [...recipe.steps, makeStep(adding)] }); setSay(`${STEP_INFO[adding].label} added as step ${recipe.steps.length + 1}.`); }}>Add step</Button>
+          <Button disabled={running || !choiceOk || recipe.steps.length >= MAX_STEPS} onClick={() => { edit({ steps: [...recipe.steps, makeStep(choice)] }); setSay(`${STEP_INFO[choice].label} added as step ${recipe.steps.length + 1}.`); }}>Add step</Button>
         </Row>
+        {last && !choiceOk && <Note>{STEP_INFO[last].label} is the last step, so nothing can be added after it.</Note>}
         <Field label="Output file names" htmlFor="flow-pattern" hint="{name} is the original name, {n} the file’s number. The extension follows the last step. With Merge, the merged file uses the first file’s name.">
           <input id="flow-pattern" value={recipe.output.pattern} maxLength={100} placeholder={DEFAULT_PATTERN} onChange={(e) => edit({ output: { pattern: e.target.value } })} />
         </Field>
