@@ -65,15 +65,19 @@ export async function runBatch(files: File[], recipe: Recipe, onItem: (i: number
       if (signal?.aborted) { onItem(i, { state: 'cancelled' }); continue; }
       onItem(i, { state: 'running' });
       try {
+        // A file's results are kept only if the run wasn't cancelled while it was working (#117):
+        // PDF to images stops early on cancel and would otherwise leave some of its pages behind.
+        const out: PdfFlowResult[] = [];
         const last = recipe.steps[recipe.steps.length - 1];
         if (last?.kind === 'to-images') {
           const data = await applySteps(await files[i].arrayBuffer(), recipe.steps.slice(0, -1), signal, password);
           const rendered = await pdfToImages(data, last.options.format, last.options.dpi, undefined, () => !!signal?.aborted);
-          for (const r of rendered) results.push({ blob: r.blob, name: outputName(recipe.output.pattern, files[i].name, i + 1, last.options.format, r.page) });
+          for (const r of rendered) out.push({ blob: r.blob, name: outputName(recipe.output.pattern, files[i].name, i + 1, last.options.format, r.page) });
         } else {
-          results.push({ blob: pdfBlob(new Uint8Array(await applySteps(await files[i].arrayBuffer(), recipe.steps, signal, password))), name: outputName(recipe.output.pattern, files[i].name, i + 1, 'pdf') });
+          out.push({ blob: pdfBlob(new Uint8Array(await applySteps(await files[i].arrayBuffer(), recipe.steps, signal, password))), name: outputName(recipe.output.pattern, files[i].name, i + 1, 'pdf') });
         }
         aborted(signal);
+        results.push(...out);
         onItem(i, { state: 'done' });
       } catch (e) { fail(i, e); }
     }
@@ -95,16 +99,18 @@ export async function runBatch(files: File[], recipe: Recipe, onItem: (i: number
   }
   if (!docs.length || signal?.aborted) { for (const i of contributors) onItem(i, { state: 'cancelled' }); return []; }
   try {
+    const out: PdfFlowResult[] = [];
     const merged = await mergePdfs(docs.map((d) => d.data));
     const last = after[after.length - 1];
     if (last?.kind === 'to-images') {
       const base = await applySteps(merged.buffer.slice(merged.byteOffset, merged.byteOffset + merged.byteLength) as ArrayBuffer, after.slice(0, -1), signal, password);
       const rendered = await pdfToImages(base, last.options.format, last.options.dpi, undefined, () => !!signal?.aborted);
-      for (const r of rendered) results.push({ blob: r.blob, name: outputName(recipe.output.pattern, docs[0].name, 1, last.options.format, r.page) });
+      for (const r of rendered) out.push({ blob: r.blob, name: outputName(recipe.output.pattern, docs[0].name, 1, last.options.format, r.page) });
     } else {
-      results.push({ blob: pdfBlob(new Uint8Array(await applySteps(merged.buffer.slice(merged.byteOffset, merged.byteOffset + merged.byteLength) as ArrayBuffer, after, signal, password))), name: outputName(recipe.output.pattern, docs[0].name, 1, 'pdf') });
+      out.push({ blob: pdfBlob(new Uint8Array(await applySteps(merged.buffer.slice(merged.byteOffset, merged.byteOffset + merged.byteLength) as ArrayBuffer, after, signal, password))), name: outputName(recipe.output.pattern, docs[0].name, 1, 'pdf') });
     }
-    aborted(signal);
+    aborted(signal); // cancelled while working: keep nothing (#117)
+    results.push(...out);
     for (const i of contributors) onItem(i, { state: 'done' });
   } catch (e) {
     for (const i of contributors) fail(i, e);
