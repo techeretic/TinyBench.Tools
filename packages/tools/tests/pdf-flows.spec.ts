@@ -168,3 +168,19 @@ test('results with the same name are all kept, in the list and the ZIP (#116)', 
   const zip = await download(page, () => page.getByRole('button', { name: 'Download all (ZIP)' }).click());
   expect(Object.keys(unzip(zip.path)).sort()).toEqual(['output (2).pdf', 'output (3).pdf', 'output.pdf']);
 });
+
+test('cancelling PDF to images keeps none of the cancelled file’s pages (#117)', async ({ page }) => {
+  // A long PDF, so Cancel lands while its pages are being rendered.
+  const doc = await PDFDocument.create();
+  for (let i = 0; i < 80; i++) doc.addPage([595, 842]).drawText(`Page ${i + 1}`, { x: 50, y: 780, size: 40 });
+  const long = Buffer.from(await doc.save());
+  await viaLink(page, { v: 1, name: 'Images', output: { pattern: '{name}' }, steps: [{ kind: 'to-images', options: { format: 'png', dpi: 300 } }] });
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', { name: 'long.pdf', mimeType: 'application/pdf', buffer: long });
+  await page.getByRole('button', { name: 'Run on 1 PDF' }).click();
+  await expect(page.getByText('Working…')).toBeVisible();
+  await page.waitForTimeout(1500); // some pages rendered, most not
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.getByRole('status')).toHaveText('Cancelled. 0 of 1 finished.', { timeout: 30_000 });
+  await expect(page.getByText('Cancelled', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Download/ })).toHaveCount(0);
+});
