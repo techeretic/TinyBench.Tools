@@ -89,6 +89,28 @@ export const makeStep = (kind: StepKind): Step => ({ id: newId(), kind, options:
 /** Can `next` follow `prev`? Terminal steps (`to-images`, `protect`) take nothing after them. */
 export const fits = (prev: StepKind | null, next: StepKind) => (prev ? STEP_IO[prev].out : 'pdf') === STEP_IO[next].in;
 
+/** `to-images` and `protect`: nothing can follow them. */
+export const isTerminal = (kind: StepKind) => STEP_IO[kind].out !== 'pdf';
+
+/** Can `next` be added after `steps`? It must fit after the last step, and Merge can be there only once. */
+export const canAdd = (steps: Step[], next: StepKind) =>
+  fits(steps.length ? steps[steps.length - 1].kind : null, next) && !(next === 'merge' && steps.some((s) => s.kind === 'merge'));
+
+/**
+ * Why `steps` can't run, or null if they can (#115). The one order check, used when adding,
+ * reordering, loading a recipe and running: a terminal step must be last, and only one Merge.
+ */
+export function chainError(steps: Step[]): string | null {
+  let prev: StepKind | null = null;
+  let merges = 0;
+  for (const s of steps) {
+    if (s.kind === 'merge' && ++merges > 1) return 'A flow can only merge once.';
+    if (prev && !fits(prev, s.kind)) return `${STEP_INFO[prev].label} must be the last step.`;
+    prev = s.kind;
+  }
+  return null;
+}
+
 /* ---------------- Checking recipes from files, links and storage ---------------- */
 
 const clamp = (n: unknown, lo: number, hi: number, dflt: number) => {
@@ -155,9 +177,12 @@ export function parseRecipe(raw: unknown): Recipe {
   const r = raw as Partial<Recipe> & { v?: unknown };
   if (typeof r.v === 'number' && r.v > 1) throw new Error('This recipe was made by a newer version of PDF Flows.');
   const cleaned = (r.steps as unknown[]).slice(0, MAX_STEPS).map(cleanStep).filter((s): s is Step => s !== null);
-  // Only the first Merge makes sense: after one, the batch is already a single document.
+  // Make the order one that can run (#115): only the first Merge (after one, the batch is already
+  // a single document), and the first terminal step moved to the end; any other terminal is dropped.
   const steps: Step[] = [];
-  for (const s of cleaned) if (s.kind !== 'merge' || !steps.some((x) => x.kind === 'merge')) steps.push(s);
+  for (const s of cleaned) if (!isTerminal(s.kind) && (s.kind !== 'merge' || !steps.some((x) => x.kind === 'merge'))) steps.push(s);
+  const end = cleaned.find((s) => isTerminal(s.kind));
+  if (end) steps.push(end);
   const pattern = str(r.output?.pattern, 100, DEFAULT_PATTERN).trim() || DEFAULT_PATTERN;
   return { v: 1, name: str(r.name, 80, 'Untitled flow').trim() || 'Untitled flow', steps, output: { pattern } };
 }

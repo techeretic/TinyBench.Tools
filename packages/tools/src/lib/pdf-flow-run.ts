@@ -5,7 +5,7 @@
 import { encrypt } from './qpdf';
 import { pdfBlob } from './pdf';
 import { compressPdf, mergePdfs, pageNumbersPdf, pdfToImages, rotatePdf, watermarkPdf } from './pdf-steps';
-import { outputName, type Recipe, type Step } from './pdf-flow';
+import { chainError, outputName, type Recipe, type Step } from './pdf-flow';
 
 export interface PdfFlowResult { blob: Blob; name: string }
 
@@ -46,6 +46,8 @@ async function applySteps(data: ArrayBuffer, steps: Step[], signal?: AbortSignal
  * Merge). The protect password is only used here and is never stored.
  */
 export async function runBatch(files: File[], recipe: Recipe, onItem: (i: number, s: ItemState) => void, signal?: AbortSignal, password = ''): Promise<PdfFlowResult[]> {
+  const bad = chainError(recipe.steps);
+  if (bad) throw new Error(bad);
   if (recipe.steps.some((s) => s.kind === 'protect') && !password) throw new Error('Enter a password for the Protect step first. It is used for this run only and is not saved.');
   const results: PdfFlowResult[] = [];
   const fail = (i: number, e: unknown) => onItem(i, (e as Error).name === 'AbortError' ? { state: 'cancelled' } : { state: 'failed', error: (e as Error).message || 'Could not process this file.' });
