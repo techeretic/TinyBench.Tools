@@ -567,6 +567,32 @@
         }
       ]
     },
+    "pdf-metadata": {
+      "name": "Modifier les métadonnées d’un PDF",
+      "summary": "Consultez, modifiez ou effacez le titre, l’auteur et d’autres informations d’un PDF.",
+      "description": "Consultez et modifiez les propriétés enregistrées dans un PDF : titre, auteur, sujet, mots-clés, créateur et dates. Ou supprimez-les toutes.",
+      "keywords": [
+        "métadonnées pdf",
+        "modifier métadonnées pdf",
+        "supprimer métadonnées pdf",
+        "effacer métadonnées pdf",
+        "propriétés pdf",
+        "changer titre pdf",
+        "changer auteur pdf",
+        "supprimer auteur pdf",
+        "voir métadonnées pdf",
+        "xmp",
+        "pdf metadata"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Modifiez les champs de votre choix, puis enregistrez le PDF.",
+        "Ou cliquez sur « Supprimer toutes les métadonnées » pour télécharger une copie sans métadonnées."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

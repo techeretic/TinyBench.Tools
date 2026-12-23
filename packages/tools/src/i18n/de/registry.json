@@ -549,6 +549,32 @@
         }
       ]
     },
+    "pdf-metadata": {
+      "name": "PDF-Metadaten bearbeiten",
+      "summary": "Titel, Autor und andere Angaben eines PDFs ansehen, ändern oder löschen.",
+      "description": "Sieh dir die Eigenschaften an, die in einem PDF gespeichert sind, und ändere sie: Titel, Autor, Thema, Stichwörter, Erstellungsprogramm sowie Erstellungs- und Änderungsdatum. Oder entferne sie alle.",
+      "keywords": [
+        "pdf metadaten",
+        "pdf metadaten bearbeiten",
+        "pdf metadaten entfernen",
+        "pdf metadaten löschen",
+        "pdf eigenschaften ändern",
+        "pdf titel ändern",
+        "pdf autor ändern",
+        "pdf autor entfernen",
+        "pdf metadaten anzeigen",
+        "xmp",
+        "pdf metadata"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Bearbeite die gewünschten Felder und speichere das PDF.",
+        "Oder klicke auf „Alle Metadaten entfernen“, um eine Kopie ohne Metadaten herunterzuladen."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

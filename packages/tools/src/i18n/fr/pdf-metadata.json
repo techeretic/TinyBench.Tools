@@ -1,0 +1,16 @@
+{
+  "title": "Titre",
+  "author": "Auteur",
+  "subject": "Sujet",
+  "keywords": "Mots-clés (séparés par des virgules)",
+  "creator": "Créateur (application d’origine)",
+  "producer": "Producteur (bibliothèque PDF)",
+  "created": "Date de création",
+  "modified": "Date de modification",
+  "empty": "(vide)",
+  "xmp": "Ce PDF contient aussi un bloc de métadonnées XMP. Il est supprimé à l’enregistrement pour ne pas contredire vos modifications.",
+  "save": "Enregistrer le PDF modifié",
+  "removeAll": "Supprimer toutes les métadonnées",
+  "editedFile": "{name}-modifie.pdf",
+  "cleanFile": "{name}-sans-metadonnees.pdf"
+}

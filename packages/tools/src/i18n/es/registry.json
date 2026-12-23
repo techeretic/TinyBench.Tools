@@ -535,6 +535,32 @@
         }
       ]
     },
+    "pdf-metadata": {
+      "name": "Editar metadatos de PDF",
+      "summary": "Mira, edita o elimina el título, el autor y otros datos de un PDF.",
+      "description": "Mira y cambia las propiedades guardadas dentro de un PDF: título, autor, asunto, palabras clave, creador y fechas. O elimínalas todas.",
+      "keywords": [
+        "metadatos pdf",
+        "editar metadatos pdf",
+        "eliminar metadatos pdf",
+        "borrar metadatos pdf",
+        "propiedades pdf",
+        "cambiar título pdf",
+        "cambiar autor pdf",
+        "quitar autor de pdf",
+        "ver metadatos pdf",
+        "xmp",
+        "pdf metadata"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Edita los campos que quieras y guarda el PDF.",
+        "O haz clic en Eliminar todos los metadatos para descargar una copia sin ellos."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",
