@@ -74,7 +74,9 @@
     "stopped": "checked:02e429b5",
     "notStarted": "checked:a4621a36",
     "needed": "checked:7c98af3a",
-    "starting": "checked:6ff96f92"
+    "starting": "checked:6ff96f92",
+    "noteOnly": "draft:8c14d4ec",
+    "noteFallbackOnly": "draft:eafaa37c"
   },
   "background-remover": {
     "quick": "checked:5ff42cbe",

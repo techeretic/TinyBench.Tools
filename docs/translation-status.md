@@ -31,7 +31,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf | translated |
 | ui | translated |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | translated |
+| categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated and checked by AI |
@@ -111,7 +111,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
@@ -124,7 +124,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf | translated |
 | ui | translated |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | translated |
+| categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated |
 | organize-pdf | translated and checked by AI |
@@ -204,7 +204,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
@@ -217,7 +217,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf | translated |
 | ui | translated and checked by AI |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | translated |
+| categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated |
@@ -297,7 +297,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
@@ -310,7 +310,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf | translated |
 | ui | translated |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | translated |
+| categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated |

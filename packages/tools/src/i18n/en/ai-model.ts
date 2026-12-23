@@ -2,6 +2,9 @@
 export default {
   note: 'This tool runs an AI model on your device. The first time, it downloads the {model} ({size}) from {host}, once. It’s saved in this browser, so the tool then works offline. Your files never leave your device.',
   noteFallback: 'This tool runs an AI model on your device. The first time, it downloads the {model} ({size}) from {host} (or {other} if that’s unavailable), once. It’s saved in this browser, so the tool then works offline. Your files never leave your device.',
+  // The same two, for when parts of the files go to the user’s own AI provider
+  noteOnly: 'This tool runs an AI model on your device. The first time, it downloads the {model} ({size}) from {host}, once. It’s saved in this browser, so the tool then works offline.',
+  noteFallbackOnly: 'This tool runs an AI model on your device. The first time, it downloads the {model} ({size}) from {host} (or {other} if that’s unavailable), once. It’s saved in this browser, so the tool then works offline.',
   /** {license} is a licence’s name, like "MIT". */
   source: 'Model: <link>{name}</link> · {license} license · version {version}',
   ourCopy: 'TinyBench’s copy',

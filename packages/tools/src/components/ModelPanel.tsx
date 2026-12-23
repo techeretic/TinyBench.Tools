@@ -28,7 +28,8 @@ export function ModelSource({ spec }: { spec: ModelSpec }) {
   );
 }
 
-export function ModelNote({ model }: { model: ModelState }) {
+/** `filesStay={false}` leaves out "Your files never leave your device", for when a provider gets parts of them. */
+export function ModelNote({ model, filesStay = true }: { model: ModelState; filesStay?: boolean }) {
   const { spec, total } = model;
   const [host, other] = modelHosts(spec);
   const values = { model: modelName(spec), size: fmtMB(total), host };
@@ -36,19 +37,19 @@ export function ModelNote({ model }: { model: ModelState }) {
     <p className="net-note model-note" data-testid="model-note">
       <Icon name="ai" size={15} />
       <span>
-        {other ? t('noteFallback', { ...values, other }) : t('note', values)}
+        {other ? t(filesStay ? 'noteFallback' : 'noteFallbackOnly', { ...values, other }) : t(filesStay ? 'note' : 'noteOnly', values)}
         {' '}<ModelSource spec={spec} />
       </span>
     </p>
   );
 }
 
-export default function ModelPanel({ model }: { model: ModelState }) {
+export default function ModelPanel({ model, filesStay }: { model: ModelState; filesStay?: boolean }) {
   const { status, loaded, total, message, backend } = model;
   const pct = total ? Math.floor((loaded / total) * 100) : 0;
   return (
     <div className="model-panel" data-testid="model-panel" data-status={status}>
-      {status !== 'ready' && <ModelNote model={model} />}
+      {status !== 'ready' && <ModelNote model={model} filesStay={filesStay} />}
       {status === 'checking' && <Note>{t('checking')}</Note>}
       {status === 'unsupported' && <ErrorText>{message}</ErrorText>}
       {(status === 'needed' || status === 'error') && (
