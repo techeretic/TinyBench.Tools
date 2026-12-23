@@ -2340,7 +2340,7 @@
     "totp-generator": {
       "name": "TOTP- und 2FA-Codes",
       "summary": "Erzeuge und teste Codes für die Zwei-Faktor-Authentifizierung.",
-      "description": "Erstelle ein TOTP-Geheimnis und einen QR-Code für eine Authenticator-App oder gib ein vorhandenes Geheimnis ein, um die aktuellen 6-stelligen Codes zu sehen. Nützlich, um 2FA zu testen.",
+      "description": "Erstelle einen geheimen TOTP-Schlüssel und einen QR-Code für eine Authenticator-App oder gib einen vorhandenen geheimen Schlüssel ein, um die aktuellen 6-stelligen Codes zu sehen. Nützlich, um 2FA zu testen.",
       "keywords": [
         "totp",
         "2fa",
@@ -2353,18 +2353,18 @@
         "authenticator",
         "authenticator app",
         "mfa",
-        "geheimnis"
+        "geheimer schlüssel"
       ],
       "howTo": [
-        "Erzeuge ein neues Geheimnis oder füge eins ein.",
+        "Erzeuge einen neuen geheimen Schlüssel oder füge einen ein.",
         "Scanne den QR-Code mit einer Authenticator-App.",
         "Vergleiche die Codes."
       ],
       "faq": [
         "privacy",
         {
-          "q": "Soll ich meine echten 2FA-Geheimnisse hier einfügen?",
-          "a": "Es ist insofern sicher, als nichts deinen Browser verlässt. Behandle 2FA-Geheimnisse aber wie Passwörter: Füge sie nur auf einem Gerät ein, dem du vertraust."
+          "q": "Soll ich meine echten geheimen 2FA-Schlüssel hier einfügen?",
+          "a": "Es ist insofern sicher, als nichts deinen Browser verlässt. Behandle geheime 2FA-Schlüssel aber wie Passwörter: Füge sie nur auf einem Gerät ein, dem du vertraust."
         }
       ]
     },
@@ -2416,7 +2416,7 @@
     "find-personal-info": {
       "name": "Persönliche Daten finden",
       "summary": "Finde und schwärze Namen, E-Mails, Telefon- und Kartennummern und andere persönliche Daten in englischen Texten und PDFs.",
-      "description": "Durchsuche einen englischen Text oder ein englisches PDF nach persönlichen Daten, bevor du es weitergibst: Namen, E-Mails, Telefonnummern, Anschriften, Karten- und Kontonummern, Nummern wie die Sozialversicherungsnummer der USA oder die britische National-Insurance-Nummer, IP-Adressen, API-Schlüssel und Passwörter. Strenge Muster mit Prüfziffern finden Nummern und Schlüssel sofort. Um überall im Text nach Namen, Orten und Organisationen zu suchen, lädst du ein kleines KI-Modell herunter, das auf deinem Gerät läuft und nur Englisch liest. Ohne das Modell werden nur Namen nach einer englischen Beschriftung, Anrede oder einem Titel gefunden. Prüfe jeden Fund und entferne das Häkchen bei allem, was du behalten möchtest. Dann kopierst du den geschwärzten Text oder öffnest das PDF in „PDF schwärzen“ mit bereits gesetzten Balken. Nichts wird hochgeladen.",
+      "description": "Durchsuche einen englischen Text oder ein englisches PDF nach persönlichen Daten, bevor du es weitergibst: Namen, E-Mails, Telefonnummern, Anschriften, Karten- und Kontonummern, Nummern wie die Sozialversicherungsnummer der USA oder die britische National-Insurance-Nummer, IP-Adressen, API-Schlüssel und Passwörter. Strenge Muster mit Prüfziffern finden Nummern und Schlüssel sofort. Um überall im Text nach Namen, Orten und Organisationen zu suchen, lädst du ein kleines KI-Modell herunter, das auf deinem Gerät läuft und nur Englisch liest. Ohne das Modell werden nur Namen nach englischen Beschriftungen, Anreden oder Titeln gefunden. Prüfe jeden Fund und entferne das Häkchen bei allem, was du behalten möchtest. Dann kopierst du den geschwärzten Text oder öffnest das PDF in „PDF schwärzen“ mit bereits gesetzten Balken. Nichts wird hochgeladen.",
       "keywords": [
         "persönliche daten finden",
         "personenbezogene daten finden",
@@ -2453,7 +2453,7 @@
         },
         {
           "q": "Kann ich Namen schwärzen, ohne das Modell herunterzuladen?",
-          "a": "Nicht zuverlässig. Ohne das Modell findet das Tool nur Namen nach einer englischen Beschriftung, Anrede oder einem Titel, etwa “Name:”, “Dear” oder “Dr.”, und dieselben Namen an anderen Stellen im Text. Ein Name, der anders vorkommt, wird übersehen. Lade das Modell herunter, bevor du Namen schwärzt, oder suche selbst danach. E-Mails, Telefonnummern, Kartennummern und Schlüssel brauchen das Modell nicht."
+          "a": "Nicht zuverlässig. Ohne das Modell findet das Tool nur Namen nach englischen Beschriftungen, Anreden oder Titeln, etwa „Name:“, „Dear“ oder „Dr.“, und dieselben Namen an anderen Stellen im Text. Ein Name, der anders vorkommt, wird übersehen. Lade das Modell herunter, bevor du Namen schwärzt, oder suche selbst danach. E-Mails, Telefonnummern, Kartennummern und Schlüssel brauchen das Modell nicht."
         },
         {
           "q": "Wie genau ist die Erkennung?",

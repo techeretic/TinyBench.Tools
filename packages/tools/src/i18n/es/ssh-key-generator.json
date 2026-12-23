@@ -10,7 +10,7 @@
   "rsaSlow": "Las claves RSA tardan un momento en generarse, sobre todo las de 4096 bits. Ed25519 es más corta y rápida, y hoy es la opción habitual.",
   "failed": "No se pudo generar la clave.",
   "public": "Clave pública",
-  "publicAbout": "Ponla en los servidores y sitios en los que inicias sesión, por ejemplo en <code>{path}</code>. Puedes compartirla sin riesgo.",
+  "publicAbout": "Ponla en los servidores y sitios en los que inicias sesión, por ejemplo en <code>{path}</code>. Es seguro compartirla.",
   "private": "Clave privada",
   "privateAbout": "Mantenla en secreto y no la compartas con nadie. Guárdala como <code>{path}</code> y luego ejecuta <code>{chmod}</code>. No tiene frase de contraseña; para añadir una, ejecuta <code>{keygen}</code>.",
   "fingerprint": "Huella digital",

@@ -2277,7 +2277,7 @@
     "hash-generator": {
       "name": "Générateur de hash",
       "summary": "SHA-1, SHA-256, SHA-384, SHA-512 et HMAC pour des textes ou des fichiers.",
-      "description": "Calculez les hachages SHA et les HMAC de textes ou de fichiers avec l’API Web Crypto du navigateur.",
+      "description": "Calculez les hash SHA et les HMAC de textes ou de fichiers avec l’API Web Crypto du navigateur.",
       "keywords": [
         "générateur de hash",
         "calculer hash",
@@ -2496,7 +2496,7 @@
         },
         {
           "q": "Puis-je caviarder des noms sans télécharger le modèle ?",
-          "a": "Pas de façon fiable. Sans le modèle, l’outil ne trouve que les noms placés après un libellé, une formule de salutation ou un titre en anglais, comme “Name:”, “Dear” ou “Dr.”, et ces mêmes noms ailleurs dans le texte. Un nom qui apparaît autrement passe inaperçu. Téléchargez le modèle avant de caviarder des noms, ou cherchez-les vous-même. Les e-mails, les numéros de téléphone et de carte et les clés n’ont pas besoin du modèle."
+          "a": "Pas de façon fiable. Sans le modèle, l’outil ne trouve que les noms placés après un libellé, une formule de salutation ou un titre en anglais, comme « Name: », « Dear » ou « Dr. », et ces mêmes noms ailleurs dans le texte. Un nom qui apparaît autrement passe inaperçu. Téléchargez le modèle avant de caviarder des noms, ou cherchez-les vous-même. Les e-mails, les numéros de téléphone et de carte et les clés n’ont pas besoin du modèle."
         },
         {
           "q": "Est-ce précis ?",

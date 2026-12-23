@@ -2398,7 +2398,7 @@
         },
         {
           "q": "¿Qué encuentra?",
-          "a": "En textos en inglés: nombres, correos, números de teléfono, direcciones postales y códigos postales, lugares y organizaciones, números de tarjeta, IBAN y números de cuenta y de ruta bancaria, números de identificación (Seguridad Social de Estados Unidos, National Insurance del Reino Unido, SIN de Canadá, Aadhaar y PAN de la India, y números de pasaporte y de licencia tras una etiqueta en inglés), direcciones IP, claves de API, tokens, claves privadas, contraseñas y fechas de nacimiento."
+          "a": "En textos en inglés: nombres, correos, números de teléfono, direcciones postales y códigos postales, lugares y organizaciones, números de tarjeta, IBAN y números de cuenta y de ruta bancaria, números de identificación (Seguridad Social de Estados Unidos, National Insurance del Reino Unido, SIN de Canadá, Aadhaar y PAN de la India, y números de pasaporte y de licencia de conducir tras una etiqueta en inglés), direcciones IP, claves de API, tokens, claves privadas, contraseñas y fechas de nacimiento."
         },
         {
           "q": "¿Puedo censurar nombres sin descargar el modelo?",

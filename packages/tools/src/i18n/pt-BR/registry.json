@@ -2315,7 +2315,7 @@
     "certificate-decoder": {
       "name": "Decodificador de certificado SSL",
       "summary": "Leia um certificado SSL/TLS, uma cadeia ou uma CSR: nomes, datas, chave e impressões digitais.",
-      "description": "Cole ou solte um certificado PEM ou DER, uma cadeia inteira ou uma solicitação de assinatura de certificado e veja o que ele diz: sujeito e emissor, datas de validade e dias restantes, nomes alternativos, tipo e tamanho da chave, extensões e impressões digitais SHA-256 e SHA-1. Tudo é decodificado no seu navegador.",
+      "description": "Cole ou solte um certificado PEM ou DER, uma cadeia inteira ou uma solicitação de assinatura de certificado e veja o que ele diz: assunto e emissor, datas de validade e dias restantes, nomes alternativos, tipo e tamanho da chave, extensões e impressões digitais SHA-256 e SHA-1. Tudo é decodificado no seu navegador.",
       "keywords": [
         "decodificador de certificado",
         "decodificar certificado ssl",
@@ -2337,7 +2337,7 @@
       ],
       "howTo": [
         "Cole um certificado, uma cadeia ou uma CSR, ou solte o arquivo.",
-        "Leia o sujeito, as datas, os nomes e as extensões de cada um.",
+        "Leia o assunto, as datas, os nomes e as extensões de cada um.",
         "Copie uma impressão digital para comparar com outra fonte."
       ],
       "faq": [
@@ -2359,7 +2359,7 @@
     "find-personal-info": {
       "name": "Detectar dados pessoais",
       "summary": "Encontre e tarje nomes, e-mails, telefones, números de cartão e outros dados pessoais em textos ou PDFs em inglês.",
-      "description": "Analise um texto ou PDF em inglês em busca de informações pessoais antes de compartilhar: nomes, e-mails, números de telefone, endereços, números de cartão e de conta bancária, números de documentos como o Social Security dos Estados Unidos e o National Insurance do Reino Unido, endereços IP, chaves de API e senhas. Padrões rigorosos com dígitos verificadores detectam números e chaves na hora. Para procurar nomes, lugares e organizações em todo o texto, baixe um modelo de IA pequeno que roda no seu dispositivo e lê apenas inglês; sem ele, só são encontrados nomes depois de um rótulo, uma saudação ou um título em inglês. Confira cada item, desmarque o que quiser manter e copie o texto tarjado, ou abra o PDF em “Tarjar PDF” com as tarjas já no lugar. Nada é enviado.",
+      "description": "Analise um texto ou PDF em inglês em busca de informações pessoais antes de compartilhar: nomes, e-mails, números de telefone, endereços, números de cartão e de conta bancária, números de identificação como o Social Security dos Estados Unidos e o National Insurance do Reino Unido, endereços IP, chaves de API e senhas. Padrões rigorosos com dígitos verificadores detectam números e chaves na hora. Para procurar nomes, lugares e organizações em todo o texto, baixe um modelo de IA pequeno que roda no seu dispositivo e lê apenas inglês; sem ele, só são encontrados nomes depois de um rótulo, uma saudação ou um título em inglês. Confira cada item, desmarque o que quiser manter e copie o texto tarjado, ou abra o PDF em “Tarjar PDF” com as tarjas já no lugar. Nada é enviado.",
       "keywords": [
         "detectar dados pessoais",
         "encontrar dados pessoais",
@@ -2392,7 +2392,7 @@
         },
         {
           "q": "O que ela encontra?",
-          "a": "Em textos em inglês: nomes, e-mails, números de telefone, endereços e códigos postais, lugares e organizações, números de cartão, IBANs e números de conta e de roteamento bancário, números de documentos (Social Security dos Estados Unidos, National Insurance do Reino Unido, SIN do Canadá, Aadhaar e PAN da Índia, e números de passaporte e de carteira de motorista depois de um rótulo em inglês), endereços IP, chaves de API, tokens, chaves privadas, senhas e datas de nascimento."
+          "a": "Em textos em inglês: nomes, e-mails, números de telefone, endereços e códigos postais, lugares e organizações, números de cartão, IBANs e números de conta e de roteamento bancário, números de identificação (Social Security dos Estados Unidos, National Insurance do Reino Unido, SIN do Canadá, Aadhaar e PAN da Índia, e números de passaporte e de carteira de motorista depois de um rótulo em inglês), endereços IP, chaves de API, tokens, chaves privadas, senhas e datas de nascimento."
         },
         {
           "q": "Posso tarjar nomes sem baixar o modelo?",

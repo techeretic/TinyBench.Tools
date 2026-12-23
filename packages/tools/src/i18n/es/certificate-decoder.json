@@ -59,7 +59,7 @@
   "crlPoints": "Puntos de distribución de CRL",
   "policies": "Políticas de certificado",
   "transparency": "Marcas de tiempo de Certificate Transparency",
-  "tlsFeature": "Función de TLS (OCSP must-staple)",
+  "tlsFeature": "Característica de TLS (OCSP must-staple)",
   "digitalSignature": "Firma digital",
   "nonRepudiation": "No repudio",
   "keyEncipherment": "Cifrado de claves",

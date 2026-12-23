@@ -16,7 +16,7 @@
   "badTime": "Date illisible : « {time} ».",
   "notCertificate": "Ce n’est ni un certificat ni une demande de certificat.",
   "certificate": "Certificat",
-  "caCertificate": "Certificat d’autorité (CA)",
+  "caCertificate": "Certificat d’autorité de certification (AC)",
   "request": "Demande de certificat",
   "valid": {
     "one": "Valide : encore {days} jour",
@@ -59,7 +59,7 @@
   "crlPoints": "Points de distribution de la CRL",
   "policies": "Politiques du certificat",
   "transparency": "Horodatages Certificate Transparency",
-  "tlsFeature": "Fonction TLS (OCSP must-staple)",
+  "tlsFeature": "Fonctionnalité TLS (OCSP must-staple)",
   "digitalSignature": "Signature numérique",
   "nonRepudiation": "Non-répudiation",
   "keyEncipherment": "Chiffrement de clés",
@@ -89,7 +89,7 @@
   "caNo": "Autorité de certification : non",
   "pathLength": "Longueur maximale du chemin : {length}",
   "keyId": "ID de clé : {id}",
-  "caIssuers": "Émetteurs de l’autorité",
+  "caIssuers": "Émetteurs de l’autorité de certification",
   "timestamps": {
     "one": "{n} horodatage signé",
     "other": "{n} horodatages signés"

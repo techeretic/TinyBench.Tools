@@ -1,7 +1,7 @@
 {
-  "languages": "<b>Cet outil est conçu pour des textes en anglais.</b> Le modèle qui trouve les noms ne lit que l’anglais. Les mots que l’outil recherche, comme “Name:”, “Dear”, “password” et “date of birth”, sont en anglais, de même que les adresses postales qu’il reconnaît. Parmi les numéros d’identification nationaux, il ne connaît que ceux des États-Unis, du Royaume-Uni, du Canada et de l’Inde. Des numéros de téléphone sans indicatif de pays peuvent aussi lui échapper.",
+  "languages": "<b>Cet outil est conçu pour des textes en anglais.</b> Le modèle qui trouve les noms ne lit que l’anglais. Les mots que l’outil recherche, comme « Name: », « Dear », « password » et « date of birth », sont en anglais, de même que les adresses postales qu’il reconnaît. Parmi les numéros d’identification nationaux, il ne connaît que ceux des États-Unis, du Royaume-Uni, du Canada et de l’Inde. Des numéros de téléphone sans indicatif de pays peuvent aussi lui échapper.",
   "languagesCheck": "<b>Si le texte n’est pas en anglais, relisez-le en entier avant de le partager.</b> Dans les autres langues, beaucoup de choses échappent à cet outil.",
-  "noModel": "<b>Sans le modèle, des noms peuvent passer inaperçus.</b> Seuls sont trouvés les noms placés après un libellé, une formule de salutation ou un titre en anglais (“Name:”, “Dear”, “Dr.”), ainsi que ces mêmes noms ailleurs dans le texte. Pour rechercher des noms, des lieux et des organisations dans tout le texte, téléchargez d’abord le modèle. Les e-mails, les numéros de téléphone, de carte et d’identification, les adresses et les clés n’en ont pas besoin.",
+  "noModel": "<b>Sans le modèle, des noms peuvent passer inaperçus.</b> Seuls sont trouvés les noms placés après un libellé, une formule de salutation ou un titre en anglais (« Name: », « Dear », « Dr. »), ainsi que ces mêmes noms ailleurs dans le texte. Pour rechercher des noms, des lieux et des organisations dans tout le texte, téléchargez d’abord le modèle. Les e-mails, les numéros de téléphone, de carte et d’identification, les adresses et les clés n’en ont pas besoin.",
   "drop": "Déposez un PDF ou un fichier texte, ou <u>parcourez</u> votre appareil",
   "dropAnother": "{name} : déposez un autre fichier, ou <u>parcourez</u> votre appareil",
   "paste": "Ou collez un texte",
@@ -67,7 +67,7 @@
   "tag-bank": "COMPTE BANCAIRE",
   "tag-id": "NUMÉRO D’IDENTIFICATION",
   "tag-ip": "ADRESSE IP",
-  "tag-secret": "SECRET",
+  "tag-secret": "CLÉ OU MOT DE PASSE",
   "tag-birth": "DATE DE NAISSANCE",
   "rule-email": "Adresse e-mail",
   "rule-privateKey": "Clé privée",
