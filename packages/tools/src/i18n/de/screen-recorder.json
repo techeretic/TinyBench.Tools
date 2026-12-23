@@ -1,0 +1,19 @@
+{
+  "unsupported": "Dieser Browser kann den Bildschirm nicht aufnehmen. Dafür brauchst du einen Browser am Computer, zum Beispiel Chrome, Edge, Firefox oder Safari. Smartphones erlauben es nicht.",
+  "sound": "Ton des Tabs oder Systems aufnehmen (wenn der Browser es anbietet)",
+  "mic": "Mein Mikrofon aufnehmen",
+  "withoutMic": "{problem} Es wird ohne Mikrofon aufgenommen.",
+  "start": "Auswählen, was aufgenommen wird",
+  "again": "Noch einmal aufnehmen",
+  "stop": "Aufnahme stoppen",
+  "note": "Dein Browser fragt, welchen Bildschirm, welches Fenster oder welchen Tab du teilen möchtest. Die Aufnahme entsteht auf diesem Gerät und wird nie hochgeladen.",
+  "recording": "Dein Bildschirm wird aufgenommen.",
+  "stopped": "Aufnahme nach {time} gestoppt.",
+  "result": "Deine Aufnahme",
+  "length": "Länge",
+  "size": "Größe",
+  "format": "Format",
+  "transcribe": "Transkribieren",
+  "gif": "Möchtest du ein kurzes GIF davon? Lade die Aufnahme herunter und öffne sie in <link>Video in GIF umwandeln</link>.",
+  "file": "bildschirmaufnahme"
+}

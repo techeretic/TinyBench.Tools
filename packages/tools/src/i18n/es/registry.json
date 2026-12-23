@@ -2540,6 +2540,41 @@
           "a": "Puede que lo hayas bloqueado antes. Abre los ajustes del sitio (el icono junto a la dirección), permite el micrófono e inténtalo otra vez."
         }
       ]
+    },
+    "screen-recorder": {
+      "name": "Grabador de pantalla",
+      "summary": "Graba tu pantalla, una ventana o una pestaña, con sonido.",
+      "description": "Graba tu pantalla, la ventana de una aplicación o una pestaña directamente desde el navegador, con el sonido de la pestaña y tu micrófono si quieres. Detén la grabación desde aquí o desde la barra de uso compartido del navegador, reprodúcela y descarga el video. No se sube nada, y no hay marca de agua ni límite de tiempo.",
+      "keywords": [
+        "grabador de pantalla",
+        "grabar pantalla",
+        "grabar pantalla con sonido",
+        "grabar pantalla online",
+        "capturar video de pantalla",
+        "grabar pestaña",
+        "grabar pantalla pc",
+        "grabar pantalla sin marca de agua",
+        "grabar ventana"
+      ],
+      "howTo": [
+        "Decide si quieres incluir el sonido de la pestaña o del sistema y tu micrófono.",
+        "Haz clic en «Elegir qué grabar» y elige una pantalla, una ventana o una pestaña.",
+        "Haz clic en «Detener la grabación» (o en «Dejar de compartir» en el navegador), mira el video y descárgalo."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi grabación a algún sitio?",
+          "a": "No. El navegador entrega la pantalla a esta página y el video se crea en tu dispositivo. No se envía nada a ninguna parte."
+        },
+        {
+          "q": "¿Por qué no hay sonido?",
+          "a": "El sonido de una pestaña se puede compartir en Chrome y Edge (activa «Compartir también el audio de la pestaña» al elegir). El sonido de toda la pantalla depende de tu sistema. Activa «Incluir mi micrófono» para narrar."
+        },
+        {
+          "q": "¿Funciona en teléfonos?",
+          "a": "No. Los navegadores móviles no dejan que las páginas web capturen la pantalla. Usa el grabador de pantalla de tu teléfono."
+        }
+      ]
     }
   }
 }

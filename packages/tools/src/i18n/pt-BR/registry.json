@@ -2534,6 +2534,41 @@
           "a": "Talvez você o tenha bloqueado antes. Abra as configurações do site (o ícone ao lado do endereço), permita o microfone e tente de novo."
         }
       ]
+    },
+    "screen-recorder": {
+      "name": "Gravador de tela",
+      "summary": "Grave sua tela, uma janela ou uma aba, com som.",
+      "description": "Grave sua tela, a janela de um aplicativo ou uma aba direto do navegador, com o som da aba e seu microfone, se quiser. Pare por aqui ou pela barra de compartilhamento do navegador, assista e baixe o vídeo. Nada é enviado, e não há marca d’água nem limite de tempo.",
+      "keywords": [
+        "gravador de tela",
+        "gravar tela",
+        "gravar tela com som",
+        "gravar tela online",
+        "gravar tela do pc",
+        "captura de tela em vídeo",
+        "gravar aba",
+        "gravar tela sem marca d’água",
+        "gravar janela"
+      ],
+      "howTo": [
+        "Decida se quer incluir o som da aba ou do sistema e o seu microfone.",
+        "Clique em “Escolher o que gravar” e escolha uma tela, janela ou aba.",
+        "Clique em “Parar a gravação” (ou em “Parar de compartilhar” no navegador), assista e baixe o vídeo."
+      ],
+      "faq": [
+        {
+          "q": "Minha gravação é enviada para algum lugar?",
+          "a": "Não. O navegador entrega a tela a esta página e o vídeo é feito no seu dispositivo. Nada é enviado a lugar nenhum."
+        },
+        {
+          "q": "Por que não há som?",
+          "a": "O som de uma aba pode ser compartilhado no Chrome e no Edge (ative “Compartilhar também o áudio da guia” na hora de escolher). O som da tela inteira depende do seu sistema. Ative “Incluir meu microfone” para narrar."
+        },
+        {
+          "q": "Funciona no celular?",
+          "a": "Não. Os navegadores de celular não deixam páginas da web capturarem a tela. Use o gravador de tela do próprio celular."
+        }
+      ]
     }
   }
 }

@@ -2635,6 +2635,41 @@
           "a": "Vous l’avez peut-être bloqué auparavant. Ouvrez les paramètres du site (l’icône à côté de l’adresse), autorisez le micro, puis réessayez."
         }
       ]
+    },
+    "screen-recorder": {
+      "name": "Enregistreur d’écran",
+      "summary": "Enregistrez votre écran, une fenêtre ou un onglet, avec le son.",
+      "description": "Enregistrez votre écran, la fenêtre d’une application ou un onglet directement depuis le navigateur, avec le son de l’onglet et votre micro si vous le voulez. Arrêtez depuis cette page ou depuis la barre de partage du navigateur, regardez le résultat et téléchargez la vidéo. Rien n’est envoyé, et il n’y a ni filigrane ni limite de durée.",
+      "keywords": [
+        "enregistreur d’écran",
+        "enregistrer son écran",
+        "enregistrer écran avec son",
+        "capture vidéo écran",
+        "enregistrer écran pc",
+        "enregistrer un onglet",
+        "enregistreur d’écran en ligne",
+        "filmer son écran",
+        "enregistrer écran sans filigrane"
+      ],
+      "howTo": [
+        "Choisissez d’inclure ou non le son de l’onglet ou du système et votre micro.",
+        "Cliquez sur « Choisir quoi enregistrer », puis sélectionnez un écran, une fenêtre ou un onglet.",
+        "Cliquez sur « Arrêter l’enregistrement » (ou sur « Arrêter le partage » dans le navigateur), puis regardez et téléchargez la vidéo."
+      ],
+      "faq": [
+        {
+          "q": "Mon enregistrement est-il envoyé quelque part ?",
+          "a": "Non. Le navigateur transmet l’écran à cette page et la vidéo est créée sur votre appareil. Rien n’est envoyé où que ce soit."
+        },
+        {
+          "q": "Pourquoi n’y a-t-il pas de son ?",
+          "a": "Le son d’un onglet peut être partagé dans Chrome et Edge (activez « Partager aussi l’audio de l’onglet » au moment du choix). Le son de tout l’écran dépend de votre système. Activez « Inclure mon micro » pour commenter."
+        },
+        {
+          "q": "Est-ce que ça marche sur téléphone ?",
+          "a": "Non. Les navigateurs mobiles ne laissent pas les pages web capturer l’écran. Utilisez l’enregistreur d’écran de votre téléphone."
+        }
+      ]
     }
   }
 }

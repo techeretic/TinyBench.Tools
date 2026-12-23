@@ -2381,7 +2381,13 @@
     "tools.voice-recorder.description": "draft:26b56795",
     "tools.voice-recorder.keywords": "draft:1abe045a",
     "tools.voice-recorder.howTo": "draft:1aec6406",
-    "tools.voice-recorder.faq": "draft:a79213ff"
+    "tools.voice-recorder.faq": "draft:a79213ff",
+    "tools.screen-recorder.name": "draft:09ef66e3",
+    "tools.screen-recorder.summary": "draft:f125af69",
+    "tools.screen-recorder.description": "draft:edd680e9",
+    "tools.screen-recorder.keywords": "draft:7e2435b1",
+    "tools.screen-recorder.howTo": "draft:cbc72d75",
+    "tools.screen-recorder.faq": "draft:7588c72d"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
@@ -2404,6 +2410,25 @@
     "save": "checked:220b453a",
     "pageLabel": "checked:4beefe7b",
     "fileName": "checked:c73e174f"
+  },
+  "screen-recorder": {
+    "unsupported": "draft:7d84b8a7",
+    "sound": "draft:ffdfcbce",
+    "mic": "draft:f6104b1e",
+    "withoutMic": "draft:16acd4c8",
+    "start": "draft:74a7a71e",
+    "again": "draft:a13277ca",
+    "stop": "draft:7b21d5ed",
+    "note": "draft:4e40d0f3",
+    "recording": "draft:80d87c49",
+    "stopped": "draft:fb4dab01",
+    "result": "draft:2f843f1f",
+    "length": "draft:30f825de",
+    "size": "draft:eb1e91e4",
+    "format": "draft:69bcad84",
+    "transcribe": "draft:c9274819",
+    "gif": "draft:0c58cee8",
+    "file": "draft:c4dea95d"
   },
   "screenshot-beautifier": {
     "drop": "checked:52a20d77",

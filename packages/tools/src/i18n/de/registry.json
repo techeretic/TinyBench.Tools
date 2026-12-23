@@ -2594,6 +2594,42 @@
           "a": "Vielleicht hast du es früher blockiert. Öffne die Website-Einstellungen (das Symbol neben der Adresse), erlaube das Mikrofon und versuche es noch einmal."
         }
       ]
+    },
+    "screen-recorder": {
+      "name": "Bildschirm aufnehmen",
+      "summary": "Nimm deinen Bildschirm, ein Fenster oder einen Tab auf, mit Ton.",
+      "description": "Nimm deinen Bildschirm, ein Programmfenster oder einen Browser-Tab direkt im Browser auf, auf Wunsch mit dem Ton des Tabs und deinem Mikrofon. Stoppe hier oder in der Freigabeleiste des Browsers, sieh dir die Aufnahme an und lade das Video herunter. Nichts wird hochgeladen, und es gibt weder Wasserzeichen noch Zeitlimit.",
+      "keywords": [
+        "bildschirm aufnehmen",
+        "bildschirmaufnahme",
+        "bildschirm aufnehmen mit ton",
+        "screen recorder",
+        "bildschirmvideo",
+        "bildschirm filmen",
+        "tab aufnehmen",
+        "bildschirm aufnehmen online",
+        "bildschirmrekorder",
+        "bildschirm aufnehmen ohne wasserzeichen"
+      ],
+      "howTo": [
+        "Entscheide, ob der Ton des Tabs oder Systems und dein Mikrofon mit aufgenommen werden.",
+        "Klicke auf „Auswählen, was aufgenommen wird“ und wähle einen Bildschirm, ein Fenster oder einen Tab.",
+        "Klicke auf „Aufnahme stoppen“ (oder im Browser auf „Freigabe beenden“), sieh dir das Video an und lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird meine Aufnahme irgendwohin hochgeladen?",
+          "a": "Nein. Der Browser übergibt den Bildschirm an diese Seite, und das Video entsteht auf deinem Gerät. Nichts wird irgendwohin gesendet."
+        },
+        {
+          "q": "Warum gibt es keinen Ton?",
+          "a": "Der Ton eines Tabs lässt sich in Chrome und Edge teilen (schalte bei der Auswahl „Auch Audio des Tabs teilen“ ein). Ob es Ton für den ganzen Bildschirm gibt, hängt von deinem System ab. Schalte „Mein Mikrofon aufnehmen“ ein, um dazu zu sprechen."
+        },
+        {
+          "q": "Funktioniert es auf Smartphones?",
+          "a": "Nein. Mobile Browser erlauben Webseiten nicht, den Bildschirm aufzunehmen. Nimm die Bildschirmaufnahme deines Smartphones."
+        }
+      ]
     }
   }
 }
