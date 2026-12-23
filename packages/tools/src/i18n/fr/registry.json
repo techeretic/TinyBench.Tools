@@ -2015,7 +2015,7 @@
         "privacy",
         {
           "q": "L’apparence de mon SVG va-t-elle changer ?",
-          "a": "Les réglages par défaut sont ceux que SVGO considère comme sûrs : ils gardent le dessin identique. Si vous réduisez trop la précision des nombres, de petits détails peuvent se décaler ; comparez les deux aperçus avant d’enregistrer."
+          "a": "Les réglages par défaut sont ceux que SVGO juge sans risque pour le dessin : il reste identique. Si vous réduisez trop la précision des nombres, de petits détails peuvent se décaler ; comparez les deux aperçus avant d’enregistrer."
         },
         {
           "q": "Faut-il retirer la largeur et la hauteur ?",
@@ -2092,7 +2092,7 @@
       ],
       "howTo": [
         "Choisissez une ombre toute prête ou déplacez les curseurs.",
-        "Ajoutez des calques pour des ombres plus douces.",
+        "Ajoutez des couches pour des ombres plus douces.",
         "Copiez le CSS."
       ],
       "faq": [

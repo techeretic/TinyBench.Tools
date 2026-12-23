@@ -3,16 +3,16 @@
   "backgroundColor": "Couleur de fond",
   "pick": "{label} : choisir une couleur",
   "swap": "Inverser",
-  "large": "Grand texte de titre",
+  "large": "Texte de titre agrandi",
   "body": "Voici à quoi ressemble le texte normal. Portez ce vieux whisky au juge blond qui fume.",
   "invalid": "Saisissez deux couleurs valides.",
   "ratio": "Rapport de contraste",
   "pass": "Conforme",
   "fail": "Non conforme",
   "aaNormal": "AA · texte normal ({ratio})",
-  "aaLarge": "AA · grand texte ({ratio})",
+  "aaLarge": "AA · texte agrandi ({ratio})",
   "aaaNormal": "AAA · texte normal ({ratio})",
-  "aaaLarge": "AAA · grand texte ({ratio})",
-  "ui": "Composants d’interface ({ratio})",
-  "note": "Un grand texte mesure au moins {regular} px en graisse normale, ou {bold} px en gras. La transparence est ignorée."
+  "aaaLarge": "AAA · texte agrandi ({ratio})",
+  "ui": "Composants d’interface utilisateur ({ratio})",
+  "note": "Un texte agrandi mesure au moins {regular} px en graisse normale, ou {bold} px en gras. La transparence est ignorée."
 }

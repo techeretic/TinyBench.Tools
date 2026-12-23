@@ -13,6 +13,6 @@
   "aaLarge": "AA · texto grande ({ratio})",
   "aaaNormal": "AAA · texto normal ({ratio})",
   "aaaLarge": "AAA · texto grande ({ratio})",
-  "ui": "Componentes da interface ({ratio})",
+  "ui": "Componentes de interface do usuário ({ratio})",
   "note": "Texto grande significa pelo menos {regular} px em fonte normal ou {bold} px em negrito. A transparência é ignorada."
 }

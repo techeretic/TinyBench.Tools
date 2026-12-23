@@ -1367,7 +1367,7 @@
         },
         {
           "q": "¿El texto de mi captura seguirá nítido?",
-          "a": "Sí. Las capturas de pantallas de alta densidad (la mayoría de los portátiles y teléfonos) se hacen a 2×; guardadas a 2×, cada píxel se conserva con exactitud. Elige «Pantalla estándar» para las capturas hechas en una pantalla de 1×."
+          "a": "Sí. Las capturas de pantalla de alta densidad (la mayoría de los portátiles y teléfonos) se hacen a 2×; guardadas a 2×, cada píxel se conserva con exactitud. Elige «Pantalla estándar» para las capturas hechas en una pantalla de 1×."
         },
         {
           "q": "¿Es seguro el texto desenfocado?",
@@ -1920,7 +1920,7 @@
         "privacy",
         {
           "q": "¿Cambiará el aspecto de mi SVG?",
-          "a": "Los ajustes predeterminados son los que SVGO considera seguros: dejan el dibujo igual. Si bajas demasiado la precisión de los números, los detalles pequeños pueden moverse; compara las dos vistas previas antes de guardar."
+          "a": "Los ajustes predeterminados son los que SVGO considera seguros para el dibujo: lo dejan igual. Si bajas demasiado la precisión de los números, los detalles pequeños pueden moverse; compara las dos vistas previas antes de guardar."
         },
         {
           "q": "¿Conviene quitar el ancho y el alto?",

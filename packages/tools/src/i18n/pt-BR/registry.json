@@ -1364,7 +1364,7 @@
         },
         {
           "q": "O texto da minha captura continua nítido?",
-          "a": "Sim. Capturas de telas de alta densidade (a maioria dos notebooks e celulares) são feitas em 2×; salvas em 2×, cada pixel é mantido exatamente. Escolha “Tela padrão” para capturas feitas em uma tela de 1×."
+          "a": "Sim. Capturas de tela de alta densidade (a maioria dos notebooks e celulares) são feitas em 2×; salvas em 2×, cada pixel é mantido exatamente. Escolha “Tela padrão” para capturas feitas em uma tela de 1×."
         },
         {
           "q": "Texto desfocado é seguro?",
@@ -1917,7 +1917,7 @@
         "privacy",
         {
           "q": "A aparência do meu SVG vai mudar?",
-          "a": "As configurações padrão são as que o SVGO considera seguras: elas mantêm o desenho igual. Se você reduzir demais a precisão dos números, pequenos detalhes podem sair do lugar; compare as duas prévias antes de salvar."
+          "a": "As configurações padrão são as que o SVGO considera seguras para o desenho: ele continua igual. Se você reduzir demais a precisão dos números, pequenos detalhes podem sair do lugar; compare as duas prévias antes de salvar."
         },
         {
           "q": "Devo remover a largura e a altura?",
