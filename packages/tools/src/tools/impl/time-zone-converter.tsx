@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button, Fixed, Panel, Row, Stack } from '../../components/ds';
-import { date as dateIn } from '../../i18n';
+import { date as dateIn, messages, number } from '../../i18n';
+import en from '../../i18n/en/time-zone-converter';
+import cities from '../../i18n/en/cities';
+
+const t = messages('time-zone-converter', en);
+const tCity = messages('cities', cities);
 
 const LOCAL = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const ZONES: string[] = (() => { try { return (Intl as unknown as { supportedValuesOf(k: string): string[] }).supportedValuesOf('timeZone'); } catch { return ['UTC', LOCAL]; } })();
@@ -24,7 +29,15 @@ function wallToInstant(date: string, time: string, zone: string) {
   return t;
 }
 const fmtOffset = (m: number) => `UTC${m < 0 ? '−' : '+'}${String(Math.floor(Math.abs(m) / 60)).padStart(2, '0')}:${String(Math.abs(m) % 60).padStart(2, '0')}`;
-const city = (z: string) => z.split('/').pop()!.replace(/_/g, ' ');
+/** The city in a zone's name, in English. */
+const english = (z: string) => z.split('/').pop()!.replace(/_/g, ' ');
+/** The city in the page's language. The browser names countries and zones, but not cities. */
+const city = (z: string) => (z in cities ? tCity(z as keyof typeof cities) : english(z));
+/** A zone in a list to choose from: its name, and the city where that is another word. */
+const zoneName = (z: string) => (city(z) === english(z) ? z : `${z} · ${city(z)}`);
+/** Without accents or capitals, to compare what someone typed. */
+const bare = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+const findZone = (typed: string) => { const q = bare(typed); return [(z: string) => z, zoneName, city, english].reduce<string | undefined>((found, name) => found ?? ZONES.find((z) => bare(name(z)) === q), undefined); };
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function TimeZoneConverter() {
@@ -36,38 +49,38 @@ export default function TimeZoneConverter() {
   const [add, setAdd] = useState('');
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* blocked */ } }, [list]);
 
-  const t = useMemo(() => (date && time ? wallToInstant(date, time, from) : NaN), [date, time, from]);
-  const srcDay = isNaN(t) ? null : parts(t, from);
-  const fmtT = (zone: string) => dateIn(t, { timeZone: zone, hour: '2-digit', minute: '2-digit' });
-  const fmtD = (zone: string) => dateIn(t, { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric' });
-  const dayShift = (zone: string) => { if (!srcDay) return 0; const p = parts(t, zone); return Math.round((Date.UTC(p.y, p.mo - 1, p.d) - Date.UTC(srcDay.y, srcDay.mo - 1, srcDay.d)) / 86400000); };
+  const instant = useMemo(() => (date && time ? wallToInstant(date, time, from) : NaN), [date, time, from]);
+  const srcDay = isNaN(instant) ? null : parts(instant, from);
+  const fmtT = (zone: string) => dateIn(instant, { timeZone: zone, hour: '2-digit', minute: '2-digit' });
+  const fmtD = (zone: string) => dateIn(instant, { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric' });
+  const dayShift = (zone: string) => { if (!srcDay) return 0; const p = parts(instant, zone); return Math.round((Date.UTC(p.y, p.mo - 1, p.d) - Date.UTC(srcDay.y, srcDay.mo - 1, srcDay.d)) / 86400000); };
 
   // Meeting planner: 24 hourly columns starting at midnight in the source zone.
   const dayStart = date ? wallToInstant(date, '00:00', from) : NaN;
   const hours = Array.from({ length: 24 }, (_, i) => dayStart + i * 3600000);
-  const selCol = Math.floor((t - dayStart) / 3600000);
+  const selCol = Math.floor((instant - dayStart) / 3600000);
 
   return (
     <Stack>
       <Row>
-        <Fixed width={170}><label htmlFor="tz-d">Date</label><input id="tz-d" type="date" value={date} onChange={(e) => setDate(e.target.value)} /></Fixed>
-        <Fixed width={130}><label htmlFor="tz-t">Time</label><input id="tz-t" type="time" value={time} onChange={(e) => setTime(e.target.value)} /></Fixed>
-        <div><label htmlFor="tz-f">in time zone</label><select id="tz-f" value={from} onChange={(e) => setFrom(e.target.value)}>{ZONES.map((z) => <option key={z}>{z}</option>)}</select></div>
-        <Button onClick={() => { const n = new Date(); setDate(`${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`); setTime(`${pad(n.getHours())}:${pad(n.getMinutes())}`); setFrom(LOCAL); }}>Now</Button>
+        <Fixed width={170}><label htmlFor="tz-d">{t('date')}</label><input id="tz-d" type="date" value={date} onChange={(e) => setDate(e.target.value)} /></Fixed>
+        <Fixed width={130}><label htmlFor="tz-t">{t('time')}</label><input id="tz-t" type="time" value={time} onChange={(e) => setTime(e.target.value)} /></Fixed>
+        <div><label htmlFor="tz-f">{t('inZone')}</label><select id="tz-f" value={from} onChange={(e) => setFrom(e.target.value)}>{ZONES.map((z) => <option key={z} value={z}>{zoneName(z)}</option>)}</select></div>
+        <Button onClick={() => { const n = new Date(); setDate(`${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`); setTime(`${pad(n.getHours())}:${pad(n.getMinutes())}`); setFrom(LOCAL); }}>{t('now')}</Button>
       </Row>
-      {!isNaN(t) && (
+      {!isNaN(instant) && (
         <Panel result>
           <div className="u-ox-auto"><table className="list"><tbody>
             {list.map((z) => {
               const shift = dayShift(z);
               return (
                 <tr key={z} style={z === from ? { background: 'var(--cat-soft)' } : undefined}>
-                  <td><b>{city(z)}</b><div className="muted small">{z} · {fmtOffset(offsetMin(t, z))}</div></td>
+                  <td><b>{city(z)}</b><div className="muted small">{z} · {fmtOffset(offsetMin(instant, z))}</div></td>
                   <td className="mono u-fs-1_25rem-fw-700-ws-nowrap">{fmtT(z)}</td>
-                  <td className="small u-ws-nowrap">{fmtD(z)}{shift ? <span className="muted"> ({shift > 0 ? '+' : ''}{shift} {Math.abs(shift) === 1 ? 'day' : 'days'})</span> : null}</td>
+                  <td className="small u-ws-nowrap">{fmtD(z)}{shift ? <span className="muted"> {t('dayShift', { n: Math.abs(shift), shift: number(shift, { signDisplay: 'always' }) })}</span> : null}</td>
                   <td className="u-w-70-ta-right">
-                    <Button variant="ghost" onClick={() => setFrom(z)} title="Use as source" aria-label={`Use ${city(z)} as the source`}>⇡</Button>
-                    <Button variant="ghost" onClick={() => setList(list.filter((x) => x !== z))} aria-label={`Remove ${city(z)}`}>✕</Button>
+                    <Button variant="ghost" onClick={() => setFrom(z)} title={t('useAsSource')} aria-label={t('useCity', { city: city(z) })}>⇡</Button>
+                    <Button variant="ghost" onClick={() => setList(list.filter((x) => x !== z))} aria-label={t('removeCity', { city: city(z) })}>✕</Button>
                   </td>
                 </tr>
               );
@@ -75,16 +88,16 @@ export default function TimeZoneConverter() {
           </tbody></table></div>
           <Row spaced>
             <div className="u-maxw-320">
-              <input type="text" list="tz-all" value={add} onChange={(e) => setAdd(e.target.value)} placeholder="Add a city or zone (e.g. Berlin)" aria-label="Add a time zone"
-                onKeyDown={(e) => { if (e.key === 'Enter') { const z = ZONES.find((x) => x.toLowerCase() === add.toLowerCase()) ?? ZONES.find((x) => city(x).toLowerCase() === add.toLowerCase()); if (z && !list.includes(z)) setList([...list, z]); setAdd(''); } }} />
-              <datalist id="tz-all">{ZONES.map((z) => <option key={z} value={z} />)}</datalist>
+              <input type="text" list="tz-all" value={add} onChange={(e) => setAdd(e.target.value)} placeholder={t('addHint')} aria-label={t('add')}
+                onKeyDown={(e) => { if (e.key === 'Enter') { const z = findZone(add); if (z && !list.includes(z)) setList([...list, z]); setAdd(''); } }} />
+              <datalist id="tz-all">{ZONES.map((z) => <option key={z} value={z} label={zoneName(z) === z ? undefined : zoneName(z)} />)}</datalist>
             </div>
           </Row>
         </Panel>
       )}
       {!isNaN(dayStart) && (
-        <Panel className="u-maxw-100pc-ox-auto" tabIndex={0} role="region" aria-label="Meeting planner">
-          <label>Meeting planner · green = 9:00–17:00 local, amber = early/late</label>
+        <Panel className="u-maxw-100pc-ox-auto" tabIndex={0} role="region" aria-label={t('planner')}>
+          <label>{t('legend')}</label>
           <table className="u-border-collapse-separate-border-spacing-2-fs-12">
             <tbody>
               {list.map((z) => (
@@ -100,7 +113,7 @@ export default function TimeZoneConverter() {
               ))}
             </tbody>
           </table>
-          <p className="muted small u-m-0_4rem-0-0">Click an hour to select it. Your list of cities is remembered on this device.</p>
+          <p className="muted small u-m-0_4rem-0-0">{t('note')}</p>
         </Panel>
       )}
     </Stack>

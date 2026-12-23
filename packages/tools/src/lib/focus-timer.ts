@@ -10,7 +10,6 @@ export const PRESETS: { label: string; s: Pick<Settings, 'work' | 'short' | 'lon
   { label: '25 / 5', s: { work: 25, short: 5, long: 15, every: 4 } },
   { label: '50 / 10', s: { work: 50, short: 10, long: 30, every: 3 } },
 ];
-export const PHASE_NAME: Record<Phase, string> = { work: 'Focus', short: 'Short break', long: 'Long break' };
 
 export const lengthOf = (p: Phase, s: Settings) => (p === 'work' ? s.work : p === 'short' ? s.short : s.long) * 60_000;
 

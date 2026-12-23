@@ -1667,6 +1667,204 @@ test('box-shadow-generator', async ({ page }) => {
   await clean(page, ...code);
 });
 
+test('unit-converter', async ({ page }) => {
+  await openInTestLanguage(page, 'unit-converter');
+  const categories = page.locator('.chips .chip');
+  await expect(categories).toHaveCount(10);
+  for (let i = 0; i < 10; i++) { await categories.nth(i).click(); await clean(page); }
+  await expect(page.locator('.tool-root')).toContainText('10 [Kílóçálóríé'); // a unit inside a sentence
+  await page.locator('input').fill('zz');
+  await expect(page.locator('.result-card')).toContainText('—');
+  await clean(page, 'zz');
+});
+
+test('unit-converter: the same numbers in every language, only written another way', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const { parseNumber } = await import('../src/i18n');
+  const { configureTools } = await import('../src/config');
+  const all: number[][] = [];
+  for (const language of ['en', 'es', 'pt-BR', 'fr', 'de']) {
+    await page.goto(`/tools/unit-converter/?lang=${language}`, { waitUntil: 'networkidle' });
+    const read = async () => {
+      configureTools({ language });
+      try { return (await page.locator('td.mono').allTextContents()).map(parseNumber); } finally { configureTools({ language: 'en' }); }
+    };
+    const numbers: number[] = [];
+    for (let i = 0; i < 10; i++) {
+      await page.locator('.chips .chip').nth(i).click();
+      for (const typed of ['12345,67', '0.5']) { await page.locator('input').fill(typed); numbers.push(...await read()); }
+    }
+    expect(numbers.every(Number.isFinite)).toBe(true);
+    all.push(numbers);
+    // The decimal sign of the page, and no thousands separators.
+    await page.locator('.chips .chip').first().click();
+    await page.locator('input').fill('12345,5');
+    await page.locator('.result-card').getByRole('button').last().click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(language === 'en' ? '7671.138054' : '7671,138054');
+  }
+  for (const numbers of all.slice(1)) expect(numbers).toEqual(all[0]);
+});
+
+test('focus-timer', async ({ page, context }) => {
+  // Kept notifications: the test browser shows none.
+  await page.addInitScript(() => {
+    const kept: string[] = [];
+    class Fake { static permission = 'default'; static requestPermission = async () => (Fake.permission = (window as unknown as { answer?: string }).answer ?? 'denied'); constructor(title: string, o: { body: string }) { kept.push(title, o.body); } }
+    Object.assign(window, { Notification: Fake, kept });
+  });
+  await page.clock.install({ time: new Date('2026-12-06T09:00:00') });
+  await openInTestLanguage(page, 'focus-timer');
+  await clean(page);
+  const notify = page.locator('.ft-opts input').nth(2);
+  await notify.click(); // the person says no
+  await expect(page.locator('.tool-root')).toContainText('Ñótífíçátíóñs áré blóçkéd');
+  await clean(page);
+  await page.evaluate(() => { (window as unknown as { answer: string }).answer = 'granted'; });
+  await notify.click();
+  await expect(notify).toBeChecked();
+  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 2000));
+  await button(page, /Stárt/).click();
+  await page.clock.runFor(60_000);
+  await expect(page).toHaveTitle(/^\[24:00 · \[Fóçús/);
+  await clean(page);
+  await button(page, /Páúsé/).click();
+  await expect(page).toHaveTitle(/\(páúséd\)/);
+  await clean(page);
+  await button(page, /Résúmé/).click();
+  await page.clock.runFor(24 * 60_000);
+  await expect(page.getByTestId('ft-announce')).toHaveText(/Tímé fór á shórt bréák.*Préss Stárt/);
+  await expect(page.getByTestId('ft-round')).toHaveText(/1 séssíóñ dóñé/);
+  expect(await page.evaluate(() => (window as unknown as { kept: string[] }).kept)).toEqual([expect.stringMatching(/Shórt bréák/), expect.stringMatching(/Tímé fór á shórt bréák.*Préss Stárt/)]);
+  await clean(page);
+  for (let i = 0; i < 6; i++) await button(page, /Skíp/).click();
+  await expect(page.getByTestId('ft-phase')).toHaveText(/Lóñg bréák/);
+  await clean(page);
+  // A browser without notifications.
+  await context.addInitScript(() => { Reflect.deleteProperty(window, 'Notification'); });
+  await page.clock.resume();
+  await openInTestLanguage(page, 'focus-timer');
+  await notify.click(); // off: it was remembered
+  await notify.click();
+  await expect(page.locator('.tool-root')).toContainText('dóésñ’t súppórt ñótífíçátíóñs');
+  await clean(page);
+});
+
+test('date-calculator', async ({ page }) => {
+  await openInTestLanguage(page, 'date-calculator');
+  const date = /[A-Z][a-z]+day, [A-Z][a-z]+ \d+, \d+/; // from the browser, which writes English here
+  await page.locator('#dc-a').fill('2024-01-31');
+  for (const [to, text] of [['2024-01-31', /0 dáýs.*sámé dáý/], ['2024-02-01', /1 dáý .*ápárt/], ['2025-03-02', /1 ýéár.*1 móñth.*2 dáýs/], ['2023-12-31', /31 dáýs.*béfóré/]] as const) {
+    await page.locator('#dc-b').fill(to);
+    await expect(page.locator('.result-card')).toHaveText(text);
+    await clean(page, date);
+  }
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, date);
+  await page.locator('#dc-base').fill('2026-12-04'); // a Friday
+  await page.locator('#dc-days').fill('1');
+  for (const [sign, text] of [[0, /2026-12-07 · 3 çáléñdár dáýs áftér.*wéékéñds/], [1, /2026-12-03 · 1 çáléñdár dáý béfóré.*wéékéñds/]] as const) {
+    await page.locator('.segmented').nth(1).getByRole('radio').nth(sign).click();
+    await clean(page, date);
+    await page.locator('.check input').check();
+    await expect(page.locator('.result-card')).toHaveText(text);
+    await clean(page, date);
+    await page.locator('.check input').uncheck();
+  }
+});
+
+test('time-zone-converter', async ({ page }) => {
+  await openInTestLanguage(page, 'time-zone-converter');
+  // Names of zones, dates from the browser (English here), and offsets.
+  const own = [/\d\d:\d\d [AP]M/, /\b(Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific)\/[\w/-]+/, /[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+/, /UTC[+−]\d\d:\d\d/, 'UTC'];
+  await expect(page.locator('#tz-f')).toContainText('Europe/London · [Lóñdóñ');
+  await page.locator('#tz-f').selectOption('America/New_York');
+  await page.locator('#tz-d').fill('2026-03-09');
+  await page.locator('#tz-t').fill('23:30');
+  await expect(page.locator('.result-card')).toContainText('(+1 dáý)');
+  await clean(page, ...own);
+  const rows = page.locator('.result-card tr');
+  await page.locator('.result-card input').fill('[lóndon ~~~]'); // found without its accents
+  const before = await rows.count();
+  await page.keyboard.press('Enter');
+  await expect(rows).toHaveCount(before); // London is there already
+  await page.locator('.result-card input').fill('berlin');
+  await page.keyboard.press('Enter');
+  await expect(rows).toHaveCount(before + 1);
+  await clean(page, ...own);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('pa:tz-list')!))).toContain('Europe/Berlin'); // saved by its zone
+});
+
+test('time-zone-converter: a city is found by its name in the page\'s language', async ({ page }) => {
+  for (const [language, typed, zone, shown] of [['es', 'nueva york', 'America/New_York', 'Nueva York'], ['fr', 'Pékin', '', ''], ['de', 'Warschau', 'Europe/Warsaw', 'Warschau'], ['pt-BR', 'xangai', 'Asia/Shanghai', 'Xangai'], ['de', 'Lisbon', 'Europe/Lisbon', 'Lissabon']]) {
+    await page.goto('/tools/slug-generator/');
+    await page.evaluate(() => localStorage.setItem('pa:tz-list', '["Asia/Tokyo"]'));
+    await page.goto(`/tools/time-zone-converter/?lang=${language}`, { waitUntil: 'networkidle' });
+    await page.locator('.result-card input').fill(typed);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.result-card tr')).toHaveCount(zone ? 2 : 1);
+    if (zone) await expect(page.locator('.result-card tr').last()).toContainText(`${shown}${zone} · UTC`);
+  }
+});
+
+test('time-zone-converter: the English cities are the ones in the zones', async () => {
+  const cities = (await import('../src/i18n/en/cities')).default;
+  for (const [zone, city] of Object.entries(cities)) {
+    expect(city).toBe(zone.split('/').pop()!.replace(/_/g, ' '));
+    expect(() => new Intl.DateTimeFormat('en', { timeZone: zone }), zone).not.toThrow();
+  }
+});
+
+test('invoice-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'invoice-generator');
+  const own = [/[A-Z]{3}$/, /INV-\d+/, 'A4', /[$€]/, 'zz'];
+  await expect(page.locator('.inv-preview img')).toBeVisible();
+  await expect(page.locator('#inv-taxl')).toHaveValue(/Táx/);
+  await clean(page, ...own);
+  await page.locator('#inv-tax').fill('8,87');
+  await page.locator('#inv-disc').fill('5');
+  await page.locator('#inv-to-name').fill('zz');
+  await page.locator('.inv-item input').nth(2).fill('100');
+  await button(page, /Ádd ítém/).click();
+  await expect(page.locator('.inv-totals')).toContainText('8.87%');
+  await expect(page.locator('.inv-preview img')).toBeVisible();
+  await clean(page, ...own);
+  expect(await saved(page, /Dówñlóád PDF/)).toMatch(/íñvóíçé.*zz.*\.pdf$/);
+  await expect(page.getByRole('status')).toContainText('Sávéd ýóúr détáíls');
+  await clean(page, ...own);
+  const logo = page.locator('.inv-logo-btn input');
+  await logo.setInputFiles(broken);
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...own);
+  await logo.setInputFiles(file('blocks.png'));
+  await expect(page.locator('.inv-logo')).toBeVisible();
+  await clean(page, ...own);
+  await page.locator('#inv-notes').fill('zz\n'.repeat(60));
+  await expect(page.locator('.tool-root')).toContainText(/Págé 1 óf \d/);
+  await clean(page, ...own);
+  await button(page, /Ñéw íñvóíçé/).click();
+  await expect(page.locator('#inv-to-name')).toHaveValue('');
+});
+
+test('barcode-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'barcode-generator');
+  const names = [/Code \d+/, /(EAN|UPC|ITF)-\w+/, 'Codabar', 'MSI', /\b[A-Z\d-]{7,}\b/, 'SVG', 'zz', 'CAFÉ'];
+  for (const [f, sample] of [['CODE128', 'PRATHAMESH-0042'], ['EAN13', '5901234123457'], ['EAN8', '96385074'], ['UPC', '036000291452'], ['CODE39', 'ABC-1234'], ['ITF14', '15400141288763'], ['codabar', 'A40156B'], ['MSI', '1234567']]) {
+    await page.locator('#bc-f').selectOption(f);
+    await expect(page.locator('#bc-v')).toHaveValue(sample); // what goes in the barcode is never translated
+    await clean(page, ...names);
+  }
+  await page.locator('#bc-v').fill('zz');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...names);
+  await page.locator('#bc-f').selectOption('CODE128');
+  await page.locator('#bc-v').fill('CAFÉ');
+  await expect(page.locator('.error')).toContainText('áççéñtéd');
+  await clean(page, ...names);
+  await page.locator('#bc-v').fill('zz-42');
+  expect(await saved(page, 'SVG')).toMatch(/bárçódé-code128-zz-42.*\.svg$/);
+  expect(await saved(page, 'PNG')).toMatch(/bárçódé-code128-zz-42.*\.png$/);
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;
