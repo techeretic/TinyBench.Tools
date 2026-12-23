@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-36 tools are translated.
+43 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -22,7 +22,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| image | translated and checked by AI |
+| image | translated |
 | json-error | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
@@ -50,6 +50,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| object-eraser | translated |
+| portrait-blur | translated |
+| background-remover | translated |
+| blur-faces | translated |
+| image-to-text | translated |
+| image-upscaler | translated |
+| photo-noise-remover | translated |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated |
 | photo-editor | translated |
@@ -70,7 +77,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Português (Brasil) (`pt-BR`)
 
-36 tools are translated.
+43 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -88,7 +95,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| image | translated and checked by AI |
+| image | translated |
 | json-error | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
@@ -116,6 +123,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| object-eraser | translated |
+| portrait-blur | translated |
+| background-remover | translated |
+| blur-faces | translated |
+| image-to-text | translated |
+| image-upscaler | translated |
+| photo-noise-remover | translated |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated |
 | photo-editor | translated and checked by AI |
@@ -136,7 +150,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Français (`fr`)
 
-36 tools are translated.
+43 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -154,13 +168,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| image | translated and checked by AI |
+| image | translated |
 | json-error | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
-| ui | translated and checked by AI |
+| ui | translated |
 | watermark | translated and checked by AI |
 | categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
@@ -182,6 +196,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| object-eraser | translated |
+| portrait-blur | translated |
+| background-remover | translated |
+| blur-faces | translated |
+| image-to-text | translated |
+| image-upscaler | translated |
+| photo-noise-remover | translated |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
 | photo-editor | translated and checked by AI |
@@ -202,7 +223,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Deutsch (`de`)
 
-36 tools are translated.
+43 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -220,7 +241,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| image | translated and checked by AI |
+| image | translated |
 | json-error | translated and checked by AI |
 | metadata | translated |
 | model-names | translated and checked by AI |
@@ -248,6 +269,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| object-eraser | translated |
+| portrait-blur | translated |
+| background-remover | translated |
+| blur-faces | translated |
+| image-to-text | translated |
+| image-upscaler | translated |
+| photo-noise-remover | translated |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
 | photo-editor | translated |

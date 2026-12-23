@@ -997,7 +997,7 @@ test('screenshot-beautifier', async ({ page }) => {
   await button(page, /Çópý ímágé/).click();
   await expect(page.locator('.error')).toContainText('çópýíñg');
   await clean(page, ...ok);
-  expect(await saved(page, /Dówñlóád PNG/)).toMatch(/sçrééñshót.*stýléd@2x.*pñg/);
+  expect(await saved(page, /Dówñlóád PÑG/)).toMatch(/sçrééñshót.*stýléd@2x.*pñg/);
   await expect(page.getByTestId('sb-status')).toContainText('Sávéd');
   await clean(page, ...ok);
   await page.getByRole('radio', { name: '3×' }).click();
