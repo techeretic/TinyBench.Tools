@@ -15,6 +15,7 @@
   "size": "taille",
   "format": "format",
   "transcribe": "Transcrire",
-  "gif": "Vous en voulez un court GIF ? Téléchargez l’enregistrement, puis ouvrez-le dans <link>Convertir une vidéo en GIF</link>.",
+  "keep": "L’enregistrement est perdu quand vous fermez cet onglet. Téléchargez-le d’abord si vous voulez le garder.",
+  "gif": "Vous voulez en faire un court GIF ? Téléchargez l’enregistrement, puis ouvrez-le dans <link>Convertir une vidéo en GIF</link>.",
   "file": "enregistrement-ecran"
 }

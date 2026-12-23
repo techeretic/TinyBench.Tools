@@ -91,6 +91,7 @@ test('screen recorder: record with mic, stop from the browser bar, download', as
   await expect(page.getByRole('status')).toContainText('Recording stopped');
   const video = page.getByLabel('Your recording');
   await expect(video).toBeVisible();
+  await expect(page.getByText('The recording is lost when you close this tab.')).toBeVisible();
   const { path, name } = await download(page, () => page.getByRole('button', { name: /Download \.(webm|mp4)/ }).click());
   expect(name).toMatch(/^screen-recording-.*\.(webm|mp4)$/);
   expect(readFileSync(path).length).toBeGreaterThan(1000);

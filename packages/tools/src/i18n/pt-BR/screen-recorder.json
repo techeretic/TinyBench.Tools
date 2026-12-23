@@ -15,6 +15,7 @@
   "size": "tamanho",
   "format": "formato",
   "transcribe": "Transcrever",
+  "keep": "A gravação se perde quando você fecha esta aba. Baixe-a antes se quiser guardá-la.",
   "gif": "Quer um GIF curto da gravação? Baixe-a e abra em <link>Converter vídeo em GIF</link>.",
   "file": "gravacao-de-tela"
 }

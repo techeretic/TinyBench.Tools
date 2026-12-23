@@ -133,6 +133,7 @@ export default function ScreenRecorder() {
               <Button variant="primary" icon="download" onClick={() => downloadBlob(result.blob, `${t('file')}-${stamp()}.${result.ext}`)}>{tu('downloadAs', { format: `.${result.ext}` })}</Button>
               <Button icon="ai" onClick={() => openInTool('transcribe-audio', toolsConfig().href({ tool: 'transcribe-audio' }), [new File([result.blob], `${t('file')}-${stamp()}.${result.ext}`, { type: result.blob.type })])}>{t('transcribe')}</Button>
             </Row>
+            <Note>{t('keep')}</Note>
             <Note>{t.rich('gif', { link: (c) => <a href={toolsConfig().href({ tool: 'video-to-gif' })}>{c}</a> })}</Note>
           </Stack>
         </Panel>

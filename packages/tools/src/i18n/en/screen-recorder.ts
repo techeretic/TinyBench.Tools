@@ -19,6 +19,8 @@ export default {
   format: 'format',
   /** Opens the recording in Transcribe Audio & Video. */
   transcribe: 'Transcribe',
+  /** Under the result. */
+  keep: 'The recording is lost when you close this tab. Download it first if you want to keep it.',
   gif: 'Want a short GIF of it? Download the recording, then open it in <link>Video to GIF</link>.',
   /** The name of the file, before the date and time. */
   file: 'screen-recording',

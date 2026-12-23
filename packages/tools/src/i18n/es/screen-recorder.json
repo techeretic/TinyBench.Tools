@@ -15,6 +15,7 @@
   "size": "tamaño",
   "format": "formato",
   "transcribe": "Transcribir",
+  "keep": "La grabación se pierde al cerrar esta pestaña. Descárgala antes si quieres conservarla.",
   "gif": "¿Quieres un GIF corto de la grabación? Descárgala y ábrela en <link>Convertir video a GIF</link>.",
   "file": "grabacion-de-pantalla"
 }

@@ -15,6 +15,7 @@
   "size": "Größe",
   "format": "Format",
   "transcribe": "Transkribieren",
+  "keep": "Die Aufnahme geht verloren, wenn du diesen Tab schließt. Lade sie vorher herunter, wenn du sie behalten möchtest.",
   "gif": "Möchtest du ein kurzes GIF davon? Lade die Aufnahme herunter und öffne sie in <link>Video in GIF umwandeln</link>.",
   "file": "bildschirmaufnahme"
 }
