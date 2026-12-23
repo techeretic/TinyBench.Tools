@@ -43,7 +43,7 @@ export default function SshKeyGenerator() {
             <label>{t('type')}</label>
             <Segmented value={type} options={edOk === false ? TYPES.filter((x) => x.value !== 'ed25519') : TYPES} onChange={(v) => { setType(v); setKey(null); }} />
           </div>
-          <div className="u-flex-1">
+          <div className="sk-wide">
             <Field label={t('comment')} htmlFor="sk-comment">
               <input id="sk-comment" type="text" value={comment} onChange={(e) => setComment(e.target.value)} placeholder={t('commentHint')} autoComplete="off" spellCheck={false} />
             </Field>
@@ -79,7 +79,7 @@ export default function SshKeyGenerator() {
 
           <Panel>
             <Row align="start">
-              <div className="u-flex-1">
+              <div className="sk-wide">
                 <label>{t('fingerprint')}</label>
                 <p data-testid="sk-fp" className="mono sk-fp">{key.fingerprint}</p>
                 <p className="note">{t.rich('fingerprintAbout', CODE, { keygen: 'ssh-keygen -l' })}</p>

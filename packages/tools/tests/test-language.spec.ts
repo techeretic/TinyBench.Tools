@@ -2031,7 +2031,7 @@ test('totp-generator', async ({ page }) => {
   await expect(codes.nth(1)).toHaveText(/^\d{8}$/);
   await button(page, /Ñéw séçrét/).click();
   await page.locator('#tp-s').fill('189');
-  await expect(page.locator('.error')).toBeVisible();
+  await expect(page.getByText('Á séçrét úsés óñlý')).toBeVisible();
   await clean(page, ...own);
 });
 
