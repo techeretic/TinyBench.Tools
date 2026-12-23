@@ -1,6 +1,11 @@
-/** Errors that start in a worker (see ../errors). */
+/** Errors that start in a worker, or when one can't start (see ../errors). */
 export default {
   avifFailed: 'The AVIF encoder failed.',
+  avifNotStarted: 'The AVIF encoder could not start.',
+  heicNotStarted: 'The HEIC decoder could not start.',
+  rawNotStarted: 'The RAW decoder could not start.',
+  rawFailed: 'This RAW file could not be decoded.',
+  notHeicOrRaw: 'This isn’t a HEIC or camera RAW file. Use Image Converter for JPEG, PNG and WebP.',
   heicEmpty: 'No picture was found in this file.',
   heicFailed: 'This HEIC file could not be decoded.',
   downloadFailed: 'The download failed (HTTP {status}). Check your connection and try again.',
