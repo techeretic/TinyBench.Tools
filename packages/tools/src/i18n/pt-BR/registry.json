@@ -1417,6 +1417,52 @@
           "a": "Um modelo aberto que preenche áreas de uma imagem (Apache-2.0), com pesos de 8 bits e cerca de 88 MB, que roda no processador."
         }
       ]
+    },
+    "portrait-blur": {
+      "name": "Desfocar o fundo da foto",
+      "summary": "Desfoque o fundo de qualquer foto como uma lente de retrato, com IA que calcula a profundidade no seu dispositivo.",
+      "description": "Dê a qualquer foto a aparência de uma lente de retrato: um modelo de profundidade com IA calcula a que distância está cada parte da foto, e o fundo recebe um desfoque suave que aumenta com a distância, enquanto o que você toca continua nítido. Ele roda no seu navegador, então sua foto nunca é enviada. Ajuste a intensidade do desfoque e o quanto a transição é gradual, confira o mapa de profundidade, deixe as bordas da pessoa ou do objeto mais nítidas se quiser e baixe um JPEG ou PNG em resolução completa.",
+      "keywords": [
+        "desfocar fundo da foto",
+        "desfocar fundo",
+        "fundo desfocado",
+        "modo retrato",
+        "efeito bokeh",
+        "embaçar fundo da foto",
+        "profundidade de campo",
+        "foto com fundo desfocado",
+        "desfoque de fundo",
+        "mapa de profundidade",
+        "desfocar imagem",
+        "desfocar fundo com ia"
+      ],
+      "howTo": [
+        "Baixe uma única vez o modelo de profundidade; depois ele é usado sem conexão.",
+        "Solte uma foto: o foco vai para o que está mais perto. Toque em qualquer outro ponto para focar ali.",
+        "Ajuste a intensidade do desfoque e a transição, confira o mapa de profundidade se quiser e baixe a foto em JPEG ou PNG."
+      ],
+      "faq": [
+        {
+          "q": "Minha foto é enviada?",
+          "a": "Não. O modelo de profundidade roda no seu navegador, então a foto nunca sai do seu dispositivo. Só o modelo é baixado, uma única vez."
+        },
+        {
+          "q": "Como ele sabe o que desfocar?",
+          "a": "Um modelo de profundidade calcula o quanto cada parte da foto está perto. O que está na distância em foco continua nítido; o que está mais longe fica cada vez mais desfocado, e o que está mais perto, só um pouco, de um jeito muito parecido com o de uma lente de verdade."
+        },
+        {
+          "q": "Para que servem os controles?",
+          "a": "“Intensidade do desfoque” define o quanto o fundo mais distante fica desfocado. “Transição” define o quanto o desfoque aumenta aos poucos a partir do foco: um valor baixo cria um corte brusco, e um alto, uma passagem suave. “Bordas mais nítidas na pessoa ou objeto” usa também um modelo pequeno que reconhece o assunto da foto, para que cabelos e contornos continuem nítidos."
+        },
+        {
+          "q": "A foto perde resolução?",
+          "a": "Não. Ela é salva em tamanho completo, até 16 megapixels, o máximo que os celulares conseguem mostrar; fotos maiores são reduzidas a esse tamanho."
+        },
+        {
+          "q": "Qual modelo ele usa?",
+          "a": "Um modelo de profundidade aberto (Apache-2.0), com pesos de 8 bits e cerca de 26 MB, que roda no processador."
+        }
+      ]
     }
   }
 }

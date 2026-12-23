@@ -1420,6 +1420,52 @@
           "a": "Un modelo abierto para rellenar zonas de una imagen (Apache-2.0), con pesos de 8 bits y unos 88 MB, que funciona en el procesador."
         }
       ]
+    },
+    "portrait-blur": {
+      "name": "Desenfocar el fondo de una foto",
+      "summary": "Desenfoca el fondo de cualquier foto como con un objetivo de retrato, con IA que calcula la profundidad en tu dispositivo.",
+      "description": "Dale a cualquier foto el aspecto de un objetivo de retrato: un modelo de profundidad con IA calcula a qué distancia está cada parte de la foto, y el fondo recibe un desenfoque suave que aumenta con la distancia, mientras que lo que tocas queda nítido. Funciona en tu navegador, así que tu foto nunca se sube. Ajusta la intensidad del desenfoque y lo gradual que es la transición, revisa el mapa de profundidad, haz más nítidos los bordes del sujeto si quieres y descarga un JPEG o PNG a resolución completa.",
+      "keywords": [
+        "desenfocar fondo de foto",
+        "difuminar fondo",
+        "fondo borroso",
+        "poner fondo borroso a una foto",
+        "modo retrato",
+        "efecto bokeh",
+        "profundidad de campo",
+        "desenfoque de fondo",
+        "foto con fondo desenfocado",
+        "mapa de profundidad",
+        "desenfocar imagen",
+        "desenfocar fondo con ia"
+      ],
+      "howTo": [
+        "Descarga una sola vez el modelo de profundidad; después se usa sin conexión.",
+        "Suelta una foto: se enfoca el sujeto más cercano. Toca cualquier otro punto para enfocar ahí.",
+        "Ajusta la intensidad del desenfoque y la transición, revisa el mapa de profundidad si quieres y descarga la foto como JPEG o PNG."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi foto?",
+          "a": "No. El modelo de profundidad funciona en tu navegador, así que la foto nunca sale de tu dispositivo. Solo se descarga el modelo, una sola vez."
+        },
+        {
+          "q": "¿Cómo sabe qué debe desenfocar?",
+          "a": "Un modelo de profundidad calcula lo cerca que está cada parte de la foto. Lo que está a la distancia que enfocas queda nítido; lo que está más lejos se desenfoca cada vez más, y lo que está más cerca, solo un poco, de forma muy parecida a un objetivo real."
+        },
+        {
+          "q": "¿Para qué sirven los controles?",
+          "a": "«Intensidad del desenfoque» define lo borroso que queda el fondo más lejano. «Transición» define lo gradual que es el desenfoque al alejarse del punto enfocado: un valor bajo produce un corte brusco y uno alto, un cambio suave. «Bordes del sujeto más nítidos» añade un modelo pequeño que reconoce al sujeto para que el pelo y los contornos queden nítidos."
+        },
+        {
+          "q": "¿Pierde resolución la foto?",
+          "a": "No. Se guarda a tamaño completo, hasta 16 megapíxeles, el máximo que pueden mostrar los teléfonos; las fotos más grandes se reducen a ese tamaño."
+        },
+        {
+          "q": "¿Qué modelo usa?",
+          "a": "Un modelo de profundidad abierto (Apache-2.0), con pesos de 8 bits y unos 26 MB, que funciona en el procesador."
+        }
+      ]
     }
   }
 }

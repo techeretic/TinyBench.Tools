@@ -1461,6 +1461,52 @@
           "a": "Ein offenes Modell zum Auffüllen von Bildbereichen (Apache-2.0) mit 8-Bit-Gewichten, etwa 88 MB groß, das auf dem Prozessor läuft."
         }
       ]
+    },
+    "portrait-blur": {
+      "name": "Hintergrund unscharf machen",
+      "summary": "Mach den Hintergrund jedes Fotos unscharf wie mit einem Porträtobjektiv, mit KI-Tiefenschätzung auf deinem Gerät.",
+      "description": "Gib jedem Foto den Look eines Porträtobjektivs: Ein KI-Tiefenmodell ermittelt, wie weit jeder Teil des Fotos entfernt ist. Der Hintergrund bekommt eine weiche Unschärfe, die mit der Entfernung zunimmt, und was du antippst, bleibt scharf. Es läuft in deinem Browser, deshalb wird dein Foto nie hochgeladen. Stelle die Stärke der Unschärfe und den Übergang ein, sieh dir die Tiefenkarte an, schärfe auf Wunsch die Kanten am Motiv und lade das Foto in voller Auflösung als JPEG oder PNG herunter.",
+      "keywords": [
+        "hintergrund unscharf machen",
+        "hintergrund verschwimmen lassen",
+        "bild hintergrund unscharf",
+        "porträtmodus",
+        "bokeh effekt",
+        "tiefenschärfe",
+        "schärfentiefe",
+        "foto hintergrund weichzeichnen",
+        "hintergrund weichzeichnen",
+        "tiefenkarte",
+        "unschärfe effekt",
+        "porträt unschärfe"
+      ],
+      "howTo": [
+        "Lade einmalig das Tiefenmodell herunter. Danach wird es offline genutzt.",
+        "Lege ein Foto ab: Auf das nächstgelegene Motiv wird scharf gestellt. Tippe auf eine andere Stelle, um dort scharf zu stellen.",
+        "Stelle die Stärke der Unschärfe und den Übergang ein, sieh dir bei Bedarf die Tiefenkarte an und lade das Foto als JPEG oder PNG herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Foto hochgeladen?",
+          "a": "Nein. Das Tiefenmodell läuft in deinem Browser, deshalb verlässt das Foto nie dein Gerät. Nur das Modell wird heruntergeladen, einmalig."
+        },
+        {
+          "q": "Woher weiß das Tool, was unscharf werden soll?",
+          "a": "Ein Tiefenmodell schätzt, wie nah jeder Teil des Fotos ist. Was in der Entfernung liegt, auf die du scharf stellst, bleibt scharf. Was weiter weg ist, wird zunehmend unscharf, und was näher ist, nur leicht, ganz ähnlich wie bei einem echten Objektiv."
+        },
+        {
+          "q": "Was bewirken die Regler?",
+          "a": "„Stärke der Unschärfe“ legt fest, wie weich der am weitesten entfernte Hintergrund wird. „Übergang“ legt fest, wie allmählich die Unschärfe vom Fokus aus zunimmt: Ein niedriger Wert ergibt eine harte Grenze, ein hoher einen sanften Verlauf. „Schärfere Kanten am Motiv“ nutzt zusätzlich ein kleines Modell, das das Motiv erkennt, damit Haare und Umrisse scharf bleiben."
+        },
+        {
+          "q": "Verliert das Foto an Auflösung?",
+          "a": "Nein. Es wird in voller Größe gespeichert, bis 16 Megapixel. Mehr können Handys nicht darstellen, deshalb werden größere Fotos auf diese Größe verkleinert."
+        },
+        {
+          "q": "Welches Modell wird verwendet?",
+          "a": "Ein offenes Tiefenmodell (Apache-2.0) mit 8-Bit-Gewichten, etwa 26 MB groß, das auf dem Prozessor läuft."
+        }
+      ]
     }
   }
 }

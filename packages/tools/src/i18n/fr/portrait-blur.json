@@ -1,0 +1,22 @@
+{
+  "subject": "Contours du sujet plus nets (ajoute le petit modèle de « Supprimer l’arrière-plan d’une image »)",
+  "strength": "Intensité du flou",
+  "falloff": "Transition",
+  "showPhoto": "Voir la photo",
+  "showDepth": "Voir la carte de profondeur",
+  "autoFocus": "Mise au point automatique",
+  "needsModel": "Téléchargez d’abord le modèle de profondeur ci-dessus.",
+  "scaled": "Cette photo est trop grande pour être retouchée sur un téléphone ; elle est donc enregistrée en {w} × {h} px.",
+  "estimating": "Estimation de la profondeur…",
+  "finding": "Recherche du sujet…",
+  "ready": "Profondeur estimée en {seconds} s, sur cet appareil. Touchez la photo pour choisir ce qui reste net.",
+  "depthFailed": "Impossible d’estimer la profondeur : {message}",
+  "rendering": "Rendu en taille réelle…",
+  "saved": "Photo enregistrée en {w} × {h} px, calculée en {seconds} s.",
+  "saveFailed": "Impossible d’enregistrer la photo : {message}",
+  "depthPicture": "Carte de profondeur : plus c’est proche, plus c’est clair",
+  "blurredPicture": "La photo avec l’arrière-plan flou ; choisissez un point pour y faire la mise au point",
+  "photo": "La photo",
+  "about": "Modèle de profondeur : un modèle ouvert (Apache-2.0) avec des poids de 8 bits, exécuté sur cet appareil. Votre photo ne le quitte jamais.",
+  "portraitFile": "{name}-portrait.{ext}"
+}

@@ -1506,6 +1506,52 @@
           "a": "Un modèle ouvert de remplissage d’images (Apache-2.0) avec des poids de 8 bits, d’environ 88 Mo, exécuté sur le processeur."
         }
       ]
+    },
+    "portrait-blur": {
+      "name": "Flouter l’arrière-plan d’une photo",
+      "summary": "Floutez l’arrière-plan de n’importe quelle photo comme avec un objectif à portrait, grâce à une IA qui estime la profondeur sur votre appareil.",
+      "description": "Donnez à n’importe quelle photo le rendu d’un objectif à portrait : un modèle de profondeur par IA estime la distance de chaque partie de la photo, et l’arrière-plan reçoit un flou doux qui augmente avec la distance, tandis que ce que vous touchez reste net. Il fonctionne dans votre navigateur : votre photo n’est jamais envoyée. Réglez l’intensité du flou et sa transition plus ou moins progressive, consultez la carte de profondeur, affinez si vous le souhaitez les contours du sujet, puis téléchargez un JPEG ou un PNG en pleine résolution.",
+      "keywords": [
+        "flouter arrière-plan photo",
+        "flouter le fond d’une photo",
+        "mettre un fond flou",
+        "arrière-plan flou",
+        "mode portrait",
+        "effet bokeh",
+        "profondeur de champ",
+        "flou d’arrière-plan",
+        "flou artistique photo",
+        "photo fond flou",
+        "carte de profondeur",
+        "flouter le fond ia"
+      ],
+      "howTo": [
+        "Téléchargez une seule fois le modèle de profondeur ; il s’utilise ensuite hors connexion.",
+        "Déposez une photo : la mise au point se fait sur le sujet le plus proche. Touchez un autre endroit pour y faire la mise au point.",
+        "Réglez l’intensité du flou et la transition, consultez la carte de profondeur si vous le souhaitez, puis téléchargez la photo en JPEG ou PNG."
+      ],
+      "faq": [
+        {
+          "q": "Ma photo est-elle envoyée quelque part ?",
+          "a": "Non. Le modèle de profondeur fonctionne dans votre navigateur : la photo ne quitte jamais votre appareil. Seul le modèle est téléchargé, une seule fois."
+        },
+        {
+          "q": "Comment l’outil sait-il quoi flouter ?",
+          "a": "Un modèle de profondeur estime à quel point chaque partie de la photo est proche. Ce qui se trouve à la distance de mise au point reste net ; ce qui est plus loin devient de plus en plus flou, et ce qui est plus près l’est légèrement, à peu près comme avec un vrai objectif."
+        },
+        {
+          "q": "À quoi servent les réglages ?",
+          "a": "« Intensité du flou » détermine à quel point l’arrière-plan le plus lointain est flou. « Transition » détermine si le flou augmente plus ou moins progressivement en s’éloignant de la mise au point : une valeur basse donne une coupure nette, une valeur haute un passage en douceur. « Contours du sujet plus nets » ajoute un petit modèle qui repère le sujet, pour que les cheveux et les contours restent nets."
+        },
+        {
+          "q": "La photo perd-elle en résolution ?",
+          "a": "Non. Elle est enregistrée en taille réelle, jusqu’à 16 mégapixels, le maximum que les téléphones peuvent afficher ; les photos plus grandes sont réduites à cette taille."
+        },
+        {
+          "q": "Quel modèle est utilisé ?",
+          "a": "Un modèle de profondeur ouvert (Apache-2.0) avec des poids de 8 bits, d’environ 26 Mo, exécuté sur le processeur."
+        }
+      ]
     }
   }
 }

@@ -868,6 +868,28 @@
     "noWebgl": "checked:a96a47df",
     "shaderError": "checked:82aa3740"
   },
+  "portrait-blur": {
+    "subject": "draft:c0911c19",
+    "strength": "draft:6ff67263",
+    "falloff": "draft:ad8b74c7",
+    "showPhoto": "draft:6b2cf24a",
+    "showDepth": "draft:2858f1f8",
+    "autoFocus": "draft:c1da405a",
+    "needsModel": "draft:3dd0774a",
+    "scaled": "draft:1164c8a0",
+    "estimating": "draft:249e0ea4",
+    "finding": "draft:b15b7a7a",
+    "ready": "draft:488695fa",
+    "depthFailed": "draft:7958d727",
+    "rendering": "draft:31ed7f90",
+    "saved": "draft:1bd15f57",
+    "saveFailed": "draft:786b7a9a",
+    "depthPicture": "draft:0cb69a59",
+    "blurredPicture": "draft:0d7df0ea",
+    "photo": "draft:00ecbc1a",
+    "about": "draft:09cd7af7",
+    "portraitFile": "draft:c8647b86"
+  },
   "protect-pdf": {
     "loading": "checked:e7be2faa",
     "already": "checked:dd7690c0",
@@ -1211,7 +1233,13 @@
     "tools.object-eraser.description": "draft:b3f93a6d",
     "tools.object-eraser.keywords": "draft:e92c6d98",
     "tools.object-eraser.howTo": "draft:b3e35645",
-    "tools.object-eraser.faq": "draft:912f357e"
+    "tools.object-eraser.faq": "draft:912f357e",
+    "tools.portrait-blur.name": "draft:5753413e",
+    "tools.portrait-blur.summary": "draft:479cac31",
+    "tools.portrait-blur.description": "draft:7c022739",
+    "tools.portrait-blur.keywords": "draft:e5bfb05b",
+    "tools.portrait-blur.howTo": "draft:25aa7383",
+    "tools.portrait-blur.faq": "draft:61541a3b"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

@@ -1,0 +1,22 @@
+{
+  "subject": "Schärfere Kanten am Motiv (mit dem kleinen Modell aus „Hintergrund entfernen“)",
+  "strength": "Stärke der Unschärfe",
+  "falloff": "Übergang",
+  "showPhoto": "Foto zeigen",
+  "showDepth": "Tiefenkarte zeigen",
+  "autoFocus": "Automatischer Fokus",
+  "needsModel": "Lade zuerst oben das Tiefenmodell herunter.",
+  "scaled": "Dieses Foto ist zu groß, um es auf Handys zu bearbeiten. Deshalb wird es mit {w} × {h} px gespeichert.",
+  "estimating": "Tiefe wird geschätzt …",
+  "finding": "Motiv wird gesucht …",
+  "ready": "Tiefe in {seconds} s geschätzt, auf diesem Gerät. Tippe auf das Foto, um zu wählen, was scharf bleibt.",
+  "depthFailed": "Die Tiefe konnte nicht geschätzt werden: {message}",
+  "rendering": "Wird in voller Größe berechnet …",
+  "saved": "{w} × {h} px gespeichert, in {seconds} s berechnet.",
+  "saveFailed": "Das Foto konnte nicht gespeichert werden: {message}",
+  "depthPicture": "Tiefenkarte: Näheres ist heller",
+  "blurredPicture": "Das Foto mit unscharfem Hintergrund. Wähle einen Punkt, um dort scharf zu stellen",
+  "photo": "Das Foto",
+  "about": "Tiefenmodell: ein offenes Modell (Apache-2.0) mit 8-Bit-Gewichten, das auf diesem Gerät läuft. Dein Foto verlässt es nie.",
+  "portraitFile": "{name}-portraet.{ext}"
+}
