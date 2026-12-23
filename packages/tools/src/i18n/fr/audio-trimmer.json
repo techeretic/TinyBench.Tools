@@ -1,0 +1,22 @@
+{
+  "drop": "Déposez un fichier audio ici, ou <u>parcourez</u> votre appareil",
+  "loaded": "<b>{name}</b> · {time} · {channels}. Déposez un autre fichier pour le remplacer",
+  "mono": "mono",
+  "stereo": "stéréo",
+  "notAudio": "Choisissez un fichier audio.",
+  "unreadable": "Votre navigateur ne peut pas décoder ce fichier. Essayez un fichier MP3, WAV, OGG, M4A ou WebM.",
+  "decoding": "Décodage…",
+  "waveform": "Forme d’onde. Sélection de {start} à {end}. Faites glisser pour sélectionner, ou utilisez les champs de début et de fin.",
+  "start": "Début",
+  "end": "Fin",
+  "selectAll": "Tout sélectionner",
+  "fadeIn": "Fondu d’entrée",
+  "fadeOut": "Fondu de sortie",
+  "normalize": "Normaliser le volume",
+  "selection": "sélection",
+  "wavSize": "taille du WAV",
+  "play": "Écouter la sélection",
+  "stop": "Arrêter",
+  "note": "Le WAV garde toute la qualité et se lit partout. Pour l’alléger, convertissez-le en MP3 ou en Opus dans votre application audio.",
+  "file": "{name}-extrait.wav"
+}

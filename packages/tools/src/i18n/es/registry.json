@@ -2421,6 +2421,39 @@
           "a": "No. Lee el texto de un PDF, no las imágenes. Si una página no tiene texto, la herramienta indica cuál es. El texto dentro de una imagen, en una página que también tiene texto, no se encuentra, y no hay ningún aviso. Pasa antes el documento escaneado por «Hacer un PDF buscable» o dibuja los recuadros a mano en «Censurar PDF»."
         }
       ]
+    },
+    "audio-trimmer": {
+      "name": "Cortar audio",
+      "summary": "Corta un fragmento de un archivo de audio, con fundidos, y guárdalo como WAV.",
+      "description": "Corta audio en tu navegador: mira la forma de onda, arrastra para seleccionar la parte que quieres, añade un fundido de entrada o de salida, normaliza el volumen, escucha el resultado y descárgalo como archivo WAV. Abre MP3, WAV, OGG, M4A, FLAC y el sonido de los videos. No se sube nada.",
+      "keywords": [
+        "cortar audio",
+        "cortar mp3",
+        "recortar audio",
+        "cortar canciones",
+        "editor de audio",
+        "cortador de audio",
+        "crear tono de llamada",
+        "cortar música",
+        "cortar audio online",
+        "recortar mp3"
+      ],
+      "howTo": [
+        "Suelta un archivo de audio (o un video, para usar su sonido).",
+        "Arrastra sobre la forma de onda o escribe el inicio y el fin. Si quieres, añade fundidos o normaliza el volumen.",
+        "Reproduce la selección para comprobarla y descarga el WAV."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Por qué WAV y no MP3?",
+          "a": "Los navegadores pueden decodificar MP3, pero no codificarlo sin un complemento grande. El WAV conserva toda la calidad y se abre en cualquier parte. Si necesitas que ocupe menos, conviértelo a MP3 u Opus en cualquier aplicación de audio."
+        },
+        {
+          "q": "¿Qué hace «Normalizar el volumen»?",
+          "a": "Sube (o baja) todo el fragmento para que su momento más fuerte quede justo por debajo del máximo, sin saturar."
+        }
+      ]
     }
   }
 }

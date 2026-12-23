@@ -2415,6 +2415,39 @@
           "a": "Não. Ela lê o texto de um PDF, não as imagens. Se uma página não tem texto, a ferramenta diz qual é. Texto dentro de uma imagem, em uma página que também tem texto, não é encontrado, e não há nenhum aviso. Antes, passe o documento digitalizado por “Tornar PDF pesquisável” ou desenhe as tarjas à mão em “Tarjar PDF”."
         }
       ]
+    },
+    "audio-trimmer": {
+      "name": "Cortar áudio",
+      "summary": "Corte um trecho de um arquivo de áudio, com fade, e salve como WAV.",
+      "description": "Corte áudio no seu navegador: veja a forma de onda, arraste para selecionar a parte que você quer, adicione fade-in ou fade-out, normalize o volume, ouça e baixe como arquivo WAV. Abre MP3, WAV, OGG, M4A, FLAC e o som de vídeos. Nada é enviado.",
+      "keywords": [
+        "cortar áudio",
+        "cortar mp3",
+        "cortar música",
+        "cortador de áudio",
+        "cortar áudio online",
+        "aparar áudio",
+        "editor de áudio",
+        "criar toque de celular",
+        "cortador de mp3",
+        "fade in fade out"
+      ],
+      "howTo": [
+        "Solte um arquivo de áudio (ou um vídeo, para usar o som dele).",
+        "Arraste sobre a forma de onda ou digite o início e o fim. Se quiser, adicione fade ou normalize o volume.",
+        "Reproduza a seleção para conferir e baixe o WAV."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Por que WAV e não MP3?",
+          "a": "Os navegadores conseguem decodificar MP3, mas não codificar sem um complemento grande. O WAV mantém a qualidade total e abre em qualquer lugar. Se precisar de um arquivo menor, converta para MP3 ou Opus em qualquer aplicativo de áudio."
+        },
+        {
+          "q": "O que faz “Normalizar o volume”?",
+          "a": "Aumenta (ou diminui) o trecho inteiro para que o momento mais alto fique logo abaixo do máximo, sem distorcer."
+        }
+      ]
     }
   }
 }

@@ -76,6 +76,28 @@
     "needed": "checked:7c98af3a",
     "starting": "checked:6ff96f92"
   },
+  "audio-trimmer": {
+    "drop": "draft:5834af71",
+    "loaded": "draft:b98fcc21",
+    "mono": "draft:a7014c70",
+    "stereo": "draft:996b1c23",
+    "notAudio": "draft:6ec209dd",
+    "unreadable": "draft:411a0c20",
+    "decoding": "draft:647643ca",
+    "waveform": "draft:99450a65",
+    "start": "draft:0a26a1e6",
+    "end": "draft:135874d1",
+    "selectAll": "draft:e909b897",
+    "fadeIn": "draft:baf93eb4",
+    "fadeOut": "draft:ccff6d79",
+    "normalize": "draft:a6db2568",
+    "selection": "draft:5d7642cc",
+    "wavSize": "draft:22192519",
+    "play": "draft:f4676a6a",
+    "stop": "draft:4a784e3e",
+    "note": "draft:47bee1c8",
+    "file": "draft:290142ea"
+  },
   "background-remover": {
     "quick": "checked:5ff42cbe",
     "fine": "checked:186204e1",
@@ -2298,7 +2320,13 @@
     "tools.find-personal-info.description": "draft:dfa56ff1",
     "tools.find-personal-info.keywords": "checked:0a4ec024",
     "tools.find-personal-info.howTo": "checked:1804ac19",
-    "tools.find-personal-info.faq": "draft:ab932e84"
+    "tools.find-personal-info.faq": "draft:ab932e84",
+    "tools.audio-trimmer.name": "draft:7970dad9",
+    "tools.audio-trimmer.summary": "draft:d1a80b8b",
+    "tools.audio-trimmer.description": "draft:40d5b53e",
+    "tools.audio-trimmer.keywords": "draft:9ba36e22",
+    "tools.audio-trimmer.howTo": "draft:21d91eda",
+    "tools.audio-trimmer.faq": "draft:784e2541"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

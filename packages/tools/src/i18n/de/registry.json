@@ -2472,6 +2472,40 @@
           "a": "Nein. Es liest den Text in einem PDF, keine Bilder. Enthält eine Seite keinen Text, sagt das Tool, welche es ist. Text in einem Bild auf einer Seite, die auch Text enthält, wird nicht gefunden, und es gibt keinen Hinweis darauf. Bearbeite einen Scan zuerst mit „PDF durchsuchbar machen“ oder zeichne die Balken in „PDF schwärzen“ von Hand."
         }
       ]
+    },
+    "audio-trimmer": {
+      "name": "Audio schneiden",
+      "summary": "Schneide einen Ausschnitt aus einer Audiodatei, blende ihn ein und aus und speichere ihn als WAV.",
+      "description": "Schneide Audio in deinem Browser: Sieh dir die Wellenform an, wähle durch Ziehen den gewünschten Teil, blende ein oder aus, normalisiere die Lautstärke, hör ihn dir an und lade ihn als WAV-Datei herunter. Öffnet MP3, WAV, OGG, M4A, FLAC und den Ton von Videos. Nichts wird hochgeladen.",
+      "keywords": [
+        "audio schneiden",
+        "mp3 schneiden",
+        "musik schneiden",
+        "audio kürzen",
+        "mp3 cutter",
+        "lied schneiden",
+        "audio editor",
+        "klingelton erstellen",
+        "audio schneiden online",
+        "wav schneiden",
+        "tonspur schneiden"
+      ],
+      "howTo": [
+        "Lege eine Audiodatei ab (oder ein Video, um seinen Ton zu verwenden).",
+        "Ziehe über die Wellenform oder gib Anfang und Ende ein. Blende bei Bedarf ein oder aus oder normalisiere die Lautstärke.",
+        "Spiele die Auswahl zur Kontrolle ab und lade das WAV herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Warum WAV und nicht MP3?",
+          "a": "Browser können MP3 decodieren, aber nicht ohne eine große Erweiterung codieren. WAV behält die volle Qualität und lässt sich überall öffnen. Wenn es kleiner sein soll, wandle es in einem beliebigen Audioprogramm in MP3 oder Opus um."
+        },
+        {
+          "q": "Was macht „Lautstärke normalisieren“?",
+          "a": "Der ganze Ausschnitt wird lauter (oder leiser), sodass seine lauteste Stelle knapp unter dem Maximum liegt, ohne zu übersteuern."
+        }
+      ]
     }
   }
 }

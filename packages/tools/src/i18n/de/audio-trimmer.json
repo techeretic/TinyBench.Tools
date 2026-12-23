@@ -1,0 +1,22 @@
+{
+  "drop": "Audiodatei hier ablegen oder <u>auswählen</u>",
+  "loaded": "<b>{name}</b> · {time} · {channels}. Zum Ersetzen eine andere Datei ablegen",
+  "mono": "Mono",
+  "stereo": "Stereo",
+  "notAudio": "Wähle eine Audiodatei aus.",
+  "unreadable": "Dein Browser kann diese Datei nicht decodieren. Versuche es mit MP3, WAV, OGG, M4A oder WebM.",
+  "decoding": "Wird decodiert …",
+  "waveform": "Wellenform. Ausgewählt: {start} bis {end}. Zum Auswählen ziehen oder die Felder für Anfang und Ende verwenden.",
+  "start": "Anfang",
+  "end": "Ende",
+  "selectAll": "Alles auswählen",
+  "fadeIn": "Einblenden",
+  "fadeOut": "Ausblenden",
+  "normalize": "Lautstärke normalisieren",
+  "selection": "Auswahl",
+  "wavSize": "WAV-Größe",
+  "play": "Auswahl abspielen",
+  "stop": "Stoppen",
+  "note": "WAV behält die volle Qualität und läuft überall. Kleiner wird die Datei, wenn du sie in deinem Audioprogramm in MP3 oder Opus umwandelst.",
+  "file": "{name}-geschnitten.wav"
+}

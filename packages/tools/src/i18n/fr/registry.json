@@ -2515,6 +2515,39 @@
           "a": "Non. Il lit le texte d’un PDF, pas les images. Si une page ne contient pas de texte, l’outil indique laquelle. Le texte d’une image, sur une page qui contient aussi du texte, n’est pas trouvé, et aucun avertissement ne s’affiche. Passez d’abord le document scanné dans « Rendre un PDF recherchable (OCR) », ou dessinez les rectangles à la main dans « Caviarder un PDF »."
         }
       ]
+    },
+    "audio-trimmer": {
+      "name": "Couper un fichier audio",
+      "summary": "Découpez un extrait d’un fichier audio, avec des fondus, et enregistrez-le en WAV.",
+      "description": "Coupez un fichier audio dans votre navigateur : affichez la forme d’onde, faites glisser pour sélectionner la partie voulue, ajoutez un fondu d’entrée ou de sortie, normalisez le volume, écoutez, puis téléchargez le résultat en WAV. Ouvre les fichiers MP3, WAV, OGG, M4A, FLAC et le son des vidéos. Rien n’est envoyé.",
+      "keywords": [
+        "couper un fichier audio",
+        "couper mp3",
+        "couper audio",
+        "découper audio",
+        "couper une musique",
+        "découper mp3",
+        "éditeur audio",
+        "créer une sonnerie",
+        "couper audio en ligne",
+        "raccourcir un audio"
+      ],
+      "howTo": [
+        "Déposez un fichier audio (ou une vidéo, pour utiliser son son).",
+        "Faites glisser sur la forme d’onde, ou saisissez le début et la fin, puis ajoutez des fondus ou normalisez le volume si vous le souhaitez.",
+        "Écoutez la sélection pour la vérifier, puis téléchargez le WAV."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Pourquoi WAV et pas MP3 ?",
+          "a": "Les navigateurs savent décoder le MP3, mais pas l’encoder sans un gros module supplémentaire. Le WAV garde toute la qualité et s’ouvre partout ; convertissez-le en MP3 ou en Opus dans n’importe quelle application audio s’il doit être plus léger."
+        },
+        {
+          "q": "Que fait « Normaliser le volume » ?",
+          "a": "Cette option augmente (ou baisse) le volume de tout l’extrait pour que son moment le plus fort arrive juste sous le maximum, sans saturer."
+        }
+      ]
     }
   }
 }
