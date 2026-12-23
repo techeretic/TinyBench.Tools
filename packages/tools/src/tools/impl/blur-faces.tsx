@@ -50,6 +50,8 @@ export default function BlurFaces() {
   const [busy, setBusy] = useState('');
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState('');
+  /** Asked before saving photos that nobody and nothing has looked at. */
+  const [asking, setAsking] = useState(false);
   const [draft, setDraft] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const preview = useRef<HTMLCanvasElement>(null);
   const sessions = useRef<Record<string, ModelSession>>({});
@@ -145,11 +147,14 @@ export default function BlurFaces() {
     return { blob, name: t('blurredFile', { name: it.file.name.replace(/\.[^.]+$/, ''), ext: EXT[type] }) };
   };
   const save = async () => { if (!current) return; const o = await exportItem(current); downloadBlob(o.blob, o.name); };
-  const saveAll = async () => {
+  // Detection failed, or was never run and nothing is covered by hand: a face in it may be bare.
+  const unchecked = items.filter((it) => it.error || (!it.scanned && !it.marks.some((m) => m.on)));
+  const saveAll = async (list: Item[]) => {
+    setAsking(false);
     setBusy(tu('saving'));
     try {
       const files = [];
-      for (const it of items) { const o = await exportItem(it); files.push({ name: o.name, data: new Uint8Array(await o.blob.arrayBuffer()) }); }
+      for (const it of list) { const o = await exportItem(it); files.push({ name: o.name, data: new Uint8Array(await o.blob.arrayBuffer()) }); }
       downloadBlob(await zipFiles(files), t('zipFile'));
     } catch (e) { setError((e as Error).message); }
     setBusy('');
@@ -243,9 +248,19 @@ export default function BlurFaces() {
           <Note>{t('metadata')}{big && ` ${t('scaled')}`}</Note>
           <Row>
             <Button variant="primary" icon="download" disabled={!!busy} onClick={save}>{tu('downloadAs', { format: EXT[outType(current.file)].toUpperCase() })}</Button>
-            {items.length > 1 && <Button icon="download" disabled={!!busy} onClick={saveAll}>{tu('downloadZip')}</Button>}
+            {items.length > 1 && <Button icon="download" disabled={!!busy} onClick={() => (unchecked.length ? setAsking(true) : void saveAll(items))}>{tu('downloadZip')}</Button>}
             <Button variant="ghost" disabled={!!busy} onClick={() => { items.forEach((it) => { URL.revokeObjectURL(it.thumb); it.bitmap.close(); }); setItems([]); setSel(0); }}>{tu('clear')}</Button>
           </Row>
+          {asking && unchecked.length > 0 && !busy && (
+            <Stack data-testid="fb-unchecked">
+              <ErrorText>{t('unchecked', { n: unchecked.length, names: unchecked.map((it) => it.file.name).join(', ') })}</ErrorText>
+              <Note>{t('uncheckedHelp')}</Note>
+              <Row>
+                {unchecked.length < items.length && <Button icon="download" onClick={() => saveAll(items.filter((it) => !unchecked.includes(it)))}>{t('saveChecked')}</Button>}
+                <Button variant="ghost" onClick={() => saveAll(items)}>{t('saveAnyway')}</Button>
+              </Row>
+            </Stack>
+          )}
         </Panel>
       )}
     </Stack>

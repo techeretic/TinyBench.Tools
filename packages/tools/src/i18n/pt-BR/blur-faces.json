@@ -53,6 +53,13 @@
   "strength": "Intensidade",
   "metadata": "As fotos são salvas sem a localização e sem os dados da câmera.",
   "scaled": "Fotos muito grandes são salvas com cerca de 16 MP, o máximo que os navegadores de celular conseguem processar de forma confiável.",
+  "unchecked": {
+    "one": "Esta foto não foi verificada, então pode haver rostos descobertos nela: {names}",
+    "other": "Estas fotos não foram verificadas, então pode haver rostos descobertos nelas: {names}"
+  },
+  "uncheckedHelp": "Clique em “Procurar rostos” para verificá-las, cubra os rostos à mão ou escolha o que salvar.",
+  "saveChecked": "Salvar só as fotos verificadas",
+  "saveAnyway": "Salvar todas mesmo assim",
   "blurredFile": "{name}-coberta.{ext}",
   "zipFile": "fotos-cobertas.zip"
 }

@@ -56,7 +56,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | portrait-blur | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
-| markdown-editor | translated and checked by AI |
+| markdown-editor | translated |
 | background-remover | translated and checked by AI |
 | blur-faces | translated |
 | image-to-text | translated and checked by AI |
@@ -136,7 +136,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | portrait-blur | translated |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
-| markdown-editor | translated and checked by AI |
+| markdown-editor | translated |
 | background-remover | translated |
 | blur-faces | translated |
 | image-to-text | translated and checked by AI |
@@ -216,9 +216,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | portrait-blur | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
-| markdown-editor | translated and checked by AI |
+| markdown-editor | translated |
 | background-remover | translated and checked by AI |
-| blur-faces | translated and checked by AI |
+| blur-faces | translated |
 | image-to-text | translated and checked by AI |
 | image-upscaler | translated and checked by AI |
 | photo-noise-remover | translated |
@@ -298,7 +298,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | find-replace | translated and checked by AI |
 | markdown-editor | translated |
 | background-remover | translated and checked by AI |
-| blur-faces | translated and checked by AI |
+| blur-faces | translated |
 | image-to-text | translated |
 | image-upscaler | translated and checked by AI |
 | photo-noise-remover | translated |

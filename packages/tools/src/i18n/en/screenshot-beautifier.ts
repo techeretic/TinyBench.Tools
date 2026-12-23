@@ -23,18 +23,23 @@ export default {
   box: 'Box',
   arrow: 'Arrow',
   text: 'Text',
+  /** The tool that covers an area with a filled box, so nothing under it can be read. Not the outline (box). */
+  cover: 'Solid box',
   blur: 'Blur',
   pixelate: 'Pixelate',
   textToPlace: 'Text to place',
   /** The first text to place. People change it, and it is drawn on their picture. */
   lookHere: 'Look here',
   placeText: 'Click the screenshot to place the text.',
-  hide: 'Drag over anything private. The pixels are changed, so it can’t be undone in the saved image.',
+  coverHint: 'Drag over anything private. Nothing of what is under the box is in the saved image.',
+  /** Names the cover tool above. */
+  hide: 'Drag over the area. The pixels are changed, so it can’t be undone in the saved image. For passwords, account numbers and the like, use Solid box.',
   dragToDraw: 'Drag on the screenshot to draw.',
   // What was drawn, in order, to remove again
   boxMark: 'Box {i}',
   arrowMark: 'Arrow {i}',
   textMark: 'Text {i}: “{text}”',
+  coverMark: 'Solid box {i}',
   blurMark: 'Blurred area {i}',
   pixelateMark: 'Pixelated area {i}',
   // Background

@@ -11,6 +11,8 @@
   "confirmClear": "¿Vaciar el editor? Se borrará tu borrador guardado.",
   "placeholder": "Escribe Markdown aquí…",
   "empty": "Todavía no hay nada que mostrar.",
+  "blocked": "Las imágenes de otros sitios no se cargan, porque eso les indica a esos sitios que estás viendo este texto. Se muestran como enlaces.",
+  "loadImages": "Cargar imágenes",
   "task": "Tarea",
   "untitled": "documento"
 }

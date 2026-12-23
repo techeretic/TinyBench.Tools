@@ -1340,7 +1340,7 @@
     "screenshot-beautifier": {
       "name": "Embellecer capturas de pantalla",
       "summary": "Pega una captura de pantalla, añade fondo, margen, sombra y marco de ventana, y cópiala o descárgala.",
-      "description": "Deja tus capturas de pantalla listas para compartir. Pega una con ⌘V o Ctrl+V y se coloca sobre un degradado, con margen, esquinas redondeadas y una sombra suave; copia el resultado directamente al portapapeles. Cambia el fondo por un color o por tu propia imagen, añade un marco de ventana claro u oscuro, elige un tamaño para redes sociales o diapositivas, desenfoca o pixela lo que sea privado, dibuja flechas, recuadros y texto, y añade una marca de agua. Guarda un PNG nítido a 1×, 2× o 3×. Todo ocurre en tu navegador.",
+      "description": "Deja tus capturas de pantalla listas para compartir. Pega una con ⌘V o Ctrl+V y se coloca sobre un degradado, con margen, esquinas redondeadas y una sombra suave; copia el resultado directamente al portapapeles. Cambia el fondo por un color o por tu propia imagen, añade un marco de ventana claro u oscuro, elige un tamaño para redes sociales o diapositivas, tapa, desenfoca o pixela lo que sea privado, dibuja flechas, recuadros y texto, y añade una marca de agua. Guarda un PNG nítido a 1×, 2× o 3×. Todo ocurre en tu navegador.",
       "keywords": [
         "embellecer capturas de pantalla",
         "mejorar captura de pantalla",
@@ -1357,7 +1357,7 @@
       ],
       "howTo": [
         "Pega una captura de pantalla (⌘V o Ctrl+V) o suelta una imagen. El estilo se aplica al instante.",
-        "Ajusta el fondo, el margen, las esquinas, la sombra, el marco y el tamaño; arrastra sobre la captura para desenfocar, pixelar, enmarcar, señalar o poner texto.",
+        "Ajusta el fondo, el margen, las esquinas, la sombra, el marco y el tamaño; arrastra sobre la captura para tapar, desenfocar, pixelar, enmarcar, señalar o poner texto.",
         "Copia la imagen para pegarla donde quieras o descarga el PNG."
       ],
       "faq": [
@@ -1371,7 +1371,7 @@
         },
         {
           "q": "¿Es seguro el texto desenfocado?",
-          "a": "Desenfocar y pixelar cambian los píxeles de la imagen guardada, y los píxeles originales no se conservan en ella. Para algo muy delicado, usa «Pixelar» sobre una zona amplia."
+          "a": "Desenfocar y pixelar cambian los píxeles de la imagen guardada, y los píxeles originales no se conservan en ella. Aun así, quedan rastros de las formas, y a veces se puede deducir de ellos un texto corto, como un número. Para cualquier dato delicado, usa «Recuadro opaco»: nada de lo que había debajo queda en la imagen guardada."
         },
         {
           "q": "¿Qué tamaños puedo hacer?",
@@ -1797,6 +1797,10 @@
         {
           "q": "¿Se guarda mi borrador?",
           "a": "Sí, en el almacenamiento local de este navegador, así que sigue aquí cuando vuelves. Nunca sale de tu dispositivo."
+        },
+        {
+          "q": "¿La vista previa carga imágenes de otros sitios?",
+          "a": "Por sí sola, no. Cargar una imagen le indica al sitio donde está que alguien está viendo el texto, así que la vista previa muestra un enlace en su lugar. Pulsa «Cargar imágenes» si quieres verlas."
         }
       ]
     },

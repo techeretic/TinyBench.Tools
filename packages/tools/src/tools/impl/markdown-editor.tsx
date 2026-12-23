@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import { CopyButton, downloadBlob, Segmented, tu } from '../../components/ui';
-import { Button, Row, Stack } from '../../components/ds';
+import { Button, Fixed, Note, Row, Stack } from '../../components/ds';
+import { blockRemote } from '../../lib/remote-content';
 import { toolsConfig } from '../../config';
 import { messages } from '../../i18n';
 import en from '../../i18n/en/markdown-editor';
@@ -32,6 +33,9 @@ export default function MarkdownEditor() {
 
   // Code blocks scroll sideways, so they take keyboard focus (tabindex) to be scrollable without a mouse.
   const html = useMemo(() => DOMPurify.sanitize(marked.parse(md, { gfm: true, breaks: false, async: false }) as string).replace(/<pre>/g, '<pre tabindex="0">').replace(/<input ([^>]*type="checkbox")/g, `<input aria-label="${t('task')}" $1`), [md]);
+  // The preview contacts no other site until asked to. What is copied or downloaded keeps its images.
+  const [allowed, setAllowed] = useState<ReadonlySet<string>>(new Set());
+  const preview = useMemo(() => blockRemote(html, allowed), [html, allowed]);
   const words = md.trim() ? md.trim().split(/\s+/).length : 0;
   const title = (/^#\s+(.+)$/m.exec(md)?.[1] ?? t('untitled')).trim();
   const fileBase = title.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || t('untitled');
@@ -50,6 +54,12 @@ export default function MarkdownEditor() {
           <Button variant="ghost" onClick={() => { if (confirm(t('confirmClear'))) setMd(''); }}>{tu('clear')}</Button>
         </span>
       </Row>
+      {view !== 'write' && preview.blocked.length > 0 && (
+        <Row align="center" data-testid="md-blocked">
+          <Note>{t('blocked')}</Note>
+          <Fixed><Button onClick={() => setAllowed(new Set([...allowed, ...preview.blocked]))}>{t('loadImages')}</Button></Fixed>
+        </Row>
+      )}
       <div className={view === 'split' ? 'grid-2' : ''}>
         {view !== 'preview' && (
           <textarea className="u-minh-480-h-100pc" value={md} onChange={(e) => setMd(e.target.value)} spellCheck={false}
@@ -57,7 +67,7 @@ export default function MarkdownEditor() {
             placeholder={t('placeholder')} />
         )}
         {view !== 'write' && (
-          <div className="panel prose md-preview u-minh-480-of-auto" dangerouslySetInnerHTML={{ __html: html || `<p class="muted">${t('empty')}</p>` }} />
+          <div className="panel prose md-preview u-minh-480-of-auto" dangerouslySetInnerHTML={{ __html: preview.html || `<p class="muted">${t('empty')}</p>` }} />
         )}
       </div>
     </Stack>

@@ -9,6 +9,9 @@ export default {
   confirmClear: 'Clear the editor? This deletes your saved draft.',
   placeholder: 'Write Markdown here…',
   empty: 'Nothing to preview yet.',
+  /** Above the preview, when the text has images from other sites. */
+  blocked: 'Images from other sites aren’t loaded, because that tells those sites you are viewing this text. They are shown as links.',
+  loadImages: 'Load images',
   /** For screen readers: a checkbox in a list of tasks. */
   task: 'Task',
   /** The file's name and title when the text has no heading. */

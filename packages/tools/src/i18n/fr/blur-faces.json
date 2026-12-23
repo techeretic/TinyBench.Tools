@@ -53,6 +53,13 @@
   "strength": "Intensité",
   "metadata": "Les photos sont enregistrées sans leur localisation ni les données de l’appareil photo.",
   "scaled": "Les très grandes photos sont enregistrées à environ 16 Mpx, le maximum que les navigateurs de téléphone peuvent gérer de façon fiable.",
+  "unchecked": {
+    "one": "Cette photo n’a pas été vérifiée, des visages peuvent donc y être visibles : {names}",
+    "other": "Ces photos n’ont pas été vérifiées, des visages peuvent donc y être visibles : {names}"
+  },
+  "uncheckedHelp": "Cliquez sur « Chercher les visages » pour les vérifier, couvrez les visages à la main ou choisissez ce que vous voulez enregistrer.",
+  "saveChecked": "Enregistrer seulement les photos vérifiées",
+  "saveAnyway": "Tout enregistrer quand même",
   "blurredFile": "{name}-couverte.{ext}",
   "zipFile": "photos-couvertes.zip"
 }

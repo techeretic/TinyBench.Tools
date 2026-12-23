@@ -11,6 +11,8 @@
   "confirmClear": "Limpar o editor? Isso exclui seu rascunho salvo.",
   "placeholder": "Escreva Markdown aqui…",
   "empty": "Ainda não há nada para mostrar.",
+  "blocked": "As imagens de outros sites não são carregadas, porque isso informa a esses sites que você está vendo este texto. Elas aparecem como links.",
+  "loadImages": "Carregar imagens",
   "task": "Tarefa",
   "untitled": "documento"
 }

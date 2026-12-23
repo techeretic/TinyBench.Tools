@@ -11,6 +11,8 @@
   "confirmClear": "Editor leeren? Dein gespeicherter Entwurf wird dabei gelöscht.",
   "placeholder": "Hier Markdown schreiben …",
   "empty": "Noch nichts anzuzeigen.",
+  "blocked": "Bilder von anderen Websites werden nicht geladen, weil diese Websites dadurch erfahren, dass du diesen Text ansiehst. Sie werden als Links angezeigt.",
+  "loadImages": "Bilder laden",
   "task": "Aufgabe",
   "untitled": "Dokument"
 }
