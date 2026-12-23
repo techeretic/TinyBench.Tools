@@ -2417,7 +2417,13 @@
     "tools.compress-video.description": "draft:24fb4cd5",
     "tools.compress-video.keywords": "draft:cfdef65e",
     "tools.compress-video.howTo": "draft:b2f15587",
-    "tools.compress-video.faq": "draft:89b2c340"
+    "tools.compress-video.faq": "draft:89b2c340",
+    "tools.trim-video.name": "draft:e554be20",
+    "tools.trim-video.summary": "draft:91f6bfaa",
+    "tools.trim-video.description": "draft:94d2a1ff",
+    "tools.trim-video.keywords": "draft:200ff768",
+    "tools.trim-video.howTo": "draft:2eed3347",
+    "tools.trim-video.faq": "draft:917d3e9b"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
@@ -2763,6 +2769,32 @@
     "sixDigits": "checked:1beea853",
     "seconds": "checked:c15cfcdf",
     "defaults": "checked:257b9cc6"
+  },
+  "trim-video": {
+    "position": "draft:9da0cbfa",
+    "back": "draft:d642c622",
+    "forward": "draft:9e2e46e2",
+    "parts": "draft:441cb042",
+    "part": "draft:43d15ce4",
+    "from": "draft:70214063",
+    "to": "draft:46e6a5e9",
+    "partStart": "draft:935e1aba",
+    "partEnd": "draft:100a38f7",
+    "setTo": "draft:69f2a587",
+    "removePart": "draft:736dfe3b",
+    "add": "draft:9db41ba8",
+    "kept": "draft:5f8af754",
+    "keptParts": "draft:307a6147",
+    "rotate": "draft:306d409f",
+    "noTurn": "draft:49734b7c",
+    "cutting": "draft:0cb86e56",
+    "exact": "draft:d7ff5618",
+    "fast": "draft:7c59c5b6",
+    "exactNote": "draft:32165b91",
+    "fastNote": "draft:30b4c57b",
+    "trim": "draft:018e7656",
+    "join": "draft:eb12a2bd",
+    "suffix": "draft:bdaa1bf1"
   },
   "ui": {
     "copy": "checked:4f60d1e1",

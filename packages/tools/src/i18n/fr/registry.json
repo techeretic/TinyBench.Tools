@@ -2708,6 +2708,43 @@
           "a": "MP4, MOV (y compris les vidéos de téléphone), WebM et MKV, avec une vidéo H.264, H.265, VP8, VP9 ou AV1, dans la mesure où votre navigateur sait les décoder. L’AVI n’est pas encore pris en charge."
         }
       ]
+    },
+    "trim-video": {
+      "name": "Couper une vidéo",
+      "summary": "Coupez le début et la fin d’une vidéo, ou gardez plusieurs parties et assemblez-les, à l’image près.",
+      "description": "Coupez vos vidéos dans votre navigateur. Fixez le début et la fin de chaque partie à l’image exacte, en avançant image par image, gardez une ou plusieurs parties (elles sont assemblées dans l’ordre), retirez le son ou faites pivoter la vidéo. Un mode rapide copie une seule partie sans réencodage, sans perte de qualité. Rien n’est envoyé.",
+      "keywords": [
+        "couper une vidéo",
+        "couper vidéo",
+        "découper une vidéo",
+        "raccourcir une vidéo",
+        "couper vidéo en ligne",
+        "couper mp4",
+        "découper mp4",
+        "supprimer une partie d’une vidéo",
+        "faire pivoter une vidéo",
+        "enlever le son d’une vidéo",
+        "rogner une vidéo"
+      ],
+      "howTo": [
+        "Déposez une vidéo.",
+        "Fixez le début et la fin de chaque partie à garder avec le lecteur, le curseur de position et les boutons d’images. Ajoutez d’autres parties si besoin.",
+        "Choisissez la rotation, le son et le mode de coupe, puis coupez et téléchargez."
+      ],
+      "faq": [
+        {
+          "q": "La coupe est-elle précise à l’image près ?",
+          "a": "Oui. En mode exact, la coupe tombe sur les images que vous avez choisies, et la vidéo gardée est réencodée en haute qualité. Le mode rapide copie la vidéo telle quelle ; le début recule donc jusqu’à l’image clé la plus proche."
+        },
+        {
+          "q": "Ma vidéo est-elle envoyée quelque part ?",
+          "a": "Non. Tout se passe sur votre appareil, et l’outil fonctionne hors connexion une fois la page chargée."
+        },
+        {
+          "q": "Puis-je retirer le milieu ?",
+          "a": "Oui : gardez deux parties, celle d’avant et celle d’après, et elles sont assemblées en une seule vidéo."
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,28 @@
+{
+  "position": "Posição",
+  "back": "◀ Voltar 1 quadro",
+  "forward": "Avançar 1 quadro ▶",
+  "parts": "Partes a manter",
+  "part": "Parte {number}",
+  "from": "De",
+  "to": "até",
+  "partStart": "Início da parte {number} (segundos)",
+  "partEnd": "Fim da parte {number} (segundos)",
+  "setTo": "Usar {time}",
+  "removePart": "Remover a parte {number}",
+  "add": "Adicionar uma parte",
+  "kept": "Mantendo {kept} de {total}",
+  "keptParts": {
+    "other": "Mantendo {kept} de {total}, em {n} partes unidas"
+  },
+  "rotate": "Girar",
+  "noTurn": "Sem girar",
+  "cutting": "Corte",
+  "exact": "Exato (recodifica)",
+  "fast": "Rápido, sem perda de qualidade",
+  "exactNote": "Corta nos quadros exatos que você escolheu. O vídeo mantido é recodificado em alta qualidade.",
+  "fastNote": "Copia o vídeo sem recodificar: é instantâneo e sem perda, mas o início volta para o quadro-chave mais próximo (até alguns segundos antes).",
+  "trim": "Cortar vídeo",
+  "join": "Cortar e juntar",
+  "suffix": "-cortado"
+}

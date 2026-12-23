@@ -2667,6 +2667,43 @@
           "a": "MP4, MOV (auch Videos vom Handy), WebM und MKV, mit Video in H.264, H.265, VP8, VP9 oder AV1, soweit dein Browser sie decodieren kann. AVI wird noch nicht unterstützt."
         }
       ]
+    },
+    "trim-video": {
+      "name": "Video schneiden",
+      "summary": "Schneide Anfang und Ende eines Videos ab oder behalte mehrere Teile und füge sie zusammen, bildgenau.",
+      "description": "Schneide Videos in deinem Browser. Lege Anfang und Ende jedes Teils genau auf das Bild fest, Bild für Bild. Behalte einen oder mehrere Teile (sie werden der Reihe nach zusammengefügt), entferne den Ton oder drehe das Video. Ein schneller Modus kopiert einen einzelnen Teil, ohne ihn neu zu codieren, also ohne Qualitätsverlust. Nichts wird hochgeladen.",
+      "keywords": [
+        "video schneiden",
+        "video kürzen",
+        "video zuschneiden",
+        "video schneiden online",
+        "mp4 schneiden",
+        "video cutter",
+        "teil aus video entfernen",
+        "video teilen",
+        "video drehen",
+        "ton aus video entfernen",
+        "videoschnitt"
+      ],
+      "howTo": [
+        "Lege ein Video ab.",
+        "Lege Anfang und Ende jedes Teils fest, der bleiben soll: mit dem Player, dem Positionsregler und den Tasten für einzelne Bilder. Füge bei Bedarf weitere Teile hinzu.",
+        "Wähle Drehung, Ton und Schnittmodus. Dann schneidest du das Video und lädst es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Ist der Schnitt bildgenau?",
+          "a": "Ja. Im genauen Modus sitzt der Schnitt auf den Bildern, die du gewählt hast, und das Video, das bleibt, wird in hoher Qualität neu codiert. Der schnelle Modus kopiert das Video unverändert, deshalb rückt der Anfang zum nächsten Keyframe zurück."
+        },
+        {
+          "q": "Wird mein Video hochgeladen?",
+          "a": "Nein. Alles passiert auf deinem Gerät, und es funktioniert offline, sobald die Seite geladen ist."
+        },
+        {
+          "q": "Kann ich die Mitte herausschneiden?",
+          "a": "Ja: Behalte zwei Teile, den davor und den danach. Sie werden zu einem Video zusammengefügt."
+        }
+      ]
     }
   }
 }

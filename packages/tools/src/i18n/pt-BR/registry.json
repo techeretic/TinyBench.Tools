@@ -2606,6 +2606,42 @@
           "a": "MP4, MOV (inclusive vídeos do celular), WebM e MKV, com vídeo H.264, H.265, VP8, VP9 ou AV1, desde que o seu navegador consiga decodificar. AVI ainda não é aceito."
         }
       ]
+    },
+    "trim-video": {
+      "name": "Cortar vídeo",
+      "summary": "Corte o começo e o fim de um vídeo, ou mantenha várias partes e junte-as, com precisão de quadro.",
+      "description": "Corte vídeos no seu navegador. Marque onde cada parte começa e termina no quadro exato, avançando um quadro por vez; mantenha uma parte ou várias (elas são unidas em ordem), remova o som ou gire o vídeo. Um modo rápido copia uma única parte sem recodificar, sem perda de qualidade. Nada é enviado.",
+      "keywords": [
+        "cortar vídeo",
+        "cortar vídeo online",
+        "aparar vídeo",
+        "cortador de vídeo",
+        "cortar mp4",
+        "recortar vídeo",
+        "remover parte do vídeo",
+        "dividir vídeo",
+        "girar vídeo",
+        "tirar o som do vídeo"
+      ],
+      "howTo": [
+        "Solte um vídeo.",
+        "Marque o início e o fim de cada parte a manter, usando o player, o controle de posição e os botões de quadro. Adicione mais partes se precisar.",
+        "Escolha o giro, o som e o modo de corte; depois corte e baixe."
+      ],
+      "faq": [
+        {
+          "q": "O corte é preciso até o quadro?",
+          "a": "Sim. No modo exato, o corte cai nos quadros que você escolheu, e o vídeo mantido é recodificado em alta qualidade. O modo rápido copia o vídeo como está, então o início volta para o quadro-chave mais próximo."
+        },
+        {
+          "q": "Meu vídeo é enviado para algum lugar?",
+          "a": "Não. Tudo acontece no seu dispositivo, e funciona sem conexão depois que a página carrega."
+        },
+        {
+          "q": "Posso tirar o meio do vídeo?",
+          "a": "Sim: mantenha duas partes, a de antes e a de depois, e elas são unidas em um só vídeo."
+        }
+      ]
     }
   }
 }

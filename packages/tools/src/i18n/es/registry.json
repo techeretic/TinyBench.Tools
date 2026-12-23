@@ -2613,6 +2613,43 @@
           "a": "MP4, MOV (también los videos del teléfono), WebM y MKV, con video H.264, H.265, VP8, VP9 o AV1, siempre que tu navegador pueda decodificarlos. AVI todavía no se admite."
         }
       ]
+    },
+    "trim-video": {
+      "name": "Cortar video",
+      "summary": "Corta el principio y el final de un video, o conserva varias partes y únelas, con precisión de fotograma.",
+      "description": "Corta videos en tu navegador. Marca dónde empieza y termina cada parte en el fotograma exacto, avanzando de uno en uno; conserva una parte o varias (se unen en orden), quita el sonido o gira el video. Un modo rápido copia una sola parte sin recodificar, sin pérdida de calidad. No se sube nada.",
+      "keywords": [
+        "cortar video",
+        "recortar video",
+        "cortar videos online",
+        "cortador de videos",
+        "cortar mp4",
+        "recortar mp4",
+        "quitar parte de un video",
+        "dividir video",
+        "girar video",
+        "quitar sonido a un video",
+        "cortar vídeo"
+      ],
+      "howTo": [
+        "Suelta un video.",
+        "Marca el inicio y el fin de cada parte que quieras conservar, con el reproductor, el control de posición y los botones de fotogramas. Añade más partes si hace falta.",
+        "Elige el giro, el sonido y el modo de corte; después corta y descarga."
+      ],
+      "faq": [
+        {
+          "q": "¿Es exacto al fotograma?",
+          "a": "Sí. En el modo exacto el corte cae en los fotogramas que elegiste, y el video que se conserva se recodifica en alta calidad. El modo rápido copia el video tal cual, así que el inicio se adelanta al fotograma clave más cercano."
+        },
+        {
+          "q": "¿Se sube mi video?",
+          "a": "No. Todo ocurre en tu dispositivo, y funciona sin conexión cuando la página ya se ha cargado."
+        },
+        {
+          "q": "¿Puedo quitar la parte del medio?",
+          "a": "Sí: conserva dos partes, la de antes y la de después, y se unen en un solo video."
+        }
+      ]
     }
   }
 }

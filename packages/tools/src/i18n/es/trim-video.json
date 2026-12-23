@@ -1,0 +1,28 @@
+{
+  "position": "Posición",
+  "back": "◀ Atrás 1 fotograma",
+  "forward": "Adelante 1 fotograma ▶",
+  "parts": "Partes que se conservan",
+  "part": "Parte {number}",
+  "from": "De",
+  "to": "a",
+  "partStart": "Inicio de la parte {number} (segundos)",
+  "partEnd": "Fin de la parte {number} (segundos)",
+  "setTo": "Poner {time}",
+  "removePart": "Quitar la parte {number}",
+  "add": "Añadir una parte",
+  "kept": "Se conservan {kept} de {total}",
+  "keptParts": {
+    "other": "Se conservan {kept} de {total}, en {n} partes unidas"
+  },
+  "rotate": "Girar",
+  "noTurn": "Sin girar",
+  "cutting": "Corte",
+  "exact": "Exacto (recodifica)",
+  "fast": "Rápido, sin pérdida de calidad",
+  "exactNote": "Corta en los fotogramas exactos que elegiste. El video que se conserva se recodifica en alta calidad.",
+  "fastNote": "Copia el video sin recodificarlo: es inmediato y sin pérdida, pero el inicio se adelanta al fotograma clave más cercano (hasta unos segundos antes).",
+  "trim": "Cortar video",
+  "join": "Cortar y unir",
+  "suffix": "-cortado"
+}

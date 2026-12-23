@@ -1,0 +1,28 @@
+{
+  "position": "Position",
+  "back": "◀ 1 Bild zurück",
+  "forward": "1 Bild vor ▶",
+  "parts": "Teile, die bleiben",
+  "part": "Teil {number}",
+  "from": "Von",
+  "to": "bis",
+  "partStart": "Anfang von Teil {number} (Sekunden)",
+  "partEnd": "Ende von Teil {number} (Sekunden)",
+  "setTo": "{time} übernehmen",
+  "removePart": "Teil {number} entfernen",
+  "add": "Teil hinzufügen",
+  "kept": "{kept} von {total} bleiben",
+  "keptParts": {
+    "other": "{kept} von {total} bleiben, in {n} zusammengefügten Teilen"
+  },
+  "rotate": "Drehen",
+  "noTurn": "Nicht drehen",
+  "cutting": "Schnitt",
+  "exact": "Genau (neu codiert)",
+  "fast": "Schnell, ohne Qualitätsverlust",
+  "exactNote": "Schneidet genau an den Bildern, die du gewählt hast. Das Video, das bleibt, wird in hoher Qualität neu codiert.",
+  "fastNote": "Kopiert das Video, ohne es neu zu codieren: sofort und verlustfrei, aber der Anfang rückt zum nächsten Keyframe zurück (bis zu ein paar Sekunden früher).",
+  "trim": "Video schneiden",
+  "join": "Schneiden und zusammenfügen",
+  "suffix": "-geschnitten"
+}
