@@ -1591,6 +1591,44 @@
           "a": "Augmentez « Dureté du contour » pour une découpe franche (produits, logos), ou baissez-la pour des cheveux et des poils doux. Utilisez « Élargir ou réduire le contour » pour récupérer un bord rogné ou retirer un fin halo de l’ancien arrière-plan. « Contours fins » donne des résultats plus propres que « Rapide » sur les cheveux."
         }
       ]
+    },
+    "blur-faces": {
+      "name": "Flouter des visages et des plaques",
+      "summary": "Trouvez et floutez les visages et les plaques d’immatriculation de vos photos avant de les partager, sur votre appareil.",
+      "description": "Floutez, pixelisez ou couvrez les visages et les plaques d’immatriculation de vos photos avant de les publier ou de les envoyer. Un petit modèle d’IA trouve les visages (et, si vous le souhaitez, les plaques) dans votre navigateur : les photos ne sont jamais envoyées vers un serveur. Laissez un visage visible en un clic, tracez des cadres sur tout le reste, puis enregistrez. Les photos sont aussi enregistrées sans leur localisation ni les données de l’appareil photo. Fonctionne sur plusieurs photos à la fois.",
+      "keywords": [
+        "flouter un visage",
+        "flouter visage photo",
+        "flouter une plaque d’immatriculation",
+        "pixeliser un visage",
+        "cacher un visage sur une photo",
+        "masquer des visages",
+        "anonymiser une photo",
+        "flouter une photo",
+        "censurer un visage",
+        "flouter plaque voiture",
+        "supprimer gps photo"
+      ],
+      "howTo": [
+        "Téléchargez une seule fois le modèle pour les visages (environ 0,2 Mo) ; cochez « Chercher aussi les plaques d’immatriculation » pour le modèle des plaques.",
+        "Déposez des photos et cliquez sur « Chercher les visages » ; chaque visage trouvé reçoit un cadre et est couvert.",
+        "Cliquez sur un cadre pour laisser ce visage visible, faites glisser pour couvrir d’autres zones, puis téléchargez la photo."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Tous les visages sont-ils trouvés ?",
+          "a": "L’outil trouve les visages bien visibles de la plupart des tailles, y compris les petits visages des photos de groupe, qu’il cherche dans des parties de la photo qui se chevauchent. Les visages détournés, minuscules ou en partie cachés peuvent lui échapper : vérifiez donc le résultat et tracez un cadre sur tout ce qui n’a pas été détecté."
+        },
+        {
+          "q": "Peut-on annuler un flou ?",
+          "a": "Non. La zone couverte est réduite à quelques pixels puis agrandie de nouveau : les détails ont disparu du fichier enregistré, ils ne sont pas seulement cachés. Pour une certitude maximale, utilisez « Couleur unie »."
+        },
+        {
+          "q": "Et les données de localisation ?",
+          "a": "Les photos enregistrées sont de nouveaux fichiers image sans métadonnées : la position GPS, l’appareil photo, la date et les autres données EXIF n’y figurent pas."
+        }
+      ]
     }
   }
 }

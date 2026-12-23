@@ -1,0 +1,58 @@
+{
+  "plates": "Chercher aussi les plaques d’immatriculation",
+  "platesNote": "La détection des plaques est moins fiable que celle des visages : vérifiez chaque plaque et tracez un cadre sur celles qui n’ont pas été détectées.",
+  "drop": "Déposez des photos, ou <u>parcourez</u> vos fichiers",
+  "dropMore": {
+    "one": "{n} photo ajoutée : déposez-en d’autres, ou <u>parcourez</u> vos fichiers",
+    "other": "{n} photos ajoutées : déposez-en d’autres, ou <u>parcourez</u> vos fichiers"
+  },
+  "unreadable": "Impossible de lire {name}.",
+  "choose": "Choisissez une photo.",
+  "find": "Chercher les visages",
+  "findMany": {
+    "other": "Chercher les visages ({n} photos)"
+  },
+  "findBoth": "Chercher les visages et les plaques",
+  "findBothMany": {
+    "other": "Chercher les visages et les plaques ({n} photos)"
+  },
+  "needsModel": "Téléchargez d’abord le modèle ci-dessus, ou tracez des cadres à la main.",
+  "progress": "Progression de la détection",
+  "starting": "Démarrage du détecteur…",
+  "findingFaces": "Recherche des visages…",
+  "findingFacesIn": "Recherche des visages dans la photo {photo} sur {total}…",
+  "findingPlates": "Recherche des plaques d’immatriculation…",
+  "findingPlatesIn": "Recherche des plaques d’immatriculation dans la photo {photo} sur {total}…",
+  "found": {
+    "one": "{n} visage trouvé. Cliquez sur un cadre pour laisser cette zone visible, ou faites glisser sur la photo pour en couvrir d’autres.",
+    "other": "{n} visages trouvés. Cliquez sur un cadre pour laisser cette zone visible, ou faites glisser sur la photo pour en couvrir d’autres."
+  },
+  "foundBoth": {
+    "one": "Trouvé : {n} visage et {plates}. Cliquez sur un cadre pour laisser cette zone visible, ou faites glisser sur la photo pour en couvrir d’autres.",
+    "other": "Trouvé : {n} visages et {plates}. Cliquez sur un cadre pour laisser cette zone visible, ou faites glisser sur la photo pour en couvrir d’autres."
+  },
+  "platesFound": {
+    "one": "{n} plaque",
+    "other": "{n} plaques"
+  },
+  "byHand": "Faites glisser sur la photo pour couvrir une zone à la main.",
+  "preview": "{name}, avec les zones sélectionnées couvertes",
+  "face-on": "Visage {number} : couvert",
+  "face-off": "Visage {number} : non couvert",
+  "plate-on": "Plaque d’immatriculation {number} : couverte",
+  "plate-off": "Plaque d’immatriculation {number} : non couverte",
+  "manual-on": "Votre cadre {number} : couvert",
+  "selectToRemove": "Sélectionnez pour retirer le cadre",
+  "selectToLeave": "Zone couverte : sélectionnez pour la laisser visible",
+  "selectToCover": "Zone non couverte : sélectionnez pour la couvrir",
+  "coverWith": "Couvrir avec",
+  "blur": "Flou",
+  "pixelate": "Pixelisation",
+  "fill": "Couleur unie",
+  "coverColor": "Couleur du cache",
+  "strength": "Intensité",
+  "metadata": "Les photos sont enregistrées sans leur localisation ni les données de l’appareil photo.",
+  "scaled": "Les très grandes photos sont enregistrées à environ 16 Mpx, le maximum que les navigateurs de téléphone peuvent gérer de façon fiable.",
+  "blurredFile": "{name}-couverte.{ext}",
+  "zipFile": "photos-couvertes.zip"
+}

@@ -1502,6 +1502,44 @@
           "a": "Aumente a “Dureza da borda” para um corte preciso (produtos, logotipos) ou diminua para cabelos e pelos macios. Use “Expandir ou encolher a borda” para recuperar uma borda cortada demais ou remover um halo fino do fundo antigo. “Bordas finas” dá resultados mais limpos em cabelos do que “Rápido”."
         }
       ]
+    },
+    "blur-faces": {
+      "name": "Desfocar rostos e placas",
+      "summary": "Encontre e desfoque rostos e placas de veículos nas suas fotos antes de compartilhar, no seu dispositivo.",
+      "description": "Desfoque, pixelize ou cubra rostos e placas de veículos nas suas fotos antes de publicar ou enviar. Um pequeno modelo de IA encontra os rostos (e, se você quiser, as placas) no seu navegador, então as fotos nunca são enviadas para um servidor. Deixe qualquer rosto descoberto com um clique, desenhe caixas sobre qualquer outra coisa e salve. As fotos também são salvas sem a localização e sem os dados da câmera. Funciona com várias fotos de uma vez.",
+      "keywords": [
+        "desfocar rosto",
+        "borrar rosto em foto",
+        "embaçar rosto",
+        "desfocar placa de carro",
+        "pixelizar rosto",
+        "esconder rosto na foto",
+        "anonimizar foto",
+        "borrar placa de carro",
+        "censurar rosto",
+        "tampar rosto na foto",
+        "remover gps da foto"
+      ],
+      "howTo": [
+        "Baixe uma única vez o modelo de rostos (cerca de 0,2 MB); marque “Procurar também placas de veículos” para o modelo de placas.",
+        "Solte fotos e clique em “Procurar rostos”; cada rosto encontrado ganha uma caixa e fica coberto.",
+        "Clique em uma caixa para deixar esse rosto descoberto, arraste para cobrir mais e baixe a foto."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Ele encontra todos os rostos?",
+          "a": "Ele encontra rostos nítidos de quase todos os tamanhos, inclusive os pequenos em fotos de grupo, que ele procura em partes sobrepostas da foto. Rostos virados, minúsculos ou parcialmente escondidos podem passar despercebidos, então confira o resultado e desenhe uma caixa sobre o que não foi detectado."
+        },
+        {
+          "q": "Dá para desfazer um desfoque?",
+          "a": "Não. A área coberta é reduzida a poucos pixels e ampliada de novo, então os detalhes somem do arquivo salvo, não ficam apenas escondidos. Para ter o máximo de certeza, use “Cor sólida”."
+        },
+        {
+          "q": "E os dados de localização?",
+          "a": "As fotos são salvas como arquivos de imagem novos, sem metadados: a localização por GPS, a câmera, a data e outros dados EXIF ficam de fora."
+        }
+      ]
     }
   }
 }

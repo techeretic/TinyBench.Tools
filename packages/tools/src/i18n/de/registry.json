@@ -1545,6 +1545,44 @@
           "a": "Erhöhe die „Kantenhärte“ für einen klaren Schnitt (Produkte, Logos) oder verringere sie für weiche Haare und Fell. Mit „Kante erweitern oder verkleinern“ holst du eine abgeschnittene Kante zurück oder entfernst einen dünnen Rand des alten Hintergrunds. „Feine Kanten“ liefert bei Haaren sauberere Ergebnisse als „Schnell“."
         }
       ]
+    },
+    "blur-faces": {
+      "name": "Gesichter und Kennzeichen verpixeln",
+      "summary": "Finde und verdecke Gesichter und Kfz-Kennzeichen in Fotos, bevor du sie teilst, auf deinem Gerät.",
+      "description": "Mach Gesichter und Kfz-Kennzeichen in Fotos unscharf, verpixele oder überdecke sie, bevor du die Fotos postest oder verschickst. Ein kleines KI-Modell findet die Gesichter (und auf Wunsch die Kennzeichen) in deinem Browser, deshalb werden die Fotos nie hochgeladen. Lass jedes Gesicht mit einem Klick frei, zieh Rahmen über alles andere und speichere. Aus gespeicherten Fotos sind außerdem der Standort und die Kameradaten entfernt. Funktioniert mit mehreren Fotos auf einmal.",
+      "keywords": [
+        "gesichter verpixeln",
+        "gesicht verpixeln",
+        "gesicht unkenntlich machen",
+        "kennzeichen verpixeln",
+        "nummernschild verpixeln",
+        "foto anonymisieren",
+        "gesichter unscharf machen",
+        "gesicht verdecken",
+        "bild verpixeln",
+        "foto zensieren",
+        "gps aus foto entfernen"
+      ],
+      "howTo": [
+        "Lade einmalig das Modell für Gesichter herunter (etwa 0,2 MB). Für das Kennzeichen-Modell setzt du ein Häkchen bei „Auch Kfz-Kennzeichen suchen“.",
+        "Lege Fotos ab und klicke auf „Gesichter suchen“. Jedes gefundene Gesicht bekommt einen Rahmen und wird verdeckt.",
+        "Klicke auf einen Rahmen, um das Gesicht nicht zu verdecken, zieh auf dem Foto, um mehr zu verdecken, und lade es dann herunter."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Wird jedes Gesicht gefunden?",
+          "a": "Gefunden werden deutlich sichtbare Gesichter in den meisten Größen, auch kleine Gesichter auf Gruppenfotos. Nach diesen wird in überlappenden Ausschnitten des Fotos gesucht. Abgewandte, winzige oder teilweise verdeckte Gesichter können übersehen werden. Prüfe deshalb das Ergebnis und zieh einen Rahmen über alles, was übersehen wurde."
+        },
+        {
+          "q": "Lässt sich eine Unschärfe rückgängig machen?",
+          "a": "Nein. Der verdeckte Bereich wird auf wenige Pixel verkleinert und wieder vergrößert. Die Details sind also aus der gespeicherten Datei verschwunden, nicht nur versteckt. Wenn du ganz sichergehen willst, nimm „Einfarbige Fläche“."
+        },
+        {
+          "q": "Was ist mit den Standortdaten?",
+          "a": "Gespeicherte Fotos sind neue Bilddateien ohne Metadaten: GPS-Standort, Kamera, Datum und andere EXIF-Angaben sind alle weggelassen."
+        }
+      ]
     }
   }
 }

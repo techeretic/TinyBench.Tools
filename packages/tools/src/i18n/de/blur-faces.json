@@ -1,0 +1,58 @@
+{
+  "plates": "Auch Kfz-Kennzeichen suchen",
+  "platesNote": "Kennzeichen werden weniger zuverlässig erkannt als Gesichter: Prüfe jedes Kennzeichen und zieh einen Rahmen über jedes, das übersehen wurde.",
+  "drop": "Fotos ablegen oder <u>auswählen</u>",
+  "dropMore": {
+    "one": "{n} Foto hinzugefügt: weitere ablegen oder <u>auswählen</u>",
+    "other": "{n} Fotos hinzugefügt: weitere ablegen oder <u>auswählen</u>"
+  },
+  "unreadable": "{name} konnte nicht gelesen werden.",
+  "choose": "Wähle ein Foto aus.",
+  "find": "Gesichter suchen",
+  "findMany": {
+    "other": "Gesichter suchen ({n} Fotos)"
+  },
+  "findBoth": "Gesichter und Kennzeichen suchen",
+  "findBothMany": {
+    "other": "Gesichter und Kennzeichen suchen ({n} Fotos)"
+  },
+  "needsModel": "Lade zuerst oben das Modell herunter oder zieh selbst Rahmen auf.",
+  "progress": "Fortschritt der Erkennung",
+  "starting": "Erkennung wird gestartet …",
+  "findingFaces": "Gesichter werden gesucht …",
+  "findingFacesIn": "Gesichter werden gesucht, Foto {photo} von {total} …",
+  "findingPlates": "Kennzeichen werden gesucht …",
+  "findingPlatesIn": "Kennzeichen werden gesucht, Foto {photo} von {total} …",
+  "found": {
+    "one": "{n} Gesicht gefunden. Klicke auf einen Rahmen, um diese Stelle nicht zu verdecken, oder zieh auf dem Foto, um mehr zu verdecken.",
+    "other": "{n} Gesichter gefunden. Klicke auf einen Rahmen, um diese Stelle nicht zu verdecken, oder zieh auf dem Foto, um mehr zu verdecken."
+  },
+  "foundBoth": {
+    "one": "{n} Gesicht und {plates} gefunden. Klicke auf einen Rahmen, um diese Stelle nicht zu verdecken, oder zieh auf dem Foto, um mehr zu verdecken.",
+    "other": "{n} Gesichter und {plates} gefunden. Klicke auf einen Rahmen, um diese Stelle nicht zu verdecken, oder zieh auf dem Foto, um mehr zu verdecken."
+  },
+  "platesFound": {
+    "one": "{n} Kennzeichen",
+    "other": "{n} Kennzeichen"
+  },
+  "byHand": "Zieh auf dem Foto, um einen Bereich von Hand zu verdecken.",
+  "preview": "{name}, mit den ausgewählten Bereichen verdeckt",
+  "face-on": "Gesicht {number}: verdeckt",
+  "face-off": "Gesicht {number}: nicht verdeckt",
+  "plate-on": "Kennzeichen {number}: verdeckt",
+  "plate-off": "Kennzeichen {number}: nicht verdeckt",
+  "manual-on": "Dein Rahmen {number}: verdeckt",
+  "selectToRemove": "Auswählen, um den Rahmen zu entfernen",
+  "selectToLeave": "Verdeckt: auswählen, um die Stelle frei zu lassen",
+  "selectToCover": "Nicht verdeckt: auswählen, um die Stelle zu verdecken",
+  "coverWith": "Verdecken mit",
+  "blur": "Unschärfe",
+  "pixelate": "Verpixelung",
+  "fill": "Einfarbige Fläche",
+  "coverColor": "Farbe der Fläche",
+  "strength": "Stärke",
+  "metadata": "Aus gespeicherten Fotos sind der Standort und die Kameradaten entfernt.",
+  "scaled": "Sehr große Fotos werden mit etwa 16 MP gespeichert. Mehr können Handy-Browser nicht zuverlässig verarbeiten.",
+  "blurredFile": "{name}-verdeckt.{ext}",
+  "zipFile": "verdeckte-fotos.zip"
+}

@@ -1505,6 +1505,45 @@
           "a": "Sube «Dureza del borde» para un corte limpio (productos, logotipos) o bájala para el pelo suave. Usa «Ampliar o reducir el borde» para recuperar un borde recortado de más o quitar un halo fino del fondo anterior. «Bordes finos» da resultados más limpios en el pelo que «Rápido»."
         }
       ]
+    },
+    "blur-faces": {
+      "name": "Desenfocar caras y matrículas",
+      "summary": "Encuentra y desenfoca caras y matrículas (placas) en tus fotos antes de compartirlas, en tu dispositivo.",
+      "description": "Desenfoca, pixela o cubre caras y matrículas (placas) en tus fotos antes de publicarlas o enviarlas. Un pequeño modelo de IA encuentra las caras (y, si quieres, las matrículas) en tu navegador, así que las fotos nunca se suben. Deja cualquier cara sin cubrir con un clic, dibuja recuadros sobre cualquier otra cosa y guarda. Además, las fotos se guardan sin la ubicación ni los datos de la cámara. Funciona con varias fotos a la vez.",
+      "keywords": [
+        "desenfocar caras",
+        "difuminar caras en fotos",
+        "pixelar cara",
+        "pixelar caras en fotos",
+        "tapar caras en fotos",
+        "borrar matrícula de una foto",
+        "difuminar placas de autos",
+        "pixelar matrícula",
+        "anonimizar fotos",
+        "ocultar rostros",
+        "censurar caras",
+        "quitar gps de una foto"
+      ],
+      "howTo": [
+        "Descarga una sola vez el modelo de caras (unos 0,2 MB); marca «Buscar también matrículas (placas)» para el modelo de matrículas.",
+        "Suelta fotos y pulsa «Buscar caras»; cada cara encontrada recibe un recuadro y queda cubierta.",
+        "Haz clic en un recuadro para dejar esa cara sin cubrir, arrastra para cubrir más y descarga la foto."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "¿Encuentra todas las caras?",
+          "a": "Encuentra caras nítidas de casi todos los tamaños, incluidas las pequeñas de las fotos de grupo, que busca en partes superpuestas de la foto. Las caras giradas, diminutas o parcialmente ocultas pueden pasar desapercibidas, así que revisa el resultado y dibuja un recuadro sobre lo que no se haya detectado."
+        },
+        {
+          "q": "¿Se puede deshacer un desenfoque?",
+          "a": "No. La zona cubierta se reduce a unos pocos píxeles y se vuelve a ampliar, así que el detalle desaparece del archivo guardado, no solo queda oculto. Para la máxima seguridad, usa «Color sólido»."
+        },
+        {
+          "q": "¿Y los datos de ubicación?",
+          "a": "Las fotos se guardan como archivos de imagen nuevos, sin metadatos: no se incluyen la ubicación GPS, la cámara, la fecha ni otros datos EXIF."
+        }
+      ]
     }
   }
 }
