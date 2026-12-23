@@ -265,6 +265,34 @@
         "privacy"
       ]
     },
+    "rotate-pdf": {
+      "name": "Girar PDF",
+      "summary": "Gira todas las páginas o solo las que están de lado.",
+      "description": "Gira todas las páginas de un PDF o haz clic en las miniaturas para corregir solo las que se escanearon de lado o al revés.",
+      "keywords": [
+        "girar pdf",
+        "rotar pdf",
+        "voltear pdf",
+        "girar una página de pdf",
+        "rotar páginas pdf",
+        "girar pdf y guardar",
+        "pdf al revés",
+        "pdf horizontal",
+        "pdf vertical"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Gira todas las páginas a la vez o haz clic en una página para girarla 90°.",
+        "Guarda el PDF girado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Se pierde calidad al girar?",
+          "a": "No. Al girar solo cambia un dato en cada página. El contenido no se vuelve a procesar."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",

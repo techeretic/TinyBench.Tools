@@ -1,0 +1,10 @@
+{
+  "allLeft": "Alle nach links",
+  "allRight": "Alle nach rechts",
+  "flipAll": "Alle um 180° drehen",
+  "hint": "Klicke auf eine Seite, um sie um 90° zu drehen.",
+  "rotated": "{changed} von {total} Seiten gedreht.",
+  "save": "Gedrehtes PDF speichern",
+  "pageLabel": "Seite {page}, um {degrees}° gedreht. Zum Drehen klicken.",
+  "fileName": "{name}-gedreht.pdf"
+}

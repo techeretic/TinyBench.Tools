@@ -148,6 +148,23 @@ test('pdf-to-images', async ({ page }) => {
   }
 });
 
+test('rotate-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'rotate-pdf');
+  await clean(page);
+  await add(page, file('mixed.pdf'));
+  await expect(page.locator('.page-thumb img')).toHaveCount(3);
+  await clean(page);
+  await page.locator('.page-thumb').first().click();
+  await clean(page);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Sávé rótátéd/).click()]);
+  expect(d.suggestedFilename()).toMatch(/rótátéd\.pdf/);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+});
+
 test('image-compressor', async ({ page }) => {
   await openInTestLanguage(page, 'image-compressor');
   await clean(page);

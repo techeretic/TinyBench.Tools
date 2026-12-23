@@ -1,9 +1,13 @@
 import { useRef, useState } from 'react';
 import Icon from '../../components/Icon';
-import { downloadBlob, Dropzone, formatBytes } from '../../components/ui';
+import { downloadBlob, DropText, Dropzone, tu } from '../../components/ui';
 import { baseName, canvasToBlob, loadPdfLib, openPdf, pdfBlob, renderPage } from '../../lib/pdf';
 import { rotatePages } from '../../lib/pdf-steps';
 import { Button, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/rotate-pdf';
+
+const t = messages('rotate-pdf', en);
 
 export default function RotatePdf() {
   const [file, setFile] = useState<File | null>(null);
@@ -16,7 +20,7 @@ export default function RotatePdf() {
   const load = async (files: File[]) => {
     const f = files.find((x) => x.type === 'application/pdf' || /\.pdf$/i.test(x.name));
     if (!f) return;
-    const t = ++token.current;
+    const run = ++token.current;
     setError(''); setThumbs({}); setRots([]);
     try {
       const data = await f.arrayBuffer();
@@ -24,7 +28,7 @@ export default function RotatePdf() {
       const doc = await openPdf(data);
       setFile(f);
       setRots(Array(doc.numPages).fill(0));
-      for (let i = 1; i <= doc.numPages && t === token.current; i++) {
+      for (let i = 1; i <= doc.numPages && run === token.current; i++) {
         const page = await doc.getPage(i);
         const scale = 140 / Math.max(page.getViewport({ scale: 1 }).width, page.getViewport({ scale: 1 }).height);
         const url = URL.createObjectURL(await canvasToBlob(await renderPage(doc, i, scale), 'image/jpeg', 0.8));
@@ -44,7 +48,7 @@ export default function RotatePdf() {
     try {
       const doc = await loadPdfLib(await file.arrayBuffer());
       await rotatePages(doc, rots);
-      downloadBlob(pdfBlob(await doc.save()), `${baseName(file.name)}-rotated.pdf`);
+      downloadBlob(pdfBlob(await doc.save()), t('fileName', { name: baseName(file.name) }));
     } catch (e) { setError((e as Error).message); }
     setBusy(false);
   };
@@ -52,25 +56,25 @@ export default function RotatePdf() {
   return (
     <Stack>
       <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={load}>
-        {file ? <><b>{file.name}</b> · {formatBytes(file.size)} — drop another to replace</> : <>Drop a PDF here, or <u>browse</u></>}
+        <DropText file={file} pdf />
       </Dropzone>
       {error && <p className="error">{error}</p>}
       {rots.length > 0 && (
         <>
           <Row align="center">
-            <Button onClick={() => all(-90)}>↺ All left</Button>
-            <Button onClick={() => all(90)}>↻ All right</Button>
-            <Button onClick={() => all(180)}>Flip all 180°</Button>
-            <Button variant="ghost" disabled={!changed} onClick={() => setRots(rots.map(() => 0))}>Reset</Button>
-            <span className="muted small">Click a page to turn it 90°. {changed} of {rots.length} pages rotated.</span>
-            <Button className="u-ml-auto" variant="primary" disabled={!changed || busy} onClick={save}><Icon name="download" size={15} />{busy ? 'Saving…' : 'Save rotated PDF'}</Button>
+            <Button onClick={() => all(-90)}>↺ {t('allLeft')}</Button>
+            <Button onClick={() => all(90)}>↻ {t('allRight')}</Button>
+            <Button onClick={() => all(180)}>{t('flipAll')}</Button>
+            <Button variant="ghost" disabled={!changed} onClick={() => setRots(rots.map(() => 0))}>{tu('reset')}</Button>
+            <span className="muted small">{t('hint')} {t('rotated', { changed, total: rots.length })}</span>
+            <Button className="u-ml-auto" variant="primary" disabled={!changed || busy} onClick={save}><Icon name="download" size={15} />{busy ? tu('saving') : t('save')}</Button>
           </Row>
           <div className="page-grid">
             {rots.map((r, i) => (
               <button key={i} type="button" className={'page-thumb' + (r ? ' turned' : '')} onClick={() => turn(i, 90)}
-                onContextMenu={(e) => { e.preventDefault(); turn(i, -90); }} aria-label={`Page ${i + 1}, rotated ${r} degrees. Click to rotate.`}>
+                onContextMenu={(e) => { e.preventDefault(); turn(i, -90); }} aria-label={t('pageLabel', { page: i + 1, degrees: r })}>
                 <span className="frame">{thumbs[i] ? <img src={thumbs[i]} alt="" style={{ transform: `rotate(${r}deg)` }} /> : <span className="muted">…</span>}</span>
-                <span>Page {i + 1}{r ? ` · ${r}°` : ''}</span>
+                <span>{tu('page', { page: i + 1 })}{r ? ` · ${r}°` : ''}</span>
               </button>
             ))}
           </div>

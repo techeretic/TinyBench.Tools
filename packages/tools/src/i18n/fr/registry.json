@@ -288,6 +288,36 @@
         "privacy"
       ]
     },
+    "rotate-pdf": {
+      "name": "Faire pivoter un PDF",
+      "summary": "Faites pivoter toutes les pages, ou seulement celles qui sont de côté.",
+      "description": "Faites pivoter toutes les pages d’un PDF, ou cliquez sur la miniature d’une page pour redresser seulement celles qui ont été scannées de côté ou à l’envers.",
+      "keywords": [
+        "pivoter pdf",
+        "faire pivoter pdf",
+        "tourner pdf",
+        "rotation pdf",
+        "retourner pdf",
+        "tourner une page pdf",
+        "pivoter une page pdf",
+        "faire pivoter un pdf et enregistrer",
+        "pdf à l'envers",
+        "pdf paysage",
+        "pdf portrait"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Faites pivoter toutes les pages d’un coup, ou cliquez sur une page pour la tourner de 90°.",
+        "Enregistrez le PDF pivoté."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "La rotation réduit-elle la qualité ?",
+          "a": "Non. La rotation change seulement une indication sur chaque page : le contenu n’est pas recalculé."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

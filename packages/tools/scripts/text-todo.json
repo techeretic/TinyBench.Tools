@@ -104,7 +104,6 @@
  "src/tools/impl/redact-pdf.tsx",
  "src/tools/impl/regex-tester.tsx",
  "src/tools/impl/remove-image-metadata.tsx",
- "src/tools/impl/rotate-pdf.tsx",
  "src/tools/impl/screen-recorder.tsx",
  "src/tools/impl/screenshot-beautifier.tsx",
  "src/tools/impl/searchable-pdf.tsx",

@@ -277,6 +277,35 @@
         "privacy"
       ]
     },
+    "rotate-pdf": {
+      "name": "PDF drehen",
+      "summary": "Drehe alle Seiten oder nur die, die falsch herum liegen.",
+      "description": "Drehe alle Seiten eines PDFs. Oder klicke auf die Vorschaubilder einzelner Seiten und richte nur die aus, die quer oder auf dem Kopf gescannt wurden.",
+      "keywords": [
+        "pdf drehen",
+        "pdf seite drehen",
+        "pdf seiten drehen",
+        "pdf drehen und speichern",
+        "einzelne seite in pdf drehen",
+        "pdf rotieren",
+        "pdf auf dem kopf",
+        "pdf querformat",
+        "pdf hochformat",
+        "pdf 90 grad drehen"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Drehe alle Seiten auf einmal oder klicke auf eine Seite, um sie um 90° zu drehen.",
+        "Speichere das gedrehte PDF."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Leidet die Qualität beim Drehen?",
+          "a": "Nein. Beim Drehen ändert sich nur eine Angabe auf jeder Seite. Der Inhalt wird nicht neu gerendert."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

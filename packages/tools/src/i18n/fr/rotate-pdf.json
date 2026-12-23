@@ -1,0 +1,10 @@
+{
+  "allLeft": "Tout à gauche",
+  "allRight": "Tout à droite",
+  "flipAll": "Tout retourner (180°)",
+  "hint": "Cliquez sur une page pour la tourner de 90°.",
+  "rotated": "Pages pivotées : {changed} sur {total}.",
+  "save": "Enregistrer le PDF pivoté",
+  "pageLabel": "Page {page}, pivotée de {degrees}°. Cliquez pour la faire pivoter.",
+  "fileName": "{name}-pivote.pdf"
+}

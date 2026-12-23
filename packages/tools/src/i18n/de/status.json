@@ -381,6 +381,12 @@
     "tools.pdf-to-images.keywords": "draft:e456b1f4",
     "tools.pdf-to-images.howTo": "draft:cb10c3b8",
     "tools.pdf-to-images.faq": "draft:c44380db",
+    "tools.rotate-pdf.name": "draft:ce1cdcfb",
+    "tools.rotate-pdf.summary": "draft:eb1f3290",
+    "tools.rotate-pdf.description": "draft:36a3191d",
+    "tools.rotate-pdf.keywords": "draft:691a9c37",
+    "tools.rotate-pdf.howTo": "draft:515f520d",
+    "tools.rotate-pdf.faq": "draft:27b30af6",
     "tools.pdf-to-text.name": "checked:0d28d931",
     "tools.pdf-to-text.summary": "checked:988d5744",
     "tools.pdf-to-text.description": "checked:6e26556a",
@@ -437,6 +443,16 @@
     "tools.qr-code-generator.howTo": "checked:17ae0841",
     "tools.qr-code-generator.about": "draft:255f3cbe",
     "tools.qr-code-generator.faq": "checked:7e885dea"
+  },
+  "rotate-pdf": {
+    "allLeft": "draft:606a0c37",
+    "allRight": "draft:8cc02a16",
+    "flipAll": "draft:afd0a7f0",
+    "hint": "draft:da8a4aa3",
+    "rotated": "draft:8ce9f25f",
+    "save": "draft:220b453a",
+    "pageLabel": "draft:4beefe7b",
+    "fileName": "draft:c73e174f"
   },
   "split-pdf": {
     "ranges": "draft:602e417d",
