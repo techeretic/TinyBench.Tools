@@ -205,6 +205,8 @@ export class HttpError extends Error {
     super(`HTTP ${status}${body ? `: ${errorText(body)}` : ''}`);
   }
 }
+/** The server started an answer, and then sent an error instead of the rest. */
+class Broken extends Error {}
 function errorText(body: string) {
   try { const j = JSON.parse(body); return j.error?.message ?? j.message ?? j.error ?? body; } catch { return body.slice(0, 300); }
 }
@@ -263,7 +265,7 @@ async function streamOpenAI(a: StreamArgs): Promise<StreamResult> {
     if (data === '[DONE]') break;
     let j;
     try { j = JSON.parse(data); } catch { continue; }
-    if (j.error) throw new Error(j.error.message ?? String(j.error));
+    if (j.error) throw new Broken(j.error.message ?? String(j.error));
     const ch = j.choices?.[0];
     const delta = ch?.delta;
     if (delta?.reasoning_content || delta?.reasoning) a.onThinking?.(delta.reasoning_content ?? delta.reasoning);
@@ -303,6 +305,8 @@ export function explainError(e: unknown, p: Profile): string[] {
   if (status === 404) return [`Not found (404). Check the base URL${p.adapter === 'openai' ? ' (it usually ends in /v1)' : ''} and the model name.`, msg];
   if (status === 429) return ['Rate limited or out of credit (429). Wait a moment, or check the account’s limits.', msg];
   if (status && status >= 400) return [`The server returned ${status}.`, msg];
+  // The SDK keeps what the server sent in `error`.
+  if (e instanceof Broken || (e as { error?: unknown })?.error) return ['The server stopped with an error.', msg];
   // No status: the request never got a readable reply. In a browser that is almost always CORS.
   const origin = typeof location !== 'undefined' ? location.origin : 'this site';
   const out = ['The request didn’t get a readable reply. Either the server can’t be reached, or it doesn’t allow calls from a web page (CORS).'];

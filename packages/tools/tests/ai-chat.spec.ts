@@ -281,6 +281,23 @@ test('CORS-style failures are explained, with local-server settings', async ({ p
   allowConsole(errors, /ERR_FAILED|Failed to fetch/);
 });
 
+test('an error in the middle of a reply is the server’s own, not a CORS problem', async ({ page }) => {
+  const h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'content-type': 'text/event-stream' };
+  const answer = (body: string) => (r: Route) => (r.request().method() === 'OPTIONS' ? r.fulfill({ status: 204, headers: h }) : r.fulfill({ status: 200, headers: h, body }));
+  await page.route('https://llm.example.test/**', answer('data: {"choices":[{"delta":{"content":"Half of"}}]}\n\ndata: {"error":{"message":"Out of memory on the server"}}\n\n'));
+  await page.route('https://api.anthropic.com/**', answer(`${anthropicSse(['Half of']).split('event: content_block_stop')[0]}event: error\ndata: {"type":"error","error":{"type":"overloaded_error","message":"Overloaded now"}}\n\n`));
+  await open(page);
+  await say(page, 'hi');
+  await expect(page.locator('.api-fail')).toContainText('Overloaded now');
+  await expect(page.locator('.api-fail')).not.toContainText('CORS');
+  await expect(page.getByTestId('msg-assistant')).toContainText('Half of');
+  await expect(page.getByTestId('msg-assistant')).toContainText('The server stopped with an error.');
+  await setConnection(page, 'openai', 'https://llm.example.test/v1');
+  await say(page, 'again');
+  await expect(page.locator('.api-fail')).toContainText('Out of memory on the server');
+  await expect(page.locator('.api-fail')).not.toContainText('CORS');
+});
+
 test('attachments: text inlined, images as image blocks; phone fit', async ({ page }) => {
   const { bodies } = await mockAnthropic(page);
   await page.setViewportSize({ width: 390, height: 800 });
