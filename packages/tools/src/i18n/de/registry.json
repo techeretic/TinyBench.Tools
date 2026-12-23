@@ -2143,6 +2143,32 @@
       "faq": [
         "privacy"
       ]
+    },
+    "time-zone-converter": {
+      "name": "Zeitzonen-Umrechner",
+      "summary": "Vergleiche eine Uhrzeit in mehreren Städten und Zeitzonen.",
+      "description": "Rechne Datum und Uhrzeit zwischen Zeitzonen um, vergleiche mehrere Städte auf einmal und finde Besprechungszeiten, die für alle passen.",
+      "keywords": [
+        "zeitzonen umrechner",
+        "zeitzonenrechner",
+        "zeitzonen umrechnen",
+        "zeitzone",
+        "zeitverschiebung",
+        "zeitunterschied",
+        "weltzeituhr",
+        "weltzeit",
+        "utc",
+        "besprechungsplaner",
+        "uhrzeit in anderen ländern"
+      ],
+      "howTo": [
+        "Wähle ein Datum, eine Uhrzeit und die Zeitzone dazu.",
+        "Füge die Städte hinzu, die du brauchst.",
+        "Lies die Uhrzeit an jedem Ort ab."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

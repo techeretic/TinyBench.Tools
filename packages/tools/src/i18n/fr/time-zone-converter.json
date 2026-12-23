@@ -1,0 +1,18 @@
+{
+  "date": "Date",
+  "time": "Heure",
+  "inZone": "dans le fuseau horaire",
+  "now": "Maintenant",
+  "dayShift": {
+    "one": "({shift} jour)",
+    "other": "({shift} jours)"
+  },
+  "useAsSource": "Utiliser comme point de départ",
+  "useCity": "Utiliser {city} comme point de départ",
+  "removeCity": "Retirer {city}",
+  "addHint": "Ville ou fuseau (ex. : Berlin)",
+  "add": "Ajouter un fuseau horaire",
+  "planner": "Planificateur de réunions",
+  "legend": "Planificateur de réunions · vert = 9:00–17:00 heure locale, ambre = tôt ou tard",
+  "note": "Cliquez sur une heure pour la sélectionner. Votre liste de villes est conservée sur cet appareil."
+}

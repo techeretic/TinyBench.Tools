@@ -2185,6 +2185,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "time-zone-converter": {
+      "name": "Convertisseur de fuseaux horaires",
+      "summary": "Comparez une heure entre plusieurs villes et fuseaux horaires.",
+      "description": "Convertissez une date et une heure d’un fuseau horaire à l’autre, comparez plusieurs villes à la fois et trouvez des heures de réunion qui conviennent à tout le monde.",
+      "keywords": [
+        "convertisseur de fuseaux horaires",
+        "fuseau horaire",
+        "décalage horaire",
+        "convertir une heure",
+        "heure mondiale",
+        "horloge mondiale",
+        "utc",
+        "planificateur de réunions",
+        "heure dans le monde"
+      ],
+      "howTo": [
+        "Choisissez une date, une heure et son fuseau horaire.",
+        "Ajoutez les villes qui vous intéressent.",
+        "Lisez l’heure dans chaque lieu."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

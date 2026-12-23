@@ -2088,6 +2088,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "time-zone-converter": {
+      "name": "Conversor de fuso horário",
+      "summary": "Compare um horário entre cidades e fusos horários.",
+      "description": "Converta uma data e um horário entre fusos, compare várias cidades de uma vez e encontre horários de reunião que funcionem para todos.",
+      "keywords": [
+        "conversor de fuso horário",
+        "converter horário",
+        "fuso horário",
+        "fusos horários",
+        "diferença de horário",
+        "horário mundial",
+        "relógio mundial",
+        "utc",
+        "planejador de reuniões",
+        "hora em outro país"
+      ],
+      "howTo": [
+        "Escolha uma data, um horário e o fuso horário.",
+        "Adicione as cidades que interessam a você.",
+        "Leia o horário em cada lugar."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

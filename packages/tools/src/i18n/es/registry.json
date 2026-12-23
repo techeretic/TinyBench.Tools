@@ -2091,6 +2091,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "time-zone-converter": {
+      "name": "Conversor de zonas horarias",
+      "summary": "Compara una hora entre ciudades y zonas horarias.",
+      "description": "Convierte una fecha y hora entre zonas horarias, compara varias ciudades a la vez y encuentra horas de reunión que funcionen para todos.",
+      "keywords": [
+        "conversor de zonas horarias",
+        "convertir hora",
+        "diferencia horaria",
+        "zona horaria",
+        "husos horarios",
+        "hora mundial",
+        "reloj mundial",
+        "utc",
+        "planificador de reuniones",
+        "hora en otro país"
+      ],
+      "howTo": [
+        "Elige una fecha, una hora y su zona horaria.",
+        "Añade las ciudades que te interesan.",
+        "Lee la hora en cada lugar."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
