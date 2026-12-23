@@ -44,7 +44,6 @@
  "src/tools/impl/text-to-speech.tsx",
  "src/tools/impl/timestamp-converter.tsx",
  "src/tools/impl/token-counter.tsx",
- "src/tools/impl/transcribe-audio.tsx",
  "src/tools/impl/translate.tsx",
  "src/tools/impl/url-encoder.tsx",
  "src/tools/impl/uuid-generator.tsx",

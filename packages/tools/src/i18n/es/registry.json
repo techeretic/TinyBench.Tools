@@ -2766,6 +2766,56 @@
           "a": "No. El GIF no tiene pista de audio."
         }
       ]
+    },
+    "transcribe-audio": {
+      "name": "Transcribir audio y video",
+      "summary": "Convierte la voz en texto y subtítulos con IA que funciona en tu dispositivo. No se sube nada.",
+      "description": "Convierte lo que se dice en un archivo de audio o video, o en una grabación de tu micrófono, en una transcripción con marcas de tiempo, con un modelo de reconocimiento de voz que funciona en tu navegador. Detecta el idioma (admite casi 100, entre ellos el español) o usa el que elijas, puede traducir al inglés y guarda texto sin formato, Markdown o subtítulos SRT y VTT. Haz clic en cualquier línea para reproducir el audio desde ahí.",
+      "keywords": [
+        "transcribir audio",
+        "transcribir audio a texto",
+        "audio a texto",
+        "voz a texto",
+        "pasar audio a texto",
+        "transcribir video",
+        "video a texto",
+        "generar subtítulos",
+        "subtítulos srt",
+        "crear subtítulos vtt",
+        "transcripción",
+        "transcribir sin conexión",
+        "transcripción privada",
+        "transcribir notas de voz",
+        "traducir audio al inglés"
+      ],
+      "howTo": [
+        "Elige «Rápido», «Equilibrado» o «Preciso» y descarga ese modelo una sola vez.",
+        "Suelta un archivo de audio o video, o graba con el micrófono. Después elige el idioma (o deja que se detecte) y pulsa «Transcribir».",
+        "Haz clic en una línea para reproducir desde ahí. Copia el texto o descárgalo como texto, Markdown, SRT o VTT."
+      ],
+      "faq": [
+        "aiRecordings",
+        {
+          "q": "¿Qué modelo elijo?",
+          "a": "«Rápido» (unos 41 MB) es el más veloz y basta para voces claras. «Equilibrado» (unos 76 MB) comete bastantes menos errores. «Preciso» (unos 240 MB) es el mejor para nombres, acentos, ruido de fondo e idiomas menos comunes, y es más lento: va bien en un equipo de escritorio. Cada uno se descarga una sola vez y después funciona sin conexión."
+        },
+        {
+          "q": "¿Qué idiomas reconoce?",
+          "a": "Casi 100, entre ellos el español. El idioma se detecta solo o lo eliges tú. Con los idiomas menos comunes, «Preciso» da mejores resultados."
+        },
+        {
+          "q": "¿Cuánto puede durar una grabación?",
+          "a": "Las grabaciones largas se transcriben en tramos de 30 segundos. El progreso se muestra mientras tanto, y las líneas aparecen en cuanto están listas. El límite es la memoria de tu dispositivo: una hora de audio necesita unos 250 MB mientras se transcribe. Puedes detenerla en cualquier momento y conservar lo que ya esté hecho."
+        },
+        {
+          "q": "¿Puede crear subtítulos para un video?",
+          "a": "Sí. Suelta el video, transcríbelo y descarga SRT o VTT. La mayoría de los reproductores, editores y sitios de video aceptan los dos. Las líneas siguen la voz con unas décimas de segundo de margen."
+        },
+        {
+          "q": "¿Puede traducir?",
+          "a": "Puede traducir al inglés lo que se dice en cualquiera de los idiomas admitidos: elige «Traducir al inglés». Estos modelos no traducen a otros idiomas."
+        }
+      ]
     }
   }
 }

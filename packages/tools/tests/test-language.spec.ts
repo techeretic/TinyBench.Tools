@@ -2536,6 +2536,73 @@ test('video-to-gif', async ({ page }) => {
   await clean(page, 'GIF');
 });
 
+// ---------- AI ----------
+
+// The fast model is small enough for the test server to have it, and the sample is a computer voice. Not here:
+// the two larger models at work (76 and 240 MB), which show the same screens.
+test('transcribe-audio', async ({ page }) => {
+  test.setTimeout(240_000);
+  await fakeDevices(page);
+  await openInTestLanguage(page, 'transcribe-audio');
+  const ok = [...modelText, 'Markdown'];
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  for (const i of [1, 2, 0]) {
+    await page.getByRole('radio').nth(i).click();
+    await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+    await clean(page, ...ok);
+  }
+  await add(page, fake('notes.txt', 'text/plain'));
+  await expect(page.locator('.error')).toContainText('Çhóósé áñ áúdíó');
+  await clean(page, ...ok);
+  await failDevices(page, { mic: 'NotAllowedError' });
+  await button(page, /Réçórd fróm/).click();
+  await expect(page.locator('.error')).toContainText('wás blóçkéd');
+  await clean(page, ...ok);
+  await failDevices(page, {});
+  await button(page, /Réçórd fróm/).click();
+  await expect(button(page, /Stóp réçórdíñg/)).toBeVisible();
+  await clean(page, ...ok);
+  await page.waitForTimeout(400);
+  await button(page, /Stóp réçórdíñg/).click();
+  await expect(page.locator('.dropzone')).toContainText(/réçórdíñg-20.*\.webm/);
+  await expect(page.locator('.tool-root')).toContainText('Dówñlóád thé módél ábóvé fírst');
+  // The choice of languages is the browser's, in English here.
+  await page.locator('#tr-lang option:not(:first-child)').evaluateAll((all) => { for (const o of all) o.setAttribute('data-no-i18n', ''); });
+  await clean(page, ...ok);
+  await getModels(page);
+  await add(page, fake('broken.mp3', 'audio/mpeg'));
+  await button(page, /Tráñsçríbé/).click();
+  await expect(page.locator('.error')).toContainText('çóúldñ’t réád thé áúdíó íñ broken.mp3');
+  await clean(page, ...ok);
+  const silence = wavFile('silence.wav');
+  silence.buffer.fill(0, 44);
+  await add(page, silence);
+  await button(page, /Tráñsçríbé/).click();
+  await expect(page.getByTestId('tr-empty')).toBeVisible({ timeout: 60_000 });
+  await expect(button(page, /Tráñsçríbé ágáíñ/)).toBeVisible();
+  await clean(page, ...ok);
+  // Speech, with the language found by the model.
+  await openInTestLanguage(page, 'transcribe-audio');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+  await button(page, /Trý wíth á sámplé/).click();
+  await expect(page.locator('audio')).toBeVisible();
+  await page.locator('#tr-lang option:not(:first-child)').evaluateAll((all) => { for (const o of all) o.setAttribute('data-no-i18n', ''); });
+  const said = await listen(page);
+  await button(page, /Tráñsçríbé/).click();
+  await expect(page.locator('.tr-line').first()).toBeVisible({ timeout: 120_000 });
+  await expect(button(page, /Tráñsçríbé ágáíñ/)).toBeVisible({ timeout: 120_000 });
+  expect(await said()).toMatch(/Réádíñg thé áúdíó….*Stártíñg thé módél….*Tráñsçríbéd 0:00 óf 0:1\d/s);
+  await expect(page.getByTestId('tr-result')).toContainText('(détéçtéd)');
+  const lines = await page.locator('.tr-line span:last-child').allTextContents();
+  await clean(page, ...ok, ...lines, 'English');
+  for (const [name, ending] of [[/\[Téxt/, 'txt'], ['Markdown', 'md'], [/SRT/, 'srt'], [/VTT/, 'vtt']] as const) expect(await saved(page, name)).toMatch(new RegExp(`\\.${ending}$`));
+  await page.locator('#tr-lang').selectOption('en');
+  await button(page, /Tráñsçríbé ágáíñ/).click();
+  await button(page, /\[Stóp/).click();
+  await expect(button(page, /Tráñsçríbé ágáíñ/)).toBeVisible({ timeout: 60_000 });
+  await clean(page, ...ok, ...lines, 'English');
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;

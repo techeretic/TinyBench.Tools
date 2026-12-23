@@ -2820,6 +2820,57 @@
           "a": "Nein. GIF hat keine Tonspur."
         }
       ]
+    },
+    "transcribe-audio": {
+      "name": "Audio und Video transkribieren",
+      "summary": "Sprache in Text und Untertitel umwandeln, mit KI, die auf deinem Gerät läuft. Nichts wird hochgeladen.",
+      "description": "Wandle Gesprochenes aus einer Audio- oder Videodatei oder aus einer Aufnahme mit deinem Mikrofon in ein Transkript mit Zeitangaben um, mit einem Spracherkennungsmodell, das in deinem Browser läuft. Es erkennt die Sprache (fast 100 werden unterstützt, auch Deutsch) oder verwendet die, die du wählst, kann ins Englische übersetzen und speichert reinen Text, Markdown oder SRT- und VTT-Untertitel. Klicke auf eine Zeile, um die Aufnahme ab dort abzuspielen.",
+      "keywords": [
+        "audio transkribieren",
+        "transkription",
+        "audio in text umwandeln",
+        "sprache in text umwandeln",
+        "speech to text",
+        "video transkribieren",
+        "video in text umwandeln",
+        "untertitel erstellen",
+        "untertitel generator",
+        "srt erstellen",
+        "vtt untertitel",
+        "offline transkribieren",
+        "transkription ohne cloud",
+        "sprachnachricht in text umwandeln",
+        "interview transkribieren",
+        "audio ins englische übersetzen"
+      ],
+      "howTo": [
+        "Wähle „Schnell“, „Ausgewogen“ oder „Genau“ und lade dieses Modell einmalig herunter.",
+        "Lege eine Audio- oder Videodatei ab oder nimm mit dem Mikrofon auf. Wähle dann die Sprache (oder lass sie erkennen) und klicke auf „Transkribieren“.",
+        "Klicke auf eine Zeile, um ab dort abzuspielen. Kopiere den Text oder lade ihn als Text, Markdown, SRT oder VTT herunter."
+      ],
+      "faq": [
+        "aiRecordings",
+        {
+          "q": "Welches Modell soll ich nehmen?",
+          "a": "„Schnell“ (etwa 41 MB) ist am flottesten und reicht für deutliche Aussprache. „Ausgewogen“ (etwa 76 MB) macht merklich weniger Fehler. „Genau“ (etwa 240 MB) ist am besten für Namen, Akzente, Hintergrundgeräusche und seltenere Sprachen, aber langsamer. Es passt zu einem Desktop-Computer. Jedes Modell wird einmalig heruntergeladen und funktioniert danach offline."
+        },
+        {
+          "q": "Welche Sprachen erkennt das Tool?",
+          "a": "Fast 100, auch Deutsch. Die Sprache wird automatisch erkannt, oder du wählst sie selbst. Bei selteneren Sprachen liefert „Genau“ bessere Ergebnisse."
+        },
+        {
+          "q": "Wie lang darf eine Aufnahme sein?",
+          "a": "Lange Aufnahmen werden in Abschnitten von 30 Sekunden transkribiert. Dabei siehst du den Fortschritt, und die Zeilen erscheinen, sobald sie fertig sind. Die Grenze ist der Arbeitsspeicher deines Geräts: Eine Stunde Audio braucht während der Transkription etwa 250 MB. Du kannst jederzeit stoppen und behalten, was fertig ist."
+        },
+        {
+          "q": "Kann das Tool Untertitel für ein Video erstellen?",
+          "a": "Ja. Lege das Video ab, transkribiere es und lade SRT oder VTT herunter. Die meisten Videoplayer, Schnittprogramme und Videoportale nehmen beides an. Die Zeilen folgen dem Gesprochenen auf einige Zehntelsekunden genau."
+        },
+        {
+          "q": "Kann das Tool übersetzen?",
+          "a": "Es kann Gesprochenes aus jeder unterstützten Sprache ins Englische übersetzen: Wähle „Ins Englische übersetzen“. Andere Zielsprachen unterstützen diese Modelle nicht."
+        }
+      ]
     }
   }
 }

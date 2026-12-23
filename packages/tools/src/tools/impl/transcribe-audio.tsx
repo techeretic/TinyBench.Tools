@@ -5,8 +5,15 @@ import { assetUrl } from '../../config';
 import { ORT_DIR, useModel, type ModelState } from '../../lib/ai-runtime';
 import { LANGUAGES, RATE, shortTime, toMarkdown, toSrt, toText, toVtt, type Segment } from '../../lib/speech';
 import { captureError, pickMime, stamp } from '../../lib/media';
+import { fixed } from '../../lib/bytes';
+import { MARKS, tu } from '../../components/ui';
 import { errorText } from '../../i18n/error-text';
-import { languageName as nameOf } from '../../i18n';
+import { languageName as nameOf, messages } from '../../i18n';
+import en from '../../i18n/en/transcribe-audio';
+import aiModel from '../../i18n/en/ai-model';
+
+const t = messages('transcribe-audio', en);
+const tm = messages('ai-model', aiModel);
 
 /** "jw" is the models' code for Javanese. */
 const languageName = (code: string) => nameOf(code === 'jw' ? 'jv' : code);
@@ -22,7 +29,7 @@ async function decode(file: File): Promise<Float32Array> {
   const ctx = new OfflineAudioContext(1, 1, RATE);
   let buf: AudioBuffer;
   try { buf = await ctx.decodeAudioData(await file.arrayBuffer()); }
-  catch { throw new Error(`This browser couldn’t read the audio in ${file.name}. Try another format (MP3, M4A, WAV, WebM or MP4 usually work).`); }
+  catch { throw new Error(t('unreadable', { name: file.name })); }
   if (buf.numberOfChannels === 1) return buf.getChannelData(0);
   const out = new Float32Array(buf.length);
   for (let c = 0; c < buf.numberOfChannels; c++) {
@@ -32,7 +39,7 @@ async function decode(file: File): Promise<Float32Array> {
   return out;
 }
 
-const baseName = (name: string) => name.replace(/\.[^.]+$/, '') || 'transcript';
+const baseName = (name: string) => name.replace(/\.[^.]+$/, '') || t('untitled');
 
 export default function TranscribeAudio() {
   const fast = useModel(MODELS.fast);
@@ -68,7 +75,7 @@ export default function TranscribeAudio() {
 
   const choose = (files: File[]) => {
     const file = files.find((f) => /^(audio|video)\//.test(f.type) || /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm|mp4|mov|mkv)$/i.test(f.name));
-    if (!file) { setError('Choose an audio or video file.'); return; }
+    if (!file) { setError(t('wrongType')); return; }
     setError(''); setSegments([]); setDetected(''); setState('idle'); setDone(0);
     setSrc({ file, url: URL.createObjectURL(file), video: file.type.startsWith('video/') || /\.(mp4|mov|mkv)$/i.test(file.name) });
   };
@@ -86,9 +93,9 @@ export default function TranscribeAudio() {
       const chunks: Blob[] = [];
       r.ondataavailable = (e) => e.data.size && chunks.push(e.data);
       r.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
+        stream.getTracks().forEach((track) => track.stop());
         const type = r.mimeType || mime || 'audio/webm';
-        choose([new File(chunks, `recording-${stamp()}.${ext}`, { type })]);
+        choose([new File(chunks, `${t('recordingName', { time: stamp() })}.${ext}`, { type })]);
       };
       r.start();
       rec.current = { r, stream, chunks };
@@ -96,7 +103,7 @@ export default function TranscribeAudio() {
     } catch (e) { setError(captureError(e, 'microphone')); }
   };
   const stopRec = () => { rec.current?.r.stop(); rec.current = null; setRecording(false); };
-  useEffect(() => () => rec.current?.stream.getTracks().forEach((t) => t.stop()), []);
+  useEffect(() => () => rec.current?.stream.getTracks().forEach((track) => track.stop()), []);
 
   const open = (id: string) => new Promise<Worker>((resolve, reject) => {
     if (worker.current?.id === id) return resolve(worker.current.w);
@@ -106,7 +113,7 @@ export default function TranscribeAudio() {
       if (e.data.type === 'opened') { worker.current = { w, id }; resolve(w); }
       else if (e.data.type === 'error') { w.terminate(); reject(new Error(errorText(e.data.error))); }
     };
-    w.onerror = (e) => { w.terminate(); reject(new Error(e.message || 'The model could not start.')); };
+    w.onerror = (e) => { w.terminate(); reject(new Error(e.message || tm('notStarted'))); };
     w.postMessage({ type: 'open', id, backend: model.backend ?? 'wasm', ortBase: new URL(assetUrl(ORT_DIR), location.href).href });
   });
 
@@ -148,7 +155,7 @@ export default function TranscribeAudio() {
   };
   const active = useMemo(() => segments.findIndex((s) => now >= s.start && now < s.end), [segments, now]);
 
-  const name = src ? baseName(src.file.name) : 'transcript';
+  const name = src ? baseName(src.file.name) : t('untitled');
   const busy = state === 'decoding' || state === 'starting' || state === 'running';
   const speed = elapsed > 0 && done > 0 ? done / elapsed : 0;
 
@@ -158,25 +165,21 @@ export default function TranscribeAudio() {
         <Segmented<Size>
           value={size}
           onChange={(s) => { picked.current = true; setSize(s); }}
-          options={[{ value: 'fast', label: 'Fast' }, { value: 'balanced', label: 'Balanced' }, { value: 'accurate', label: 'Accurate' }]}
+          options={[{ value: 'fast', label: t('fast') }, { value: 'balanced', label: t('balanced') }, { value: 'accurate', label: t('accurate') }]}
         />
-        <Note>{{
-          fast: 'Quickest and smallest. Good for clear speech in common languages.',
-          balanced: 'Noticeably more accurate, still faster than the audio plays on most computers.',
-          accurate: 'Best for names, accents, noisy rooms and less common languages. Slower; a desktop computer is best.',
-        }[size]}</Note>
+        <Note>{t(`${size}Note`)}</Note>
         <ModelPanel model={model} />
       </Panel>
 
       <Dropzone accept="audio/*,video/*" multiple={false} onFiles={choose} sample="speech">
-        {src ? <>{src.file.name} ({formatBytes(src.file.size)}): drop another, or <u>browse</u></> : <>Drop an audio or video file, or <u>browse</u></>}
+        {src ? t.rich('dropAnother', MARKS, { name: src.file.name, size: formatBytes(src.file.size) }) : t.rich('drop', MARKS)}
       </Dropzone>
       {canRecord && (
         <Row align="center">
           {recording
-            ? <Button variant="primary" icon="stop" onClick={stopRec}>Stop recording</Button>
-            : <Button icon="mic" disabled={busy} onClick={startRec}>Record from the microphone</Button>}
-          {recording && <Note aria-live="polite">Recording… press Stop when you’re done.</Note>}
+            ? <Button variant="primary" icon="stop" onClick={stopRec}>{t('stopRecording')}</Button>
+            : <Button icon="mic" disabled={busy} onClick={startRec}>{t('record')}</Button>}
+          {recording && <Note aria-live="polite">{t('recording')}</Note>}
         </Row>
       )}
       {error && <ErrorText>{error}</ErrorText>}
@@ -188,48 +191,48 @@ export default function TranscribeAudio() {
             : <audio ref={(el) => { media.current = el; }} className="tr-media" src={src.url} controls preload="metadata" onTimeUpdate={(e) => setNow(e.currentTarget.currentTime)} />}
           <Row>
             <Fixed width={240}>
-              <Field label="Language" htmlFor="tr-lang">
+              <Field label={t('language')} htmlFor="tr-lang">
                 <select id="tr-lang" value={language} disabled={busy} onChange={(e) => setLanguage(e.target.value)}>
-                  <option value="auto">Detect automatically</option>
+                  <option value="auto">{t('detect')}</option>
                   {LANGUAGES.map((c) => <option key={c} value={c}>{languageName(c)}</option>)}
                 </select>
               </Field>
             </Fixed>
             <Fixed>
-              <label>Output</label>
-              <Segmented<Task> value={task} onChange={setTask} options={[{ value: 'transcribe', label: 'Same language' }, { value: 'translate', label: 'Translate to English' }]} />
+              <label>{t('output')}</label>
+              <Segmented<Task> value={task} onChange={setTask} options={[{ value: 'transcribe', label: t('sameLanguage') }, { value: 'translate', label: t('toEnglish') }]} />
             </Fixed>
           </Row>
           <Row spaced>
-            <Button variant="primary" icon="ai" disabled={busy || model.status !== 'ready'} onClick={run}>{state === 'done' ? 'Transcribe again' : 'Transcribe'}</Button>
-            {state === 'running' && <Button onClick={cancel}>Stop</Button>}
+            <Button variant="primary" icon="ai" disabled={busy || model.status !== 'ready'} onClick={run}>{t(state === 'done' ? 'again' : 'transcribe')}</Button>
+            {state === 'running' && <Button onClick={cancel}>{tu('stop')}</Button>}
           </Row>
-          {model.status !== 'ready' && <Note>Download the model above first.</Note>}
+          {model.status !== 'ready' && <Note>{tm('needed')}</Note>}
           {busy && (
             <div className="stack" data-testid="tr-progress">
-              <Meter value={duration ? done / duration : 0} label="Transcription progress" />
+              <Meter value={duration ? done / duration : 0} label={t('progress')} />
               <Note aria-live="polite">
-                {state === 'decoding' ? 'Reading the audio…' : state === 'starting' ? 'Starting the model…'
-                  : `Transcribed ${shortTime(done)} of ${shortTime(duration)}${speed ? ` · ${speed.toFixed(1)}× real time` : ''}`}
+                {state === 'decoding' ? t('reading') : state === 'starting' ? tm('starting')
+                  : speed ? t('transcribedSpeed', { done: shortTime(done), total: shortTime(duration), speed: fixed(speed, 1) }) : t('transcribed', { done: shortTime(done), total: shortTime(duration) })}
               </Note>
             </div>
           )}
         </Panel>
       )}
 
-      {state === 'done' && segments.length === 0 && <Note data-testid="tr-empty">No speech found in this recording.</Note>}
+      {state === 'done' && segments.length === 0 && <Note data-testid="tr-empty">{t('none')}</Note>}
       {segments.length > 0 && (
         <Panel result className="stack" data-testid="tr-result">
           <Row spaced align="center">
             <Note>
-              {detected && <>Language: {languageName(detected)}{language === 'auto' ? ' (detected)' : ''}. </>}
-              {state === 'done' && `Done in ${elapsed.toFixed(0)} s (${speed.toFixed(1)}× real time).`} Click a line to play from there.
+              {detected && `${t(language === 'auto' ? 'heardDetected' : 'heard', { language: languageName(detected) })} `}
+              {state === 'done' && `${t('finished', { seconds: fixed(elapsed, 0), speed: fixed(speed, 1) })} `}{t('clickLine')}
             </Note>
           </Row>
-          <ol className="tr-lines" aria-label="Transcript">
+          <ol className="tr-lines" aria-label={t('transcript')}>
             {segments.map((s, i) => (
               <li key={i}>
-                <button type="button" className={'tr-line' + (i === active ? ' active' : '')} onClick={() => seek(s)} aria-label={`Play from ${shortTime(s.start)}: ${s.text}`}>
+                <button type="button" className={'tr-line' + (i === active ? ' active' : '')} onClick={() => seek(s)} aria-label={t('playFrom', { time: shortTime(s.start), text: s.text })}>
                   <span className="tr-time">{shortTime(s.start)}</span>
                   <span>{s.text}</span>
                 </button>
@@ -237,11 +240,11 @@ export default function TranscribeAudio() {
             ))}
           </ol>
           <Row>
-            <CopyButton text={toText(segments)} label="Copy text" />
-            <Button icon="download" onClick={() => downloadBlob(new Blob([toText(segments)], { type: 'text/plain' }), `${name}.txt`)}>Text</Button>
-            <Button icon="download" onClick={() => downloadBlob(new Blob([toMarkdown(segments, name)], { type: 'text/markdown' }), `${name}.md`)}>Markdown</Button>
-            <Button icon="download" onClick={() => downloadBlob(new Blob([toSrt(segments)], { type: 'application/x-subrip' }), `${name}.srt`)}>SRT subtitles</Button>
-            <Button icon="download" onClick={() => downloadBlob(new Blob([toVtt(segments)], { type: 'text/vtt' }), `${name}.vtt`)}>VTT subtitles</Button>
+            <CopyButton text={toText(segments)} label={t('copyText')} />
+            <Button icon="download" onClick={() => downloadBlob(new Blob([toText(segments)], { type: 'text/plain' }), `${name}.txt`)}>{t('text')}</Button>
+            <Button icon="download" onClick={() => downloadBlob(new Blob([toMarkdown(segments, name)], { type: 'text/markdown' }), `${name}.md`)}>Markdown</Button> {/* text-ok: a format’s name */}
+            <Button icon="download" onClick={() => downloadBlob(new Blob([toSrt(segments)], { type: 'application/x-subrip' }), `${name}.srt`)}>{t('srt')}</Button>
+            <Button icon="download" onClick={() => downloadBlob(new Blob([toVtt(segments)], { type: 'text/vtt' }), `${name}.vtt`)}>{t('vtt')}</Button>
           </Row>
         </Panel>
       )}

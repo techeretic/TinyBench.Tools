@@ -2860,6 +2860,56 @@
           "a": "Non. Le GIF n’a pas de piste audio."
         }
       ]
+    },
+    "transcribe-audio": {
+      "name": "Transcrire un audio ou une vidéo",
+      "summary": "Convertissez la parole en texte et en sous-titres avec une IA qui fonctionne sur votre appareil. Rien n’est envoyé.",
+      "description": "Transformez les paroles d’un fichier audio ou vidéo, ou d’un enregistrement de votre micro, en une transcription horodatée, avec un modèle de reconnaissance vocale qui fonctionne dans votre navigateur. Il détecte la langue (près de 100 sont prises en charge, dont le français) ou utilise celle que vous choisissez, peut traduire en anglais et enregistre du texte brut, du Markdown ou des sous-titres SRT et VTT. Cliquez sur une ligne pour écouter l’audio à partir de là.",
+      "keywords": [
+        "transcrire audio",
+        "transcription audio",
+        "audio en texte",
+        "convertir audio en texte",
+        "parole en texte",
+        "transcrire une vidéo",
+        "vidéo en texte",
+        "retranscription audio",
+        "générateur de sous-titres",
+        "sous-titres srt",
+        "sous-titres vtt",
+        "transcription hors connexion",
+        "transcription confidentielle",
+        "transcrire un vocal",
+        "traduire un audio en anglais"
+      ],
+      "howTo": [
+        "Choisissez « Rapide », « Équilibré » ou « Précis », et téléchargez ce modèle une seule fois.",
+        "Déposez un fichier audio ou vidéo, ou enregistrez avec le micro. Choisissez ensuite la langue (ou laissez l’outil la détecter) et cliquez sur « Transcrire ».",
+        "Cliquez sur une ligne pour écouter à partir de là. Copiez le texte ou téléchargez-le en texte, Markdown, SRT ou VTT."
+      ],
+      "faq": [
+        "aiRecordings",
+        {
+          "q": "Quel modèle choisir ?",
+          "a": "« Rapide » (environ 41 Mo) va le plus vite et suffit pour une voix claire. « Équilibré » (environ 76 Mo) fait nettement moins d’erreurs. « Précis » (environ 240 Mo) est le meilleur pour les noms, les accents, le bruit de fond et les langues moins courantes, mais il est plus lent : il convient à un ordinateur de bureau. Chaque modèle se télécharge une seule fois et fonctionne ensuite hors connexion."
+        },
+        {
+          "q": "Quelles langues reconnaît-il ?",
+          "a": "Près de 100, dont le français. La langue est détectée automatiquement, ou vous la choisissez. Pour les langues moins courantes, « Précis » donne de meilleurs résultats."
+        },
+        {
+          "q": "Combien de temps un enregistrement peut-il durer ?",
+          "a": "Les longs enregistrements sont transcrits par tranches de 30 secondes. La progression s’affiche au fur et à mesure, et les lignes apparaissent dès qu’elles sont prêtes. La limite est la mémoire de votre appareil : une heure d’audio demande environ 250 Mo pendant la transcription. Vous pouvez arrêter à tout moment et garder ce qui est fait."
+        },
+        {
+          "q": "Peut-il créer des sous-titres pour une vidéo ?",
+          "a": "Oui. Déposez la vidéo, transcrivez-la, puis téléchargez les sous-titres en SRT ou en VTT. La plupart des lecteurs, des logiciels de montage et des sites de vidéo acceptent les deux. Les lignes suivent la parole à quelques dixièmes de seconde près."
+        },
+        {
+          "q": "Peut-il traduire ?",
+          "a": "Il peut traduire en anglais les paroles de toutes les langues prises en charge : choisissez « Traduire en anglais ». Ces modèles ne traduisent pas vers d’autres langues."
+        }
+      ]
     }
   }
 }
