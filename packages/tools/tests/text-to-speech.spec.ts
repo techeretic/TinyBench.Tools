@@ -61,7 +61,16 @@ test('Stop ends the making of speech, not only the sound', async ({ page }) => {
   await page.getByRole('button', { name: 'Read aloud' }).click();
   await expect(page.getByTestId('tts-info')).toHaveText('Stopped.');
   await expect(page.getByTestId('tts-reading').getByRole('button').last()).toBeDisabled(); // never made
-  await expect(page.getByRole('button', { name: 'Read aloud' })).toBeEnabled();
+  // Reading it again makes the rest too, instead of playing the part that was made.
+  await page.getByRole('button', { name: 'Read aloud' }).click();
+  await expect(page.getByTestId('tts-info')).toContainText('of speech made in', { timeout: 30_000 });
+  await expect(page.getByTestId('tts-reading').getByRole('button').last()).toBeEnabled();
+});
+
+test('a length just under a minute is 1:00, not 0:60', async ({ page }) => {
+  await openTool(page, 'text-to-speech');
+  await page.getByLabel('Text', { exact: true }).fill('word '.repeat(159)); // 59.6 seconds
+  await expect(page.getByText('159 words, about 1:00 to read')).toBeVisible();
 });
 
 test('reads sentence by sentence with the sentence highlighted, then downloads WAV and MP3', async ({ page }) => {

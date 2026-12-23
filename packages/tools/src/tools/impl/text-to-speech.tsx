@@ -130,7 +130,8 @@ function joinAudio(buffers: Float32Array[]): Float32Array {
   return out;
 }
 
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+/** "1:05". Rounded first, so 59.7 is 1:00 and not 0:60. */
+const fmt = (s: number) => { const r = Math.round(s); return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`; };
 
 export default function TextToSpeech() {
   const [engine, setEngine] = useState<Engine>('natural');
@@ -216,7 +217,7 @@ export default function TextToSpeech() {
         setInfo('');
       }
       const r = await speaker.current.run(list.map((s) => s.text), voice, speed, (i, samples) => { p.add(i, samples); setMade(i + 1); });
-      if (r.cancelled) { setInfo('Stopped.'); return; }
+      if (r.cancelled) { p.total = p.buffers.length; setInfo('Stopped.'); return; } // what was made can still be played
       const all = joinAudio(p.buffers.map((b) => b ?? new Float32Array(0)));
       const seconds = all.length / SAMPLE_RATE;
       setAudio({ wav: new Blob([wav(all) as Uint8Array<ArrayBuffer>], { type: 'audio/wav' }), seconds });
@@ -258,7 +259,7 @@ export default function TextToSpeech() {
     if (engine === 'browser') { speakBrowser(); return; }
     // The same text, voice and speed again: replay what was made.
     const p = player.current;
-    if (p && reading.current?.text === text && reading.current.voice === voice && reading.current.speed === speed && p.buffers.length) {
+    if (p && audio && reading.current?.text === text && reading.current.voice === voice && reading.current.speed === speed) {
       void p.play(0); setState('playing');
     } else void speakNatural();
   };
