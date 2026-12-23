@@ -1,0 +1,44 @@
+// Keeps rendered text from contacting other sites by itself. An image in Markdown loads as soon as
+// it is on the page, and its address alone can tell that site who is reading, or carry text out of
+// a document. Links stay: they do nothing until someone clicks them.
+
+/** Attributes that load something without a click. */
+const LOADS = ['src', 'srcset', 'poster', 'background', 'data', 'lowsrc', 'dynsrc'];
+/** Already in the page: nothing is requested. */
+const local = (url: string) => /^\s*(data|blob):/i.test(url) || /^\s*#/.test(url) || !url.trim();
+/** CSS that can load a file; a backslash can spell any of these another way. */
+const cssLoads = (css: string) => /url|image|@import|src|\\/i.test(css);
+
+/**
+ * Sanitized `html` without anything that would load from an address, except addresses in `allowed`.
+ * A blocked image becomes a link to it. `blocked` lists what was taken out.
+ */
+export function blockRemote(html: string, allowed: ReadonlySet<string> = new Set()): { html: string; blocked: string[] } {
+  // A document from DOMParser is inert: nothing in it loads or runs.
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const blocked = new Set<string>();
+  const stop = (what: string) => { if (allowed.has(what)) return false; blocked.add(what); return true; };
+  for (const el of doc.body.querySelectorAll('*')) {
+    const tag = el.localName.toLowerCase();
+    if (tag === 'style') { if (cssLoads(el.textContent ?? '') && stop(el.textContent!)) el.remove(); continue; }
+    if (el.hasAttribute('style') && cssLoads(el.getAttribute('style')!) && stop(el.getAttribute('style')!)) el.removeAttribute('style');
+    let image = '';
+    for (const a of [...el.attributes]) {
+      const name = a.name.toLowerCase();
+      // In SVG, href loads the file, and so can url() in fill, filter, mask and others.
+      const svg = el.namespaceURI === 'http://www.w3.org/2000/svg' && tag !== 'a';
+      const loads = LOADS.includes(name) || (svg && (name === 'href' || name === 'xlink:href'))
+        ? !local(a.value) : svg && name !== 'style' && /url\s*\(\s*['"]?\s*[^#'"\s]|\\/i.test(a.value);
+      if (!loads || !stop(a.value)) continue;
+      el.removeAttribute(a.name);
+      if (tag === 'img' && name === 'src') image = a.value;
+    }
+    if (image) {
+      // A link in a link isn't possible, so an image that is one leaves only its text.
+      const link = el.closest('a') ? doc.createElement('span') : Object.assign(doc.createElement('a'), { href: image, target: '_blank', rel: 'noopener noreferrer' });
+      link.textContent = el.getAttribute('alt')?.trim() || image;
+      el.replaceWith(link);
+    }
+  }
+  return { html: doc.body.innerHTML, blocked: [...blocked] };
+}
