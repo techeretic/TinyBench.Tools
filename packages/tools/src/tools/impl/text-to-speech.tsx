@@ -327,7 +327,7 @@ export default function TextToSpeech() {
         {state === 'playing'
           ? <Button variant="primary" icon="pause" onClick={pause}>Pause</Button>
           : <Button variant="primary" icon="speak" onClick={play} disabled={!canPlay || (making && state === 'idle')}>{state === 'paused' ? 'Resume' : 'Read aloud'}</Button>}
-        {(state !== 'idle' || making) && <Button icon="stop" onClick={() => { stopAll(); setMaking(false); }}>Stop</Button>}
+        {(state !== 'idle' || making) && <Button icon="stop" onClick={stopAll}>Stop</Button>}
         {words > 0 && <span className="muted small">{words} {words === 1 ? 'word' : 'words'}, about {fmt((words / 160) / speed * 60)} to read</span>}
       </Row>
       {making && parts.length > 1 && <Meter value={made / parts.length} label="Making speech" />}

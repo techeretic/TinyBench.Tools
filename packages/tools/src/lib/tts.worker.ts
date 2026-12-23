@@ -11,6 +11,7 @@
 import type * as Ort from 'onnxruntime-web';
 import { Lexicon, chunkPhonemes, phonemize, tokenIds } from './tts';
 import { CodedError, errorReply } from '../i18n/errors';
+import { letMessagesIn } from './let-messages-in';
 
 let ort: typeof Ort;
 let session: Ort.InferenceSession | null = null;
@@ -57,6 +58,7 @@ self.onmessage = async (e: MessageEvent) => {
       for (let i = 0; i < list.length && !cancelled; i++) {
         const parts: Float32Array[] = [];
         for (const chunk of chunkPhonemes(phonemize(list[i], lexicon))) {
+          await letMessagesIn();
           if (cancelled) break;
           const ids = tokenIds(chunk, vocab);
           if (ids.length <= 2) continue;

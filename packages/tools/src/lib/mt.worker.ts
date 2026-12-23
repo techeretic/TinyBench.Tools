@@ -10,6 +10,7 @@
 //      { type: 'error', error }
 import type * as Ort from 'onnxruntime-web';
 import { Unigram } from './tokenizers';
+import { letMessagesIn } from './let-messages-in';
 import { mtConfig, translateIds, type MtConfig } from './translate';
 
 let ort: typeof Ort;
@@ -52,13 +53,19 @@ self.onmessage = async (e: MessageEvent) => {
       cancelled = false;
       const t0 = performance.now();
       const texts = m.texts as string[];
+      let last = t0;
+      const goOn = async () => {
+        if (performance.now() - last > 50) { await letMessagesIn(); last = performance.now(); }
+        return !cancelled;
+      };
       for (let i = 0; i < texts.length && !cancelled; i++) {
         let text = texts[i];
         for (const s of stages) {
           if (cancelled) break;
-          const ids = await translateIds(ort, s.enc, s.dec, s.cfg, s.tok.encode(text), { onToken: () => !cancelled });
+          const ids = await translateIds(ort, s.enc, s.dec, s.cfg, s.tok.encode(text), { onToken: goOn });
           text = s.tok.decode(ids);
         }
+        if (cancelled) break; // half a sentence
         self.postMessage({ type: 'piece', index: i, text });
       }
       self.postMessage({ type: 'done', seconds: (performance.now() - t0) / 1000, cancelled });

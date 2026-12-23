@@ -20,7 +20,7 @@ export interface GenerateOptions {
   /** Penalty for repeating tokens already in the answer (1 = none). */
   repetition?: number;
   /** Called with every new token id. Return false to stop. */
-  onToken?: (id: number) => boolean | void;
+  onToken?: (id: number) => boolean | void | Promise<boolean | void>;
   /** Tokens fed per step while reading the prompt: bounds the logits buffer. */
   chunk?: number;
 }
@@ -96,7 +96,7 @@ export async function generate(ort: OrtLike, session: Session, cfg: LlmConfig, p
       if (cfg.eos.includes(id)) break;
       out.push(id);
       seen.add(id);
-      if (opts.onToken?.(id) === false || out.length >= maxNew) break;
+      if ((await opts.onToken?.(id)) === false || out.length >= maxNew) break;
       pending = [id];
     }
   } finally {

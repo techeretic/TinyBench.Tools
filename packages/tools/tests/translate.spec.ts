@@ -75,6 +75,21 @@ test('a model that isn’t downloaded yet: the notice, and no translating until 
   await expect(page.getByText('goes through English')).toBeVisible();
 });
 
+test('Stop ends a long translation, and keeps what was done', async ({ page }) => {
+  await openTool(page, 'translate');
+  await seed(page, 'en-es');
+  await page.reload();
+  await page.getByLabel(/^Text/).fill('The movers are here. '.repeat(4000));
+  await ready(page);
+  await page.getByRole('button', { name: 'Translate', exact: true }).click();
+  await expect(page.getByTestId('tr-output')).toHaveValue(/HERE/);
+  await page.getByRole('button', { name: 'Stop' }).click();
+  await expect(page.getByTestId('tr-info')).toHaveText('Stopped.');
+  const out = await page.getByTestId('tr-output').inputValue();
+  expect(out.length).toBeLessThan(4000 * 21);
+  expect(out).toMatch(/^(THE MOVERS ARE HERE\. )+\s*$/); // whole sentences only
+});
+
 test('through English: Spanish to French uses two models', async ({ page }) => {
   await openTool(page, 'translate');
   await seed(page, 'es-en', 'en-fr');

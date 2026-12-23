@@ -198,7 +198,7 @@ const int64 = (ort: OrtLike, a: number[], dims: number[]) => new ort.Tensor('int
  * Translates one sentence's token ids (greedy: the most likely next token every step).
  * Returns the output token ids, without the start and end tokens.
  */
-export async function translateIds(ort: OrtLike, encoder: Session, decoder: Session, cfg: MtConfig, ids: number[], opts: { maxNew?: number; onToken?: (id: number) => boolean | void } = {}): Promise<number[]> {
+export async function translateIds(ort: OrtLike, encoder: Session, decoder: Session, cfg: MtConfig, ids: number[], opts: { maxNew?: number; onToken?: (id: number) => boolean | void | Promise<boolean | void> } = {}): Promise<number[]> {
   const n = ids.length;
   const mask = int64(ort, ids.map(() => 1), [1, n]);
   const enc = await encoder.run({ input_ids: int64(ort, ids, [1, n]), attention_mask: mask });
@@ -235,7 +235,7 @@ export async function translateIds(ort: OrtLike, encoder: Session, decoder: Sess
     }
     if (best === cfg.eos) break;
     out.push(best);
-    if (opts.onToken?.(best) === false) break;
+    if ((await opts.onToken?.(best)) === false) break;
     token = best;
   }
   return out;
