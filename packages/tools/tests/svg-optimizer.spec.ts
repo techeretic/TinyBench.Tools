@@ -74,3 +74,24 @@ test('data URI: quotes inside attributes stay valid and decode to the same SVG',
   }, decodeURIComponent(body));
   expect(family).toBe("'My Font', serif");
 });
+
+test('"safe defaults" is only said when nothing was changed, and Reset puts everything back', async ({ page }) => {
+  await openTool(page, 'svg-optimizer');
+  await page.getByRole('button', { name: 'Try a sample' }).click();
+  await expect(page.getByText('Using the safe defaults.')).toBeVisible();
+  await page.getByLabel(/Number precision/).fill('1');
+  await expect(page.getByText('1 change from the defaults.')).toBeVisible();
+  await expect(page.getByText('Using the safe defaults.')).toHaveCount(0);
+  await page.getByLabel('Multipass').uncheck();
+  await expect(page.getByText('2 changes from the defaults.')).toBeVisible();
+  await page.getByLabel('Pretty print').check();
+  await expect(page.getByText('3 changes from the defaults.')).toBeVisible();
+  await page.getByRole('button', { name: 'Reset to defaults' }).click();
+  await expect(page.getByText('Using the safe defaults.')).toBeVisible();
+  await expect(page.getByLabel(/Number precision/)).toHaveValue('3');
+  await expect(page.getByLabel('Multipass')).toBeChecked();
+  await expect(page.getByLabel('Pretty print')).not.toBeChecked();
+  // Each one alone, too.
+  await page.getByLabel('Pretty print').check();
+  await expect(page.getByText('1 change from the defaults.')).toBeVisible();
+});

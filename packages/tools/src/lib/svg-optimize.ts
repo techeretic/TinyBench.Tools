@@ -66,6 +66,15 @@ export const DEFAULT_OPTIONS: OptimizeOptions = { plugins: {}, multipass: true, 
 
 export const isOn = (o: OptimizeOptions, p: SvgPlugin, extra: boolean) => o.plugins[p] ?? !extra;
 
+/** How many settings differ from the defaults: plugins, precision, multipass and pretty print. */
+export function changeCount(o: OptimizeOptions): number {
+  return DEFAULT_PLUGINS.filter((p) => !isOn(o, p, false)).length
+    + EXTRA_PLUGINS.filter((p) => isOn(o, p, true)).length
+    + (o.precision !== DEFAULT_OPTIONS.precision ? 1 : 0)
+    + (o.multipass !== DEFAULT_OPTIONS.multipass ? 1 : 0)
+    + (o.pretty !== DEFAULT_OPTIONS.pretty ? 1 : 0);
+}
+
 /** The SVGO config for these options (plain data, so it can cross into the worker). */
 export function svgoConfig(o: OptimizeOptions) {
   const overrides: Record<string, boolean> = {};

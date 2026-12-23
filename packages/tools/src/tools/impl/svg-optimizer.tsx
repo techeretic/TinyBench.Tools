@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Checkbox, CopyButton, Dropzone, ErrorText, Field, Fixed, Grid2, Note, Panel, Row, Segmented, SizeResult, Slider, Stack, downloadBlob, formatBytes } from '../../components/ds';
 import { MARKS, tu } from '../../components/ui';
-import { DEFAULT_OPTIONS, DEFAULT_PLUGINS, EXTRA_PLUGINS, byteLength, isOn, svgBase64Uri, svgDataUri, svgoConfig, type OptimizeOptions, type SvgPlugin } from '../../lib/svg-optimize';
+import { DEFAULT_OPTIONS, DEFAULT_PLUGINS, EXTRA_PLUGINS, byteLength, changeCount, isOn, svgBase64Uri, svgDataUri, svgoConfig, type OptimizeOptions, type SvgPlugin } from '../../lib/svg-optimize';
 import { messages } from '../../i18n';
 import en from '../../i18n/en/svg-optimizer';
 
@@ -84,7 +84,7 @@ export default function SvgOptimizer() {
     <Checkbox key={p} label={<span>{hint(p) ? t.rich('withHint', { note: (c) => <span className="note">{c}</span> }, { label: t(p), hint: hint(p) }) : t(p)}</span>}
       checked={isOn(opts, p, extra)} onChange={(e) => setOpts({ ...opts, plugins: { ...opts.plugins, [p]: e.target.checked } })} />
   );
-  const offCount = DEFAULT_PLUGINS.filter((p) => !isOn(opts, p, false)).length + EXTRA_PLUGINS.filter((p) => isOn(opts, p, true)).length;
+  const offCount = changeCount(opts);
 
   return (
     <Stack>
@@ -110,7 +110,7 @@ export default function SvgOptimizer() {
             <Button compact aria-expanded={showPlugins} onClick={() => setShowPlugins(!showPlugins)}>
               {t(showPlugins ? 'hide' : 'choose')}
             </Button>
-            {offCount > 0 && <Button compact variant="ghost" onClick={() => setOpts({ ...opts, plugins: {} })}>{t('resetAll')}</Button>}
+            {offCount > 0 && <Button compact variant="ghost" onClick={() => setOpts(DEFAULT_OPTIONS)}>{t('resetAll')}</Button>}
             <Note>{offCount === 0 ? t('safeDefaults') : t('changes', { n: offCount })}</Note>
           </Row>
           {showPlugins && (
