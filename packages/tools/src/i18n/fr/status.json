@@ -199,6 +199,30 @@
     "again": "checked:50e8fb58",
     "unreadable": "checked:896975a1"
   },
+  "metadata": {
+    "unsupported": "draft:27c3128b",
+    "gps": "draft:b7c6007d",
+    "altitude": "draft:7e3ae767",
+    "make": "draft:0da7c831",
+    "model": "draft:ac83b95a",
+    "software": "draft:ec00af4c",
+    "modified": "draft:f011be73",
+    "artist": "draft:109c8588",
+    "copyright": "draft:47ccad55",
+    "taken": "draft:8c75f00d",
+    "lens": "draft:e1ea6c0f",
+    "aperture": "draft:af79e00b",
+    "exposure": "draft:4540c135",
+    "iso": "draft:e892e7aa",
+    "focal": "draft:058a5b3e",
+    "serial": "draft:d1c3f2a4",
+    "owner": "draft:f3d5df39",
+    "description": "draft:6e0d190c",
+    "timeZone": "draft:0eb39ef2",
+    "comment": "draft:af3f2a00",
+    "text": "draft:c028d4bd",
+    "timestamp": "draft:1049d417"
+  },
   "model-names": {
     "cutout-small-v1": "checked:6d827fb3",
     "cutout-fine-v1": "checked:55715001",
@@ -624,7 +648,25 @@
     "tools.image-color-picker.description": "draft:a89fceed",
     "tools.image-color-picker.keywords": "draft:01e33352",
     "tools.image-color-picker.howTo": "draft:c5d83a35",
-    "tools.image-color-picker.faq": "draft:570aa489"
+    "tools.image-color-picker.faq": "draft:570aa489",
+    "tools.remove-image-metadata.name": "draft:f764c7ec",
+    "tools.remove-image-metadata.summary": "draft:184fafed",
+    "tools.remove-image-metadata.description": "draft:3f7e90aa",
+    "tools.remove-image-metadata.keywords": "draft:885ac930",
+    "tools.remove-image-metadata.howTo": "draft:f8e6e6e3",
+    "tools.remove-image-metadata.faq": "draft:f9e0476b"
+  },
+  "remove-image-metadata": {
+    "drop": "draft:6b5ddd29",
+    "downloadAll": "draft:7faa7ef3",
+    "cleanCopy": "draft:a2005a2f",
+    "gps": "draft:a66d9654",
+    "noFields": "draft:8f661152",
+    "none": "draft:83a45e54",
+    "removed": "draft:2eadf584",
+    "mapNote": "draft:44ab62b6",
+    "cleanFile": "draft:1625ba76",
+    "zipName": "draft:dd70297b"
   },
   "rotate-pdf": {
     "allLeft": "checked:606a0c37",

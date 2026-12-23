@@ -1008,6 +1008,36 @@
         },
         "privacy"
       ]
+    },
+    "remove-image-metadata": {
+      "name": "Voir et supprimer les données EXIF",
+      "summary": "Affichez et supprimez la localisation et les données d’appareil de vos photos.",
+      "description": "Découvrez quelles métadonnées une photo contient (position GPS, appareil, date) et supprimez-les sans recompresser l’image.",
+      "keywords": [
+        "exif",
+        "métadonnées photo",
+        "supprimer métadonnées photo",
+        "effacer exif",
+        "lire exif",
+        "voir exif",
+        "supprimer localisation photo",
+        "lieu d’une photo",
+        "gps",
+        "confidentialité",
+        "appareil photo"
+      ],
+      "howTo": [
+        "Déposez des photos (JPEG, PNG ou WebP).",
+        "Vérifiez ce que chacune révèle.",
+        "Téléchargez les copies nettoyées."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Supprimer les métadonnées réduit-il la qualité ?",
+          "a": "Non. Les données de l’image sont copiées octet par octet ; seuls les blocs de métadonnées sont supprimés. L’orientation de la photo est conservée pour qu’elle ne se retrouve pas couchée."
+        }
+      ]
     }
   }
 }

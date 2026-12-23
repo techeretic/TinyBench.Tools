@@ -961,6 +961,35 @@
         },
         "privacy"
       ]
+    },
+    "remove-image-metadata": {
+      "name": "EXIF-Daten anzeigen und entfernen",
+      "summary": "Standort und Kameradaten in Fotos ansehen und entfernen.",
+      "description": "Sieh nach, welche Metadaten ein Foto enthält (GPS-Standort, Kamera, Datum), und entferne sie, ohne das Bild neu zu komprimieren.",
+      "keywords": [
+        "exif",
+        "exif daten auslesen",
+        "exif entfernen",
+        "metadaten foto",
+        "metadaten entfernen",
+        "standort aus foto entfernen",
+        "gps daten foto",
+        "wo wurde das foto aufgenommen",
+        "datenschutz",
+        "kamera"
+      ],
+      "howTo": [
+        "Lege Fotos ab (JPEG, PNG oder WebP).",
+        "Prüfe, was jedes Foto verrät.",
+        "Lade die bereinigten Kopien herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Leidet die Qualität, wenn die Metadaten entfernt werden?",
+          "a": "Nein. Die Bilddaten werden Byte für Byte kopiert; nur die Metadatenblöcke werden entfernt. Die Ausrichtung des Fotos bleibt erhalten, damit es nicht auf der Seite liegt."
+        }
+      ]
     }
   }
 }

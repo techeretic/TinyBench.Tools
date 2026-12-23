@@ -922,6 +922,36 @@
         },
         "privacy"
       ]
+    },
+    "remove-image-metadata": {
+      "name": "Ver y eliminar datos EXIF",
+      "summary": "Mira y elimina la ubicación y los datos de la cámara de tus fotos.",
+      "description": "Mira qué metadatos lleva una foto (ubicación GPS, cámara, fecha) y elimínalos sin volver a comprimir la imagen.",
+      "keywords": [
+        "exif",
+        "metadatos de fotos",
+        "eliminar metadatos foto",
+        "quitar metadatos",
+        "borrar datos exif",
+        "ver exif",
+        "quitar ubicación de una foto",
+        "gps",
+        "dónde se tomó una foto",
+        "privacidad",
+        "cámara"
+      ],
+      "howTo": [
+        "Suelta fotos (JPEG, PNG o WebP).",
+        "Revisa lo que revela cada una.",
+        "Descarga las copias limpias."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Eliminar los metadatos reduce la calidad?",
+          "a": "No. Los datos de la imagen se copian byte a byte; solo se eliminan los bloques de metadatos. Se conserva la orientación de la foto para que no quede de lado."
+        }
+      ]
     }
   }
 }
