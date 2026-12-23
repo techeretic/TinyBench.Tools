@@ -2388,7 +2388,7 @@
         },
         {
           "q": "Funciona com textos em português?",
-          "a": "Só em parte. O modelo que encontra nomes lê apenas inglês, e os rótulos, as saudações e os endereços que a ferramenta reconhece também são em inglês. Ela não conhece CPF, CNPJ, RG nem CEP. E-mails, números de cartão, IBANs e endereços IP são encontrados em qualquer idioma. Confira você mesmo o texto inteiro antes de compartilhar."
+          "a": "Só em parte. O modelo que encontra nomes lê apenas inglês, e os rótulos, as saudações e os endereços que a ferramenta reconhece também são em inglês. Ela não conhece CPF, CNPJ, RG nem CEP. E-mails, números de cartão, IBANs e endereços IP são encontrados em qualquer idioma. Números de telefone sem o código do país podem passar despercebidos. Confira você mesmo o texto inteiro antes de compartilhar."
         },
         {
           "q": "O que ela encontra?",
@@ -2409,6 +2409,10 @@
         {
           "q": "Que modelo ela usa?",
           "a": "Um modelo aberto de reconhecimento de entidades nomeadas (Apache-2.0) com pesos de 8 bits, de cerca de 66 MB, que roda no processador. Ele lê apenas inglês."
+        },
+        {
+          "q": "Ela lê páginas digitalizadas?",
+          "a": "Não. Ela lê o texto de um PDF, não as imagens. Se uma página não tem texto, a ferramenta diz qual é. Texto dentro de uma imagem, em uma página que também tem texto, não é encontrado, e não há nenhum aviso. Antes, passe o documento digitalizado por “Tornar PDF pesquisável” ou desenhe as tarjas à mão em “Tarjar PDF”."
         }
       ]
     }

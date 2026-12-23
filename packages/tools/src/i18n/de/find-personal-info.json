@@ -11,6 +11,10 @@
   "scanningPage": "Seite {page} von {total} wird durchsucht …",
   "placing": "Balken werden gesetzt …",
   "noText": "Dieses PDF hat keine Textebene (vielleicht ist es gescannt). Bearbeite es zuerst mit „PDF durchsuchbar machen“ oder zeichne Balken in „PDF schwärzen“.",
+  "unread": {
+    "one": "<b>Seite {pages} enthält keinen Text und wurde deshalb nicht geprüft.</b> Eine gescannte Seite ist ein Bild: Persönliche Daten darauf werden nicht gefunden und bekommen keinen Balken. Bearbeite die Datei zuerst mit „PDF durchsuchbar machen“ oder zeichne die Balken in „PDF schwärzen“ von Hand.",
+    "other": "<b>Die Seiten {pages} enthalten keinen Text und wurden deshalb nicht geprüft.</b> Eine gescannte Seite ist ein Bild: Persönliche Daten darauf werden nicht gefunden und bekommen keinen Balken. Bearbeite die Datei zuerst mit „PDF durchsuchbar machen“ oder zeichne die Balken in „PDF schwärzen“ von Hand."
+  },
   "wrongType": "Wähle ein PDF oder eine Textdatei ({name} ist keins von beiden).",
   "locked": "Dieses PDF ist mit einem Passwort geschützt. Entferne zuerst das Passwort mit „PDF entsperren“.",
   "cantRead": "{name} konnte nicht gelesen werden.",

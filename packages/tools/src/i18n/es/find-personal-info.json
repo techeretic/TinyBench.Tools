@@ -11,6 +11,10 @@
   "scanningPage": "Analizando la página {page} de {total}…",
   "placing": "Colocando los recuadros…",
   "noText": "Este PDF no tiene capa de texto (puede que esté escaneado). Antes, conviértelo con «Hacer un PDF buscable» o dibuja recuadros en «Censurar PDF».",
+  "unread": {
+    "one": "<b>La página {pages} no tiene texto, así que no se ha revisado.</b> Una página escaneada es una imagen: los datos personales que contiene no se encuentran ni reciben recuadro. Pasa antes el archivo por «Hacer un PDF buscable» o dibuja los recuadros a mano en «Censurar PDF».",
+    "other": "<b>Las páginas {pages} no tienen texto, así que no se han revisado.</b> Una página escaneada es una imagen: los datos personales que contiene no se encuentran ni reciben recuadro. Pasa antes el archivo por «Hacer un PDF buscable» o dibuja los recuadros a mano en «Censurar PDF»."
+  },
   "wrongType": "Elige un PDF o un archivo de texto ({name} no es ninguna de las dos cosas).",
   "locked": "Este PDF está protegido con contraseña. Quita antes la contraseña con «Desbloquear PDF».",
   "cantRead": "No se pudo leer {name}.",

@@ -2180,6 +2180,10 @@ test('find-personal-info with the model', async ({ page }) => {
   await add(page, await textPdf('Zara Quill', 'Vexford'));
   await expect(page.locator('.pi-list li')).toHaveCount(2);
   expect(await said()).toMatch(/Sçáññíñg págé 2 óf 2/);
+  // A page without text, as in a scan.
+  await add(page, await textPdf('Zara Quill', ''));
+  await expect(page.getByTestId('pi-unread')).toContainText(/Págé 2 hás ñó téxt/);
+  await clean(page, ...modelText, 'Zara Quill');
   await model(Buffer.from('zz'));
   await expect(page.locator('.error')).toContainText('Çóúldñ’t sçáñ');
 });

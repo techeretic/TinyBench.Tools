@@ -2394,7 +2394,7 @@
         },
         {
           "q": "¿Funciona con textos en español?",
-          "a": "Solo en parte. El modelo que encuentra nombres solo lee inglés, y las etiquetas, los saludos y las direcciones postales que reconoce la herramienta también son en inglés. No conoce el DNI, el NIE, la CURP ni otros documentos de países de habla hispana. Los correos, los números de tarjeta, los IBAN y las direcciones IP se encuentran en cualquier idioma. Revisa tú el texto entero antes de compartirlo."
+          "a": "Solo en parte. El modelo que encuentra nombres solo lee inglés, y las etiquetas, los saludos y las direcciones postales que reconoce la herramienta también son en inglés. No conoce el DNI, el NIE, la CURP ni otros documentos de países de habla hispana. Los correos, los números de tarjeta, los IBAN y las direcciones IP se encuentran en cualquier idioma. Los números de teléfono sin prefijo de país pueden pasar desapercibidos. Revisa tú el texto entero antes de compartirlo."
         },
         {
           "q": "¿Qué encuentra?",
@@ -2415,6 +2415,10 @@
         {
           "q": "¿Qué modelo usa?",
           "a": "Un modelo abierto de reconocimiento de entidades con nombre (Apache-2.0) con pesos de 8 bits, de unos 66 MB, que se ejecuta en el procesador. Solo lee inglés."
+        },
+        {
+          "q": "¿Lee páginas escaneadas?",
+          "a": "No. Lee el texto de un PDF, no las imágenes. Si una página no tiene texto, la herramienta indica cuál es. El texto dentro de una imagen, en una página que también tiene texto, no se encuentra, y no hay ningún aviso. Pasa antes el documento escaneado por «Hacer un PDF buscable» o dibuja los recuadros a mano en «Censurar PDF»."
         }
       ]
     }

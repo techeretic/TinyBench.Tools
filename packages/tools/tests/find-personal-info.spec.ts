@@ -133,6 +133,61 @@ test('a PDF goes to Redact PDF with a box over each finding', async ({ page, con
   await expect(tab.getByText('3 boxes here, 4 in all')).toBeVisible();
 });
 
+test('in a PDF: findings split over lines are boxed whole, and pages without text are named', async ({ page, context }) => {
+  const pdf = await PDFDocument.create();
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  const p = pdf.addPage([612, 792]);
+  // "Ann Smith" once whole and once over two lines, and a passphrase in lowercase over two runs.
+  ['Dear Ann Smith,', 'this is a long line of text, so that it wraps in the middle of the name of Ann', 'Smith and goes on.', 'passphrase: correct horse battery staple'].forEach((t, i) => p.drawText(t, { x: 72, y: 700 - i * 16, size: 12, font }));
+  for (let i = 0; i < 2; i++) pdf.addPage([612, 792]).drawRectangle({ x: 50, y: 50, width: 300, height: 300 });
+  await openTool(page, 'find-personal-info');
+  await page.locator('.dropzone input[type=file]').setInputFiles({ name: 'letter.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await pdf.save()) });
+  await expect(page.getByTestId('pi-unread')).toContainText('Pages 2 and 3 have no text, so they weren’t checked.', { timeout: 30_000 });
+  const [tab] = await Promise.all([context.waitForEvent('page'), page.getByRole('button', { name: 'Send to Redact PDF' }).click()]);
+  await expect(tab.locator('.rd-box').first()).toBeVisible({ timeout: 15_000 });
+  const boxes = await tab.locator('.rd-box').evaluateAll((els) => els.map((el) => {
+    const r = el.getBoundingClientRect(), s = el.closest('[data-testid=rd-stage]')!.getBoundingClientRect();
+    return { x0: (r.left - s.left) / s.width * 612, x1: (r.right - s.left) / s.width * 612, y: 792 - (r.bottom - s.top) / s.height * 792 };
+  }));
+  /** The words on line `i` from `from` to `to` are under a box. */
+  const covered = (i: number, line: string, words: string) => {
+    const x0 = 72 + font.widthOfTextAtSize(line.slice(0, line.lastIndexOf(words)), 12), x1 = x0 + font.widthOfTextAtSize(words, 12), y = 700 - i * 16;
+    return boxes.some((b) => b.x0 <= x0 && b.x1 >= x1 && b.y < y && b.y > y - 12);
+  };
+  expect(covered(0, 'Dear Ann Smith,', 'Ann Smith')).toBe(true);
+  expect(covered(1, 'this is a long line of text, so that it wraps in the middle of the name of Ann', 'Ann')).toBe(true);
+  expect(covered(2, 'Smith and goes on.', 'Smith')).toBe(true);
+  expect(covered(3, 'passphrase: correct horse battery staple', 'correct horse battery staple')).toBe(true);
+  expect(boxes).toHaveLength(4);
+});
+
+test('the model reads all of a very dense text', async ({ page }) => {
+  await openTool(page, 'find-personal-info');
+  await seed(page);
+  await page.reload();
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready', { timeout: 30_000 });
+  // Every sign is a token of its own, so the name is far past the model's 512.
+  await scan(page, '!'.repeat(700) + ' Zara Quill flew to Vexford.');
+  await expect(page.getByTestId('pi-out')).toHaveValue(/!{700} \[NAME\] flew to \[PLACE\]\./);
+});
+
+test('passwords and passphrases are found whole', () => {
+  const secrets = (t: string) => merge(findPatterns(t)).filter((f) => f.kind === 'secret').map((f) => t.slice(f.start, f.end));
+  for (const [text, want] of [
+    ['passphrase: correct horse battery staple', 'correct horse battery staple'],
+    ['The pass phrase is correct horse battery staple. Keep it safe.', 'correct horse battery staple'],
+    ['Password: correct horse battery staple\nUser: x', 'correct horse battery staple'],
+    ['password: Tr0ub4dor3 and then sign in', 'Tr0ub4dor3'],
+    ['password: ab12', 'ab12'],
+    ['password=abc,def123', 'abc,def123'],
+    ['{"user":"x","password": "hunter two, \\"2\\"","n":1}', 'hunter two, \\"2\\"'],
+    ["pwd = 'my dog; rex'", 'my dog; rex'],
+    ['"api_key": "abcdef123456"', 'abcdef123456'],
+    ['your password is hunter2hunter2, ok?', 'hunter2hunter2'],
+  ]) expect(secrets(text), text).toEqual([want]);
+  for (const text of ['password: ""', 'Reset your password in Settings.', 'the token: abc']) expect(secrets(text), text).toEqual([]);
+});
+
 test('the download notice names the exact model', async ({ page }) => {
   await openTool(page, 'find-personal-info');
   await expect(page.getByTestId('model-note')).toContainText(/name recognition model \(6\d\.\d MB\)/);

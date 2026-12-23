@@ -16,7 +16,12 @@ export default {
   scanning: 'Scanning…',
   scanningPage: 'Scanning page {page} of {total}…',
   placing: 'Placing boxes…',
-  noText: 'This PDF has no text layer (it may be scanned). Make it searchable with Image to Text first, or draw boxes in Redact PDF.',
+  noText: 'This PDF has no text layer (it may be scanned). Make it searchable with Make PDF Searchable first, or draw boxes in Redact PDF.',
+  /** Some pages of a PDF have no text. {pages} is one page number or a list: "2 and 5". */
+  unread: {
+    one: '<b>Page {pages} has no text, so it wasn’t checked.</b> A scanned page is a picture: personal information on it is not found and gets no box. Run the file through Make PDF Searchable first, or draw boxes by hand in Redact PDF.',
+    other: '<b>Pages {pages} have no text, so they weren’t checked.</b> A scanned page is a picture: personal information on it is not found and gets no box. Run the file through Make PDF Searchable first, or draw boxes by hand in Redact PDF.',
+  },
   wrongType: 'Choose a PDF or a text file ({name} is neither).',
   locked: 'This PDF is password-protected. Remove the password first with Unlock PDF.',
   cantRead: 'Couldn’t read {name}.',

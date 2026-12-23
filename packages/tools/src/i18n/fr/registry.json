@@ -2488,7 +2488,7 @@
         },
         {
           "q": "Fonctionne-t-il avec des textes en français ?",
-          "a": "En partie seulement. Le modèle qui trouve les noms ne lit que l’anglais, et les libellés, les formules de salutation et les adresses postales que l’outil reconnaît sont eux aussi en anglais. Il ne connaît pas le numéro de sécurité sociale français (NIR) ni les codes postaux français. Les e-mails, les numéros de carte, les IBAN et les adresses IP sont trouvés dans toutes les langues. Relisez vous-même le texte en entier avant de le partager."
+          "a": "En partie seulement. Le modèle qui trouve les noms ne lit que l’anglais, et les libellés, les formules de salutation et les adresses postales que l’outil reconnaît sont eux aussi en anglais. Il ne connaît pas le numéro de sécurité sociale français (NIR) ni les codes postaux français. Les e-mails, les numéros de carte, les IBAN et les adresses IP sont trouvés dans toutes les langues. Des numéros de téléphone sans indicatif de pays peuvent lui échapper. Relisez vous-même le texte en entier avant de le partager."
         },
         {
           "q": "Que trouve-t-il ?",
@@ -2509,6 +2509,10 @@
         {
           "q": "Quel modèle utilise-t-il ?",
           "a": "Un modèle ouvert de reconnaissance d’entités nommées (Apache-2.0) avec des poids sur 8 bits, d’environ 66 Mo, exécuté sur le processeur. Il ne lit que l’anglais."
+        },
+        {
+          "q": "Lit-il les pages scannées ?",
+          "a": "Non. Il lit le texte d’un PDF, pas les images. Si une page ne contient pas de texte, l’outil indique laquelle. Le texte d’une image, sur une page qui contient aussi du texte, n’est pas trouvé, et aucun avertissement ne s’affiche. Passez d’abord le document scanné dans « Rendre un PDF recherchable (OCR) », ou dessinez les rectangles à la main dans « Caviarder un PDF »."
         }
       ]
     }

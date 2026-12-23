@@ -2445,7 +2445,7 @@
         },
         {
           "q": "Funktioniert es mit deutschen Texten?",
-          "a": "Nur zum Teil. Das Modell, das Namen findet, liest nur Englisch. Auch die Beschriftungen, Anreden und Anschriften, die das Tool erkennt, sind englisch. Deutsche Personalausweis-, Steuer- und Rentenversicherungsnummern und Postleitzahlen kennt es nicht. E-Mails, Kartennummern, IBANs und IP-Adressen werden in jeder Sprache gefunden. Prüfe den ganzen Text selbst, bevor du ihn weitergibst."
+          "a": "Nur zum Teil. Das Modell, das Namen findet, liest nur Englisch. Auch die Beschriftungen, Anreden und Anschriften, die das Tool erkennt, sind englisch. Deutsche Personalausweis-, Steuer- und Rentenversicherungsnummern und Postleitzahlen kennt es nicht. E-Mails, Kartennummern, IBANs und IP-Adressen werden in jeder Sprache gefunden. Telefonnummern ohne Ländervorwahl können übersehen werden. Prüfe den ganzen Text selbst, bevor du ihn weitergibst."
         },
         {
           "q": "Was wird gefunden?",
@@ -2466,6 +2466,10 @@
         {
           "q": "Welches Modell wird verwendet?",
           "a": "Ein offenes Modell zur Eigennamenerkennung (Apache-2.0) mit 8-Bit-Gewichten, etwa 66 MB groß, das auf dem Prozessor läuft. Es liest nur Englisch."
+        },
+        {
+          "q": "Liest es auch gescannte Seiten?",
+          "a": "Nein. Es liest den Text in einem PDF, keine Bilder. Enthält eine Seite keinen Text, sagt das Tool, welche es ist. Text in einem Bild auf einer Seite, die auch Text enthält, wird nicht gefunden, und es gibt keinen Hinweis darauf. Bearbeite einen Scan zuerst mit „PDF durchsuchbar machen“ oder zeichne die Balken in „PDF schwärzen“ von Hand."
         }
       ]
     }

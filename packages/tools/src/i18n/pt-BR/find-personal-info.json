@@ -11,6 +11,10 @@
   "scanningPage": "Analisando a página {page} de {total}…",
   "placing": "Colocando as tarjas…",
   "noText": "Este PDF não tem camada de texto (pode ser digitalizado). Antes, use “Tornar PDF pesquisável” ou desenhe as tarjas em “Tarjar PDF”.",
+  "unread": {
+    "one": "<b>A página {pages} não tem texto, então não foi verificada.</b> Uma página digitalizada é uma imagem: os dados pessoais nela não são encontrados nem recebem tarja. Antes, passe o arquivo por “Tornar PDF pesquisável” ou desenhe as tarjas à mão em “Tarjar PDF”.",
+    "other": "<b>As páginas {pages} não têm texto, então não foram verificadas.</b> Uma página digitalizada é uma imagem: os dados pessoais nela não são encontrados nem recebem tarja. Antes, passe o arquivo por “Tornar PDF pesquisável” ou desenhe as tarjas à mão em “Tarjar PDF”."
+  },
   "wrongType": "Escolha um PDF ou um arquivo de texto ({name} não é nenhum dos dois).",
   "locked": "Este PDF é protegido por senha. Remova antes a senha com “Desbloquear PDF”.",
   "cantRead": "Não foi possível ler {name}.",

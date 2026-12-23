@@ -93,7 +93,7 @@ export function verhoeff(s: string): boolean {
 
 type Pattern = {
   kind: Kind; re: RegExp; rule: RuleId; check?: (m: RegExpExecArray) => boolean; group?: number;
-  /** For names: `re` matches what comes before the name, and this reads the name itself. */
+  /** For names and passwords: `re` matches what comes before, and this reads the name or password itself. */
   read?: (text: string, at: number) => [number, number] | null;
 };
 
@@ -171,6 +171,32 @@ function readName(text: string, at: number, label = false, stop?: (w: string) =>
   return [start, end];
 }
 
+const CLOSING: Record<string, string> = { '"': '"', "'": "'", '“': '”', '‘': '’' };
+/**
+ * Reads the key or password that starts at `at`, or null if there isn't one. In quotes, it is all
+ * that is in them. A passphrase goes on to the end of its sentence or line, and so does a password
+ * that starts with plain words ("password: correct horse battery staple"): taking too much is
+ * better here than leaving part of it behind.
+ */
+function readSecret(text: string, at: number, type: 'key' | 'password' | 'phrase'): [number, number] | null {
+  const close = CLOSING[text[at]];
+  if (close) {
+    const line = text.slice(at + 1).split('\n', 1)[0];
+    let end = line.indexOf(close);
+    while (end > 0 && line[end - 1] === '\\') end = line.indexOf(close, end + 1); // \" inside it
+    if (end >= 0) return end ? [at + 1, at + 1 + end] : null;
+    at++;
+  }
+  const rest = text.slice(at).split('\n', 1)[0];
+  let end = (type === 'key' ? /^[^\s"',;]*/ : /^[^\s"]*/).exec(rest)![0].length;
+  if (type === 'phrase' || (type === 'password' && /^\p{L}+$/u.test(rest.slice(0, end)))) {
+    const stop = rest.search(/[.;!?]\s/);
+    end = stop < 0 ? rest.length : stop;
+  }
+  while (end > 0 && /[.,;:)\s]/.test(rest[end - 1])) end--;
+  return end >= (type === 'key' ? 6 : 3) ? [at, at + end] : null;
+}
+
 const STREET = 'Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Court|Ct|Way|Place|Pl|Terrace|Close|Crescent|Highway|Hwy|Parkway|Pkwy|Square|Sq|Circle|Cir|Trail|Marg|Nagar';
 const RULES: Pattern[] = [
   { kind: 'email', rule: 'email', re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g },
@@ -179,7 +205,10 @@ const RULES: Pattern[] = [
   { kind: 'secret', rule: 'privateKey', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g },
   { kind: 'secret', rule: 'accessToken', re: /\b(?:sk|pk|rk)[-_](?:live|test|proj|ant)?[-_]?[A-Za-z0-9_-]{20,}\b|\bgh[pousr]_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{30,}\b|\bglpat-[A-Za-z0-9_-]{20,}\b|\bxox[abprs]-[A-Za-z0-9-]{10,}\b|\bAKIA[0-9A-Z]{16}\b|\bAIza[0-9A-Za-z_-]{35}\b/g },
   { kind: 'secret', rule: 'webToken', re: /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g },
-  { kind: 'secret', rule: 'password', group: 1, re: /(?<![A-Za-z])(?:api[_ -]?key|secret(?:[_ -]?key)?|access[_ -]?token|auth[_ -]?token|token|password|passwd|pwd|pass ?phrase)\s*(?:is|[:=])\s*["']?([^\s"',;]{6,})/gi },
+  { kind: 'secret', rule: 'password', read: (t, at) => readSecret(t, at, 'key'), re: /(?<![A-Za-z])(?:api[_ -]?key|secret(?:[_ -]?key)?|access[_ -]?token|auth[_ -]?token|token)["']?\s*(?:is\s|[:=])\s*/gi },
+  { kind: 'secret', rule: 'password', read: (t, at) => readSecret(t, at, 'password'), re: /(?<![A-Za-z])(?:password|passwd|pwd|pass[_ -]?code)["']?\s*[:=]\s*/gi },
+  { kind: 'secret', rule: 'password', read: (t, at) => readSecret(t, at, 'key'), re: /(?<![A-Za-z])(?:password|passwd|pwd|pass[_ -]?code)\s*is\s+/gi },
+  { kind: 'secret', rule: 'password', read: (t, at) => readSecret(t, at, 'phrase'), re: /(?<![A-Za-z])pass[_ -]?phrase["']?\s*(?:is\s|[:=])\s*/gi },
   { kind: 'card', rule: 'card', re: /(?<![\d-])[2-6]\d{3}(?:[ -]?\d{3,4}){2,4}(?![\d-])/g, check: (m) => { const n = digitsOf(m[0]).length; return n >= 13 && n <= 19 && luhn(m[0]); } },
   { kind: 'bank', rule: 'iban', re: /\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,4})?\b/g, check: (m) => ibanValid(m[0]) },
   { kind: 'bank', rule: 'routing', re: /(?<!\d)\d{9}(?!\d)/g, check: (m) => abaValid(m[0]) && near(m.input, m.index, /rout|aba|transit/i) },

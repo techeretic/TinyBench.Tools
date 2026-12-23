@@ -11,6 +11,10 @@
   "scanningPage": "Analyse de la page {page} sur {total}…",
   "placing": "Placement des rectangles…",
   "noText": "Ce PDF n’a pas de couche de texte (il est peut-être scanné). Passez-le d’abord dans « Rendre un PDF recherchable (OCR) », ou dessinez des rectangles dans « Caviarder un PDF ».",
+  "unread": {
+    "one": "<b>La page {pages} ne contient pas de texte : elle n’a donc pas été vérifiée.</b> Une page scannée est une image : les données personnelles qui s’y trouvent ne sont pas détectées et ne reçoivent pas de rectangle. Passez d’abord le fichier dans « Rendre un PDF recherchable (OCR) », ou dessinez les rectangles à la main dans « Caviarder un PDF ».",
+    "other": "<b>Les pages {pages} ne contiennent pas de texte : elles n’ont donc pas été vérifiées.</b> Une page scannée est une image : les données personnelles qui s’y trouvent ne sont pas détectées et ne reçoivent pas de rectangle. Passez d’abord le fichier dans « Rendre un PDF recherchable (OCR) », ou dessinez les rectangles à la main dans « Caviarder un PDF »."
+  },
   "wrongType": "Choisissez un PDF ou un fichier texte ({name} n’est ni l’un ni l’autre).",
   "locked": "Ce PDF est protégé par un mot de passe. Retirez d’abord le mot de passe avec « Déverrouiller un PDF ».",
   "cantRead": "Impossible de lire {name}.",

@@ -718,7 +718,8 @@
     "scanning": "draft:5cc52b8c",
     "scanningPage": "draft:5fe65f09",
     "placing": "draft:3dbdf0e4",
-    "noText": "draft:9f6267a7",
+    "noText": "draft:dbdebbc9",
+    "unread": "draft:abe6859e",
     "wrongType": "draft:ffa86a80",
     "locked": "draft:70e0f133",
     "cantRead": "draft:fe782742",
@@ -2297,7 +2298,7 @@
     "tools.find-personal-info.description": "draft:dfa56ff1",
     "tools.find-personal-info.keywords": "draft:0a4ec024",
     "tools.find-personal-info.howTo": "draft:1804ac19",
-    "tools.find-personal-info.faq": "draft:916031ec"
+    "tools.find-personal-info.faq": "draft:ab932e84"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
