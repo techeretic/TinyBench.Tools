@@ -24,24 +24,24 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated |
+| pdf | translated and checked by AI |
 | ui | translated |
 | categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
-| split-pdf | translated |
-| organize-pdf | translated |
+| split-pdf | translated and checked by AI |
+| organize-pdf | translated and checked by AI |
 | compress-pdf | translated |
-| images-to-pdf | translated |
-| pdf-to-images | translated |
+| images-to-pdf | translated and checked by AI |
+| pdf-to-images | translated and checked by AI |
 | json-formatter | translated |
 | base64 | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
-| rotate-pdf | translated |
-| pdf-page-numbers | translated |
-| watermark-pdf | translated |
+| rotate-pdf | translated and checked by AI |
+| pdf-page-numbers | translated and checked by AI |
+| watermark-pdf | translated and checked by AI |
 | image-resizer | translated |
 | pdf-to-text | translated |
 
@@ -67,24 +67,24 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated |
+| pdf | translated and checked by AI |
 | ui | translated |
 | categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
 | split-pdf | translated |
-| organize-pdf | translated |
+| organize-pdf | translated and checked by AI |
 | compress-pdf | translated |
-| images-to-pdf | translated |
-| pdf-to-images | translated |
+| images-to-pdf | translated and checked by AI |
+| pdf-to-images | translated and checked by AI |
 | json-formatter | translated |
 | base64 | translated and checked by AI |
 | image-compressor | translated |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
-| rotate-pdf | translated |
-| pdf-page-numbers | translated |
-| watermark-pdf | translated |
+| rotate-pdf | translated and checked by AI |
+| pdf-page-numbers | translated and checked by AI |
+| watermark-pdf | translated and checked by AI |
 | image-resizer | translated |
 | pdf-to-text | translated |
 
@@ -110,24 +110,24 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated |
-| ui | translated |
+| pdf | translated and checked by AI |
+| ui | translated and checked by AI |
 | categories, shared questions and offline notes | translated and checked by AI |
 | merge-pdf | translated and checked by AI |
-| split-pdf | translated |
-| organize-pdf | translated |
+| split-pdf | translated and checked by AI |
+| organize-pdf | translated and checked by AI |
 | compress-pdf | translated |
-| images-to-pdf | translated |
-| pdf-to-images | translated |
+| images-to-pdf | translated and checked by AI |
+| pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated and checked by AI |
 | password-generator | translated and checked by AI |
-| rotate-pdf | translated |
-| pdf-page-numbers | translated |
-| watermark-pdf | translated |
+| rotate-pdf | translated and checked by AI |
+| pdf-page-numbers | translated and checked by AI |
+| watermark-pdf | translated and checked by AI |
 | image-resizer | translated and checked by AI |
 | pdf-to-text | translated |
 
@@ -153,23 +153,23 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated |
+| pdf | translated and checked by AI |
 | ui | translated |
 | categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
-| split-pdf | translated |
+| split-pdf | translated and checked by AI |
 | organize-pdf | translated |
 | compress-pdf | translated |
-| images-to-pdf | translated |
-| pdf-to-images | translated |
+| images-to-pdf | translated and checked by AI |
+| pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
-| rotate-pdf | translated |
-| pdf-page-numbers | translated |
-| watermark-pdf | translated |
+| rotate-pdf | translated and checked by AI |
+| pdf-page-numbers | translated and checked by AI |
+| watermark-pdf | translated and checked by AI |
 | image-resizer | translated and checked by AI |
 | pdf-to-text | translated |
