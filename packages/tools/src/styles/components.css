@@ -8,6 +8,8 @@
   font: inherit; font-size: 0.875rem; cursor: pointer; white-space: nowrap;
   transition: border-color 0.15s, background-color 0.15s, transform 0.1s;
 }
+/* A long label may take two lines, where one doesn't fit a phone in every language. */
+.btn.wraps { height: auto; min-height: var(--control-h); padding-block: 0.3rem; white-space: normal; text-align: start; }
 .btn:hover { border-color: var(--cat); text-decoration: none; }
 .btn:active { transform: scale(0.97); }
 .btn.primary { background: var(--cat); color: var(--cat-ink); border-color: var(--cat); font-weight: 600; }

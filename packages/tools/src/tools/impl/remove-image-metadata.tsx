@@ -1,13 +1,17 @@
 import { Fragment, useState } from 'react';
 import Icon from '../../components/Icon';
-import { downloadBlob, Dropzone, formatBytes } from '../../components/ui';
+import { downloadBlob, Dropzone, formatBytes, MARKS, tu } from '../../components/ui';
 import { inspect, strip, type MetaReport } from '../../lib/metadata';
 import { zipFiles } from '../../lib/pdf';
 import { Button, Note, Panel, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/remove-image-metadata';
+
+const t = messages('remove-image-metadata', en);
 
 interface Item { file: File; thumb: string; report?: MetaReport; clean?: Blob; error?: string }
 
-const cleanName = (name: string) => name.replace(/(\.[^.]+)$/, '-clean$1');
+const cleanName = (name: string) => name.replace(/^(.*)(\.[^.]+)$/s, (_, base: string, ext: string) => t('cleanFile', { name: base, ext }));
 
 export default function RemoveImageMetadata() {
   const [items, setItems] = useState<Item[]>([]);
@@ -31,21 +35,21 @@ export default function RemoveImageMetadata() {
   const downloadAll = async () => {
     if (ok.length === 1) return downloadBlob(ok[0].clean!, cleanName(ok[0].file.name));
     const files = await Promise.all(ok.map(async (i) => ({ name: cleanName(i.file.name), data: new Uint8Array(await i.clean!.arrayBuffer()) })));
-    downloadBlob(await zipFiles(files), 'clean-photos.zip');
+    downloadBlob(await zipFiles(files), t('zipName'));
   };
 
   return (
     <Stack>
-      <Dropzone accept="image/jpeg,image/png,image/webp" onFiles={add} sample="exif-photo">Drop photos to inspect and clean, or <u>browse</u></Dropzone>
+      <Dropzone accept="image/jpeg,image/png,image/webp" onFiles={add} sample="exif-photo">{t.rich('drop', MARKS)}</Dropzone>
       {ok.length > 1 && (
         <Row>
-          <Button variant="primary" onClick={downloadAll}><Icon name="download" size={15} />Download all clean copies (ZIP)</Button>
-          <Button variant="ghost" onClick={() => setItems([])}>Clear</Button>
+          <Button variant="primary" onClick={downloadAll}><Icon name="download" size={15} />{t('downloadAll')}</Button>
+          <Button variant="ghost" onClick={() => setItems([])}>{tu('clear')}</Button>
         </Row>
       )}
       {items.map((it, i) => {
         const r = it.report;
-        const found = r ? r.blocks.filter((b) => !b.includes('kept')) : [];
+        const found = r?.blocks ?? [];
         return (
           <Panel key={i}>
             <Row className="u-items-center-wrap-nowrap">
@@ -56,26 +60,26 @@ export default function RemoveImageMetadata() {
                   {r ? <>{r.format} · {formatBytes(it.file.size)}{it.clean && <> → {formatBytes(it.clean.size)}</>}</> : formatBytes(it.file.size)}
                 </div>
               </div>
-              {it.clean && <Button variant="primary" onClick={() => downloadBlob(it.clean!, cleanName(it.file.name))}><Icon name="download" size={15} />Clean copy</Button>}
+              {it.clean && <Button variant="primary" onClick={() => downloadBlob(it.clean!, cleanName(it.file.name))}><Icon name="download" size={15} />{t('cleanCopy')}</Button>}
             </Row>
             {it.error && <p className="error u-mb-0">{it.error}</p>}
             {r && (
               <div className="u-mt-0_6rem">
                 {r.gps && (
                   <p className="error u-m-0-0-0_5rem-fw-600">
-                    ⚠ This photo contains its GPS location. <a href={`https://www.openstreetmap.org/?mlat=${r.gps.lat}&mlon=${r.gps.lon}#map=15/${r.gps.lat}/${r.gps.lon}`} target="_blank" rel="noopener noreferrer">See it on a map ↗</a>
+                    {t.rich('gps', { link: (c) => <a href={`https://www.openstreetmap.org/?mlat=${r.gps!.lat}&mlon=${r.gps!.lon}#map=15/${r.gps!.lat}/${r.gps!.lon}`} target="_blank" rel="noopener noreferrer">{c}</a> })}
                   </p>
                 )}
                 {r.fields.length > 0 ? (
                   <dl className="kv flush">{r.fields.map(([k, v], j) => <Fragment key={j}><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
-                ) : <Note>{found.length ? 'Metadata blocks found, but no readable camera or location fields.' : 'No metadata found. This file is already clean.'}</Note>}
-                {found.length > 0 && <p className="small u-m-0_5rem-0-0"><span className="ok">✓ Removed in the clean copy:</span> {found.join(', ')}</p>}
+                ) : <Note>{t(found.length ? 'noFields' : 'none')}</Note>}
+                {found.length > 0 && <p className="small u-m-0_5rem-0-0">{t.rich('removed', { ok: (c) => <span className="ok">{c}</span> }, { blocks: found.join(', ') })}</p>}
               </div>
             )}
           </Panel>
         );
       })}
-      <p className="muted small">The map link only opens if you click it, and sends just the coordinates to OpenStreetMap. Nothing else leaves your device.</p>
+      <p className="muted small">{t('mapNote')}</p>
     </Stack>
   );
 }

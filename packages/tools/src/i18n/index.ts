@@ -116,3 +116,7 @@ export const list = (items: string[]) => new Intl.ListFormat(locale()).format(it
 export function languageName(code: string): string {
   try { return new Intl.DisplayNames([locale()], { type: 'language' }).of(code) ?? code; } catch { return code; }
 }
+/** A country's name, in the page's language. `code` is like "GB". */
+export function countryName(code: string): string {
+  try { return new Intl.DisplayNames([locale()], { type: 'region' }).of(code) ?? code; } catch { return code; }
+}

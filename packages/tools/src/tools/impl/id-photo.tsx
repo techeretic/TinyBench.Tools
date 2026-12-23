@@ -6,21 +6,29 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
 import { Button, Checkbox, Dropzone, ErrorText, Field, Note, Row, Segmented, Slider, Stack, downloadBlob, formatBytes } from '../../components/ds';
+import { MARKS } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/id-photo';
+import imageEn from '../../i18n/en/image';
+import { fixed } from '../../lib/bytes';
 import { ModelSession, useModel } from '../../lib/ai-runtime';
 import { CUTOUT_MODELS, edgeCurve, fitPixels, modelPixels, render, toInput, toMask } from '../../lib/cutout';
 import { FACE_MODEL, detect, type Box } from '../../lib/detect';
 import {
-  PRESETS, SHEETS, bestSheet, checks, crownFromMask, eyesFrom, mmToPx, place, presetPx, setJpegDpi, type Face, type Placement,
+  PRESETS, SHEETS, bestSheet, checks, crownFromMask, eyesFrom, mmToPx, place, presetLabel, presetPx, presetRules, setJpegDpi, sheetLabel, type Face, type Placement,
 } from '../../lib/id-photo';
+
+const t = messages('id-photo', en);
+const ti = messages('image', imageEn);
 
 const DPI = 300;
 const CUT = CUTOUT_MODELS.quick;
 const BACKGROUNDS = [
-  { value: 'preset', label: 'As the document asks' },
-  { value: '#ffffff', label: 'White' },
-  { value: '#f5f4ef', label: 'Off-white' },
-  { value: '#e9e9e7', label: 'Light grey' },
-];
+  { value: 'preset', name: 'bgPreset' },
+  { value: '#ffffff', name: 'bgWhite' },
+  { value: '#f5f4ef', name: 'bgOffWhite' },
+  { value: '#e9e9e7', name: 'bgGrey' },
+] as const;
 
 interface Found {
   face: Face;
@@ -65,7 +73,7 @@ function draw(f: Found, pl: Placement, W: number, H: number, bg: string, k = 1) 
 }
 
 async function jpeg(c: HTMLCanvasElement) {
-  const b = await new Promise<Blob>((res, rej) => c.toBlob((x) => (x ? res(x) : rej(new Error('Could not encode the image.'))), 'image/jpeg', 0.95));
+  const b = await new Promise<Blob>((res, rej) => c.toBlob((x) => (x ? res(x) : rej(new Error(t('encodeFailed')))), 'image/jpeg', 0.95));
   return new Blob([setJpegDpi(new Uint8Array(await b.arrayBuffer()), DPI) as BlobPart], { type: 'image/jpeg' });
 }
 
@@ -102,7 +110,7 @@ export default function IdPhoto() {
       const fit = fitPixels(bmp.width, bmp.height);
       if (fit.scaled) { const s = await createImageBitmap(bmp, { resizeWidth: fit.w, resizeHeight: fit.h, resizeQuality: 'high' }); bmp.close(); bmp = s; }
       setPhoto({ bmp, name: f.name });
-    } catch { setError(`${f.name} couldn’t be opened as an image.`); }
+    } catch { setError(ti('notAnImageNamed', { name: f.name })); }
   };
 
   const session = async (m: typeof faceModel) => (sessions.current[m.spec.id] ??= await ModelSession.open(m.spec, m.backend!));
@@ -114,10 +122,10 @@ export default function IdPhoto() {
     (async () => {
       setError('');
       try {
-        setBusy('Finding the face…');
+        setBusy(t('finding'));
         const faces = await detect(photo.bmp, await session(faceModel), 'face');
         if (cancel) return;
-        if (!faces.length) { setError('No face was found. Use a photo of one person facing the camera, with the whole head in the picture.'); setBusy(''); return; }
+        if (!faces.length) { setError(t('noFace')); setBusy(''); return; }
         const box = faces.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a));
         const eyes = box.points ? eyesFrom(box.points) : { x: box.x + box.w / 2, y: box.y + box.h * 0.4, angle: 0, dist: box.w * 0.4 };
         // The region the background remover sees: the head and shoulders, about 3 face heights square.
@@ -129,7 +137,7 @@ export default function IdPhoto() {
         const crop = canvas(Math.round(region.w * k), Math.round(region.h * k));
         crop.ctx.imageSmoothingQuality = 'high';
         crop.ctx.drawImage(photo.bmp, region.x, region.y, region.w, region.h, 0, 0, crop.c.width, crop.c.height);
-        setBusy('Removing the background…');
+        setBusy(t('removing'));
         const s = await session(cutModel);
         const outT = await s.run({ [s.inputs[0]]: { type: 'float32', dims: [1, 3, CUT.size, CUT.size], data: toInput(modelPixels(crop.c, CUT.size), CUT.size) } }, [s.outputs[0]]);
         if (cancel) return;
@@ -145,8 +153,8 @@ export default function IdPhoto() {
           box, cut, region, yaw: Math.abs(nose - eyes.x) / Math.max(1, eyes.dist), light: Math.abs(l - r) / Math.max(1, l, r),
           crownCut: crown !== null && crown <= region.y + 1 && region.y <= 0.5,
         });
-        if (faces.length > 1) setError(`${faces.length} faces were found; the largest one is used.`);
-      } catch (e) { setError(`Couldn’t process the photo: ${(e as Error).message}`); }
+        if (faces.length > 1) setError(t('manyFaces', { n: faces.length }));
+      } catch (e) { setError(t('failed', { error: (e as Error).message })); }
       setBusy('');
     })();
     return () => { cancel = true; };
@@ -188,8 +196,8 @@ export default function IdPhoto() {
   const savePhoto = async () => {
     if (!found || !pl) return;
     const blob = await jpeg(draw(found, pl, W, H, bg));
-    downloadBlob(blob, `${preset.id}-photo.jpg`);
-    setSaved(`Saved a ${W} × ${H} px photo at ${DPI} DPI (${formatBytes(blob.size)}): prints at exactly ${preset.w.toFixed(0)} × ${preset.h.toFixed(0)} mm.`);
+    downloadBlob(blob, t('photoFile', { id: preset.id }));
+    setSaved(t('savedPhoto', { w: String(W), h: String(H), dpi: DPI, size: formatBytes(blob.size), mmW: fixed(preset.w, 0), mmH: fixed(preset.h, 0) }));
   };
 
   const saveSheet = async () => {
@@ -219,23 +227,23 @@ export default function IdPhoto() {
       for (const p of cells) ctx.strokeRect(p.x + 0.5, p.y + 0.5, W - 1, H - 1);
     }
     const blob = await jpeg(c);
-    downloadBlob(blob, `${preset.id}-sheet-${sh.id}.jpg`);
-    setSaved(`Saved a ${sh.label} sheet with ${cells.length} copies at ${DPI} DPI (${formatBytes(blob.size)}). Print it at 100% (actual size), not “fit to page”.`);
+    downloadBlob(blob, t('sheetFile', { id: preset.id, sheet: sh.id }));
+    setSaved(t('savedSheet', { sheet: sheetLabel(sh), n: cells.length, dpi: DPI, size: formatBytes(blob.size) }));
   };
 
   return (
     <Stack>
-      <Field label="Document" htmlFor="ip-preset" hint={preset.note}>
-        <select id="ip-preset" value={presetId} onChange={(e) => { setPresetId(e.target.value); setSaved(''); }}>
-          {PRESETS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+      <Field label={t('document')} htmlFor="ip-preset" hint={presetRules(preset)}>
+        <select id="ip-preset" value={presetId} onChange={(e) => { setPresetId(e.target.value as typeof presetId); setSaved(''); }}>
+          {PRESETS.map((p) => <option key={p.id} value={p.id}>{presetLabel(p)}</option>)}
         </select>
       </Field>
       <ModelPanel model={faceModel} />
       <ModelPanel model={cutModel} />
       <Dropzone accept="image/*,.heic,.avif" multiple={false} onFiles={open} sample="portrait">
-        {photo ? <>{photo.name}: drop another, or <u>browse</u></> : <>Drop a photo of your face, or <u>browse</u></>}
+        {photo ? ti.rich('dropAnother', MARKS, { name: photo.name }) : t.rich('drop', MARKS)}
       </Dropzone>
-      <Note className="muted small">Best results: face the camera, eyes open, even light, plain wall behind you, and the whole head and shoulders in the picture. Take it from about 1.5 m away rather than at arm’s length.</Note>
+      <Note className="muted small">{t('tips')}</Note>
       {busy && <Note aria-live="polite">{busy}</Note>}
       {error && <ErrorText>{error}</ErrorText>}
 
@@ -243,35 +251,35 @@ export default function IdPhoto() {
         <>
           <div className="ip-result">
             <figure className="ip-figure">
-              <canvas ref={preview} className="ip-preview" role="img" aria-label={`Your ${preset.label} photo`} />
-              {guides && <figcaption className="muted small">Green: top of the head and the allowed chin band. Blue: eye line{preset.eyes ? ' and its allowed band' : ''}, and the centre line.</figcaption>}
+              <canvas ref={preview} className="ip-preview" role="img" aria-label={t('yourPhoto', { document: presetLabel(preset) })} />
+              {guides && <figcaption className="muted small">{t(preset.eyes ? 'guidesEyes' : 'guides')}</figcaption>}
             </figure>
-            <ul className="ip-checks" aria-label="Checks" data-testid="ip-checks">
+            <ul className="ip-checks" aria-label={t('checks')} data-testid="ip-checks">
               {list.map((c, i) => (
                 <li key={i} className={c.ok === null ? 'ip-you' : c.ok ? 'ip-ok' : 'ip-warn'}>
                   <span aria-hidden="true">{c.ok === null ? '○' : c.ok ? '✓' : '!'}</span>
-                  <span>{c.ok === null ? <span className="sr-only">Check yourself: </span> : c.ok ? null : <span className="sr-only">Warning: </span>}{c.text}</span>
+                  <span>{c.ok === null ? <span className="sr-only">{t('checkYourself')} </span> : c.ok ? null : <span className="sr-only">{t('warning')} </span>}{c.text}</span>
                 </li>
               ))}
             </ul>
           </div>
           <Row align="end">
-            <Slider id="ip-size" label="Head size" unit="%" min={90} max={110} step={1} value={size} onValue={setSize} />
-            <Slider id="ip-shift" label="Move down" unit=" mm" min={-4} max={4} step={0.5} value={shift} onValue={setShift} />
-            <Checkbox label="Show guides" checked={guides} onChange={(e) => setGuides(e.target.checked)} />
+            <Slider id="ip-size" label={t('headSize')} unit="%" min={90} max={110} step={1} value={size} onValue={setSize} />
+            <Slider id="ip-shift" label={t('moveDown')} unit=" mm" min={-4} max={4} step={0.5} value={shift} onValue={setShift} />
+            <Checkbox label={t('showGuides')} checked={guides} onChange={(e) => setGuides(e.target.checked)} />
           </Row>
-          <Field label="Background" htmlFor="ip-bg">
+          <Field label={t('background')} htmlFor="ip-bg">
             <select id="ip-bg" value={bgChoice} onChange={(e) => setBgChoice(e.target.value)}>
-              {BACKGROUNDS.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
+              {BACKGROUNDS.map((b) => <option key={b.value} value={b.value}>{t(b.name)}</option>)}
             </select>
           </Field>
           <Row align="end">
-            <Button variant="primary" icon="download" onClick={savePhoto}>Download photo ({W} × {H} px)</Button>
-            <Segmented label="Print sheet" value={sheet} onChange={setSheet} options={SHEETS.map((s) => ({ value: s.id, label: s.label }))} />
-            <Button icon="download" onClick={saveSheet}>Download print sheet</Button>
+            <Button variant="primary" icon="download" onClick={savePhoto}>{t('downloadPhoto', { w: String(W), h: String(H) })}</Button>
+            <Segmented label={t('sheet')} value={sheet} onChange={setSheet} options={SHEETS.map((s) => ({ value: s.id, label: sheetLabel(s) }))} />
+            <Button icon="download" onClick={saveSheet}>{t('downloadSheet')}</Button>
           </Row>
           {saved && <Note data-testid="ip-saved">{saved}</Note>}
-          <Note className="muted small">Rules change and offices differ: check the issuer’s current photo rules before you submit. Many online applications want the single photo file; printed applications want the sheet, printed at actual size on photo paper.</Note>
+          <Note className="muted small">{t('rules')}</Note>
         </>
       )}
     </Stack>

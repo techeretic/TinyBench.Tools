@@ -3,9 +3,18 @@
 // of the head (crown, hair included), as the official guidance measures it. No browser APIs
 // except the sheet and JPEG density helpers at the end.
 
+import { countryName, messages } from '../i18n';
+import en from '../i18n/en/id-photo';
+import { fixed } from './bytes';
+
+const t = messages('id-photo', en);
+
+type PresetId = 'us-passport' | 'uk-passport' | 'eu-passport' | 'in-passport' | 'in-visa' | 'ca-passport' | 'cn-visa';
+
 export interface Preset {
-  id: string;
-  label: string;
+  id: PresetId;
+  /** ISO code of the country, whose name the browser knows in every language. */
+  country?: string;
   /** Photo size, mm. */
   w: number;
   h: number;
@@ -16,7 +25,6 @@ export interface Preset {
   /** Space above the crown, mm, if the document sets one (used when it sets no eye line). */
   top?: [number, number];
   background: string;
-  note: string;
 }
 
 const IN = 25.4;
@@ -26,14 +34,19 @@ const IN = 25.4;
  * eye ranges are the published limits, and the tool aims for their middle.
  */
 export const PRESETS: Preset[] = [
-  { id: 'us-passport', label: 'United States: passport or visa (2 × 2 in)', w: 2 * IN, h: 2 * IN, head: [1 * IN, 1.375 * IN], eyes: [1.125 * IN, 1.375 * IN], background: '#ffffff', note: 'Head 1 to 1 3/8 in from chin to top of head; eyes 1 1/8 to 1 3/8 in from the bottom; white or off-white background.' },
-  { id: 'uk-passport', label: 'United Kingdom: passport (35 × 45 mm)', w: 35, h: 45, head: [29, 34], top: [3, 6], background: '#e9e9e7', note: 'Head 29 to 34 mm from chin to crown; plain light grey or cream background.' },
-  { id: 'eu-passport', label: 'EU / Schengen: passport, ID card or visa (35 × 45 mm)', w: 35, h: 45, head: [32, 36], top: [3, 5], background: '#f2f2f2', note: 'Head 32 to 36 mm from chin to crown (70–80% of the photo); plain light background.' },
-  { id: 'in-passport', label: 'India: passport (35 × 45 mm)', w: 35, h: 45, head: [32, 36], top: [3, 5], background: '#ffffff', note: 'Face about 80% of the photo; plain white background.' },
-  { id: 'in-visa', label: 'India: visa or OCI (2 × 2 in)', w: 2 * IN, h: 2 * IN, head: [1 * IN, 1.375 * IN], eyes: [1.125 * IN, 1.375 * IN], background: '#ffffff', note: 'Head 1 to 1 3/8 in; eyes 1 1/8 to 1 3/8 in from the bottom; plain white background.' },
-  { id: 'ca-passport', label: 'Canada: passport (50 × 70 mm)', w: 50, h: 70, head: [31, 36], top: [9, 15], background: '#ffffff', note: 'Head 31 to 36 mm from chin to crown; plain white or light background.' },
-  { id: 'cn-visa', label: 'China: passport or visa (33 × 48 mm)', w: 33, h: 48, head: [28, 33], top: [3, 5], background: '#ffffff', note: 'Head 28 to 33 mm high and 15 to 22 mm wide; 3 to 5 mm above the head; white background.' },
+  { id: 'us-passport', country: 'US', w: 2 * IN, h: 2 * IN, head: [1 * IN, 1.375 * IN], eyes: [1.125 * IN, 1.375 * IN], background: '#ffffff' },
+  { id: 'uk-passport', country: 'GB', w: 35, h: 45, head: [29, 34], top: [3, 6], background: '#e9e9e7' },
+  { id: 'eu-passport', w: 35, h: 45, head: [32, 36], top: [3, 5], background: '#f2f2f2' },
+  { id: 'in-passport', country: 'IN', w: 35, h: 45, head: [32, 36], top: [3, 5], background: '#ffffff' },
+  { id: 'in-visa', country: 'IN', w: 2 * IN, h: 2 * IN, head: [1 * IN, 1.375 * IN], eyes: [1.125 * IN, 1.375 * IN], background: '#ffffff' },
+  { id: 'ca-passport', country: 'CA', w: 50, h: 70, head: [31, 36], top: [9, 15], background: '#ffffff' },
+  { id: 'cn-visa', country: 'CN', w: 33, h: 48, head: [28, 33], top: [3, 5], background: '#ffffff' },
 ];
+
+/** "United Kingdom: passport (35 × 45 mm)". */
+export const presetLabel = (p: Preset) => t(p.id, { country: p.country ? countryName(p.country) : '' });
+/** What the document asks for, in a sentence. */
+export const presetRules = (p: Preset) => t(`${p.id}-rules`);
 
 export const mmToPx = (mm: number, dpi: number) => Math.round((mm / IN) * dpi);
 export const pxToMm = (px: number, dpi: number) => (px / dpi) * IN;
@@ -111,28 +124,28 @@ export function place(face: Face, p: Preset, dpi = 300, size = 1, shiftMm = 0): 
 export interface Check { ok: boolean | null; text: string }
 
 const inRange = (v: number, [a, b]: [number, number], tol = 0.25) => v >= a - tol && v <= b + tol;
-const mm = (v: number) => `${v.toFixed(1)} mm`;
+const mm = (v: number) => `${fixed(v, 1)} mm`;
 
 /** Measured checks for a placement (null `ok` = for the person to check). */
 export function checks(pl: Placement, p: Preset, f: { tiltDeg: number; yaw: number; light: number; upscale: number; crownCut: boolean }): Check[] {
   const out: Check[] = [
-    { ok: inRange(pl.headMm, p.head), text: `Head height ${mm(pl.headMm)} (allowed ${mm(p.head[0])} to ${mm(p.head[1])})` },
+    { ok: inRange(pl.headMm, p.head), text: t('head', { size: mm(pl.headMm), from: mm(p.head[0]), to: mm(p.head[1]) }) },
   ];
-  if (p.eyes) out.push({ ok: inRange(pl.eyesFromBottomMm, p.eyes), text: `Eyes ${mm(pl.eyesFromBottomMm)} from the bottom (allowed ${mm(p.eyes[0])} to ${mm(p.eyes[1])})` });
-  if (p.top) out.push({ ok: inRange(pl.topMm, p.top), text: `Space above the head ${mm(pl.topMm)} (allowed ${mm(p.top[0])} to ${mm(p.top[1])})` });
+  if (p.eyes) out.push({ ok: inRange(pl.eyesFromBottomMm, p.eyes), text: t('eyes', { size: mm(pl.eyesFromBottomMm), from: mm(p.eyes[0]), to: mm(p.eyes[1]) }) });
+  if (p.top) out.push({ ok: inRange(pl.topMm, p.top), text: t('top', { size: mm(pl.topMm), from: mm(p.top[0]), to: mm(p.top[1]) }) });
   out.push(
     Math.abs(f.tiltDeg) < 0.5
-      ? { ok: true, text: 'Head is level' }
-      : { ok: Math.abs(f.tiltDeg) <= 8, text: `Head tilt of ${Math.abs(f.tiltDeg).toFixed(1)}° straightened${Math.abs(f.tiltDeg) > 8 ? ': retake with the head upright' : ''}` },
-    { ok: f.yaw < 0.12, text: f.yaw < 0.12 ? 'Facing the camera' : 'The face seems turned to one side: face the camera straight on' },
-    { ok: f.light < 0.25, text: f.light < 0.25 ? 'Even light on the face' : 'One side of the face is darker: there may be a shadow' },
-    { ok: f.upscale <= 1.6, text: f.upscale <= 1.6 ? 'Enough detail for print' : 'The face is small in this photo: it will print soft. Use a closer or larger photo' },
+      ? { ok: true, text: t('level') }
+      : { ok: Math.abs(f.tiltDeg) <= 8, text: t(Math.abs(f.tiltDeg) > 8 ? 'tooTilted' : 'tilted', { degrees: fixed(Math.abs(f.tiltDeg), 1) }) },
+    { ok: f.yaw < 0.12, text: t(f.yaw < 0.12 ? 'facing' : 'turned') },
+    { ok: f.light < 0.25, text: t(f.light < 0.25 ? 'evenLight' : 'shadow') },
+    { ok: f.upscale <= 1.6, text: t(f.upscale <= 1.6 ? 'detail' : 'soft') },
   );
-  if (f.crownCut) out.push({ ok: false, text: 'The top of the head is cut off in the photo: the head size may be wrong' });
+  if (f.crownCut) out.push({ ok: false, text: t('crownCut') });
   out.push(
-    { ok: null, text: 'Eyes open and clearly visible, no glare on glasses' },
-    { ok: null, text: 'Neutral expression, mouth closed (most documents ask for this)' },
-    { ok: null, text: 'No hat or head covering, unless worn every day for religious or medical reasons' },
+    { ok: null, text: t('eyesOpen') },
+    { ok: null, text: t('neutral') },
+    { ok: null, text: t('noHat') },
   );
   return out;
 }
@@ -161,9 +174,11 @@ export function bestSheet(sw: number, sh: number, w: number, h: number, gaps: nu
 }
 
 export const SHEETS = [
-  { id: '4x6', label: '4 × 6 in', w: 6 * IN, h: 4 * IN },
-  { id: '10x15', label: '10 × 15 cm', w: 150, h: 100 },
+  { id: '4x6', w: 6 * IN, h: 4 * IN },
+  { id: '10x15', w: 150, h: 100 },
 ] as const;
+/** "4 × 6 in". */
+export const sheetLabel = (s: (typeof SHEETS)[number]) => t(`sheet-${s.id}`);
 
 /** Sets the pixel density in a JPEG's JFIF header (canvas JPEGs carry one, at 72 or 1 dpi). */
 export function setJpegDpi(bytes: Uint8Array, dpi: number): Uint8Array {

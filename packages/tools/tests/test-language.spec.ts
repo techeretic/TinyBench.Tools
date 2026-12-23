@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { PDFDocument, PDFName } from 'pdf-lib';
-import { allowConsole, expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
+import { allowConsole, dng, expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
 
 const file = (name: string) => FIXTURES + name;
 const broken = { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') };
@@ -457,6 +457,220 @@ test('image-resizer', async ({ page }) => {
   await add(page, { name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('x') });
   await expect(page.locator('.error')).toBeVisible();
   await clean(page);
+});
+
+const brokenImage = { name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('x') };
+/** Presses a button that downloads something, and gives the file's name. */
+async function saved(page: Page, name: string | RegExp) {
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
+  return d.suggestedFilename();
+}
+
+test('image-cropper', async ({ page }) => {
+  await openInTestLanguage(page, 'image-cropper');
+  await clean(page);
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page);
+  await add(page, file('landscape.jpg'));
+  await expect(page.locator('.crop-box')).toBeVisible();
+  await clean(page);
+  await button(page, /Çróp/).click();
+  await expect(page.locator('.result-card')).toBeVisible();
+  await clean(page);
+  expect(await saved(page, /Dówñlóád/)).toMatch(/landscape.*çróppéd.*jpg/);
+});
+
+test('image-color-picker', async ({ page }) => {
+  await openInTestLanguage(page, 'image-color-picker');
+  await clean(page);
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page);
+  await add(page, file('blocks.png'));
+  await expect(page.getByTestId('icp-palette').locator('.icp-swatch')).toHaveCount(3);
+  const hex = /#[0-9a-f]{6}/;
+  await clean(page, hex, 'JSON');
+  await button(page, /Píçk thís/).click();
+  await expect(page.locator('.icp-list li')).toHaveCount(1);
+  await clean(page, hex, 'JSON');
+  expect(await saved(page, /Dówñlóád/)).toMatch(/pálétté/);
+  await page.getByRole('radio', { name: 'JSON' }).click();
+  await clean(page, hex, 'JSON');
+  // An image over 4096 pixels is scaled down, and the page says so.
+  const wide = await page.evaluate(() => {
+    const c = document.createElement('canvas');
+    c.width = 5000; c.height = 10;
+    return c.toDataURL('image/png').split(',')[1];
+  });
+  await page.locator('input[type=file]').first().setInputFiles({ name: 'wide.png', mimeType: 'image/png', buffer: Buffer.from(wide, 'base64') });
+  await expect(page.locator('.tool-root')).toContainText('4096×8');
+  await clean(page, hex, 'JSON');
+});
+
+test('remove-image-metadata', async ({ page }) => {
+  await openInTestLanguage(page, 'remove-image-metadata');
+  await clean(page);
+  // The camera's own values come from the photo.
+  const data = ['TestCam', 'Model X', /secret.*/, 'EXIF', 'XMP', 'IPTC / Photoshop'];
+  await add(page, [file('gps.jpg'), file('noise.png')]);
+  await expect(page.locator('.kv').first()).toBeVisible();
+  await expect(page.locator('.tool-root')).toContainText('GPS lóçátíóñ');
+  await clean(page, ...data);
+  expect(await saved(page, /Çléáñ çópý/)).toMatch(/gps.*çléáñ.*jpg/);
+  expect(await saved(page, /Dówñlóád áll/)).toMatch(/çléáñ-phótós.*zíp/);
+  await button(page, /Çléár/).click();
+  // Every field and block with a name: a PNG with text, a time and XMP, and a file that is no photo.
+  const chunk = (type: string, text: string) => { const b = Buffer.alloc(12 + text.length); b.writeUInt32BE(text.length, 0); b.write(type + text, 4, 'latin1'); return b; };
+  const png = readFileSync(file('blocks.png'));
+  const withBlocks = (...chunks: Buffer[]) => Buffer.concat([png.subarray(0, 33), ...chunks, png.subarray(33)]);
+  await page.locator('input[type=file]').first().setInputFiles([
+    { name: 'text.png', mimeType: 'image/png', buffer: withBlocks(chunk('tEXt', 'Zz\0' + '123'), chunk('tIME', '1234567')) },
+    { name: 'xmp.png', mimeType: 'image/png', buffer: withBlocks(chunk('iTXt', 'XML:com.adobe.xmp\0<x/>')) },
+    { name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('x') },
+  ]);
+  await expect(page.locator('.tool-root .panel')).toHaveCount(3);
+  await expect(page.locator('.tool-root')).toContainText('Tíméstámp');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...data);
+});
+
+test('favicon-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'favicon-generator');
+  await clean(page, '<head>');
+  expect(await page.locator('#fv-n').inputValue()).toMatch(/Mý Síté/);
+  expect(await saved(page, /Dówñlóád fávíçóñ/)).toMatch(/fávíçóñs.*zíp/);
+  await page.getByRole('radio').nth(1).click(); // from an image
+  await clean(page, '<head>');
+  await add(page, file('blocks.png'));
+  await expect(page.locator('.dropzone')).toContainText('200×100');
+  await clean(page, '<head>');
+});
+
+// Not here: a file that turns out not to meet the limits, which would be a mistake in the tool.
+test('fit-upload', async ({ page }) => {
+  await openInTestLanguage(page, 'fit-upload');
+  await clean(page);
+  const prepare = button(page, /Prépáré/);
+  await add(page, brokenImage);
+  await prepare.click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await clean(page, 'The source image could not be decoded.'); // the browser's own text
+  await add(page, file('gps.jpg'));
+  await prepare.click();
+  await expect(page.getByRole('status')).toContainText('GPS ábséñt');
+  await clean(page);
+  expect(await saved(page, /Dówñlóád/)).toMatch(/gps-úplóád.*jpg/);
+  await page.locator('input[type=checkbox]').check();
+  await prepare.click();
+  await expect(page.getByRole('status')).toContainText('GPS préséñt');
+  await clean(page);
+  await page.locator('input[type=number]').nth(2).fill('0.001');
+  await prepare.click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await clean(page);
+});
+
+// The two models are small, and the test server has them (id-photo.spec.ts). Not here: more than one
+// face, and a head that is turned, in shadow or cut off. The checks are tested on their own below.
+test('id-photo', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'id-photo');
+  // Countries are named by the browser. The models' own names and licences stay as they are.
+  const names = await page.evaluate(() => ['US', 'GB', 'IN', 'CA', 'CN'].map((c) => new Intl.DisplayNames(['en'], { type: 'region' }).of(c)!));
+  const ok = [...names, /[\w-]+\/[\w.-]+/, 'Apache-2.0', 'MIT', 'localhost', /·? ?[0-9a-f]{7}\b/];
+  const panels = page.getByTestId('model-panel');
+  await expect(panels).toHaveCount(2);
+  for (const p of await panels.all()) await expect(p).toHaveAttribute('data-status', 'needed');
+  await clean(page, ...ok);
+  const documents = page.locator('#ip-preset');
+  for (const id of await documents.locator('option').evaluateAll((all) => all.map((o) => (o as HTMLOptionElement).value))) {
+    await documents.selectOption(id);
+    await clean(page, ...ok);
+  }
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...ok);
+  for (const p of await panels.all()) {
+    await p.getByRole('button').first().click();
+    await expect(p).toHaveAttribute('data-status', 'ready', { timeout: 60_000 });
+  }
+  await clean(page, ...ok);
+  // What it says while it works.
+  await page.evaluate(() => {
+    new MutationObserver(() => { document.body.dataset.said = (document.body.dataset.said ?? '') + document.querySelector('.tool-root')!.textContent; }).observe(document.querySelector('.tool-root')!, { characterData: true, childList: true, subtree: true });
+  });
+  await add(page, file('blocks.png'));
+  await expect(page.locator('.error')).toContainText('Ñó fáçé', { timeout: 60_000 });
+  await clean(page, ...ok);
+  await add(page, 'tests/assets/portrait.jpg');
+  const list = page.getByTestId('ip-checks');
+  await expect(list).toBeVisible({ timeout: 60_000 });
+  expect(await page.evaluate(() => document.body.dataset.said)).toMatch(/Fíñdíñg thé fáçé.*Rémóvíñg thé báçkgróúñd/s);
+  for (const id of ['cn-visa', 'us-passport']) { await documents.selectOption(id); await clean(page, ...ok); } // with and without an eye line
+  await page.locator('#ip-size').fill('110');
+  await expect(list.locator('.ip-warn').first()).toBeVisible();
+  await clean(page, ...ok);
+  expect(await saved(page, /Dówñlóád phótó/)).toMatch(/us-passport-phótó.*jpg/);
+  await expect(page.getByTestId('ip-saved')).toContainText('51 × 51 mm');
+  await clean(page, ...ok);
+  expect(await saved(page, /Dówñlóád príñt shéét/)).toMatch(/us-passport-shéét-4x6.*jpg/);
+  await expect(page.getByTestId('ip-saved')).toContainText('6 çópíés');
+  await clean(page, ...ok);
+});
+
+test('id-photo: every check is in the message file', async () => {
+  const { configureTools } = await import('../src/config');
+  const { useTestLanguage } = await import('../src/i18n/test-language');
+  const { setDisguise } = await import('../src/i18n');
+  const { checks, place, PRESETS } = await import('../src/lib/id-photo');
+  useTestLanguage();
+  try {
+    for (const p of PRESETS) {
+      const pl = place({ eyeX: 500, eyeY: 400, angle: 0, chinY: 550, crownY: 250 }, p);
+      for (const bad of [0, 1, 20]) for (const c of checks(pl, p, { tiltDeg: bad, yaw: bad, light: bad, upscale: bad + 1, crownCut: !!bad })) expect(c.text).toMatch(/^\[.*~\]$/);
+    }
+  } finally { configureTools({ language: 'en' }); setDisguise(undefined); }
+});
+
+// Not here: a camera the RAW decoder doesn't know yet, and a photo too large for this device. They
+// need big files.
+test('heic-raw-converter', async ({ page }) => {
+  await openInTestLanguage(page, 'heic-raw-converter');
+  const ok = ['HEIC', 'AVIF', 'EXIF'];
+  await clean(page, ...ok);
+  const drop = (...files: { name: string; mimeType: string; buffer: Buffer }[]) => page.locator('input[type=file]').first().setInputFiles(files);
+  await drop({ name: 'a.png', mimeType: 'image/png', buffer: Buffer.from('x') });
+  await expect(page.locator('.error')).toContainText('ísñ’t');
+  await clean(page, ...ok);
+  await drop({ name: 'a.png', mimeType: 'image/png', buffer: Buffer.from('x') }, { name: 'b.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('x') });
+  await expect(page.locator('.error')).toContainText('áréñ’t');
+  await clean(page, ...ok);
+  const heic = { name: 'phone.heic', mimeType: 'image/heic', buffer: readFileSync('tests/assets/phone-rotated.heic') };
+  const raw = { name: 'sensor.dng', mimeType: 'image/x-adobe-dng', buffer: dng() };
+  const all = [...ok, 'RAW', /0 EV/, /\w+\.(heic|avif)/, 'TestMaker Phone 12', 'TestCam Model 1'];
+  await drop(heic);
+  await clean(page, ...all);
+  const list = page.getByTestId('hr-list');
+  expect(await saved(page, /Çóñvért áñd dówñlóád/)).toBe('phone.jpg');
+  await expect(list).toContainText('wíth lóçátíóñ');
+  await clean(page, ...all);
+  await page.locator('input[type=checkbox]').nth(1).check();
+  await saved(page, /Çóñvért áñd dówñlóád/);
+  await expect(list).toContainText('lóçátíóñ rémóvéd');
+  await page.locator('input[type=checkbox]').nth(0).uncheck();
+  await saved(page, /Çóñvért áñd dówñlóád/);
+  await expect(list).toContainText('ÉXÍF rémóvéd');
+  await clean(page, ...all);
+  await page.locator('input[type=checkbox]').nth(0).check();
+  await drop(raw, { name: 'bad.heic', mimeType: 'image/heic', buffer: Buffer.from('x') });
+  await page.getByRole('radio', { name: 'AVIF' }).click();
+  await clean(page, ...all);
+  expect(await saved(page, /Çóñvért áll 3/)).toMatch(/çóñvértéd-phótós.*zíp/);
+  await expect(page.getByTestId('hr-summary')).toContainText('2 óf 3');
+  await expect(list).toContainText('ÉXÍF ñót képt');
+  await expect(list.locator('.hr-err')).toBeVisible();
+  await clean(page, ...all);
 });
 
 test('json-formatter', async ({ page }) => {
