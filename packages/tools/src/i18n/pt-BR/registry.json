@@ -661,7 +661,7 @@
       "about": [
         "Esta ferramenta converte imagens para PNG, JPEG ou WebP, uma por uma ou várias de uma vez. Ela lê qualquer formato que seu navegador consiga abrir, o que costuma incluir PNG, JPEG, WebP, GIF, BMP, AVIF e SVG. Escolha o formato, solte os arquivos e baixe-os separadamente ou todos juntos.",
         "Escolha WebP para a web: costuma ocupar bem menos que JPEG ou PNG com a mesma qualidade. Escolha JPEG para ter a maior compatibilidade, e PNG quando precisar de bordas nítidas ou transparência. JPEG não tem transparência, então as áreas transparentes recebem a cor de fundo que você escolher. A cópia convertida também não inclui os dados ocultos da foto, como a localização.",
-        "Fotos HEIC de celular e arquivos RAW de câmera precisam de decodificadores que a maioria dos navegadores não tem. Se a ferramenta não conseguir ler uma dessas fotos, você verá a opção de abri-la na ferramenta “Converter fotos HEIC e RAW”. Os arquivos nunca saem do seu dispositivo em nenhuma das duas ferramentas: nada é enviado, e o contador da página mostra 0 bytes enviados."
+        "Fotos HEIC de celular e arquivos RAW de câmera precisam de decodificadores que a maioria dos navegadores não tem. Se a ferramenta não conseguir ler uma dessas fotos, você verá a opção de abri-la em “Converter fotos HEIC e RAW”. Os arquivos nunca saem do seu dispositivo em nenhuma das duas ferramentas: nada é enviado, e o contador da página mostra 0 bytes enviados."
       ],
       "faq": [
         "privacy",
@@ -671,7 +671,7 @@
         },
         {
           "q": "Ela converte fotos HEIC de celular?",
-          "a": "Só se o seu navegador conseguir ler HEIC, e só alguns conseguem. Caso contrário, a ferramenta oferece abrir as fotos na ferramenta “Converter fotos HEIC e RAW”, que traz seu próprio decodificador, baixado uma única vez."
+          "a": "Só se o seu navegador conseguir ler HEIC, e só alguns conseguem. Caso contrário, a ferramenta oferece abrir as fotos em “Converter fotos HEIC e RAW”, que traz seu próprio decodificador, baixado uma única vez."
         },
         "offline"
       ]

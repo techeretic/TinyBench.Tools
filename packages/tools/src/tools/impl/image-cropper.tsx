@@ -70,7 +70,7 @@ export default function ImageCropper() {
           {result && (
             <div className="panel result-card row center">
               <img className="u-maxw-120-maxh-90-r-6-flex-0-0-auto" src={result.url} alt={t('result')} />
-              <span>{result.name}<div className="muted small">{rect.w} × {rect.h}px · {formatBytes(result.blob.size)}</div></span>
+              <span className="break">{result.name}<div className="muted small">{rect.w} × {rect.h}px · {formatBytes(result.blob.size)}</div></span>
               <Button variant="primary" onClick={() => downloadBlob(result.blob, result.name)}><Icon name="download" size={15} />{tu('download')}</Button>
             </div>
           )}

@@ -157,7 +157,7 @@ export default function ImageColorPicker() {
                     </Row>
                     <Row align="center">
                       <Button onClick={() => pick(pixel)}>{t('pick')}</Button>
-                      <CopyButton text={toHex(pixel)} label={t('copyHex')} />
+                      <CopyButton text={toHex(pixel)} label={t('copyHex')} className="btn wraps" />
                     </Row>
                   </Stack>
                 )}
