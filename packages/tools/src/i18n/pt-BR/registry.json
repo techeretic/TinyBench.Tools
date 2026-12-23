@@ -2001,6 +2001,33 @@
       "faq": [
         "privacy"
       ]
+    },
+    "unit-converter": {
+      "name": "Conversor de unidades",
+      "summary": "Comprimento, peso, temperatura, dados, velocidade e mais.",
+      "description": "Converta entre unidades de comprimento, peso, temperatura, área, volume, velocidade, tempo e armazenamento digital, e veja todas as unidades de uma vez.",
+      "keywords": [
+        "conversor de unidades",
+        "converter unidades",
+        "conversor de medidas",
+        "comprimento",
+        "peso",
+        "temperatura",
+        "celsius",
+        "fahrenheit",
+        "km para milhas",
+        "polegadas para cm",
+        "kg para libras",
+        "bytes"
+      ],
+      "howTo": [
+        "Escolha uma categoria.",
+        "Digite um valor e escolha a unidade dele.",
+        "Leia o valor em todas as outras unidades."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

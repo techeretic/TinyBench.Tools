@@ -2098,6 +2098,33 @@
       "faq": [
         "privacy"
       ]
+    },
+    "unit-converter": {
+      "name": "Convertisseur d’unités",
+      "summary": "Longueur, poids, température, données, vitesse et plus encore.",
+      "description": "Convertissez des unités de longueur, poids, température, surface, volume, vitesse, temps et stockage numérique, et voyez toutes les unités à la fois.",
+      "keywords": [
+        "convertisseur d’unités",
+        "conversion d’unités",
+        "convertisseur de mesures",
+        "longueur",
+        "poids",
+        "température",
+        "celsius",
+        "fahrenheit",
+        "km en miles",
+        "pouces en cm",
+        "kg en livres",
+        "octets"
+      ],
+      "howTo": [
+        "Choisissez une catégorie.",
+        "Saisissez une valeur et choisissez son unité.",
+        "Lisez la valeur dans toutes les autres unités."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

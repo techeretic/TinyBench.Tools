@@ -2054,6 +2054,34 @@
       "faq": [
         "privacy"
       ]
+    },
+    "unit-converter": {
+      "name": "Einheiten umrechnen",
+      "summary": "Länge, Gewicht, Temperatur, Daten, Geschwindigkeit und mehr.",
+      "description": "Rechne Einheiten für Länge, Gewicht, Temperatur, Fläche, Volumen, Geschwindigkeit, Zeit und digitalen Speicher um und sieh alle Einheiten auf einmal.",
+      "keywords": [
+        "einheiten umrechnen",
+        "einheitenrechner",
+        "einheitenumrechner",
+        "maßeinheiten umrechnen",
+        "länge",
+        "gewicht",
+        "temperatur",
+        "celsius",
+        "fahrenheit",
+        "km in meilen",
+        "zoll in cm",
+        "kg in pfund",
+        "byte"
+      ],
+      "howTo": [
+        "Wähle eine Kategorie.",
+        "Gib einen Wert ein und wähle seine Einheit.",
+        "Lies den Wert in allen anderen Einheiten ab."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
