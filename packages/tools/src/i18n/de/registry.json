@@ -1281,6 +1281,53 @@
           "a": "So viele du willst. Immer zwei werden gleichzeitig bearbeitet und kommen ins ZIP, sobald sie fertig sind. So funktionieren auch 50 große Fotos, ohne dass der Speicher ausgeht."
         }
       ]
+    },
+    "image-compare": {
+      "name": "Bilder vergleichen",
+      "summary": "Vergleiche zwei Bilder mit einem Vorher-Nachher-Regler, nebeneinander, überlagert oder als Karte der Pixelunterschiede, mit SSIM und PSNR.",
+      "description": "Sieh genau, was sich zwischen zwei Bildern geändert hat. Zieh einen Vorher-Nachher-Regler, zeige die Bilder nebeneinander, blende eins über das andere oder lass dir den Unterschied anzeigen: als Heatmap, die zeigt, wie stark sich jedes Pixel geändert hat, oder mit markierten Pixeln, wie es Screenshot-Tests machen. Du bekommst den Anteil abweichender Pixel, SSIM (wie ähnlich sie aussehen) und PSNR (wie viel Rauschen dazukam). So kannst du prüfen, was eine Kompressionseinstellung kostet, eine ungewollte Änderung in einem Screenshot finden oder sehen, was eine Bearbeitung verändert hat. Verschieden große Bilder werden angepasst oder oben links ausgerichtet. Lade den Unterschied oder ein Bild mit beiden nebeneinander zum Teilen herunter. Beide Bilder bleiben auf deinem Gerät.",
+      "keywords": [
+        "bilder vergleichen",
+        "zwei bilder vergleichen",
+        "fotos vergleichen",
+        "bildvergleich online",
+        "unterschied zwischen zwei bildern",
+        "vorher nachher bild",
+        "bilder nebeneinander vergleichen",
+        "pixel vergleich",
+        "screenshots vergleichen",
+        "ssim berechnen",
+        "psnr berechnen",
+        "kompression qualität vergleichen",
+        "bildunterschiede finden"
+      ],
+      "howTo": [
+        "Lege das erste Bild (vorher) und das zweite (nachher) ab oder beide auf einmal.",
+        "Wechsle zwischen den Ansichten Schieberegler, Nebeneinander, Überlagert und Unterschied und lies den Anteil abweichender Pixel, SSIM und PSNR ab.",
+        "Stelle den Schwellenwert ein, um winzige Änderungen zu ignorieren, und lade dann den Unterschied oder ein PNG mit beiden nebeneinander herunter."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Bilder hochgeladen?",
+          "a": "Nein. Die Bilder werden in deinem Browser verglichen und verlassen nie dein Gerät."
+        },
+        {
+          "q": "Was bedeuten SSIM und PSNR?",
+          "a": "SSIM (strukturelle Ähnlichkeit) bewertet von 0 bis 1, wie ähnlich zwei Bilder aussehen. Über etwa 0,98 ist der Unterschied meist unsichtbar. PSNR (Spitzen-Signal-Rausch-Verhältnis) misst in Dezibel, wie stark sich die Pixel geändert haben. Über 40 dB ist ausgezeichnet, 30 bis 40 dB sind gut. Identische Bilder haben einen SSIM von 1 und einen unendlichen PSNR."
+        },
+        {
+          "q": "Wie wird der Anteil abweichender Pixel gezählt?",
+          "a": "Mit derselben Methode wie bei gängigen Werkzeugen für Screenshot-Tests: Ein Pixel zählt, wenn sein Farbunterschied über dem Schwellenwert liegt (standardmäßig 0,1 auf einer Skala, auf der Schwarz gegen Weiß 1 ist). Geglättete Kanten, die je nach Programm leicht abweichen, werden ignoriert, außer du lässt sie mitzählen."
+        },
+        {
+          "q": "Was ist, wenn die Bilder verschieden groß sind?",
+          "a": "Wähle, ob das zweite Bild an die Größe des ersten angepasst wird, etwa bei einer verkleinerten oder neu komprimierten Kopie, oder ob beide in Originalgröße oben links ausgerichtet werden, etwa bei zwei Screenshots, wenn eine Seite länger geworden ist. Bereiche, die nur ein Bild abdeckt, zählen als verschieden."
+        },
+        {
+          "q": "Wie vergleiche ich die Qualität einer Kompression?",
+          "a": "Komprimiere ein Foto mit „Bilder komprimieren“ und lege dann das Original und die komprimierte Kopie hier ab. Die Heatmap zeigt, wo Details verloren gegangen sind, und SSIM und PSNR drücken es in Zahlen aus."
+        }
+      ]
     }
   }
 }

@@ -1327,6 +1327,53 @@
           "a": "Autant que vous voulez. Elles sont traitées deux par deux et ajoutées au ZIP dès qu’elles sont prêtes : un lot de 50 grandes photos passe donc sans saturer la mémoire."
         }
       ]
+    },
+    "image-compare": {
+      "name": "Comparer deux images",
+      "summary": "Comparez deux images avec un curseur avant/après, côte à côte, superposées ou avec une carte des pixels différents, avec SSIM et PSNR.",
+      "description": "Voyez exactement ce qui a changé entre deux images. Faites glisser un curseur avant/après, affichez-les côte à côte, superposez-les en transparence ou montrez la différence : une carte de chaleur qui indique à quel point chaque pixel a changé, ou les pixels différents marqués comme le font les tests de captures d’écran. Vous obtenez la part de pixels différents, le SSIM (à quel point elles se ressemblent) et le PSNR (la quantité de bruit ajoutée). Vous pouvez ainsi vérifier ce que coûte un réglage de compression, repérer un changement visuel imprévu dans une capture ou voir ce qu’une retouche a modifié. Les images de tailles différentes sont ajustées ou alignées en haut à gauche. Téléchargez la différence ou une image côte à côte à partager. Les deux images restent sur votre appareil.",
+      "keywords": [
+        "comparer deux images",
+        "comparer des images",
+        "comparer deux photos",
+        "différence entre deux images",
+        "avant après photo",
+        "comparateur d’images en ligne",
+        "comparer des images côte à côte",
+        "différence de pixels",
+        "comparer des captures d’écran",
+        "calculer le ssim",
+        "calculer le psnr",
+        "comparer la qualité de compression",
+        "trouver les différences"
+      ],
+      "howTo": [
+        "Déposez la première image (avant) et la seconde (après), ou les deux à la fois.",
+        "Passez du curseur aux vues côte à côte, superposées et différence, et lisez la part de pixels différents, le SSIM et le PSNR.",
+        "Réglez le seuil pour ignorer les changements infimes, puis téléchargez la différence ou un PNG côte à côte."
+      ],
+      "faq": [
+        {
+          "q": "Mes images sont-elles envoyées quelque part ?",
+          "a": "Non. Les images sont comparées dans votre navigateur et ne quittent jamais votre appareil."
+        },
+        {
+          "q": "Que signifient SSIM et PSNR ?",
+          "a": "Le SSIM (similarité structurelle) note la ressemblance entre deux images, de 0 à 1 ; au-dessus de 0,98 environ, la différence est généralement invisible. Le PSNR (rapport signal sur bruit de crête) mesure à quel point les pixels ont changé, en décibels ; au-dessus de 40 dB, c’est excellent, et de 30 à 40 dB, c’est bon. Deux images identiques ont un SSIM de 1 et un PSNR infini."
+        },
+        {
+          "q": "Comment la part de pixels différents est-elle calculée ?",
+          "a": "Avec la même méthode que les outils courants de test de captures d’écran : un pixel compte quand sa différence de couleur dépasse le seuil (0,1 par défaut, sur une échelle où noir contre blanc vaut 1). Les bords lissés, qui varient légèrement d’un logiciel à l’autre, sont ignorés sauf si vous choisissez de les compter."
+        },
+        {
+          "q": "Et si les images n’ont pas la même taille ?",
+          "a": "Choisissez d’ajuster la seconde image à la taille de la première, par exemple pour une copie redimensionnée ou recompressée, ou d’aligner les deux en haut à gauche en taille réelle, par exemple pour deux captures dont une page s’est allongée. Les zones couvertes par une seule image comptent comme différentes."
+        },
+        {
+          "q": "Comment comparer la qualité de compression ?",
+          "a": "Compressez une photo avec Compresser des images, puis déposez ici l’original et la copie compressée. La carte de chaleur montre où des détails ont été perdus, et le SSIM et le PSNR l’expriment en chiffres."
+        }
+      ]
     }
   }
 }
