@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { Button, Dropzone, ErrorText, Field, Note, OkText, Panel, Row, Stack, downloadBlob, formatBytes } from '../../components/ds';
+import { DropText, MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/unlock-pdf';
 import { baseName, pdfBlob } from '../../lib/pdf';
 import { decrypt, encrypt, protection, type Protection } from '../../lib/qpdf';
+
+const t = messages('unlock-pdf', en);
 
 const SAMPLE_PASSWORD = 'sample';
 
@@ -18,7 +23,7 @@ export default function UnlockPdf() {
   const [kind, setKind] = useState<Protection | null>(null);
   const [pw, setPw] = useState('');
   const [result, setResult] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState('');
+  const [busy, setBusy] = useState<'' | 'checking' | 'unlocking'>('');
   const [error, setError] = useState('');
   const [sample, setSample] = useState(false);
 
@@ -26,7 +31,7 @@ export default function UnlockPdf() {
     const f = files.find((x) => x.type === 'application/pdf' || /\.pdf$/i.test(x.name));
     if (!f) return;
     setSample(false); setError(''); setResult(null); setKind(null); setPw('');
-    setBusy('Checking…');
+    setBusy('checking');
     try {
       const b = new Uint8Array(await f.arrayBuffer());
       setKind(await protection(b));
@@ -37,7 +42,7 @@ export default function UnlockPdf() {
 
   const unlock = async () => {
     if (!bytes) return;
-    setBusy('Unlocking…'); setError(''); setResult(null);
+    setBusy('unlocking'); setError(''); setResult(null);
     try { setResult(pdfBlob(await decrypt(bytes, kind === 'password' ? pw : ''))); } catch (e) { setError((e as Error).message); }
     setBusy('');
   };
@@ -45,29 +50,29 @@ export default function UnlockPdf() {
   return (
     <Stack>
       <Dropzone accept="application/pdf,.pdf" multiple={false} onFiles={load} sample={lockedSample} onSample={() => setSample(true)}>
-        {file ? <><b>{file.name}</b> · {formatBytes(file.size)} · drop another to replace</> : <>Drop a password-protected PDF here, or <u>browse</u></>}
+        {file ? <DropText file={file} /> : t.rich('drop', { u: MARKS.u })}
       </Dropzone>
-      {busy === 'Checking…' && <Note>Loading the PDF engine…</Note>}
-      {kind === 'none' && <OkText>This PDF isn’t password-protected, so there’s nothing to unlock.</OkText>}
+      {busy === 'checking' && <Note>{t('loading')}</Note>}
+      {kind === 'none' && <OkText>{t('notLocked')}</OkText>}
       {kind === 'password' && (
         <Panel>
           <form onSubmit={(e) => { e.preventDefault(); unlock(); }}>
             <Row>
-              <Field label="Password" htmlFor="up-pw">
+              <Field label={t('password')} htmlFor="up-pw">
                 <input id="up-pw" type="password" value={pw} autoComplete="current-password" autoFocus onChange={(e) => setPw(e.target.value)} />
               </Field>
-              <Button type="submit" variant="primary" icon="key" disabled={!pw || !!busy}>{busy === 'Unlocking…' ? busy : 'Unlock PDF'}</Button>
+              <Button type="submit" variant="primary" icon="key" disabled={!pw || !!busy}>{t(busy === 'unlocking' ? 'unlocking' : 'unlock')}</Button>
             </Row>
-            {sample && <Note className="muted small">The sample’s password is <b>{SAMPLE_PASSWORD}</b>.</Note>}
+            {sample && <Note className="muted small">{t.rich('samplePassword', { b: MARKS.b }, { password: SAMPLE_PASSWORD })}</Note>}
           </form>
         </Panel>
       )}
       {kind === 'restrictions' && (
         <Panel>
           <Stack>
-            <p>This PDF opens without a password but limits printing, copying or editing. Removing those limits needs no password.</p>
-            <Note>Only remove restrictions from documents you have the right to use this way.</Note>
-            <Row align="center"><Button variant="primary" icon="key" disabled={!!busy} onClick={unlock}>{busy === 'Unlocking…' ? busy : 'Remove restrictions'}</Button></Row>
+            <p>{t('restricted')}</p>
+            <Note>{t('rights')}</Note>
+            <Row align="center"><Button variant="primary" icon="key" disabled={!!busy} onClick={unlock}>{t(busy === 'unlocking' ? 'unlocking' : 'removeRestrictions')}</Button></Row>
           </Stack>
         </Panel>
       )}
@@ -75,8 +80,8 @@ export default function UnlockPdf() {
       {result && file && (
         <Panel result>
           <Row align="center">
-            <span>Unlocked · {formatBytes(result.size)}</span>
-            <Button variant="primary" icon="download" onClick={() => downloadBlob(result, `${baseName(file.name)}-unlocked.pdf`)}>Download</Button>
+            <span>{t('unlocked', { size: formatBytes(result.size) })}</span>
+            <Button variant="primary" icon="download" onClick={() => downloadBlob(result, t('fileName', { name: baseName(file.name) }))}>{tu('download')}</Button>
           </Row>
         </Panel>
       )}

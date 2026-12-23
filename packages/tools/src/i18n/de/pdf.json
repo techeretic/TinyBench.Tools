@@ -1,6 +1,6 @@
 {
   "encodeFailed": "Das Bild konnte nicht erzeugt werden",
-  "locked": "Dieses PDF ist mit einem Passwort geschützt. Entferne zuerst das Passwort mit Unlock PDF.",
+  "locked": "Dieses PDF ist mit einem Passwort geschützt. Entferne zuerst das Passwort mit „PDF entsperren“.",
   "damaged": "Dieses PDF konnte nicht gelesen werden. Vielleicht ist es beschädigt.",
   "notARange": "„{text}“ ist keine Seite und kein Seitenbereich.",
   "outside": "„{text}“ liegt außerhalb der Seiten 1–{last}.",
@@ -9,5 +9,10 @@
   "fontsFailed": "Die Schriften für diesen Text konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
   "cannotDraw": "Diese Zeichen können in einem PDF nicht dargestellt werden: {chars} (Emojis und einige seltene Schriftsysteme werden nicht unterstützt). Entferne sie und versuch es noch einmal.",
   "pageN": "Seite {n}",
-  "pageNOfTotal": "Seite {n} von {total}"
+  "pageNOfTotal": "Seite {n} von {total}",
+  "engineFailed": "Das PDF-Modul konnte nicht geladen werden.",
+  "wrongPassword": "Dieses Passwort ist nicht richtig.",
+  "alreadyLocked": "Dieses PDF ist bereits mit einem Passwort geschützt. Entferne zuerst das Passwort mit „PDF entsperren“.",
+  "unlockFailed": "Dieses PDF konnte nicht entsperrt werden. {detail}",
+  "protectFailed": "Dieses PDF konnte nicht geschützt werden. {detail}"
 }

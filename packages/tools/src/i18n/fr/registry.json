@@ -118,7 +118,7 @@
       "about": [
         "Cet outil réunit deux fichiers PDF ou plus en un seul document, dans l’ordre que vous choisissez. Ajoutez autant de fichiers que vous voulez, faites-les glisser à leur place ou utilisez les flèches, puis cliquez sur « Fusionner des PDF ». Les pages sont copiées telles quelles : le texte reste sélectionnable, et rien n’est recompressé ni rendu flou.",
         "La plupart des sites gratuits de fusion de PDF vous demandent d’abord d’envoyer vos fichiers sur leur serveur. Il faut vraiment faire confiance à ces sites pour leur envoyer un contrat, un relevé bancaire ou un formulaire médical. Ici, la fusion se fait dans votre navigateur, sur votre propre appareil. Les fichiers ne sont jamais envoyés, et vous pouvez le vérifier vous-même : le compteur de cette page affiche 0 octet envoyé pendant que vous l’utilisez.",
-        "Le nombre de pages de chaque fichier s’affiche dès que vous l’ajoutez, pour que vous voyiez ce que vous allez réunir. Un fichier illisible est signalé, et vous pouvez le retirer avant la fusion. Pour les PDF protégés, retirez d’abord le mot de passe avec Unlock PDF. Les signets des fichiers d’origine ne sont pas repris dans le nouveau fichier."
+        "Le nombre de pages de chaque fichier s’affiche dès que vous l’ajoutez, pour que vous voyiez ce que vous allez réunir. Un fichier illisible est signalé, et vous pouvez le retirer avant la fusion. Pour les PDF protégés, retirez d’abord le mot de passe avec l’outil « Déverrouiller un PDF ». Les signets des fichiers d’origine ne sont pas repris dans le nouveau fichier."
       ],
       "faq": [
         "privacy",
@@ -453,6 +453,79 @@
           "a": "La recherche lit la couche de texte du PDF. Les pages scannées sont des images sans couche de texte, et un texte réparti sur plusieurs lignes peut ne pas être trouvé. Dessinez des rectangles à la main sur ces parties."
         },
         "privacy"
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Déverrouiller un PDF",
+      "summary": "Retirez le mot de passe d’un PDF que vous pouvez ouvrir.",
+      "description": "Retirez le mot de passe d’un PDF quand vous le connaissez, pour qu’il s’ouvre sans le demander. Retire aussi les restrictions d’impression, de copie et de modification. Tout se passe sur votre appareil.",
+      "keywords": [
+        "déverrouiller pdf",
+        "débloquer pdf",
+        "enlever mot de passe pdf",
+        "supprimer mot de passe pdf",
+        "retirer mot de passe pdf",
+        "déprotéger pdf",
+        "ouvrir pdf protégé",
+        "pdf protégé par mot de passe",
+        "supprimer restrictions pdf",
+        "déchiffrer pdf",
+        "unlock pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF protégé par un mot de passe.",
+        "Saisissez son mot de passe (inutile si le PDF limite seulement l’impression ou la copie).",
+        "Téléchargez le PDF déverrouillé."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Peut-il déverrouiller un PDF si je ne connais pas le mot de passe ?",
+          "a": "Non. Si le PDF demande un mot de passe pour s’ouvrir, il vous faut ce mot de passe. Cet outil ne devine pas et ne casse pas les mots de passe."
+        },
+        {
+          "q": "Et les PDF qui s’ouvrent, mais que je ne peux ni imprimer ni copier ?",
+          "a": "Ils n’ont que des restrictions d’autorisation, et aucun mot de passe n’est nécessaire pour les retirer. Ne le faites que pour des documents que vous avez le droit d’utiliser ainsi."
+        }
+      ]
+    },
+    "protect-pdf": {
+      "name": "Protéger un PDF",
+      "summary": "Ajoutez un mot de passe à un PDF avec le chiffrement AES-256.",
+      "description": "Protégez un PDF par un mot de passe avec le chiffrement AES-256 et, si vous le souhaitez, empêchez son impression, sa copie ou sa modification. Le chiffrement se fait sur votre appareil ; le fichier et le mot de passe ne le quittent jamais.",
+      "keywords": [
+        "protéger pdf",
+        "protéger un pdf par mot de passe",
+        "mettre un mot de passe sur un pdf",
+        "ajouter mot de passe pdf",
+        "verrouiller pdf",
+        "chiffrer pdf",
+        "crypter pdf",
+        "sécuriser pdf",
+        "pdf avec mot de passe",
+        "empêcher impression pdf",
+        "aes",
+        "protect pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Saisissez deux fois un mot de passe et choisissez ce qui sera autorisé après l’ouverture.",
+        "Téléchargez le PDF protégé."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "La protection est-elle solide ?",
+          "a": "Le fichier est chiffré avec AES-256, le chiffrement PDF standard le plus robuste. Sa solidité réelle dépend de votre mot de passe : une longue phrase de passe est très difficile à deviner, un mot court ne l’est pas."
+        },
+        {
+          "q": "Pouvez-vous récupérer un mot de passe oublié ?",
+          "a": "Non. Personne ne le peut, et c’est bien le but. Conservez le mot de passe en lieu sûr."
+        },
+        {
+          "q": "Les restrictions d’impression et de copie arrêtent-elles vraiment les gens ?",
+          "a": "La plupart des lecteurs de PDF les respectent, mais il s’agit d’une demande plutôt que d’un verrou : toute personne qui peut ouvrir le fichier pourrait les retirer avec le bon logiciel. Seul le mot de passe protège le contenu."
+        }
       ]
     },
     "pdf-to-text": {

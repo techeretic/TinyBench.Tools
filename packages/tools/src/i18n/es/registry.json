@@ -109,7 +109,7 @@
       "about": [
         "Esta herramienta une dos o más archivos PDF en un solo documento, en el orden que elijas. Añade todos los archivos que quieras, arrástralos a su sitio o usa las flechas, y haz clic en Unir PDF. Las páginas se copian tal como están, así que el texto se puede seguir seleccionando y nada se vuelve a comprimir ni pierde nitidez.",
         "La mayoría de los sitios que permiten unir PDF gratis te piden que primero subas los archivos a su servidor. Eso exige confiar mucho en el sitio cuando se trata de un contrato, un estado de cuenta bancario o un formulario médico. Aquí los archivos se unen dentro de tu navegador, en tu propio dispositivo. Nunca se suben, y el contador de esta página muestra 0 bytes enviados mientras la usas, así que puedes comprobarlo tú.",
-        "Cada archivo muestra su número de páginas en cuanto lo añades, para que veas lo que vas a unir. Si un archivo no se puede leer, aparece marcado para que lo quites antes. A los PDF protegidos hay que quitarles primero la contraseña, con Unlock PDF. Los marcadores de los archivos originales no pasan al archivo unido."
+        "Cada archivo muestra su número de páginas en cuanto lo añades, para que veas lo que vas a unir. Si un archivo no se puede leer, aparece marcado para que lo quites antes. A los PDF protegidos hay que quitarles primero la contraseña, con la herramienta Desbloquear PDF. Los marcadores de los archivos originales no pasan al archivo unido."
       ],
       "faq": [
         "privacy",
@@ -424,6 +424,77 @@
           "a": "La búsqueda lee la capa de texto del PDF. Las páginas escaneadas son imágenes sin capa de texto, y un texto repartido en varias líneas puede no coincidir. Dibuja a mano recuadros sobre esas partes."
         },
         "privacy"
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Desbloquear PDF",
+      "summary": "Quita la contraseña de un PDF que puedes abrir.",
+      "description": "Quita la contraseña de un PDF cuando la conoces, para que se abra sin pedirla. También quita las restricciones de impresión, copia y edición. Todo ocurre en tu dispositivo.",
+      "keywords": [
+        "desbloquear pdf",
+        "quitar contraseña pdf",
+        "quitar contraseña a un pdf",
+        "eliminar contraseña pdf",
+        "desproteger pdf",
+        "abrir pdf protegido",
+        "pdf con contraseña",
+        "quitar restricciones pdf",
+        "descifrar pdf",
+        "unlock pdf"
+      ],
+      "howTo": [
+        "Añade un PDF protegido con contraseña.",
+        "Escribe su contraseña (no hace falta si solo restringe la impresión o la copia).",
+        "Descarga el PDF desbloqueado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Puede desbloquear un PDF si no sé la contraseña?",
+          "a": "No. Si el PDF pide una contraseña para abrirse, necesitas esa contraseña. Esta herramienta no adivina ni descifra contraseñas."
+        },
+        {
+          "q": "¿Y los PDF que se abren pero no me dejan imprimir o copiar?",
+          "a": "Esos solo tienen restricciones de permisos, y para quitarlas no hace falta ninguna contraseña. Hazlo solo con documentos que tengas derecho a usar de esa forma."
+        }
+      ]
+    },
+    "protect-pdf": {
+      "name": "Proteger PDF",
+      "summary": "Pon una contraseña a un PDF con cifrado AES-256.",
+      "description": "Protege un PDF con contraseña y cifrado AES-256 y, si quieres, impide que se imprima, se copie o se edite. El cifrado se hace en tu dispositivo; el archivo y la contraseña nunca salen de él.",
+      "keywords": [
+        "proteger pdf",
+        "poner contraseña a pdf",
+        "pdf con contraseña",
+        "cifrar pdf",
+        "encriptar pdf",
+        "bloquear pdf",
+        "añadir contraseña a pdf",
+        "proteger pdf con contraseña",
+        "restringir impresión pdf",
+        "aes",
+        "protect pdf"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Escribe una contraseña dos veces y elige qué se puede hacer después de abrirlo.",
+        "Descarga el PDF protegido."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Qué tan fuerte es la protección?",
+          "a": "El archivo se cifra con AES-256, el cifrado estándar de PDF más fuerte. Su fortaleza real depende de tu contraseña: una frase de contraseña larga es muy difícil de adivinar; una palabra corta, no."
+        },
+        {
+          "q": "¿Pueden recuperar una contraseña olvidada?",
+          "a": "No. Nadie puede, y de eso se trata. Guarda la contraseña en un lugar seguro."
+        },
+        {
+          "q": "¿Las restricciones de impresión y copia detienen de verdad a la gente?",
+          "a": "La mayoría de los lectores de PDF las respetan, pero son una petición más que un candado: cualquiera que pueda abrir el archivo podría quitarlas con el programa adecuado. Solo la contraseña protege el contenido."
+        }
       ]
     },
     "pdf-to-text": {

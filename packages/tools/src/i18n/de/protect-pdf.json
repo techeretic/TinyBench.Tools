@@ -1,0 +1,18 @@
+{
+  "loading": "PDF-Modul wird geladen …",
+  "already": "Dieses PDF ist bereits mit einem Passwort geschützt. Entferne zuerst das Passwort mit „<link>PDF entsperren</link>“.",
+  "password": "Passwort",
+  "repeat": "Passwort wiederholen",
+  "show": "Passwort anzeigen",
+  "mismatch": "Die Passwörter stimmen nicht überein.",
+  "forgotten": "Ein vergessenes Passwort lässt sich nicht wiederherstellen. Bewahre es deshalb an einem sicheren Ort auf. Eine lange Passphrase ist stärker als ein kurzes, kompliziertes Passwort.",
+  "allow": "Nach dem Öffnen erlauben",
+  "print": "Drucken",
+  "copy": "Text und Bilder kopieren",
+  "edit": "Bearbeiten, kommentieren, Formulare ausfüllen und Seiten neu anordnen",
+  "limits": "Die meisten PDF-Reader halten sich an diese Einschränkungen. Sie sind aber eine Bitte, kein Schloss: Wer die Datei öffnen kann, könnte sie mit der richtigen Software entfernen.",
+  "protect": "PDF schützen",
+  "encrypting": "Wird verschlüsselt …",
+  "protected": "Mit AES-256 geschützt · {size}",
+  "fileName": "{name}-geschuetzt.pdf"
+}

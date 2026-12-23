@@ -1,4 +1,4 @@
-/** Text of the shared PDF code: src/lib/pdf.ts, pdf-steps.ts and pdf-fonts.ts. */
+/** Text of the shared PDF code: src/lib/pdf.ts, pdf-steps.ts, pdf-fonts.ts and qpdf.ts. */
 export default {
   encodeFailed: 'Could not encode image',
   locked: 'This PDF is password-protected. Remove the password first with Unlock PDF.',
@@ -15,4 +15,11 @@ export default {
   /** Ready-made page numbers, written on the pages of the PDF. */
   pageN: 'Page {n}',
   pageNOfTotal: 'Page {n} of {total}',
+  // Passwords (qpdf.ts)
+  engineFailed: 'Could not load the PDF engine.',
+  wrongPassword: 'That password is not correct.',
+  alreadyLocked: 'This PDF is already password-protected. Remove the password first with Unlock PDF.',
+  /** {detail} is the PDF engine's own text, in English, or nothing. */
+  unlockFailed: 'Could not unlock this PDF. {detail}',
+  protectFailed: 'Could not protect this PDF. {detail}',
 } as const;

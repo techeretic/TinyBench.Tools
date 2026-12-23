@@ -303,6 +303,60 @@ test('redact-pdf', async ({ page }) => {
   await clean(page);
 });
 
+// Not here: the engine failing to load or to write a file, which a page can't be made to show.
+test('protect-pdf and unlock-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'protect-pdf');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await openInTestLanguage(page, 'protect-pdf');
+  // Loading the engine takes a moment: hold it back to see what the page says.
+  let go = () => {};
+  const held = new Promise<void>((r) => { go = r; });
+  await page.route('**/qpdf.wasm', async (r) => { await held; await r.continue(); });
+  await add(page, file('alpha.pdf'));
+  await expect(page.locator('.tool-root')).toContainText('Lóádíñg thé PDF éñgíñé');
+  await clean(page);
+  go();
+  await page.locator('#pp-pw').fill('123');
+  await page.locator('#pp-pw2').fill('12');
+  await expect(page.locator('.error')).toBeVisible();
+  await page.locator('input[type=checkbox]').nth(1).uncheck();
+  await clean(page);
+  await page.locator('#pp-pw2').fill('123');
+  await button(page, /Prótéçt PDF/).click();
+  const save = page.locator('.result-card').getByRole('button');
+  const [locked] = await Promise.all([page.waitForEvent('download'), save.click()]);
+  expect(locked.suggestedFilename()).toMatch(/prótéçtéd\.pdf/);
+  await clean(page);
+
+  await openInTestLanguage(page, 'unlock-pdf');
+  await clean(page);
+  for (const f of [broken, file('alpha.pdf'), file('restricted.pdf')]) {
+    await add(page, f);
+    await expect(page.locator(f === broken ? '.error' : f === file('alpha.pdf') ? '.ok' : '.btn.primary')).toBeVisible();
+    await clean(page);
+  }
+  await button(page, /Rémóvé réstríçtíóñs/).click();
+  await expect(page.locator('.result-card')).toBeVisible();
+  await clean(page);
+  await openInTestLanguage(page, 'unlock-pdf');
+  await page.locator('.dz-sample').click();
+  await expect(page.locator('#up-pw')).toBeVisible();
+  await clean(page, /\bsample\b/); // the sample's real password
+  await page.locator('#up-pw').fill('wrong');
+  await button(page, /Úñlóçk PDF/).click();
+  await expect(page.locator('.error')).toContainText('ñót çórréçt');
+  await clean(page, /\bsample\b/);
+  await page.locator('#up-pw').fill('sample');
+  await button(page, /Úñlóçk PDF/).click();
+  const [open] = await Promise.all([page.waitForEvent('download'), save.click()]);
+  expect(open.suggestedFilename()).toMatch(/úñlóçkéd\.pdf/);
+});
+
 test('image-compressor', async ({ page }) => {
   await openInTestLanguage(page, 'image-compressor');
   await clean(page);

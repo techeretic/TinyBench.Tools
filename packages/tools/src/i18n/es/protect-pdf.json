@@ -1,0 +1,18 @@
+{
+  "loading": "Cargando el motor de PDF…",
+  "already": "Este PDF ya está protegido con contraseña. Quita antes la contraseña con la herramienta <link>Desbloquear PDF</link>.",
+  "password": "Contraseña",
+  "repeat": "Repite la contraseña",
+  "show": "Mostrar la contraseña",
+  "mismatch": "Las contraseñas no coinciden.",
+  "forgotten": "No hay forma de recuperar una contraseña olvidada, así que guárdala en un lugar seguro. Una frase de contraseña larga es más fuerte que una contraseña corta y compleja.",
+  "allow": "Después de abrirlo, permitir",
+  "print": "Imprimir",
+  "copy": "Copiar texto e imágenes",
+  "edit": "Editar, comentar, rellenar formularios y reordenar páginas",
+  "limits": "La mayoría de los lectores de PDF respetan estos límites, pero son una petición, no un candado: cualquiera que pueda abrir el archivo podría quitarlos con el programa adecuado.",
+  "protect": "Proteger PDF",
+  "encrypting": "Cifrando…",
+  "protected": "Protegido con AES-256 · {size}",
+  "fileName": "{name}-protegido.pdf"
+}

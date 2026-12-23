@@ -29,7 +29,6 @@
  "src/lib/photo-denoise.ts",
  "src/lib/photo-edit.ts",
  "src/lib/pii.ts",
- "src/lib/qpdf.ts",
  "src/lib/radix.ts",
  "src/lib/rewrite.ts",
  "src/lib/ssh-key.ts",

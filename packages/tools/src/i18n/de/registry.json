@@ -113,7 +113,7 @@
       "about": [
         "Dieses Tool fügt zwei oder mehr PDF-Dateien in der gewünschten Reihenfolge zu einem Dokument zusammen. Füge so viele Dateien hinzu, wie du möchtest, ziehe sie an ihren Platz oder nutze die Pfeile, und klicke auf „PDF zusammenfügen“. Die Seiten werden unverändert kopiert: Text bleibt markierbar, und nichts wird neu komprimiert oder unscharf.",
         "Auf den meisten kostenlosen Websites zum Zusammenfügen von PDFs wirst du gebeten, deine Dateien zuerst auf den jeweiligen Server hochzuladen. Bei Verträgen, Kontoauszügen oder medizinischen Formularen erfordert das viel Vertrauen. Hier fügt dein Browser die Dateien auf deinem Gerät zusammen. Sie werden nie hochgeladen. Das kannst du selbst überprüfen. Der Zähler auf dieser Seite zeigt währenddessen 0 gesendete Bytes.",
-        "Bei jeder Datei siehst du gleich nach dem Hinzufügen die Seitenzahl und weißt so, was du zusammenfügst. Eine Datei, die nicht gelesen werden kann, wird markiert, damit du sie vorher entfernen kannst. Entferne bei geschützten PDFs zuerst das Passwort mit Unlock PDF. Lesezeichen aus den ursprünglichen Dateien werden nicht in die neue Datei übernommen."
+        "Bei jeder Datei siehst du gleich nach dem Hinzufügen die Seitenzahl und weißt so, was du zusammenfügst. Eine Datei, die nicht gelesen werden kann, wird markiert, damit du sie vorher entfernen kannst. Entferne bei geschützten PDFs zuerst das Passwort mit „PDF entsperren“. Lesezeichen aus den ursprünglichen Dateien werden nicht in die neue Datei übernommen."
       ],
       "faq": [
         "privacy",
@@ -438,6 +438,77 @@
           "a": "Die Suche liest die Textebene des PDFs. Gescannte Seiten sind Bilder ohne Textebene, und Text, der sich über mehrere Zeilen verteilt, wird möglicherweise nicht gefunden. Zeichne über diese Stellen von Hand Balken."
         },
         "privacy"
+      ]
+    },
+    "unlock-pdf": {
+      "name": "PDF entsperren",
+      "summary": "Entferne das Passwort von einem PDF, das du öffnen kannst.",
+      "description": "Entferne das Passwort von einem PDF, wenn du es kennst, damit es sich ohne Abfrage öffnet. Auch Einschränkungen beim Drucken, Kopieren und Bearbeiten werden entfernt. Alles passiert auf deinem Gerät.",
+      "keywords": [
+        "pdf entsperren",
+        "pdf passwort entfernen",
+        "passwort aus pdf entfernen",
+        "pdf schutz aufheben",
+        "pdf schreibschutz aufheben",
+        "pdf freischalten",
+        "geschütztes pdf öffnen",
+        "pdf entschlüsseln",
+        "pdf kopierschutz entfernen",
+        "unlock pdf"
+      ],
+      "howTo": [
+        "Füge ein passwortgeschütztes PDF hinzu.",
+        "Gib sein Passwort ein. Das ist nicht nötig, wenn das PDF nur das Drucken oder Kopieren einschränkt.",
+        "Lade das entsperrte PDF herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Kann das Tool ein PDF entsperren, wenn ich das Passwort nicht kenne?",
+          "a": "Nein. Wenn das PDF zum Öffnen ein Passwort verlangt, brauchst du genau dieses Passwort. Dieses Tool errät oder knackt keine Passwörter."
+        },
+        {
+          "q": "Was ist mit PDFs, die sich öffnen, aber nicht drucken oder kopieren lassen?",
+          "a": "Bei ihnen sind nur die Berechtigungen eingeschränkt. Um das zu entfernen, ist kein Passwort nötig. Mach das nur bei Dokumenten, die du so nutzen darfst."
+        }
+      ]
+    },
+    "protect-pdf": {
+      "name": "PDF schützen",
+      "summary": "Versieh ein PDF mit einem Passwort und AES-256-Verschlüsselung.",
+      "description": "Schütze ein PDF mit einem Passwort und AES-256-Verschlüsselung. Auf Wunsch verhinderst du auch, dass es gedruckt, kopiert oder bearbeitet wird. Verschlüsselt wird auf deinem Gerät. Datei und Passwort verlassen es nie.",
+      "keywords": [
+        "pdf schützen",
+        "pdf mit passwort schützen",
+        "pdf passwort",
+        "pdf verschlüsseln",
+        "pdf passwortschutz",
+        "pdf mit passwort versehen",
+        "pdf sperren",
+        "pdf sichern",
+        "pdf kopierschutz",
+        "aes",
+        "protect pdf"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Gib zweimal ein Passwort ein und wähle, was nach dem Öffnen erlaubt ist.",
+        "Lade das geschützte PDF herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Wie stark ist der Schutz?",
+          "a": "Die Datei wird mit AES-256 verschlüsselt, der stärksten Standardverschlüsselung für PDFs. Wie stark der Schutz wirklich ist, hängt von deinem Passwort ab: Eine lange Passphrase ist sehr schwer zu erraten, ein kurzes Wort nicht."
+        },
+        {
+          "q": "Könnt ihr ein vergessenes Passwort wiederherstellen?",
+          "a": "Nein. Das kann niemand, und genau das ist der Sinn. Bewahre das Passwort an einem sicheren Ort auf."
+        },
+        {
+          "q": "Halten die Einschränkungen für Drucken und Kopieren wirklich jemanden auf?",
+          "a": "Die meisten PDF-Reader halten sich daran. Die Einschränkungen sind aber eher eine Bitte als ein Schloss: Wer die Datei öffnen kann, könnte sie mit der richtigen Software entfernen. Nur das Passwort selbst schützt den Inhalt."
+        }
       ]
     },
     "pdf-to-text": {

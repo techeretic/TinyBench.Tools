@@ -1,0 +1,14 @@
+{
+  "drop": "Suelta aquí un PDF protegido con contraseña o <u>elígelo</u>",
+  "loading": "Cargando el motor de PDF…",
+  "notLocked": "Este PDF no está protegido con contraseña, así que no hay nada que desbloquear.",
+  "password": "Contraseña",
+  "unlock": "Desbloquear PDF",
+  "unlocking": "Desbloqueando…",
+  "samplePassword": "La contraseña del ejemplo es <b>{password}</b>.",
+  "restricted": "Este PDF se abre sin contraseña, pero limita la impresión, la copia o la edición. Para quitar esos límites no hace falta ninguna contraseña.",
+  "rights": "Quita las restricciones solo de los documentos que tengas derecho a usar de esta forma.",
+  "removeRestrictions": "Quitar las restricciones",
+  "unlocked": "Desbloqueado · {size}",
+  "fileName": "{name}-desbloqueado.pdf"
+}

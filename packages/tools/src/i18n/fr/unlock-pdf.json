@@ -1,0 +1,14 @@
+{
+  "drop": "Déposez ici un PDF protégé par un mot de passe, ou <u>parcourez</u> vos fichiers",
+  "loading": "Chargement du moteur PDF…",
+  "notLocked": "Ce PDF n’est pas protégé par un mot de passe : il n’y a rien à déverrouiller.",
+  "password": "Mot de passe",
+  "unlock": "Déverrouiller un PDF",
+  "unlocking": "Déverrouillage…",
+  "samplePassword": "Le mot de passe de l’exemple est <b>{password}</b>.",
+  "restricted": "Ce PDF s’ouvre sans mot de passe, mais limite l’impression, la copie ou la modification. Aucun mot de passe n’est nécessaire pour retirer ces limites.",
+  "rights": "Ne retirez les restrictions que des documents que vous avez le droit d’utiliser ainsi.",
+  "removeRestrictions": "Retirer les restrictions",
+  "unlocked": "Déverrouillé · {size}",
+  "fileName": "{name}-deverrouille.pdf"
+}

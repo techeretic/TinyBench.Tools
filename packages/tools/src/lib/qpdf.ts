@@ -1,6 +1,10 @@
 // qpdf (WASM) for encrypting and decrypting PDFs, which pdf-lib can't do.
 // It runs in qpdf-worker.js (copied by `tools-assets`); the 1.3 MB module loads on first use only.
 import { assetUrl } from '../config';
+import { messages } from '../i18n';
+import en from '../i18n/en/pdf';
+
+const t = messages('pdf', en);
 
 export interface QpdfResult { code: number; output: Uint8Array | null; log: string[] }
 
@@ -17,7 +21,7 @@ function getWorker() {
       pending.delete(id);
     };
     worker.onerror = () => {
-      for (const resolve of pending.values()) resolve({ code: 99, output: null, log: ['Could not load the PDF engine.'] });
+      for (const resolve of pending.values()) resolve({ code: 99, output: null, log: [t('engineFailed')] });
       pending.clear();
       worker = null;
     };
@@ -52,11 +56,11 @@ export async function protection(bytes: Uint8Array): Promise<Protection> {
   const r = await runQpdf(['--show-encryption', '/in.pdf'], bytes);
   if (invalidPassword(r)) return 'password';
   if (r.code === 0 || r.code === 3) return r.log.some((l) => /not encrypted/i.test(l)) ? 'none' : 'restrictions';
-  throw new Error('Could not read this PDF. It may be damaged.');
+  throw new Error(t('damaged'));
 }
 
 export class WrongPassword extends Error {
-  constructor() { super('That password is not correct.'); }
+  constructor() { super(t('wrongPassword')); }
 }
 
 /** Remove encryption. With no password, only works when there is no open password. */
@@ -65,7 +69,7 @@ export async function decrypt(bytes: Uint8Array, password = ''): Promise<Uint8Ar
   const r = await runQpdf(args, bytes);
   if (succeeded(r)) return r.output!;
   if (invalidPassword(r)) throw new WrongPassword();
-  throw new Error('Could not unlock this PDF. ' + (r.log.at(-1) ?? ''));
+  throw new Error(t('unlockFailed', { detail: r.log.at(-1) ?? '' }));
 }
 
 export interface Permissions { print: boolean; copy: boolean; edit: boolean }
@@ -91,6 +95,6 @@ export async function encrypt(bytes: Uint8Array, userPassword: string, perms: Pe
   ];
   const r = await runQpdf(args, bytes);
   if (succeeded(r)) return r.output!;
-  if (invalidPassword(r)) throw new Error('This PDF is already password-protected. Remove the password first with Unlock PDF.');
-  throw new Error('Could not protect this PDF. ' + (r.log.at(-1) ?? ''));
+  if (invalidPassword(r)) throw new Error(t('alreadyLocked'));
+  throw new Error(t('protectFailed', { detail: r.log.at(-1) ?? '' }));
 }

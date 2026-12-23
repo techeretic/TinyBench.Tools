@@ -109,7 +109,7 @@
       "about": [
         "Esta ferramenta junta dois ou mais arquivos PDF em um único documento, na ordem que você escolher. Adicione quantos arquivos quiser, arraste cada um para o lugar certo ou use as setas e clique em Juntar PDF. As páginas são copiadas como estão, então o texto continua selecionável e nada é comprimido de novo nem perde nitidez.",
         "A maioria dos sites grátis para juntar PDFs pede que você primeiro envie os arquivos para um servidor deles. É preciso confiar muito no site quando se trata de um contrato, um extrato bancário ou um formulário médico. Aqui, seu navegador junta os arquivos no seu dispositivo. Eles nunca são enviados, e o contador desta página mostra 0 bytes enviados enquanto você a usa, então você mesmo pode conferir.",
-        "Cada arquivo mostra o número de páginas assim que é adicionado, para você ver o que vai juntar. Um arquivo que não pode ser lido aparece marcado, para você removê-lo antes. Se o PDF estiver protegido por senha, use primeiro o Unlock PDF para removê-la. Os marcadores dos arquivos originais não passam para o arquivo final."
+        "Cada arquivo mostra o número de páginas assim que é adicionado, para você ver o que vai juntar. Um arquivo que não pode ser lido aparece marcado, para você removê-lo antes. Se o PDF estiver protegido por senha, use primeiro a ferramenta Desbloquear PDF para removê-la. Os marcadores dos arquivos originais não passam para o arquivo final."
       ],
       "faq": [
         "privacy",
@@ -423,6 +423,77 @@
           "a": "A busca lê a camada de texto do PDF. Páginas digitalizadas são imagens sem camada de texto, e um texto dividido em várias linhas pode não ser encontrado. Desenhe tarjas à mão sobre essas partes."
         },
         "privacy"
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Desbloquear PDF",
+      "summary": "Remova a senha de um PDF que você consegue abrir.",
+      "description": "Remova a senha de um PDF quando você a conhece, para que ele abra sem pedi-la. Também remove as restrições de impressão, cópia e edição. Tudo acontece no seu dispositivo.",
+      "keywords": [
+        "desbloquear pdf",
+        "remover senha pdf",
+        "tirar senha de pdf",
+        "retirar senha pdf",
+        "desproteger pdf",
+        "abrir pdf protegido",
+        "pdf com senha",
+        "remover restrições pdf",
+        "descriptografar pdf",
+        "unlock pdf"
+      ],
+      "howTo": [
+        "Adicione um PDF protegido por senha.",
+        "Digite a senha dele (não é necessária se ele só restringe a impressão ou a cópia).",
+        "Baixe o PDF desbloqueado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Dá para desbloquear um PDF sem saber a senha?",
+          "a": "Não. Se o PDF pede uma senha para abrir, você precisa dessa senha. Esta ferramenta não adivinha nem quebra senhas."
+        },
+        {
+          "q": "E os PDFs que abrem, mas não me deixam imprimir ou copiar?",
+          "a": "Eles só têm restrições de permissão, e para removê-las não é preciso ter senha. Faça isso apenas com documentos que você tem o direito de usar dessa forma."
+        }
+      ]
+    },
+    "protect-pdf": {
+      "name": "Proteger PDF",
+      "summary": "Coloque uma senha em um PDF com criptografia AES-256.",
+      "description": "Proteja um PDF com senha e criptografia AES-256 e, se quiser, impeça que ele seja impresso, copiado ou editado. A criptografia é feita no seu dispositivo; o arquivo e a senha nunca saem dele.",
+      "keywords": [
+        "proteger pdf",
+        "colocar senha em pdf",
+        "pdf com senha",
+        "proteger pdf com senha",
+        "criptografar pdf",
+        "bloquear pdf",
+        "adicionar senha pdf",
+        "travar pdf",
+        "impedir cópia de pdf",
+        "aes",
+        "protect pdf"
+      ],
+      "howTo": [
+        "Adicione um PDF.",
+        "Digite uma senha duas vezes e escolha o que pode ser feito depois de abrir o arquivo.",
+        "Baixe o PDF protegido."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "A proteção é forte?",
+          "a": "O arquivo é criptografado com AES-256, a criptografia padrão de PDF mais forte. A força real depende da sua senha: uma frase-senha longa é muito difícil de adivinhar; uma palavra curta, não."
+        },
+        {
+          "q": "Vocês conseguem recuperar uma senha esquecida?",
+          "a": "Não. Ninguém consegue, e essa é a ideia. Guarde a senha em um lugar seguro."
+        },
+        {
+          "q": "As restrições de impressão e cópia realmente impedem as pessoas?",
+          "a": "A maioria dos leitores de PDF as respeita, mas elas são mais um pedido do que uma trava: qualquer pessoa que consiga abrir o arquivo poderia removê-las com o programa certo. Só a senha protege o conteúdo."
+        }
       ]
     },
     "pdf-to-text": {
