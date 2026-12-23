@@ -2808,6 +2808,59 @@
           "a": "Ele pode traduzir para o inglês a fala de qualquer um dos idiomas aceitos: escolha “Traduzir para o inglês”. Estes modelos não traduzem para outros idiomas."
         }
       ]
+    },
+    "translate": {
+      "name": "Tradutor",
+      "summary": "Traduza textos, documentos e legendas no seu dispositivo entre inglês, espanhol, francês, alemão e hindi, e a partir do japonês. Não traduz português.",
+      "description": "Traduza textos com privacidade, no seu navegador: nada é enviado. Esta ferramenta não traduz de nem para o português: ela funciona entre inglês, espanhol, francês, alemão e hindi, e a partir do japonês. Chinês e coreano também não estão disponíveis. Cole um texto ou solte um arquivo .txt, Markdown, .srt ou .vtt. O idioma é detectado para você. As legendas mantêm exatamente os números e os tempos, então você pode transcrever um vídeo e depois traduzir as legendas; o Markdown mantém os blocos de código, os links e a formatação. Cada par de idiomas é um modelo de tradução pequeno, baixado uma única vez e usado depois sem conexão.",
+      "keywords": [
+        "tradutor",
+        "traduzir texto",
+        "tradutor offline",
+        "tradutor sem internet",
+        "tradutor privado",
+        "traduzir legendas",
+        "traduzir srt",
+        "traduzir vtt",
+        "tradutor inglês espanhol",
+        "traduzir espanhol para inglês",
+        "traduzir inglês para francês",
+        "traduzir inglês para alemão",
+        "traduzir japonês para inglês",
+        "traduzir markdown",
+        "traduzir documentos"
+      ],
+      "howTo": [
+        "Escolha o idioma de destino (o idioma do seu texto é detectado). O português não está disponível.",
+        "Baixe o modelo de tradução desses dois idiomas, uma única vez.",
+        "Cole um texto ou solte um arquivo .txt, .md, .srt ou .vtt e clique em “Traduzir”. Copie o texto ou baixe o arquivo traduzido."
+      ],
+      "faq": [
+        {
+          "q": "Meu texto é enviado para algum lugar?",
+          "a": "Não. A tradução é feita no seu dispositivo. Só o modelo é baixado, uma única vez, do repositório de modelos; depois disso, funciona sem conexão."
+        },
+        {
+          "q": "Dá para traduzir para o português?",
+          "a": "Não. Ainda não há um modelo de português nesta ferramenta, nem de chinês ou coreano."
+        },
+        {
+          "q": "Quais idiomas estão disponíveis?",
+          "a": "Do inglês para espanhol, francês, alemão e hindi e vice-versa, e do japonês para o inglês. Outras combinações, como do espanhol para o francês, passam pelo inglês com dois modelos. Não dá para traduzir para o japonês."
+        },
+        {
+          "q": "As legendas mantêm os tempos?",
+          "a": "Sim. Os números, os tempos e os ajustes ficam exatamente iguais; só as palavras mudam, divididas no mesmo número de linhas."
+        },
+        {
+          "q": "A tradução é boa?",
+          "a": "Serve para entender o sentido e para textos do dia a dia. Ela trabalha frase por frase e pode errar expressões, nomes ou o contexto, então peça a uma pessoa que revise as traduções importantes."
+        },
+        {
+          "q": "Quais modelos ela usa?",
+          "a": "Os modelos de tradução OPUS-MT da Universidade de Helsinque, com licença Apache-2.0 (do inglês para o alemão: CC-BY-4.0)."
+        }
+      ]
     }
   }
 }

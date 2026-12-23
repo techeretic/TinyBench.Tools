@@ -10,7 +10,8 @@ import { useModel } from '../../lib/ai-runtime';
 import { modelHost, servedBySite } from '../../lib/ai-models';
 import { assetUrl } from '../../config';
 import { SAMPLE_RATE, sentences, wav } from '../../lib/tts';
-import { detect, langName } from '../../lib/translate';
+import { languageName } from '../../i18n';
+import { detect } from '../../lib/translate';
 import { errorText } from '../../i18n/error-text';
 
 type Engine = 'natural' | 'browser';
@@ -321,7 +322,7 @@ export default function TextToSpeech() {
       <Field label="Text" htmlFor="tts-text">
         <textarea id="tts-text" rows={9} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste text to read aloud" />
       </Field>
-      {notEnglish && <Note>This looks like {langName(lang!)}. Natural voices read English only; choose Browser voices for other languages.</Note>}
+      {notEnglish && <Note>This looks like {languageName(lang!)}. Natural voices read English only; choose Browser voices for other languages.</Note>}
 
       <Row>
         {state === 'playing'

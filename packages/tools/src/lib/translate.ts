@@ -10,15 +10,8 @@ type Session = Pick<Ort.InferenceSession, 'run'>;
 
 export type Lang = 'en' | 'es' | 'fr' | 'de' | 'hi' | 'ja';
 
-export const LANGS: { id: Lang; name: string }[] = [
-  { id: 'en', name: 'English' },
-  { id: 'es', name: 'Spanish' },
-  { id: 'fr', name: 'French' },
-  { id: 'de', name: 'German' },
-  { id: 'hi', name: 'Hindi' },
-  { id: 'ja', name: 'Japanese' },
-];
-export const langName = (l: Lang) => LANGS.find((x) => x.id === l)!.name;
+/** Their names come from the browser (languageName in ../i18n). */
+export const LANGS: Lang[] = ['en', 'es', 'fr', 'de', 'hi', 'ja'];
 
 /** The pairs with a model. Others go through English. */
 export const PAIRS = ['en-es', 'es-en', 'en-fr', 'fr-en', 'en-de', 'de-en', 'en-hi', 'hi-en', 'ja-en'] as const;

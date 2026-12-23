@@ -10,6 +10,7 @@
 //      { type: 'error', error }
 import type * as Ort from 'onnxruntime-web';
 import { Unigram } from './tokenizers';
+import { errorReply } from '../i18n/errors';
 import { letMessagesIn } from './let-messages-in';
 import { mtConfig, translateIds, type MtConfig } from './translate';
 
@@ -73,6 +74,6 @@ self.onmessage = async (e: MessageEvent) => {
       cancelled = true;
     }
   } catch (err) {
-    self.postMessage({ type: 'error', error: (err as Error).message || String(err) });
+    self.postMessage({ type: 'error', error: errorReply(err) });
   }
 };

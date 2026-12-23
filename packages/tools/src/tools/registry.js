@@ -696,7 +696,7 @@ export const tools = [
     name: 'Translate',
     icon: 'translate',
     category: 'ai',
-    summary: 'Translate text, documents and subtitles on your device: English to and from Spanish, French, German, Hindi and Japanese.',
+    summary: 'Translate text, documents and subtitles on your device: English to and from Spanish, French, German and Hindi, and from Japanese.',
     description: 'Translate text privately, in your browser: nothing is uploaded. Paste text or drop a .txt, Markdown, .srt or .vtt file. The language is detected for you. Subtitles keep their numbers and timings exactly, so you can transcribe a video and then translate its subtitles; Markdown keeps its code blocks, links and formatting. Each language pair is a small translation model, downloaded once and then used offline.',
     keywords: ['translate', 'translator', 'offline translator', 'private translation', 'translate subtitles', 'translate srt', 'translate vtt', 'english to spanish', 'spanish to english', 'english to french', 'english to german', 'english to hindi', 'japanese to english', 'translate markdown', 'on-device translation'],
     howTo: ['Choose the language to translate to (the language of your text is detected).', 'Download the translation model for that pair, once.', 'Paste text, or drop a .txt, .md, .srt or .vtt file, and press Translate. Copy the text or download the translated file.'],

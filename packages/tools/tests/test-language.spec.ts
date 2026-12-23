@@ -2603,6 +2603,81 @@ test('transcribe-audio', async ({ page }) => {
   await clean(page, ...ok, ...lines, 'English');
 });
 
+/** Puts small stand-ins for large models in the browser's storage: files of tests/assets, under the names they are saved by. */
+async function seedModels(page: Page, models: Record<string, Record<string, string | number>>) {
+  const all = Object.entries(models).map(([id, files]) => [id, Object.entries(files).map(([name, from]) => [name, typeof from === 'number' ? from : Array.from(readFileSync(`tests/assets/${from}`))])] as const);
+  await page.evaluate(async (all) => {
+    const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('ai-models', { create: true });
+    for (const [id, files] of all as [string, [string, number | number[]][]][]) {
+      const dir = await root.getDirectoryHandle(id, { create: true });
+      const put = async (n: string, b: BlobPart) => { const w = await (await dir.getFileHandle(n, { create: true })).createWritable(); await w.write(b as FileSystemWriteChunkType); await w.close(); };
+      for (const [name, bytes] of files) await put(name, new Uint8Array(bytes as number[]));
+      await put('meta.json', JSON.stringify({ id, name: 'x', bytes: 1, savedAt: new Date().toISOString() }));
+    }
+  }, all);
+}
+/** Names of languages come from the browser, in English here. */
+const languageNames = ['English', 'Spanish', 'French', 'German', 'Hindi', 'Japanese'];
+
+// The models are stand-ins that write in capitals: a real pair is over 100 MB. Not here: a model that can't start.
+test('translate', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'translate');
+  const ok = [...modelText, ...languageNames, 'movie.srt', 'readme.md', '.txt', '.md', '.srt', '.vtt', /OPUS-MT|CC-BY-4\.0/, /University of Helsinki/];
+  await expect(page.getByTestId('tr-languages')).toContainText('áré ñót áváíláblé');
+  await clean(page, ...ok);
+  const from = page.locator('#tr-from'), to = page.locator('#tr-to'), text = page.locator('#tr-in');
+  await button(page, /Trý wíth á sámplé/).click();
+  await expect(from.locator('option').first()).toHaveText(/Détéçt \(English\)/);
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  await clean(page, ...ok);
+  await to.selectOption('en');
+  await expect(page.locator('.tool-root')).toContainText('álréádý íñ English');
+  await clean(page, ...ok);
+  await to.selectOption('ja');
+  await expect(page.locator('.tool-root')).toContainText('English tó Japanese ísñ’t áváíláblé');
+  await clean(page, ...ok);
+  await from.selectOption('es');
+  await to.selectOption('fr');
+  await expect(page.getByTestId('model-panel')).toHaveCount(2);
+  await expect(page.locator('.tool-root')).toContainText('góés thróúgh Éñglísh');
+  await expect(page.getByTestId('model-panel').last()).toHaveAttribute('data-status', 'needed');
+  await clean(page, ...ok);
+
+  await seedModels(page, { 'mt-en-es-v1': { 'onnx__encoder_model_quantized.onnx': 'mt-double/encoder.onnx', 'onnx__decoder_model_merged_quantized.onnx': 'mt-double/decoder.onnx', 'tokenizer.json': 'mt-double/tokenizer.json', 'config.json': 'mt-double/config.json' } });
+  await openInTestLanguage(page, 'translate');
+  await text.fill('The movers are here. Thanks.');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+  const said = await listen(page);
+  const run = page.locator('.btn.primary');
+  await run.click();
+  await expect(page.getByTestId('tr-info')).toContainText(/2 píéçés íñ [\d.]+ s/);
+  expect(await said()).toContain('Stártíñg thé tráñslátíóñ módél');
+  await expect(button(page, /Lístéñ/)).toBeVisible();
+  await clean(page, ...ok);
+  await text.fill('The movers are here. '.repeat(4000));
+  await run.click();
+  await button(page, /\[Stóp/).click();
+  await expect(page.getByTestId('tr-info')).toContainText('Stóppéd');
+  await clean(page, ...ok);
+
+  await page.getByRole('radio', { name: /Á fílé/ }).click();
+  await clean(page, ...ok);
+  await add(page, fake('photo.jpg', 'image/jpeg'));
+  await expect(page.locator('.error')).toContainText('Çhóósé á .txt');
+  await clean(page, ...ok);
+  for (const [name, says] of [['notes.txt', 'líñé bréáks'], ['readme.md', 'fórmáttíñg'], ['movie.srt', 'tímíñgs']] as const) {
+    await add(page, { name, mimeType: 'text/plain', buffer: Buffer.from('1\n00:00:01,000 --> 00:00:03,500\nThe movers are here.\n') });
+    await expect(page.locator('.tool-root')).toContainText(says);
+    await clean(page, ...ok);
+  }
+  await run.first().click();
+  await expect(page.getByTestId('tr-result').getByRole('button')).toBeVisible();
+  await page.locator('.tr-preview').evaluate((e) => e.setAttribute('data-no-i18n', '')); // the translation
+  await clean(page, 'movie.es.srt', ...ok);
+  expect(await saved(page, /Dówñlóád movie/)).toBe('movie.es.srt');
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;

@@ -2871,6 +2871,55 @@
           "a": "Es kann Gesprochenes aus jeder unterstützten Sprache ins Englische übersetzen: Wähle „Ins Englische übersetzen“. Andere Zielsprachen unterstützen diese Modelle nicht."
         }
       ]
+    },
+    "translate": {
+      "name": "Übersetzer",
+      "summary": "Texte, Dokumente und Untertitel auf deinem Gerät übersetzen: zwischen Englisch, Deutsch, Spanisch, Französisch und Hindi sowie aus dem Japanischen.",
+      "description": "Übersetze Texte privat in deinem Browser: Nichts wird hochgeladen. Füge Text ein oder lege eine .txt-, Markdown-, .srt- oder .vtt-Datei ab. Die Sprache wird für dich erkannt. Das Tool übersetzt zwischen Englisch, Deutsch, Spanisch, Französisch und Hindi sowie aus dem Japanischen; Portugiesisch, Chinesisch und Koreanisch sind nicht verfügbar. Untertitel behalten ihre Nummern und Zeiten genau bei, du kannst also ein Video transkribieren und danach die Untertitel übersetzen. Markdown behält Codeblöcke, Links und Formatierung. Für jedes Sprachpaar gibt es ein kleines Übersetzungsmodell, das einmalig heruntergeladen wird und danach offline funktioniert.",
+      "keywords": [
+        "übersetzer",
+        "text übersetzen",
+        "übersetzung",
+        "offline übersetzer",
+        "übersetzer ohne internet",
+        "privat übersetzen",
+        "untertitel übersetzen",
+        "srt übersetzen",
+        "vtt übersetzen",
+        "englisch deutsch übersetzer",
+        "deutsch englisch übersetzer",
+        "französisch deutsch übersetzen",
+        "spanisch deutsch übersetzen",
+        "dokument übersetzen",
+        "markdown übersetzen"
+      ],
+      "howTo": [
+        "Wähle die Zielsprache (die Sprache deines Textes wird erkannt).",
+        "Lade das Übersetzungsmodell für dieses Sprachpaar einmalig herunter.",
+        "Füge Text ein oder lege eine .txt-, .md-, .srt- oder .vtt-Datei ab und klicke auf „Übersetzen“. Kopiere den Text oder lade die übersetzte Datei herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Text irgendwohin gesendet?",
+          "a": "Nein. Die Übersetzung läuft auf deinem Gerät. Nur das Modell wird einmalig von der Modellplattform heruntergeladen; danach funktioniert alles offline."
+        },
+        {
+          "q": "Welche Sprachen werden unterstützt?",
+          "a": "Englisch in beide Richtungen mit Deutsch, Spanisch, Französisch und Hindi, außerdem Japanisch nach Englisch. Andere Kombinationen, etwa Deutsch nach Französisch, laufen mit zwei Modellen über das Englische. Portugiesisch, Chinesisch und Koreanisch sind nicht verfügbar, und ins Japanische kann das Tool nicht übersetzen."
+        },
+        {
+          "q": "Behalten Untertitel ihre Zeiten?",
+          "a": "Ja. Nummern, Zeiten und Einstellungen bleiben genau gleich; nur die Wörter ändern sich, verteilt auf dieselbe Zahl von Zeilen."
+        },
+        {
+          "q": "Wie gut ist die Übersetzung?",
+          "a": "Gut genug, um den Sinn zu verstehen, und für Alltagstexte. Das Tool arbeitet Satz für Satz und kann Redewendungen, Namen oder den Zusammenhang falsch wiedergeben. Lass wichtige Übersetzungen deshalb von einem Menschen prüfen."
+        },
+        {
+          "q": "Welche Modelle verwendet das Tool?",
+          "a": "Die Übersetzungsmodelle OPUS-MT der Universität Helsinki, lizenziert unter Apache-2.0 (Englisch nach Deutsch: CC-BY-4.0)."
+        }
+      ]
     }
   }
 }

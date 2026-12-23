@@ -2910,6 +2910,55 @@
           "a": "Il peut traduire en anglais les paroles de toutes les langues prises en charge : choisissez « Traduire en anglais ». Ces modèles ne traduisent pas vers d’autres langues."
         }
       ]
+    },
+    "translate": {
+      "name": "Traducteur",
+      "summary": "Traduisez textes, documents et sous-titres sur votre appareil : entre l’anglais, le français, l’espagnol, l’allemand et le hindi, et depuis le japonais.",
+      "description": "Traduisez vos textes en toute confidentialité, dans votre navigateur : rien n’est envoyé. Collez un texte ou déposez un fichier .txt, Markdown, .srt ou .vtt. La langue est détectée automatiquement. L’outil traduit entre l’anglais, le français, l’espagnol, l’allemand et le hindi, et depuis le japonais ; le portugais, le chinois et le coréen ne sont pas disponibles. Les sous-titres gardent exactement leurs numéros et leurs temps : vous pouvez donc transcrire une vidéo, puis traduire ses sous-titres. Le Markdown garde ses blocs de code, ses liens et sa mise en forme. Chaque paire de langues est un petit modèle de traduction, téléchargé une seule fois puis utilisé hors connexion.",
+      "keywords": [
+        "traducteur",
+        "traduire un texte",
+        "traduction",
+        "traducteur hors connexion",
+        "traducteur hors ligne",
+        "traduction confidentielle",
+        "traduire des sous-titres",
+        "traduire srt",
+        "traduire vtt",
+        "traduction anglais français",
+        "traduction français anglais",
+        "traduction allemand français",
+        "traduction espagnol français",
+        "traduire un document",
+        "traduire markdown"
+      ],
+      "howTo": [
+        "Choisissez la langue de destination (la langue de votre texte est détectée).",
+        "Téléchargez une seule fois le modèle de traduction pour ces deux langues.",
+        "Collez un texte ou déposez un fichier .txt, .md, .srt ou .vtt, puis cliquez sur « Traduire ». Copiez le texte ou téléchargez le fichier traduit."
+      ],
+      "faq": [
+        {
+          "q": "Mon texte est-il envoyé quelque part ?",
+          "a": "Non. La traduction se fait sur votre appareil. Seul le modèle est téléchargé, une fois, depuis le dépôt de modèles ; ensuite, tout fonctionne hors connexion."
+        },
+        {
+          "q": "Quelles langues sont disponibles ?",
+          "a": "De l’anglais vers le français, l’espagnol, l’allemand et le hindi, et inversement, ainsi que du japonais vers l’anglais. Les autres combinaisons, comme du français vers l’espagnol, passent par l’anglais avec deux modèles. Le portugais, le chinois et le coréen ne sont pas disponibles, et il n’est pas possible de traduire vers le japonais."
+        },
+        {
+          "q": "Les sous-titres gardent-ils leurs temps ?",
+          "a": "Oui. Les numéros, les temps et les réglages restent exactement les mêmes ; seuls les mots changent, répartis sur le même nombre de lignes."
+        },
+        {
+          "q": "La traduction est-elle bonne ?",
+          "a": "Elle convient pour comprendre le sens et pour les textes courants. Elle procède phrase par phrase et peut se tromper sur les expressions, les noms ou le contexte : faites relire les traductions importantes par une personne."
+        },
+        {
+          "q": "Quels modèles utilise-t-il ?",
+          "a": "Les modèles de traduction OPUS-MT de l’Université d’Helsinki, sous licence Apache-2.0 (de l’anglais vers l’allemand : CC-BY-4.0)."
+        }
+      ]
     }
   }
 }
