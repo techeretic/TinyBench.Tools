@@ -60,7 +60,7 @@ export default function TotpGenerator() {
   const uri = `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${secret.replace(/[\s=]/g, '').toUpperCase()}&issuer=${encodeURIComponent(issuer)}&algorithm=${algo.replace('-', '')}&digits=${digits}&period=${period}`;
   useEffect(() => { if (key) QRCode.toDataURL(uri, { margin: 1, width: 220 }).then(setQr); else setQr(''); }, [uri, key]);
 
-  const verdict = check.length >= 6 && codes ? (check === codes.cur ? 'match' : check === codes.prev || check === codes.next ? 'adjacent' : 'no') : '';
+  const verdict = check.length === Number(digits) && codes ? (check === codes.cur ? 'match' : check === codes.prev || check === codes.next ? 'adjacent' : 'no') : '';
   /** In two halves: 720 949, and 8 digits as 4 + 4. */
   const grouped = (c: string) => `${c.slice(0, c.length / 2)} ${c.slice(c.length / 2)}`;
 

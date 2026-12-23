@@ -398,6 +398,30 @@ test('TOTP shows a code in two equal halves: 720 949, and 8 digits as 4 + 4', as
   await expect(shown).toHaveText(`${eight.slice(0, 4)} ${eight.slice(4)}`);
 });
 
+test('TOTP gives a verdict only when the whole code has been typed (6 or 8 digits as chosen)', async ({ page }) => {
+  const at = Date.parse('2026-12-23T10:00:05Z');
+  await page.clock.setFixedTime(new Date(at));
+  await openTool(page, 'totp-generator');
+  await page.locator('#tp-s').fill('JBSWY3DPEHPK3PXP');
+  const verdict = page.locator('.result-card p.small');
+  const six = totpRef(at, 6), eight = totpRef(at, 8);
+  // 6 digits chosen: 5 are not enough, 6 give a verdict.
+  await page.locator('#tp-c').fill(six.slice(0, 5));
+  await expect(verdict).toHaveCount(0);
+  await page.locator('#tp-c').fill(six);
+  await expect(page.locator('.ok')).toBeVisible();
+  // 8 digits chosen: six digits are no verdict, right or wrong.
+  await page.getByRole('radio', { name: '8', exact: true }).click();
+  await page.locator('#tp-c').fill(eight.slice(0, 6));
+  await expect(verdict).toHaveCount(0);
+  await page.locator('#tp-c').fill('123456');
+  await expect(verdict).toHaveCount(0);
+  await page.locator('#tp-c').fill(eight);
+  await expect(page.locator('.ok')).toBeVisible();
+  await page.locator('#tp-c').fill(String((+eight + 7) % 1e8).padStart(8, '0'));
+  await expect(page.locator('.result-card .error')).toBeVisible();
+});
+
 test('number base converter (TOOL-65)', async ({ page }) => {
   await openTool(page, 'number-base-converter');
   await expect(page.locator('#nb-hex')).toHaveValue('ff');
