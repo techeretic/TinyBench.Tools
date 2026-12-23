@@ -1422,6 +1422,48 @@
           "a": "Oui. Choisissez « Images d’une planche de sprites » et indiquez la taille d’une image, le décalage de la première et l’espacement éventuel entre elles. Les images vides, entièrement transparentes, peuvent être ignorées."
         }
       ]
+    },
+    "screenshot-beautifier": {
+      "name": "Embellir des captures d’écran",
+      "summary": "Collez une capture d’écran, ajoutez un fond, une marge, une ombre et un cadre de fenêtre, puis copiez-la ou téléchargez-la.",
+      "description": "Rendez vos captures d’écran prêtes à partager. Collez-en une avec ⌘V ou Ctrl+V : elle est placée sur un dégradé, avec une marge, des coins arrondis et une ombre douce. Copiez ensuite le résultat directement dans le presse-papiers. Remplacez le fond par une couleur ou votre propre image, ajoutez un cadre de fenêtre clair ou sombre, choisissez une taille pour les réseaux sociaux ou les diapositives, floutez ou pixelisez ce qui est privé, dessinez des flèches, des cadres et du texte, et ajoutez un filigrane. L’outil enregistre un PNG net en 1×, 2× ou 3×. Tout se passe dans votre navigateur.",
+      "keywords": [
+        "embellir une capture d’écran",
+        "améliorer une capture d’écran",
+        "fond pour capture d’écran",
+        "cadre pour capture d’écran",
+        "mockup capture d’écran",
+        "ombre sur une capture d’écran",
+        "belle capture d’écran",
+        "retoucher une capture d’écran",
+        "flouter une capture d’écran",
+        "pixeliser une capture d’écran",
+        "annoter une capture d’écran",
+        "capture de code avec fond"
+      ],
+      "howTo": [
+        "Collez une capture d’écran (⌘V ou Ctrl+V) ou déposez une image. Elle est mise en forme aussitôt.",
+        "Réglez le fond, la marge, les coins, l’ombre, le cadre et la taille ; faites glisser sur la capture pour flouter, pixeliser, encadrer, pointer ou écrire.",
+        "Copiez l’image pour la coller où vous voulez, ou téléchargez le PNG."
+      ],
+      "faq": [
+        {
+          "q": "Ma capture d’écran est-elle envoyée quelque part ?",
+          "a": "Non. Elle est mise en forme dans votre navigateur, et la copie utilise votre propre presse-papiers. Rien n’est envoyé nulle part."
+        },
+        {
+          "q": "Le texte de ma capture restera-t-il net ?",
+          "a": "Oui. Les captures des écrans haute densité (la plupart des ordinateurs portables et des téléphones) sont prises en 2× ; enregistrées en 2×, elles conservent chaque pixel à l’identique. Choisissez « Écran standard » pour les captures faites sur un écran 1×."
+        },
+        {
+          "q": "Un texte flouté est-il sûr ?",
+          "a": "Flouter et pixeliser modifient les pixels de l’image enregistrée, et les pixels d’origine n’y sont pas conservés. Pour quelque chose de très sensible, utilisez « Pixeliser » sur une zone large, ou un cadre plein."
+        },
+        {
+          "q": "Quelles tailles puis-je obtenir ?",
+          "a": "Ajustée (seulement la marge choisie), carrée, portrait 4:5, 16:9 pour les diapositives et la vidéo, 9:16 pour les stories, 4:3, et une forme large de carte de lien. La capture est centrée et le fond remplit le reste."
+        }
+      ]
     }
   }
 }

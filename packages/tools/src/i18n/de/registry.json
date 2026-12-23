@@ -1376,6 +1376,48 @@
           "a": "Ja. Wähle „Einzelbilder eines Spritesheets“ und gib die Größe der Einzelbilder, den Versatz des ersten und den Abstand zwischen ihnen an, falls es einen gibt. Leere, ganz transparente Einzelbilder kannst du weglassen."
         }
       ]
+    },
+    "screenshot-beautifier": {
+      "name": "Screenshots verschönern",
+      "summary": "Füge einen Screenshot ein, gib ihm Hintergrund, Abstand, Schatten und Fensterrahmen und kopiere ihn oder lade ihn herunter.",
+      "description": "Mach deine Screenshots bereit zum Teilen. Füge einen mit ⌘V oder Strg+V ein, und er steht auf einem Verlauf, mit Innenabstand, runden Ecken und weichem Schatten. Kopiere das Ergebnis direkt zurück in die Zwischenablage. Ändere den Hintergrund in eine Farbe oder dein eigenes Bild, füge einen hellen oder dunklen Fensterrahmen hinzu, wähle eine Größe für soziale Netzwerke oder Folien, zeichne Privates weich oder verpixle es, zeichne Pfeile, Rahmen und Text ein und setze ein Wasserzeichen. Gespeichert wird ein scharfes PNG in 1×, 2× oder 3×. Alles passiert in deinem Browser.",
+      "keywords": [
+        "screenshots verschönern",
+        "screenshot bearbeiten",
+        "screenshot hintergrund",
+        "screenshot rahmen",
+        "screenshot mockup",
+        "schatten für screenshot",
+        "schöne screenshots erstellen",
+        "screenshot verpixeln",
+        "screenshot unkenntlich machen",
+        "screenshot beschriften",
+        "pfeil in screenshot einfügen",
+        "code screenshot mit hintergrund"
+      ],
+      "howTo": [
+        "Füge einen Screenshot ein (⌘V oder Strg+V) oder lege ein Bild ab. Es wird sofort gestaltet.",
+        "Stelle Hintergrund, Innenabstand, Ecken, Schatten, Rahmen und Größe ein. Zieh auf dem Screenshot, um etwas weichzuzeichnen, zu verpixeln, einzurahmen, zu zeigen oder zu beschriften.",
+        "Kopiere das Bild, um es überall einzufügen, oder lade das PNG herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Screenshot hochgeladen?",
+          "a": "Nein. Er wird in deinem Browser gestaltet, und beim Kopieren wird deine eigene Zwischenablage benutzt. Nichts wird irgendwohin gesendet."
+        },
+        {
+          "q": "Bleibt der Text in meinem Screenshot scharf?",
+          "a": "Ja. Screenshots von hochauflösenden Bildschirmen (die meisten Laptops und Handys) werden mit 2× aufgenommen. Mit 2× gespeichert, bleibt jedes Pixel exakt erhalten. Wähle „Standardbildschirm“ für Screenshots von einem Bildschirm mit 1×."
+        },
+        {
+          "q": "Ist weichgezeichneter Text sicher?",
+          "a": "Weichzeichnen und Verpixeln verändern die Pixel des gespeicherten Bildes, und die ursprünglichen Pixel bleiben darin nicht erhalten. Bei sehr heiklen Inhalten nimm „Verpixeln“ über einen großzügigen Bereich oder einen ausgefüllten Kasten."
+        },
+        {
+          "q": "Welche Größen kann ich machen?",
+          "a": "Angepasst (nur der gewählte Innenabstand), quadratisch, 4:5 im Hochformat, 16:9 für Folien und Videos, 9:16 für Stories, 4:3 und ein breites Format als Linkkarte. Der Screenshot steht in der Mitte, und der Hintergrund füllt den Rest."
+        }
+      ]
     }
   }
 }
