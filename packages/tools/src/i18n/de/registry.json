@@ -2630,6 +2630,43 @@
           "a": "Nein. Mobile Browser erlauben Webseiten nicht, den Bildschirm aufzunehmen. Nimm die Bildschirmaufnahme deines Smartphones."
         }
       ]
+    },
+    "compress-video": {
+      "name": "Video komprimieren",
+      "summary": "Mach eine Videodatei kleiner, auf eine Zielgröße wie 25 MB oder mit einer Qualität deiner Wahl.",
+      "description": "Verkleinere Videos in deinem Browser, ohne Upload. Wähle eine Zielgröße, zum Beispiel „unter 25 MB“ für eine E-Mail oder einen Messenger, oder eine Qualitätsstufe. Bei Bedarf senkst du die Auflösung oder die Bildrate oder entfernst den Ton. Das Tool verwendet den Video-Encoder deines Geräts (H.264, dazu H.265 oder AV1, wo der Browser sie unterstützt). Deshalb ist es schnell und privat und speichert ein MP4, das überall läuft.",
+      "keywords": [
+        "video komprimieren",
+        "video verkleinern",
+        "videogröße reduzieren",
+        "video kleiner machen",
+        "mp4 komprimieren",
+        "video komprimieren für e-mail",
+        "video für whatsapp verkleinern",
+        "video komprimieren online",
+        "video unter 25 mb",
+        "dateigröße video verringern",
+        "mov komprimieren"
+      ],
+      "howTo": [
+        "Lege ein Video ab.",
+        "Wähle eine Zielgröße (zum Beispiel 25 MB) oder eine Qualität und bei Bedarf eine niedrigere Auflösung oder Bildrate.",
+        "Klicke auf „Video komprimieren“, sieh dir die Vorschau an und lade das MP4 herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Video hochgeladen?",
+          "a": "Nein. Es wird auf deinem Gerät vom Video-Encoder deines Browsers komprimiert, und nichts wird irgendwohin gesendet. Sobald die Seite geladen ist, funktioniert sie offline."
+        },
+        {
+          "q": "Wie klein kann es werden?",
+          "a": "Das Tool nennt dir die kleinste sinnvolle Größe für die Länge deines Videos. Mit einer niedrigeren Auflösung (zum Beispiel 720p) sehen auch kleine Dateien gut aus."
+        },
+        {
+          "q": "Welche Formate kann es lesen?",
+          "a": "MP4, MOV (auch Videos vom Handy), WebM und MKV, mit Video in H.264, H.265, VP8, VP9 oder AV1, soweit dein Browser sie decodieren kann. AVI wird noch nicht unterstützt."
+        }
+      ]
     }
   }
 }

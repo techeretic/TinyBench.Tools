@@ -2670,6 +2670,44 @@
           "a": "Non. Les navigateurs mobiles ne laissent pas les pages web capturer l’écran. Utilisez l’enregistreur d’écran de votre téléphone."
         }
       ]
+    },
+    "compress-video": {
+      "name": "Compresser une vidéo",
+      "summary": "Allégez un fichier vidéo, jusqu’à un poids visé comme 25 Mo ou avec la qualité de votre choix.",
+      "description": "Réduisez vos vidéos dans votre navigateur, sans envoi. Choisissez un poids, par exemple « moins de 25 Mo » pour un e-mail ou une messagerie, ou un niveau de qualité, et si vous le souhaitez, baissez la résolution ou le nombre d’images par seconde, ou retirez le son. L’outil utilise l’encodeur vidéo de votre appareil (H.264, et H.265 ou AV1 quand le navigateur les prend en charge) : c’est rapide et confidentiel, et vous obtenez un MP4 lu partout.",
+      "keywords": [
+        "compresser une vidéo",
+        "compresser vidéo",
+        "réduire la taille d’une vidéo",
+        "réduire le poids d’une vidéo",
+        "compresser mp4",
+        "compresser vidéo pour mail",
+        "compresser vidéo whatsapp",
+        "compresseur vidéo",
+        "compresser vidéo en ligne",
+        "alléger une vidéo",
+        "vidéo moins de 25 mo",
+        "compresser mov"
+      ],
+      "howTo": [
+        "Déposez une vidéo.",
+        "Choisissez un poids (par exemple 25 Mo) ou une qualité et, si vous le souhaitez, une résolution ou un nombre d’images par seconde plus bas.",
+        "Cliquez sur « Compresser une vidéo », regardez l’aperçu et téléchargez le MP4."
+      ],
+      "faq": [
+        {
+          "q": "Ma vidéo est-elle envoyée quelque part ?",
+          "a": "Non. Elle est compressée sur votre appareil par l’encodeur vidéo de votre propre navigateur, et rien n’est envoyé où que ce soit. Une fois la page chargée, l’outil fonctionne hors connexion."
+        },
+        {
+          "q": "Jusqu’où peut-on réduire ?",
+          "a": "L’outil vous indique le plus petit poids raisonnable pour la durée de votre vidéo. Baisser la résolution (par exemple à 720p) permet aux petits fichiers de rester agréables à regarder."
+        },
+        {
+          "q": "Quels formats peut-il lire ?",
+          "a": "MP4, MOV (y compris les vidéos de téléphone), WebM et MKV, avec une vidéo H.264, H.265, VP8, VP9 ou AV1, dans la mesure où votre navigateur sait les décoder. L’AVI n’est pas encore pris en charge."
+        }
+      ]
     }
   }
 }

@@ -2569,6 +2569,43 @@
           "a": "Não. Os navegadores de celular não deixam páginas da web capturarem a tela. Use o gravador de tela do próprio celular."
         }
       ]
+    },
+    "compress-video": {
+      "name": "Comprimir vídeo",
+      "summary": "Deixe um arquivo de vídeo menor, com um tamanho definido, como 25 MB, ou com a qualidade que você escolher.",
+      "description": "Diminua vídeos no seu navegador, sem enviar nada. Escolha um tamanho, como “menos de 25 MB” para um e-mail ou aplicativo de mensagens, ou um nível de qualidade. Se quiser, reduza também a resolução ou a taxa de quadros, ou remova o som. Usa o codificador de vídeo do seu dispositivo (H.264, e H.265 ou AV1 quando o navegador aceita), então é rápido e privado, e salva um MP4 que toca em qualquer lugar.",
+      "keywords": [
+        "comprimir vídeo",
+        "compactar vídeo",
+        "diminuir tamanho de vídeo",
+        "reduzir tamanho de vídeo",
+        "comprimir mp4",
+        "comprimir vídeo para whatsapp",
+        "comprimir vídeo para e-mail",
+        "compressor de vídeo",
+        "comprimir vídeo online",
+        "vídeo com menos de 25 mb",
+        "comprimir mov"
+      ],
+      "howTo": [
+        "Solte um vídeo.",
+        "Escolha um tamanho (por exemplo, 25 MB) ou uma qualidade e, se quiser, uma resolução ou taxa de quadros menor.",
+        "Clique em “Comprimir vídeo”, veja o resultado e baixe o MP4."
+      ],
+      "faq": [
+        {
+          "q": "Meu vídeo é enviado para algum lugar?",
+          "a": "Não. Ele é comprimido no seu dispositivo pelo codificador de vídeo do próprio navegador, e nada é enviado a lugar nenhum. Depois que a página carrega, ela funciona sem conexão."
+        },
+        {
+          "q": "Quanto dá para diminuir?",
+          "a": "A ferramenta informa o menor tamanho razoável para a duração do seu vídeo. Reduzir a resolução (por exemplo, para 720p) mantém a boa aparência dos arquivos pequenos."
+        },
+        {
+          "q": "Quais formatos ela lê?",
+          "a": "MP4, MOV (inclusive vídeos do celular), WebM e MKV, com vídeo H.264, H.265, VP8, VP9 ou AV1, desde que o seu navegador consiga decodificar. AVI ainda não é aceito."
+        }
+      ]
     }
   }
 }

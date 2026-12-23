@@ -2575,6 +2575,44 @@
           "a": "No. Los navegadores móviles no dejan que las páginas web capturen la pantalla. Usa el grabador de pantalla de tu teléfono."
         }
       ]
+    },
+    "compress-video": {
+      "name": "Comprimir video",
+      "summary": "Reduce un archivo de video a un tamaño concreto, como 25 MB, o a la calidad que elijas.",
+      "description": "Reduce videos en tu navegador, sin subirlos. Elige un tamaño, como «menos de 25 MB» para un correo o una aplicación de mensajería, o un nivel de calidad. Si quieres, baja también la resolución o los fotogramas por segundo, o quita el sonido. Usa el codificador de video de tu dispositivo (H.264, y H.265 o AV1 si el navegador los admite), así que es rápido y privado, y guarda un MP4 que se reproduce en cualquier parte.",
+      "keywords": [
+        "comprimir video",
+        "comprimir videos",
+        "reducir tamaño de video",
+        "reducir peso de video",
+        "comprimir mp4",
+        "comprimir video para whatsapp",
+        "comprimir video para correo",
+        "comprimir video online",
+        "video de menos de 25 mb",
+        "comprimir mov",
+        "achicar video",
+        "comprimir vídeo"
+      ],
+      "howTo": [
+        "Suelta un video.",
+        "Elige un tamaño (por ejemplo, 25 MB) o una calidad y, si quieres, menos resolución o menos fotogramas por segundo.",
+        "Pulsa «Comprimir video», mira el resultado y descarga el MP4."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi video?",
+          "a": "No. Se comprime en tu dispositivo con el codificador de video de tu propio navegador, y no se envía nada a ninguna parte. Cuando la página ya se ha cargado, funciona sin conexión."
+        },
+        {
+          "q": "¿Cuánto se puede reducir?",
+          "a": "La herramienta te dice el tamaño mínimo razonable según la duración de tu video. Si bajas la resolución (por ejemplo, a 720p), los archivos pequeños se siguen viendo bien."
+        },
+        {
+          "q": "¿Qué formatos puede leer?",
+          "a": "MP4, MOV (también los videos del teléfono), WebM y MKV, con video H.264, H.265, VP8, VP9 o AV1, siempre que tu navegador pueda decodificarlos. AVI todavía no se admite."
+        }
+      ]
     }
   }
 }
