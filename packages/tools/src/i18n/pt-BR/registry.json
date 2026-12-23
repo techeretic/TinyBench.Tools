@@ -2150,6 +2150,31 @@
           "a": "Sim. Nomes, endereços e descrições podem usar a maioria dos alfabetos; as fontes Noto Sans necessárias são baixadas na primeira vez."
         }
       ]
+    },
+    "barcode-generator": {
+      "name": "Gerador de código de barras",
+      "summary": "Crie códigos Code 128, EAN-13, UPC e outros.",
+      "description": "Gere códigos de barras em Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF e mais, e baixe em PNG ou SVG.",
+      "keywords": [
+        "gerador de código de barras",
+        "criar código de barras",
+        "código de barras",
+        "code 128",
+        "ean 13",
+        "ean",
+        "upc",
+        "code 39",
+        "svg",
+        "png"
+      ],
+      "howTo": [
+        "Escolha um formato e digite o valor.",
+        "Ajuste o tamanho e as cores.",
+        "Baixe o PNG ou o SVG."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

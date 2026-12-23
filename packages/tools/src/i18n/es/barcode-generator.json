@@ -1,0 +1,23 @@
+{
+  "value": "Valor",
+  "CODE128": "Cualquier texto. La opción de uso general para etiquetas y envíos.",
+  "EAN13": "12 o 13 dígitos (el 13.º es un dígito de control). Productos de venta al público fuera de Norteamérica.",
+  "EAN8": "7 u 8 dígitos. Envases pequeños de venta al público.",
+  "UPC": "11 o 12 dígitos. Productos de venta al público en Norteamérica.",
+  "CODE39": "Letras mayúsculas, dígitos y - . $ / + % espacio.",
+  "ITF14": "13 o 14 dígitos. Cajas de envío.",
+  "codabar": "Dígitos y - $ : / . +, empezando y terminando con una letra de la A a la D. Bibliotecas y bancos de sangre.",
+  "MSI": "Solo dígitos. Estantes de almacén.",
+  "invalid": "«{value}» no es válido para {format}. {hint}",
+  "invalidValue": "Valor no válido para {format}.",
+  "accents": "Code 128 no admite letras con acento, otros alfabetos ni emojis. Usa letras sin acento, dígitos y símbolos comunes.",
+  "picture": "Código de barras {format} de {value}",
+  "barWidth": "Ancho de barra",
+  "height": "Altura",
+  "px": "{n} px",
+  "showText": "Mostrar el texto",
+  "bars": "Barras",
+  "background": "Fondo",
+  "note": "Usa barras oscuras sobre un fondo claro con buen contraste, o los lectores podrían fallar.",
+  "fileName": "codigo-de-barras-{format}-{value}"
+}

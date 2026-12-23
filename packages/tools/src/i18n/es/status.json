@@ -112,6 +112,29 @@
     "resultFile": "checked:e785e67b",
     "zipFile": "checked:a367158e"
   },
+  "barcode-generator": {
+    "value": "draft:f951b794",
+    "CODE128": "draft:ae2e6328",
+    "EAN13": "draft:8491d137",
+    "EAN8": "draft:75137c08",
+    "UPC": "draft:a103ac0d",
+    "CODE39": "draft:913b0504",
+    "ITF14": "draft:4a53496f",
+    "codabar": "draft:0f5d1157",
+    "MSI": "draft:52c7b9dc",
+    "invalid": "draft:22bafbc6",
+    "invalidValue": "draft:67a90b04",
+    "accents": "draft:64106c45",
+    "picture": "draft:cf68cda3",
+    "barWidth": "draft:29df1a78",
+    "height": "draft:646ef0fb",
+    "px": "draft:34f201cd",
+    "showText": "draft:b802b86d",
+    "bars": "draft:e1cfbde2",
+    "background": "draft:7d67b6c9",
+    "note": "draft:6954db52",
+    "fileName": "draft:dfb15569"
+  },
   "base64": {
     "encode": "checked:fa49e4d4",
     "decode": "checked:08bfe6bb",
@@ -2015,7 +2038,13 @@
     "tools.invoice-generator.description": "draft:5fa7f8a4",
     "tools.invoice-generator.keywords": "draft:f109441c",
     "tools.invoice-generator.howTo": "draft:6d5099ab",
-    "tools.invoice-generator.faq": "draft:4b89f35a"
+    "tools.invoice-generator.faq": "draft:4b89f35a",
+    "tools.barcode-generator.name": "draft:18d7cc6c",
+    "tools.barcode-generator.summary": "draft:300fff7d",
+    "tools.barcode-generator.description": "draft:0fd4f912",
+    "tools.barcode-generator.keywords": "draft:640eb23f",
+    "tools.barcode-generator.howTo": "draft:5cd2d090",
+    "tools.barcode-generator.faq": "draft:c44380db"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

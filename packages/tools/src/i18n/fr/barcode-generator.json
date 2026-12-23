@@ -1,0 +1,23 @@
+{
+  "value": "Valeur",
+  "CODE128": "N’importe quel texte. Le choix polyvalent pour les étiquettes et les expéditions.",
+  "EAN13": "12 ou 13 chiffres (le 13e est une clé de contrôle). Produits vendus au détail hors d’Amérique du Nord.",
+  "EAN8": "7 ou 8 chiffres. Petits emballages vendus au détail.",
+  "UPC": "11 ou 12 chiffres. Produits vendus au détail en Amérique du Nord.",
+  "CODE39": "Lettres majuscules, chiffres et - . $ / + % espace.",
+  "ITF14": "13 ou 14 chiffres. Cartons d’expédition.",
+  "codabar": "Chiffres et - $ : / . +, avec une lettre de A à D au début et à la fin. Bibliothèques et banques du sang.",
+  "MSI": "Chiffres uniquement. Rayonnages d’entrepôt.",
+  "invalid": "« {value} » n’est pas valide pour {format}. {hint}",
+  "invalidValue": "Valeur non valide pour {format}.",
+  "accents": "Code 128 n’accepte pas les lettres accentuées, les autres écritures ni les emojis. Utilisez des lettres sans accent, des chiffres et des symboles courants.",
+  "picture": "Code-barres {format} pour {value}",
+  "barWidth": "Largeur des barres",
+  "height": "Hauteur",
+  "px": "{n} px",
+  "showText": "Afficher le texte",
+  "bars": "Barres",
+  "background": "Arrière-plan",
+  "note": "Gardez des barres foncées sur un fond clair bien contrasté, sinon les lecteurs peuvent échouer.",
+  "fileName": "code-barres-{format}-{value}"
+}

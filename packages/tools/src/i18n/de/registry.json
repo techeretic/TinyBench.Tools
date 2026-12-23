@@ -2205,6 +2205,33 @@
           "a": "Ja. Namen, Adressen und Beschreibungen können in den meisten Schriften stehen. Die nötigen Noto-Sans-Schriften werden beim ersten Mal heruntergeladen."
         }
       ]
+    },
+    "barcode-generator": {
+      "name": "Barcode-Generator",
+      "summary": "Erstelle Code 128, EAN-13, UPC und andere Barcodes.",
+      "description": "Erzeuge Barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF und weiteren Formaten und lade sie als PNG oder SVG herunter.",
+      "keywords": [
+        "barcode generator",
+        "barcode erstellen",
+        "strichcode generator",
+        "strichcode erstellen",
+        "strichcode",
+        "code 128",
+        "ean 13",
+        "ean",
+        "upc",
+        "code 39",
+        "svg",
+        "png"
+      ],
+      "howTo": [
+        "Wähle ein Format und gib den Wert ein.",
+        "Passe Größe und Farben an.",
+        "Lade das PNG oder SVG herunter."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

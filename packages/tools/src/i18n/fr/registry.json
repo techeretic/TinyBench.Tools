@@ -2246,6 +2246,33 @@
           "a": "Oui. Les noms, les adresses et les descriptions peuvent utiliser la plupart des écritures ; les polices Noto Sans nécessaires sont téléchargées la première fois."
         }
       ]
+    },
+    "barcode-generator": {
+      "name": "Générateur de codes-barres",
+      "summary": "Créez des codes Code 128, EAN-13, UPC et autres.",
+      "description": "Générez des codes-barres Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF et autres, et téléchargez-les en PNG ou en SVG.",
+      "keywords": [
+        "générateur de code-barres",
+        "générateur de codes-barres",
+        "créer un code-barres",
+        "code-barres",
+        "code barre",
+        "code 128",
+        "ean 13",
+        "ean",
+        "upc",
+        "code 39",
+        "svg",
+        "png"
+      ],
+      "howTo": [
+        "Choisissez un format et saisissez la valeur.",
+        "Réglez la taille et les couleurs.",
+        "Téléchargez le PNG ou le SVG."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
