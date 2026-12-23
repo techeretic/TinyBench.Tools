@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-43 tools are translated.
+50 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -39,6 +39,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated |
 | base64 | translated and checked by AI |
+| word-counter | translated |
+| case-converter | translated |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
@@ -52,6 +54,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | object-eraser | translated |
 | portrait-blur | translated and checked by AI |
+| text-cleaner | translated |
+| find-replace | translated |
+| markdown-editor | translated |
 | background-remover | translated and checked by AI |
 | blur-faces | translated |
 | image-to-text | translated and checked by AI |
@@ -73,11 +78,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
+| lorem-ipsum | translated |
+| slug-generator | translated |
 | favicon-generator | translated and checked by AI |
 
 ## Português (Brasil) (`pt-BR`)
 
-43 tools are translated.
+50 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -112,6 +119,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated |
 | base64 | translated and checked by AI |
+| word-counter | translated |
+| case-converter | translated |
 | image-compressor | translated |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
@@ -125,6 +134,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated |
+| text-cleaner | translated |
+| find-replace | translated |
+| markdown-editor | translated |
 | background-remover | translated |
 | blur-faces | translated |
 | image-to-text | translated and checked by AI |
@@ -146,11 +158,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
+| lorem-ipsum | translated |
+| slug-generator | translated |
 | favicon-generator | translated and checked by AI |
 
 ## Français (`fr`)
 
-43 tools are translated.
+50 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -185,6 +199,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
+| word-counter | translated |
+| case-converter | translated |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated and checked by AI |
@@ -198,6 +214,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
+| text-cleaner | translated |
+| find-replace | translated |
+| markdown-editor | translated |
 | background-remover | translated and checked by AI |
 | blur-faces | translated and checked by AI |
 | image-to-text | translated and checked by AI |
@@ -219,11 +238,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
+| lorem-ipsum | translated |
+| slug-generator | translated |
 | favicon-generator | translated and checked by AI |
 
 ## Deutsch (`de`)
 
-43 tools are translated.
+50 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -258,6 +279,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
+| word-counter | translated |
+| case-converter | translated |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
@@ -271,6 +294,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | object-eraser | translated |
 | portrait-blur | translated and checked by AI |
+| text-cleaner | translated |
+| find-replace | translated |
+| markdown-editor | translated |
 | background-remover | translated and checked by AI |
 | blur-faces | translated and checked by AI |
 | image-to-text | translated |
@@ -292,4 +318,6 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
+| lorem-ipsum | translated |
+| slug-generator | translated |
 | favicon-generator | translated and checked by AI |
