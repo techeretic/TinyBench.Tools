@@ -28,7 +28,7 @@ export class WordPiece {
     this.prefix = json.model.continuing_subword_prefix ?? '##';
     this.maxChars = json.model.max_input_chars_per_word ?? 100;
     this.lower = json.normalizer?.lowercase ?? true;
-    const id = (t: string) => { const v = this.vocab.get(t); if (v === undefined) throw new Error(`Tokenizer has no ${t}`); return v; };
+    const id = (t: string) => { const v = this.vocab.get(t); if (v === undefined) throw new Error(`Tokenizer has no ${t}`); return v; }; // text-ok: for developers, a tokenizer file that isn't the right one
     this.cls = id('[CLS]'); this.sep = id('[SEP]'); this.pad = id('[PAD]'); this.unk = id(json.model.unk_token ?? '[UNK]');
   }
 
@@ -135,7 +135,7 @@ export class Bpe {
     // A byte-level pre-tokenizer on its own (Alt Text's model) uses the standard GPT-2 pattern.
     const stages = (json.pre_tokenizer?.pretokenizers ?? []).filter((p) => p.type === 'Split' && p.pattern?.Regex);
     if (!stages.length && json.pre_tokenizer?.type === 'ByteLevel') stages.push({ type: 'Split', pattern: { Regex: "'s|'t|'re|'ve|'m|'ll|'d| ?\\p{L}+| ?\\p{N}+| ?[^\\s\\p{L}\\p{N}]+|\\s+(?!\\S)|\\s+" }, behavior: 'Removed', invert: true });
-    if (!stages.length) throw new Error('Tokenizer has no split pattern.');
+    if (!stages.length) throw new Error('Tokenizer has no split pattern.'); // text-ok: for developers, a tokenizer file that isn't the right one
     // Patterns may use a scoped flag group, (?i:…), which JavaScript writes differently.
     this.splits = stages.map((p) => ({
       re: new RegExp(p.pattern!.Regex!.replaceAll("(?i:'s|'t|'re|'ve|'m|'ll|'d)", "(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])"), 'gu'),
@@ -151,7 +151,7 @@ export class Bpe {
 
   id(token: string): number {
     const v = this.special.get(token) ?? this.vocab.get(token);
-    if (v === undefined) throw new Error(`Tokenizer has no ${token}`);
+    if (v === undefined) throw new Error(`Tokenizer has no ${token}`); // text-ok: for developers, a tokenizer file that isn't the right one
     return v;
   }
 
@@ -272,7 +272,7 @@ export class Unigram {
   private special: Set<number>;
 
   constructor(json: UnigramJson) {
-    if (json.model.type !== 'Unigram') throw new Error(`Expected a Unigram tokenizer, got ${json.model.type}`);
+    if (json.model.type !== 'Unigram') throw new Error(`Expected a Unigram tokenizer, got ${json.model.type}`); // text-ok: for developers, a tokenizer file that isn't the right one
     this.pieces = json.model.vocab.map((v) => v[0]);
     this.scores = json.model.vocab.map((v) => v[1]);
     this.pieces.forEach((p, i) => { if (!this.ids.has(p)) this.ids.set(p, i); this.maxLen = Math.max(this.maxLen, [...p].length); });

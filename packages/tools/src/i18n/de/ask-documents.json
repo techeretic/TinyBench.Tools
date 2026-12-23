@@ -1,0 +1,44 @@
+{
+  "english": "<b>Die Suche funktioniert auf Englisch am besten.</b> Das Suchmodell hat mit englischen Texten gelernt, und TinyBench gibt der KI die Anweisungen auf Englisch. Bei Dokumenten auf Deutsch oder in anderen Sprachen kann es Textstellen übersehen oder auf Englisch antworten.",
+  "drop": "PDF-, Text- oder Markdown-Dateien ablegen oder <u>auswählen</u>",
+  "dropMore": {
+    "one": "{n} Dokument hinzugefügt: weitere ablegen oder <u>auswählen</u>",
+    "other": "{n} Dokumente hinzugefügt: weitere ablegen oder <u>auswählen</u>"
+  },
+  "wrongType": "Wähle PDF-, Text- oder Markdown-Dateien.",
+  "progress": "Fortschritt",
+  "reading": "{name} wird gelesen …",
+  "indexing": {
+    "one": "{n} Textstelle wird indexiert …",
+    "other": "{n} Textstellen werden indexiert …"
+  },
+  "indexed": {
+    "one": "{n} Textstelle in {seconds} s indexiert.",
+    "other": "{n} Textstellen in {seconds} s indexiert."
+  },
+  "documents": "Dokumente",
+  "withPages": {
+    "one": "{name} · {n} Seite",
+    "other": "{name} · {n} Seiten"
+  },
+  "needModel": "Lade oben das Suchmodell herunter, um deine Dokumente zu indexieren.",
+  "scanned": "{name}:",
+  "answerWith": "Antworten mit",
+  "searchOnly": "Nur Suche",
+  "local": "KI auf diesem Gerät",
+  "provider": "Dein KI-Anbieter",
+  "searchNote": "Zeigt die Textstellen, die am besten zu deiner Frage passen, mit der jeweiligen Seite. Sonst muss nichts heruntergeladen werden.",
+  "sends": "deine Frage und die wenigen passenden Textstellen (nicht deine Dateien)",
+  "question": "Deine Frage",
+  "placeholder": "Was steht dort über …",
+  "search": "Suchen",
+  "ask": "Fragen",
+  "addFirst": "Füge Dokumente (und das Suchmodell) hinzu, um Fragen dazu zu stellen.",
+  "starting": "Sprachmodell wird gestartet …",
+  "thinking": "Denkt nach …",
+  "answeredBy": "Beantwortet von {provider}",
+  "bestMatches": "Beste Treffer",
+  "sources": "Quellen",
+  "onPage": "{name}, Seite {page}",
+  "onLine": "{name}, Zeile {line}"
+}

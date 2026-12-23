@@ -1,0 +1,44 @@
+{
+  "english": "<b>La recherche fonctionne mieux en anglais.</b> Le modèle de recherche a appris sur des textes anglais et TinyBench donne ses consignes à l’IA en anglais. Avec des documents en français ou dans d’autres langues, il peut manquer des passages ou répondre en anglais.",
+  "drop": "Déposez des fichiers PDF, texte ou Markdown, ou <u>parcourez</u> votre appareil",
+  "dropMore": {
+    "one": "{n} document ajouté : déposez-en d’autres, ou <u>parcourez</u> votre appareil",
+    "other": "{n} documents ajoutés : déposez-en d’autres, ou <u>parcourez</u> votre appareil"
+  },
+  "wrongType": "Choisissez des fichiers PDF, texte ou Markdown.",
+  "progress": "Progression",
+  "reading": "Lecture de {name}…",
+  "indexing": {
+    "one": "Indexation de {n} passage…",
+    "other": "Indexation de {n} passages…"
+  },
+  "indexed": {
+    "one": "{n} passage indexé en {seconds} s.",
+    "other": "{n} passages indexés en {seconds} s."
+  },
+  "documents": "Documents",
+  "withPages": {
+    "one": "{name} · {n} page",
+    "other": "{name} · {n} pages"
+  },
+  "needModel": "Téléchargez le modèle de recherche ci-dessus pour indexer vos documents.",
+  "scanned": "{name} :",
+  "answerWith": "Répondre avec",
+  "searchOnly": "Recherche seule",
+  "local": "IA sur cet appareil",
+  "provider": "Votre fournisseur d’IA",
+  "searchNote": "Affiche les passages qui répondent le mieux à votre question, avec la page de chacun. Rien d’autre à télécharger.",
+  "sends": "votre question et les quelques passages correspondants (pas vos fichiers)",
+  "question": "Votre question",
+  "placeholder": "Que dit-il au sujet de…",
+  "search": "Rechercher",
+  "ask": "Demander",
+  "addFirst": "Ajoutez des documents (et le modèle de recherche) pour poser vos questions.",
+  "starting": "Démarrage du modèle de langage…",
+  "thinking": "Réflexion en cours…",
+  "answeredBy": "Réponse de {provider}",
+  "bestMatches": "Meilleurs résultats",
+  "sources": "Sources",
+  "onPage": "{name}, page {page}",
+  "onLine": "{name}, ligne {line}"
+}

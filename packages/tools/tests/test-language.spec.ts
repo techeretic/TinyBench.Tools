@@ -2895,6 +2895,74 @@ test('summarize-rewrite', async ({ page }) => {
   expect(await heard()).toContain('Stártíñg thé módél…');
 });
 
+// The search model is the real one, from the test server. The answers come from a made-up server and a stand-in model.
+// Not here: reading a scanned page (pdf-to-text has it), and a provider's own errors, which are AI Chat's.
+test('ask-documents', async ({ page }) => {
+  test.setTimeout(180_000);
+  const tool = page.locator('.tool-root');
+  const ok = [...modelText, ...aiNames, ...languageNames, 'PDF', 'WebGPU', 'text.pdf', 'scan.pdf', 'notes.md', 'photo.png'];
+  await aiServer(page, () => 'Réponse.');
+  await openInTestLanguage(page, 'ask-documents');
+  await expect(page.getByTestId('ask-english')).toContainText('wórks bést íñ Éñglísh');
+  await clean(page, ...ok);
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toContainText('Çhóósé PDF');
+  await clean(page, ...ok);
+  await add(page, { ...await textPdf('Zara keeps the lighthouse open every Monday morning.'), name: 'text.pdf' });
+  await expect(tool).toContainText('text.pdf · 1 págé');
+  await expect(tool).toContainText('Dówñlóád thé séárçh módél ábóvé');
+  await clean(page, ...ok);
+  const said = await listen(page);
+  await getModels(page);
+  await expect(page.getByTestId('ask-indexed')).toContainText(/Iñdéxéd 1 |Íñdéxéd 1 pásságé íñ [\d.]+ s/);
+  await add(page, [{ name: 'notes.md', mimeType: 'text/markdown', buffer: Buffer.from('The garage code is 4417. '.repeat(60)) }, { ...await textPdf('Zed zulu zara.', ''), name: 'scan.pdf' }]);
+  await expect(page.getByTestId('ask-indexed')).toContainText(/Íñdéxéd \d+ pásságés íñ/);
+  expect(await said()).toMatch(/Réádíñg notes\.md…/);
+  expect(await said()).toMatch(/Íñdéxíñg \d+ pásságés…/);
+  await expect(tool).toContainText('3 dóçúméñts áddéd');
+  await expect(tool).toContainText('scan.pdf · 2 págés');
+  await expect(page.getByTestId('ocr-fallback')).toBeVisible();
+  // Languages to read with OCR, by the names the browser has for them.
+  await page.locator('#ptt-ocr-lang').evaluate((e) => e.setAttribute('data-no-i18n', ''));
+  await clean(page, ...ok);
+
+  const passages = () => page.evaluate(() => document.querySelectorAll('.ask-snippet, [data-testid=ask-answer] > div').forEach((e) => e.setAttribute('data-no-i18n', ''))); // from the documents
+  await page.locator('#ask-q').fill('Garage code?');
+  await button(page, /\[Séárçh/).click();
+  const sources = page.getByTestId('ask-sources');
+  await expect(sources).toContainText('notes.md, líñé 1');
+  await expect(sources).toContainText('text.pdf, págé 1');
+  await expect(tool).toContainText('Bést mátçhés');
+  await passages();
+  await clean(page, ...ok);
+
+  await page.getByRole('radio', { name: /Ýóúr ÁÍ próvídér/ }).click();
+  await expect(page.getByTestId('network-note')).toContainText('ýóúr qúéstíóñ áñd thé féw mátçhíñg pásságés');
+  await button(page, /\[Ásk/).click();
+  await expect(page.getByTestId('ask-answer')).toContainText('Áñswéréd bý Server A (model-a)');
+  await expect(tool).toContainText('Sóúrçés');
+  await passages();
+  await clean(page, ...ok, 'Réponse.');
+  const heard = await listen(page);
+  await button(page, /\[Ásk/).click();
+  await expect.poll(heard).toContain('Thíñkíñg…');
+
+  const double = (name: string) => `llm-double/${name}`;
+  await seedModels(page, { 'ask-small-v1': { 'onnx__model_q4f16.onnx': double('model.onnx'), 'config.json': double('config.json'), 'generation_config.json': double('generation_config.json'), 'tokenizer.json': double('tokenizer.json') } });
+  await openInTestLanguage(page, 'ask-documents');
+  await add(page, { name: 'notes.md', mimeType: 'text/markdown', buffer: Buffer.from('The garage code is 4417.') });
+  await page.getByRole('radio', { name: /ÁÍ óñ thís dévíçé/ }).click();
+  await page.getByRole('radio', { name: /Smáll/ }).click();
+  await expect(page.getByTestId('model-panel').last()).toHaveAttribute('data-status', 'ready');
+  await page.locator('#ask-q').fill('Garage code?');
+  const local = await listen(page);
+  await button(page, /\[Ásk/).click();
+  await expect(page.getByTestId('ask-answer')).toContainText(/íñ [\d.]+ s, óñ thís dévíçé/);
+  expect(await local()).toContain('Stártíñg thé láñgúágé módél…');
+  await passages();
+  await clean(page, ...ok, 'Found it.');
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;

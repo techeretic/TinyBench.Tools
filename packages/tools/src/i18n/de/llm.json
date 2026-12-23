@@ -7,7 +7,7 @@
   "setUp": "Richte in <link>AI Chat</link> einen Anbieter ein (eigener Schlüssel oder lokaler Server) und komm dann zurück.",
   "provider": "Anbieter (in AI Chat eingerichtet)",
   "sends": "Sendet {what} direkt aus deinem Browser an <b>{host}</b>. Sonst wird nichts gesendet.",
-  "providerReads": "Dein KI-Anbieter kann alles lesen, was du ihm sendest, und darf es möglicherweise speichern oder zum Trainieren von KI verwenden. Lies vorher seine Datenschutzbestimmungen und lass alles weg, was er nicht sehen soll. TinyBench erhält davon nie etwas.",
+  "providerReads": "Dein KI-Anbieter kann alles lesen, was du ihm sendest, und es möglicherweise speichern oder zum Trainieren von KI verwenden. Lies vorher seine Datenschutzbestimmungen und lass alles weg, was er nicht sehen soll. TinyBench erhält davon nie etwas.",
   "localReads": "Dieser KI-Server läuft auf deinem eigenen Gerät. Wenn er deinen Text an einen anderen Dienst weitergibt, kann dieser ihn lesen. TinyBench erhält davon nie etwas.",
   "dropProvider": "Eine Datei hinzuzufügen sendet nichts. Ihr Text geht erst an deinen KI-Anbieter, wenn du ein Ergebnis anforderst.",
   "addKey": "Füge zuerst in <link>AI Chat</link> den Schlüssel dieses Anbieters hinzu.",

@@ -3109,6 +3109,53 @@
           "a": "Oui. Les reformulations et les corrections montrent les mots retirés barrés et les nouveaux mis en évidence. Décochez « Afficher les changements » pour voir le texte seul."
         }
       ]
+    },
+    "ask-documents": {
+      "name": "Interroger vos documents",
+      "summary": "Posez des questions sur vos PDF et vos notes, et obtenez des réponses avec la page d’origine, sur votre appareil. Fonctionne mieux en anglais.",
+      "description": "Déposez des fichiers PDF, texte ou Markdown et posez des questions à leur sujet. Un petit modèle de recherche par IA lit vos documents dans le navigateur et trouve les passages qui répondent à votre question, chacun avec un lien vers sa page. La recherche fonctionne mieux avec des documents et des questions en anglais ; en français, elle peut manquer des passages. Pour une réponse rédigée, utilisez un modèle de langage qui fonctionne sur votre appareil, ou le fournisseur d’IA configuré dans AI Chat, qui reçoit uniquement votre question et les passages correspondants. Les PDF scannés peuvent d’abord être lus par OCR.",
+      "keywords": [
+        "interroger un pdf",
+        "chat avec un pdf",
+        "poser des questions à un pdf",
+        "questions sur des documents",
+        "rechercher dans un pdf",
+        "recherche par sens",
+        "recherche sémantique",
+        "ia pour documents",
+        "ia pdf hors connexion",
+        "ia confidentielle pour documents",
+        "résumer un pdf",
+        "analyser un pdf avec ia",
+        "rag local"
+      ],
+      "howTo": [
+        "Téléchargez une seule fois le modèle de recherche (environ 24 Mo) et déposez vos documents ; ils sont indexés dans le navigateur.",
+        "Choisissez comment répondre : « Recherche seule », « IA sur cet appareil » ou « Votre fournisseur d’IA ».",
+        "Posez une question. La réponse indique ses sources ; ouvrez-en une pour aller à cette page."
+      ],
+      "faq": [
+        {
+          "q": "Mes documents sont-ils envoyés ?",
+          "a": "Non. La lecture, l’indexation et la recherche se font dans votre navigateur, et l’index est conservé uniquement dans cet onglet. Avec « IA sur cet appareil », rien ne quitte votre ordinateur. Avec « Votre fournisseur d’IA », seuls votre question et les quelques passages correspondants sont envoyés, à l’adresse configurée dans AI Chat, jamais les fichiers entiers."
+        },
+        {
+          "q": "Mon fournisseur d’IA peut-il voir ce que j’envoie ?",
+          "a": "Oui. Si vous utilisez votre propre fournisseur d’IA, il peut lire tout ce que vous lui envoyez, et peut le conserver ou l’utiliser pour entraîner une IA. Cela dépend de ses conditions de confidentialité : vérifiez-les d’abord. TinyBench n’en reçoit jamais rien. Un modèle sur votre propre appareil évite cela."
+        },
+        {
+          "q": "Fonctionne-t-il avec des documents en français ?",
+          "a": "En partie. Le modèle de recherche a appris sur des textes anglais : en français, il trouve surtout les mots identiques à ceux de votre question et peut manquer d’autres façons de dire la même chose. La réponse de l’IA peut être en anglais."
+        },
+        {
+          "q": "Les réponses sont-elles bonnes ?",
+          "a": "Les modèles sur l’appareil sont petits : bons pour trouver et reformuler des faits présents dans vos documents, moins bons pour les longs raisonnements. Les sources sont toujours affichées : vérifiez-les. Pour des questions plus difficiles, utilisez votre propre fournisseur d’IA, ou « Recherche seule » pour lire vous-même les passages."
+        },
+        {
+          "q": "Que peut-il lire ?",
+          "a": "Les PDF contenant du texte, le texte brut et les fichiers Markdown. Les pages PDF scannées peuvent d’abord être lues par OCR, directement dans l’outil."
+        }
+      ]
     }
   }
 }

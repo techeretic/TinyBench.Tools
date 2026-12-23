@@ -3052,7 +3052,7 @@
         },
         {
           "q": "Kann mein KI-Anbieter sehen, was ich sende?",
-          "a": "Ja. Wenn du deinen eigenen KI-Anbieter nutzt, kann er alles lesen, was du ihm sendest, und darf es möglicherweise speichern oder zum Trainieren von KI verwenden. Das hängt von seinen Datenschutzbestimmungen ab, lies sie also vorher. TinyBench erhält davon nie etwas. Mit einem Modell auf deinem eigenen Gerät vermeidest du das."
+          "a": "Ja. Wenn du deinen eigenen KI-Anbieter nutzt, kann er alles lesen, was du ihm sendest, und es möglicherweise speichern oder zum Trainieren von KI verwenden. Das hängt von seinen Datenschutzbestimmungen ab, lies sie also vorher. TinyBench erhält davon nie etwas. Mit einem Modell auf deinem eigenen Gerät vermeidest du das."
         },
         {
           "q": "Funktioniert das mit deutschen Texten?",
@@ -3069,6 +3069,53 @@
         {
           "q": "Sehe ich, was beim Umschreiben geändert wurde?",
           "a": "Ja. Entfernte Wörter sind durchgestrichen, neue hervorgehoben. Entferne das Häkchen bei „Änderungen anzeigen“, um nur den fertigen Text zu sehen."
+        }
+      ]
+    },
+    "ask-documents": {
+      "name": "Fragen an deine Dokumente",
+      "summary": "Stelle Fragen zu deinen PDFs und Notizen und erhalte Antworten mit der passenden Seite, auf deinem Gerät. Funktioniert auf Englisch am besten.",
+      "description": "Lege PDF-, Text- oder Markdown-Dateien ab und stelle Fragen dazu. Ein kleines KI-Suchmodell liest deine Dokumente im Browser und findet die Textstellen, die deine Frage beantworten, jede mit einem Link zur Seite. Die Suche funktioniert mit englischen Dokumenten und Fragen am besten; auf Deutsch kann sie Textstellen übersehen. Für eine ausformulierte Antwort nimm ein Sprachmodell, das auf deinem Gerät läuft, oder den KI-Anbieter, den du in AI Chat eingerichtet hast. Er erhält nur deine Frage und die passenden Textstellen. Gescannte PDFs können vorher per OCR gelesen werden.",
+      "keywords": [
+        "fragen an pdf",
+        "chat mit pdf",
+        "pdf fragen stellen",
+        "dokumente befragen",
+        "pdf durchsuchen",
+        "nach bedeutung suchen",
+        "semantische suche",
+        "ki für dokumente",
+        "pdf ki offline",
+        "private dokumenten ki",
+        "pdf zusammenfassen",
+        "pdf mit ki analysieren",
+        "lokales rag"
+      ],
+      "howTo": [
+        "Lade das Suchmodell einmalig herunter (etwa 24 MB) und lege deine Dokumente ab; sie werden im Browser indexiert.",
+        "Wähle, wie geantwortet wird: „Nur Suche“, „KI auf diesem Gerät“ oder „Dein KI-Anbieter“.",
+        "Stelle eine Frage. Die Antwort nennt ihre Quellen; öffne eine, um zu dieser Seite zu gelangen."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Dokumente hochgeladen?",
+          "a": "Nein. Lesen, Indexieren und Suchen passieren in deinem Browser, und der Index bleibt nur in diesem Tab. Mit „KI auf diesem Gerät“ verlässt gar nichts deinen Computer. Mit „Dein KI-Anbieter“ werden nur deine Frage und die wenigen passenden Textstellen an die Adresse gesendet, die du in AI Chat eingerichtet hast, nie die ganzen Dateien."
+        },
+        {
+          "q": "Kann mein KI-Anbieter sehen, was ich sende?",
+          "a": "Ja. Wenn du deinen eigenen KI-Anbieter nutzt, kann er alles lesen, was du ihm sendest, und es möglicherweise speichern oder zum Trainieren von KI verwenden. Das hängt von seinen Datenschutzbestimmungen ab, lies sie also vorher. TinyBench erhält davon nie etwas. Mit einem Modell auf deinem eigenen Gerät vermeidest du das."
+        },
+        {
+          "q": "Funktioniert das mit deutschen Dokumenten?",
+          "a": "Teilweise. Das Suchmodell hat mit englischen Texten gelernt. Auf Deutsch findet es vor allem Wörter, die genauso in deiner Frage stehen, und kann andere Formulierungen übersehen. Die Antwort der KI kann auf Englisch sein."
+        },
+        {
+          "q": "Wie gut sind die Antworten?",
+          "a": "Die Modelle auf dem Gerät sind klein: gut darin, Fakten aus deinen Dokumenten zu finden und wiederzugeben, schwächer bei langen Überlegungen. Die Quellen werden immer angezeigt, prüfe sie also. Nimm für schwierigere Fragen deinen eigenen KI-Anbieter oder „Nur Suche“, um die Textstellen selbst zu lesen."
+        },
+        {
+          "q": "Was kann das Tool lesen?",
+          "a": "PDFs mit Text, reinen Text und Markdown-Dateien. Gescannte PDF-Seiten können vorher per OCR gelesen werden, direkt im Tool."
         }
       ]
     }

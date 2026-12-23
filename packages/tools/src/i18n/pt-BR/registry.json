@@ -3012,6 +3012,52 @@
           "a": "Sim. As reescritas e correções mostram riscadas as palavras removidas e destacadas as novas. Desmarque “Mostrar as mudanças” para ver o texto limpo."
         }
       ]
+    },
+    "ask-documents": {
+      "name": "Pergunte aos seus documentos",
+      "summary": "Faça perguntas sobre seus PDFs e anotações e receba respostas com a página de origem, no seu dispositivo. Funciona melhor em inglês.",
+      "description": "Solte arquivos PDF, de texto ou Markdown e faça perguntas sobre eles. Um pequeno modelo de busca com IA lê seus documentos no navegador e encontra os trechos que respondem à sua pergunta, cada um com um link para a página. A busca funciona melhor com documentos e perguntas em inglês; em português, ela pode deixar passar trechos. Para uma resposta escrita, use um modelo de linguagem que funciona no seu dispositivo, ou o provedor de IA que você configurou no AI Chat, que recebe apenas sua pergunta e os trechos correspondentes. PDFs digitalizados podem ser lidos antes com OCR.",
+      "keywords": [
+        "perguntar a um pdf",
+        "chat com pdf",
+        "perguntas sobre documentos",
+        "buscar em pdf",
+        "buscar por significado",
+        "busca semântica",
+        "ia para documentos",
+        "ia para pdf offline",
+        "ia privada para documentos",
+        "resumir pdf",
+        "analisar pdf com ia",
+        "rag local"
+      ],
+      "howTo": [
+        "Baixe uma única vez o modelo de busca (cerca de 24 MB) e solte seus documentos; eles são indexados no navegador.",
+        "Escolha como responder: “Só busca”, “IA neste dispositivo” ou “Seu provedor de IA”.",
+        "Faça uma pergunta. A resposta mostra as fontes; abra uma para ir até aquela página."
+      ],
+      "faq": [
+        {
+          "q": "Meus documentos são enviados?",
+          "a": "Não. A leitura, a indexação e a busca acontecem no seu navegador, e o índice fica apenas nesta aba. Com “IA neste dispositivo”, nada sai do seu computador. Com “Seu provedor de IA”, só a sua pergunta e os poucos trechos correspondentes são enviados, para o endereço que você configurou no AI Chat, nunca os arquivos inteiros."
+        },
+        {
+          "q": "Meu provedor de IA pode ver o que eu envio?",
+          "a": "Sim. Se você usa seu próprio provedor de IA, ele pode ler tudo o que você envia, e pode guardar ou usar para treinar IA. Isso depende dos termos de privacidade dele, então confira antes. O TinyBench nunca recebe nada disso. Um modelo no seu próprio dispositivo evita isso."
+        },
+        {
+          "q": "Funciona com documentos em português?",
+          "a": "Em parte. O modelo de busca aprendeu com textos em inglês, então em português ele encontra principalmente palavras iguais às da sua pergunta e pode deixar passar outras formas de dizer a mesma coisa. A resposta da IA pode sair em inglês."
+        },
+        {
+          "q": "As respostas são boas?",
+          "a": "Os modelos no dispositivo são pequenos: bons para encontrar e repetir fatos que estão nos seus documentos, mais fracos em raciocínios longos. As fontes são sempre mostradas, então confira. Para perguntas mais difíceis, use seu próprio provedor de IA, ou “Só busca” para ler os trechos você mesmo."
+        },
+        {
+          "q": "O que ele consegue ler?",
+          "a": "PDFs com texto, texto simples e arquivos Markdown. Páginas de PDF digitalizadas podem ser lidas antes com OCR, na própria ferramenta."
+        }
+      ]
     }
   }
 }

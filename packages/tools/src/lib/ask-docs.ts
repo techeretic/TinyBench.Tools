@@ -81,7 +81,7 @@ export function highlight(text: string, query: string): { text: string; hit: boo
 
 export const SYSTEM = 'Answer the question using only the passages from the user’s documents. Be brief. If the passages do not contain the answer, reply: I couldn’t find that in your documents.';
 
-/** Where a passage is from, as a person would say it. */
+/** Where a passage is from, for the model (the page says it in its own language). */
 export const placeOf = (p: Passage, name: string) => `${name}${p.page ? `, page ${p.page}` : p.line ? `, line ${p.line}` : ''}`;
 
 export function userPrompt(question: string, hits: Hit[], names: string[]) {

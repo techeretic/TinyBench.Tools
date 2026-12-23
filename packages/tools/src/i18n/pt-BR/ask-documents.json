@@ -1,0 +1,44 @@
+{
+  "english": "<b>A busca funciona melhor em inglês.</b> O modelo de busca aprendeu com textos em inglês e o TinyBench dá as instruções à IA em inglês. Com documentos em português ou em outros idiomas, ele pode deixar passar trechos ou responder em inglês.",
+  "drop": "Solte arquivos PDF, de texto ou Markdown, ou <u>escolha</u>",
+  "dropMore": {
+    "one": "{n} documento adicionado: solte mais ou <u>escolha</u>",
+    "other": "{n} documentos adicionados: solte mais ou <u>escolha</u>"
+  },
+  "wrongType": "Escolha arquivos PDF, de texto ou Markdown.",
+  "progress": "Progresso",
+  "reading": "Lendo {name}…",
+  "indexing": {
+    "one": "Indexando {n} trecho…",
+    "other": "Indexando {n} trechos…"
+  },
+  "indexed": {
+    "one": "{n} trecho indexado em {seconds} s.",
+    "other": "{n} trechos indexados em {seconds} s."
+  },
+  "documents": "Documentos",
+  "withPages": {
+    "one": "{name} · {n} página",
+    "other": "{name} · {n} páginas"
+  },
+  "needModel": "Baixe o modelo de busca acima para indexar seus documentos.",
+  "scanned": "{name}:",
+  "answerWith": "Responder com",
+  "searchOnly": "Só busca",
+  "local": "IA neste dispositivo",
+  "provider": "Seu provedor de IA",
+  "searchNote": "Mostra os trechos que melhor respondem à sua pergunta, com a página de cada um. Não é preciso baixar mais nada.",
+  "sends": "sua pergunta e os poucos trechos correspondentes (não os seus arquivos)",
+  "question": "Sua pergunta",
+  "placeholder": "O que ele diz sobre…",
+  "search": "Buscar",
+  "ask": "Perguntar",
+  "addFirst": "Adicione documentos (e o modelo de busca) para fazer perguntas sobre eles.",
+  "starting": "Iniciando o modelo de linguagem…",
+  "thinking": "Pensando…",
+  "answeredBy": "Respondido por {provider}",
+  "bestMatches": "Melhores resultados",
+  "sources": "Fontes",
+  "onPage": "{name}, página {page}",
+  "onLine": "{name}, linha {line}"
+}
