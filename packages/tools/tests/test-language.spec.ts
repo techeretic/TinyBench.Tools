@@ -1868,6 +1868,322 @@ test('barcode-generator', async ({ page }) => {
   expect(await saved(page, 'PNG')).toMatch(/bárçódé-code128-zz-42.*\.png$/);
 });
 
+test('hash-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'hash-generator');
+  const own = [/SHA-\d+/, 'HMAC-', 'Base64', /[0-9a-f]{40,}/, /[\w+/]{27,}=*/];
+  await expect(page.locator('.tool-root tr')).toHaveCount(4);
+  await clean(page, ...own);
+  await page.locator('.tool-root input[type=text]').fill('zz'); // HMAC
+  await expect(page.locator('.tool-root tr').first()).toContainText('HMAC-SHA-1');
+  await page.locator('.check input').check();
+  await clean(page, ...own, /[0-9A-F]{40,}/);
+  await page.getByRole('radio').nth(3).click(); // Base64: no upper case to choose
+  await expect(page.locator('.check')).toHaveCount(0);
+  await clean(page, ...own);
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, ...own);
+  await add(page, file('alpha.pdf'));
+  await expect(page.locator('.dz-title')).toContainText('alpha.pdf');
+  await expect(page.locator('.tool-root tr')).toHaveCount(4);
+  await clean(page, ...own);
+});
+
+test('encrypt-decrypt', async ({ page }) => {
+  await openInTestLanguage(page, 'encrypt-decrypt');
+  const own = ['AES-256-GCM', 'PBKDF2-SHA-256'];
+  const box = page.locator('.tool-root textarea').first(), pw = page.locator('input[type=password]'), go = page.locator('.btn.primary').first();
+  const run = async (error: boolean) => {
+    await go.click();
+    await expect(page.locator(error ? '.error' : '.result-card')).toBeVisible();
+    await clean(page, ...own);
+  };
+  await clean(page, ...own);
+  await page.locator('.tool-root .btn').first().click(); // the sample
+  await expect(box).toHaveValue(/ñórth tráíl/);
+  await pw.first().fill('zz');
+  await pw.nth(1).fill('z');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...own);
+  await pw.nth(1).fill('zz');
+  const said = await listen(page);
+  await run(false);
+  expect(await said()).toMatch(/Éñçrýptíñg/);
+  const secret = await page.locator('.result-card textarea').inputValue();
+  const decrypt = page.getByRole('radio').nth(3);
+  await decrypt.click();
+  await clean(page, ...own);
+  await box.fill(secret);
+  await run(false);
+  expect(await said()).toMatch(/Déçrýptíñg/);
+  await expect(page.locator('.result-card textarea')).toHaveValue(/ñórth tráíl/);
+  for (const [text, password] of [['%%%', 'zz'], ['abcd', 'zz'], [secret, 'y']]) {
+    await box.fill(text);
+    await pw.first().fill(password);
+    await run(true);
+  }
+  // A file, and a file that had no name.
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, ...own);
+  await page.getByRole('radio').nth(2).click();
+  await clean(page, ...own);
+  await add(page, file('alpha.pdf'));
+  await pw.first().fill('zz');
+  await pw.nth(1).fill('zz');
+  await go.click();
+  await expect(page.locator('.result-card')).toContainText('alpha.pdf.enc');
+  await clean(page, ...own, '.enc');
+  const { encrypt, packFile } = await import('../src/lib/crypt');
+  await add(page, { name: 'zz.enc', mimeType: 'application/octet-stream', buffer: Buffer.from(await encrypt(packFile('', new Uint8Array([1])), 'zz', 1)) });
+  await expect(decrypt).toHaveAttribute('aria-checked', 'true');
+  await clean(page, 'zz.enc', ...own);
+  await go.click();
+  await expect(page.locator('.result-card')).toContainText('déçrýptéd');
+  await clean(page, 'zz.enc', ...own);
+  expect(await saved(page, /Dówñlóád/)).toMatch(/déçrýptéd/);
+});
+
+test('encrypt-decrypt: what one language encrypted opens in every other, and so does what was encrypted before', async ({ page }) => {
+  // Made with the code as it was before the tool had other languages: a text, and a file with its name.
+  const before = [
+    'UEFFMQDQDT/8wmE0uuTteGyDVdo1sN3tE5zMSeGkMYFrToKJuRkyT0SYQrjC5cXrZeC3C9qu59lll8kqoQG/LaoyUg==',
+    'UEFFMQGukxFW+RWtuoWbexTs8OGfwhBS0L5FVTGz68riWnHN4c12LIwtWI/VKWRWnwH2G/jRcKw+BCXOy2D6RSpOO4gsACbadDV2uh7VveiR',
+  ];
+  const languages = ['es', 'pt-BR', 'fr', 'de', 'en'];
+  const open = async (language: string) => {
+    await page.goto(`/tools/encrypt-decrypt/?lang=${language}`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  };
+  const box = page.locator('.tool-root textarea').first(), pw = page.locator('input[type=password]'), go = page.locator('.btn.primary').first();
+  const read = async (secret: string, password: string) => {
+    await page.getByRole('radio').nth(3).click();
+    await box.fill(secret);
+    await pw.first().fill(password);
+    await go.click();
+  };
+  const made: string[] = [];
+  for (const language of languages) {
+    await open(language);
+    await box.fill(`Größe ✓ 日本 ${language}`);
+    await pw.first().fill('pässwörd 1');
+    await pw.nth(1).fill('pässwörd 1');
+    await go.click();
+    made.push(await page.locator('.result-card textarea').inputValue());
+  }
+  for (const [i, language] of languages.entries()) {
+    await open(language);
+    // One made in another language: over the whole loop, each one is opened elsewhere.
+    const other = (i + 1) % languages.length;
+    await read(made[other], 'pässwörd 1');
+    await expect(page.locator('.result-card textarea')).toHaveValue(`Größe ✓ 日本 ${languages[other]}`);
+    await read(before[0], 'pässwörd 1');
+    await expect(page.locator('.result-card textarea')).toHaveValue('Größe ✓ 日本');
+    await read(before[1], 'pässwörd 1');
+    await expect(page.locator('.result-card')).toContainText('résumé.txt');
+    const [d] = await Promise.all([page.waitForEvent('download'), page.locator('.result-card .btn').click()]);
+    expect(d.suggestedFilename()).toBe('résumé.txt');
+    expect(readFileSync((await d.path())!, 'utf8')).toBe('file contents ✓\n');
+  }
+});
+
+test('ssh-key-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'ssh-key-generator');
+  const own = [/ssh-(ed25519|rsa) \S+/, /-----BEGIN[^]*KEY-----/, 'Ed25519', /RSA \d+/, /id_\w+(\.pub)?/, /SHA256:[\w+/]+/, /\+?-*\[[^\]\n]+\]-*\+[^\0]*\[SHA256\]-*\+/];
+  await clean(page, ...own);
+  await button(page, /Géñéráté kéý páír/).click();
+  await expect(page.getByTestId('sk-private')).toBeVisible();
+  // Commands and files to copy have no accents.
+  for (const code of ['~/.ssh/authorized_keys', '~/.ssh/id_ed25519', 'chmod 600 ~/.ssh/id_ed25519', 'ssh-keygen -p -f ~/.ssh/id_ed25519', 'ssh-keygen -l']) await expect(page.locator('code').getByText(code, { exact: true })).toHaveCount(1);
+  await clean(page, ...own);
+  const said = await listen(page);
+  await button(page, /Géñéráté áñóthér/).click();
+  await expect.poll(said).toMatch(/Géñérátíñg/);
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, ...own);
+  // The browser refuses to make the key.
+  await page.evaluate(() => { crypto.subtle.generateKey = (() => Promise.reject(new Error('X'))) as never; });
+  for (const type of [0, 1]) {
+    await page.getByRole('radio').nth(type).click();
+    await button(page, /Géñéráté kéý páír/).click();
+    await expect(page.locator('.error')).toContainText(type ? 'Çóúld ñót' : 'Çhóósé RSÁ');
+    await clean(page, ...own);
+  }
+  // A browser without Ed25519.
+  await page.addInitScript(() => { crypto.subtle.generateKey = (() => Promise.reject(new Error('X'))) as never; });
+  await openInTestLanguage(page, 'ssh-key-generator');
+  await expect(page.getByRole('radio')).toHaveCount(2);
+  await clean(page, ...own);
+});
+
+test('totp-generator', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-23T10:00:05Z') });
+  await openInTestLanguage(page, 'totp-generator');
+  const own = [/^SHA-1$/, 'TinyBench'];
+  const codes = page.locator('.result-card .mono');
+  await expect(codes.nth(1)).toHaveText(/^\d{6}$/);
+  await clean(page, ...own);
+  const right = (await codes.first().innerText()).replace(/\s/g, ''), next = await codes.nth(2).innerText();
+  for (const [code, text] of [[right, 'Mátçhés thé çúrréñt'], [next, 'Mátçhés thé prévíóús'], [String((+right + 1) % 1e6).padStart(6, '0'), 'Dóésñ’t mátçh']]) {
+    await page.locator('#tp-c').fill(code);
+    await expect(page.locator('.result-card')).toContainText(text);
+    await clean(page, ...own);
+  }
+  await page.getByRole('radio').nth(1).click();
+  await expect(codes.nth(1)).toHaveText(/^\d{8}$/);
+  await button(page, /Ñéw séçrét/).click();
+  await page.locator('#tp-s').fill('189');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...own);
+});
+
+test('certificate-decoder', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2030-01-01T12:00:00Z'));
+  await openInTestLanguage(page, 'certificate-decoder');
+  const pem = (f: string) => readFileSync(`tests/certs/${f}`, 'utf8');
+  // What the certificate says itself, algorithms, and dates from the browser (English here).
+  const own = [/[A-Z][a-z]+\s\d+,\s\d{4}\sat\s[\d:]+\sUTC/, /[\w.*@/:-]*example[\w./]*/g, /\b(C|ST|L|O|OU|CN)=[^,]*,? ?/, /Example \w+( \w+)?/, /EC P-\d+/, /(ECDSA|SHA-\d+) with [\w-]+/, /\bRSA\b/, /\b(DNS|URI|IP|OCSP): /, /IP: [\d.a-f:]+/, 'OCSP', /SHA-\d+/, /([0-9A-F]{2}:)+[0-9A-F]{2}/, 'Bäckerei Müller', /old\S*/];
+  const cards = page.getByTestId('cd-card'), show = async (text: string, count = 1) => {
+    await page.locator('#cd-in').fill(text);
+    await expect(cards).toHaveCount(count);
+    await clean(page, ...own);
+  };
+  await clean(page, ...own);
+  await button(page, /Trý wíth á sámplé/).click();
+  await expect(cards).toContainText('Válíd:');
+  await expect(cards).toContainText(/December\s\d+,\s2026\sat\s\d\d:\d\d:\d\d\sUTC/);
+  await clean(page, ...own);
+  await show(`${pem('leaf.pem')}\n${pem('ca.pem')}`, 2);
+  await expect(cards.first()).toContainText('Íssúéd bý çértífíçáté 2');
+  await expect(cards.nth(1)).toContainText('ÇÁ çértífíçáté');
+  await show(pem('old.pem'));
+  await expect(page.getByTestId('cd-status')).toContainText('Éxpíréd');
+  await show(pem('req.csr'));
+  await show(pem('many.pem')); // every extension, every use of a key, a curve of its own; valid from 2040
+  await expect(page.getByTestId('cd-status')).toContainText('Ñót válíd ýét');
+  for (const text of ['Çértífíçáté áúthórítý: ýés', 'Páth léñgth límít: 2', 'Régístéréd ÍD', 'Óthér ñámé (tág 0', 'Díréçtórý', '2 sígñéd tíméstámps', '3 býtés', 'çóúld ñót bé déçódéd', 'ÉÇ çústóm çúrvé', 'Éñçíphér óñlý', 'Áñý pólíçý']) await expect(cards).toContainText(text);
+  const block = (label: string, body: string) => `-----BEGIN ${label}-----\n${body}\n-----END ${label}-----`;
+  const b64 = (...bytes: number[]) => Buffer.from(bytes).toString('base64');
+  for (const [label, body, text] of [
+    ['CERTIFICATE', b64(0), 'Úñéxpéçtéd éñd'], ['CERTIFICATE', b64(0x30, 0x80, 0), 'Íñdéfíñíté'], ['CERTIFICATE', b64(0x30, 0x85, 1, 1, 1, 1, 1), 'tóó lárgé'],
+    ['CERTIFICATE', b64(0x30, 9, 0), 'rúñs pást'], ['CERTIFICATE', b64(0x30, 0, 0), 'Éxtrá dátá'], ['CERTIFICATE REQUEST', b64(0x30, 0), 'çértífíçáté réqúést: '], ['X509 CRL', b64(0x30, 0), 'x509 crl'],
+    ['PRIVATE KEY', b64(0), 'príváté kéý'],
+  ]) {
+    await page.locator('#cd-in').fill(block(label, body));
+    await expect(cards).toContainText(text);
+    await clean(page, 'x509 crl');
+  }
+  // A date that isn't one: the first digit of the year becomes a letter.
+  const der = Buffer.from(pem('leaf.pem').replace(/-----.*-----|\s/g, ''), 'base64');
+  der[der.indexOf(Buffer.from([0x17, 13])) + 2] = 0x5a;
+  await page.locator('#cd-in').fill(block('CERTIFICATE', der.toString('base64')));
+  await expect(cards).toContainText('Úñréádáblé tímé');
+  await clean(page, /“Z\d+Z”/);
+  await show('zz !');
+  await show(block('CERTIFICATE', 'A'));
+});
+
+/** A PDF with a line of text on each page. */
+const textPdf = async (...pages: string[]) => {
+  const doc = await PDFDocument.create();
+  for (const p of pages) doc.addPage([612, 792]).drawText(p, { x: 72, y: 700, size: 14, lineHeight: 30 });
+  return { name: 'zz.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await doc.save()) };
+};
+
+test('find-personal-info', async ({ page, context }) => {
+  await openInTestLanguage(page, 'find-personal-info');
+  const own = [...modelText, 'zz.pdf', 'zz.exe', /█+/];
+  const box = page.locator('#pi-text'), out = page.getByTestId('pi-out');
+  // What the tool reads is English on every page, and it says so before and next to the result.
+  await expect(page.getByTestId('pi-no-model')).toBeVisible();
+  await expect(page.getByTestId('pi-languages')).toContainText('óñlý Éñglísh');
+  await expect(page.getByTestId('pi-check-language')).toHaveCount(0);
+  await clean(page, ...own);
+  await button(page, /Trý wíth á sámplé/).click();
+  await expect(box).toHaveValue(/Name: Maria Lopez/);
+  const found = async (count: number) => {
+    await button(page, /Fíñd pérsóñál íñfó/).click();
+    await expect(page.locator('.pi-list li')).toHaveCount(count);
+    await expect(page.getByTestId('pi-check-language')).toBeVisible();
+    // The marked text is the person's own.
+    await page.locator('.pi-list mark').evaluateAll((all) => { for (const m of all) m.setAttribute('data-no-i18n', ''); });
+    await clean(page, ...own);
+  };
+  await found(8);
+  await expect(page.getByTestId('pi-check-names')).toBeVisible();
+  await expect(out).toHaveValue(/Name: \[\[ÑÁMÉ ~+\]\]/); // in the page's language: it is the person's own text
+  expect(await saved(page, /Dówñlóád$|Dówñlóád ~/)).toMatch(/téxt.*-rédáçtéd\.txt/);
+  // One of every kind of finding.
+  await box.fill([
+    'Name: Zed Zulu', '[10:02] Yan Yak: hello', 'Dear Wim Wolf,', 'Dr. Vic Vale', 'Zulu',
+    '-----BEGIN PRIVATE KEY-----\nMII\n-----END PRIVATE KEY-----', `ghp_${'a1'.repeat(18)}`, 'eyJhbGciOiJI.eyJzdWIiOiIx.c2lnbmF0dXJl', 'password: zzzzzz9',
+    'NW1 6XE', 'zz@example.com', '4111 1111 1111 1111', 'DE89 3704 0044 0532 0130 00', 'routing 021000021', 'account: 12345678', '078-05-1120', 'AB 12 34 56 C', '2345 6789 0124', 'ABCPE1234F', '046-454-286',
+    'passport: X1234567', '192.0.2.1', '2001:db8:0:0:0:0:0:1', 'born 04/12/1987', '+44 20 7946 0958', '221B Baker Street',
+  ].join('\n\n'));
+  await button(page, /Fíñd pérsóñál íñfó/).click();
+  const shown = page.locator('.pi-list');
+  for (const rule of ['Ñámé (áftér á lábél)', 'Ñámé (á spéákér', 'Ñámé (áftér á gréétíñg)', 'Ñámé (áftér á títlé)', 'Ñámé (álsó', 'Príváté kéý', 'Áççéss tókéñ', 'Sígñéd wéb tókéñ', 'Kéý ór pásswórd', 'Émáíl áddréss', 'Çárd ñúmbér', 'ÍBÁÑ', 'Róútíñg', 'Áççóúñt ñúmbér',
+    'ÚS Sóçíál', 'ÚK Ñátíóñál', 'Áádháár', 'PÁÑ', 'Çáñádíáñ', 'Pásspórt', 'ÍPv4', 'ÍPv6', 'Dáté óf bírth', 'Phóñé ñúmbér', 'Stréét áddréss', 'Póstál çódé']) await expect(shown).toContainText(rule);
+  await found(await page.locator('.pi-list li').count());
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, ...own);
+  for (const c of await page.locator('.pi-kinds input').all()) await c.uncheck();
+  await expect(page.locator('.pi-list li')).toHaveCount(0);
+  await clean(page, ...own);
+
+  for (const c of await page.locator('.pi-kinds input').all()) await c.check();
+
+  // Files that can't be used.
+  for (const f of [{ ...broken, name: 'zz.exe', mimeType: 'application/zz' }, file('locked.pdf'), { ...broken, name: 'zz.pdf' }, await textPdf('')]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, ...own);
+  }
+  // A PDF. Its name goes on to a second line, in small letters, so it can't be found on the page.
+  await add(page, await textPdf('The one who comes on Monday. Full name: zed\nzulu', 'Email: zz@example.com'));
+  await expect(page.locator('.pi-list li')).toHaveCount(2);
+  await clean(page, ...own, 'zed', 'zulu', 'zz@example.com');
+  expect(await saved(page, /Dówñlóád rédáçtéd/)).toMatch(/zz-rédáçtéd\.txt/);
+  await page.evaluate(() => { const db = indexedDB; const open = db.open.bind(db); let failed = false; db.open = (...a) => { if (failed) return open(...a); failed = true; throw new Error('X'); }; });
+  const send = async () => { const [tab] = await Promise.all([context.waitForEvent('page'), button(page, /Séñd tó Rédáçt PDF/).click()]); return tab; };
+  await (await send()).close();
+  await expect(page.locator('.error')).toContainText('Çóúldñ’t pláçé');
+  await clean(page, ...own, 'zed', 'zulu', 'zz@example.com');
+  await (await send()).close();
+  await expect(page.locator('.error')).toContainText('1 fíñdíñg');
+  await clean(page, ...own, 'zed', 'zulu', 'zz@example.com');
+});
+
+// "Scan again with the model" only shows after downloading the model, 66 MB, next to a result: not here.
+test('find-personal-info with the model', async ({ page }) => {
+  const model = async (bytes: Buffer) => {
+    await openInTestLanguage(page, 'find-personal-info');
+    await page.evaluate(async ([model, tokens]) => {
+      const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('ai-models', { create: true });
+      const dir = await root.getDirectoryHandle('ner-v1', { create: true });
+      const put = async (n: string, b: BlobPart) => { const w = await (await dir.getFileHandle(n, { create: true })).createWritable(); await w.write(b as FileSystemWriteChunkType); await w.close(); };
+      await put('onnx__model_quantized.onnx', new Uint8Array(model));
+      await put('tokenizer.json', new Uint8Array(tokens));
+      await put('meta.json', JSON.stringify({ id: 'ner-v1', name: 'x', bytes: 1, savedAt: new Date().toISOString() }));
+    }, [Array.from(bytes), Array.from(readFileSync('tests/assets/ner-double/tokenizer.json'))] as const);
+    await openInTestLanguage(page, 'find-personal-info');
+    await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+    await page.locator('#pi-text').fill('Zara Quill flew to Vexford for Omnicorp.');
+    await button(page, /Fíñd pérsóñál íñfó/).click();
+  };
+  await model(readFileSync('tests/assets/ner-double/model.onnx'));
+  await expect(page.locator('.pi-list li')).toHaveCount(2);
+  await page.locator('.pi-kinds input').nth(5).check(); // organizations
+  await expect(page.locator('.pi-list li')).toHaveCount(3);
+  await expect(page.getByTestId('pi-languages')).toBeVisible(); // still true with the model
+  await expect(page.getByTestId('pi-check-language')).toBeVisible();
+  await clean(page, ...modelText, 'Zara Quill', 'Vexford', 'Omnicorp');
+  const said = await listen(page);
+  await add(page, await textPdf('Zara Quill', 'Vexford'));
+  await expect(page.locator('.pi-list li')).toHaveCount(2);
+  expect(await said()).toMatch(/Sçáññíñg págé 2 óf 2/);
+  await model(Buffer.from('zz'));
+  await expect(page.locator('.error')).toContainText('Çóúldñ’t sçáñ');
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;

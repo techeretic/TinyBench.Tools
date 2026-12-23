@@ -159,13 +159,13 @@ test('checksums, patterns, merging and redaction', () => {
   expect(kinds('Meeting on 2024-03-01 at 10:30, room 4')).toEqual([]);
   // Patterns win over the model where they overlap; overlapping names join.
   const m = merge([
-    { start: 0, end: 10, kind: 'name', by: 'model', note: '' },
-    { start: 5, end: 15, kind: 'name', by: 'pattern', note: '' },
-    { start: 20, end: 30, kind: 'place', by: 'model', note: '' },
-    { start: 18, end: 40, kind: 'address', by: 'pattern', note: '' },
+    { start: 0, end: 10, kind: 'name', by: 'model', rule: 'name' },
+    { start: 5, end: 15, kind: 'name', by: 'pattern', rule: 'name' },
+    { start: 20, end: 30, kind: 'place', by: 'model', rule: 'place' },
+    { start: 18, end: 40, kind: 'address', by: 'pattern', rule: 'street' },
   ] satisfies Finding[]);
   expect(m.map((f) => [f.kind, f.start, f.end])).toEqual([['name', 0, 15], ['address', 18, 40]]);
-  expect(redactText('call 555-0132 now', [{ start: 5, end: 13, kind: 'phone', by: 'pattern', note: '' }], 'block')).toBe('call ████████ now');
+  expect(redactText('call 555-0132 now', [{ start: 5, end: 13, kind: 'phone', by: 'pattern', rule: 'phone' }], 'block')).toBe('call ████████ now');
   expect(capitalized('invoice for emily tanaka, thanks')).toBe('invoice for Emily Tanaka, thanks');
   expect(windows('a'.repeat(50) + '\n' + 'b'.repeat(50), 60)).toEqual([[0, 50], [50, 101]]);
 });
