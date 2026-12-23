@@ -3020,6 +3020,57 @@
           "a": "Ein offenes Sprachausgabemodell mit 82 Millionen Parametern und ein offenes Wörterbuch der englischen Aussprache, beide lizenziert unter Apache-2.0. Sie laufen auf dem Prozessor."
         }
       ]
+    },
+    "summarize-rewrite": {
+      "name": "Texte zusammenfassen und umschreiben",
+      "summary": "Texte zusammenfassen, umschreiben, Grammatik korrigieren oder in eine E-Mail umwandeln, mit KI auf deinem Gerät.",
+      "description": "Füge Text ein oder lege ein Dokument ab und wähle eine Aktion: eine kurze Zusammenfassung, die Kernpunkte oder alles in einem Satz; kürzer, freundlicher oder förmlicher umschreiben; die Grammatik korrigieren; in eine E-Mail oder einen kurzen Beitrag umwandeln; oder die Aufgaben herausziehen. Ein Sprachmodell läuft auf deinem Gerät, dein Text verlässt es also nicht. Oder du nutzt den KI-Anbieter, den du in AI Chat eingerichtet hast. Die Anweisungen an die KI sind auf Englisch: Bei deutschen Texten kann das Ergebnis englisch oder ungenauer sein, vor allem mit dem kleinen Modell. Umgeschriebene Texte zeigen Wort für Wort, was sich geändert hat. Lange Dokumente werden in Teilen bearbeitet.",
+      "keywords": [
+        "text zusammenfassen",
+        "zusammenfassung erstellen",
+        "ki zusammenfassung",
+        "text umschreiben",
+        "umformulieren",
+        "grammatik prüfen",
+        "grammatik korrigieren",
+        "text förmlicher machen",
+        "text in e-mail umwandeln",
+        "aufgaben aus text",
+        "pdf zusammenfassen",
+        "zusammenfassen offline",
+        "private ki zum schreiben"
+      ],
+      "howTo": [
+        "Wähle „KI auf diesem Gerät“ (das Modell wird einmalig heruntergeladen) oder deinen eigenen KI-Anbieter.",
+        "Füge deinen Text ein oder lege eine PDF-, Text- oder Markdown-Datei ab.",
+        "Wähle eine Aktion, etwa „Kernpunkte“, „Grammatik korrigieren“ oder „E-Mail“. Das Ergebnis erscheint, während es geschrieben wird; stoppe es jederzeit und kopiere es dann."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Text irgendwohin gesendet?",
+          "a": "Nicht mit „KI auf diesem Gerät“: Das Modell läuft in deinem Browser, und der Text verlässt ihn nie. Wenn du deinen eigenen KI-Anbieter wählst, geht der Text direkt aus deinem Browser an diesen Anbieter und nirgendwo sonst hin."
+        },
+        {
+          "q": "Kann mein KI-Anbieter sehen, was ich sende?",
+          "a": "Ja. Wenn du deinen eigenen KI-Anbieter nutzt, kann er alles lesen, was du ihm sendest, und darf es möglicherweise speichern oder zum Trainieren von KI verwenden. Das hängt von seinen Datenschutzbestimmungen ab, lies sie also vorher. TinyBench erhält davon nie etwas. Mit einem Modell auf deinem eigenen Gerät vermeidest du das."
+        },
+        {
+          "q": "Funktioniert das mit deutschen Texten?",
+          "a": "Du kannst Text in jeder Sprache einfügen, aber die Anweisungen an die KI sind auf Englisch, und kleine Modelle schreiben besser Englisch. Das Ergebnis kann auf Englisch sein: Prüfe es immer."
+        },
+        {
+          "q": "Wie lang darf der Text sein?",
+          "a": "So lang du möchtest. Lange Texte werden in Teilen bearbeitet: Zusammenfassungen entstehen aus den Kernpunkten jedes Teils, umgeschrieben wird Teil für Teil."
+        },
+        {
+          "q": "Welches Modell läuft auf meinem Gerät?",
+          "a": "Ein kleines offenes Sprachmodell (Apache-2.0), das einmalig heruntergeladen und in deinem Browser gespeichert wird. Es wird auch von „Fragen an deine Dokumente“ verwendet, du lädst es also nur einmal herunter. Mit WebGPU ist es am schnellsten."
+        },
+        {
+          "q": "Sehe ich, was beim Umschreiben geändert wurde?",
+          "a": "Ja. Entfernte Wörter sind durchgestrichen, neue hervorgehoben. Entferne das Häkchen bei „Änderungen anzeigen“, um nur den fertigen Text zu sehen."
+        }
+      ]
     }
   }
 }

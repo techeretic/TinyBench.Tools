@@ -2798,6 +2798,103 @@ test('text-to-speech', async ({ page }) => {
   await clean(page, ...ok);
 });
 
+/** A made-up AI server on this computer, set up as in AI Chat. `answer` gives the reply to what was asked. */
+async function aiServer(page: Page, answer: (asked: string) => string | Promise<string>) {
+  await page.route('http://localhost:9999/v1/chat/completions', async (route) => {
+    const headers = { 'content-type': 'text/event-stream', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    const text = await answer(JSON.parse(route.request().postData()!).messages.at(-1).content);
+    await route.fulfill({ status: 200, headers, body: `data: ${JSON.stringify({ choices: [{ delta: { content: text } }] })}\n\ndata: [DONE]\n\n` }).catch(() => {}); // it may have been stopped
+  });
+  await page.addInitScript(() => localStorage.setItem('pa:ai:profiles', JSON.stringify([
+    { id: 'p1', name: 'Server A', adapter: 'openai', baseUrl: 'http://localhost:9999/v1', model: 'model-a', keyless: true },
+    { id: 'p2', name: 'Server B', adapter: 'openai', baseUrl: 'https://ai.example.com/v1', model: 'model-b' },
+  ])));
+}
+const aiNames = ['Server A', 'Server B', 'model-a', 'model-b', 'localhost:9999', 'ai.example.com', 'AI Chat'];
+
+// The answers come from a made-up server and a stand-in model: the real ones are 250 MB and more. Not here: a model that
+// can't start, and a provider's own errors, which are AI Chat's.
+test('summarize-rewrite', async ({ page }) => {
+  test.setTimeout(120_000);
+  const tool = page.locator('.tool-root');
+  const provider = page.getByRole('radio', { name: /Ýóúr ÁÍ próvídér/ });
+  const ok = [...modelText, ...aiNames, 'WebGPU', 'PDF', 'TL;DR', 'Anthropic', 'claude-opus-5-5', 'api.anthropic.com'];
+  await openInTestLanguage(page, 'summarize-rewrite');
+  await expect(page.getByTestId('sr-english')).toBeVisible();
+  await clean(page, ...ok);
+  await page.getByRole('radio', { name: /Béttér/ }).click();
+  await clean(page, ...ok);
+  await provider.click();
+  await expect(tool).toContainText('Ádd thís próvídér’s kéý'); // the one that is there to start with
+  await expect(tool).toContainText('Çhóósé á próvídér ábóvé');
+  await clean(page, ...ok);
+  await add(page, { ...broken, name: 'b.bin', mimeType: 'application/octet-stream' });
+  await expect(page.locator('.error')).toContainText('Çhóósé á PDF');
+  await clean(page, ...ok);
+  await add(page, await textPdf(''));
+  await expect(page.locator('.error')).toContainText('ñó téxt láýér');
+  await clean(page, ...ok);
+  await add(page, { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('Notes.') });
+  await expect(tool).toContainText('Réád notes.txt');
+  await expect(tool).toContainText('1 wórd');
+  await clean(page, ...ok, 'notes.txt');
+
+  let release = () => {};
+  let wait = false;
+  await aiServer(page, async (asked) => { if (wait) await new Promise<void>((r) => { release = r; }); return asked.includes('longer document') ? 'Tout.' : '- Un.\n- Deux.\n\n```\nx\n```'; });
+  await openInTestLanguage(page, 'summarize-rewrite');
+  await provider.click();
+  await expect(page.getByTestId('provider-warning')).toContainText('rúñs óñ ýóúr ówñ dévíçé');
+  await button(page, /Trý á sámplé/).click();
+  await clean(page, ...ok);
+  await page.locator('#sr-profile').selectOption('p2');
+  await expect(page.getByTestId('provider-warning')).toContainText('çáñ réád évérýthíñg');
+  await expect(tool).toContainText('kéý');
+  await clean(page, ...ok);
+  await page.locator('#sr-profile').selectOption('p1');
+  const result = page.getByTestId('sr-output');
+  for (const action of [/Shórt súmmárý/, /Fíx grámmár/]) {
+    await button(page, action).click();
+    await expect(page.getByTestId('sr-info')).toContainText('Server A (model-a)');
+    if (String(action).includes('Fíx')) {
+      await page.locator('input[type=checkbox]').last().uncheck();
+      await expect(tool).toContainText(/Shów çháñgés \(\d+/);
+    }
+    await result.evaluate((e) => e.querySelectorAll('p, ul, pre').forEach((x) => x.setAttribute('data-no-i18n', ''))); // the answer
+    await clean(page, ...ok);
+  }
+  // A long text, in parts; then one that is stopped.
+  await page.locator('#sr-text').fill('Un deux trois. '.repeat(5000));
+  const said = await listen(page);
+  await button(page, /Shórt súmmárý/).click();
+  await expect(page.getByTestId('sr-info')).toContainText(/2 párts, [\d.]+ s íñ áll\. .*Server A/);
+  expect(await said()).toContain('Réádíñg párt 1 óf 2…');
+  await result.evaluate((e) => e.setAttribute('data-no-i18n', ''));
+  await clean(page, ...ok);
+  wait = true;
+  await button(page, /Shórt súmmárý/).click();
+  await expect(tool).toContainText('Wáítíñg fór thé próvídér…');
+  await result.evaluate((e) => e.removeAttribute('data-no-i18n'));
+  await clean(page, ...ok);
+  await button(page, /\[Stóp/).click();
+  release();
+  await expect(button(page, /Shórt súmmárý/)).toBeEnabled();
+
+  // On this device.
+  const double = (name: string) => `llm-double/${name}`;
+  await seedModels(page, { 'ask-small-v1': { 'onnx__model_q4f16.onnx': double('model.onnx'), 'config.json': double('config.json'), 'generation_config.json': double('generation_config.json'), 'tokenizer.json': double('tokenizer.json') } });
+  await openInTestLanguage(page, 'summarize-rewrite');
+  await page.getByRole('radio', { name: /ÁÍ óñ thís dévíçé/ }).click();
+  await page.getByRole('radio', { name: /Smáll/ }).click();
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+  await page.locator('#sr-text').fill('Un deux trois. '.repeat(600));
+  const heard = await listen(page);
+  await button(page, /Shórtér/).click();
+  await expect(page.getByTestId('sr-info')).toContainText(/2 párts, [\d.]+ s íñ áll, óñ thís dévíçé/, { timeout: 60_000 });
+  expect(await heard()).toContain('Stártíñg thé módél…');
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;

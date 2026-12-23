@@ -28,7 +28,8 @@ const KEY = 'tb:llm:choice';
 const saved = (): { engine?: Engine; local?: Local; profile?: string } => { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; } };
 
 export interface GenerateArgs { system: string; user: string; maxTokens: number; onText: (t: string) => void; temperature?: number }
-export interface Generated { text: string; info: string; cancelled: boolean }
+/** `by` is the provider's name and model, when it wasn't this device. */
+export interface Generated { text: string; info: string; by?: string; cancelled: boolean }
 
 export interface Llm {
   engine: Engine;
@@ -105,7 +106,8 @@ export function useLlm(initial: Engine = 'local'): Llm {
     } catch (e) {
       if ((e as Error).name !== 'AbortError') throw e;
     }
-    return { text, info: t('doneBy', { provider: profile.name + (profile.model ? ` (${profile.model})` : '') }), cancelled: stopped.current };
+    const by = profile.name + (profile.model ? ` (${profile.model})` : '');
+    return { text, info: t('doneBy', { provider: by }), by, cancelled: stopped.current };
   };
   const stop = () => { stopped.current = true; lm.current?.cancel(); abort.current?.abort(); };
 

@@ -2964,6 +2964,57 @@
           "a": "Un modelo de voz abierto de 82 millones de parámetros con un diccionario abierto de pronunciación inglesa, los dos con licencia Apache-2.0, que funcionan en el procesador."
         }
       ]
+    },
+    "summarize-rewrite": {
+      "name": "Resumir y reescribir textos",
+      "summary": "Resume, reescribe, corrige la gramática o convierte un texto en un correo, con IA en tu dispositivo.",
+      "description": "Pega un texto o suelta un documento y elige una acción: un resumen corto, los puntos clave o una sola frase; reescribirlo más corto, más cercano o más formal; corregir la gramática; convertirlo en un correo o una publicación corta; o sacar la lista de tareas. Un modelo de lenguaje funciona en tu dispositivo, así que tu texto no sale de él; o usa el proveedor de IA que configuraste en AI Chat. Las instrucciones para la IA están en inglés, así que con textos en español el resultado puede salir en inglés o ser menos preciso, sobre todo con el modelo pequeño. Las reescrituras muestran exactamente qué cambió, palabra por palabra. Los documentos largos se procesan por partes.",
+      "keywords": [
+        "resumir texto",
+        "resumidor de textos",
+        "resumir con ia",
+        "reescribir texto",
+        "parafrasear",
+        "corregir gramática",
+        "corrector gramatical",
+        "texto más formal",
+        "convertir texto en correo",
+        "extraer tareas",
+        "resumir pdf",
+        "resumen sin conexión",
+        "ia privada para escribir"
+      ],
+      "howTo": [
+        "Elige «IA en este dispositivo» (el modelo se descarga una sola vez) o tu propio proveedor de IA.",
+        "Pega tu texto o suelta un archivo PDF, de texto o Markdown.",
+        "Elige una acción, como «Puntos clave», «Corregir la gramática» o «Correo». El resultado aparece mientras se escribe; detenlo cuando quieras y cópialo."
+      ],
+      "faq": [
+        {
+          "q": "¿Se envía mi texto a algún sitio?",
+          "a": "Con «IA en este dispositivo», no: el modelo funciona en tu navegador y el texto nunca sale de él. Si eliges tu propio proveedor de IA, el texto va directamente de tu navegador a ese proveedor y a ningún otro sitio."
+        },
+        {
+          "q": "¿Puede ver mi proveedor de IA lo que envío?",
+          "a": "Sí. Si usas tu propio proveedor de IA, puede leer todo lo que le envías, y puede conservarlo o usarlo para entrenar IA. Depende de sus condiciones de privacidad, así que consúltalas antes. TinyBench nunca recibe nada de eso. Un modelo en tu propio dispositivo lo evita."
+        },
+        {
+          "q": "¿Funciona con textos en español?",
+          "a": "Puedes pegar textos en cualquier idioma, pero las instrucciones para la IA están en inglés y los modelos pequeños escriben mejor en inglés. El resultado puede salir en inglés: revísalo siempre."
+        },
+        {
+          "q": "¿Qué longitud puede tener el texto?",
+          "a": "La que quieras. Los textos largos se procesan por partes: los resúmenes se hacen con los puntos clave de cada parte, y las reescrituras, parte por parte."
+        },
+        {
+          "q": "¿Qué modelo funciona en mi dispositivo?",
+          "a": "Un modelo de lenguaje abierto y pequeño (Apache-2.0), que se descarga una sola vez y se guarda en tu navegador. Se comparte con «Pregunta a tus documentos», así que solo lo descargas una vez. Con WebGPU es más rápido."
+        },
+        {
+          "q": "¿Puedo ver qué cambió al reescribir?",
+          "a": "Sí. Las reescrituras y las correcciones muestran tachadas las palabras quitadas y resaltadas las nuevas. Desmarca «Mostrar los cambios» para ver el texto limpio."
+        }
+      ]
     }
   }
 }

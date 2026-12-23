@@ -1,0 +1,27 @@
+{
+  "jsonResponse": "Réponse JSON",
+  "matches": {
+    "one": "{n} résultat",
+    "other": "{n} résultats"
+  },
+  "items": {
+    "one": "{n} élément",
+    "other": "{n} éléments"
+  },
+  "keys": {
+    "one": "{n} clé",
+    "other": "{n} clés"
+  },
+  "showMore": "Afficher {more} de plus sur {left}",
+  "name": "Nom",
+  "value": "Valeur",
+  "rowOn": "{table} : activer la ligne {row}",
+  "rowName": "{table} : nom de la ligne {row}",
+  "rowValue": "{table} : valeur de la ligne {row}",
+  "rowRemove": "{table} : retirer la ligne {row}",
+  "noArguments": "Cet outil ne demande aucun argument.",
+  "badJson": "Ce n’est pas encore du JSON valide.",
+  "addItem": "+ Ajouter {name}",
+  "copyCode": "Copier le code",
+  "plainCode": "texte"
+}

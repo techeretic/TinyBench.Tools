@@ -3058,6 +3058,57 @@
           "a": "Un modèle vocal ouvert de 82 millions de paramètres avec un dictionnaire ouvert de prononciation anglaise, tous deux sous licence Apache-2.0, exécutés sur le processeur."
         }
       ]
+    },
+    "summarize-rewrite": {
+      "name": "Résumer et reformuler un texte",
+      "summary": "Résumez, reformulez, corrigez la grammaire ou transformez un texte en e-mail, avec une IA sur votre appareil.",
+      "description": "Collez un texte ou déposez un document, puis choisissez une action : un résumé court, les points clés ou une seule phrase ; une version plus courte, plus chaleureuse ou plus formelle ; la correction de la grammaire ; un e-mail ou un court message à publier ; ou la liste des tâches. Un modèle de langage fonctionne sur votre appareil, et votre texte ne le quitte donc pas ; vous pouvez aussi utiliser le fournisseur d’IA configuré dans AI Chat. Les consignes données à l’IA sont en anglais : avec un texte en français, le résultat peut être en anglais ou moins précis, surtout avec le petit modèle. Les reformulations montrent exactement ce qui a changé, mot par mot. Les longs documents sont traités par parties.",
+      "keywords": [
+        "résumer un texte",
+        "résumé automatique",
+        "résumer avec ia",
+        "reformuler un texte",
+        "paraphraser",
+        "corriger la grammaire",
+        "correcteur de grammaire",
+        "texte plus formel",
+        "transformer un texte en e-mail",
+        "extraire les tâches",
+        "résumer un pdf",
+        "résumé hors connexion",
+        "ia confidentielle pour écrire"
+      ],
+      "howTo": [
+        "Choisissez « IA sur cet appareil » (le modèle se télécharge une seule fois) ou votre propre fournisseur d’IA.",
+        "Collez votre texte, ou déposez un fichier PDF, texte ou Markdown.",
+        "Choisissez une action, comme « Points clés », « Corriger la grammaire » ou « E-mail ». Le résultat s’affiche au fur et à mesure ; arrêtez quand vous voulez, puis copiez-le."
+      ],
+      "faq": [
+        {
+          "q": "Mon texte est-il envoyé quelque part ?",
+          "a": "Pas avec « IA sur cet appareil » : le modèle fonctionne dans votre navigateur et le texte ne le quitte jamais. Si vous choisissez votre propre fournisseur d’IA, le texte va directement de votre navigateur à ce fournisseur, et nulle part ailleurs."
+        },
+        {
+          "q": "Mon fournisseur d’IA peut-il voir ce que j’envoie ?",
+          "a": "Oui. Si vous utilisez votre propre fournisseur d’IA, il peut lire tout ce que vous lui envoyez, et peut le conserver ou l’utiliser pour entraîner une IA. Cela dépend de ses conditions de confidentialité : vérifiez-les d’abord. TinyBench n’en reçoit jamais rien. Un modèle sur votre propre appareil évite cela."
+        },
+        {
+          "q": "Fonctionne-t-il avec des textes en français ?",
+          "a": "Vous pouvez coller un texte dans n’importe quelle langue, mais les consignes données à l’IA sont en anglais et les petits modèles écrivent mieux en anglais. Le résultat peut être en anglais : relisez-le toujours."
+        },
+        {
+          "q": "Quelle longueur le texte peut-il avoir ?",
+          "a": "Celle que vous voulez. Les longs textes sont traités par parties : les résumés sont faits à partir des points clés de chaque partie, et les reformulations, partie par partie."
+        },
+        {
+          "q": "Quel modèle fonctionne sur mon appareil ?",
+          "a": "Un petit modèle de langage ouvert (Apache-2.0), téléchargé une seule fois et conservé dans votre navigateur. Il est partagé avec « Interroger vos documents », vous ne le téléchargez donc qu’une fois. Il est plus rapide avec WebGPU."
+        },
+        {
+          "q": "Puis-je voir ce qu’une reformulation a changé ?",
+          "a": "Oui. Les reformulations et les corrections montrent les mots retirés barrés et les nouveaux mis en évidence. Décochez « Afficher les changements » pour voir le texte seul."
+        }
+      ]
     }
   }
 }
