@@ -131,7 +131,7 @@ export default function VideoToGif() {
                 <Fixed><Segmented value={loop} onChange={setLoop} options={[{ value: 'forever', label: 'Loop forever' }, { value: 'once', label: 'Play once' }]} /></Fixed>
                 <Fixed><Segmented value={speed} onChange={setSpeed} options={[{ value: '0.5', label: '0.5×' }, { value: '1', label: '1×' }, { value: '2', label: '2×' }]} /></Fixed>
               </Row>
-              <Note>{frames ? `${frames} frames at ${outW}×${outH}.` : ''} {tooMany ? `That's more than ${MAX_FRAMES} frames: shorten the clip or lower the frame rate.` : 'GIFs get big quickly: short clips, small widths and 10–15 fps work best.'}</Note>
+              <Note>{frames ? `${frames} ${frames === 1 ? 'frame' : 'frames'} at ${outW}×${outH}.` : ''} {tooMany ? `That's more than ${MAX_FRAMES} frames: shorten the clip or lower the frame rate.` : 'GIFs get big quickly: short clips, small widths and 10–15 fps work best.'}</Note>
               <Row align="center">
                 {progress
                   ? <><Fixed><Button onClick={() => { cancelled.current = true; }}>Cancel</Button></Fixed><div className="vg-progress"><Meter value={progress.done / progress.total} label="Conversion progress" /><Note aria-live="polite">{progress.stage}: {progress.done} of {progress.total}</Note></div></>
@@ -144,7 +144,7 @@ export default function VideoToGif() {
       {result && (
         <Panel result>
           <Stack>
-            <img className="vg-result checker" src={result.url} alt={`GIF preview, ${result.frames} frames`} width={result.w} height={result.h} />
+            <img className="vg-result checker" src={result.url} alt={`GIF preview, ${result.frames} ${result.frames === 1 ? 'frame' : 'frames'}`} width={result.w} height={result.h} />
             <StatGrid>
               <Stat value={formatBytes(result.blob.size)} label="size" />
               <Stat value={result.frames} label="frames" />
