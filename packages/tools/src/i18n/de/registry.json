@@ -1729,6 +1729,32 @@
       "faq": [
         "privacy"
       ]
+    },
+    "case-converter": {
+      "name": "Groß- und Kleinschreibung ändern",
+      "summary": "Wandle Text in GROSSBUCHSTABEN, kleinbuchstaben, Wortanfänge Groß, camelCase, snake_case und mehr um.",
+      "description": "Wechsle zwischen Großbuchstaben, Kleinbuchstaben, großen Wortanfängen, großem Satzanfang und den Schreibweisen camelCase, PascalCase, snake_case, kebab-case und CONSTANT_CASE.",
+      "keywords": [
+        "großbuchstaben in kleinbuchstaben",
+        "kleinbuchstaben in großbuchstaben",
+        "groß- und kleinschreibung umwandeln",
+        "text in großbuchstaben",
+        "text in kleinbuchstaben",
+        "großschreibung",
+        "kleinschreibung",
+        "case converter",
+        "camelcase",
+        "snake case",
+        "kebab case"
+      ],
+      "howTo": [
+        "Füge deinen Text ein.",
+        "Klicke auf eine Schreibweise.",
+        "Kopiere das Ergebnis."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

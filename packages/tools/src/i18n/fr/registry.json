@@ -1774,6 +1774,32 @@
       "faq": [
         "privacy"
       ]
+    },
+    "case-converter": {
+      "name": "Convertir majuscules et minuscules",
+      "summary": "Passez un texte en MAJUSCULES, minuscules, Style Titre, camelCase, snake_case et plus.",
+      "description": "Passez un texte des majuscules aux minuscules, en style titre, en style phrase, ou en camelCase, PascalCase, snake_case, kebab-case et CONSTANT_CASE.",
+      "keywords": [
+        "majuscule en minuscule",
+        "minuscule en majuscule",
+        "convertir en majuscules",
+        "convertir en minuscules",
+        "convertisseur majuscule minuscule",
+        "changer la casse",
+        "casse",
+        "première lettre en majuscule",
+        "camelcase",
+        "snake case",
+        "kebab case"
+      ],
+      "howTo": [
+        "Collez votre texte.",
+        "Cliquez sur un style.",
+        "Copiez le résultat."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

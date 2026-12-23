@@ -1,0 +1,11 @@
+{
+  "sample": "el veloz murciélago hindú comía feliz cardillo y kiwi",
+  "text": "Texto que quieres convertir",
+  "upper": "MAYÚSCULAS",
+  "lower": "minúsculas",
+  "title": "Tipo Título",
+  "sentence": "Tipo oración",
+  "alt": "aLtErNaDo",
+  "smallWords": "a al con de del desde e el en entre hasta la las lo los ni o para por sin sobre u un una unas unos y",
+  "note": "Los botones transforman el texto de arriba directamente."
+}

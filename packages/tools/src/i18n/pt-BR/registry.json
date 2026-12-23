@@ -1683,6 +1683,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "case-converter": {
+      "name": "Converter maiúsculas e minúsculas",
+      "summary": "Converta textos para MAIÚSCULAS, minúsculas, Formato Título, camelCase, snake_case e mais.",
+      "description": "Alterne o texto entre maiúsculas, minúsculas, formato título, formato frase e os estilos camelCase, PascalCase, snake_case, kebab-case e CONSTANT_CASE.",
+      "keywords": [
+        "maiúsculas",
+        "minúsculas",
+        "converter para maiúsculas",
+        "converter para minúsculas",
+        "texto em maiúsculo",
+        "texto em minúsculo",
+        "primeira letra maiúscula",
+        "camelcase",
+        "snake case",
+        "kebab case"
+      ],
+      "howTo": [
+        "Cole seu texto.",
+        "Clique em um estilo.",
+        "Copie o resultado."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

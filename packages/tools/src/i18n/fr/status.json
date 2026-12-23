@@ -163,6 +163,17 @@
     "blurredFile": "checked:170ddd46",
     "zipFile": "checked:a77159ee"
   },
+  "case-converter": {
+    "sample": "draft:0ee9a375",
+    "text": "draft:f86fc228",
+    "upper": "draft:7e071020",
+    "lower": "draft:3983e5b1",
+    "title": "draft:2da7442e",
+    "sentence": "draft:ee16168e",
+    "alt": "draft:0e3485cc",
+    "smallWords": "draft:6495ddfa",
+    "note": "draft:32837424"
+  },
   "collage-maker": {
     "drop": "checked:1491785a",
     "dropMore": "checked:f5baf4e8",
@@ -1467,7 +1478,13 @@
     "tools.word-counter.description": "draft:f4a51b8d",
     "tools.word-counter.keywords": "draft:00d6d502",
     "tools.word-counter.howTo": "draft:0c8b30c9",
-    "tools.word-counter.faq": "draft:c44380db"
+    "tools.word-counter.faq": "draft:c44380db",
+    "tools.case-converter.name": "draft:95bd07e3",
+    "tools.case-converter.summary": "draft:8dbeac9d",
+    "tools.case-converter.description": "draft:16cef54c",
+    "tools.case-converter.keywords": "draft:eb2addb1",
+    "tools.case-converter.howTo": "draft:9f443b70",
+    "tools.case-converter.faq": "draft:c44380db"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
