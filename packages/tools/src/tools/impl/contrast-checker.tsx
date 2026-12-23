@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { contrast, parseColor, toHex } from '../../lib/color';
+import { contrast, displayRatio, parseColor, toHex } from '../../lib/color';
 import { Button, Row, Stack } from '../../components/ds';
 import { messages, number } from '../../i18n';
 import en from '../../i18n/en/contrast-checker';
@@ -45,7 +45,7 @@ export default function ContrastChecker() {
       {ratio === null ? <p className="error">{t('invalid')}</p> : (
         <>
           <div className="stat-grid">
-            <div className="stat"><b>{number(ratio, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}:1</b><span>{t('ratio')}</span></div>
+            <div className="stat"><b>{number(displayRatio(ratio), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}:1</b><span>{t('ratio')}</span></div>
             <Badge pass={ratio >= 4.5} label={t('aaNormal', { ratio: 4.5 })} />
             <Badge pass={ratio >= 3} label={t('aaLarge', { ratio: 3 })} />
             <Badge pass={ratio >= 7} label={t('aaaNormal', { ratio: 7 })} />

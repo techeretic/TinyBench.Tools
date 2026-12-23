@@ -66,6 +66,12 @@ export function contrast(a: RGB, b: RGB) {
   return (x + 0.05) / (y + 0.05);
 }
 
+/**
+ * A ratio to show with two decimals, cut down and never rounded up: 4.496 is "4.49", because
+ * the limit is 4.5 and "4.50:1 Fail" would contradict itself. (WCAG says the same: no rounding up.)
+ */
+export const displayRatio = (ratio: number) => Math.floor(ratio * 100 + 1e-9) / 100;
+
 const enc = (x: number) => (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055);
 function oklchRaw(L: number, C: number, H: number) {
   const a = C * Math.cos((H * Math.PI) / 180);
