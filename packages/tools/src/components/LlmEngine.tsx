@@ -91,6 +91,7 @@ export function useLlm(initial: Engine = 'local'): Llm {
         lm.current?.close(); lm.current = null;
         lm.current = await LocalModel.open(model);
       }
+      if (stopped.current) return { text: '', info: '', cancelled: true }; // Stop, while the model was starting
       const r = await lm.current.run(chatPrompt(system, user), onText, maxTokens);
       return { text: r.text, info: t('doneHere', { n: r.tokens, seconds: fixed(r.seconds, 1) }), cancelled: !!r.cancelled || stopped.current };
     }
