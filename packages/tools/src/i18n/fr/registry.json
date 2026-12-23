@@ -210,6 +210,32 @@
         "privacy"
       ]
     },
+    "organize-pdf": {
+      "name": "Organiser les pages d’un PDF",
+      "summary": "Réorganisez, pivotez, supprimez et extrayez des pages à partir de leurs miniatures.",
+      "description": "Voyez chaque page en miniature, puis faites glisser les pages pour changer leur ordre, pivotez-les, supprimez-les ou sélectionnez celles à extraire dans un nouveau PDF.",
+      "keywords": [
+        "organiser pdf",
+        "réorganiser pages pdf",
+        "changer l'ordre des pages pdf",
+        "supprimer page pdf",
+        "supprimer des pages d'un pdf",
+        "enlever page pdf",
+        "pivoter page pdf",
+        "extraire pages pdf",
+        "déplacer pages pdf",
+        "trier pages pdf",
+        "modifier pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF pour voir ses pages en miniature.",
+        "Faites glisser les pages pour changer leur ordre. Utilisez les boutons pour les pivoter ou les supprimer.",
+        "Enregistrez tout le document, ou seulement les pages sélectionnées."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

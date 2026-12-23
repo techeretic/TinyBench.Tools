@@ -191,6 +191,31 @@
         "privacy"
       ]
     },
+    "organize-pdf": {
+      "name": "Organizar páginas de PDF",
+      "summary": "Reordena, gira, elimina y extrae páginas con vista previa.",
+      "description": "Mira cada página en miniatura y arrástrala para cambiar el orden, gírala, elimínala o selecciona varias para extraerlas a un PDF nuevo.",
+      "keywords": [
+        "organizar pdf",
+        "ordenar páginas pdf",
+        "reordenar pdf",
+        "cambiar orden de páginas pdf",
+        "eliminar páginas de pdf",
+        "borrar hojas de un pdf",
+        "quitar páginas de pdf",
+        "girar páginas pdf",
+        "extraer páginas pdf",
+        "mover páginas pdf"
+      ],
+      "howTo": [
+        "Añade un PDF para ver sus páginas en miniatura.",
+        "Arrastra las páginas para cambiar el orden. Usa los botones para girarlas o eliminarlas.",
+        "Guarda el documento completo o solo las páginas seleccionadas."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",

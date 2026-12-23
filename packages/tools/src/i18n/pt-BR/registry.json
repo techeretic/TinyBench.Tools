@@ -190,6 +190,31 @@
         "privacy"
       ]
     },
+    "organize-pdf": {
+      "name": "Organizar páginas de PDF",
+      "summary": "Reordene, gire, exclua e extraia páginas usando miniaturas.",
+      "description": "Veja cada página em miniatura e arraste para mudar a ordem, gire, exclua ou selecione páginas para extrair em um novo PDF.",
+      "keywords": [
+        "organizar pdf",
+        "ordenar páginas pdf",
+        "reordenar pdf",
+        "mudar ordem das páginas pdf",
+        "excluir páginas de pdf",
+        "remover página de pdf",
+        "apagar página pdf",
+        "girar páginas pdf",
+        "extrair páginas pdf",
+        "mover páginas pdf"
+      ],
+      "howTo": [
+        "Adicione um PDF para ver as páginas em miniatura.",
+        "Arraste as páginas para mudar a ordem. Use os botões para girar ou excluir.",
+        "Salve o documento inteiro ou só as páginas selecionadas."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extrair texto de PDF",
       "summary": "Extraia o texto de um PDF, página por página.",

@@ -1,0 +1,27 @@
+{
+  "selected": {
+    "one": "{n} selecionada",
+    "other": "{n} selecionadas"
+  },
+  "dragHint": "arraste para mudar a ordem",
+  "selectAll": "Selecionar todas",
+  "selectNone": "Desmarcar todas",
+  "rotateSelected": "Girar as selecionadas",
+  "rotateAll": "Girar todas",
+  "deleteSelected": "Excluir as selecionadas",
+  "selectPage": "Selecionar a página {page}",
+  "moveLeft": "Mover para a esquerda",
+  "moveRight": "Mover para a direita",
+  "rotate": "Girar",
+  "delete": "Excluir",
+  "wasPage": "era a página {page}",
+  "save": "Salvar PDF",
+  "extractNone": "Extrair as páginas selecionadas",
+  "extract": {
+    "one": "Extrair {n} página selecionada",
+    "other": "Extrair {n} páginas selecionadas"
+  },
+  "resetOrder": "Restaurar a ordem",
+  "organizedFile": "{name}-organizado.pdf",
+  "extractedFile": "{name}-extraido.pdf"
+}

@@ -95,7 +95,6 @@
  "src/tools/impl/noise-remover.tsx",
  "src/tools/impl/number-base-converter.tsx",
  "src/tools/impl/object-eraser.tsx",
- "src/tools/impl/organize-pdf.tsx",
  "src/tools/impl/palette-generator.tsx",
  "src/tools/impl/pdf-metadata.tsx",
  "src/tools/impl/pdf-page-numbers.tsx",

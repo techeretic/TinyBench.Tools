@@ -200,6 +200,32 @@
         "privacy"
       ]
     },
+    "organize-pdf": {
+      "name": "PDF-Seiten sortieren",
+      "summary": "Seiten in der Vorschau sortieren, drehen, löschen und extrahieren.",
+      "description": "Sieh jede Seite als kleines Vorschaubild. Ziehe Seiten an eine andere Stelle, drehe oder lösche sie, oder wähle Seiten aus und extrahiere sie in ein neues PDF.",
+      "keywords": [
+        "pdf seiten sortieren",
+        "pdf seiten verschieben",
+        "pdf seiten löschen",
+        "seiten aus pdf entfernen",
+        "pdf seiten drehen",
+        "pdf seiten extrahieren",
+        "pdf seiten neu anordnen",
+        "pdf reihenfolge ändern",
+        "pdf organisieren",
+        "pdf ordnen",
+        "pdf bearbeiten"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu, um die Vorschau der Seiten zu sehen.",
+        "Ziehe Seiten in die gewünschte Reihenfolge. Mit den Knöpfen drehst oder löschst du sie.",
+        "Speichere das ganze Dokument oder nur die ausgewählten Seiten."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

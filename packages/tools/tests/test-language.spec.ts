@@ -84,6 +84,29 @@ test('split-pdf', async ({ page }) => {
   }
 });
 
+test('organize-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'organize-pdf');
+  await clean(page);
+  await add(page, file('alpha.pdf'));
+  await expect(page.locator('.tool-root .panel')).toHaveCount(5);
+  await clean(page); // some pages may still be on their way
+  await expect(page.locator('.tool-root .panel img')).toHaveCount(5);
+  await page.locator('.panel input[type=checkbox]').first().check();
+  await page.locator('.panel').first().getByRole('button', { name: /Móvé ríght/ }).click();
+  await clean(page);
+  const save = async (name: RegExp, file: RegExp) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
+    expect(d.suggestedFilename()).toMatch(file);
+  };
+  await save(/Sávé PDF/, /órgáñízéd\.pdf/);
+  await save(/Éxtráçt/, /éxtráçtéd\.pdf/);
+  await button(page, /Séléçt áll/).click();
+  await clean(page);
+  await add(page, file('locked.pdf'));
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page);
+});
+
 test('image-compressor', async ({ page }) => {
   await openInTestLanguage(page, 'image-compressor');
   await clean(page);
