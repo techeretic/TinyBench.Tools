@@ -2137,7 +2137,7 @@ test('find-personal-info', async ({ page, context }) => {
     await expect(page.locator('.error')).toBeVisible();
     await clean(page, ...own);
   }
-  // A PDF. Its name goes on to a second line, in small letters, so it can't be found on the page.
+  // A PDF. Its name goes on to a second line, in small letters: both parts get a box.
   await add(page, await textPdf('The one who comes on Monday. Full name: zed\nzulu', 'Email: zz@example.com'));
   await expect(page.locator('.pi-list li')).toHaveCount(2);
   await clean(page, ...own, 'zed', 'zulu', 'zz@example.com');
@@ -2147,8 +2147,11 @@ test('find-personal-info', async ({ page, context }) => {
   await (await send()).close();
   await expect(page.locator('.error')).toContainText('Çóúldñ’t pláçé');
   await clean(page, ...own, 'zed', 'zulu', 'zz@example.com');
-  await (await send()).close();
-  await expect(page.locator('.error')).toContainText('1 fíñdíñg');
+  const redact = await send();
+  await expect(redact.locator('.rd-box')).toHaveCount(2); // the name, on page 1
+  await redact.close();
+  // "notLocated" isn't shown here: every finding has a place on the page.
+  await expect(page.locator('.error')).toHaveCount(0);
   await clean(page, ...own, 'zed', 'zulu', 'zz@example.com');
 });
 
