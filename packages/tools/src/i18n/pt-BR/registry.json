@@ -2711,6 +2711,43 @@
           "a": "O MP3 toca em qualquer lugar. O M4A é menor com a mesma qualidade e é o que os celulares usam; se o som do vídeo já for AAC, o M4A o copia sem perda. O WAV não tem compressão e serve para edição."
         }
       ]
+    },
+    "video-to-gif": {
+      "name": "Converter vídeo em GIF",
+      "summary": "Transforme um trecho curto de vídeo em um GIF animado.",
+      "description": "Crie um GIF animado com parte de um vídeo, direto no seu navegador. Escolha o início e o fim e ajuste a taxa de quadros, a largura, o número de cores, a velocidade e a repetição. Funciona com MP4 e WebM, inclusive gravações de tela. Nada é enviado.",
+      "keywords": [
+        "converter vídeo em gif",
+        "vídeo para gif",
+        "mp4 para gif",
+        "webm para gif",
+        "criar gif",
+        "fazer gif de vídeo",
+        "gif animado",
+        "criador de gif",
+        "transformar vídeo em gif",
+        "gravação de tela para gif"
+      ],
+      "howTo": [
+        "Solte um arquivo de vídeo.",
+        "Marque o início e o fim (reproduza o vídeo e clique em “Usar o momento atual”) e depois a taxa de quadros, a largura e as cores.",
+        "Clique em “Criar GIF”, confira a prévia e baixe."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Por que meu GIF ficou tão grande?",
+          "a": "O GIF guarda cada quadro como uma imagem inteira com no máximo 256 cores, então o tamanho cresce com a duração, a largura e a taxa de quadros. Um clipe de 5 segundos a 480 px e 10 fps costuma ter alguns MB. Para diminuir, reduza a largura ou a taxa de quadros, ou encurte o clipe."
+        },
+        {
+          "q": "Quais vídeos funcionam?",
+          "a": "Qualquer um que o seu navegador reproduza: MP4 (H.264) e WebM em quase todos, MOV e HEVC em alguns dispositivos. Os quadros são capturados com o vídeo tocando na página, então não há um conversor grande para baixar."
+        },
+        {
+          "q": "Tem som?",
+          "a": "Não. O GIF não tem faixa de áudio."
+        }
+      ]
     }
   }
 }

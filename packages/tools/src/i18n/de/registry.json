@@ -2774,6 +2774,43 @@
           "a": "MP3 läuft überall. M4A ist bei gleicher Qualität kleiner, und Smartphones verwenden es. Ist der Ton des Videos schon AAC, kopiert M4A ihn verlustfrei. WAV ist unkomprimiert und für die Bearbeitung gedacht."
         }
       ]
+    },
+    "video-to-gif": {
+      "name": "Video in GIF umwandeln",
+      "summary": "Mach aus einem kurzen Videoausschnitt ein animiertes GIF.",
+      "description": "Erstelle ein animiertes GIF aus einem Teil eines Videos, direkt in deinem Browser. Wähle Anfang und Ende und stell Bildrate, Breite, Zahl der Farben, Geschwindigkeit und Wiederholung ein. Funktioniert mit MP4 und WebM, auch mit Bildschirmaufnahmen. Nichts wird hochgeladen.",
+      "keywords": [
+        "video in gif umwandeln",
+        "video zu gif",
+        "mp4 in gif",
+        "webm in gif",
+        "gif erstellen",
+        "gif aus video erstellen",
+        "animiertes gif",
+        "gif maker",
+        "gif machen",
+        "bildschirmaufnahme als gif"
+      ],
+      "howTo": [
+        "Lege eine Videodatei ab.",
+        "Lege Anfang und Ende fest (spiele das Video ab und klicke auf „Aktuelle Zeit nehmen“), dann Bildrate, Breite und Farben.",
+        "Klicke auf „GIF erstellen“, prüfe die Vorschau und lade das GIF herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Warum ist mein GIF so groß?",
+          "a": "GIF speichert jedes Bild vollständig, mit höchstens 256 Farben. Die Größe wächst deshalb mit Länge, Breite und Bildrate. Ein Ausschnitt von 5 Sekunden mit 480 px und 10 fps hat meist ein paar MB. Kleiner wird es mit weniger Breite, einer niedrigeren Bildrate oder einem kürzeren Ausschnitt."
+        },
+        {
+          "q": "Welche Videos funktionieren?",
+          "a": "Alle, die dein Browser abspielen kann: MP4 (H.264) und WebM fast überall, MOV und HEVC auf manchen Geräten. Die Bilder werden erfasst, während das Video auf der Seite läuft. Es gibt also keinen großen Konverter zum Herunterladen."
+        },
+        {
+          "q": "Gibt es Ton?",
+          "a": "Nein. GIF hat keine Tonspur."
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,37 @@
+{
+  "loaded": "<b>{name}</b> · {size} · {time}. Déposez une autre vidéo pour la remplacer",
+  "notVideo": "Choisissez un fichier vidéo.",
+  "noPicture": "Ce fichier n’a pas de piste vidéo.",
+  "source": "Vidéo d’origine",
+  "start": "Début (secondes ou m:ss)",
+  "end": "Fin",
+  "useCurrent": "Utiliser le moment actuel",
+  "times": "Les temps s’écrivent comme {short} ou {long}.",
+  "tooLong": "La vidéo dure {time}.",
+  "endFirst": "La fin doit venir après le début.",
+  "frameRate": "Images par seconde",
+  "width": "Largeur",
+  "colors": "Couleurs",
+  "forever": "Lire en boucle",
+  "once": "Lire une fois",
+  "frames": {
+    "one": "{n} image en {size}.",
+    "other": "{n} images en {size}."
+  },
+  "tooMany": {
+    "other": "Cela fait plus de {n} images : raccourcissez l’extrait ou diminuez le nombre d’images par seconde."
+  },
+  "tip": "Les GIF deviennent vite lourds : préférez des extraits courts, de petites largeurs et 10–15 fps.",
+  "make": "Créer le GIF",
+  "progress": "Progression de la conversion",
+  "capturing": "Capture des images : {done} sur {total}",
+  "encoding": "Encodage : {done} sur {total}",
+  "notStarted": "L’encodeur GIF n’a pas pu être chargé.",
+  "preview": {
+    "one": "Aperçu du GIF, {n} image",
+    "other": "Aperçu du GIF, {n} images"
+  },
+  "size": "taille",
+  "frameCount": "images",
+  "pixels": "pixels"
+}

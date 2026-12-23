@@ -1,0 +1,37 @@
+{
+  "loaded": "<b>{name}</b> · {size} · {time}. Solte outro para substituir",
+  "notVideo": "Escolha um arquivo de vídeo.",
+  "noPicture": "Este arquivo não tem faixa de vídeo.",
+  "source": "Vídeo original",
+  "start": "Início (segundos ou m:ss)",
+  "end": "Fim",
+  "useCurrent": "Usar o momento atual",
+  "times": "Os tempos são escritos como {short} ou {long}.",
+  "tooLong": "O vídeo dura {time}.",
+  "endFirst": "O fim precisa vir depois do início.",
+  "frameRate": "Taxa de quadros",
+  "width": "Largura",
+  "colors": "Cores",
+  "forever": "Repetir sem parar",
+  "once": "Uma única vez",
+  "frames": {
+    "one": "{n} quadro de {size}.",
+    "other": "{n} quadros de {size}."
+  },
+  "tooMany": {
+    "other": "São mais de {n} quadros: encurte o clipe ou diminua a taxa de quadros."
+  },
+  "tip": "GIFs crescem rápido: clipes curtos, larguras pequenas e 10–15 fps funcionam melhor.",
+  "make": "Criar GIF",
+  "progress": "Progresso da conversão",
+  "capturing": "Capturando quadros: {done} de {total}",
+  "encoding": "Codificando: {done} de {total}",
+  "notStarted": "Não foi possível carregar o codificador de GIF.",
+  "preview": {
+    "one": "Prévia do GIF, {n} quadro",
+    "other": "Prévia do GIF, {n} quadros"
+  },
+  "size": "tamanho",
+  "frameCount": "quadros",
+  "pixels": "pixels"
+}

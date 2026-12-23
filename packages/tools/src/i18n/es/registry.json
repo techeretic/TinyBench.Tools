@@ -2720,6 +2720,43 @@
           "a": "MP3 se reproduce en cualquier parte. M4A ocupa menos con la misma calidad y es lo que usan los teléfonos; si el sonido del video ya es AAC, M4A lo copia sin pérdida. WAV no está comprimido y sirve para editar."
         }
       ]
+    },
+    "video-to-gif": {
+      "name": "Convertir video a GIF",
+      "summary": "Convierte un fragmento corto de video en un GIF animado.",
+      "description": "Crea un GIF animado con una parte de un video, directamente en tu navegador. Elige el inicio y el fin, y ajusta los fotogramas por segundo, el ancho, el número de colores, la velocidad y la repetición. Funciona con MP4 y WebM, también con grabaciones de pantalla. No se sube nada.",
+      "keywords": [
+        "convertir video a gif",
+        "video a gif",
+        "mp4 a gif",
+        "webm a gif",
+        "crear gif",
+        "hacer gif de un video",
+        "gif animado",
+        "creador de gif",
+        "grabación de pantalla a gif",
+        "vídeo a gif"
+      ],
+      "howTo": [
+        "Suelta un archivo de video.",
+        "Marca el inicio y el fin (reproduce el video y usa «Usar el momento actual») y después los fotogramas por segundo, el ancho y los colores.",
+        "Haz clic en «Crear GIF», mira la vista previa y descárgalo."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Por qué mi GIF ocupa tanto?",
+          "a": "El GIF guarda cada fotograma como una imagen completa con 256 colores como máximo, así que el tamaño crece con la duración, el ancho y los fotogramas por segundo. Un clip de 5 segundos a 480 px y 10 fps suele ocupar unos pocos MB. Para que ocupe menos, baja el ancho o los fotogramas por segundo, o acorta el clip."
+        },
+        {
+          "q": "¿Qué videos funcionan?",
+          "a": "Cualquiera que tu navegador pueda reproducir: MP4 (H.264) y WebM en casi todos, MOV y HEVC en algunos dispositivos. Los fotogramas se capturan reproduciendo el video en la página, así que no hay que descargar ningún conversor grande."
+        },
+        {
+          "q": "¿Tiene sonido?",
+          "a": "No. El GIF no tiene pista de audio."
+        }
+      ]
     }
   }
 }

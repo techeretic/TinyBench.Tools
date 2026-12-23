@@ -1,0 +1,37 @@
+{
+  "loaded": "<b>{name}</b> · {size} · {time}. Suelta otro para reemplazarlo",
+  "notVideo": "Elige un archivo de video.",
+  "noPicture": "Este archivo no tiene pista de video.",
+  "source": "Video original",
+  "start": "Inicio (segundos o m:ss)",
+  "end": "Fin",
+  "useCurrent": "Usar el momento actual",
+  "times": "Los tiempos se escriben como {short} o {long}.",
+  "tooLong": "El video dura {time}.",
+  "endFirst": "El fin tiene que ir después del inicio.",
+  "frameRate": "Fotogramas por segundo",
+  "width": "Ancho",
+  "colors": "Colores",
+  "forever": "Repetir sin fin",
+  "once": "Una sola vez",
+  "frames": {
+    "one": "{n} fotograma de {size}.",
+    "other": "{n} fotogramas de {size}."
+  },
+  "tooMany": {
+    "other": "Son más de {n} fotogramas: acorta el clip o baja los fotogramas por segundo."
+  },
+  "tip": "Los GIF crecen rápido: funcionan mejor los clips cortos, los anchos pequeños y 10–15 fps.",
+  "make": "Crear GIF",
+  "progress": "Progreso de la conversión",
+  "capturing": "Capturando fotogramas: {done} de {total}",
+  "encoding": "Codificando: {done} de {total}",
+  "notStarted": "No se pudo cargar el codificador de GIF.",
+  "preview": {
+    "one": "Vista previa del GIF, {n} fotograma",
+    "other": "Vista previa del GIF, {n} fotogramas"
+  },
+  "size": "tamaño",
+  "frameCount": "fotogramas",
+  "pixels": "píxeles"
+}

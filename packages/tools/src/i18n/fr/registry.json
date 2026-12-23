@@ -2814,6 +2814,43 @@
           "a": "Le MP3 se lit partout. Le M4A est plus léger à qualité égale, et c’est ce qu’utilisent les téléphones ; si le son de la vidéo est déjà en AAC, le M4A le copie sans perte. Le WAV n’est pas compressé et convient au montage."
         }
       ]
+    },
+    "video-to-gif": {
+      "name": "Convertir une vidéo en GIF",
+      "summary": "Transformez un court extrait de vidéo en GIF animé.",
+      "description": "Créez un GIF animé à partir d’une partie d’une vidéo, directement dans votre navigateur. Choisissez le début et la fin, puis réglez le nombre d’images par seconde, la largeur, le nombre de couleurs, la vitesse et la lecture en boucle. Fonctionne avec MP4 et WebM, y compris les enregistrements d’écran. Rien n’est envoyé.",
+      "keywords": [
+        "convertir une vidéo en gif",
+        "vidéo en gif",
+        "mp4 en gif",
+        "webm en gif",
+        "créer un gif",
+        "faire un gif",
+        "gif animé",
+        "créateur de gif",
+        "transformer une vidéo en gif",
+        "enregistrement d’écran en gif"
+      ],
+      "howTo": [
+        "Déposez un fichier vidéo.",
+        "Fixez le début et la fin (lancez la vidéo et cliquez sur « Utiliser le moment actuel »), puis les images par seconde, la largeur et les couleurs.",
+        "Cliquez sur « Créer le GIF », vérifiez l’aperçu et téléchargez-le."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Pourquoi mon GIF est-il si lourd ?",
+          "a": "Le GIF enregistre chaque image en entier, avec 256 couleurs au maximum ; son poids augmente donc avec la durée, la largeur et le nombre d’images par seconde. Un extrait de 5 secondes à 480 px et 10 fps pèse en général quelques Mo. Pour l’alléger, réduisez la largeur ou le nombre d’images par seconde, ou raccourcissez l’extrait."
+        },
+        {
+          "q": "Quelles vidéos fonctionnent ?",
+          "a": "Toutes celles que votre navigateur peut lire : MP4 (H.264) et WebM presque partout, MOV et HEVC sur certains appareils. Les images sont capturées en lisant la vidéo dans la page ; il n’y a donc pas de gros convertisseur à télécharger."
+        },
+        {
+          "q": "Y a-t-il du son ?",
+          "a": "Non. Le GIF n’a pas de piste audio."
+        }
+      ]
     }
   }
 }
