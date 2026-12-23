@@ -13,8 +13,8 @@
   },
   "noMatches": "Keine Treffer in der Textebene. Gescannte Seiten haben keinen durchsuchbaren Text: Zeichne dort stattdessen Balken.",
   "fromFindPersonalInfo": {
-    "one": "{n} Balken wurde über persönliche Daten gesetzt, die Find Personal Info gefunden hat. Prüfe ihn und ergänze oder entferne Balken, bevor du speicherst.",
-    "other": "{n} Balken wurden über persönliche Daten gesetzt, die Find Personal Info gefunden hat. Prüfe jeden einzelnen und ergänze oder entferne Balken, bevor du speicherst."
+    "one": "{n} Balken wurde über persönliche Daten gesetzt, die „Persönliche Daten finden“ gefunden hat. Prüfe ihn und ergänze oder entferne Balken, bevor du speicherst.",
+    "other": "{n} Balken wurden über persönliche Daten gesetzt, die „Persönliche Daten finden“ gefunden hat. Prüfe jeden einzelnen und ergänze oder entferne Balken, bevor du speicherst."
   },
   "boxes": {
     "one": "{n} Balken hier, {total} insgesamt",

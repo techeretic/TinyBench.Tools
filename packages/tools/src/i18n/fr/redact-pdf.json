@@ -13,8 +13,8 @@
   },
   "noMatches": "Aucun résultat dans la couche de texte. Les pages scannées n’ont pas de texte où chercher : dessinez plutôt des rectangles.",
   "fromFindPersonalInfo": {
-    "one": "{n} rectangle a été placé sur des informations personnelles trouvées par Find Personal Info. Vérifiez-le, et ajoutez ou retirez des rectangles avant d’enregistrer.",
-    "other": "{n} rectangles ont été placés sur des informations personnelles trouvées par Find Personal Info. Vérifiez-les un par un, et ajoutez ou retirez des rectangles avant d’enregistrer."
+    "one": "{n} rectangle a été placé sur des informations personnelles trouvées par « Détecter des données personnelles ». Vérifiez-le, et ajoutez ou retirez des rectangles avant d’enregistrer.",
+    "other": "{n} rectangles ont été placés sur des informations personnelles trouvées par « Détecter des données personnelles ». Vérifiez-les un par un, et ajoutez ou retirez des rectangles avant d’enregistrer."
   },
   "boxes": {
     "one": "{n} rectangle ici, {total} au total",

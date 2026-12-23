@@ -2455,6 +2455,62 @@
         },
         "privacy"
       ]
+    },
+    "find-personal-info": {
+      "name": "Détecter des données personnelles",
+      "summary": "Trouvez et caviardez noms, e-mails, téléphones, numéros de carte et autres données personnelles dans un texte ou un PDF en anglais.",
+      "description": "Analysez un texte ou un PDF en anglais avant de le partager, à la recherche d’informations personnelles : noms, e-mails, numéros de téléphone, adresses postales, numéros de carte et de compte bancaire, numéros d’identification comme le Social Security number américain ou le National Insurance number britannique, adresses IP, clés d’API et mots de passe. Des motifs stricts avec clés de contrôle repèrent aussitôt les numéros et les clés. Pour rechercher des noms, des lieux et des organisations dans tout le texte, téléchargez un petit modèle d’IA qui fonctionne sur votre appareil et ne lit que l’anglais ; sans lui, seuls sont trouvés les noms placés après un libellé, une formule de salutation ou un titre en anglais. Vérifiez chaque élément, décochez ce que vous voulez garder, puis copiez le texte caviardé, ou ouvrez le PDF dans « Caviarder un PDF » avec les rectangles déjà placés. Rien n’est envoyé.",
+      "keywords": [
+        "détecter données personnelles",
+        "trouver données personnelles",
+        "anonymiser un texte",
+        "anonymiser un document",
+        "caviarder un texte",
+        "masquer données personnelles",
+        "supprimer données personnelles",
+        "rgpd",
+        "protection des données",
+        "trouver numéro de carte",
+        "détecter clés api",
+        "pseudonymiser",
+        "pii",
+        "confidentialité"
+      ],
+      "howTo": [
+        "Collez un texte en anglais, ou déposez un PDF ou un fichier texte. Pour caviarder des noms, téléchargez d’abord le modèle de reconnaissance de noms, qui ne lit que l’anglais : sans lui, beaucoup de noms passent inaperçus.",
+        "Cliquez sur « Détecter des données personnelles », choisissez les catégories à caviarder et décochez ce que vous voulez garder.",
+        "Copiez ou téléchargez le texte caviardé. Pour un PDF, ouvrez-le dans « Caviarder un PDF » avec un rectangle sur chaque élément, vérifiez les rectangles et enregistrez."
+      ],
+      "faq": [
+        {
+          "q": "Mon document est-il envoyé quelque part ?",
+          "a": "Non. Tout fonctionne dans votre navigateur : les motifs et le modèle d’IA travaillent sur votre appareil, et le texte ne le quitte jamais. Seul le modèle est téléchargé, une seule fois."
+        },
+        {
+          "q": "Fonctionne-t-il avec des textes en français ?",
+          "a": "En partie seulement. Le modèle qui trouve les noms ne lit que l’anglais, et les libellés, les formules de salutation et les adresses postales que l’outil reconnaît sont eux aussi en anglais. Il ne connaît pas le numéro de sécurité sociale français (NIR) ni les codes postaux français. Les e-mails, les numéros de carte, les IBAN et les adresses IP sont trouvés dans toutes les langues. Relisez vous-même le texte en entier avant de le partager."
+        },
+        {
+          "q": "Que trouve-t-il ?",
+          "a": "Dans les textes en anglais : noms, e-mails, numéros de téléphone, adresses postales et codes postaux, lieux et organisations, numéros de carte, IBAN, numéros de compte et de routage bancaires, numéros d’identification (Social Security number américain, National Insurance number britannique, NAS canadien, Aadhaar et PAN indiens, numéros de passeport et de permis après un libellé en anglais), adresses IP, clés d’API, jetons, clés privées, mots de passe et dates de naissance."
+        },
+        {
+          "q": "Puis-je caviarder des noms sans télécharger le modèle ?",
+          "a": "Pas de façon fiable. Sans le modèle, l’outil ne trouve que les noms placés après un libellé, une formule de salutation ou un titre en anglais, comme “Name:”, “Dear” ou “Dr.”, et ces mêmes noms ailleurs dans le texte. Un nom qui apparaît autrement passe inaperçu. Téléchargez le modèle avant de caviarder des noms, ou cherchez-les vous-même. Les e-mails, les numéros de téléphone et de carte et les clés n’ont pas besoin du modèle."
+        },
+        {
+          "q": "Est-ce précis ?",
+          "a": "Sur notre jeu de test de lettres, formulaires, e-mails, discussions, fichiers de configuration et factures synthétiques, en anglais, il trouve plus de 99 % des éléments placés exprès avec le modèle, et environ 90 % avec les motifs seuls. Presque tout ce qui est manqué sans le modèle est un nom ou un lieu. Les numéros de carte, les IBAN, les numéros de routage et les numéros Aadhaar doivent avoir une clé de contrôle correcte, ce qui évite la plupart des fausses alertes. Aucun détecteur n’est parfait : lisez le résultat avant de le partager."
+        },
+        {
+          "q": "Un PDF caviardé est-il vraiment sûr ?",
+          "a": "Oui, s’il est enregistré avec « Caviarder un PDF » : les pages avec des rectangles sont recréées sous forme d’images où les rectangles sont incrustés. Le texte placé dessous a donc disparu du fichier, il n’est pas seulement caché derrière un rectangle noir."
+        },
+        {
+          "q": "Quel modèle utilise-t-il ?",
+          "a": "Un modèle ouvert de reconnaissance d’entités nommées (Apache-2.0) avec des poids sur 8 bits, d’environ 66 Mo, exécuté sur le processeur. Il ne lit que l’anglais."
+        }
+      ]
     }
   }
 }

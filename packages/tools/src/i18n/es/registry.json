@@ -2361,6 +2361,62 @@
         },
         "privacy"
       ]
+    },
+    "find-personal-info": {
+      "name": "Detectar datos personales",
+      "summary": "Encuentra y censura nombres, correos, teléfonos, números de tarjeta y otros datos personales en textos o PDF en inglés.",
+      "description": "Analiza un texto o un PDF en inglés en busca de información personal antes de compartirlo: nombres, correos, números de teléfono, direcciones postales, números de tarjeta y de cuenta bancaria, números de identificación como los de la Seguridad Social de Estados Unidos o el National Insurance del Reino Unido, direcciones IP, claves de API y contraseñas. Unos patrones estrictos con dígitos de control detectan al momento números y claves. Para buscar nombres, lugares y organizaciones en todo el texto, descarga un modelo de IA pequeño que funciona en tu dispositivo y solo lee inglés; sin él, solo se encuentran los nombres que van tras una etiqueta, un saludo o un tratamiento en inglés. Revisa cada dato, desmarca lo que quieras conservar y copia el texto censurado, o abre el PDF en «Censurar PDF» con los recuadros ya puestos. No se sube nada.",
+      "keywords": [
+        "detectar datos personales",
+        "buscar información personal",
+        "anonimizar texto",
+        "anonimizar documento",
+        "censurar datos personales",
+        "ocultar datos personales",
+        "eliminar datos personales",
+        "rgpd",
+        "protección de datos",
+        "encontrar números de tarjeta",
+        "detectar claves api",
+        "enmascarar datos",
+        "pii",
+        "redactar datos personales"
+      ],
+      "howTo": [
+        "Pega un texto en inglés o suelta un PDF o un archivo de texto. Para censurar nombres, descarga antes el modelo de reconocimiento de nombres, que solo lee inglés: sin él, muchos nombres pasan desapercibidos.",
+        "Pulsa «Detectar datos personales», elige qué categorías censurar y desmarca lo que quieras conservar.",
+        "Copia o descarga el texto censurado. Si es un PDF, ábrelo en «Censurar PDF» con un recuadro sobre cada dato, revisa los recuadros y guarda."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi documento?",
+          "a": "No. Todo funciona en tu navegador: los patrones y el modelo de IA trabajan en tu dispositivo, y el texto nunca sale de él. Lo único que se descarga es el modelo, una sola vez."
+        },
+        {
+          "q": "¿Funciona con textos en español?",
+          "a": "Solo en parte. El modelo que encuentra nombres solo lee inglés, y las etiquetas, los saludos y las direcciones postales que reconoce la herramienta también son en inglés. No conoce el DNI, el NIE, la CURP ni otros documentos de países de habla hispana. Los correos, los números de tarjeta, los IBAN y las direcciones IP se encuentran en cualquier idioma. Revisa tú el texto entero antes de compartirlo."
+        },
+        {
+          "q": "¿Qué encuentra?",
+          "a": "En textos en inglés: nombres, correos, números de teléfono, direcciones postales y códigos postales, lugares y organizaciones, números de tarjeta, IBAN y números de cuenta y de ruta bancaria, números de identificación (Seguridad Social de Estados Unidos, National Insurance del Reino Unido, SIN de Canadá, Aadhaar y PAN de la India, y números de pasaporte y de licencia tras una etiqueta en inglés), direcciones IP, claves de API, tokens, claves privadas, contraseñas y fechas de nacimiento."
+        },
+        {
+          "q": "¿Puedo censurar nombres sin descargar el modelo?",
+          "a": "No de forma fiable. Sin el modelo, la herramienta solo encuentra los nombres que van tras una etiqueta, un saludo o un tratamiento en inglés, como «Name:», «Dear» o «Dr.», y esos mismos nombres en el resto del texto. Un nombre que aparece de cualquier otra forma pasa desapercibido. Descarga el modelo antes de censurar nombres o búscalos tú. Los correos, los números de teléfono y de tarjeta y las claves no necesitan el modelo."
+        },
+        {
+          "q": "¿Qué tan preciso es?",
+          "a": "En nuestro conjunto de prueba de cartas, formularios, correos, chats, archivos de configuración y facturas sintéticos, en inglés, encuentra más del 99 % de los datos puestos a propósito con el modelo, y alrededor del 90 % solo con patrones. Casi todo lo que se escapa sin el modelo son nombres o lugares. Los números de tarjeta, los IBAN, los números de ruta y los Aadhaar tienen que cumplir sus dígitos de control, lo que evita la mayoría de las falsas alarmas. Ningún detector es perfecto, así que lee el resultado antes de compartirlo."
+        },
+        {
+          "q": "¿Es de verdad seguro un PDF censurado?",
+          "a": "Sí, si lo guardas con «Censurar PDF»: las páginas con recuadros se rehacen como imágenes con los recuadros incrustados, así que el texto que había debajo desaparece del archivo, no queda solo oculto tras un rectángulo negro."
+        },
+        {
+          "q": "¿Qué modelo usa?",
+          "a": "Un modelo abierto de reconocimiento de entidades con nombre (Apache-2.0) con pesos de 8 bits, de unos 66 MB, que se ejecuta en el procesador. Solo lee inglés."
+        }
+      ]
     }
   }
 }
