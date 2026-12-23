@@ -805,13 +805,13 @@
       "about": [
         "Dieses Tool wandelt Text in Base64 um und wieder zurück. Base64 schreibt beliebige Daten nur mit Buchstaben, Ziffern und wenigen Sonderzeichen. So lassen sie sich in E-Mails, URLs, JSON und HTTP-Headern übertragen. Du findest es in Data-URLs, in Headern der Basic-Authentifizierung und in den Teilen eines JWT.",
         "Der Text wird zuerst als UTF-8 codiert. So überstehen Umlaute, Akzente, nicht lateinische Schriften und Emojis den Weg hin und zurück, was die Browserfunktion btoa allein nicht schafft. Mit „URL-sicher“ werden - und _ statt + und / verwendet und das Füllzeichen = weggelassen, wie in URLs und JWTs. Beim Decodieren funktionieren beide Arten, mit oder ohne Füllzeichen. Das Tool sagt dir, wenn die Eingabe kein gültiges Base64 ist oder keinen Text ergibt.",
-        "Base64 ist eine Codierung, keine Verschlüsselung: Jeder kann es decodieren, es verbirgt also nichts. Wenn du Text schützen musst, nimm stattdessen Encrypt / Decrypt. Was du einfügst, bleibt in deinem Browser und wird nie an einen Server gesendet. Der Zähler auf der Seite zeigt 0 gesendete Bytes."
+        "Base64 ist eine Codierung, keine Verschlüsselung: Jeder kann es decodieren, es verbirgt also nichts. Wenn du Text schützen musst, nimm stattdessen „Verschlüsseln und entschlüsseln“. Was du einfügst, bleibt in deinem Browser und wird nie an einen Server gesendet. Der Zähler auf der Seite zeigt 0 gesendete Bytes."
       ],
       "faq": [
         "privacy",
         {
           "q": "Ist Base64 eine Verschlüsselung?",
-          "a": "Nein. Base64 ändert nur die Schreibweise der Daten, und jeder kann es decodieren. Um Text geheim zu halten, nimm Encrypt / Decrypt, das ein Passwort verwendet."
+          "a": "Nein. Base64 ändert nur die Schreibweise der Daten, und jeder kann es decodieren. Um Text geheim zu halten, nimm „Verschlüsseln und entschlüsseln“, das ein Passwort verwendet."
         },
         {
           "q": "Was ist URL-sicheres Base64?",
@@ -2257,6 +2257,41 @@
       ],
       "faq": [
         "privacy"
+      ]
+    },
+    "encrypt-decrypt": {
+      "name": "Verschlüsseln und entschlüsseln",
+      "summary": "Schütze Texte oder Dateien mit einem Passwort und AES-256.",
+      "description": "Verschlüssle Texte oder Dateien mit einem Passwort und AES-256-GCM und entschlüssle sie hier wieder. Alles passiert auf deinem Gerät.",
+      "keywords": [
+        "verschlüsseln",
+        "entschlüsseln",
+        "datei verschlüsseln",
+        "text verschlüsseln",
+        "datei entschlüsseln",
+        "datei mit passwort schützen",
+        "verschlüsselung",
+        "aes",
+        "aes-256",
+        "passwort",
+        "geheim",
+        "chiffrieren"
+      ],
+      "howTo": [
+        "Wähle Text oder Datei und „Verschlüsseln“ oder „Entschlüsseln“.",
+        "Gib ein starkes Passwort ein.",
+        "Kopiere das Ergebnis oder lade es herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Wie wird verschlüsselt?",
+          "a": "Mit AES-256-GCM und einem Schlüssel, der mit PBKDF2-SHA-256 (600.000 Runden) und einem zufälligen Salt aus deinem Passwort abgeleitet wird, über die Web-Crypto-API des Browsers."
+        },
+        {
+          "q": "Was ist, wenn ich das Passwort vergesse?",
+          "a": "Die Daten lassen sich nicht wiederherstellen. Es gibt keine Hintertür."
+        }
       ]
     }
   }

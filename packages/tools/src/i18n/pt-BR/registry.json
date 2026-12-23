@@ -771,13 +771,13 @@
       "about": [
         "Esta ferramenta codifica texto em Base64 e decodifica Base64 para recuperar o texto original. Base64 escreve qualquer dado só com letras, números e alguns símbolos, para que ele possa passar por e-mail, URLs, JSON e cabeçalhos HTTP. Ele aparece em URLs de dados, em cabeçalhos de autenticação básica e nas partes de um JWT.",
         "O texto é codificado primeiro como UTF-8, então acentos, escritas não latinas e emojis são preservados na ida e na volta, o que a função btoa do próprio navegador não consegue fazer. Ative Seguro para URL para usar - e _ no lugar de + e / e deixar de fora o preenchimento =, como fazem as URLs e os JWTs. A decodificação aceita os dois tipos, com ou sem preenchimento, e avisa se a entrada não é Base64 válido ou não resulta em texto.",
-        "Base64 é uma codificação, não criptografia: qualquer pessoa pode decodificá-lo, então ele não esconde nada. Se você precisa proteger um texto, use o Encrypt / Decrypt. O que você cola fica no seu navegador e nunca é enviado para um servidor. O contador da página mostra 0 bytes enviados."
+        "Base64 é uma codificação, não criptografia: qualquer pessoa pode decodificá-lo, então ele não esconde nada. Se você precisa proteger um texto, use “Criptografar e descriptografar”. O que você cola fica no seu navegador e nunca é enviado para um servidor. O contador da página mostra 0 bytes enviados."
       ],
       "faq": [
         "privacy",
         {
           "q": "Base64 é criptografia?",
-          "a": "Não. Base64 só muda a forma como os dados são escritos, e qualquer pessoa pode decodificá-lo. Para manter um texto em segredo, use o Encrypt / Decrypt, que usa uma senha."
+          "a": "Não. Base64 só muda a forma como os dados são escritos, e qualquer pessoa pode decodificá-lo. Para manter um texto em segredo, use “Criptografar e descriptografar”, que usa uma senha."
         },
         {
           "q": "O que é Base64 seguro para URL?",
@@ -2199,6 +2199,43 @@
       ],
       "faq": [
         "privacy"
+      ]
+    },
+    "encrypt-decrypt": {
+      "name": "Criptografar e descriptografar",
+      "summary": "Proteja textos ou arquivos com senha e AES-256.",
+      "description": "Criptografe textos ou arquivos com uma senha usando AES-256-GCM e descriptografe depois aqui mesmo. Tudo acontece no seu dispositivo.",
+      "keywords": [
+        "criptografar",
+        "descriptografar",
+        "criptografar arquivo",
+        "criptografar texto",
+        "descriptografar arquivo",
+        "cifrar",
+        "decifrar",
+        "proteger arquivo com senha",
+        "colocar senha em arquivo",
+        "aes",
+        "aes-256",
+        "senha",
+        "segredo",
+        "encriptar"
+      ],
+      "howTo": [
+        "Escolha texto ou arquivo, e “Criptografar” ou “Descriptografar”.",
+        "Digite uma senha forte.",
+        "Copie ou baixe o resultado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Como a criptografia é feita?",
+          "a": "Com AES-256-GCM e uma chave derivada da sua senha por PBKDF2-SHA-256 (600.000 iterações) e um sal aleatório, usando a API Web Crypto do navegador."
+        },
+        {
+          "q": "E se eu esquecer a senha?",
+          "a": "Os dados não podem ser recuperados. Não existe porta dos fundos."
+        }
       ]
     }
   }

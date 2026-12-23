@@ -843,13 +843,13 @@
       "about": [
         "Cet outil convertit du texte en Base64 et inversement. Le Base64 écrit n’importe quelles données avec seulement des lettres, des chiffres et quelques symboles, pour qu’elles puissent passer dans les e-mails, les URL, le JSON et les en-têtes HTTP. On le trouve dans les URL de données, les en-têtes d’authentification basique et les parties d’un JWT.",
         "Le texte est d’abord encodé en UTF-8 : les accents, les écritures non latines et les emojis sont conservés à l’aller comme au retour, ce que la fonction btoa du navigateur ne sait pas faire. Activez « Compatible URL » pour utiliser - et _ à la place de + et /, et pour omettre les = à la fin, comme dans les URL et les JWT. Le décodage accepte les deux variantes, avec ou sans =, et vous signale si l’entrée n’est pas du Base64 valide ou ne donne pas de texte.",
-        "Le Base64 est un encodage, pas un chiffrement : tout le monde peut le décoder, il ne cache donc rien. Pour protéger du texte, utilisez plutôt Encrypt / Decrypt. Ce que vous collez reste dans votre navigateur et n’est jamais envoyé à un serveur. Le compteur de la page affiche 0 octet envoyé."
+        "Le Base64 est un encodage, pas un chiffrement : tout le monde peut le décoder, il ne cache donc rien. Pour protéger du texte, utilisez plutôt « Chiffrer et déchiffrer ». Ce que vous collez reste dans votre navigateur et n’est jamais envoyé à un serveur. Le compteur de la page affiche 0 octet envoyé."
       ],
       "faq": [
         "privacy",
         {
           "q": "Le Base64 est-il un chiffrement ?",
-          "a": "Non. Le Base64 change seulement la façon d’écrire les données, et tout le monde peut le décoder. Pour garder un texte secret, utilisez Encrypt / Decrypt, qui utilise un mot de passe."
+          "a": "Non. Le Base64 change seulement la façon d’écrire les données, et tout le monde peut le décoder. Pour garder un texte secret, utilisez « Chiffrer et déchiffrer », qui utilise un mot de passe."
         },
         {
           "q": "Qu’est-ce que le Base64 compatible URL ?",
@@ -2298,6 +2298,43 @@
       ],
       "faq": [
         "privacy"
+      ]
+    },
+    "encrypt-decrypt": {
+      "name": "Chiffrer et déchiffrer",
+      "summary": "Protégez des textes ou des fichiers par mot de passe avec AES-256.",
+      "description": "Chiffrez des textes ou des fichiers par mot de passe avec AES-256-GCM, puis déchiffrez-les ici même. Tout se passe sur votre appareil.",
+      "keywords": [
+        "chiffrer",
+        "déchiffrer",
+        "crypter",
+        "décrypter",
+        "chiffrer un fichier",
+        "crypter un fichier",
+        "chiffrer un texte",
+        "crypter un texte",
+        "protéger un fichier par mot de passe",
+        "aes",
+        "aes-256",
+        "mot de passe",
+        "secret",
+        "chiffrement"
+      ],
+      "howTo": [
+        "Choisissez texte ou fichier, puis « Chiffrer » ou « Déchiffrer ».",
+        "Saisissez un mot de passe fort.",
+        "Copiez ou téléchargez le résultat."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Comment le chiffrement est-il fait ?",
+          "a": "Avec AES-256-GCM et une clé dérivée de votre mot de passe par PBKDF2-SHA-256 (600 000 itérations) et un sel aléatoire, à l’aide de l’API Web Crypto du navigateur."
+        },
+        {
+          "q": "Et si j’oublie le mot de passe ?",
+          "a": "Les données ne peuvent pas être récupérées. Il n’y a pas de porte dérobée."
+        }
       ]
     }
   }

@@ -774,13 +774,13 @@
       "about": [
         "Esta herramienta codifica texto en Base64 y decodifica cadenas en Base64 para recuperar el texto original. Base64 escribe cualquier dato solo con letras, cifras y unos pocos símbolos, para que pueda viajar por correo, en URL, en JSON y en cabeceras HTTP. Aparece en las URL de datos, en las cabeceras de autenticación básica y en las partes de un JWT.",
         "El texto se codifica primero como UTF-8, así que los acentos, las escrituras no latinas y los emojis se conservan a la ida y a la vuelta, algo que la función btoa del navegador no puede hacer. Activa Apto para URL para usar - y _ en lugar de + y /, y para quitar el relleno =, como hacen las URL y los JWT. Al decodificar se aceptan los dos tipos, con relleno o sin él, y la herramienta te avisa si la entrada no es Base64 válido o no da como resultado un texto.",
-        "Base64 es una codificación, no un cifrado: cualquiera puede decodificarlo, así que no oculta nada. Si necesitas proteger un texto, usa Encrypt / Decrypt. Lo que pegas se queda en tu navegador y nunca se envía a un servidor. El contador de la página muestra 0 bytes enviados."
+        "Base64 es una codificación, no un cifrado: cualquiera puede decodificarlo, así que no oculta nada. Si necesitas proteger un texto, usa «Cifrar y descifrar». Lo que pegas se queda en tu navegador y nunca se envía a un servidor. El contador de la página muestra 0 bytes enviados."
       ],
       "faq": [
         "privacy",
         {
           "q": "¿Base64 es un cifrado?",
-          "a": "No. Base64 solo cambia la forma de escribir los datos, y cualquiera puede decodificarlo. Para mantener un texto en secreto, usa Encrypt / Decrypt, que usa una contraseña."
+          "a": "No. Base64 solo cambia la forma de escribir los datos, y cualquiera puede decodificarlo. Para mantener un texto en secreto, usa «Cifrar y descifrar», que usa una contraseña."
         },
         {
           "q": "¿Qué es el Base64 apto para URL?",
@@ -2203,6 +2203,42 @@
       ],
       "faq": [
         "privacy"
+      ]
+    },
+    "encrypt-decrypt": {
+      "name": "Cifrar y descifrar",
+      "summary": "Protege textos o archivos con contraseña y AES-256.",
+      "description": "Cifra textos o archivos con una contraseña mediante AES-256-GCM y descífralos después aquí mismo. Todo ocurre en tu dispositivo.",
+      "keywords": [
+        "cifrar",
+        "descifrar",
+        "encriptar",
+        "desencriptar",
+        "cifrar archivos",
+        "encriptar archivos",
+        "cifrar texto",
+        "encriptar texto",
+        "proteger archivo con contraseña",
+        "aes",
+        "aes-256",
+        "contraseña",
+        "secreto"
+      ],
+      "howTo": [
+        "Elige texto o archivo, y «Cifrar» o «Descifrar».",
+        "Escribe una contraseña fuerte.",
+        "Copia o descarga el resultado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Cómo se cifra?",
+          "a": "Con AES-256-GCM y una clave derivada de tu contraseña mediante PBKDF2-SHA-256 (600 000 iteraciones) y una sal aleatoria, usando la API Web Crypto del navegador."
+        },
+        {
+          "q": "¿Y si olvido la contraseña?",
+          "a": "Los datos no se pueden recuperar. No hay ninguna puerta trasera."
+        }
       ]
     }
   }
