@@ -18,20 +18,20 @@ export default function ProtectPdf() {
   const [show, setShow] = useState(false);
   const [perms, setPerms] = useState<Permissions>({ print: true, copy: true, edit: true });
   const [result, setResult] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState<'' | 'checking' | 'encrypting'>('');
+  const [step, setStep] = useState<'' | 'checking' | 'encrypting'>('');
   const [error, setError] = useState('');
 
   const load = async (files: File[]) => {
     const f = files.find((x) => x.type === 'application/pdf' || /\.pdf$/i.test(x.name));
     if (!f) return;
     setError(''); setResult(null); setAlready(false);
-    setBusy('checking');
+    setStep('checking');
     try {
       const b = new Uint8Array(await f.arrayBuffer());
       setAlready((await protection(b)) !== 'none');
       setFile(f); setBytes(b);
     } catch (e) { setError((e as Error).message); }
-    setBusy('');
+    setStep('');
   };
 
   const mismatch = pw2.length > 0 && pw !== pw2;
@@ -39,9 +39,9 @@ export default function ProtectPdf() {
 
   const protect = async () => {
     if (!bytes || !ready) return;
-    setBusy('encrypting'); setError(''); setResult(null);
+    setStep('encrypting'); setError(''); setResult(null);
     try { setResult(pdfBlob(await encrypt(bytes, pw, perms))); } catch (e) { setError((e as Error).message); }
-    setBusy('');
+    setStep('');
   };
 
   const perm = (k: keyof Permissions) => (
@@ -53,7 +53,7 @@ export default function ProtectPdf() {
       <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={load}>
         <DropText file={file} pdf />
       </Dropzone>
-      {busy === 'checking' && <Note>{t('loading')}</Note>}
+      {step === 'checking' && <Note>{t('loading')}</Note>}
       {already && <ErrorText>{t.rich('already', { link: (c) => <a href={toolsConfig().href({ tool: 'unlock-pdf' })}>{c}</a> })}</ErrorText>}
       {bytes && !already && (
         <Panel>
@@ -79,7 +79,7 @@ export default function ProtectPdf() {
             </div>
             {!(perms.print && perms.copy && perms.edit) && <Note>{t('limits')}</Note>}
             <Row align="center">
-              <Button variant="primary" icon="lock" disabled={!ready || !!busy} onClick={protect}>{t(busy === 'encrypting' ? 'encrypting' : 'protect')}</Button>
+              <Button variant="primary" icon="lock" disabled={!ready || !!step} onClick={protect}>{t(step === 'encrypting' ? 'encrypting' : 'protect')}</Button>
             </Row>
           </Stack>
         </Panel>

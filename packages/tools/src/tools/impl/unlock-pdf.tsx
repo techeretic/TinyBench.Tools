@@ -23,7 +23,7 @@ export default function UnlockPdf() {
   const [kind, setKind] = useState<Protection | null>(null);
   const [pw, setPw] = useState('');
   const [result, setResult] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState<'' | 'checking' | 'unlocking'>('');
+  const [step, setStep] = useState<'' | 'checking' | 'unlocking'>('');
   const [error, setError] = useState('');
   const [sample, setSample] = useState(false);
 
@@ -31,20 +31,20 @@ export default function UnlockPdf() {
     const f = files.find((x) => x.type === 'application/pdf' || /\.pdf$/i.test(x.name));
     if (!f) return;
     setSample(false); setError(''); setResult(null); setKind(null); setPw('');
-    setBusy('checking');
+    setStep('checking');
     try {
       const b = new Uint8Array(await f.arrayBuffer());
       setKind(await protection(b));
       setFile(f); setBytes(b);
     } catch (e) { setError((e as Error).message); }
-    setBusy('');
+    setStep('');
   };
 
   const unlock = async () => {
     if (!bytes) return;
-    setBusy('unlocking'); setError(''); setResult(null);
+    setStep('unlocking'); setError(''); setResult(null);
     try { setResult(pdfBlob(await decrypt(bytes, kind === 'password' ? pw : ''))); } catch (e) { setError((e as Error).message); }
-    setBusy('');
+    setStep('');
   };
 
   return (
@@ -52,7 +52,7 @@ export default function UnlockPdf() {
       <Dropzone accept="application/pdf,.pdf" multiple={false} onFiles={load} sample={lockedSample} onSample={() => setSample(true)}>
         {file ? <DropText file={file} /> : t.rich('drop', { u: MARKS.u })}
       </Dropzone>
-      {busy === 'checking' && <Note>{t('loading')}</Note>}
+      {step === 'checking' && <Note>{t('loading')}</Note>}
       {kind === 'none' && <OkText>{t('notLocked')}</OkText>}
       {kind === 'password' && (
         <Panel>
@@ -61,7 +61,7 @@ export default function UnlockPdf() {
               <Field label={t('password')} htmlFor="up-pw">
                 <input id="up-pw" type="password" value={pw} autoComplete="current-password" autoFocus onChange={(e) => setPw(e.target.value)} />
               </Field>
-              <Button type="submit" variant="primary" icon="key" disabled={!pw || !!busy}>{t(busy === 'unlocking' ? 'unlocking' : 'unlock')}</Button>
+              <Button type="submit" variant="primary" icon="key" disabled={!pw || !!step}>{t(step === 'unlocking' ? 'unlocking' : 'unlock')}</Button>
             </Row>
             {sample && <Note className="muted small">{t.rich('samplePassword', { b: MARKS.b }, { password: SAMPLE_PASSWORD })}</Note>}
           </form>
@@ -72,7 +72,7 @@ export default function UnlockPdf() {
           <Stack>
             <p>{t('restricted')}</p>
             <Note>{t('rights')}</Note>
-            <Row align="center"><Button variant="primary" icon="key" disabled={!!busy} onClick={unlock}>{t(busy === 'unlocking' ? 'unlocking' : 'removeRestrictions')}</Button></Row>
+            <Row align="center"><Button variant="primary" icon="key" disabled={!!step} onClick={unlock}>{t(step === 'unlocking' ? 'unlocking' : 'removeRestrictions')}</Button></Row>
           </Stack>
         </Panel>
       )}
