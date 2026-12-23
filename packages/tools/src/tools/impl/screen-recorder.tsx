@@ -18,9 +18,11 @@ export default function ScreenRecorder() {
   const streams = useRef<MediaStream[]>([]);
   const ctx = useRef<AudioContext | null>(null);
   const tick = useRef<ReturnType<typeof setInterval>>(undefined);
+  const starting = useRef(false); // waiting for the browser's prompts
+  const gone = useRef(false); // left the page
   const supported = typeof window !== 'undefined' && !!navigator.mediaDevices?.getDisplayMedia && typeof MediaRecorder !== 'undefined';
 
-  useEffect(() => () => { release(); }, []);
+  useEffect(() => { gone.current = false; return () => { gone.current = true; release(); }; }, []);
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
 
   function release() {
@@ -32,15 +34,28 @@ export default function ScreenRecorder() {
   }
 
   const start = async () => {
-    setError(''); setResult(null);
+    // A second click during the prompts would open streams that nothing stops.
+    if (starting.current) return;
+    starting.current = true;
+    setError('');
     try {
       const screen = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: withAudio });
       streams.current.push(screen);
+      if (gone.current) { release(); return; }
       let mic: MediaStream | null = null;
       if (withMic) {
         try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); streams.current.push(mic); }
         catch (e) { setError(captureError(e, 'microphone') + ' Recording without it.'); }
+        if (gone.current) { release(); return; }
+        // Sharing can be stopped while the microphone prompt is open. Without this, only the
+        // microphone would be recorded, with nothing to say so.
+        if (screen.getVideoTracks()[0]?.readyState !== 'live') {
+          release();
+          setError('Screen sharing stopped before the recording began. Choose what to record again.');
+          return;
+        }
       }
+      setResult(null);
       // Mix screen audio and the microphone into one track when there are both.
       const audioSources = [screen, mic].filter((s): s is MediaStream => !!s && s.getAudioTracks().length > 0);
       let audioTracks: MediaStreamTrack[] = [];
@@ -73,6 +88,7 @@ export default function ScreenRecorder() {
       setElapsed(0); setRecording(true); setStatus('Recording your screen.');
       tick.current = setInterval(() => setElapsed((performance.now() - t0) / 1000), 250);
     } catch (e) { release(); setError(captureError(e, 'screen')); }
+    finally { starting.current = false; }
   };
 
   const stop = () => { if (rec.current && rec.current.state !== 'inactive') rec.current.stop(); };

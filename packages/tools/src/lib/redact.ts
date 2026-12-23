@@ -80,27 +80,40 @@ async function letters(page: PDFPageProxy): Promise<Letter[]> {
   return out;
 }
 
+type Content = Awaited<ReturnType<PDFPageProxy['getTextContent']>>;
+type Item = Extract<Content['items'][number], { str: string }>;
+/** A text run and where it starts in the page's text. */
+interface Run { item: Item; start: number }
+
+/** A page's text with its line breaks, and `gap` between runs that follow each other on a line. */
+function layout(content: Content, gap: string): { text: string; runs: Run[] } {
+  let text = '';
+  const runs: Run[] = [];
+  for (const item of content.items) {
+    if (!('str' in item)) continue;
+    if (item.str) runs.push({ item, start: text.length });
+    text += item.str;
+    text = item.hasEOL ? text.replace(/ +$/, '') + '\n' : text + gap;
+  }
+  return { text, runs };
+}
+
 /**
- * Boxes around every case-insensitive match of `query` on a page. Matches are found within each
- * text run and placed by the real position of their letters. Where those can't be told (vertical
- * text, or drawn in another order than it reads), the box covers the whole run: too much is safe,
- * too little isn't.
+ * Boxes over each [start, end) of a page's text, one for every run it touches, placed by the real
+ * position of the letters. Where those can't be told (vertical text, or drawn in another order
+ * than it reads), the box covers the whole run: too much is safe, too little isn't.
  */
-export async function findMatches(doc: PDFDocumentProxy, pageNo: number, query: string): Promise<Box[]> {
-  const q = query.trim().toLowerCase();
-  if (!q) return [];
-  const page = await doc.getPage(pageNo);
+async function place(page: PDFPageProxy, runs: Run[], spans: [number, number][]): Promise<Box[][]> {
+  if (!spans.length) return [];
   const vp = page.getViewport({ scale: 1 });
-  const content = await page.getTextContent();
-  const out: Box[] = [];
-  let all: Letter[] | null = null;
-  for (const it of content.items) {
-    if (!('str' in it) || !it.str) continue;
-    const s = it.str.toLowerCase();
-    let count = 0;
-    for (let i = s.indexOf(q); i >= 0; i = s.indexOf(q, i + q.length)) count++;
-    if (!count) continue;
-    all ??= await letters(page);
+  const all = await letters(page);
+  const out: Box[][] = spans.map(() => []);
+  for (const { item: it, start } of runs) {
+    const mine = spans.flatMap(([a, b], n) => {
+      const from = Math.max(0, a - start), to = Math.min(it.str.length, b - start);
+      return from < to && it.str.slice(from, to).trim() ? [{ n, from, to }] : [];
+    });
+    if (!mine.length) continue;
     const [a, b, , , e, f] = it.transform as number[];
     const size = Math.hypot(a, b) || it.height || 10;
     const ang = Math.atan2(b, a), cos = Math.cos(ang), sin = Math.sin(ang);
@@ -113,28 +126,62 @@ export async function findMatches(doc: PDFDocumentProxy, pageNo: number, query: 
     // Which letter each character of the run's text belongs to.
     const owner: number[] = [];
     run.forEach((l, k) => { for (let n = 0; n < l.text.length; n++) owner.push(k); });
-    const text = run.map((l) => l.text).join(''), want = plain(q);
-    const spans: [number, number][] = [];
-    for (let i = text.indexOf(want); want && i >= 0; i = text.indexOf(want, i + want.length)) {
-      const ls = run.slice(owner[i], owner[i + want.length - 1] + 1);
-      const span: [number, number] = [Math.min(...ls.map((l) => Math.min(l.x0, l.x1))), Math.max(...ls.map((l) => Math.max(l.x0, l.x1)))];
-      // Text drawn twice in the same place (a way to make it bold) is one match.
-      if (!spans.some((o) => Math.abs(o[0] - span[0]) < 0.5 && Math.abs(o[1] - span[1]) < 0.5)) spans.push(span);
-    }
-    if (spans.length < count || text.length < plain(s).length) spans.splice(0, spans.length, [0, it.width]);
-    for (const [x0, x1] of spans) {
-      // The run's own text space: baseline at y=0, descent below, ascent above.
-      const corners = [[x0, -0.25 * size], [x1, -0.25 * size], [x1, 0.95 * size], [x0, 0.95 * size]].map(([u, v]) =>
-        vp.convertToViewportPoint(e + u * cos - v * sin, f + u * sin + v * cos) as Point);
-      const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1]);
-      const pad = Math.max(1.5, size * 0.06); // slanted letters lean out of their own width
-      const left = Math.max(0, Math.min(...xs) - pad), top = Math.max(0, Math.min(...ys) - pad);
-      const right = Math.min(vp.width, Math.max(...xs) + pad), bottom = Math.min(vp.height, Math.max(...ys) + pad);
-      out.push({ id: boxId(), x: left / vp.width, y: top / vp.height, w: (right - left) / vp.width, h: (bottom - top) / vp.height });
+    const text = run.map((l) => l.text).join(''), whole = plain(it.str);
+    const extent = (i: number, n: number): [number, number] => {
+      const ls = run.slice(owner[i], owner[i + n - 1] + 1);
+      return [Math.min(...ls.map((l) => Math.min(l.x0, l.x1))), Math.max(...ls.map((l) => Math.max(l.x0, l.x1)))];
+    };
+    for (const { n, from, to } of mine) {
+      const want = plain(it.str.slice(from, to));
+      let found: [number, number][] = [];
+      if (text === whole) found = [extent(plain(it.str.slice(0, from)).length, want.length)];
+      else {
+        // Other letters are drawn here too, such as the same text twice to make it bold: box every place it is.
+        for (let i = text.indexOf(want); want && i >= 0; i = text.indexOf(want, i + want.length)) {
+          const x = extent(i, want.length);
+          if (!found.some((o) => Math.abs(o[0] - x[0]) < 0.5 && Math.abs(o[1] - x[1]) < 0.5)) found.push(x);
+        }
+        if (found.length < whole.split(want).length - 1 || text.length < whole.length) found = [[0, it.width]];
+      }
+      for (const [x0, x1] of found) {
+        // The run's own text space: baseline at y=0, descent below, ascent above.
+        const corners = [[x0, -0.25 * size], [x1, -0.25 * size], [x1, 0.95 * size], [x0, 0.95 * size]].map(([u, v]) =>
+          vp.convertToViewportPoint(e + u * cos - v * sin, f + u * sin + v * cos) as Point);
+        const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1]);
+        const pad = Math.max(1.5, size * 0.06); // slanted letters lean out of their own width
+        const left = Math.max(0, Math.min(...xs) - pad), top = Math.max(0, Math.min(...ys) - pad);
+        const right = Math.min(vp.width, Math.max(...xs) + pad), bottom = Math.min(vp.height, Math.max(...ys) + pad);
+        out[n].push({ id: boxId(), x: left / vp.width, y: top / vp.height, w: (right - left) / vp.width, h: (bottom - top) / vp.height });
+      }
     }
   }
-  page.cleanup();
   return out;
+}
+
+/** The same place twice, for example text drawn twice to make it bold, needs one box. */
+const distinct = (boxes: Box[]) => boxes.filter((b, i) => !boxes.slice(0, i).some((o) => (['x', 'y', 'w', 'h'] as const).every((k) => Math.abs(o[k] - b[k]) < 0.001)));
+
+/**
+ * Boxes around every case-insensitive match of `query` on a page, also where it goes on to the
+ * next line or is drawn in pieces. Each piece gets a box of its own.
+ */
+export async function findMatches(doc: PDFDocumentProxy, pageNo: number, query: string): Promise<Box[]> {
+  const words = query.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const page = await doc.getPage(pageNo);
+  const { text, runs } = layout(await page.getTextContent(), '');
+  const re = new RegExp(words.map((w) => w.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('\\s*'), 'giu');
+  const out = await place(page, runs, [...text.matchAll(re)].map((m) => [m.index, m.index + m[0].length]));
+  page.cleanup();
+  return distinct(out.flat());
+}
+
+/** Boxes over each [start, end) of `pageText(doc, pageNo, true)`; an empty list for one with nothing to cover. */
+export async function boxText(doc: PDFDocumentProxy, pageNo: number, spans: [number, number][]): Promise<Box[][]> {
+  const page = await doc.getPage(pageNo);
+  const out = await place(page, layout(await page.getTextContent(), ' ').runs, spans);
+  page.cleanup();
+  return out.map(distinct);
 }
 
 /** Text of a page, for checking what a redaction removed. */
@@ -142,9 +189,8 @@ export async function pageText(doc: PDFDocumentProxy, pageNo: number, lines = fa
   const page = await doc.getPage(pageNo);
   const c = await page.getTextContent();
   page.cleanup();
-  if (!lines) return c.items.map((it) => ('str' in it ? it.str : '')).join(' ');
   // With line breaks where the PDF has them, so separate lines don't read as one.
-  return c.items.map((it) => ('str' in it ? it.str + (it.hasEOL ? '\n' : ' ') : '')).join('').replace(/ +\n/g, '\n');
+  return lines ? layout(c, ' ').text : c.items.map((it) => ('str' in it ? it.str : '')).join(' ');
 }
 
 /**

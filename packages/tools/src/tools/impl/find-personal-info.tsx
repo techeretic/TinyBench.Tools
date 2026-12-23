@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
 import { Button, Checkbox, CopyButton, Dropzone, SampleButton, ErrorText, Field, Note, Panel, Row, Segmented, Stack, Warning, downloadBlob } from '../../components/ds';
 import { toolsConfig } from '../../config';
+import { list } from '../../i18n';
 import { ModelSession, useModel } from '../../lib/ai-runtime';
 import { modelFile } from '../../lib/ai-models';
 import { openInTool } from '../../lib/handoff';
@@ -14,7 +15,7 @@ import { baseName, openPdf, type PdfHandle } from '../../lib/pdf';
 import {
   KINDS, LABEL, capitalized, entities, findPatternsIn, lowercaseNames, merge, redactText, windows, type Finding, type Kind, type Style,
 } from '../../lib/pii';
-import { findMatches, pageText, type Box } from '../../lib/redact';
+import { boxText, findMatches, pageText, type Box } from '../../lib/redact';
 import { WordPiece } from '../../lib/tokenizers';
 
 const MODEL = 'ner-v1';
@@ -50,6 +51,8 @@ export default function FindPersonalInfo() {
   const [kinds, setKinds] = useState<Set<Kind>>(() => new Set(KINDS.filter((k) => k.on).map((k) => k.kind)));
   /** The results on screen came from a scan without the model, so names may be missing. */
   const [noModel, setNoModel] = useState(false);
+  /** Pages of the PDF with no text in them: nothing on them was scanned. */
+  const [unread, setUnread] = useState<number[]>([]);
   const [off, setOff] = useState<Set<string>>(new Set());
   const [style, setStyle] = useState<Style>('label');
   const [busy, setBusy] = useState('');
@@ -67,9 +70,17 @@ export default function FindPersonalInfo() {
     const s = session.current, tk = tok.current;
     const pass = async (v: string) => {
       const out: Finding[] = [];
-      for (const [a, b] of windows(v, 800)) {
+      const todo = windows(v, 800);
+      for (let w = todo.shift(); w; w = todo.shift()) {
+        const [a, b] = w;
         const { ids, offsets } = tk.encodeWithOffsets(v.slice(a, b), 512);
         const n = ids.length;
+        // Full: the end of this piece (long numbers, symbols) may be cut off, so read it in halves.
+        if (n >= 512 && b - a > 1) {
+          const space = v.lastIndexOf(' ', (a + b) >> 1), cut = space > a ? space : (a + b) >> 1;
+          todo.unshift([a, cut], [cut, b]);
+          continue;
+        }
         const r = await s.run({
           input_ids: { type: 'int64', dims: [1, n], data: BigInt64Array.from(ids, (x) => BigInt(x)) },
           attention_mask: { type: 'int64', dims: [1, n], data: new BigInt64Array(n).fill(1n) },
@@ -103,7 +114,7 @@ export default function FindPersonalInfo() {
   const open = async (files: File[]) => {
     const f = files[0];
     if (!f) return;
-    setError(''); setParts(null);
+    setError(''); setParts(null); setUnread([]);
     try {
       if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
         const doc = await openPdf(await f.arrayBuffer());
@@ -111,7 +122,8 @@ export default function FindPersonalInfo() {
         for (let p = 1; p <= doc.numPages; p++) pages.push({ page: p, text: await pageText(doc, p, true) });
         setSource({ name: f.name, pdf: { file: f, doc } });
         setText('');
-        if (!pages.some((p) => p.text.trim())) { setError('This PDF has no text layer (it may be scanned). Make it searchable with Image to Text first, or draw boxes in Redact PDF.'); return; }
+        if (!pages.some((p) => p.text.trim())) { setError('This PDF has no text layer (it may be scanned). Make it searchable with Make PDF Searchable first, or draw boxes in Redact PDF.'); return; }
+        setUnread(pages.filter((p) => !p.text.trim()).map((p) => p.page));
         await scan(pages);
       } else if (f.type.startsWith('text/') || TEXT_TYPES.test(f.name)) {
         const t = await f.text();
@@ -138,28 +150,22 @@ export default function FindPersonalInfo() {
   const sendToRedact = async () => {
     const pdf = source?.pdf;
     if (!pdf || !parts) return;
-    setBusy('Placing boxes…');
+    setBusy('Placing boxes…'); setError('');
     try {
       const pages: Record<number, Omit<Box, 'id'>[]> = {};
       let missing = 0;
       for (const p of parts) {
-        const seen = new Set<string>();
-        for (const f of p.findings) {
-          if (!active(p.page, f)) continue;
-          const s = p.text.slice(f.start, f.end);
-          if (seen.has(s)) continue;
-          seen.add(s);
-          let boxes = await findMatches(pdf.doc, p.page, s);
-          // Text split across lines or runs: box its distinctive words one by one.
-          if (!boxes.length) {
-            for (const w of s.split(/\s+/).filter((w) => w.length > 1 && /[\dA-Z@]/.test(w))) boxes = boxes.concat(await findMatches(pdf.doc, p.page, w));
-          }
-          if (!boxes.length) missing++;
-          (pages[p.page] ??= []).push(...boxes.map(({ x, y, w, h }) => ({ x, y, w, h })));
-        }
+        const chosen = p.findings.filter((f) => active(p.page, f));
+        if (!chosen.length) continue;
+        const here = pages[p.page] = [] as Omit<Box, 'id'>[];
+        const add = (boxes: Box[]) => { for (const { x, y, w, h } of boxes) if (!here.some((o) => Math.abs(o.x - x) + Math.abs(o.y - y) + Math.abs(o.w - w) + Math.abs(o.h - h) < 0.002)) here.push({ x, y, w, h }); };
+        // Every part of each finding, on every line it is on.
+        for (const boxes of await boxText(pdf.doc, p.page, chosen.map((f) => [f.start, f.end]))) { if (!boxes.length) missing++; add(boxes); }
+        // And the same text wherever else it is on the page.
+        for (const s of new Set(chosen.map((f) => p.text.slice(f.start, f.end)))) add(await findMatches(pdf.doc, p.page, s));
       }
-      const list = new File([JSON.stringify({ pages })], `${baseName(pdf.file.name)}.redact.json`, { type: 'application/json' });
-      await openInTool('redact-pdf', toolsConfig().href({ tool: 'redact-pdf' }), [pdf.file, list]);
+      const boxList = new File([JSON.stringify({ pages })], `${baseName(pdf.file.name)}.redact.json`, { type: 'application/json' });
+      await openInTool('redact-pdf', toolsConfig().href({ tool: 'redact-pdf' }), [pdf.file, boxList]);
       if (missing) setError(`${missing} ${missing === 1 ? 'finding' : 'findings'} couldn’t be located on the page; box ${missing === 1 ? 'it' : 'them'} by hand in Redact PDF.`);
     } catch (e) { setError(`Couldn’t place the boxes: ${(e as Error).message}`); }
     setBusy('');
@@ -182,7 +188,7 @@ export default function FindPersonalInfo() {
       </Dropzone>
       {!source?.pdf && (
         <Field label="Or paste text" htmlFor="pi-text">
-          <textarea id="pi-text" rows={8} value={text} onChange={(e) => { setText(e.target.value); setSource(null); setParts(null); }} placeholder="Paste an email, a form, a chat log, a config file…" />
+          <textarea id="pi-text" rows={8} value={text} onChange={(e) => { setText(e.target.value); setSource(null); setParts(null); setUnread([]); }} placeholder="Paste an email, a form, a chat log, a config file…" />
           {!text && <SampleButton onClick={() => { setText(SAMPLE); setSource(null); setParts(null); }} />}
         </Field>
       )}
@@ -192,6 +198,11 @@ export default function FindPersonalInfo() {
       {busy && <Note className="muted small" aria-live="polite">{busy}</Note>}
       {error && <ErrorText>{error}</ErrorText>}
 
+      {parts && unread.length > 0 && (
+        <Warning data-testid="pi-unread">
+          <b>{unread.length === 1 ? `Page ${unread[0]} has no text, so it wasn’t checked.` : `Pages ${list(unread.map(String))} have no text, so they weren’t checked.`}</b> A scanned page is a picture: personal information on it is not found and gets no box. Run the file through Make PDF Searchable first, or draw boxes by hand in Redact PDF.
+        </Warning>
+      )}
       {parts && (
         <>
           <fieldset className="pi-kinds">

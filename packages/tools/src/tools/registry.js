@@ -26,6 +26,13 @@ export const categories = [
 /** @type {Faq} */
 const scriptsFaq = { q: 'Can I use Hindi, Chinese, Arabic or other languages?', a: 'Yes. Plain English text uses the standard PDF font. Other scripts (Devanagari and other Indian scripts, Chinese, Japanese, Korean, Arabic, Hebrew, Thai, Cyrillic, Greek and more) use Noto Sans, and only the parts of the font your text needs are downloaded the first time. Emoji are not supported.' };
 /** @type {Faq} */
+/** @type {Faq} */
+// Trim, Compress, Convert, Extract Audio and Noise Remover (lib/video.ts convert()).
+const videoDetailsFaq = {
+  q: 'Does the new file keep the location and other details?',
+  a: 'No. Details stored in the original file, such as where and when it was filmed, the phone model, the title and comments, are not copied to the new file.',
+};
+
 const privacyFaq = {
   q: 'Is my data uploaded anywhere?',
   a: 'No. This tool runs entirely in your browser. Nothing you enter or open is sent to a server.',
@@ -62,6 +69,7 @@ const aiFaqs = { recordings: onDeviceAi('recordings'), documents: onDeviceAi('do
  */
 export const sharedFaqs = {
   privacy: privacyFaq, offline: offlineFaq, scripts: scriptsFaq, network: networkFaq,
+  videoDetails: videoDetailsFaq,
   aiRecordings: aiFaqs.recordings, aiDocuments: aiFaqs.documents, aiPhotos: aiFaqs.photos, aiImages: aiFaqs.images,
 };
 
@@ -485,7 +493,9 @@ export const tools = [
       { q: 'Can I redact names without downloading the model?', a: 'Not reliably. Without the model, the tool only finds names after a label, greeting or title, such as “Name:”, “Dear” or “Dr.”, and the same names elsewhere in the text. A name that appears any other way is missed. Download the model before you redact names, or check for them yourself. Emails, phone numbers, card numbers and keys don’t need the model.' },
       { q: 'How accurate is it?', a: 'On our test set of synthetic letters, forms, emails, chat logs, config files and invoices it finds over 99% of the planted items with the model, and about 90% with patterns alone. Nearly everything missed without the model is a name or a place. Card numbers, IBANs, routing and Aadhaar numbers must pass their checksums, which avoids most false alarms. No detector is perfect, so read the result before sharing.' },
       { q: 'Is a redacted PDF really safe?', a: 'Yes, when saved with Redact PDF: pages with boxes are rebuilt as images with the boxes burned in, so the text underneath is gone from the file, not just hidden under a black rectangle.' },
-      { q: 'Which model does it use?', a: 'An open named-entity recognition model (Apache-2.0) with 8-bit weights, about 66 MB, run on the processor. It reads English best.' },
+      { q: 'Which model does it use?', a: 'An open named-entity recognition model (Apache-2.0) with 8-bit weights, about 66 MB, run on the processor. It reads English only.' },
+      { q: 'Does it work with other languages and countries?', a: 'Only in part. The model reads English, and labels (“Name:”, “password:”), greetings and street addresses are recognized in English only. ID numbers are those of the US, the UK, Canada and India. Emails, card numbers, IBANs, IP addresses and keys in common formats are found in any language. Phone numbers without a country code can be missed.' },
+      { q: 'Does it read scanned pages?', a: 'No. It reads the text in a PDF, not pictures. If a page has no text, the tool says which one. Text in a picture on a page that also has text is not found, and there is no warning. Run a scan through Make PDF Searchable first, or draw boxes by hand in Redact PDF.' },
     ],
   },
   {
@@ -814,11 +824,11 @@ export const tools = [
     icon: 'askDocs',
     category: 'ai',
     summary: 'Ask questions about your PDFs and notes and get answers with the page they came from, on your device.',
-    description: 'Drop PDFs, text or Markdown files and ask questions about them. A small AI search model reads your documents in the browser and finds the passages that answer your question, each linked to its page. For a written answer, use a language model that runs on your device, or the AI provider you set up in AI Chat, which is sent only your question and the matching passages. Scanned PDFs can be read with OCR first.',
+    description: 'Drop PDFs, text or Markdown files and ask questions about them. A small AI search model reads your documents in the browser and finds the passages that answer your question, each linked to its page. For a written answer, use a language model that runs on your device, or the AI provider you set up in AI Chat, which is sent your question, the matching passages and the names of their files. Scanned PDFs can be read with OCR first.',
     keywords: ['chat with pdf', 'ask pdf questions', 'ask your documents', 'pdf question answering', 'search pdf by meaning', 'semantic search documents', 'local rag', 'private document ai', 'offline pdf ai', 'summarize pdf'],
     howTo: ['Download the search model once (about 24 MB) and drop your documents; they are indexed in the browser.', 'Choose how to answer: search only, an AI model on this device, or your own AI provider.', 'Ask a question. The answer lists its sources; open one to go to that page.'],
     faq: [
-      { q: 'Do my documents get uploaded?', a: 'No. Reading, indexing and searching all happen in your browser, and the index is kept only in this tab. With “AI on this device” nothing leaves your computer at all. With “Your AI provider”, only your question and the few matching passages are sent, to the address you set up in AI Chat, never the whole files.' },
+      { q: 'Do my documents get uploaded?', a: 'No. Reading, indexing and searching all happen in your browser, and the index is kept only in this tab. With “AI on this device” nothing leaves your computer at all. With “Your AI provider”, your question, the few matching passages, and the file names and page or line numbers they come from are sent to the address you set up in AI Chat. A short document can fit into those passages completely. Nothing else from your files is sent.' },
       providerFaq,
       { q: 'How good are the answers?', a: 'The on-device models are small: good at finding and restating facts that are in your documents, weaker at long reasoning. The sources are always shown, so check them. For harder questions, use your own AI provider, or Search only to read the passages yourself.' },
       { q: 'What can it read?', a: 'PDFs with text, plain text and Markdown files. Scanned PDF pages can be read with OCR first, right in the tool. Search works best in English.' },
@@ -1569,6 +1579,7 @@ export const tools = [
       { q: 'What is −16 LUFS?', a: 'A loudness level widely used for podcasts and spoken audio. With Normalize loudness on, the cleaned sound is made louder or quieter to match it, without letting the peaks clip.' },
       { q: 'Can I clean the sound of a video?', a: 'Yes. Drop the video and download it as Video: the picture is copied unchanged and only the sound is replaced with the cleaned version.' },
       { q: 'Is the output mono?', a: 'Yes. Noise removal works on speech, so the result is one channel at 48 kHz, which is what voice recordings and podcasts usually use.' },
+      videoDetailsFaq,
     ],
   },
   {
@@ -1581,7 +1592,7 @@ export const tools = [
     keywords: ['voice recorder', 'audio recorder', 'record microphone', 'online voice recorder', 'voice memo', 'record audio', 'dictaphone'],
     howTo: ['Click Start recording and allow microphone access.', 'Pause and resume as needed; the meter shows your level.', 'Stop, listen back, and download the take as the recorded format or WAV.'],
     faq: [
-      { q: 'Is my recording uploaded anywhere?', a: 'No. Audio goes from your microphone straight into this page and stays on your device. It is kept only while this tab is open, so download the takes you want to keep.' },
+      { q: 'Is my recording uploaded anywhere?', a: 'No. Audio goes from your microphone straight into this page and stays on your device. This page keeps it only while the tab is open, so download the takes you want to keep. Transcribe and Remove noise open a copy of the take in that tool, in a new tab.' },
       { q: 'Which format do I get?', a: 'Whatever your browser records natively, usually WebM with the Opus codec (MP4/AAC on Safari). You can also download any take as WAV, which plays everywhere.' },
       { q: 'The browser didn’t ask for the microphone.', a: 'You may have blocked it before. Open the site settings (the icon next to the address) and allow the microphone, then try again.' },
     ],
@@ -1614,6 +1625,7 @@ export const tools = [
       { q: 'Is my video uploaded?', a: 'No. It is compressed on your device by your browser’s own video encoder, and nothing is sent anywhere. Once the page has loaded it works offline.' },
       { q: 'How small can it go?', a: 'The tool tells you the smallest sensible size for your video’s length. Lowering the resolution (for example to 720p) keeps small files looking good.' },
       { q: 'Which formats can it read?', a: 'MP4, MOV (including phone videos), WebM and MKV, with H.264, H.265, VP8, VP9 or AV1 video, as far as your browser can decode them. AVI isn’t supported yet.' },
+      videoDetailsFaq,
     ],
   },
   {
@@ -1629,6 +1641,7 @@ export const tools = [
       { q: 'Is it frame-accurate?', a: 'Yes, in Exact mode the cut lands on the frames you chose, and the kept video is re-encoded at high quality. Fast mode copies the video as is, so the start moves back to the nearest key frame.' },
       { q: 'Is my video uploaded?', a: 'No. Everything happens on your device, and it works offline once the page has loaded.' },
       { q: 'Can I cut out the middle?', a: 'Yes: keep two parts, the one before and the one after, and they are joined into one video.' },
+      videoDetailsFaq,
     ],
   },
   {
@@ -1644,6 +1657,7 @@ export const tools = [
       { q: 'Is my video uploaded?', a: 'No. Converting happens in your browser, on your device.' },
       { q: 'Does converting lower the quality?', a: 'Not when the streams can be copied as they are, which is common for MOV ↔ MP4 and WebM ↔ MKV. When they must be re-encoded, it uses a high quality setting.' },
       { q: 'Can it convert AVI?', a: 'Not yet: browsers can’t read AVI files. MP4, MOV, WebM and MKV are supported.' },
+      videoDetailsFaq,
     ],
   },
   {
@@ -1658,6 +1672,7 @@ export const tools = [
     faq: [
       { q: 'Is my video uploaded?', a: 'No. The sound is extracted on your device and the file never leaves it.' },
       { q: 'Which format should I pick?', a: 'MP3 plays everywhere. M4A is smaller for the same quality and is what phones use; if the video’s sound is already AAC, M4A copies it with no loss. WAV is uncompressed, for editing.' },
+      videoDetailsFaq,
     ],
   },
   {

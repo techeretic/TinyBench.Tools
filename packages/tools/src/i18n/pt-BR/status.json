@@ -2,6 +2,8 @@
   "ai-model": {
     "note": "draft:d2b4ec0c",
     "noteFallback": "draft:1d1c6434",
+    "noteOnly": "draft:8c14d4ec",
+    "noteFallbackOnly": "draft:eafaa37c",
     "source": "draft:a4d40a01",
     "ourCopy": "draft:099c81e6",
     "checking": "draft:ec37a223",
