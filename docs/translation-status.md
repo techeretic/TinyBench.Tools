@@ -8,99 +8,99 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| category | translated |
+| category | translated and checked by AI |
 | drop | translated and checked by AI |
-| home | translated |
-| manifest | translated |
+| home | translated and checked by AI |
+| manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
-| privacy | translated |
-| scripts | translated |
-| settings | translated |
-| shell | translated |
-| tool | translated |
-| ai-model | translated |
-| cities | translated |
+| privacy | translated and checked by AI |
+| scripts | translated and checked by AI |
+| settings | translated and checked by AI |
+| shell | translated and checked by AI |
+| tool | translated and checked by AI |
+| ai-model | translated and checked by AI |
+| cities | translated and checked by AI |
 | crop | translated and checked by AI |
-| data-view | translated |
+| data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| llm | translated |
+| llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated |
-| ui | translated |
+| pdf | translated and checked by AI |
+| ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | translated |
-| merge-pdf | translated |
+| categories, shared questions and offline notes | translated and checked by AI |
+| merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated and checked by AI |
-| compress-pdf | translated |
+| compress-pdf | translated and checked by AI |
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
-| json-formatter | translated |
+| json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
-| contrast-checker | translated |
+| contrast-checker | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
-| qr-code-generator | translated |
-| password-generator | translated |
-| find-personal-info | translated |
-| certificate-decoder | translated |
-| ssh-key-generator | translated |
+| qr-code-generator | translated and checked by AI |
+| password-generator | translated and checked by AI |
+| find-personal-info | translated and checked by AI |
+| certificate-decoder | translated and checked by AI |
+| ssh-key-generator | translated and checked by AI |
 | hash-generator | translated and checked by AI |
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
 | sign-pdf | translated and checked by AI |
-| redact-pdf | translated |
+| redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| transcribe-audio | translated |
-| translate | translated |
-| object-eraser | translated |
+| transcribe-audio | translated and checked by AI |
+| translate | translated and checked by AI |
+| object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
-| alt-text | translated |
-| text-to-speech | translated |
-| summarize-rewrite | translated |
-| ask-documents | translated |
+| alt-text | translated and checked by AI |
+| text-to-speech | translated and checked by AI |
+| summarize-rewrite | translated and checked by AI |
+| ask-documents | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
 | background-remover | translated and checked by AI |
-| blur-faces | translated |
+| blur-faces | translated and checked by AI |
 | image-to-text | translated and checked by AI |
 | image-upscaler | translated and checked by AI |
-| photo-noise-remover | translated |
+| photo-noise-remover | translated and checked by AI |
 | fit-upload | translated and checked by AI |
-| image-resizer | translated |
-| photo-editor | translated |
+| image-resizer | translated and checked by AI |
+| photo-editor | translated and checked by AI |
 | collage-maker | translated and checked by AI |
-| id-photo | translated |
+| id-photo | translated and checked by AI |
 | add-text-watermark | translated and checked by AI |
 | image-compare | translated and checked by AI |
 | image-splitter | translated and checked by AI |
 | heic-raw-converter | translated and checked by AI |
-| screenshot-beautifier | translated |
+| screenshot-beautifier | translated and checked by AI |
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
 | unit-converter | translated and checked by AI |
 | encrypt-decrypt | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
-| pdf-to-text | translated |
+| pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
-| svg-optimizer | translated |
+| svg-optimizer | translated and checked by AI |
 | gradient-generator | translated and checked by AI |
 | palette-generator | translated and checked by AI |
 | box-shadow-generator | translated and checked by AI |
@@ -108,7 +108,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | date-calculator | translated and checked by AI |
 | time-zone-converter | translated and checked by AI |
 | invoice-generator | translated and checked by AI |
-| barcode-generator | translated |
+| barcode-generator | translated and checked by AI |
 | totp-generator | translated and checked by AI |
 | audio-trimmer | translated and checked by AI |
 | noise-remover | translated and checked by AI |
@@ -126,79 +126,79 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| category | translated |
+| category | translated and checked by AI |
 | drop | translated and checked by AI |
-| home | translated |
-| manifest | translated |
+| home | translated and checked by AI |
+| manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
-| privacy | translated |
-| scripts | translated |
-| settings | translated |
-| shell | translated |
-| tool | translated |
-| ai-model | translated |
-| cities | translated |
+| privacy | translated and checked by AI |
+| scripts | translated and checked by AI |
+| settings | translated and checked by AI |
+| shell | translated and checked by AI |
+| tool | translated and checked by AI |
+| ai-model | translated and checked by AI |
+| cities | translated and checked by AI |
 | crop | translated and checked by AI |
-| data-view | translated |
+| data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| llm | translated |
+| llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated |
-| ui | translated |
+| pdf | translated and checked by AI |
+| ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | translated |
-| merge-pdf | translated |
-| split-pdf | translated |
+| categories, shared questions and offline notes | translated and checked by AI |
+| merge-pdf | translated and checked by AI |
+| split-pdf | translated and checked by AI |
 | organize-pdf | translated and checked by AI |
-| compress-pdf | translated |
+| compress-pdf | translated and checked by AI |
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
-| json-formatter | translated |
+| json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
-| contrast-checker | translated |
-| image-compressor | translated |
+| contrast-checker | translated and checked by AI |
+| image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
-| qr-code-generator | translated |
-| password-generator | translated |
-| find-personal-info | translated |
-| certificate-decoder | translated |
+| qr-code-generator | translated and checked by AI |
+| password-generator | translated and checked by AI |
+| find-personal-info | translated and checked by AI |
+| certificate-decoder | translated and checked by AI |
 | ssh-key-generator | translated and checked by AI |
 | hash-generator | translated and checked by AI |
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
 | sign-pdf | translated and checked by AI |
-| redact-pdf | translated |
+| redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| transcribe-audio | translated |
-| translate | translated |
+| transcribe-audio | translated and checked by AI |
+| translate | translated and checked by AI |
 | object-eraser | translated and checked by AI |
-| portrait-blur | translated |
-| alt-text | translated |
-| text-to-speech | translated |
-| summarize-rewrite | translated |
-| ask-documents | translated |
+| portrait-blur | translated and checked by AI |
+| alt-text | translated and checked by AI |
+| text-to-speech | translated and checked by AI |
+| summarize-rewrite | translated and checked by AI |
+| ask-documents | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
-| background-remover | translated |
-| blur-faces | translated |
+| background-remover | translated and checked by AI |
+| blur-faces | translated and checked by AI |
 | image-to-text | translated and checked by AI |
 | image-upscaler | translated and checked by AI |
-| photo-noise-remover | translated |
+| photo-noise-remover | translated and checked by AI |
 | fit-upload | translated and checked by AI |
-| image-resizer | translated |
+| image-resizer | translated and checked by AI |
 | photo-editor | translated and checked by AI |
 | collage-maker | translated and checked by AI |
 | id-photo | translated and checked by AI |
@@ -206,27 +206,27 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-compare | translated and checked by AI |
 | image-splitter | translated and checked by AI |
 | heic-raw-converter | translated and checked by AI |
-| screenshot-beautifier | translated |
+| screenshot-beautifier | translated and checked by AI |
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
 | unit-converter | translated and checked by AI |
 | encrypt-decrypt | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
-| pdf-to-text | translated |
+| pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
-| svg-optimizer | translated |
+| svg-optimizer | translated and checked by AI |
 | gradient-generator | translated and checked by AI |
 | palette-generator | translated and checked by AI |
 | box-shadow-generator | translated and checked by AI |
 | focus-timer | translated and checked by AI |
 | date-calculator | translated and checked by AI |
 | time-zone-converter | translated and checked by AI |
-| invoice-generator | translated |
-| barcode-generator | translated |
+| invoice-generator | translated and checked by AI |
+| barcode-generator | translated and checked by AI |
 | totp-generator | translated and checked by AI |
 | audio-trimmer | translated and checked by AI |
 | noise-remover | translated and checked by AI |
@@ -244,77 +244,77 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| category | translated |
+| category | translated and checked by AI |
 | drop | translated and checked by AI |
-| home | translated |
-| manifest | translated |
+| home | translated and checked by AI |
+| manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
-| privacy | translated |
+| privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
-| settings | translated |
-| shell | translated |
-| tool | translated |
-| ai-model | translated |
-| cities | translated |
+| settings | translated and checked by AI |
+| shell | translated and checked by AI |
+| tool | translated and checked by AI |
+| ai-model | translated and checked by AI |
+| cities | translated and checked by AI |
 | crop | translated and checked by AI |
-| data-view | translated |
+| data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| llm | translated |
+| llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated |
-| ui | translated |
+| pdf | translated and checked by AI |
+| ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | translated |
-| merge-pdf | translated |
+| categories, shared questions and offline notes | translated and checked by AI |
+| merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
-| organize-pdf | translated |
-| compress-pdf | translated |
+| organize-pdf | translated and checked by AI |
+| compress-pdf | translated and checked by AI |
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
 | word-counter | translated and checked by AI |
-| case-converter | translated |
+| case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
-| contrast-checker | translated |
+| contrast-checker | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated and checked by AI |
 | password-generator | translated and checked by AI |
-| find-personal-info | translated |
-| certificate-decoder | translated |
-| ssh-key-generator | translated |
-| hash-generator | translated |
+| find-personal-info | translated and checked by AI |
+| certificate-decoder | translated and checked by AI |
+| ssh-key-generator | translated and checked by AI |
+| hash-generator | translated and checked by AI |
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
 | sign-pdf | translated and checked by AI |
-| redact-pdf | translated |
+| redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| transcribe-audio | translated |
-| translate | translated |
+| transcribe-audio | translated and checked by AI |
+| translate | translated and checked by AI |
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
-| alt-text | translated |
-| text-to-speech | translated |
-| summarize-rewrite | translated |
-| ask-documents | translated |
+| alt-text | translated and checked by AI |
+| text-to-speech | translated and checked by AI |
+| summarize-rewrite | translated and checked by AI |
+| ask-documents | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
-| markdown-editor | translated |
+| markdown-editor | translated and checked by AI |
 | background-remover | translated and checked by AI |
 | blur-faces | translated and checked by AI |
 | image-to-text | translated and checked by AI |
 | image-upscaler | translated and checked by AI |
-| photo-noise-remover | translated |
+| photo-noise-remover | translated and checked by AI |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
 | photo-editor | translated and checked by AI |
@@ -330,21 +330,21 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | remove-image-metadata | translated and checked by AI |
 | unit-converter | translated and checked by AI |
 | encrypt-decrypt | translated and checked by AI |
-| searchable-pdf | translated |
-| pdf-to-text | translated |
+| searchable-pdf | translated and checked by AI |
+| pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
-| svg-optimizer | translated |
+| svg-optimizer | translated and checked by AI |
 | gradient-generator | translated and checked by AI |
 | palette-generator | translated and checked by AI |
-| box-shadow-generator | translated |
-| focus-timer | translated |
+| box-shadow-generator | translated and checked by AI |
+| focus-timer | translated and checked by AI |
 | date-calculator | translated and checked by AI |
 | time-zone-converter | translated and checked by AI |
 | invoice-generator | translated and checked by AI |
-| barcode-generator | translated |
+| barcode-generator | translated and checked by AI |
 | totp-generator | translated and checked by AI |
 | audio-trimmer | translated and checked by AI |
 | noise-remover | translated and checked by AI |
@@ -362,38 +362,38 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| category | translated |
+| category | translated and checked by AI |
 | drop | translated and checked by AI |
-| home | translated |
-| manifest | translated |
+| home | translated and checked by AI |
+| manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
-| privacy | translated |
-| scripts | translated |
-| settings | translated |
-| shell | translated |
-| tool | translated |
-| ai-model | translated |
-| cities | translated |
+| privacy | translated and checked by AI |
+| scripts | translated and checked by AI |
+| settings | translated and checked by AI |
+| shell | translated and checked by AI |
+| tool | translated and checked by AI |
+| ai-model | translated and checked by AI |
+| cities | translated and checked by AI |
 | crop | translated and checked by AI |
-| data-view | translated |
+| data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| image | translated |
+| image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| llm | translated |
+| llm | translated and checked by AI |
 | media | translated and checked by AI |
-| metadata | translated |
+| metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated |
-| ui | translated |
+| pdf | translated and checked by AI |
+| ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | translated |
-| merge-pdf | translated |
+| categories, shared questions and offline notes | translated and checked by AI |
+| merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
-| organize-pdf | translated |
-| compress-pdf | translated |
+| organize-pdf | translated and checked by AI |
+| compress-pdf | translated and checked by AI |
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
@@ -404,66 +404,66 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | contrast-checker | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
-| qr-code-generator | translated |
-| password-generator | translated |
-| find-personal-info | translated |
-| certificate-decoder | translated |
+| qr-code-generator | translated and checked by AI |
+| password-generator | translated and checked by AI |
+| find-personal-info | translated and checked by AI |
+| certificate-decoder | translated and checked by AI |
 | ssh-key-generator | translated and checked by AI |
 | hash-generator | translated and checked by AI |
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
-| sign-pdf | translated |
-| redact-pdf | translated |
+| sign-pdf | translated and checked by AI |
+| redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| transcribe-audio | translated |
-| translate | translated |
-| object-eraser | translated |
+| transcribe-audio | translated and checked by AI |
+| translate | translated and checked by AI |
+| object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
-| alt-text | translated |
-| text-to-speech | translated |
-| summarize-rewrite | translated |
-| ask-documents | translated |
+| alt-text | translated and checked by AI |
+| text-to-speech | translated and checked by AI |
+| summarize-rewrite | translated and checked by AI |
+| ask-documents | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
-| markdown-editor | translated |
+| markdown-editor | translated and checked by AI |
 | background-remover | translated and checked by AI |
 | blur-faces | translated and checked by AI |
-| image-to-text | translated |
+| image-to-text | translated and checked by AI |
 | image-upscaler | translated and checked by AI |
-| photo-noise-remover | translated |
+| photo-noise-remover | translated and checked by AI |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
-| photo-editor | translated |
+| photo-editor | translated and checked by AI |
 | collage-maker | translated and checked by AI |
-| id-photo | translated |
+| id-photo | translated and checked by AI |
 | add-text-watermark | translated and checked by AI |
 | image-compare | translated and checked by AI |
 | image-splitter | translated and checked by AI |
-| heic-raw-converter | translated |
-| screenshot-beautifier | translated |
+| heic-raw-converter | translated and checked by AI |
+| screenshot-beautifier | translated and checked by AI |
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
 | unit-converter | translated and checked by AI |
 | encrypt-decrypt | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
-| pdf-to-text | translated |
+| pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
-| svg-optimizer | translated |
+| svg-optimizer | translated and checked by AI |
 | gradient-generator | translated and checked by AI |
 | palette-generator | translated and checked by AI |
 | box-shadow-generator | translated and checked by AI |
 | focus-timer | translated and checked by AI |
-| date-calculator | translated |
+| date-calculator | translated and checked by AI |
 | time-zone-converter | translated and checked by AI |
 | invoice-generator | translated and checked by AI |
-| barcode-generator | translated |
-| totp-generator | translated |
+| barcode-generator | translated and checked by AI |
+| totp-generator | translated and checked by AI |
 | audio-trimmer | translated and checked by AI |
 | noise-remover | translated and checked by AI |
 | voice-recorder | translated and checked by AI |
