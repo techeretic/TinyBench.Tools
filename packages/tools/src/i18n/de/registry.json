@@ -990,6 +990,30 @@
           "a": "Nein. Die Bilddaten werden Byte für Byte kopiert; nur die Metadatenblöcke werden entfernt. Die Ausrichtung des Fotos bleibt erhalten, damit es nicht auf der Seite liegt."
         }
       ]
+    },
+    "favicon-generator": {
+      "name": "Favicon-Generator",
+      "summary": "Erstelle Favicons und App-Icons aus einem Bild oder einem Buchstaben.",
+      "description": "Erstelle einen kompletten Satz Favicons (ICO, PNG in mehreren Größen, apple-touch-icon) aus einem Bild oder aus einem Buchstaben oder Emoji auf farbigem Hintergrund, dazu das HTML zum Einfügen.",
+      "keywords": [
+        "favicon",
+        "favicon erstellen",
+        "favicon generator",
+        "png in ico umwandeln",
+        "website icon",
+        "ico",
+        "app icon",
+        "apple touch icon",
+        "pwa"
+      ],
+      "howTo": [
+        "Wähle ein Bild aus oder gib einen Buchstaben oder ein Emoji ein.",
+        "Passe Hintergrund, Form und Innenabstand an.",
+        "Lade das ZIP herunter und füge die HTML-Tags ein."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

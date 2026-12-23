@@ -1038,6 +1038,30 @@
           "a": "Non. Les données de l’image sont copiées octet par octet ; seuls les blocs de métadonnées sont supprimés. L’orientation de la photo est conservée pour qu’elle ne se retrouve pas couchée."
         }
       ]
+    },
+    "favicon-generator": {
+      "name": "Générateur de favicon",
+      "summary": "Créez des favicons et des icônes d’application à partir d’une image ou d’une lettre.",
+      "description": "Créez un jeu complet de favicons (ICO, plusieurs tailles de PNG, apple-touch-icon) à partir d’une image, ou d’une lettre ou d’un emoji sur un fond de couleur, avec le code HTML à coller.",
+      "keywords": [
+        "favicon",
+        "créer favicon",
+        "générateur de favicon",
+        "convertir png en ico",
+        "icône de site web",
+        "ico",
+        "icône application",
+        "apple touch icon",
+        "pwa"
+      ],
+      "howTo": [
+        "Choisissez une image, ou tapez une lettre ou un emoji.",
+        "Réglez l’arrière-plan, la forme et la marge intérieure.",
+        "Téléchargez le ZIP et collez les balises HTML."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

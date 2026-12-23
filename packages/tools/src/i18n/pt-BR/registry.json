@@ -950,6 +950,30 @@
           "a": "Não. Os dados da imagem são copiados byte a byte; só os blocos de metadados são removidos. A orientação da foto é mantida para que ela não fique de lado."
         }
       ]
+    },
+    "favicon-generator": {
+      "name": "Gerador de favicon",
+      "summary": "Crie favicons e ícones de app a partir de uma imagem ou de uma letra.",
+      "description": "Crie um conjunto completo de favicons (ICO, vários tamanhos de PNG, apple-touch-icon) a partir de uma imagem, ou de uma letra ou emoji sobre um fundo colorido, com o HTML pronto para colar.",
+      "keywords": [
+        "favicon",
+        "criar favicon",
+        "gerador de favicon",
+        "converter png para ico",
+        "ícone para site",
+        "ico",
+        "ícone de app",
+        "apple touch icon",
+        "pwa"
+      ],
+      "howTo": [
+        "Escolha uma imagem, ou digite uma letra ou um emoji.",
+        "Ajuste o fundo, a forma e a margem interna.",
+        "Baixe o ZIP e cole as tags HTML."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
