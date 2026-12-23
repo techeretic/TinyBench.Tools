@@ -144,6 +144,18 @@ test('a batch to AVIF: every photo is converted, and each keeps its own picture'
   expect(sizes).toEqual([[300, 400], [64, 48], [300, 400]]);
 });
 
+test('AVIF: an encoder that fails to start is reported, and the next encode starts a new one', async ({ page }) => {
+  await openTool(page, 'heic-raw-converter');
+  await page.route('**/avif.worker*', (r) => r.abort());
+  await drop(page, [{ name: 'a.heic', mimeType: 'image/heic', buffer: await readFile(HEIC) }]);
+  await page.getByRole('radio', { name: 'AVIF', exact: true }).click();
+  await page.getByRole('button', { name: 'Convert and download' }).click();
+  await expect(page.getByText('The AVIF encoder could not start.')).toBeVisible();
+  await page.unroute('**/avif.worker*');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Convert and download' }).click()]);
+  expect(dl.suggestedFilename()).toBe('a.avif');
+});
+
 test('Image Converter hands HEIC files it can’t read to this tool', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'Chromium can’t decode HEIC itself');
   await openTool(page, 'image-converter');

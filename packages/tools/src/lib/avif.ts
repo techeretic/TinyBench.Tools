@@ -38,7 +38,8 @@ export async function encodeAvif(canvas: HTMLCanvasElement, quality: number): Pr
   const encode = () => new Promise<Blob>((resolve, reject) => {
     const w = (worker ??= new Worker(new URL('./avif.worker.ts', import.meta.url), { type: 'module' }));
     w.onmessage = (e) => (e.data.error ? reject(new Error(errorText(e.data.error))) : resolve(new Blob([e.data.bytes], { type: 'image/avif' })));
-    w.onerror = (e) => reject(new Error(e.message || errorText({ code: 'avifNotStarted' })));
+    // A worker that failed to start never answers: drop it, so the next encode starts a new one instead of waiting for it.
+    w.onerror = (e) => { w.terminate(); if (worker === w) worker = null; reject(new Error(e.message || errorText({ code: 'avifNotStarted' }))); };
     const base = new URL(assetUrl('vendor/avif/'), location.href).href;
     w.postMessage({ base, data: data.data.buffer, width: data.width, height: data.height, quality: Math.round(quality * 100) }, [data.data.buffer]);
   });
