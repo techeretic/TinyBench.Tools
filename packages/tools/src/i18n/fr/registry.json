@@ -2379,6 +2379,38 @@
         },
         "privacy"
       ]
+    },
+    "totp-generator": {
+      "name": "Codes TOTP et 2FA",
+      "summary": "Générez et testez des codes d’authentification à deux facteurs.",
+      "description": "Créez un secret TOTP et un QR code pour une application d’authentification, ou saisissez un secret existant pour voir ses codes actuels à 6 chiffres. Utile pour tester la 2FA.",
+      "keywords": [
+        "totp",
+        "2fa",
+        "otp",
+        "générateur totp",
+        "code 2fa",
+        "double authentification",
+        "authentification à deux facteurs",
+        "validation en deux étapes",
+        "application d’authentification",
+        "authenticator",
+        "mfa",
+        "a2f",
+        "secret"
+      ],
+      "howTo": [
+        "Générez un nouveau secret, ou collez-en un.",
+        "Scannez le QR code avec une application d’authentification.",
+        "Comparez les codes."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Puis-je coller ici mes vrais secrets 2FA ?",
+          "a": "C’est sûr en ce sens que rien ne quitte votre navigateur, mais traitez les secrets 2FA comme des mots de passe : ne les collez que sur un appareil auquel vous faites confiance."
+        }
+      ]
     }
   }
 }

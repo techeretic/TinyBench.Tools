@@ -2100,7 +2100,13 @@
     "tools.ssh-key-generator.description": "draft:a8b8ea6b",
     "tools.ssh-key-generator.keywords": "draft:1f609171",
     "tools.ssh-key-generator.howTo": "draft:bd06a605",
-    "tools.ssh-key-generator.faq": "draft:f147a979"
+    "tools.ssh-key-generator.faq": "draft:f147a979",
+    "tools.totp-generator.name": "draft:059dd29d",
+    "tools.totp-generator.summary": "draft:8724ddc5",
+    "tools.totp-generator.description": "draft:80474673",
+    "tools.totp-generator.keywords": "draft:c164a970",
+    "tools.totp-generator.howTo": "draft:999cb300",
+    "tools.totp-generator.faq": "draft:1050c33e"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
@@ -2408,6 +2414,25 @@
     "planner": "checked:553f9a39",
     "legend": "checked:ab07dfd2",
     "note": "checked:84f0cea6"
+  },
+  "totp-generator": {
+    "secret": "draft:eddded9c",
+    "newSecret": "draft:a2c2104a",
+    "badSecret": "draft:f600da16",
+    "current": "draft:d1a4fd16",
+    "timer": "draft:0734d6bd",
+    "around": "draft:d93e2726",
+    "copyCode": "draft:d11cfdd9",
+    "check": "draft:eed37b7f",
+    "match": "draft:86e63757",
+    "adjacent": "draft:f73a27b4",
+    "noMatch": "draft:f2a2e532",
+    "qr": "draft:3b0fd92c",
+    "issuer": "draft:da0639f4",
+    "account": "draft:8a10a023",
+    "sixDigits": "draft:1beea853",
+    "seconds": "draft:c15cfcdf",
+    "defaults": "draft:257b9cc6"
   },
   "ui": {
     "copy": "checked:4f60d1e1",

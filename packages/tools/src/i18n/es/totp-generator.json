@@ -1,0 +1,19 @@
+{
+  "secret": "Secreto (Base32)",
+  "newSecret": "↻ Nuevo secreto",
+  "badSecret": "Un secreto solo lleva las letras A–Z y las cifras 2–7 (Base32).",
+  "current": "Código actual",
+  "timer": "Segundos hasta el próximo código",
+  "around": "Quedan {left} s · anterior <mono>{previous}</mono> · siguiente <mono>{next}</mono>",
+  "copyCode": "Copiar código",
+  "check": "Comprueba un código de tu aplicación",
+  "match": "✓ Coincide con el código actual.",
+  "adjacent": "Coincide con el código anterior o el siguiente: el reloj de tu dispositivo está un poco desajustado, algo que la mayoría de los servidores permite.",
+  "noMatch": "No coincide. Revisa el secreto, las cifras, el periodo y el algoritmo.",
+  "qr": "Código QR para añadir este secreto a una aplicación de autenticación",
+  "issuer": "Emisor",
+  "account": "Cuenta",
+  "sixDigits": "6 cifras",
+  "seconds": "{n} s",
+  "defaults": "La mayoría de las aplicaciones (Google Authenticator, 1Password, Authy) esperan los valores predeterminados: 6 cifras, 30 segundos, SHA-1."
+}
