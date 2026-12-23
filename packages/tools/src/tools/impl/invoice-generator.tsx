@@ -14,7 +14,7 @@ type Sender = Pick<Invoice, 'from' | 'logo' | 'currency' | 'taxRate' | 'taxLabel
 
 const read = <T,>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } };
 const guessCurrency = () => {
-  const region = (navigator.language.split('-')[1] ?? '').toUpperCase();
+  const region = new Intl.Locale(navigator.language).maximize().region ?? ''; // "de" alone means Germany
   const map: Record<string, string> = { US: 'USD', GB: 'GBP', IN: 'INR', JP: 'JPY', CN: 'CNY', CA: 'CAD', AU: 'AUD', NZ: 'NZD', CH: 'CHF', SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', SG: 'SGD', HK: 'HKD', AE: 'AED', ZA: 'ZAR', BR: 'BRL', MX: 'MXN', KR: 'KRW' };
   return map[region] ?? (['DE', 'FR', 'ES', 'IT', 'NL', 'BE', 'AT', 'IE', 'PT', 'FI', 'GR'].includes(region) ? 'EUR' : 'USD');
 };
@@ -40,6 +40,9 @@ function freshInvoice(): Invoice {
     logo: s?.logo ?? '',
   };
 }
+
+/** For a file name. Accented letters stay: Müller, not M-ller. */
+const safe = (s: string) => s.normalize('NFC').replace(/[^\p{L}\p{N}\p{M}_.-]+/gu, '-');
 
 /** Any image → PNG data URL, at most 600 px wide. */
 async function logoDataUrl(file: File): Promise<string> {
@@ -94,7 +97,7 @@ export default function InvoiceGenerator() {
     setBusy(true); setError('');
     try {
       const bytes = await buildInvoicePdf(inv);
-      const file = `invoice-${inv.number.replace(/[^\w.-]+/g, '-')}${inv.to.name ? '-' + inv.to.name.replace(/[^\w.-]+/g, '-').slice(0, 40) : ''}.pdf`;
+      const file = `invoice-${safe(inv.number)}${inv.to.name ? '-' + safe(inv.to.name).slice(0, 40) : ''}.pdf`;
       downloadBlob(pdfBlob(bytes), file);
       const sender: Sender = { from: inv.from, logo: inv.logo, currency: inv.currency, taxRate: inv.taxRate, taxLabel: inv.taxLabel, notes: inv.notes, accent: inv.accent, pageSize: inv.pageSize };
       localStorage.setItem(SENDER, JSON.stringify(sender));

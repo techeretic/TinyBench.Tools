@@ -64,7 +64,7 @@ export default function TimeZoneConverter() {
                 <tr key={z} style={z === from ? { background: 'var(--cat-soft)' } : undefined}>
                   <td><b>{city(z)}</b><div className="muted small">{z} · {fmtOffset(offsetMin(t, z))}</div></td>
                   <td className="mono u-fs-1_25rem-fw-700-ws-nowrap">{fmtT(z)}</td>
-                  <td className="small u-ws-nowrap">{fmtD(z)}{shift ? <span className="muted"> ({shift > 0 ? '+' : ''}{shift} day)</span> : null}</td>
+                  <td className="small u-ws-nowrap">{fmtD(z)}{shift ? <span className="muted"> ({shift > 0 ? '+' : ''}{shift} {Math.abs(shift) === 1 ? 'day' : 'days'})</span> : null}</td>
                   <td className="u-w-70-ta-right">
                     <Button variant="ghost" onClick={() => setFrom(z)} title="Use as source" aria-label={`Use ${city(z)} as the source`}>⇡</Button>
                     <Button variant="ghost" onClick={() => setList(list.filter((x) => x !== z))} aria-label={`Remove ${city(z)}`}>✕</Button>
