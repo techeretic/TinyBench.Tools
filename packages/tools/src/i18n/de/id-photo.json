@@ -45,7 +45,7 @@
   "level": "Der Kopf ist gerade",
   "tilted": "Kopfneigung von {degrees}° ausgeglichen",
   "tooTilted": "Kopfneigung von {degrees}° ausgeglichen: Nimm das Foto mit geradem Kopf neu auf",
-  "facing": "Blick zur Kamera",
+  "facing": "Gesicht zur Kamera gerichtet",
   "turned": "Das Gesicht scheint zur Seite gedreht: Schau gerade in die Kamera",
   "evenLight": "Gleichmäßiges Licht im Gesicht",
   "shadow": "Eine Gesichtshälfte ist dunkler: Vielleicht fällt ein Schatten darauf",
@@ -62,8 +62,8 @@
   "downloadSheet": "Druckbogen herunterladen",
   "savedPhoto": "Foto mit {w} × {h} px und {dpi} DPI gespeichert ({size}): Im Druck ist es genau {mmW} × {mmH} mm groß.",
   "savedSheet": {
-    "one": "Bogen mit {sheet}, {n} Kopie und {dpi} DPI gespeichert ({size}). Drucke ihn mit 100 % (Originalgröße), nicht mit „An Seite anpassen“.",
-    "other": "Bogen mit {sheet}, {n} Kopien und {dpi} DPI gespeichert ({size}). Drucke ihn mit 100 % (Originalgröße), nicht mit „An Seite anpassen“."
+    "one": "Druckbogen {sheet} mit {n} Kopie bei {dpi} DPI gespeichert ({size}). Drucke ihn mit 100 % (Originalgröße), nicht mit „An Seite anpassen“.",
+    "other": "Druckbogen {sheet} mit {n} Kopien bei {dpi} DPI gespeichert ({size}). Drucke ihn mit 100 % (Originalgröße), nicht mit „An Seite anpassen“."
   },
   "photoFile": "{id}-foto.jpg",
   "sheetFile": "{id}-bogen-{sheet}.jpg",

@@ -19,11 +19,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
-| crop | translated |
-| errors | translated |
-| image | translated |
+| crop | translated and checked by AI |
+| errors | translated and checked by AI |
+| image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| metadata | translated |
+| metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
@@ -38,7 +38,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-formatter | translated |
 | base64 | translated and checked by AI |
 | image-compressor | translated and checked by AI |
-| image-converter | translated |
+| image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
 | rotate-pdf | translated and checked by AI |
@@ -48,17 +48,17 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| fit-upload | translated |
+| fit-upload | translated and checked by AI |
 | image-resizer | translated |
 | id-photo | translated |
-| heic-raw-converter | translated |
-| image-cropper | translated |
-| image-color-picker | translated |
-| remove-image-metadata | translated |
+| heic-raw-converter | translated and checked by AI |
+| image-cropper | translated and checked by AI |
+| image-color-picker | translated and checked by AI |
+| remove-image-metadata | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
-| favicon-generator | translated |
+| favicon-generator | translated and checked by AI |
 
 ## Português (Brasil) (`pt-BR`)
 
@@ -77,11 +77,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
-| crop | translated |
-| errors | translated |
-| image | translated |
+| crop | translated and checked by AI |
+| errors | translated and checked by AI |
+| image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| metadata | translated |
+| metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
@@ -96,7 +96,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-formatter | translated |
 | base64 | translated and checked by AI |
 | image-compressor | translated |
-| image-converter | translated |
+| image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
 | rotate-pdf | translated and checked by AI |
@@ -106,17 +106,17 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| fit-upload | translated |
+| fit-upload | translated and checked by AI |
 | image-resizer | translated |
-| id-photo | translated |
-| heic-raw-converter | translated |
-| image-cropper | translated |
-| image-color-picker | translated |
-| remove-image-metadata | translated |
+| id-photo | translated and checked by AI |
+| heic-raw-converter | translated and checked by AI |
+| image-cropper | translated and checked by AI |
+| image-color-picker | translated and checked by AI |
+| remove-image-metadata | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
-| favicon-generator | translated |
+| favicon-generator | translated and checked by AI |
 
 ## Français (`fr`)
 
@@ -135,15 +135,15 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
-| crop | translated |
-| errors | translated |
-| image | translated |
+| crop | translated and checked by AI |
+| errors | translated and checked by AI |
+| image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| metadata | translated |
+| metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
-| ui | translated |
+| ui | translated and checked by AI |
 | categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
@@ -154,7 +154,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
 | image-compressor | translated and checked by AI |
-| image-converter | translated |
+| image-converter | translated and checked by AI |
 | qr-code-generator | translated and checked by AI |
 | password-generator | translated and checked by AI |
 | rotate-pdf | translated and checked by AI |
@@ -164,17 +164,17 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| fit-upload | translated |
+| fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
-| id-photo | translated |
-| heic-raw-converter | translated |
-| image-cropper | translated |
-| image-color-picker | translated |
-| remove-image-metadata | translated |
+| id-photo | translated and checked by AI |
+| heic-raw-converter | translated and checked by AI |
+| image-cropper | translated and checked by AI |
+| image-color-picker | translated and checked by AI |
+| remove-image-metadata | translated and checked by AI |
 | searchable-pdf | translated |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
-| favicon-generator | translated |
+| favicon-generator | translated and checked by AI |
 
 ## Deutsch (`de`)
 
@@ -193,9 +193,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
-| crop | translated |
-| errors | translated |
-| image | translated |
+| crop | translated and checked by AI |
+| errors | translated and checked by AI |
+| image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | metadata | translated |
 | model-names | translated and checked by AI |
@@ -212,7 +212,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
 | image-compressor | translated and checked by AI |
-| image-converter | translated |
+| image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
 | rotate-pdf | translated and checked by AI |
@@ -222,14 +222,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| fit-upload | translated |
+| fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
 | id-photo | translated |
 | heic-raw-converter | translated |
-| image-cropper | translated |
-| image-color-picker | translated |
-| remove-image-metadata | translated |
+| image-cropper | translated and checked by AI |
+| image-color-picker | translated and checked by AI |
+| remove-image-metadata | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
-| favicon-generator | translated |
+| favicon-generator | translated and checked by AI |

@@ -1091,7 +1091,7 @@
     },
     "heic-raw-converter": {
       "name": "HEIC und RAW umwandeln",
-      "summary": "Wandle HEIC-Fotos vom Handy und RAW-Dateien von Kameras in JPEG, PNG, WebP oder AVIF um, mit EXIF und viele auf einmal.",
+      "summary": "Wandle HEIC-Fotos vom Handy und RAW-Dateien von Kameras in JPEG, PNG, WebP oder AVIF um, mit EXIF-Daten und auch viele auf einmal.",
       "description": "Öffne die Fotos, die andere Tools nicht öffnen können: HEIC und HEIF vom Handy und RAW-Dateien von Kameras (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF und mehr). Wandle sie in JPEG, PNG, WebP oder AVIF um, einzeln oder viele auf einmal in einem ZIP. Kamera, Datum und Belichtungsdaten (EXIF) bleiben erhalten, und mit einem Klick entfernst du den Standort. RAW-Dateien kannst du mit dem Weißabgleich der Kamera, automatisch oder für Tageslicht entwickeln, die Belichtung ändern und einen schnellen Modus mit halber Größe nutzen. Die Open-Source-Decoder werden heruntergeladen, wenn du sie zum ersten Mal brauchst, und funktionieren danach offline. Deine Fotos werden nie hochgeladen.",
       "keywords": [
         "heic in jpg",

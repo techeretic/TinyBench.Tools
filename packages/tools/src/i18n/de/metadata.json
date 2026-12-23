@@ -1,7 +1,7 @@
 {
   "unsupported": "Nur JPEG, PNG und WebP werden unterstützt.",
   "gps": "GPS-Standort",
-  "altitude": "Höhe über Meer",
+  "altitude": "Höhe über dem Meeresspiegel",
   "make": "Kamerahersteller",
   "model": "Kameramodell",
   "software": "Software",
