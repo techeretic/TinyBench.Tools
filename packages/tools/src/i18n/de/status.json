@@ -1461,7 +1461,13 @@
     "tools.photo-noise-remover.description": "draft:9166a23d",
     "tools.photo-noise-remover.keywords": "checked:5b56999a",
     "tools.photo-noise-remover.howTo": "draft:273b6580",
-    "tools.photo-noise-remover.faq": "checked:0e933c42"
+    "tools.photo-noise-remover.faq": "checked:0e933c42",
+    "tools.word-counter.name": "draft:0d340409",
+    "tools.word-counter.summary": "draft:c40e262d",
+    "tools.word-counter.description": "draft:f4a51b8d",
+    "tools.word-counter.keywords": "draft:00d6d502",
+    "tools.word-counter.howTo": "draft:0c8b30c9",
+    "tools.word-counter.faq": "draft:c44380db"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
@@ -1713,5 +1719,18 @@
     "serif": "checked:6f9c6d65",
     "mono": "checked:f1e74b44",
     "noFontList": "checked:66f2ce0b"
+  },
+  "word-counter": {
+    "words": "draft:1a6dc159",
+    "characters": "draft:6931625b",
+    "noSpaces": "draft:399bceba",
+    "sentences": "draft:ae74e111",
+    "paragraphs": "draft:b80a3c87",
+    "reading": "draft:88a07529",
+    "speaking": "draft:9f7c63a1",
+    "seconds": "draft:fc0b4012",
+    "minutes": "draft:064b1c2a",
+    "placeholder": "draft:c3b75b40",
+    "top": "draft:b7c3941c"
   }
 }

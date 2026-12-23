@@ -1705,6 +1705,30 @@
           "a": "Ja, in JPEG, PNG, WebP und den 16-Bit-Dateien: Kamera, Objektiv, Datum und Belichtungseinstellungen. Den Standort kannst du auf Wunsch entfernen. AVIF-Dateien werden ohne EXIF gespeichert."
         }
       ]
+    },
+    "word-counter": {
+      "name": "Wörter zählen",
+      "summary": "Zähle Wörter, Zeichen, Sätze und die Lesezeit.",
+      "description": "Zählt live Wörter, Zeichen, Sätze und Absätze und schätzt die Lesezeit und die Sprechzeit.",
+      "keywords": [
+        "wörter zählen",
+        "wortzähler",
+        "wörterzähler",
+        "zeichen zählen",
+        "zeichenzähler",
+        "buchstaben zählen",
+        "anzahl wörter",
+        "lesezeit berechnen",
+        "sprechzeit berechnen",
+        "sätze zählen"
+      ],
+      "howTo": [
+        "Schreib deinen Text oder füge ihn ein.",
+        "Die Zahlen ändern sich beim Tippen mit."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

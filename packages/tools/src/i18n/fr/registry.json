@@ -1750,6 +1750,30 @@
           "a": "Oui, en JPEG, PNG, WebP et dans les fichiers 16 bits : appareil, objectif, date et réglages d’exposition, avec la possibilité de retirer la localisation. Les fichiers AVIF sont enregistrés sans EXIF."
         }
       ]
+    },
+    "word-counter": {
+      "name": "Compteur de mots",
+      "summary": "Comptez les mots, les caractères, les phrases et le temps de lecture.",
+      "description": "Comptez en direct les mots, les caractères, les phrases et les paragraphes, avec une estimation du temps de lecture et de parole.",
+      "keywords": [
+        "compteur de mots",
+        "compter les mots",
+        "nombre de mots",
+        "compteur de caractères",
+        "nombre de caractères",
+        "compter les lettres",
+        "temps de lecture",
+        "temps de parole",
+        "compter les signes",
+        "nombre de phrases"
+      ],
+      "howTo": [
+        "Écrivez ou collez votre texte.",
+        "Les chiffres se mettent à jour pendant que vous écrivez."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

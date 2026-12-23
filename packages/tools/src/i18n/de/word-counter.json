@@ -1,0 +1,13 @@
+{
+  "words": "Wörter",
+  "characters": "Zeichen",
+  "noSpaces": "Ohne Leerzeichen",
+  "sentences": "Sätze",
+  "paragraphs": "Absätze",
+  "reading": "Lesezeit",
+  "speaking": "Sprechzeit",
+  "seconds": "{n} Sek.",
+  "minutes": "{n} Min.",
+  "placeholder": "Schreib los oder füge deinen Text ein …",
+  "top": "Häufigste Wörter (ab 4 Buchstaben)"
+}

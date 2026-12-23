@@ -1,0 +1,13 @@
+{
+  "words": "Mots",
+  "characters": "Caractères",
+  "noSpaces": "Sans espaces",
+  "sentences": "Phrases",
+  "paragraphs": "Paragraphes",
+  "reading": "Temps de lecture",
+  "speaking": "Temps de parole",
+  "seconds": "{n} s",
+  "minutes": "{n} min",
+  "placeholder": "Commencez à écrire ou collez votre texte…",
+  "top": "Mots les plus utilisés (4 lettres ou plus)"
+}

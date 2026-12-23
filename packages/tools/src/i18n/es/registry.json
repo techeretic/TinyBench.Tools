@@ -1665,6 +1665,28 @@
           "a": "Sí, en JPEG, PNG, WebP y los archivos de 16 bits: cámara, objetivo, fecha y ajustes de exposición, con la opción de quitar la ubicación. Los archivos AVIF se guardan sin EXIF."
         }
       ]
+    },
+    "word-counter": {
+      "name": "Contador de palabras",
+      "summary": "Cuenta palabras, caracteres, oraciones y tiempo de lectura.",
+      "description": "Cuenta al instante palabras, caracteres, oraciones y párrafos, y calcula el tiempo aproximado de lectura y de habla.",
+      "keywords": [
+        "contador de palabras",
+        "contar palabras",
+        "contador de caracteres",
+        "contar caracteres",
+        "contar letras",
+        "cuántas palabras tiene un texto",
+        "tiempo de lectura",
+        "contar oraciones"
+      ],
+      "howTo": [
+        "Escribe o pega tu texto.",
+        "Los recuentos se actualizan mientras escribes."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
