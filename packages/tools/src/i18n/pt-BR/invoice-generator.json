@@ -50,7 +50,7 @@
   "printedIssued": "Emissão",
   "printedDue": "Vencimento",
   "printedFrom": "De",
-  "billTo": "Cobrar de",
+  "billTo": "Cliente",
   "printedTaxId": "ID fiscal: {id}",
   "description": "Descrição",
   "quantity": "Qtd.",

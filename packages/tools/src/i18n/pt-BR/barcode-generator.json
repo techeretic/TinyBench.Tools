@@ -10,7 +10,7 @@
   "MSI": "Somente dígitos. Prateleiras de depósito.",
   "invalid": "“{value}” não é válido para {format}. {hint}",
   "invalidValue": "Valor inválido para {format}.",
-  "accents": "O Code 128 não aceita letras com acento, outros alfabetos nem emojis. Use letras sem acento, dígitos e símbolos comuns.",
+  "accents": "O Code 128 não aceita letras com acento nem o ç, outros alfabetos nem emojis. Use letras sem acento, dígitos e símbolos comuns.",
   "picture": "Código de barras {format} de {value}",
   "barWidth": "Largura da barra",
   "height": "Altura",

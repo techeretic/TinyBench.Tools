@@ -10,7 +10,7 @@
   "MSI": "Nur Ziffern. Lagerregale.",
   "invalid": "„{value}“ ist für {format} nicht gültig. {hint}",
   "invalidValue": "Ungültiger Wert für {format}.",
-  "accents": "Code 128 kann keine Umlaute, Buchstaben mit Akzent, anderen Schriften oder Emojis enthalten. Verwende einfache Buchstaben, Ziffern und gängige Symbole.",
+  "accents": "Code 128 kann keine Umlaute, kein ß, keine Buchstaben mit Akzent, keine anderen Schriften und keine Emojis enthalten. Verwende Buchstaben ohne Umlaute und Akzente, Ziffern und gängige Symbole.",
   "picture": "{format}-Barcode für {value}",
   "barWidth": "Balkenbreite",
   "height": "Höhe",

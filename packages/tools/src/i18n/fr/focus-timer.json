@@ -8,7 +8,7 @@
   "shortNow": "C’est l’heure d’une pause courte.",
   "longNow": "C’est l’heure d’une pause longue.",
   "pressStart": "{what} Cliquez sur « Démarrer » quand vous êtes prêt.",
-  "left": "{time} restantes",
+  "left": "Il reste {time}",
   "elapsed": "Temps écoulé",
   "round": "Tour {round} sur {every}",
   "sessions": {

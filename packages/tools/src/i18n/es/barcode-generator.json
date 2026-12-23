@@ -10,7 +10,7 @@
   "MSI": "Solo dígitos. Estantes de almacén.",
   "invalid": "«{value}» no es válido para {format}. {hint}",
   "invalidValue": "Valor no válido para {format}.",
-  "accents": "Code 128 no admite letras con acento, otros alfabetos ni emojis. Usa letras sin acento, dígitos y símbolos comunes.",
+  "accents": "Code 128 no admite letras con acento ni la ñ, otros alfabetos ni emojis. Usa letras sin acento, dígitos y símbolos comunes.",
   "picture": "Código de barras {format} de {value}",
   "barWidth": "Ancho de barra",
   "height": "Altura",

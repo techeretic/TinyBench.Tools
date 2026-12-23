@@ -10,7 +10,7 @@
   "MSI": "Chiffres uniquement. Rayonnages d’entrepôt.",
   "invalid": "« {value} » n’est pas valide pour {format}. {hint}",
   "invalidValue": "Valeur non valide pour {format}.",
-  "accents": "Code 128 n’accepte pas les lettres accentuées, les autres écritures ni les emojis. Utilisez des lettres sans accent, des chiffres et des symboles courants.",
+  "accents": "Code 128 n’accepte pas les lettres accentuées ni le ç, les autres écritures ni les emojis. Utilisez des lettres sans accent, des chiffres et des symboles courants.",
   "picture": "Code-barres {format} pour {value}",
   "barWidth": "Largeur des barres",
   "height": "Hauteur",

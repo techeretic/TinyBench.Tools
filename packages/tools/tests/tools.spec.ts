@@ -331,6 +331,21 @@ test('barcode generator: Code 128 refuses letters it would encode as something e
   await expect(page.locator('.error')).toHaveCount(0);
 });
 
+test('barcode generator: Code 128 still encodes all of ASCII', async ({ page }) => {
+  await openTool(page, 'barcode-generator');
+  const all = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('');
+  for (const value of [all, 'abc 123', '\t\x01\x7f', '~', ' ']) {
+    await page.locator('#bc-v').fill(value);
+    await expect(page.locator('.error')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'PNG' })).toBeEnabled();
+  }
+  // Latin-1 letters and the characters above them are refused, in the same way.
+  for (const value of ['ß', 'ç', '\u00c9', 'abc\u00ff', '\u20ac']) {
+    await page.locator('#bc-v').fill(value);
+    await expect(page.locator('.error'), JSON.stringify(value)).toHaveCount(1);
+  }
+});
+
 test('TOTP matches an RFC 6238 reference', async ({ page }) => {
   await openTool(page, 'totp-generator');
   await page.locator('#tp-s').fill('JBSWY3DPEHPK3PXP');

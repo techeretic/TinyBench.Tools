@@ -108,7 +108,7 @@ test.describe('languages (#129)', () => {
   const words = {
     en: ['INVOICE', 'Invoice no.', 'Issued', 'BILL TO', 'Description', 'Unit price', 'Discount (7.5%)', 'Tax (8.875%)', 'Total due', 'NOTES', 'Dec 31, 2026', '2.5'],
     es: ['FACTURA', 'N.º de factura', 'Emitida', 'FACTURAR A', 'Descripción', 'Precio unitario', 'Descuento (7,5 %)', 'Impuesto (8,875 %)', 'Total a pagar', 'NOTAS', '31 dic 2026', '2,5'],
-    'pt-BR': ['FATURA', 'Nº da fatura', 'Emissão', 'COBRAR DE', 'Descrição', 'Preço unitário', 'Desconto (7,5%)', 'Imposto (8,875%)', 'Total a pagar', 'OBSERVAÇÕES', '31 de dez. de 2026', '2,5'],
+    'pt-BR': ['FATURA', 'Nº da fatura', 'Emissão', 'CLIENTE', 'Descrição', 'Preço unitário', 'Desconto (7,5%)', 'Imposto (8,875%)', 'Total a pagar', 'OBSERVAÇÕES', '31 de dez. de 2026', '2,5'],
     fr: ['FACTURE', 'N° de facture', 'Émise le', 'FACTURER À', 'Description', 'Prix unitaire', 'Remise (7,5 %)', 'Taxe (8,875 %)', 'Total à payer', 'NOTES', '31 déc. 2026', '2,5'],
     de: ['RECHNUNG', 'Rechnungsnr.', 'Datum', 'RECHNUNG AN', 'Beschreibung', 'Einzelpreis', 'Rabatt (7,5 %)', 'Steuer (8,875 %)', 'Gesamtbetrag', 'HINWEISE', '31. Dez. 2026', '2,5'],
   };
