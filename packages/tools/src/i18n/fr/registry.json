@@ -1825,6 +1825,42 @@
       "faq": [
         "privacy"
       ]
+    },
+    "find-replace": {
+      "name": "Rechercher et remplacer",
+      "summary": "Remplacez du texte en masse, en texte brut ou avec des expressions régulières.",
+      "description": "Recherchez et remplacez dans un texte collé, avec plusieurs règles appliquées dans l’ordre. Utilisez du texte brut ou des expressions régulières avec des groupes de capture, respectez la casse ou limitez-vous aux mots entiers, et voyez chaque occurrence surlignée et comptée avant de copier le résultat.",
+      "keywords": [
+        "rechercher et remplacer",
+        "chercher et remplacer",
+        "remplacer du texte",
+        "remplacer un mot dans un texte",
+        "remplacer avec regex",
+        "expression régulière",
+        "remplacement en masse",
+        "groupes de capture",
+        "substituer"
+      ],
+      "howTo": [
+        "Collez votre texte.",
+        "Saisissez ce qu’il faut rechercher et par quoi le remplacer ; ajoutez d’autres règles si besoin.",
+        "Vérifiez les occurrences surlignées, puis copiez ou téléchargez le résultat."
+      ],
+      "faq": [
+        {
+          "q": "Comment utiliser les groupes de capture ?",
+          "a": "Activez « Expression régulière », mettez des parties du motif entre parenthèses et utilisez $1, $2… (ou $<name> pour les groupes nommés) dans le remplacement. $& insère l’occurrence entière et $$ un signe dollar."
+        },
+        {
+          "q": "Qu’est-ce qui compte comme un mot avec « Mot entier » ?",
+          "a": "Les lettres, les chiffres et les tirets bas de toutes les écritures. Ainsi, « sol » est trouvé dans « le sol est froid », mais pas dans « solution », et les mots accentués comme « café » sont bien pris en compte."
+        },
+        {
+          "q": "Puis-je remplacer des sauts de ligne ?",
+          "a": "Oui. Dans une expression régulière, utilisez \\n. En texte brut, activez « Lire \\n et \\t comme saut de ligne et tabulation » et saisissez \\n dans l’un des deux champs."
+        },
+        "privacy"
+      ]
     }
   }
 }

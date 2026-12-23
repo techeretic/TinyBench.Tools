@@ -1736,6 +1736,41 @@
       "faq": [
         "privacy"
       ]
+    },
+    "find-replace": {
+      "name": "Buscar y reemplazar",
+      "summary": "Reemplaza texto en bloque con texto normal o expresiones regulares.",
+      "description": "Busca y reemplaza en un texto pegado, con varias reglas que se aplican en orden. Usa texto normal o expresiones regulares con grupos de captura, distingue mayúsculas y minúsculas o busca solo palabras completas, y mira cada coincidencia resaltada y contada antes de copiar el resultado.",
+      "keywords": [
+        "buscar y reemplazar",
+        "reemplazar texto",
+        "sustituir texto",
+        "cambiar palabras en un texto",
+        "reemplazar con regex",
+        "expresiones regulares",
+        "reemplazo masivo",
+        "grupos de captura"
+      ],
+      "howTo": [
+        "Pega tu texto.",
+        "Escribe qué buscar y con qué reemplazarlo; añade más reglas si las necesitas.",
+        "Revisa las coincidencias resaltadas y copia o descarga el resultado."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo uso los grupos de captura?",
+          "a": "Activa «Expresión regular», pon entre paréntesis partes del patrón y usa $1, $2… (o $<name> para los grupos con nombre) en el reemplazo. $& inserta la coincidencia entera y $$, un signo de dólar."
+        },
+        {
+          "q": "¿Qué cuenta como palabra en «Palabra completa»?",
+          "a": "Letras, dígitos y guiones bajos de cualquier alfabeto. Así, «sol» coincide en «hace sol hoy», pero no en «solución», y las palabras con acentos, como «café», se tratan bien."
+        },
+        {
+          "q": "¿Puedo reemplazar saltos de línea?",
+          "a": "Sí. En una expresión regular, usa \\n. Con texto normal, activa «Leer \\n y \\t como salto de línea y tabulación» y escribe \\n en cualquiera de las dos casillas."
+        },
+        "privacy"
+      ]
     }
   }
 }

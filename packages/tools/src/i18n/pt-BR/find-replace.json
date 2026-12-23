@@ -1,0 +1,29 @@
+{
+  "sample": "Olá!\n\nSeu pedido nº 1042 foi enviado em 2026-12-01 e deve chegar até 2026-12-05.\nO pedido nº 1043 foi enviado em 2026-12-02.\n\nEm caso de dúvidas, escreva para support@example.com.",
+  "text": "Texto",
+  "find": "Localizar",
+  "findRule": "{rule}. Localizar",
+  "replaceWith": "Substituir por",
+  "groups": "$1, $<name>, $& para ocorrências",
+  "removeRule": "Remover a regra {rule}",
+  "regex": "Expressão regular",
+  "matchCase": "Diferenciar maiúsculas de minúsculas",
+  "wholeWord": "Palavra inteira",
+  "invalid": "Inválida",
+  "matches": {
+    "one": "{n} ocorrência",
+    "other": "{n} ocorrências"
+  },
+  "addRule": "Adicionar regra",
+  "escapes": "Ler <code>\\n</code> e <code>\\t</code> como quebra de linha e tabulação",
+  "order": "As regras são aplicadas de cima para baixo, cada uma sobre o resultado da anterior.",
+  "matchesTitle": "Ocorrências",
+  "matchesOf": "Ocorrências da regra {rule}",
+  "result": "Resultado",
+  "replacements": {
+    "one": "{n} substituição",
+    "other": "{n} substituições"
+  },
+  "fileName": "substituido.txt",
+  "useResult": "Usar como entrada"
+}

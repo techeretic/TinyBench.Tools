@@ -311,6 +311,29 @@
     "readme": "checked:494f2ec0",
     "zipName": "checked:92e2cb50"
   },
+  "find-replace": {
+    "sample": "draft:b2e77b09",
+    "text": "draft:c028d4bd",
+    "find": "draft:7ba0d7eb",
+    "findRule": "draft:41160b90",
+    "replaceWith": "draft:74fdb0d8",
+    "groups": "draft:0e34d361",
+    "removeRule": "draft:740accf3",
+    "regex": "draft:74d91457",
+    "matchCase": "draft:49e05548",
+    "wholeWord": "draft:cb1edb3d",
+    "invalid": "draft:4d35a542",
+    "matches": "draft:842ace63",
+    "addRule": "draft:54e25d41",
+    "escapes": "draft:bcd05c35",
+    "order": "draft:94367d07",
+    "matchesTitle": "draft:33e9fdb8",
+    "matchesOf": "draft:2bc5ee0a",
+    "result": "draft:37d8a404",
+    "replacements": "draft:7687ce6c",
+    "fileName": "draft:f5648203",
+    "useResult": "draft:d3b62c2e"
+  },
   "fit-upload": {
     "requirements": "checked:8de77a9c",
     "drop": "checked:e1c43c8a",
@@ -1490,7 +1513,13 @@
     "tools.text-cleaner.description": "draft:6ae4c869",
     "tools.text-cleaner.keywords": "draft:c2b9613c",
     "tools.text-cleaner.howTo": "draft:70108b5a",
-    "tools.text-cleaner.faq": "draft:c44380db"
+    "tools.text-cleaner.faq": "draft:c44380db",
+    "tools.find-replace.name": "draft:d18ba700",
+    "tools.find-replace.summary": "draft:58824a8b",
+    "tools.find-replace.description": "draft:7495567f",
+    "tools.find-replace.keywords": "draft:4b451dd6",
+    "tools.find-replace.howTo": "draft:51e4f9b8",
+    "tools.find-replace.faq": "draft:c7ee873d"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

@@ -1,0 +1,29 @@
+{
+  "sample": "Guten Tag,\n\ndeine Bestellung Nr. 1042 wurde am 2026-12-01 verschickt und sollte bis 2026-12-05 ankommen.\nBestellung Nr. 1043 wurde am 2026-12-02 verschickt.\n\nBei Fragen schreib an support@example.com.",
+  "text": "Text",
+  "find": "Suchen",
+  "findRule": "{rule}. Suchen",
+  "replaceWith": "Ersetzen durch",
+  "groups": "$1, $<name>, $& für Treffer",
+  "removeRule": "Regel {rule} entfernen",
+  "regex": "Regulärer Ausdruck",
+  "matchCase": "Groß-/Kleinschreibung beachten",
+  "wholeWord": "Ganzes Wort",
+  "invalid": "Ungültig",
+  "matches": {
+    "one": "{n} Treffer",
+    "other": "{n} Treffer"
+  },
+  "addRule": "Regel hinzufügen",
+  "escapes": "<code>\\n</code> und <code>\\t</code> als Zeilenumbruch und Tab lesen",
+  "order": "Die Regeln laufen von oben nach unten, jede auf dem Ergebnis der vorigen.",
+  "matchesTitle": "Treffer",
+  "matchesOf": "Treffer für Regel {rule}",
+  "result": "Ergebnis",
+  "replacements": {
+    "one": "{n} Ersetzung",
+    "other": "{n} Ersetzungen"
+  },
+  "fileName": "ersetzt.txt",
+  "useResult": "Als Eingabe verwenden"
+}

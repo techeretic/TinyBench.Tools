@@ -1780,6 +1780,42 @@
       "faq": [
         "privacy"
       ]
+    },
+    "find-replace": {
+      "name": "Suchen und Ersetzen",
+      "summary": "Ersetze Text in großen Mengen, mit normalem Text oder regulären Ausdrücken.",
+      "description": "Suche und ersetze in eingefügtem Text mit mehreren Regeln, die nacheinander laufen. Nutze normalen Text oder reguläre Ausdrücke mit Erfassungsgruppen, beachte die Groß-/Kleinschreibung oder suche nur ganze Wörter. Alle Treffer werden markiert und gezählt, bevor du das Ergebnis kopierst.",
+      "keywords": [
+        "suchen und ersetzen",
+        "text ersetzen",
+        "wörter ersetzen",
+        "wort in text ersetzen",
+        "regex ersetzen",
+        "regulärer ausdruck",
+        "regular expression",
+        "massenhaft ersetzen",
+        "erfassungsgruppen"
+      ],
+      "howTo": [
+        "Füge deinen Text ein.",
+        "Gib ein, was gesucht und wodurch es ersetzt werden soll. Bei Bedarf fügst du weitere Regeln hinzu.",
+        "Prüfe die markierten Treffer und kopiere das Ergebnis oder lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wie nutze ich Erfassungsgruppen?",
+          "a": "Schalte „Regulärer Ausdruck“ ein, setze Teile des Musters in runde Klammern und nutze $1, $2 … (oder $<name> für benannte Gruppen) in der Ersetzung. $& fügt den ganzen Treffer ein und $$ ein Dollarzeichen."
+        },
+        {
+          "q": "Was zählt bei „Ganzes Wort“ als Wort?",
+          "a": "Buchstaben, Ziffern und Unterstriche aus allen Schriften. „Haus“ wird also in „das Haus steht“ gefunden, aber nicht in „Haustür“, und Wörter mit Akzenten oder Umlauten wie „Café“ funktionieren auch."
+        },
+        {
+          "q": "Kann ich Zeilenumbrüche ersetzen?",
+          "a": "Ja. In einem regulären Ausdruck nimmst du \\n. Bei normalem Text schaltest du „\\n und \\t als Zeilenumbruch und Tab lesen“ ein und gibst \\n in eines der beiden Felder ein."
+        },
+        "privacy"
+      ]
     }
   }
 }
