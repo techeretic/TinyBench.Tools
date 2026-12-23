@@ -1,0 +1,18 @@
+{
+  "brush": "Pinceau",
+  "zoom": "Zoom",
+  "undo": "Annuler",
+  "redo": "Rétablir",
+  "showEdited": "Voir la retouche",
+  "showOriginal": "Voir l’original",
+  "paint": "Peignez sur ce que vous voulez effacer : la zone est remplie dès que vous relâchez. {w} × {h} px.",
+  "needsModel": "Téléchargez d’abord le modèle ci-dessus pour commencer à effacer.",
+  "scaled": "Cette photo est trop grande pour être retouchée sur un téléphone ; elle a donc été réduite à {w} × {h} px.",
+  "filling": "Remplissage…",
+  "filled": "Zone remplie en {seconds} s, sur cet appareil.",
+  "failed": "Impossible de remplir cette zone : {message}",
+  "original": "La photo d’origine",
+  "edited": "La photo en cours de retouche",
+  "about": "Modèle de remplissage : un modèle ouvert (Apache-2.0) avec des poids de 8 bits, exécuté sur cet appareil. Votre photo ne le quitte jamais.",
+  "editedFile": "{name}-retouchee.{ext}"
+}

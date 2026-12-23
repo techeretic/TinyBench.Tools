@@ -1,12 +1,17 @@
 {
   "cannotEncode": "Ce navigateur ne peut pas encoder en {type}",
   "drop": "Déposez une image ici, ou <u>parcourez</u> vos fichiers",
+  "dropPhoto": "Déposez une photo, ou <u>parcourez</u> vos fichiers",
   "dropAnother": "{name} : déposez-en une autre, ou <u>parcourez</u> vos fichiers",
   "unreadable": "Impossible de lire cette image. Ce navigateur ne prend peut-être pas son format en charge.",
   "notAnImage": "Impossible d’ouvrir ce fichier comme image.",
   "notAnImageNamed": "Impossible d’ouvrir {name} comme image.",
   "unreadableNamed": "Impossible de lire {name}. Ce navigateur ne prend peut-être pas son format en charge.",
+  "tooBig": "Ce navigateur n’a pas pu créer une image de cette taille.",
   "noImages": "Ces fichiers ne sont pas des images.",
   "failed": "Une erreur s’est produite : {message}",
-  "background": "Arrière-plan"
+  "background": "Arrière-plan",
+  "photoUnreadable": "Impossible de lire {name}. Choisissez une photo JPEG, PNG ou WebP.",
+  "photos": "Photos",
+  "show": "Afficher {name}"
 }

@@ -1,0 +1,18 @@
+{
+  "brush": "Pincel",
+  "zoom": "Zoom",
+  "undo": "Deshacer",
+  "redo": "Rehacer",
+  "showEdited": "Mostrar editada",
+  "showOriginal": "Mostrar original",
+  "paint": "Pinta sobre lo que quieras quitar; la zona se rellena cuando sueltas. {w} × {h} px.",
+  "needsModel": "Primero descarga arriba el modelo para empezar a borrar.",
+  "scaled": "Esta foto es demasiado grande para editarla en un teléfono, así que se redujo a {w} × {h} px.",
+  "filling": "Rellenando…",
+  "filled": "Zona rellenada en {seconds} s, en este dispositivo.",
+  "failed": "No se pudo rellenar esa zona: {message}",
+  "original": "La foto original",
+  "edited": "La foto que estás editando",
+  "about": "Modelo de relleno: un modelo abierto (Apache-2.0) con pesos de 8 bits que funciona en este dispositivo. Tu foto nunca sale de él.",
+  "editedFile": "{name}-editada.{ext}"
+}

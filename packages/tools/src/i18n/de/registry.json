@@ -1418,6 +1418,49 @@
           "a": "Angepasst (nur der gewählte Innenabstand), quadratisch, 4:5 im Hochformat, 16:9 für Folien und Videos, 9:16 für Stories, 4:3 und ein breites Format als Linkkarte. Der Screenshot steht in der Mitte, und der Hintergrund füllt den Rest."
         }
       ]
+    },
+    "object-eraser": {
+      "name": "Objekte aus Fotos entfernen",
+      "summary": "Entferne Personen, Gegenstände, Kabel und Flecken aus Fotos, mit KI auf deinem Gerät.",
+      "description": "Übermale alles, was verschwinden soll, etwa eine Person im Hintergrund, eine Stromleitung, ein Schild oder einen Fleck, und ein KI-Modell füllt die Stelle mit dem, was dahinter sein könnte. Es läuft in deinem Browser, deshalb wird dein Foto nie hochgeladen. Jede Stelle wird in der Auflösung des Fotos aufgefüllt und eingeblendet, deshalb behält das Foto seine volle Größe. Du kannst Schritte rückgängig machen und wiederholen, mit dem Original vergleichen, für Details hineinzoomen und das bearbeitete Foto herunterladen.",
+      "keywords": [
+        "objekte aus fotos entfernen",
+        "personen aus foto entfernen",
+        "gegenstände aus foto entfernen",
+        "person aus bild entfernen",
+        "etwas aus bild entfernen",
+        "foto radierer",
+        "objekt entfernen ki",
+        "bild retuschieren",
+        "stromleitung aus foto entfernen",
+        "pickel aus foto entfernen",
+        "text aus bild entfernen",
+        "foto retusche",
+        "inpainting"
+      ],
+      "howTo": [
+        "Lade einmalig das Modell zum Auffüllen herunter. Danach wird es offline genutzt.",
+        "Lege ein Foto ab und stelle die Pinselgröße ein. Für kleine Dinge zoomst du hinein.",
+        "Übermale, was weg soll, und lass los: Die Stelle wird aufgefüllt. Mach es rückgängig, wenn nötig, vergleiche mit dem Original und lade das Foto herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Foto hochgeladen?",
+          "a": "Nein. Das Modell läuft in deinem Browser, deshalb verlässt das Foto nie dein Gerät. Nur das Modell wird heruntergeladen, einmalig."
+        },
+        {
+          "q": "Verliert das Foto an Qualität?",
+          "a": "Nein. Nur der Bereich um die übermalte Stelle wird aufgefüllt und eingeblendet, bei kleinen Stellen in der Auflösung des Fotos. Der Rest des Fotos bleibt unverändert. Fotos über 16 Megapixel werden auf diese Größe verkleinert. Mehr können Handys nicht bearbeiten."
+        },
+        {
+          "q": "Was funktioniert am besten?",
+          "a": "Dinge vor einem recht gleichmäßigen Hintergrund: Personen oder Autos in der Ferne, Kabel vor dem Himmel, Müll auf dem Rasen, Flecken und Hautunreinheiten. Übermale ein wenig über die Ränder hinaus und nimm Schatten mit. Große Bereiche oder detailreiche Hintergründe brauchen manchmal einen zweiten Durchgang. Rückgängig machen kannst du immer."
+        },
+        {
+          "q": "Welches Modell wird verwendet?",
+          "a": "Ein offenes Modell zum Auffüllen von Bildbereichen (Apache-2.0) mit 8-Bit-Gewichten, etwa 88 MB groß, das auf dem Prozessor läuft."
+        }
+      ]
     }
   }
 }

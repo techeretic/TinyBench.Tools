@@ -1375,6 +1375,48 @@
           "a": "Ajustado (só a margem que você escolher), quadrado, retrato 4:5, 16:9 para slides e vídeo, 9:16 para stories, 4:3 e um formato largo de cartão de link. A captura fica centralizada, e o fundo preenche o resto."
         }
       ]
+    },
+    "object-eraser": {
+      "name": "Remover objetos de fotos",
+      "summary": "Remova pessoas, objetos, fios e imperfeições das suas fotos com IA no seu dispositivo.",
+      "description": "Pinte sobre tudo o que você quer que suma, como uma pessoa ao fundo, um fio elétrico, uma placa ou uma imperfeição, e um modelo de IA preenche a área com o que poderia estar atrás. Ele roda no seu navegador, então sua foto nunca é enviada. Cada área é preenchida na resolução da própria foto e integrada a ela, então a foto mantém o tamanho completo. Desfaça e refaça, compare com a original, aproxime para ver os detalhes e baixe a foto editada.",
+      "keywords": [
+        "remover objetos de fotos",
+        "apagar objetos de fotos",
+        "remover pessoas de fotos",
+        "apagar pessoa da foto",
+        "tirar pessoas da foto",
+        "borracha mágica",
+        "tirar objetos da foto",
+        "remover fios da foto",
+        "remover manchas da foto",
+        "remover texto de imagem",
+        "retocar foto com ia",
+        "inpainting"
+      ],
+      "howTo": [
+        "Baixe uma única vez o modelo de preenchimento; depois ele é usado sem conexão.",
+        "Solte uma foto e ajuste o tamanho do pincel; aproxime para as coisas pequenas.",
+        "Pinte sobre o que você quer remover e solte: a área é preenchida. Desfaça se precisar, compare com a original e baixe a foto."
+      ],
+      "faq": [
+        {
+          "q": "Minha foto é enviada?",
+          "a": "Não. O modelo roda no seu navegador, então a foto nunca sai do seu dispositivo. Só o modelo é baixado, uma única vez."
+        },
+        {
+          "q": "A foto perde qualidade?",
+          "a": "Não. Só a área em volta do que você pinta é preenchida, na resolução da própria foto quando a área é pequena, e integrada à imagem; o resto da foto não muda. Fotos com mais de 16 megapixels são reduzidas a esse tamanho, o máximo que os celulares conseguem editar."
+        },
+        {
+          "q": "Com o que funciona melhor?",
+          "a": "Com coisas sobre um fundo mais ou menos uniforme: pessoas ou carros ao longe, fios contra o céu, lixo na grama, manchas e imperfeições. Pinte um pouco além das bordas e inclua as sombras. Áreas grandes ou fundos muito detalhados podem precisar de uma segunda passada; você sempre pode desfazer."
+        },
+        {
+          "q": "Qual modelo ele usa?",
+          "a": "Um modelo aberto que preenche áreas de uma imagem (Apache-2.0), com pesos de 8 bits e cerca de 88 MB, que roda no processador."
+        }
+      ]
     }
   }
 }

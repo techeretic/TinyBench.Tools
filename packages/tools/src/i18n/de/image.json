@@ -1,12 +1,17 @@
 {
   "cannotEncode": "Dieser Browser kann kein {type} erzeugen",
   "drop": "Bild hier ablegen oder <u>auswählen</u>",
+  "dropPhoto": "Foto ablegen oder <u>auswählen</u>",
   "dropAnother": "{name}: anderes Bild ablegen oder <u>auswählen</u>",
   "unreadable": "Dieses Bild konnte nicht gelesen werden. Vielleicht unterstützt dieser Browser das Format nicht.",
   "notAnImage": "Diese Datei konnte nicht als Bild geöffnet werden.",
   "notAnImageNamed": "{name} konnte nicht als Bild geöffnet werden.",
   "unreadableNamed": "{name} konnte nicht gelesen werden. Vielleicht unterstützt dieser Browser das Format nicht.",
+  "tooBig": "Dieser Browser konnte kein Bild in dieser Größe erzeugen.",
   "noImages": "Diese Dateien sind keine Bilder.",
   "failed": "Etwas ist schiefgelaufen: {message}",
-  "background": "Hintergrund"
+  "background": "Hintergrund",
+  "photoUnreadable": "{name} konnte nicht gelesen werden. Nimm ein Foto im Format JPEG, PNG oder WebP.",
+  "photos": "Fotos",
+  "show": "{name} anzeigen"
 }

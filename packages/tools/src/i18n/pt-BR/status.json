@@ -72,7 +72,9 @@
     "gpuTooSmall": "draft:20b69554",
     "noSpace": "draft:86b9307d",
     "stopped": "draft:02e429b5",
-    "notStarted": "draft:a4621a36"
+    "notStarted": "draft:a4621a36",
+    "needed": "draft:7c98af3a",
+    "starting": "draft:6ff96f92"
   },
   "base64": {
     "encode": "checked:fa49e4d4",
@@ -520,14 +522,19 @@
   "image": {
     "cannotEncode": "checked:92a0ad9b",
     "drop": "checked:71157d94",
+    "dropPhoto": "draft:96803e4f",
     "dropAnother": "checked:87d8f386",
     "unreadable": "checked:b1a9a879",
     "notAnImage": "checked:63c3c34f",
     "notAnImageNamed": "checked:fac49cbb",
     "unreadableNamed": "checked:5e799ac6",
+    "tooBig": "draft:0624ecb1",
     "noImages": "checked:87295e72",
     "failed": "checked:3586696f",
-    "background": "checked:7d67b6c9"
+    "background": "checked:7d67b6c9",
+    "photoUnreadable": "draft:a564e6c8",
+    "photos": "draft:a9e5b426",
+    "show": "draft:2097aae2"
   },
   "images-to-pdf": {
     "drop": "checked:d2500ab5",
@@ -646,6 +653,24 @@
     "ask-small-v1": "checked:c79b6c37",
     "ask-better-v1": "checked:020f4712",
     "ocr": "checked:5f5f0a2a"
+  },
+  "object-eraser": {
+    "brush": "draft:836eec8d",
+    "zoom": "draft:663cecc3",
+    "undo": "draft:675036bd",
+    "redo": "draft:edbb8c17",
+    "showEdited": "draft:4d821657",
+    "showOriginal": "draft:fc736ade",
+    "paint": "draft:7348bc44",
+    "needsModel": "draft:a0386431",
+    "scaled": "draft:762b386c",
+    "filling": "draft:83556eac",
+    "filled": "draft:3c02ca8c",
+    "failed": "draft:c736f9c6",
+    "original": "draft:5172aa8e",
+    "edited": "draft:7c99fe2c",
+    "about": "draft:a7794a51",
+    "editedFile": "draft:584529ab"
   },
   "ocr": {
     "onePage": "checked:844d102d",
@@ -1180,7 +1205,13 @@
     "tools.screenshot-beautifier.description": "checked:849f66c8",
     "tools.screenshot-beautifier.keywords": "checked:5aeb6a4e",
     "tools.screenshot-beautifier.howTo": "checked:74984bec",
-    "tools.screenshot-beautifier.faq": "draft:ab95029a"
+    "tools.screenshot-beautifier.faq": "draft:ab95029a",
+    "tools.object-eraser.name": "draft:ae959e9c",
+    "tools.object-eraser.summary": "draft:b662d124",
+    "tools.object-eraser.description": "draft:b3f93a6d",
+    "tools.object-eraser.keywords": "draft:e92c6d98",
+    "tools.object-eraser.howTo": "draft:b3e35645",
+    "tools.object-eraser.faq": "draft:912f357e"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
@@ -1340,6 +1371,7 @@
     "download": "checked:41533734",
     "downloadAll": "checked:4c777423",
     "downloadZip": "checked:ed6822e5",
+    "downloadAs": "draft:b5cf3cb8",
     "remove": "checked:9469a102",
     "clear": "checked:d0f86d20",
     "cancel": "checked:c0774c18",

@@ -1464,6 +1464,48 @@
           "a": "Ajustée (seulement la marge choisie), carrée, portrait 4:5, 16:9 pour les diapositives et la vidéo, 9:16 pour les stories, 4:3, et une forme large de carte de lien. La capture est centrée et le fond remplit le reste."
         }
       ]
+    },
+    "object-eraser": {
+      "name": "Effacer un objet d’une photo",
+      "summary": "Effacez des personnes, des objets, des câbles et des défauts de vos photos avec l’IA, sur votre appareil.",
+      "description": "Peignez sur tout ce que vous voulez faire disparaître, comme une personne à l’arrière-plan, une ligne électrique, un panneau ou un défaut, et un modèle d’IA remplit la zone avec ce qui pourrait se trouver derrière. Il fonctionne dans votre navigateur : votre photo n’est jamais envoyée. Chaque zone est remplie à la résolution de la photo et fondue dans l’image, qui garde donc toute sa taille. Annulez et rétablissez, comparez avec l’original, zoomez sur les détails et téléchargez la photo retouchée.",
+      "keywords": [
+        "effacer un objet sur une photo",
+        "supprimer un objet d’une photo",
+        "supprimer une personne d’une photo",
+        "effacer une personne sur une photo",
+        "gomme magique photo",
+        "enlever un élément d’une photo",
+        "effacer des câbles sur une photo",
+        "retouche photo ia",
+        "supprimer du texte d’une image",
+        "enlever un bouton sur une photo",
+        "inpainting",
+        "nettoyer une photo"
+      ],
+      "howTo": [
+        "Téléchargez une seule fois le modèle de remplissage ; il s’utilise ensuite hors connexion.",
+        "Déposez une photo et réglez la taille du pinceau ; zoomez pour les petits éléments.",
+        "Peignez sur ce que vous voulez effacer et relâchez : la zone est remplie. Annulez si besoin, comparez avec l’original, puis téléchargez la photo."
+      ],
+      "faq": [
+        {
+          "q": "Ma photo est-elle envoyée quelque part ?",
+          "a": "Non. Le modèle fonctionne dans votre navigateur : la photo ne quitte jamais votre appareil. Seul le modèle est téléchargé, une seule fois."
+        },
+        {
+          "q": "La photo perd-elle en qualité ?",
+          "a": "Non. Seule la zone autour de ce que vous peignez est remplie, à la résolution de la photo pour les petites zones, puis fondue dans l’image ; le reste de la photo est inchangé. Les photos de plus de 16 mégapixels sont réduites à cette taille, le maximum que les téléphones peuvent traiter."
+        },
+        {
+          "q": "Qu’est-ce qui fonctionne le mieux ?",
+          "a": "Les éléments sur un fond assez régulier : personnes ou voitures au loin, câbles sur le ciel, déchets dans l’herbe, taches et petits défauts. Peignez un peu au-delà des bords et incluez les ombres. Les grandes zones ou les fonds très détaillés peuvent demander un second passage ; vous pouvez toujours annuler."
+        },
+        {
+          "q": "Quel modèle est utilisé ?",
+          "a": "Un modèle ouvert de remplissage d’images (Apache-2.0) avec des poids de 8 bits, d’environ 88 Mo, exécuté sur le processeur."
+        }
+      ]
     }
   }
 }

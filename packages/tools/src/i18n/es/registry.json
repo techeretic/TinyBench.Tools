@@ -1378,6 +1378,48 @@
           "a": "Ajustada (solo el margen que elijas), cuadrado, vertical 4:5, 16:9 para diapositivas y video, 9:16 para historias, 4:3 y una forma ancha de tarjeta de enlace. La captura queda centrada y el fondo llena el resto."
         }
       ]
+    },
+    "object-eraser": {
+      "name": "Borrar objetos de fotos",
+      "summary": "Quita personas, objetos, cables e imperfecciones de tus fotos con IA en tu dispositivo.",
+      "description": "Pinta sobre todo lo que quieras que desaparezca, como una persona al fondo, un cable eléctrico, un letrero o una imperfección, y un modelo de IA rellena la zona con lo que podría haber detrás. Funciona en tu navegador, así que tu foto nunca se sube. Cada zona se rellena con la resolución de la propia foto y se integra en ella, así que la foto conserva su tamaño completo. Deshaz y rehaz, compara con la original, acércate para ver los detalles y descarga la foto editada.",
+      "keywords": [
+        "borrar objetos de fotos",
+        "eliminar objetos de una foto",
+        "quitar personas de una foto",
+        "borrar personas de fotos",
+        "borrador de fotos",
+        "quitar cosas de una foto",
+        "quitar cables de una foto",
+        "quitar manchas de una foto",
+        "borrar texto de una imagen",
+        "retocar fotos",
+        "eliminar objetos con ia",
+        "inpainting"
+      ],
+      "howTo": [
+        "Descarga una sola vez el modelo de relleno; después se usa sin conexión.",
+        "Suelta una foto y ajusta el tamaño del pincel; acércate para las cosas pequeñas.",
+        "Pinta sobre lo que quieras quitar y suelta: la zona se rellena. Deshaz si hace falta, compara con la original y descarga la foto."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi foto?",
+          "a": "No. El modelo funciona en tu navegador, así que la foto nunca sale de tu dispositivo. Solo se descarga el modelo, una sola vez."
+        },
+        {
+          "q": "¿Pierde calidad la foto?",
+          "a": "No. Solo se rellena la zona alrededor de lo que pintas, con la resolución de la propia foto si la zona es pequeña, y se integra en la imagen; el resto de la foto no cambia. Las fotos de más de 16 megapíxeles se reducen a ese tamaño, el máximo que pueden editar los teléfonos."
+        },
+        {
+          "q": "¿Con qué funciona mejor?",
+          "a": "Con cosas sobre un fondo bastante uniforme: personas o coches a lo lejos, cables contra el cielo, basura en el césped, manchas e imperfecciones. Pinta un poco más allá de los bordes e incluye las sombras. Las zonas grandes o los fondos con mucho detalle pueden necesitar una segunda pasada; siempre puedes deshacer."
+        },
+        {
+          "q": "¿Qué modelo usa?",
+          "a": "Un modelo abierto para rellenar zonas de una imagen (Apache-2.0), con pesos de 8 bits y unos 88 MB, que funciona en el procesador."
+        }
+      ]
     }
   }
 }
