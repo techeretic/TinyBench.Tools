@@ -92,7 +92,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | focus-timer | translated and checked by AI |
 | date-calculator | translated and checked by AI |
 | time-zone-converter | translated and checked by AI |
-| invoice-generator | translated and checked by AI |
+| invoice-generator | translated |
 | barcode-generator | translated |
 
 ## Português (Brasil) (`pt-BR`)
@@ -278,7 +278,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | focus-timer | translated |
 | date-calculator | translated and checked by AI |
 | time-zone-converter | translated and checked by AI |
-| invoice-generator | translated and checked by AI |
+| invoice-generator | translated |
 | barcode-generator | translated |
 
 ## Deutsch (`de`)
@@ -371,5 +371,5 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | focus-timer | translated and checked by AI |
 | date-calculator | translated |
 | time-zone-converter | translated and checked by AI |
-| invoice-generator | translated and checked by AI |
+| invoice-generator | translated |
 | barcode-generator | translated |

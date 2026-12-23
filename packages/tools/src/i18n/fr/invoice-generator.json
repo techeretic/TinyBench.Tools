@@ -41,7 +41,7 @@
   "firstPage": "Page 1 sur {total}.",
   "newInvoice": "Nouvelle facture",
   "saved": "Vos informations sont enregistrées. La prochaine facture portera le numéro {number}.",
-  "kept": "Vos informations, votre logo et le numéro de la prochaine facture sont conservés uniquement dans ce navigateur. Vous pouvez les effacer à tout moment dans les <link>Réglages</link>.",
+  "kept": "Vos informations, votre logo et le numéro de la prochaine facture sont conservés uniquement dans ce navigateur. La facture en cours l’est aussi, avec les informations de votre client, jusqu’à ce que vous cliquiez sur « Nouvelle facture ». Vous pouvez tout effacer à tout moment dans les <link>Réglages</link>.",
   "fileName": "facture-{number}",
   "fileNameFor": "facture-{number}-{client}",
   "firstNumber": "FAC-0001",

@@ -2142,7 +2142,7 @@
         "privacy",
         {
           "q": "¿Dónde se guardan mis datos?",
-          "a": "Solo en el almacenamiento local de este navegador: tus propios datos, el logotipo, las notas y el número de la próxima factura. No se envía nada a ningún sitio. Puedes borrarlos en Ajustes."
+          "a": "Solo en el almacenamiento local de este navegador: tus propios datos, el logotipo, las notas y el número de la próxima factura, y también la factura en la que estás trabajando, con los datos de tu cliente, para que no se pierda si cierras la página. «Nueva factura» borra esta última. No se envía nada a ningún sitio. Puedes borrarlo todo en Ajustes."
         },
         {
           "q": "¿Cómo se calculan los impuestos?",

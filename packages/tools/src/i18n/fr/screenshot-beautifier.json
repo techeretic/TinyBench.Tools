@@ -26,7 +26,7 @@
   "lookHere": "Regardez ici",
   "placeText": "Cliquez sur la capture pour placer le texte.",
   "coverHint": "Faites glisser sur tout ce qui est privé. Rien de ce qui se trouve sous le cadre ne figure dans l’image enregistrée.",
-  "hide": "Faites glisser sur la zone. Les pixels sont modifiés : c’est donc irréversible dans l’image enregistrée. Pour les mots de passe, numéros de compte et autres données de ce genre, utilisez « Cadre opaque ».",
+  "hide": "Faites glisser sur la zone. Les pixels sont modifiés : c’est donc irréversible dans l’image enregistrée. Pour les mots de passe, numéros de compte et autres données de ce genre, utilisez « Cadre opaque ».",
   "dragToDraw": "Faites glisser sur la capture pour dessiner.",
   "boxMark": "Cadre {i}",
   "arrowMark": "Flèche {i}",

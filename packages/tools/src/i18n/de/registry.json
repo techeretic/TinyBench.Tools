@@ -2194,7 +2194,7 @@
         "privacy",
         {
           "q": "Wo werden meine Angaben gespeichert?",
-          "a": "Nur im lokalen Speicher dieses Browsers: deine eigenen Angaben, das Logo, die Hinweise und die nächste Rechnungsnummer. Nichts wird irgendwohin gesendet. Du kannst sie in den Einstellungen löschen."
+          "a": "Nur im lokalen Speicher dieses Browsers: deine eigenen Angaben, das Logo, die Hinweise und die nächste Rechnungsnummer, dazu die Rechnung, an der du gerade arbeitest, mit den Angaben deines Kunden, damit sie nicht verloren geht, wenn du die Seite schließt. „Neue Rechnung“ löscht diese Rechnung. Nichts wird irgendwohin gesendet. Du kannst alles in den Einstellungen löschen."
         },
         {
           "q": "Wie wird die Steuer berechnet?",

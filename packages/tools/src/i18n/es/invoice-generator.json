@@ -41,7 +41,7 @@
   "firstPage": "Página 1 de {total}.",
   "newInvoice": "Nueva factura",
   "saved": "Tus datos se han guardado. La próxima factura será la {number}.",
-  "kept": "Tus datos, el logotipo y el número de la próxima factura se guardan solo en este navegador. Puedes borrarlos cuando quieras en <link>Ajustes</link>.",
+  "kept": "Tus datos, el logotipo y el número de la próxima factura se guardan solo en este navegador. También la factura en la que estás trabajando, con los datos de tu cliente, hasta que pulses «Nueva factura». Puedes borrarlo todo cuando quieras en <link>Ajustes</link>.",
   "fileName": "factura-{number}",
   "fileNameFor": "factura-{number}-{client}",
   "firstNumber": "FAC-0001",

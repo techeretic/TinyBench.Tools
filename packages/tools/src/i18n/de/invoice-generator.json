@@ -41,7 +41,7 @@
   "firstPage": "Seite 1 von {total}.",
   "newInvoice": "Neue Rechnung",
   "saved": "Deine Angaben sind gespeichert. Die nächste Rechnung bekommt die Nummer {number}.",
-  "kept": "Deine Angaben, dein Logo und die nächste Rechnungsnummer werden nur in diesem Browser gespeichert. Du kannst sie jederzeit in den <link>Einstellungen</link> löschen.",
+  "kept": "Deine Angaben, dein Logo und die nächste Rechnungsnummer werden nur in diesem Browser gespeichert. Das gilt auch für die Rechnung, an der du gerade arbeitest, mit den Angaben deines Kunden, bis du auf „Neue Rechnung“ klickst. Du kannst alles jederzeit in den <link>Einstellungen</link> löschen.",
   "fileName": "rechnung-{number}",
   "fileNameFor": "rechnung-{number}-{client}",
   "firstNumber": "RE-0001",

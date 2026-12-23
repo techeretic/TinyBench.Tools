@@ -2139,7 +2139,7 @@
         "privacy",
         {
           "q": "Onde meus dados ficam guardados?",
-          "a": "Somente no armazenamento local deste navegador: seus próprios dados, o logotipo, as observações e o número da próxima fatura. Nada é enviado para lugar nenhum. Você pode apagá-los nas Configurações."
+          "a": "Somente no armazenamento local deste navegador: seus próprios dados, o logotipo, as observações e o número da próxima fatura, e também a fatura em que você está trabalhando, com os dados do seu cliente, para que ela não se perca se você fechar a página. “Nova fatura” apaga essa última. Nada é enviado para lugar nenhum. Você pode apagar tudo nas Configurações."
         },
         {
           "q": "Como o imposto é calculado?",

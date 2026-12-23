@@ -41,7 +41,7 @@
   "firstPage": "Página 1 de {total}.",
   "newInvoice": "Nova fatura",
   "saved": "Seus dados foram salvos. A próxima fatura será {number}.",
-  "kept": "Seus dados, o logotipo e o número da próxima fatura ficam salvos somente neste navegador. Você pode apagá-los quando quiser nas <link>Configurações</link>.",
+  "kept": "Seus dados, o logotipo e o número da próxima fatura ficam salvos somente neste navegador. A fatura em que você está trabalhando também, com os dados do seu cliente, até você clicar em “Nova fatura”. Você pode apagar tudo quando quiser nas <link>Configurações</link>.",
   "fileName": "fatura-{number}",
   "fileNameFor": "fatura-{number}-{client}",
   "firstNumber": "FAT-0001",
