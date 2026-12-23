@@ -6,12 +6,12 @@ import { renameExt } from '../../lib/image';
 
 const MAX_PIXELS = 16_000_000;
 const ASPECTS: [string, string, number][] = [['auto', 'Fit', 0], ['1', '1:1', 1], ['0.8', '4:5', 4 / 5], ['1.7778', '16:9', 16 / 9], ['0.5625', '9:16', 9 / 16], ['1.91', 'Link card', 1.91], ['1.3333', '4:3', 4 / 3]];
-const TOOLS = [['box', 'Box'], ['arrow', 'Arrow'], ['text', 'Text'], ['blur', 'Blur'], ['pixelate', 'Pixelate']] as const;
+const TOOLS = [['box', 'Box'], ['arrow', 'Arrow'], ['text', 'Text'], ['cover', 'Solid box'], ['blur', 'Blur'], ['pixelate', 'Pixelate']] as const;
 type Tool = (typeof TOOLS)[number][0];
 type BgKind = 'gradient' | 'solid' | 'image' | 'none';
 const SHADOW_CHOICES = SHADOWS.filter(([, l]) => !l.some((x) => x.inset));
 
-const markLabel = (m: Mark, i: number) => `${{ box: 'Box', arrow: 'Arrow', text: 'Text', blur: 'Blurred area', pixelate: 'Pixelated area' }[m.type]} ${i + 1}${m.type === 'text' ? `: “${m.text}”` : ''}`;
+const markLabel = (m: Mark, i: number) => `${{ box: 'Box', arrow: 'Arrow', text: 'Text', cover: 'Solid box', blur: 'Blurred area', pixelate: 'Pixelated area' }[m.type]} ${i + 1}${m.type === 'text' ? `: “${m.text}”` : ''}`;
 
 export default function ScreenshotBeautifier() {
   const [img, setImg] = useState<ImageBitmap | null>(null);
@@ -193,7 +193,7 @@ export default function ScreenshotBeautifier() {
                 <Fixed width={220}><Field label="Text to place" htmlFor="sb-text"><input id="sb-text" type="text" value={text} onChange={(e) => setText(e.target.value)} /></Field></Fixed>
               )}
             </Row>
-            <Note className="muted small">{tool === 'text' ? 'Click the screenshot to place the text.' : tool === 'blur' || tool === 'pixelate' ? 'Drag over anything private. The pixels are changed, so it can’t be undone in the saved image.' : 'Drag on the screenshot to draw.'}</Note>
+            <Note className="muted small">{tool === 'text' ? 'Click the screenshot to place the text.' : tool === 'cover' ? 'Drag over anything private. Nothing of what is under the box is in the saved image.' : tool === 'blur' || tool === 'pixelate' ? 'Drag over the area. The pixels are changed, so it can’t be undone in the saved image. For passwords, account numbers and the like, use Solid box.' : 'Drag on the screenshot to draw.'}</Note>
             {marks.length > 0 && (
               <Chips>
                 {marks.map((m, i) => <Chip key={i} onClick={() => setMarks(marks.filter((_, j) => j !== i))} aria-label={`Remove ${markLabel(m, i)}`}>{markLabel(m, i)} ✕</Chip>)}
