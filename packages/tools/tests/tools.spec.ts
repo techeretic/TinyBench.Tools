@@ -225,6 +225,11 @@ test('lorem ipsum and slug generator', async ({ page }) => {
   await expect(page.locator('textarea')).toHaveValue(/^Lorem ipsum/);
   await openTool(page, 'slug-generator');
   for (const s of await page.locator('td.mono').allInnerTexts()) expect(s).toMatch(/^[a-z0-9_.-]*$/i);
+  // "Drop small words" never drops what % and + stand for.
+  await page.getByLabel('Titles, one per line').fill('Save 50% & more + the extra');
+  await expect(page.locator('td.mono')).toHaveText('save-50-percent-and-more-plus-the-extra');
+  await page.locator('.check input').nth(1).check();
+  await expect(page.locator('td.mono')).toHaveText('save-50-percent-more-plus-extra');
 });
 
 test('favicon generator: zip with ico and apple icon', async ({ page }) => {

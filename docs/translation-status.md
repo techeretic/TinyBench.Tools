@@ -39,8 +39,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated |
 | base64 | translated and checked by AI |
-| word-counter | translated |
-| case-converter | translated |
+| word-counter | translated and checked by AI |
+| case-converter | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
@@ -54,9 +54,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | object-eraser | translated |
 | portrait-blur | translated and checked by AI |
-| text-cleaner | translated |
-| find-replace | translated |
-| markdown-editor | translated |
+| text-cleaner | translated and checked by AI |
+| find-replace | translated and checked by AI |
+| markdown-editor | translated and checked by AI |
 | background-remover | translated and checked by AI |
 | blur-faces | translated |
 | image-to-text | translated and checked by AI |
@@ -78,8 +78,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
-| lorem-ipsum | translated |
-| slug-generator | translated |
+| lorem-ipsum | translated and checked by AI |
+| slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
 
 ## Português (Brasil) (`pt-BR`)
@@ -119,8 +119,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated |
 | base64 | translated and checked by AI |
-| word-counter | translated |
-| case-converter | translated |
+| word-counter | translated and checked by AI |
+| case-converter | translated and checked by AI |
 | image-compressor | translated |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
@@ -134,9 +134,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated |
-| text-cleaner | translated |
-| find-replace | translated |
-| markdown-editor | translated |
+| text-cleaner | translated and checked by AI |
+| find-replace | translated and checked by AI |
+| markdown-editor | translated and checked by AI |
 | background-remover | translated |
 | blur-faces | translated |
 | image-to-text | translated and checked by AI |
@@ -158,8 +158,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
-| lorem-ipsum | translated |
-| slug-generator | translated |
+| lorem-ipsum | translated and checked by AI |
+| slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
 
 ## Français (`fr`)
@@ -199,7 +199,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
-| word-counter | translated |
+| word-counter | translated and checked by AI |
 | case-converter | translated |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
@@ -214,9 +214,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
-| text-cleaner | translated |
-| find-replace | translated |
-| markdown-editor | translated |
+| text-cleaner | translated and checked by AI |
+| find-replace | translated and checked by AI |
+| markdown-editor | translated and checked by AI |
 | background-remover | translated and checked by AI |
 | blur-faces | translated and checked by AI |
 | image-to-text | translated and checked by AI |
@@ -238,8 +238,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
-| lorem-ipsum | translated |
-| slug-generator | translated |
+| lorem-ipsum | translated and checked by AI |
+| slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
 
 ## Deutsch (`de`)
@@ -279,8 +279,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
-| word-counter | translated |
-| case-converter | translated |
+| word-counter | translated and checked by AI |
+| case-converter | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
@@ -294,8 +294,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | object-eraser | translated |
 | portrait-blur | translated and checked by AI |
-| text-cleaner | translated |
-| find-replace | translated |
+| text-cleaner | translated and checked by AI |
+| find-replace | translated and checked by AI |
 | markdown-editor | translated |
 | background-remover | translated and checked by AI |
 | blur-faces | translated and checked by AI |
@@ -318,6 +318,6 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
-| lorem-ipsum | translated |
-| slug-generator | translated |
+| lorem-ipsum | translated and checked by AI |
+| slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
