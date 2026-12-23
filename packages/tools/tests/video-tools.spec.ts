@@ -19,7 +19,7 @@ async function engine(page: Page) {
   }, MB_SRC);
 }
 
-interface Make { w: number; h: number; seconds: number; fps?: number; bitrate?: number; audio?: boolean; format?: 'mp4' | 'webm' }
+interface Make { w: number; h: number; seconds: number; fps?: number; bitrate?: number; audio?: boolean; format?: 'mp4' | 'webm'; tags?: Record<string, unknown> }
 /** A test video: noisy (so it compresses measurably), with the frame index in its colors. */
 async function makeVideo(tool: Page, o: Make): Promise<Buffer> {
   // In a page of its own showing a plain file, so nothing (like a tool page reloading) interrupts it.
@@ -29,7 +29,8 @@ async function makeVideo(tool: Page, o: Make): Promise<Buffer> {
   const bytes = await page.evaluate(async (o) => {
     const MB = (window as any).MB;
     const fps = o.fps ?? 30;
-    const out = new MB.Output({ format: o.format === 'webm' ? new MB.WebMOutputFormat() : new MB.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new MB.BufferTarget() });
+    const out = new MB.Output({ format: o.format === 'webm' ? new MB.WebMOutputFormat() : new MB.Mp4OutputFormat({ fastStart: 'in-memory', ...(o.tags && { metadataFormat: 'udta' }) }), target: new MB.BufferTarget() });
+    if (o.tags) out.setMetadataTags(o.tags);
     const c = new OffscreenCanvas(o.w, o.h);
     const g = c.getContext('2d')!;
     const vs = new MB.CanvasSource(c, { codec: o.format === 'webm' ? 'vp9' : 'avc', bitrate: o.bitrate ?? 8e6 });
@@ -110,6 +111,24 @@ const run = async (page: Page, button: string) => {
   await expect(page.getByTestId('video-result')).toBeVisible({ timeout: 120_000 });
   return download(page, () => page.getByTestId('video-result').getByRole('button', { name: 'Download' }).click());
 };
+
+test('the location, phone model and title of the original are not copied to the new file', async ({ page }) => {
+  test.setTimeout(240_000);
+  await openTool(page, 'convert-video');
+  const src = await makeVideo(page, { w: 320, h: 240, seconds: 1, tags: { title: 'Secret title', raw: { '©xyz': '+48.8584+002.2945/', '©mod': 'Phone model X' } } });
+  const secrets = ['+48.8584', 'Phone model X', 'Secret title'];
+  for (const s of secrets) expect(src.includes(s), `the test video has "${s}"`).toBe(true);
+  const clean = async (slug: string, button: string, setup?: () => Promise<unknown>) => {
+    await load(page, slug, 'phone.mp4', src);
+    await setup?.();
+    const out = readFileSync((await run(page, button)).path);
+    for (const s of secrets) expect(out.includes(s), `${slug} keeps "${s}"`).toBe(false);
+  };
+  await clean('convert-video', 'Convert to MOV', () => page.getByRole('radio', { name: 'MOV' }).click());
+  await clean('compress-video', 'Compress video');
+  await clean('trim-video', 'Trim video');
+  await clean('extract-audio', 'Extract MP3');
+});
 
 test('compress a 1080p video to a target size and 720p', async ({ page }) => {
   test.setTimeout(240_000);
