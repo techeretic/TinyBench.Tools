@@ -73,7 +73,7 @@ export default function FindReplace() {
           ))}
           <Row spaced className="u-mt-0_6rem-items-center">
             <Button icon="plus" onClick={() => { setRules([...rules, newRule()]); setActive(rules.length); }}>{t('addRule')}</Button>
-            <Checkbox label={t.rich('escapes', { code: (c) => <code>{c}</code> })} checked={escapes} onChange={(e) => setEscapes(e.target.checked)} />
+            <Checkbox label={<span>{t.rich('escapes', { code: (c) => <code>{c}</code> })}</span>} checked={escapes} onChange={(e) => setEscapes(e.target.checked)} />
           </Row>
           {rules.length > 1 && <Note>{t('order')}</Note>}
         </Stack>

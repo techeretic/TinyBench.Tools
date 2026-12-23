@@ -109,6 +109,13 @@ input[type='color'] { padding: 2px; border: var(--control-border-w) solid var(--
 .checker { background: repeating-conic-gradient(var(--color-surface-sunken) 0 25%, var(--color-surface) 0 50%) 0 0 / 16px 16px; }
 table.list { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 table.list td, table.list th { padding: 0.4rem 0.5rem; border-bottom: var(--border-w) solid var(--color-border); text-align: left; }
+/* A name, its value and a button: on a phone the name goes above, so the value keeps its width. */
+@media (max-width: 560px) {
+  table.list.named tbody { display: block; }
+  table.list.named tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: var(--border-w) solid var(--color-border); }
+  table.list.named td { width: auto !important; border: 0; }
+  table.list.named td:first-child { grid-column: 1 / -1; padding-bottom: 0; }
+}
 
 /* Icon tiles */
 .tile {

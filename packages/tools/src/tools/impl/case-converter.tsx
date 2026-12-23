@@ -40,7 +40,7 @@ export default function CaseConverter() {
       </Row>
       <Row><span className="muted small">{t('note')}</span><span className="shrink"><CopyButton text={text} /></span></Row>
       <Panel>
-        <table className="list">
+        <table className="list named">
           <tbody>
             {CASES.map((c) => {
               const v = c.fn(text);

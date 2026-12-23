@@ -45,7 +45,7 @@ export default function WordCounter() {
       {s.top.length > 0 && (
         <Panel>
           <label>{t('top')}</label>
-          <div className="chips flush">{s.top.map(([w, n]) => <span key={w} className="chip u-p-4px-10px">{w} · {number(n)}</span>)}</div>
+          <div className="chips flush">{s.top.map(([w, n]) => <span key={w} className="chip break u-p-4px-10px">{w} · {number(n)}</span>)}</div>
         </Panel>
       )}
     </Stack>
