@@ -1,0 +1,20 @@
+{
+  "type": "Type de clé",
+  "comment": "Commentaire",
+  "commentHint": "vous@portable",
+  "generate": "Générer la paire de clés",
+  "another": "En générer une autre",
+  "generating": "Génération…",
+  "noEd25519": "Ce navigateur ne peut pas créer de clés Ed25519 ; seul RSA est donc proposé. Les versions actuelles des principaux navigateurs prennent en charge Ed25519.",
+  "chooseRsa": "Ce navigateur ne peut pas créer de clés Ed25519. Choisissez RSA.",
+  "rsaSlow": "Les clés RSA prennent un moment à générer, surtout celles de 4096 bits. Ed25519 est plus courte et plus rapide, et c’est le choix habituel aujourd’hui.",
+  "failed": "Impossible de générer la clé.",
+  "public": "Clé publique",
+  "publicAbout": "Placez-la sur les serveurs et les sites auxquels vous vous connectez, par exemple dans <code>{path}</code>. Vous pouvez la partager sans risque.",
+  "private": "Clé privée",
+  "privateAbout": "Gardez-la secrète et ne la partagez avec personne. Enregistrez-la sous <code>{path}</code>, puis exécutez <code>{chmod}</code>. Elle n’a pas de phrase de passe ; pour en ajouter une, exécutez <code>{keygen}</code>.",
+  "fingerprint": "Empreinte",
+  "fingerprintAbout": "Identique à celle que <code>{keygen}</code> et les serveurs affichent pour cette clé : vous pouvez ainsi vérifier qu’il s’agit bien de la même.",
+  "randomart": "Image randomart de la clé",
+  "privacy": "Les clés sont créées par la cryptographie intégrée à votre navigateur et ne quittent jamais cette page. Rien n’est conservé : une fois que vous partez, la clé privée est perdue, sauf si vous l’avez enregistrée."
+}

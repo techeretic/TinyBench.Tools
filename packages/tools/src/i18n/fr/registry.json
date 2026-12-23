@@ -2336,6 +2336,49 @@
           "a": "Les données ne peuvent pas être récupérées. Il n’y a pas de porte dérobée."
         }
       ]
+    },
+    "ssh-key-generator": {
+      "name": "Générateur de clés SSH",
+      "summary": "Créez une paire de clés SSH Ed25519 ou RSA au format OpenSSH.",
+      "description": "Générez une paire de clés SSH dans votre navigateur : Ed25519 ou RSA 3072/4096, dans le même format OpenSSH que celui de ssh-keygen. Copiez ou téléchargez la clé publique et la clé privée, et consultez l’empreinte SHA256 et le randomart. Rien n’est envoyé ni conservé.",
+      "keywords": [
+        "générateur de clé ssh",
+        "générer clé ssh",
+        "créer clé ssh",
+        "clé ssh",
+        "ssh key",
+        "ssh-keygen",
+        "ed25519",
+        "rsa",
+        "paire de clés",
+        "clé publique",
+        "clé privée",
+        "openssh",
+        "authorized_keys",
+        "git",
+        "id_ed25519",
+        "id_rsa"
+      ],
+      "howTo": [
+        "Choisissez un type de clé (Ed25519 est le choix habituel) et ajoutez un commentaire, comme vous@portable.",
+        "Générez la paire de clés.",
+        "Téléchargez les deux fichiers dans ~/.ssh, puis ajoutez la clé publique au serveur ou au site auquel vous vous connectez."
+      ],
+      "faq": [
+        {
+          "q": "Ces clés sont-elles les mêmes que celles de ssh-keygen ?",
+          "a": "Oui. Elles utilisent les mêmes formats de fichier OpenSSH, et l’empreinte et le randomart correspondent à ce que ssh-keygen affiche pour elles. Les clés viennent de la cryptographie intégrée à votre navigateur (Web Crypto)."
+        },
+        {
+          "q": "Pourquoi n’y a-t-il pas d’option pour une phrase de passe ?",
+          "a": "La clé privée est enregistrée sans phrase de passe. Pour en ajouter une, exécutez ssh-keygen -p -f ~/.ssh/id_ed25519 après l’avoir enregistrée. Votre phrase de passe ne passe ainsi jamais par un site web."
+        },
+        {
+          "q": "Ed25519 ou RSA ?",
+          "a": "Ed25519 est plus courte et plus rapide, et prise en charge par OpenSSH depuis 2014 et par les grands hébergeurs Git. Choisissez RSA uniquement pour d’anciens systèmes qui n’acceptent pas Ed25519 ; 3072 bits est la taille par défaut actuelle."
+        },
+        "privacy"
+      ]
     }
   }
 }

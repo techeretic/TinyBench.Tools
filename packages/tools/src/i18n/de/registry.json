@@ -2293,6 +2293,49 @@
           "a": "Die Daten lassen sich nicht wiederherstellen. Es gibt keine Hintertür."
         }
       ]
+    },
+    "ssh-key-generator": {
+      "name": "SSH-Key-Generator",
+      "summary": "Erstelle ein SSH-Schlüsselpaar mit Ed25519 oder RSA im OpenSSH-Format.",
+      "description": "Erstelle ein SSH-Schlüsselpaar in deinem Browser: Ed25519 oder RSA 3072/4096, im selben OpenSSH-Format, das ssh-keygen schreibt. Kopiere den öffentlichen und den privaten Schlüssel oder lade sie herunter, und vergleiche den SHA256-Fingerabdruck und das Randomart. Nichts wird gesendet oder gespeichert.",
+      "keywords": [
+        "ssh key generator",
+        "ssh key erstellen",
+        "ssh schlüssel erstellen",
+        "ssh key generieren",
+        "ssh schlüssel",
+        "ssh-keygen",
+        "ed25519",
+        "rsa",
+        "schlüsselpaar",
+        "öffentlicher schlüssel",
+        "privater schlüssel",
+        "openssh",
+        "authorized_keys",
+        "git",
+        "id_ed25519",
+        "id_rsa"
+      ],
+      "howTo": [
+        "Wähle einen Schlüsseltyp (Ed25519 ist die übliche Wahl) und gib einen Kommentar ein, zum Beispiel du@laptop.",
+        "Erstelle das Schlüsselpaar.",
+        "Lade beide Dateien nach ~/.ssh herunter und hinterlege den öffentlichen Schlüssel auf dem Server oder der Website, bei der du dich anmeldest."
+      ],
+      "faq": [
+        {
+          "q": "Sind das die gleichen Schlüssel wie von ssh-keygen?",
+          "a": "Ja. Sie verwenden dieselben OpenSSH-Dateiformate, und Fingerabdruck und Randomart stimmen mit dem überein, was ssh-keygen dafür ausgibt. Die Schlüssel kommen aus der eingebauten Kryptografie deines Browsers (Web Crypto)."
+        },
+        {
+          "q": "Warum gibt es keine Option für eine Passphrase?",
+          "a": "Der private Schlüssel wird ohne Passphrase gespeichert. Um eine hinzuzufügen, führe nach dem Speichern ssh-keygen -p -f ~/.ssh/id_ed25519 aus. So kommt deine Passphrase nie mit einer Website in Berührung."
+        },
+        {
+          "q": "Ed25519 oder RSA?",
+          "a": "Ed25519 ist kürzer und schneller und wird von OpenSSH seit 2014 und von den großen Git-Hostern unterstützt. Nimm RSA nur für alte Systeme, die Ed25519 nicht akzeptieren. 3072 Bit ist die aktuelle Standardgröße."
+        },
+        "privacy"
+      ]
     }
   }
 }

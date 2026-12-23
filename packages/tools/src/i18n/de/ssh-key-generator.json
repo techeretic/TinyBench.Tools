@@ -1,0 +1,20 @@
+{
+  "type": "Schlüsseltyp",
+  "comment": "Kommentar",
+  "commentHint": "du@laptop",
+  "generate": "Schlüsselpaar erstellen",
+  "another": "Neues erstellen",
+  "generating": "Wird erstellt …",
+  "noEd25519": "Dieser Browser kann keine Ed25519-Schlüssel erstellen, deshalb gibt es hier nur RSA. Aktuelle Versionen der gängigen Browser unterstützen Ed25519.",
+  "chooseRsa": "Dieser Browser kann keine Ed25519-Schlüssel erstellen. Wähle stattdessen RSA.",
+  "rsaSlow": "Bei RSA-Schlüsseln dauert das Erstellen einen Moment, am längsten bei 4096 Bit. Ed25519 ist kürzer, schneller und heute die übliche Wahl.",
+  "failed": "Der Schlüssel konnte nicht erstellt werden.",
+  "public": "Öffentlicher Schlüssel",
+  "publicAbout": "Hinterlege ihn auf Servern und Websites, bei denen du dich anmeldest, zum Beispiel in <code>{path}</code>. Du kannst ihn bedenkenlos weitergeben.",
+  "private": "Privater Schlüssel",
+  "privateAbout": "Halte ihn geheim und gib ihn niemandem. Speichere ihn als <code>{path}</code> und führe dann <code>{chmod}</code> aus. Er hat keine Passphrase. Um eine hinzuzufügen, führe <code>{keygen}</code> aus.",
+  "fingerprint": "Fingerabdruck",
+  "fingerprintAbout": "Er ist derselbe, den <code>{keygen}</code> und Server für diesen Schlüssel anzeigen. So kannst du prüfen, ob du denselben Schlüssel vor dir hast.",
+  "randomart": "Randomart-Bild des Schlüssels",
+  "privacy": "Die Schlüssel entstehen mit der eingebauten Kryptografie deines Browsers und verlassen diese Seite nie. Nichts wird gespeichert: Sobald du die Seite verlässt, ist der private Schlüssel weg, außer du hast ihn gespeichert."
+}

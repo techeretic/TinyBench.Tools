@@ -2240,6 +2240,50 @@
           "a": "Los datos no se pueden recuperar. No hay ninguna puerta trasera."
         }
       ]
+    },
+    "ssh-key-generator": {
+      "name": "Generador de claves SSH",
+      "summary": "Crea un par de claves SSH Ed25519 o RSA en formato OpenSSH.",
+      "description": "Genera un par de claves SSH en tu navegador: Ed25519 o RSA 3072/4096, en el mismo formato OpenSSH que escribe ssh-keygen. Copia o descarga la clave pública y la privada, y consulta la huella SHA256 y el randomart. No se envía ni se guarda nada.",
+      "keywords": [
+        "generador de claves ssh",
+        "generar clave ssh",
+        "crear clave ssh",
+        "llave ssh",
+        "generar llave ssh",
+        "ssh key",
+        "ssh-keygen",
+        "ed25519",
+        "rsa",
+        "par de claves",
+        "clave pública",
+        "clave privada",
+        "openssh",
+        "authorized_keys",
+        "git",
+        "id_ed25519",
+        "id_rsa"
+      ],
+      "howTo": [
+        "Elige un tipo de clave (Ed25519 es la opción habitual) y añade un comentario, como usuario@equipo.",
+        "Genera el par de claves.",
+        "Descarga los dos archivos en ~/.ssh y añade la clave pública al servidor o al sitio en el que inicias sesión."
+      ],
+      "faq": [
+        {
+          "q": "¿Son iguales que las claves que crea ssh-keygen?",
+          "a": "Sí. Usan los mismos formatos de archivo de OpenSSH, y la huella y el randomart coinciden con lo que ssh-keygen muestra para ellas. Las claves salen de la criptografía integrada en tu navegador (Web Crypto)."
+        },
+        {
+          "q": "¿Por qué no hay una opción para poner frase de contraseña?",
+          "a": "La clave privada se guarda sin ella. Para añadir una frase de contraseña, ejecuta ssh-keygen -p -f ~/.ssh/id_ed25519 después de guardar la clave. Así, tu frase de contraseña no pasa nunca por un sitio web."
+        },
+        {
+          "q": "¿Ed25519 o RSA?",
+          "a": "Ed25519 es más corta y rápida, y la admiten OpenSSH desde 2014 y los grandes servicios de alojamiento de Git. Elige RSA solo para sistemas antiguos que no aceptan Ed25519; 3072 bits es el tamaño predeterminado actual."
+        },
+        "privacy"
+      ]
     }
   }
 }

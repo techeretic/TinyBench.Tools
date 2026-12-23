@@ -2094,7 +2094,13 @@
     "tools.encrypt-decrypt.description": "draft:193cdff7",
     "tools.encrypt-decrypt.keywords": "draft:417bdb36",
     "tools.encrypt-decrypt.howTo": "draft:15a1cae3",
-    "tools.encrypt-decrypt.faq": "draft:1638b6b1"
+    "tools.encrypt-decrypt.faq": "draft:1638b6b1",
+    "tools.ssh-key-generator.name": "draft:a3d103e1",
+    "tools.ssh-key-generator.summary": "draft:093c9ca7",
+    "tools.ssh-key-generator.description": "draft:a8b8ea6b",
+    "tools.ssh-key-generator.keywords": "draft:1f609171",
+    "tools.ssh-key-generator.howTo": "draft:bd06a605",
+    "tools.ssh-key-generator.faq": "draft:f147a979"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
@@ -2265,6 +2271,26 @@
     "rangeFile": "checked:9164644d",
     "extractFile": "checked:e58eef6c",
     "zipFile": "checked:72440fea"
+  },
+  "ssh-key-generator": {
+    "type": "draft:0cf51317",
+    "comment": "draft:af3f2a00",
+    "commentHint": "draft:91ef07bb",
+    "generate": "draft:452d5590",
+    "another": "draft:1f710565",
+    "generating": "draft:ab7983dd",
+    "noEd25519": "draft:9bad30f9",
+    "chooseRsa": "draft:e174c572",
+    "rsaSlow": "draft:ada108b2",
+    "failed": "draft:63b22907",
+    "public": "draft:2e2e35ed",
+    "publicAbout": "draft:ded911d5",
+    "private": "draft:a734a28a",
+    "privateAbout": "draft:2f2999c6",
+    "fingerprint": "draft:9272e21c",
+    "fingerprintAbout": "draft:1e1a76f6",
+    "randomart": "draft:0b83e031",
+    "privacy": "draft:6d1aed23"
   },
   "svg-optimizer": {
     "drop": "checked:25aa8c93",

@@ -2237,6 +2237,49 @@
           "a": "Os dados não podem ser recuperados. Não existe porta dos fundos."
         }
       ]
+    },
+    "ssh-key-generator": {
+      "name": "Gerador de chaves SSH",
+      "summary": "Crie um par de chaves SSH Ed25519 ou RSA no formato OpenSSH.",
+      "description": "Gere um par de chaves SSH no seu navegador: Ed25519 ou RSA 3072/4096, no mesmo formato OpenSSH que o ssh-keygen grava. Copie ou baixe a chave pública e a privada, e confira a impressão digital SHA256 e o randomart. Nada é enviado nem guardado.",
+      "keywords": [
+        "gerador de chaves ssh",
+        "gerar chave ssh",
+        "criar chave ssh",
+        "chave ssh",
+        "ssh key",
+        "ssh-keygen",
+        "ed25519",
+        "rsa",
+        "par de chaves",
+        "chave pública",
+        "chave privada",
+        "openssh",
+        "authorized_keys",
+        "git",
+        "id_ed25519",
+        "id_rsa"
+      ],
+      "howTo": [
+        "Escolha um tipo de chave (Ed25519 é a escolha comum) e adicione um comentário, como voce@notebook.",
+        "Gere o par de chaves.",
+        "Baixe os dois arquivos em ~/.ssh e adicione a chave pública ao servidor ou site em que você faz login."
+      ],
+      "faq": [
+        {
+          "q": "Estas chaves são iguais às do ssh-keygen?",
+          "a": "Sim. Elas usam os mesmos formatos de arquivo do OpenSSH, e a impressão digital e o randomart são iguais aos que o ssh-keygen mostra para elas. As chaves vêm da criptografia integrada ao seu navegador (Web Crypto)."
+        },
+        {
+          "q": "Por que não há opção de frase-senha?",
+          "a": "A chave privada é salva sem uma. Para adicionar uma frase-senha, execute ssh-keygen -p -f ~/.ssh/id_ed25519 depois de salvar a chave. Assim, sua frase-senha nunca passa por um site."
+        },
+        {
+          "q": "Ed25519 ou RSA?",
+          "a": "Ed25519 é mais curta e mais rápida, e é aceita pelo OpenSSH desde 2014 e pelos grandes serviços de hospedagem Git. Escolha RSA só para sistemas antigos que não aceitam Ed25519; 3072 bits é o tamanho padrão atual."
+        },
+        "privacy"
+      ]
     }
   }
 }
