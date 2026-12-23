@@ -182,7 +182,7 @@ export default function RedactPdf() {
     <Stack>
       <Panel>
         <Row align="end">
-          <div className="u-flex-1">
+          <div>
             <label htmlFor="rd-q">{t('find')}</label>
             <input id="rd-q" type="text" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && boxMatches()} placeholder={t('findExample')} />
           </div>
