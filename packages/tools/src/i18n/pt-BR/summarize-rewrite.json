@@ -35,7 +35,7 @@
   "waiting": "Aguardando o provedor…",
   "part": "Parte {n} de {total}",
   "readingPart": "Lendo a parte {n} de {total}…",
-  "stopped": "Parado.",
+  "stopped": "Interrompido.",
   "parts": "{n} partes, {seconds} s no total, neste dispositivo.",
   "partsBy": "{n} partes, {seconds} s no total. Por {provider}",
   "changes": {

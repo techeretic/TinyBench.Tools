@@ -2942,7 +2942,7 @@
       "faq": [
         {
           "q": "Meu texto é enviado para algum lugar?",
-          "a": "Com as vozes naturais, não: o modelo de voz funciona no seu navegador e o texto nunca sai do seu dispositivo. Só o modelo é baixado, uma única vez. Algumas vozes do navegador são serviços on-line, então não as use com textos privados se não souber como elas funcionam no seu dispositivo."
+          "a": "Com as vozes naturais, não: o modelo de voz funciona no seu navegador e o texto nunca sai do seu dispositivo. Só o modelo é baixado, uma única vez. Algumas vozes do navegador são serviços on-line, então, para textos privados, use as vozes naturais."
         },
         {
           "q": "Quais idiomas ele lê?",

@@ -2887,7 +2887,7 @@
       ],
       "howTo": [
         "Descarga una sola vez el modelo de descripción de imágenes (después funciona sin conexión).",
-        "Suelta una o varias imágenes, elige si también quieres una descripción más larga y etiquetas, y pulsa «Describir la imagen».",
+        "Suelta una o varias imágenes, elige si también quieres una descripción más larga y palabras clave, y pulsa «Describir la imagen».",
         "Edita o traduce el texto alternativo si hace falta. Después cópialo, copia la etiqueta <img> o exporta todo en CSV o JSON."
       ],
       "faq": [
@@ -2909,7 +2909,7 @@
         },
         {
           "q": "¿Puedo procesar muchas imágenes a la vez?",
-          "a": "Sí. Suelta un lote: se describen una tras otra, y puedes exportar los nombres de archivo con su texto alternativo, descripciones y etiquetas en CSV o JSON."
+          "a": "Sí. Suelta un lote: se describen una tras otra, y puedes exportar los nombres de archivo con su texto alternativo, descripciones y palabras clave en CSV o JSON."
         },
         {
           "q": "¿Qué modelo usa?",
@@ -2945,7 +2945,7 @@
       "faq": [
         {
           "q": "¿Se envía mi texto a algún sitio?",
-          "a": "Con las voces naturales, no: el modelo de voz funciona en tu navegador y el texto nunca sale de tu dispositivo. Solo se descarga el modelo, una vez. Algunas voces del navegador son servicios en línea, así que no las uses con textos privados si no sabes cómo funcionan en tu dispositivo."
+          "a": "Con las voces naturales, no: el modelo de voz funciona en tu navegador y el texto nunca sale de tu dispositivo. Solo se descarga el modelo, una vez. Algunas voces del navegador son servicios en línea, así que, para textos privados, usa las voces naturales."
         },
         {
           "q": "¿Qué idiomas puede leer?",
@@ -2968,7 +2968,7 @@
     "summarize-rewrite": {
       "name": "Resumir y reescribir textos",
       "summary": "Resume, reescribe, corrige la gramática o convierte un texto en un correo, con IA en tu dispositivo.",
-      "description": "Pega un texto o suelta un documento y elige una acción: un resumen corto, los puntos clave o una sola frase; reescribirlo más corto, más cercano o más formal; corregir la gramática; convertirlo en un correo o una publicación corta; o sacar la lista de tareas. Un modelo de lenguaje funciona en tu dispositivo, así que tu texto no sale de él; o usa el proveedor de IA que configuraste en AI Chat. Las instrucciones para la IA están en inglés, así que con textos en español el resultado puede salir en inglés o ser menos preciso, sobre todo con el modelo pequeño. Las reescrituras muestran exactamente qué cambió, palabra por palabra. Los documentos largos se procesan por partes.",
+      "description": "Pega un texto o suelta un documento y elige una acción: un resumen corto, los puntos clave o una sola frase; reescribirlo más corto, más amable o más formal; corregir la gramática; convertirlo en un correo o una publicación corta; o sacar la lista de tareas. Un modelo de lenguaje funciona en tu dispositivo, así que tu texto no sale de él; o usa el proveedor de IA que configuraste en AI Chat. Las instrucciones para la IA están en inglés, así que con textos en español el resultado puede salir en inglés o ser menos preciso, sobre todo con el modelo pequeño. Las reescrituras muestran exactamente qué cambió, palabra por palabra. Los documentos largos se procesan por partes.",
       "keywords": [
         "resumir texto",
         "resumidor de textos",

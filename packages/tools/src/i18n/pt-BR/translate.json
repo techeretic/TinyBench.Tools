@@ -24,7 +24,7 @@
   "starting": "Iniciando o modelo de tradução…",
   "notStarted": "Não foi possível iniciar o modelo de tradução.",
   "translating": "Traduzindo",
-  "stopped": "Parado.",
+  "stopped": "Interrompido.",
   "done": {
     "one": "{n} trecho em {seconds} s, neste dispositivo.",
     "other": "{n} trechos em {seconds} s, neste dispositivo."

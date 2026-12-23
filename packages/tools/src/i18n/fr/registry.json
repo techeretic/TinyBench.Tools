@@ -3039,7 +3039,7 @@
       "faq": [
         {
           "q": "Mon texte est-il envoyé quelque part ?",
-          "a": "Pas avec les voix naturelles : le modèle vocal fonctionne dans votre navigateur et le texte ne quitte jamais votre appareil. Seul le modèle est téléchargé, une fois. Certaines voix du navigateur sont des services en ligne : évitez-les pour un texte privé si vous ne savez pas comment elles fonctionnent sur votre appareil."
+          "a": "Pas avec les voix naturelles : le modèle vocal fonctionne dans votre navigateur et le texte ne quitte jamais votre appareil. Seul le modèle est téléchargé, une fois. Certaines voix du navigateur sont des services en ligne : pour un texte privé, utilisez les voix naturelles."
         },
         {
           "q": "Quelles langues peut-il lire ?",

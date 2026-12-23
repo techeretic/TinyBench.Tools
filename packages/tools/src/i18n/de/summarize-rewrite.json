@@ -14,7 +14,7 @@
   "trySample": "Mit einem Beispiel ausprobieren",
   "sample": "Hallo zusammen, ein kurzes Update zum Büroumzug. Die Umzugsfirma kommt am Freitag, dem 14., ab 8 Uhr. Bitte packt eure Schreibtische bis Donnerstagabend. Maria verteilt am Montag Kartons und Etiketten. Die IT braucht bis Mittwoch eine Liste aller Monitore und Dockingstationen, damit sie die neuen Arbeitsplätze am Wochenende einrichten kann. Das neue Büro hat weniger Besprechungsräume, deshalb testen wir ab dem 17. ein Buchungssystem; Samuel schickt den Link. Parkplätze sind im neuen Mietvertrag nicht enthalten, aber zwei Straßen weiter gibt es ein öffentliches Parkhaus, und wir bemühen uns um einen Rabatt. Meldet euch, wenn ihr Fragen habt.",
   "read": "{name} wurde gelesen.",
-  "noText": "Diese PDF hat keine Textebene (vielleicht ist sie ein Scan). Lass zuerst eine Texterkennung darüberlaufen und füge den Text dann hier ein.",
+  "noText": "Dieses PDF hat keine Textebene (vielleicht ist sie ein Scan). Lass zuerst eine Texterkennung darüberlaufen und füge den Text dann hier ein.",
   "wrongType": "Wähle eine PDF-, Text-, Markdown- oder HTML-Datei.",
   "summarize": "Zusammenfassen",
   "rewrite": "Umschreiben",

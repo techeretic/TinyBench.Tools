@@ -3001,7 +3001,7 @@
       "faq": [
         {
           "q": "Wird mein Text irgendwohin gesendet?",
-          "a": "Nicht mit den natürlichen Stimmen: Das Sprachausgabemodell läuft in deinem Browser, und der Text verlässt dein Gerät nie. Nur das Modell wird einmalig heruntergeladen. Manche Browser-Stimmen sind Onlinedienste. Verwende sie nicht für private Texte, wenn du nicht weißt, wie sie auf deinem Gerät funktionieren."
+          "a": "Nicht mit den natürlichen Stimmen: Das Sprachausgabemodell läuft in deinem Browser, und der Text verlässt dein Gerät nie. Nur das Modell wird einmalig heruntergeladen. Manche Browser-Stimmen sind Onlinedienste. Nimm für private Texte deshalb die natürlichen Stimmen."
         },
         {
           "q": "Welche Sprachen kann das Tool vorlesen?",

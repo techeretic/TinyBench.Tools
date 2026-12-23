@@ -19,8 +19,8 @@
     "other": "{n} imagens descritas em {seconds} s, neste dispositivo."
   },
   "doneStopped": {
-    "one": "{n} imagem descrita em {seconds} s, neste dispositivo. Parado.",
-    "other": "{n} imagens descritas em {seconds} s, neste dispositivo. Parado."
+    "one": "{n} imagem descrita em {seconds} s, neste dispositivo. Interrompido.",
+    "other": "{n} imagens descritas em {seconds} s, neste dispositivo. Interrompido."
   },
   "altText": "Texto alternativo",
   "copyAlt": "Copiar o texto alternativo",

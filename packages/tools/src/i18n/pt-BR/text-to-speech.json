@@ -28,7 +28,7 @@
   "starting": "Iniciando o modelo de voz…",
   "notStarted": "Não foi possível iniciar o modelo de voz.",
   "making": "Criando a fala",
-  "stopped": "Parado.",
+  "stopped": "Interrompido.",
   "made": "{time} de fala criados em {seconds} s ({speed}× a velocidade normal), neste dispositivo.",
   "voiceStopped": "A voz do navegador parou: {reason}.",
   "selectSentence": "Selecione uma frase para ler a partir dela.",
