@@ -199,6 +199,8 @@ html:not([data-scheme]) [data-install] { display: none; }
 @media (max-width: 420px) {
   html:not([lang='en']) .tb-hero h1 { font-size: min(var(--tb-display-xl), 14vw); }
   html:not([lang='en']) .tb-display.lg { font-size: min(var(--tb-display-lg), 12vw); }
+  /* A name like "Hintergrundgeräusche entfernen" has a word wider than the phone: break it at a syllable. */
+  html:not([lang='en']) .tb-display { hyphens: auto; overflow-wrap: break-word; }
   html:not([lang='en']) .tb-bento .tb-block .tb-block-name { font-size: min(var(--tb-display-lg), 8vw); }
 }
 html:not([lang='en']) a[hreflang='en']:not([data-lang-choice])::after { content: ' (EN)'; margin-left: 0.2em; font-size: 0.8em; font-weight: 500; opacity: 0.8; }
