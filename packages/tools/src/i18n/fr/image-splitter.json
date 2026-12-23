@@ -1,0 +1,79 @@
+{
+  "mode": "Mode",
+  "split": "Découper une image",
+  "join": "Assembler des images",
+  "drop": "Déposez l’image à découper, ou <u>parcourez</u> vos fichiers",
+  "dropAnother": "{name} ({size}) : déposez-en une autre, ou <u>parcourez</u> vos fichiers",
+  "splitInto": "Découper en",
+  "grid": "Grille",
+  "sprite": "Images d’une planche de sprites",
+  "commonGrids": "Grilles courantes",
+  "carousel": "{grid} (carrousel)",
+  "slices": "{grid} (bandes)",
+  "rows": "Lignes",
+  "columns": "Colonnes",
+  "gutter": "Marge entre morceaux (px)",
+  "gutterHelp": "La marge laisse de côté une bande entre les morceaux : utilisez-la quand ils sont affichés avec des espaces entre eux (la grille d’un profil) ou imprimés avec des marges, pour que l’image reste alignée d’un morceau à l’autre.",
+  "gutterTooWide": "La marge est trop large pour autant de morceaux.",
+  "frameW": "Largeur d’une image (px)",
+  "frameH": "Hauteur d’une image (px)",
+  "offsetX": "Décalage à gauche (px)",
+  "offsetY": "Décalage en haut (px)",
+  "spacingX": "Espacement horizontal (px)",
+  "spacingY": "Espacement vertical (px)",
+  "skipEmpty": "Ignorer les images vides (entièrement transparentes)",
+  "pngExact": "PNG (exact)",
+  "fileNames": "Noms des fichiers",
+  "byNumber": "image-01, 02, …",
+  "byRowCol": "image-r1-c1, …",
+  "preview": "{name}, avec les lignes de découpe dessinées par-dessus",
+  "tiles": {
+    "one": "{n} morceau de {size}.",
+    "other": "{n} morceaux de {size} chacun."
+  },
+  "frames": {
+    "one": "{n} image de {size}.",
+    "other": "{n} images de {size} chacune."
+  },
+  "noFrames": "0 image.",
+  "uneven": "La taille ne se divise pas exactement : certains morceaux ont donc 1 pixel de plus. Ensemble, ils forment toujours l’image entière.",
+  "cutting": "Découpe…",
+  "downloadTiles": "Télécharger les morceaux (ZIP)",
+  "allEmpty": "Toutes les images sont vides. Vérifiez la taille d’une image et le décalage.",
+  "savedTiles": {
+    "one": "{n} morceau enregistré dans un ZIP ({size}).",
+    "other": "{n} morceaux enregistrés dans un ZIP ({size})."
+  },
+  "savedFrames": {
+    "one": "{n} image enregistrée dans un ZIP ({size}).",
+    "other": "{n} images enregistrées dans un ZIP ({size})."
+  },
+  "leftOut": {
+    "one": "{n} image vide a été ignorée.",
+    "other": "{n} images vides ont été ignorées."
+  },
+  "tilesFile": "{name}-{grid}.zip",
+  "framesFile": "{name}-sprites.zip",
+  "dropJoin": "Déposez les images à assembler, ou <u>parcourez</u> vos fichiers",
+  "dropMore": {
+    "one": "{n} image : déposez-en d’autres, ou <u>parcourez</u> vos fichiers",
+    "other": "{n} images : déposez-en d’autres, ou <u>parcourez</u> vos fichiers"
+  },
+  "direction": "Sens",
+  "vertical": "De haut en bas",
+  "horizontal": "De gauche à droite",
+  "sizes": "Tailles",
+  "sameWidth": "Même largeur",
+  "sameHeight": "Même hauteur",
+  "keepSizes": "Garder les tailles",
+  "gap": "Espace (px)",
+  "order": "Images dans l’ordre",
+  "moveEarlier": "Avancer {name}",
+  "moveLater": "Reculer {name}",
+  "joinPreview": "Aperçu de l’image assemblée",
+  "joinScaled": "L’image assemblée ferait {full}, plus que ce que les navigateurs de téléphone peuvent dessiner. Elle est donc enregistrée en {size}.",
+  "downloadJoined": "Télécharger l’image assemblée ({w} × {h} px)",
+  "savedJoined": "{file} enregistré, {w} × {h} px ({bytes}).",
+  "verticalFile": "assemblage-vertical.{ext}",
+  "horizontalFile": "assemblage-horizontal.{ext}"
+}

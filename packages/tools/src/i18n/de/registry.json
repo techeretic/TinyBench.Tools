@@ -1328,6 +1328,54 @@
           "a": "Komprimiere ein Foto mit „Bilder komprimieren“ und lege dann das Original und die komprimierte Kopie hier ab. Die Heatmap zeigt, wo Details verloren gegangen sind, und SSIM und PSNR drücken es in Zahlen aus."
         }
       ]
+    },
+    "image-splitter": {
+      "name": "Bild aufteilen und zusammenfügen",
+      "summary": "Teile ein Bild in ein Raster, in Karussell-Teile oder in die Einzelbilder eines Spritesheets, oder füge mehrere Bilder zu einem zusammen.",
+      "description": "Teile ein Bild in ein Raster für ein nahtloses Karussell oder dein Profil, in gleiche Streifen oder in Teile, um ein Poster auf mehreren Seiten zu drucken. Die Vorschau zeigt jeden Schnitt. Mit einem Steg lässt du zwischen den Teilen einen Streifen weg, damit das Bild auch mit Lücken zusammenpasst. Schneide ein Spritesheet nach Größe, Versatz und Abstand in seine Einzelbilder und lass leere Einzelbilder weg. Die Teile werden in Leserichtung oder nach Zeile und Spalte nummeriert und als ZIP mit PNG- (pixelgenau), JPEG- oder WebP-Dateien heruntergeladen. Der zweite Modus macht das Gegenteil: Er fügt Bilder untereinander oder nebeneinander zu einem langen Bild zusammen, mit Abstand und Hintergrundfarbe. Nichts wird hochgeladen.",
+      "keywords": [
+        "bild teilen",
+        "bild in teile schneiden",
+        "bild aufteilen",
+        "bild in raster aufteilen",
+        "bild in 9 teile teilen",
+        "bild für karussell teilen",
+        "nahtloses karussell",
+        "profilraster erstellen",
+        "spritesheet zerschneiden",
+        "poster auf mehrere seiten drucken",
+        "bilder zusammenfügen",
+        "bilder verbinden",
+        "zwei bilder nebeneinander",
+        "bilder untereinander zusammenfügen"
+      ],
+      "howTo": [
+        "Lege ein Bild ab und wähle ein Raster (3 × 3, 1 × 3 für ein Karussell oder eigene Zeilen und Spalten) oder die Einzelbilder eines Spritesheets.",
+        "Prüfe die Schnittlinien in der Vorschau. Füge einen Steg hinzu, wenn die Teile mit Lücken angezeigt werden, und wähle Format und Dateinamen.",
+        "Lade die Teile als ZIP herunter. Für den umgekehrten Weg wechsle zu „Bilder zusammenfügen“, lege mehrere Bilder ab und lade ein einziges Bild herunter."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Bilder hochgeladen?",
+          "a": "Nein. Das Aufteilen und Zusammenfügen passiert in deinem Browser, und deine Bilder verlassen nie dein Gerät."
+        },
+        {
+          "q": "Passen die Teile genau zusammen?",
+          "a": "Ja. Jeder Schnitt liegt auf einem ganzen Pixel, und kein Teil wird in der Größe verändert. Wieder zusammengesetzt ergeben PNG-Teile deshalb Pixel für Pixel das Original. Wenn sich die Größe nicht glatt teilen lässt, sind manche Teile ein Pixel größer."
+        },
+        {
+          "q": "Wofür ist der Steg?",
+          "a": "Manche Apps zeigen Beiträge im Raster mit einer schmalen Lücke dazwischen, und gedruckte Teile können einen Rand verlieren. Ein Steg lässt zwischen den Teilen einen Streifen dieser Breite weg. So läuft das Bild natürlich über die Lücken weiter, statt verschoben auszusehen."
+        },
+        {
+          "q": "Wie poste ich ein nahtloses Karussell?",
+          "a": "Nimm ein breites Bild, wähle 1 × 3 (oder 1 × so viele Teile, wie du willst), lade es herunter und poste die nummerierten Teile der Reihe nach. Für ein quadratisches Karussell sollte das Bild dreimal so breit wie hoch sein."
+        },
+        {
+          "q": "Kann es Spritesheets zerschneiden?",
+          "a": "Ja. Wähle „Einzelbilder eines Spritesheets“ und gib die Größe der Einzelbilder, den Versatz des ersten und den Abstand zwischen ihnen an, falls es einen gibt. Leere, ganz transparente Einzelbilder kannst du weglassen."
+        }
+      ]
     }
   }
 }

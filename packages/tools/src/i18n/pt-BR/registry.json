@@ -1284,6 +1284,54 @@
           "a": "Comprima uma foto com Comprimir imagens e solte aqui o original e a cópia comprimida. O mapa de calor mostra onde se perdeu detalhe, e o SSIM e o PSNR colocam isso em números."
         }
       ]
+    },
+    "image-splitter": {
+      "name": "Dividir e juntar imagens",
+      "summary": "Corte uma imagem em grade, em partes de um carrossel ou nos quadros de uma folha de sprites, ou junte várias imagens em uma só.",
+      "description": "Divida uma imagem em grade para um carrossel contínuo ou para o seu perfil, em faixas iguais ou em partes para imprimir um pôster em várias páginas. A prévia mostra cada corte, e você pode deixar de fora uma faixa entre as partes para a imagem continuar alinhada quando elas aparecem com espaços. Corte uma folha de sprites em quadros pelo tamanho, início e espaço entre eles, sem os quadros vazios. As partes são numeradas na ordem de leitura ou por linha e coluna, e baixadas em um ZIP de arquivos PNG (exatos em cada pixel), JPEG ou WebP. O segundo modo faz o contrário: junta imagens de cima para baixo ou lado a lado em uma única imagem longa, com espaço entre elas e cor de fundo. Nada é enviado.",
+      "keywords": [
+        "dividir imagem",
+        "dividir imagem em partes",
+        "cortar imagem em grade",
+        "dividir imagem em 9",
+        "dividir foto para carrossel",
+        "carrossel contínuo",
+        "grade de fotos para perfil",
+        "cortar folha de sprites",
+        "imprimir pôster em várias folhas",
+        "juntar imagens",
+        "unir imagens",
+        "juntar fotos em uma só",
+        "combinar imagens na vertical",
+        "juntar duas fotos"
+      ],
+      "howTo": [
+        "Solte uma imagem e escolha uma grade (3 × 3, 1 × 3 para um carrossel ou as linhas e colunas que quiser) ou os quadros de uma folha de sprites.",
+        "Confira as linhas de corte na prévia; adicione uma margem se as partes forem mostradas com espaços e escolha o formato e os nomes dos arquivos.",
+        "Baixe as partes em um ZIP. Para fazer o contrário, mude para “Juntar imagens”, solte várias e baixe uma única imagem combinada."
+      ],
+      "faq": [
+        {
+          "q": "Minhas imagens são enviadas?",
+          "a": "Não. O corte e a junção acontecem no seu navegador, e suas imagens nunca saem do seu dispositivo."
+        },
+        {
+          "q": "As partes vão se encaixar com exatidão?",
+          "a": "Sim. Cada corte cai em um pixel inteiro e nenhuma parte é redimensionada, então as partes em PNG, colocadas juntas de novo, formam o original pixel por pixel. Quando o tamanho não se divide de forma exata, algumas partes ficam um pixel maiores."
+        },
+        {
+          "q": "Para que serve a margem entre partes?",
+          "a": "Alguns aplicativos mostram as publicações em grade com um pequeno espaço entre elas, e partes impressas podem perder uma margem. Esse ajuste deixa de fora uma faixa dessa largura entre as partes, para a imagem continuar naturalmente através dos espaços em vez de parecer deslocada."
+        },
+        {
+          "q": "Como publico um carrossel contínuo?",
+          "a": "Use uma imagem larga, escolha 1 × 3 (ou 1 × quantas partes quiser), baixe e publique as partes numeradas em ordem. Para um carrossel quadrado, faça a imagem com largura igual a três vezes a altura."
+        },
+        {
+          "q": "Dá para cortar folhas de sprites?",
+          "a": "Sim. Escolha “Quadros de uma folha de sprites” e defina o tamanho do quadro, onde começa o primeiro e o espaço entre eles, se houver. Quadros vazios, totalmente transparentes, podem ser ignorados."
+        }
+      ]
     }
   }
 }

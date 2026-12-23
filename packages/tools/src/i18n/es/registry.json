@@ -1288,6 +1288,54 @@
           "a": "Comprime una foto con Comprimir imágenes y suelta aquí el original y la copia comprimida. El mapa de calor muestra dónde se perdió detalle, y el SSIM y el PSNR lo expresan en números."
         }
       ]
+    },
+    "image-splitter": {
+      "name": "Dividir y unir imágenes",
+      "summary": "Corta una imagen en una cuadrícula, en las partes de un carrusel o en los fotogramas de una hoja de sprites, o une varias imágenes en una.",
+      "description": "Divide una imagen en una cuadrícula para un carrusel continuo o para tu perfil, en franjas iguales o en piezas para imprimir un póster en varias páginas. La vista previa muestra cada corte, y puedes dejar fuera una franja entre las piezas para que la imagen siga encajando cuando se muestren con huecos. Corta una hoja de sprites en sus fotogramas según el tamaño, el inicio y la separación, sin los fotogramas vacíos. Las piezas se numeran en orden de lectura o por fila y columna, y se descargan en un ZIP de archivos PNG (exactos al píxel), JPEG o WebP. El segundo modo hace lo contrario: une imágenes de arriba abajo o lado a lado en una sola imagen larga, con espacio entre ellas y color de fondo. No se sube nada.",
+      "keywords": [
+        "dividir imagen",
+        "dividir imagen en partes",
+        "cortar imagen en cuadrícula",
+        "dividir imagen en 9",
+        "dividir foto para carrusel",
+        "carrusel continuo",
+        "cuadrícula de fotos para perfil",
+        "cortar hoja de sprites",
+        "imprimir póster en varias hojas",
+        "unir imágenes",
+        "juntar imágenes",
+        "unir fotos en una sola",
+        "combinar imágenes en vertical",
+        "juntar dos fotos"
+      ],
+      "howTo": [
+        "Suelta una imagen y elige una cuadrícula (3 × 3, 1 × 3 para un carrusel o las filas y columnas que quieras) o los fotogramas de una hoja de sprites.",
+        "Revisa las líneas de corte en la vista previa; añade un margen si las piezas se van a mostrar con huecos, y elige el formato y los nombres de archivo.",
+        "Descarga las piezas en un ZIP. Para hacer lo contrario, cambia a «Unir imágenes», suelta varias y descarga una sola imagen combinada."
+      ],
+      "faq": [
+        {
+          "q": "¿Se suben mis imágenes?",
+          "a": "No. Los cortes y las uniones se hacen en tu navegador, y tus imágenes nunca salen de tu dispositivo."
+        },
+        {
+          "q": "¿Las piezas encajarán a la perfección?",
+          "a": "Sí. Cada corte cae en un píxel entero y ninguna pieza cambia de tamaño, así que las piezas PNG vueltas a juntar dan el original píxel a píxel. Cuando el tamaño no se divide de forma exacta, algunas piezas son un píxel más grandes."
+        },
+        {
+          "q": "¿Para qué sirve el margen entre piezas?",
+          "a": "Algunas aplicaciones muestran las publicaciones en cuadrícula con un pequeño hueco entre ellas, y las piezas impresas pueden perder un margen. Este ajuste deja fuera una franja de ese ancho entre las piezas, para que la imagen continúe de forma natural a través de los huecos en lugar de verse desplazada."
+        },
+        {
+          "q": "¿Cómo publico un carrusel continuo?",
+          "a": "Usa una imagen ancha, elige 1 × 3 (o 1 × el número de partes que quieras), descarga y publica las piezas numeradas en orden. Para un carrusel cuadrado, haz que la imagen sea tres veces más ancha que alta."
+        },
+        {
+          "q": "¿Puede cortar hojas de sprites?",
+          "a": "Sí. Elige «Fotogramas de una hoja de sprites» e indica el tamaño del fotograma, dónde empieza el primero y la separación entre ellos, si la hay. Los fotogramas vacíos, totalmente transparentes, se pueden omitir."
+        }
+      ]
     }
   }
 }

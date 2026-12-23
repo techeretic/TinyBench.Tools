@@ -1,0 +1,79 @@
+{
+  "mode": "Modo",
+  "split": "Dividir una imagen",
+  "join": "Unir imágenes",
+  "drop": "Suelta la imagen que quieres dividir o <u>elígela</u>",
+  "dropAnother": "{name} ({size}): suelta otra o <u>elígela</u>",
+  "splitInto": "Dividir en",
+  "grid": "Cuadrícula",
+  "sprite": "Fotogramas de una hoja de sprites",
+  "commonGrids": "Cuadrículas habituales",
+  "carousel": "{grid} (carrusel)",
+  "slices": "{grid} (franjas)",
+  "rows": "Filas",
+  "columns": "Columnas",
+  "gutter": "Margen entre piezas (px)",
+  "gutterHelp": "El margen deja fuera una franja entre las piezas: úsalo cuando se muestren con huecos entre ellas (la cuadrícula de un perfil) o se impriman con márgenes, para que la imagen siga encajando a través de los huecos.",
+  "gutterTooWide": "El margen es demasiado ancho para tantas piezas.",
+  "frameW": "Ancho del fotograma (px)",
+  "frameH": "Alto del fotograma (px)",
+  "offsetX": "Inicio desde la izquierda (px)",
+  "offsetY": "Inicio desde arriba (px)",
+  "spacingX": "Separación horizontal (px)",
+  "spacingY": "Separación vertical (px)",
+  "skipEmpty": "Omitir los fotogramas vacíos (totalmente transparentes)",
+  "pngExact": "PNG (exacto)",
+  "fileNames": "Nombres de archivo",
+  "byNumber": "imagen-01, 02, …",
+  "byRowCol": "imagen-r1-c1, …",
+  "preview": "{name}, con las líneas de corte dibujadas encima",
+  "tiles": {
+    "one": "{n} pieza de {size}.",
+    "other": "{n} piezas de {size} cada una."
+  },
+  "frames": {
+    "one": "{n} fotograma de {size}.",
+    "other": "{n} fotogramas de {size} cada uno."
+  },
+  "noFrames": "0 fotogramas.",
+  "uneven": "El tamaño no se divide de forma exacta, así que algunas piezas son 1 píxel más grandes; juntas siguen formando la imagen completa.",
+  "cutting": "Cortando…",
+  "downloadTiles": "Descargar las piezas (ZIP)",
+  "allEmpty": "Todos los fotogramas están vacíos. Comprueba el tamaño del fotograma y el inicio.",
+  "savedTiles": {
+    "one": "Se guardó {n} pieza en un ZIP ({size}).",
+    "other": "Se guardaron {n} piezas en un ZIP ({size})."
+  },
+  "savedFrames": {
+    "one": "Se guardó {n} fotograma en un ZIP ({size}).",
+    "other": "Se guardaron {n} fotogramas en un ZIP ({size})."
+  },
+  "leftOut": {
+    "one": "Se omitió {n} fotograma vacío.",
+    "other": "Se omitieron {n} fotogramas vacíos."
+  },
+  "tilesFile": "{name}-{grid}.zip",
+  "framesFile": "{name}-fotogramas.zip",
+  "dropJoin": "Suelta las imágenes que quieres unir o <u>elígelas</u>",
+  "dropMore": {
+    "one": "{n} imagen: suelta más o <u>elígelas</u>",
+    "other": "{n} imágenes: suelta más o <u>elígelas</u>"
+  },
+  "direction": "Dirección",
+  "vertical": "De arriba abajo",
+  "horizontal": "De izquierda a derecha",
+  "sizes": "Tamaños",
+  "sameWidth": "Mismo ancho",
+  "sameHeight": "Mismo alto",
+  "keepSizes": "Conservar tamaños",
+  "gap": "Espacio (px)",
+  "order": "Imágenes en orden",
+  "moveEarlier": "Mover {name} antes",
+  "moveLater": "Mover {name} después",
+  "joinPreview": "Vista previa de la imagen unida",
+  "joinScaled": "La imagen unida mediría {full}, más de lo que pueden dibujar los navegadores de teléfonos, así que se guarda en {size}.",
+  "downloadJoined": "Descargar la imagen unida ({w} × {h} px)",
+  "savedJoined": "Se guardó {file}, {w} × {h} px ({bytes}).",
+  "verticalFile": "union-vertical.{ext}",
+  "horizontalFile": "union-horizontal.{ext}"
+}

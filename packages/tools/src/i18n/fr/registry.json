@@ -1374,6 +1374,54 @@
           "a": "Compressez une photo avec Compresser des images, puis déposez ici l’original et la copie compressée. La carte de chaleur montre où des détails ont été perdus, et le SSIM et le PSNR l’expriment en chiffres."
         }
       ]
+    },
+    "image-splitter": {
+      "name": "Découper et assembler des images",
+      "summary": "Découpez une image en grille, en vues de carrousel ou en images de planche de sprites, ou assemblez plusieurs images en une seule.",
+      "description": "Découpez une image en grille pour un carrousel continu ou un profil, en bandes égales, ou en morceaux pour imprimer une affiche sur plusieurs pages. L’aperçu montre chaque découpe, et vous pouvez laisser de côté une bande entre les morceaux pour que l’image reste alignée quand ils sont affichés avec des espaces. Découpez une planche de sprites selon la taille des images, le décalage et l’espacement, sans les images vides. Les morceaux sont numérotés dans l’ordre de lecture ou par ligne et colonne, et se téléchargent dans un ZIP de fichiers PNG (exacts au pixel près), JPEG ou WebP. Le second mode fait l’inverse : il assemble des images de haut en bas ou côte à côte en une seule longue image, avec un espace et une couleur de fond. Rien n’est envoyé.",
+      "keywords": [
+        "découper une image",
+        "découper une image en plusieurs parties",
+        "découper une image en grille",
+        "découper une image en 9",
+        "découper une photo pour un carrousel",
+        "carrousel continu",
+        "grille de photos pour profil",
+        "découper une planche de sprites",
+        "imprimer une affiche sur plusieurs feuilles",
+        "assembler des images",
+        "fusionner des images",
+        "coller deux photos ensemble",
+        "assembler des images verticalement",
+        "réunir plusieurs photos en une"
+      ],
+      "howTo": [
+        "Déposez une image et choisissez une grille (3 × 3, 1 × 3 pour un carrousel, ou vos propres lignes et colonnes) ou les images d’une planche de sprites.",
+        "Vérifiez les lignes de découpe dans l’aperçu ; ajoutez une marge si les morceaux seront affichés avec des espaces, puis choisissez le format et les noms des fichiers.",
+        "Téléchargez les morceaux dans un ZIP. Pour faire l’inverse, passez à « Assembler des images », déposez-en plusieurs et téléchargez une seule image."
+      ],
+      "faq": [
+        {
+          "q": "Mes images sont-elles envoyées quelque part ?",
+          "a": "Non. La découpe et l’assemblage se font dans votre navigateur, et vos images ne quittent jamais votre appareil."
+        },
+        {
+          "q": "Les morceaux s’aligneront-ils exactement ?",
+          "a": "Oui. Chaque découpe tombe sur un pixel entier et aucun morceau n’est redimensionné : remis ensemble, les morceaux PNG redonnent l’original au pixel près. Quand la taille ne se divise pas exactement, certains morceaux ont un pixel de plus."
+        },
+        {
+          "q": "À quoi sert la marge entre morceaux ?",
+          "a": "Certaines applications affichent les publications en grille avec un léger espace entre elles, et les morceaux imprimés peuvent perdre une marge. Ce réglage laisse de côté une bande de cette largeur entre les morceaux : l’image se poursuit naturellement d’un morceau à l’autre au lieu de sembler décalée."
+        },
+        {
+          "q": "Comment publier un carrousel continu ?",
+          "a": "Prenez une image large, choisissez 1 × 3 (ou 1 × le nombre de vues voulu), téléchargez, puis publiez les morceaux numérotés dans l’ordre. Pour un carrousel carré, l’image doit être trois fois plus large que haute."
+        },
+        {
+          "q": "Peut-il découper des planches de sprites ?",
+          "a": "Oui. Choisissez « Images d’une planche de sprites » et indiquez la taille d’une image, le décalage de la première et l’espacement éventuel entre elles. Les images vides, entièrement transparentes, peuvent être ignorées."
+        }
+      ]
     }
   }
 }

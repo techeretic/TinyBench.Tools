@@ -1,0 +1,79 @@
+{
+  "mode": "Modus",
+  "split": "Bild aufteilen",
+  "join": "Bilder zusammenfügen",
+  "drop": "Bild zum Aufteilen ablegen oder <u>auswählen</u>",
+  "dropAnother": "{name} ({size}): anderes ablegen oder <u>auswählen</u>",
+  "splitInto": "Aufteilen in",
+  "grid": "Raster",
+  "sprite": "Einzelbilder eines Spritesheets",
+  "commonGrids": "Gängige Raster",
+  "carousel": "{grid} (Karussell)",
+  "slices": "{grid} (Streifen)",
+  "rows": "Zeilen",
+  "columns": "Spalten",
+  "gutter": "Steg zwischen Teilen (px)",
+  "gutterHelp": "Ein Steg lässt zwischen den Teilen einen Streifen weg. Nutze ihn, wenn die Teile mit Lücken angezeigt werden (Profilraster) oder mit Rand gedruckt werden. So passt das Bild über die Lücken hinweg zusammen.",
+  "gutterTooWide": "Der Steg ist zu breit für so viele Teile.",
+  "frameW": "Breite Einzelbild (px)",
+  "frameH": "Höhe Einzelbild (px)",
+  "offsetX": "Versatz links (px)",
+  "offsetY": "Versatz oben (px)",
+  "spacingX": "Abstand waagerecht (px)",
+  "spacingY": "Abstand senkrecht (px)",
+  "skipEmpty": "Leere (ganz transparente) Einzelbilder weglassen",
+  "pngExact": "PNG (exakt)",
+  "fileNames": "Dateinamen",
+  "byNumber": "bild-01, 02, …",
+  "byRowCol": "bild-r1-c1, …",
+  "preview": "{name} mit eingezeichneten Schnittlinien",
+  "tiles": {
+    "one": "{n} Teil mit {size}.",
+    "other": "{n} Teile mit je {size}."
+  },
+  "frames": {
+    "one": "{n} Einzelbild mit {size}.",
+    "other": "{n} Einzelbilder mit je {size}."
+  },
+  "noFrames": "0 Einzelbilder.",
+  "uneven": "Die Größe lässt sich nicht glatt teilen, deshalb sind manche Teile 1 Pixel größer. Zusammen ergeben sie trotzdem das ganze Bild.",
+  "cutting": "Wird aufgeteilt …",
+  "downloadTiles": "Teile herunterladen (ZIP)",
+  "allEmpty": "Alle Einzelbilder sind leer. Prüfe die Größe der Einzelbilder und den Versatz.",
+  "savedTiles": {
+    "one": "{n} Teil in einem ZIP gespeichert ({size}).",
+    "other": "{n} Teile in einem ZIP gespeichert ({size})."
+  },
+  "savedFrames": {
+    "one": "{n} Einzelbild in einem ZIP gespeichert ({size}).",
+    "other": "{n} Einzelbilder in einem ZIP gespeichert ({size})."
+  },
+  "leftOut": {
+    "one": "{n} leeres Einzelbild wurde weggelassen.",
+    "other": "{n} leere Einzelbilder wurden weggelassen."
+  },
+  "tilesFile": "{name}-{grid}.zip",
+  "framesFile": "{name}-einzelbilder.zip",
+  "dropJoin": "Bilder zum Zusammenfügen ablegen oder <u>auswählen</u>",
+  "dropMore": {
+    "one": "{n} Bild: weitere ablegen oder <u>auswählen</u>",
+    "other": "{n} Bilder: weitere ablegen oder <u>auswählen</u>"
+  },
+  "direction": "Richtung",
+  "vertical": "Von oben nach unten",
+  "horizontal": "Von links nach rechts",
+  "sizes": "Größen",
+  "sameWidth": "Gleiche Breite",
+  "sameHeight": "Gleiche Höhe",
+  "keepSizes": "Größen behalten",
+  "gap": "Abstand (px)",
+  "order": "Bilder in Reihenfolge",
+  "moveEarlier": "{name} nach vorn verschieben",
+  "moveLater": "{name} nach hinten verschieben",
+  "joinPreview": "Vorschau des zusammengefügten Bildes",
+  "joinScaled": "Das zusammengefügte Bild wäre {full} groß. Das ist mehr, als Handy-Browser darstellen können, deshalb wird es mit {size} gespeichert.",
+  "downloadJoined": "Zusammengefügtes Bild herunterladen ({w} × {h} px)",
+  "savedJoined": "{file} gespeichert, {w} × {h} px ({bytes}).",
+  "verticalFile": "zusammengefuegt-senkrecht.{ext}",
+  "horizontalFile": "zusammengefuegt-waagerecht.{ext}"
+}
