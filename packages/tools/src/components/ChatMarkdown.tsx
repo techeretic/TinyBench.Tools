@@ -17,6 +17,7 @@ import sql from 'highlight.js/lib/languages/sql';
 import typescript from 'highlight.js/lib/languages/typescript';
 import xml from 'highlight.js/lib/languages/xml';
 import yaml from 'highlight.js/lib/languages/yaml';
+import { blockRemote } from '../lib/remote-content';
 import { tu } from './ui';
 import { messages } from '../i18n';
 import en from '../i18n/en/data-view';
@@ -47,7 +48,8 @@ const md = new Marked({
   },
 });
 
-export const renderMarkdown = (text: string) => DOMPurify.sanitize(md.parse(text, { async: false }) as string, { ADD_ATTR: ['target'] });
+/** Images from other sites become links: a model can be talked into putting private text in an image's address. */
+export const renderMarkdown = (text: string) => blockRemote(DOMPurify.sanitize(md.parse(text, { async: false }) as string, { ADD_ATTR: ['target'] })).html;
 
 /** Markdown from a model: sanitized, code highlighted, each block with a copy button. */
 export default function ChatMarkdown({ text }: { text: string }) {

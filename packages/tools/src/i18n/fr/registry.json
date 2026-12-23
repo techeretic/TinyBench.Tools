@@ -1426,7 +1426,7 @@
     "screenshot-beautifier": {
       "name": "Embellir des captures d’écran",
       "summary": "Collez une capture d’écran, ajoutez un fond, une marge, une ombre et un cadre de fenêtre, puis copiez-la ou téléchargez-la.",
-      "description": "Rendez vos captures d’écran prêtes à partager. Collez-en une avec ⌘V ou Ctrl+V : elle est placée sur un dégradé, avec une marge, des coins arrondis et une ombre douce. Copiez ensuite le résultat directement dans le presse-papiers. Remplacez le fond par une couleur ou votre propre image, ajoutez un cadre de fenêtre clair ou sombre, choisissez une taille pour les réseaux sociaux ou les diapositives, floutez ou pixelisez ce qui est privé, dessinez des flèches, des cadres et du texte, et ajoutez un filigrane. L’outil enregistre un PNG net en 1×, 2× ou 3×. Tout se passe dans votre navigateur.",
+      "description": "Rendez vos captures d’écran prêtes à partager. Collez-en une avec ⌘V ou Ctrl+V : elle est placée sur un dégradé, avec une marge, des coins arrondis et une ombre douce. Copiez ensuite le résultat directement dans le presse-papiers. Remplacez le fond par une couleur ou votre propre image, ajoutez un cadre de fenêtre clair ou sombre, choisissez une taille pour les réseaux sociaux ou les diapositives, masquez, floutez ou pixelisez ce qui est privé, dessinez des flèches, des cadres et du texte, et ajoutez un filigrane. L’outil enregistre un PNG net en 1×, 2× ou 3×. Tout se passe dans votre navigateur.",
       "keywords": [
         "embellir une capture d’écran",
         "améliorer une capture d’écran",
@@ -1443,7 +1443,7 @@
       ],
       "howTo": [
         "Collez une capture d’écran (⌘V ou Ctrl+V) ou déposez une image. Elle est mise en forme aussitôt.",
-        "Réglez le fond, la marge, les coins, l’ombre, le cadre et la taille ; faites glisser sur la capture pour flouter, pixeliser, encadrer, pointer ou écrire.",
+        "Réglez le fond, la marge, les coins, l’ombre, le cadre et la taille ; faites glisser sur la capture pour masquer, flouter, pixeliser, encadrer, pointer ou écrire.",
         "Copiez l’image pour la coller où vous voulez, ou téléchargez le PNG."
       ],
       "faq": [
@@ -1457,7 +1457,7 @@
         },
         {
           "q": "Un texte flouté est-il sûr ?",
-          "a": "Flouter et pixeliser modifient les pixels de l’image enregistrée, et les pixels d’origine n’y sont pas conservés. Pour quelque chose de très sensible, utilisez « Pixeliser » sur une zone large."
+          "a": "Flouter et pixeliser modifient les pixels de l’image enregistrée, et les pixels d’origine n’y sont pas conservés. Il reste toutefois des traces des formes, à partir desquelles on peut parfois retrouver un texte court, comme un numéro. Pour toute donnée sensible, utilisez « Cadre opaque » : rien de ce qui se trouvait dessous ne figure dans l’image enregistrée."
         },
         {
           "q": "Quelles tailles puis-je obtenir ?",

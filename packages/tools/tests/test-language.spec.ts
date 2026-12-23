@@ -1002,7 +1002,7 @@ test('screenshot-beautifier', async ({ page }) => {
   await page.getByRole('radio', { name: '3×' }).click();
   // Everything that can be drawn.
   const tools = page.getByRole('radiogroup').nth(1).getByRole('radio');
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     await tools.nth(i).click();
     await canvas.scrollIntoViewIfNeeded();
     const b = (await canvas.boundingBox())!;

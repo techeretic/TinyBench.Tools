@@ -1336,7 +1336,7 @@
     "screenshot-beautifier": {
       "name": "Embelezar capturas de tela",
       "summary": "Cole uma captura de tela, adicione fundo, margem, sombra e moldura de janela, e copie ou baixe.",
-      "description": "Deixe suas capturas de tela prontas para compartilhar. Cole uma com ⌘V ou Ctrl+V e ela é colocada sobre um gradiente, com margem, cantos arredondados e uma sombra suave; copie o resultado direto para a área de transferência. Troque o fundo por uma cor ou pela sua própria imagem, adicione uma moldura de janela clara ou escura, escolha um tamanho para redes sociais ou slides, desfoque ou pixele o que for privado, desenhe setas, caixas e texto, e adicione uma marca d’água. Salva um PNG nítido em 1×, 2× ou 3×. Tudo acontece no seu navegador.",
+      "description": "Deixe suas capturas de tela prontas para compartilhar. Cole uma com ⌘V ou Ctrl+V e ela é colocada sobre um gradiente, com margem, cantos arredondados e uma sombra suave; copie o resultado direto para a área de transferência. Troque o fundo por uma cor ou pela sua própria imagem, adicione uma moldura de janela clara ou escura, escolha um tamanho para redes sociais ou slides, cubra, desfoque ou pixele o que for privado, desenhe setas, caixas e texto, e adicione uma marca d’água. Salva um PNG nítido em 1×, 2× ou 3×. Tudo acontece no seu navegador.",
       "keywords": [
         "embelezar captura de tela",
         "melhorar print de tela",
@@ -1354,7 +1354,7 @@
       ],
       "howTo": [
         "Cole uma captura de tela (⌘V ou Ctrl+V) ou solte uma imagem. O estilo é aplicado na hora.",
-        "Ajuste o fundo, a margem, os cantos, a sombra, a moldura e o tamanho; arraste sobre a captura para desfocar, pixelar, destacar com uma caixa, apontar ou escrever.",
+        "Ajuste o fundo, a margem, os cantos, a sombra, a moldura e o tamanho; arraste sobre a captura para cobrir, desfocar, pixelar, destacar com uma caixa, apontar ou escrever.",
         "Copie a imagem para colar onde quiser ou baixe o PNG."
       ],
       "faq": [
@@ -1368,7 +1368,7 @@
         },
         {
           "q": "Texto desfocado é seguro?",
-          "a": "Desfocar e pixelar mudam os pixels da imagem salva, e os pixels originais não são mantidos nela. Para algo muito sensível, use “Pixelar” em uma área generosa."
+          "a": "Desfocar e pixelar mudam os pixels da imagem salva, e os pixels originais não são mantidos nela. Mesmo assim, restam traços das formas, e às vezes dá para deduzir deles um texto curto, como um número. Para qualquer coisa sensível, use “Caixa opaca”: nada do que estava embaixo dela fica na imagem salva."
         },
         {
           "q": "Que tamanhos posso fazer?",

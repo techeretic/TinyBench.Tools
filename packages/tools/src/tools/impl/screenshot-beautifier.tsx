@@ -13,7 +13,7 @@ const ti = messages('image', imageEn);
 const MAX_PIXELS = 16_000_000;
 /** [saved value, shape, ratio]: the first and "Link card" have names in the message file. */
 const ASPECTS: [string, 'fit' | 'linkCard' | `${number}:${number}`, number][] = [['auto', 'fit', 0], ['1', '1:1', 1], ['0.8', '4:5', 4 / 5], ['1.7778', '16:9', 16 / 9], ['0.5625', '9:16', 9 / 16], ['1.91', 'linkCard', 1.91], ['1.3333', '4:3', 4 / 3]];
-const TOOLS = ['box', 'arrow', 'text', 'blur', 'pixelate'] as const;
+const TOOLS = ['box', 'arrow', 'text', 'cover', 'blur', 'pixelate'] as const;
 type Tool = (typeof TOOLS)[number];
 type BgKind = 'gradient' | 'solid' | 'image' | 'none';
 const SHADOW_CHOICES = SHADOWS.filter(([, l]) => !l.some((x) => x.inset));
@@ -202,7 +202,7 @@ export default function ScreenshotBeautifier() {
                 <Fixed width={220}><Field label={t('textToPlace')} htmlFor="sb-text"><input id="sb-text" type="text" value={text} onChange={(e) => setText(e.target.value)} /></Field></Fixed>
               )}
             </Row>
-            <Note className="muted small">{t(tool === 'text' ? 'placeText' : tool === 'blur' || tool === 'pixelate' ? 'hide' : 'dragToDraw')}</Note>
+            <Note className="muted small">{t(tool === 'text' ? 'placeText' : tool === 'cover' ? 'coverHint' : tool === 'blur' || tool === 'pixelate' ? 'hide' : 'dragToDraw')}</Note>
             {marks.length > 0 && (
               <Chips>
                 {marks.map((m, i) => <Chip key={i} onClick={() => setMarks(marks.filter((_, j) => j !== i))} aria-label={tu('removeItem', { item: markLabel(m, i) })}>{markLabel(m, i)} ✕</Chip>)}
