@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import type { PDFDocument } from 'pdf-lib';
 import Icon from '../../components/Icon';
-import { downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
+import { downloadBlob, DropText, Dropzone, Segmented, tu } from '../../components/ui';
 import { baseName, loadPdfLib, pdfBlob } from '../../lib/pdf';
 import { previewPage } from '../../lib/pdf-stamp';
 import { stampWatermark, watermarkPdf, type WatermarkLayout, type WatermarkOpts } from '../../lib/pdf-steps';
 import { Button, Checkbox, Fixed, Grid2, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/watermark-pdf';
+
+const t = messages('watermark-pdf', en);
 
 type Layout = WatermarkLayout;
 type Opts = WatermarkOpts;
@@ -13,7 +17,7 @@ type Opts = WatermarkOpts;
 export default function WatermarkPdf() {
   const [file, setFile] = useState<File | null>(null);
   const [src, setSrc] = useState<PDFDocument | null>(null);
-  const [o, setO] = useState<Opts>({ text: 'CONFIDENTIAL', size: 60, color: '#d63031', opacity: 0.25, angle: 45, layout: 'center', bold: true });
+  const [o, setO] = useState<Opts>(() => ({ text: t('confidential'), size: 60, color: '#d63031', opacity: 0.25, angle: 45, layout: 'center', bold: true }));
   const [preview, setPreview] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -29,13 +33,13 @@ export default function WatermarkPdf() {
   useEffect(() => {
     if (!src) return;
     let live = true;
-    const t = setTimeout(async () => {
+    const timer = setTimeout(async () => {
       try {
         const url = await previewPage(src, 0, (doc, pages) => stampWatermark(doc, pages, o));
         if (live) { setPreview(url); setError(''); } else URL.revokeObjectURL(url);
       } catch (e) { if (live) setError((e as Error).message); }
     }, 250);
-    return () => { live = false; clearTimeout(t); };
+    return () => { live = false; clearTimeout(timer); };
   }, [src, o]);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
@@ -43,7 +47,7 @@ export default function WatermarkPdf() {
     if (!file) return;
     setBusy(true); setError('');
     try {
-      downloadBlob(pdfBlob(await watermarkPdf(await file.arrayBuffer(), o)), `${baseName(file.name)}-watermarked.pdf`);
+      downloadBlob(pdfBlob(await watermarkPdf(await file.arrayBuffer(), o)), t('fileName', { name: baseName(file.name) }));
     } catch (e) { setError((e as Error).message); }
     setBusy(false);
   };
@@ -51,37 +55,37 @@ export default function WatermarkPdf() {
   return (
     <Stack>
       <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={load}>
-        {file ? <><b>{file.name}</b> · {formatBytes(file.size)} — drop another to replace</> : <>Drop a PDF here, or <u>browse</u></>}
+        <DropText file={file} pdf />
       </Dropzone>
       {error && <p className="error">{error}</p>}
       {src && (
         <Grid2 top>
           <Stack>
             <Row>
-              <div><label>Watermark text</label><input type="text" value={o.text} onChange={(e) => set('text', e.target.value)} maxLength={80} /></div>
+              <div><label>{t('text')}</label><input type="text" value={o.text} onChange={(e) => set('text', e.target.value)} maxLength={80} /></div>
             </Row>
             <div className="chips flush">
-              {['CONFIDENTIAL', 'DRAFT', 'COPY', 'SAMPLE', 'DO NOT COPY'].map((t) => (
-                <button key={t} type="button" className="chip" onClick={() => set('text', t)}>{t}</button>
+              {(['confidential', 'draft', 'copy', 'sample', 'doNotCopy'] as const).map((k) => (
+                <button key={k} type="button" className="chip" onClick={() => set('text', t(k))}>{t(k)}</button>
               ))}
             </div>
             <Row>
-              <Fixed><label>Layout</label><Segmented<Layout> value={o.layout} onChange={(v) => set('layout', v)} options={[{ value: 'center', label: 'Centered' }, { value: 'tile', label: 'Tiled' }]} /></Fixed>
-              <Fixed><label>Angle</label><Segmented value={String(o.angle)} onChange={(v) => set('angle', Number(v))} options={[{ value: '0', label: '0°' }, { value: '45', label: '45°' }, { value: '-45', label: '−45°' }, { value: '90', label: '90°' }]} /></Fixed>
+              <Fixed><label>{t('layout')}</label><Segmented<Layout> value={o.layout} onChange={(v) => set('layout', v)} options={[{ value: 'center', label: t('centered') }, { value: 'tile', label: t('tiled') }]} /></Fixed>
+              <Fixed><label>{t('angle')}</label><Segmented value={String(o.angle)} onChange={(v) => set('angle', Number(v))} options={[{ value: '0', label: '0°' }, { value: '45', label: '45°' }, { value: '-45', label: '−45°' }, { value: '90', label: '90°' }]} /></Fixed>
             </Row>
             <Row>
-              <div><label>Size: {o.size}pt</label><input type="range" min={12} max={140} value={o.size} onChange={(e) => set('size', Number(e.target.value))} /></div>
-              <div><label>Opacity: {Math.round(o.opacity * 100)}%</label><input type="range" min={0.05} max={1} step={0.05} value={o.opacity} onChange={(e) => set('opacity', Number(e.target.value))} /></div>
+              <div><label>{tu('sizePt', { size: o.size })}</label><input type="range" min={12} max={140} value={o.size} onChange={(e) => set('size', Number(e.target.value))} /></div>
+              <div><label>{t('opacity', { percent: Math.round(o.opacity * 100) })}</label><input type="range" min={0.05} max={1} step={0.05} value={o.opacity} onChange={(e) => set('opacity', Number(e.target.value))} /></div>
             </Row>
             <Row align="center">
-              <label className="check shrink">Color <input type="color" value={o.color} onChange={(e) => set('color', e.target.value)} className="color-sm" /></label>
-              <Checkbox label="Bold" checked={o.bold} onChange={(e) => set('bold', e.target.checked)} />
+              <label className="check shrink">{tu('color')} <input type="color" value={o.color} onChange={(e) => set('color', e.target.value)} className="color-sm" /></label>
+              <Checkbox label={tu('bold')} checked={o.bold} onChange={(e) => set('bold', e.target.checked)} />
             </Row>
-            <Button className="u-self-flex-start" variant="primary" disabled={busy || !o.text.trim()} onClick={save}><Icon name="download" size={15} />{busy ? 'Stamping…' : `Watermark ${src.getPageCount()} pages`}</Button>
+            <Button className="u-self-flex-start" variant="primary" disabled={busy || !o.text.trim()} onClick={save}><Icon name="download" size={15} />{busy ? t('saving') : t('save', { n: src.getPageCount() })}</Button>
           </Stack>
           <div className="panel center-text">
-            <label>Preview · page 1</label>
-            {preview ? <img className="u-maxw-100pc-maxh-460-shadow-shadow-md" src={preview} alt="Preview of the watermarked page" /> : <p className="muted">Rendering…</p>}
+            <label>{tu('previewPage', { page: 1 })}</label>
+            {preview ? <img className="u-maxw-100pc-maxh-460-shadow-shadow-md" src={preview} alt={t('preview')} /> : <p className="muted">{tu('rendering')}</p>}
           </div>
         </Grid2>
       )}

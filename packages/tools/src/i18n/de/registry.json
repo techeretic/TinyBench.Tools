@@ -331,6 +331,35 @@
         "scripts"
       ]
     },
+    "watermark-pdf": {
+      "name": "Wasserzeichen in PDF einfügen",
+      "summary": "Schreib Text wie ENTWURF oder VERTRAULICH quer über die Seiten.",
+      "description": "Füge auf jeder Seite eines PDFs ein Wasserzeichen aus Text ein. Größe, Farbe, Deckkraft, Winkel und Position bestimmst du.",
+      "keywords": [
+        "wasserzeichen pdf",
+        "pdf wasserzeichen einfügen",
+        "wasserzeichen in pdf einfügen",
+        "pdf wasserzeichen erstellen",
+        "pdf wasserzeichen hinzufügen",
+        "pdf stempel",
+        "entwurf",
+        "vertraulich",
+        "pdf watermark"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Gib den Text des Wasserzeichens ein und passe das Aussehen in der Vorschau an.",
+        "Speichere das PDF mit Wasserzeichen."
+      ],
+      "faq": [
+        "privacy",
+        "scripts",
+        {
+          "q": "Kann man das Wasserzeichen entfernen?",
+          "a": "Es wird als normaler Inhalt auf die Seite geschrieben. Wer es darauf anlegt, kann es deshalb mit einem PDF-Editor entfernen. Es ist ein sichtbarer Hinweis, kein Schutz."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

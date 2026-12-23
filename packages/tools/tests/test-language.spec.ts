@@ -193,6 +193,30 @@ test('pdf-page-numbers', async ({ page, errors }) => {
   allowConsole(errors, /500 \(Internal Server Error\)/);
 });
 
+test('watermark-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'watermark-pdf');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await add(page, file('mixed.pdf'));
+  await expect(page.locator('.panel img')).toBeVisible();
+  await clean(page);
+  const text = page.locator('input[type=text]');
+  expect(await text.inputValue()).toMatch(/ÇÓÑFÍDÉÑTÍÁL/); // written on the pages in the page's language
+  await page.locator('.chip').nth(1).click();
+  await expect(text).toHaveValue(/DRÁFT/);
+  await page.getByRole('radio').nth(1).click();
+  await clean(page);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Wátérmárk 3 págés/).click()]);
+  expect(d.suggestedFilename()).toMatch(/wátérmárkéd\.pdf/);
+  await text.fill('🚀');
+  await expect(page.locator('.error')).toContainText('🚀');
+  await clean(page);
+});
+
 test('image-compressor', async ({ page }) => {
   await openInTestLanguage(page, 'image-compressor');
   await clean(page);

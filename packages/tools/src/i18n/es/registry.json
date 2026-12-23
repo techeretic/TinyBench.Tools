@@ -318,6 +318,34 @@
         "scripts"
       ]
     },
+    "watermark-pdf": {
+      "name": "Poner marca de agua en PDF",
+      "summary": "Pon un texto como BORRADOR o CONFIDENCIAL sobre las páginas.",
+      "description": "Añade una marca de agua de texto a cada página de un PDF. Puedes ajustar el tamaño, el color, la opacidad, el ángulo y la posición.",
+      "keywords": [
+        "marca de agua pdf",
+        "poner marca de agua a un pdf",
+        "agregar marca de agua pdf",
+        "insertar marca de agua pdf",
+        "sello pdf",
+        "borrador",
+        "confidencial",
+        "watermark pdf"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Escribe el texto de la marca de agua y ajusta su aspecto en la vista previa.",
+        "Guarda el PDF con la marca de agua."
+      ],
+      "faq": [
+        "privacy",
+        "scripts",
+        {
+          "q": "¿Se puede quitar la marca de agua?",
+          "a": "Se escribe como contenido normal de la página, así que alguien decidido podría quitarla con un editor de PDF. Es un aviso visible, no una protección."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",

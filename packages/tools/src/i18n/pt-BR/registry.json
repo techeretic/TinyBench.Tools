@@ -317,6 +317,35 @@
         "scripts"
       ]
     },
+    "watermark-pdf": {
+      "name": "Colocar marca d’água em PDF",
+      "summary": "Coloque um texto como RASCUNHO ou CONFIDENCIAL sobre as páginas.",
+      "description": "Adicione uma marca d’água de texto a cada página de um PDF. Você ajusta o tamanho, a cor, a opacidade, o ângulo e a posição.",
+      "keywords": [
+        "marca d'água pdf",
+        "colocar marca d'água em pdf",
+        "inserir marca d'água pdf",
+        "adicionar marca d'água pdf",
+        "marca dagua pdf",
+        "carimbo pdf",
+        "rascunho",
+        "confidencial",
+        "watermark pdf"
+      ],
+      "howTo": [
+        "Adicione um PDF.",
+        "Digite o texto da marca d’água e ajuste a aparência na prévia.",
+        "Salve o PDF com a marca d’água."
+      ],
+      "faq": [
+        "privacy",
+        "scripts",
+        {
+          "q": "Dá para remover a marca d’água?",
+          "a": "Ela é escrita como conteúdo normal da página, então uma pessoa decidida poderia removê-la com um editor de PDF. É um aviso visível, não uma proteção."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "Extrair texto de PDF",
       "summary": "Extraia o texto de um PDF, página por página.",

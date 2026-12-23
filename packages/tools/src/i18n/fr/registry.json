@@ -344,6 +344,35 @@
         "scripts"
       ]
     },
+    "watermark-pdf": {
+      "name": "Ajouter un filigrane à un PDF",
+      "summary": "Inscrivez un texte comme BROUILLON ou CONFIDENTIEL en travers des pages.",
+      "description": "Ajoutez un filigrane en texte à chaque page d’un PDF. Réglez sa taille, sa couleur, son opacité, son angle et sa position.",
+      "keywords": [
+        "filigrane pdf",
+        "ajouter filigrane pdf",
+        "mettre un filigrane sur un pdf",
+        "insérer filigrane pdf",
+        "filigraner pdf",
+        "tampon pdf",
+        "brouillon",
+        "confidentiel",
+        "watermark pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Saisissez le texte du filigrane et réglez son apparence dans l’aperçu.",
+        "Enregistrez le PDF avec son filigrane."
+      ],
+      "faq": [
+        "privacy",
+        "scripts",
+        {
+          "q": "Peut-on retirer le filigrane ?",
+          "a": "Le filigrane est inscrit comme un contenu ordinaire de la page : une personne déterminée pourrait donc le retirer avec un éditeur de PDF. C’est une mention visible, pas une protection."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

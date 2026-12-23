@@ -410,6 +410,12 @@
     "tools.pdf-page-numbers.keywords": "draft:d4edd7b6",
     "tools.pdf-page-numbers.howTo": "draft:59d454e4",
     "tools.pdf-page-numbers.faq": "draft:2d66a4bf",
+    "tools.watermark-pdf.name": "draft:5ed967cc",
+    "tools.watermark-pdf.summary": "draft:27d51f63",
+    "tools.watermark-pdf.description": "draft:23705cab",
+    "tools.watermark-pdf.keywords": "draft:8f662663",
+    "tools.watermark-pdf.howTo": "draft:2262be68",
+    "tools.watermark-pdf.faq": "draft:78bfd5e6",
     "tools.pdf-to-text.name": "checked:0d28d931",
     "tools.pdf-to-text.summary": "checked:988d5744",
     "tools.pdf-to-text.description": "checked:6e26556a",
@@ -548,5 +554,22 @@
     "listen": "checked:1fdac13c",
     "networkRequests": "draft:d6c48f0d",
     "networkNote": "draft:780849c9"
+  },
+  "watermark-pdf": {
+    "text": "draft:a12ce423",
+    "confidential": "draft:d733ec99",
+    "draft": "draft:c6741366",
+    "copy": "draft:d556d70e",
+    "sample": "draft:8d8dc4ae",
+    "doNotCopy": "draft:f5d3f3a3",
+    "layout": "draft:54800340",
+    "centered": "draft:84830194",
+    "tiled": "draft:97942131",
+    "angle": "draft:c69865ec",
+    "opacity": "draft:d5670eff",
+    "save": "draft:e0b24d40",
+    "saving": "draft:7da54ad7",
+    "preview": "draft:33bae548",
+    "fileName": "draft:54869812"
   }
 }

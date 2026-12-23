@@ -127,7 +127,6 @@
  "src/tools/impl/uuid-generator.tsx",
  "src/tools/impl/video-to-gif.tsx",
  "src/tools/impl/voice-recorder.tsx",
- "src/tools/impl/watermark-pdf.tsx",
  "src/tools/impl/word-counter.tsx",
  "src/tools/impl/xml-formatter.tsx",
  "src/tools/impl/yaml-json.tsx"
