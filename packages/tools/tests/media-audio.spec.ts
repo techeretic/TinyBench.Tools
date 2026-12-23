@@ -124,3 +124,47 @@ test('screen recorder: record with mic, stop from the browser bar, download', as
   expect(readFileSync(path).length).toBeGreaterThan(1000);
   await expect(page.getByRole('button', { name: 'Record again' })).toBeVisible();
 });
+
+/** Holds the microphone prompt open until window.answer(), and keeps every stream handed out. */
+const slowMic = (page: Page) => page.evaluate(() => {
+  const w = window as unknown as { answer: () => void; given: MediaStream[] };
+  const real = navigator.mediaDevices.getUserMedia;
+  const waiting: (() => void)[] = [];
+  w.given = [];
+  w.answer = () => waiting.splice(0).forEach((f) => f());
+  navigator.mediaDevices.getUserMedia = async (c) => {
+    await new Promise<void>((r) => waiting.push(r));
+    const s = await real.call(navigator.mediaDevices, c);
+    w.given.push(s);
+    return s;
+  };
+});
+const answer = (page: Page) => page.evaluate(() => (window as unknown as { answer: () => void }).answer());
+const mics = (page: Page) => page.evaluate(() => (window as unknown as { given: MediaStream[] }).given.map((s) => s.getTracks()[0].readyState));
+
+test('voice recorder: two clicks during the prompt leave no microphone on', async ({ page }) => {
+  await fakeDevices(page);
+  await openTool(page, 'voice-recorder');
+  await slowMic(page);
+  await page.getByRole('button', { name: 'Start recording' }).dblclick();
+  await answer(page);
+  await expect(page.getByRole('status')).toHaveText('Recording.');
+  await page.waitForTimeout(500);
+  await page.getByRole('button', { name: 'Stop' }).click();
+  await expect(page.getByRole('status')).toContainText('Saved Recording 1');
+  expect(await mics(page)).toEqual(['ended']);
+});
+
+test('screen recorder: sharing stopped during the microphone prompt records nothing', async ({ page }) => {
+  await fakeDevices(page);
+  await openTool(page, 'screen-recorder');
+  await slowMic(page);
+  await page.getByLabel('Include my microphone').check();
+  await page.getByRole('button', { name: 'Choose what to record' }).click();
+  await page.waitForFunction(() => !!(window as unknown as { __screen?: MediaStream }).__screen);
+  await page.evaluate(() => (window as unknown as { __screen: MediaStream }).__screen.getTracks().forEach((t) => t.stop()));
+  await answer(page);
+  await expect(page.getByRole('alert')).toContainText('Screen sharing stopped before the recording began');
+  expect(await mics(page)).toEqual(['ended']);
+  await expect(page.getByRole('button', { name: 'Choose what to record' })).toBeVisible();
+});
