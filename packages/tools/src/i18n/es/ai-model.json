@@ -1,6 +1,8 @@
 {
   "note": "Esta herramienta ejecuta un modelo de IA en tu dispositivo. La primera vez se descarga {model} ({size}) desde {host}, una sola vez. Se guarda en este navegador, así que después la herramienta funciona sin conexión. Tus archivos nunca salen de tu dispositivo.",
   "noteFallback": "Esta herramienta ejecuta un modelo de IA en tu dispositivo. La primera vez se descarga {model} ({size}) desde {host} (o desde {other}, si no está disponible), una sola vez. Se guarda en este navegador, así que después la herramienta funciona sin conexión. Tus archivos nunca salen de tu dispositivo.",
+  "noteOnly": "Esta herramienta ejecuta un modelo de IA en tu dispositivo. La primera vez se descarga {model} ({size}) desde {host}, una sola vez. Se guarda en este navegador, así que después la herramienta funciona sin conexión.",
+  "noteFallbackOnly": "Esta herramienta ejecuta un modelo de IA en tu dispositivo. La primera vez se descarga {model} ({size}) desde {host} (o desde {other}, si no está disponible), una sola vez. Se guarda en este navegador, así que después la herramienta funciona sin conexión.",
   "source": "Modelo: <link>{name}</link> · licencia {license} · versión {version}",
   "ourCopy": "copia de TinyBench",
   "checking": "Comprobando este dispositivo…",
