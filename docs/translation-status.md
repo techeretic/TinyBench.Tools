@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-10 tools are translated.
+17 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -24,23 +24,30 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated and checked by AI |
+| pdf | translated |
 | ui | translated |
 | categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
+| split-pdf | translated |
+| organize-pdf | translated |
 | compress-pdf | translated |
+| images-to-pdf | translated |
+| pdf-to-images | translated |
 | json-formatter | translated |
 | base64 | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
+| rotate-pdf | translated |
+| pdf-page-numbers | translated |
+| watermark-pdf | translated |
 | image-resizer | translated |
 | pdf-to-text | translated |
 
 ## Português (Brasil) (`pt-BR`)
 
-10 tools are translated.
+17 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -60,23 +67,30 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated and checked by AI |
+| pdf | translated |
 | ui | translated |
 | categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
+| split-pdf | translated |
+| organize-pdf | translated |
 | compress-pdf | translated |
+| images-to-pdf | translated |
+| pdf-to-images | translated |
 | json-formatter | translated |
 | base64 | translated and checked by AI |
 | image-compressor | translated |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
+| rotate-pdf | translated |
+| pdf-page-numbers | translated |
+| watermark-pdf | translated |
 | image-resizer | translated |
 | pdf-to-text | translated |
 
 ## Français (`fr`)
 
-10 tools are translated.
+17 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -96,23 +110,30 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated and checked by AI |
-| ui | translated and checked by AI |
+| pdf | translated |
+| ui | translated |
 | categories, shared questions and offline notes | translated and checked by AI |
 | merge-pdf | translated and checked by AI |
+| split-pdf | translated |
+| organize-pdf | translated |
 | compress-pdf | translated |
+| images-to-pdf | translated |
+| pdf-to-images | translated |
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated and checked by AI |
 | password-generator | translated and checked by AI |
+| rotate-pdf | translated |
+| pdf-page-numbers | translated |
+| watermark-pdf | translated |
 | image-resizer | translated and checked by AI |
 | pdf-to-text | translated |
 
 ## Deutsch (`de`)
 
-10 tools are translated.
+17 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -132,16 +153,23 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated and checked by AI |
+| pdf | translated |
 | ui | translated |
 | categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
+| split-pdf | translated |
+| organize-pdf | translated |
 | compress-pdf | translated |
+| images-to-pdf | translated |
+| pdf-to-images | translated |
 | json-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
+| rotate-pdf | translated |
+| pdf-page-numbers | translated |
+| watermark-pdf | translated |
 | image-resizer | translated and checked by AI |
 | pdf-to-text | translated |

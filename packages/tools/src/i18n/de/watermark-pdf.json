@@ -11,8 +11,8 @@
   "angle": "Winkel",
   "opacity": "Deckkraft: {percent} %",
   "save": {
-    "one": "{n} Seite mit Wasserzeichen versehen",
-    "other": "{n} Seiten mit Wasserzeichen versehen"
+    "one": "Auf {n} Seite einfügen",
+    "other": "Auf {n} Seiten einfügen"
   },
   "saving": "Wasserzeichen wird eingefügt …",
   "preview": "Vorschau der Seite mit Wasserzeichen",
