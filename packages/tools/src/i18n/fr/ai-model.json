@@ -1,6 +1,8 @@
 {
   "note": "Cet outil exécute un modèle d’IA sur votre appareil. Lors de la première utilisation, un seul téléchargement est nécessaire depuis {host} : {model} ({size}). Une fois le téléchargement enregistré dans ce navigateur, l’outil fonctionne hors connexion. Vos fichiers ne quittent jamais votre appareil.",
   "noteFallback": "Cet outil exécute un modèle d’IA sur votre appareil. Lors de la première utilisation, un seul téléchargement est nécessaire depuis {host} (ou depuis {other} en cas d’échec) : {model} ({size}). Une fois le téléchargement enregistré dans ce navigateur, l’outil fonctionne hors connexion. Vos fichiers ne quittent jamais votre appareil.",
+  "noteOnly": "Cet outil exécute un modèle d’IA sur votre appareil. Lors de la première utilisation, un seul téléchargement est nécessaire depuis {host} : {model} ({size}). Une fois le téléchargement enregistré dans ce navigateur, l’outil fonctionne hors connexion.",
+  "noteFallbackOnly": "Cet outil exécute un modèle d’IA sur votre appareil. Lors de la première utilisation, un seul téléchargement est nécessaire depuis {host} (ou depuis {other} en cas d’échec) : {model} ({size}). Une fois le téléchargement enregistré dans ce navigateur, l’outil fonctionne hors connexion.",
   "source": "Modèle : <link>{name}</link> · licence {license} · version {version}",
   "ourCopy": "copie de TinyBench",
   "checking": "Vérification de cet appareil…",

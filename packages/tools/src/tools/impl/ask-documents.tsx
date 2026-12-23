@@ -16,6 +16,13 @@ const OcrFallback = lazy(() => withMessages('ocr', () => import('../../component
 const EMBED = 'embed-minilm-v1';
 type Mode = 'search' | 'local' | 'provider';
 
+/**
+ * An address for opening a source in a new tab. It belongs to this site, so the type is never the
+ * file's own: an HTML file opened as HTML would run its scripts with access to everything this
+ * site keeps in the browser. Text files open as plain text.
+ */
+const sourceUrl = (f: File, pdf: boolean) => URL.createObjectURL(new Blob([f], { type: pdf ? 'application/pdf' : 'text/plain;charset=utf-8' }));
+
 interface Doc { name: string; url: string; pdf?: ArrayBuffer; pages: number; scanned: number[] }
 
 export default function AskDocuments() {
@@ -87,11 +94,11 @@ export default function AskDocuments() {
             setProgress(n / pdf.numPages);
           }
           await pdf.close();
-          newDocs.push({ name: f.name, url: URL.createObjectURL(f), pdf: data, pages: pdf.numPages, scanned });
+          newDocs.push({ name: f.name, url: sourceUrl(f, true), pdf: data, pages: pdf.numPages, scanned });
           items.push({ doc: docId, texts });
         } else {
           const text = await f.text();
-          newDocs.push({ name: f.name, url: URL.createObjectURL(f), pages: 0, scanned: [] });
+          newDocs.push({ name: f.name, url: sourceUrl(f, false), pages: 0, scanned: [] });
           items.push({ doc: docId, texts: [{ where: { doc: docId }, text, lines: lineStarts(text) }] });
         }
       }
@@ -155,7 +162,7 @@ export default function AskDocuments() {
   return (
     <Stack>
       <Panel className="stack">
-        <ModelPanel model={embedModel} />
+        <ModelPanel model={embedModel} filesStay={mode !== 'provider'} />
       </Panel>
 
       <Dropzone accept="application/pdf,.pdf,.txt,.md,.markdown,text/plain,text/markdown" onFiles={add} note={dropNote(mode === 'provider')} sample="pdf" onSample={() => setQuestion('Which month had the most visitors?')}>
@@ -188,7 +195,7 @@ export default function AskDocuments() {
       <Panel className="stack">
         <Segmented<Mode> label="Answer with" value={mode} onChange={setMode} options={[{ value: 'search', label: 'Search only' }, { value: 'local', label: 'AI on this device' }, { value: 'provider', label: 'Your AI provider' }]} />
         {mode === 'search' && <Note>Shows the passages that best match your question, with the page each is on. Nothing else to download.</Note>}
-        {mode !== 'search' && <LlmSettings llm={llm} id="ask" sends="your question and the few matching passages (not your files)" />}
+        {mode !== 'search' && <LlmSettings llm={llm} id="ask" sends="your question, the few matching passages, and the file names and page or line numbers they come from" />}
       </Panel>
 
       <form className="stack" onSubmit={ask}>
