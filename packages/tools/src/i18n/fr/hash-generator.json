@@ -1,0 +1,13 @@
+{
+  "text": "Texte",
+  "file": "Fichier",
+  "textLabel": "Texte à hacher",
+  "sample": "bonjour le monde",
+  "drop": "Déposez un fichier à hacher, ou <u>parcourez</u> votre appareil",
+  "key": "Clé HMAC (facultative)",
+  "keyHint": "Laissez vide pour un hachage simple",
+  "output": "Sortie",
+  "hex": "Hex",
+  "uppercase": "Majuscules",
+  "about": "MD5 n’est pas proposé : les navigateurs ne l’incluent pas, car il n’est plus sûr. SHA-1 est affiché uniquement pour des raisons de compatibilité."
+}

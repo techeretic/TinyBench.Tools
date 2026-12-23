@@ -2273,6 +2273,32 @@
       "faq": [
         "privacy"
       ]
+    },
+    "hash-generator": {
+      "name": "Générateur de hash",
+      "summary": "SHA-1, SHA-256, SHA-384, SHA-512 et HMAC pour des textes ou des fichiers.",
+      "description": "Calculez les hachages SHA et les HMAC de textes ou de fichiers avec l’API Web Crypto du navigateur.",
+      "keywords": [
+        "générateur de hash",
+        "calculer hash",
+        "hachage",
+        "hash",
+        "sha256",
+        "sha1",
+        "sha512",
+        "hmac",
+        "checksum",
+        "somme de contrôle",
+        "empreinte de fichier"
+      ],
+      "howTo": [
+        "Saisissez un texte ou déposez un fichier.",
+        "Si vous le souhaitez, ajoutez une clé HMAC.",
+        "Copiez le hash voulu."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

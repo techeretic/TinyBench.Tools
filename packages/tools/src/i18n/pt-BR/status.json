@@ -679,6 +679,19 @@
     "remove": "checked:3f6e25cb",
     "reverse": "checked:8fbfbc4c"
   },
+  "hash-generator": {
+    "text": "draft:c028d4bd",
+    "file": "draft:f57a547d",
+    "textLabel": "draft:ba506a98",
+    "sample": "draft:9ddefe44",
+    "drop": "draft:32f02ccd",
+    "key": "draft:d05763d8",
+    "keyHint": "draft:2d9ced2d",
+    "output": "draft:0cd3518a",
+    "hex": "draft:d2134a06",
+    "uppercase": "draft:970c6852",
+    "about": "draft:a43863c4"
+  },
   "heic-raw-converter": {
     "drop": "checked:70e8cd2f",
     "dropMore": "checked:40a2bd08",
@@ -2045,7 +2058,13 @@
     "tools.barcode-generator.description": "checked:0fd4f912",
     "tools.barcode-generator.keywords": "checked:640eb23f",
     "tools.barcode-generator.howTo": "checked:5cd2d090",
-    "tools.barcode-generator.faq": "checked:c44380db"
+    "tools.barcode-generator.faq": "checked:c44380db",
+    "tools.hash-generator.name": "draft:a2ade7ef",
+    "tools.hash-generator.summary": "draft:67bb8766",
+    "tools.hash-generator.description": "draft:75e297e3",
+    "tools.hash-generator.keywords": "draft:697adf05",
+    "tools.hash-generator.howTo": "draft:9ab5a305",
+    "tools.hash-generator.faq": "draft:c44380db"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

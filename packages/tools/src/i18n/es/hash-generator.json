@@ -1,0 +1,13 @@
+{
+  "text": "Texto",
+  "file": "Archivo",
+  "textLabel": "Texto para calcular su hash",
+  "sample": "hola mundo",
+  "drop": "Suelta un archivo para calcular su hash o <u>elígelo</u>",
+  "key": "Clave HMAC (opcional)",
+  "keyHint": "Déjala vacía para un hash normal",
+  "output": "Salida",
+  "hex": "Hex",
+  "uppercase": "Mayúsculas",
+  "about": "No se ofrece MD5: los navegadores no lo incluyen porque ya no es seguro. SHA-1 se muestra solo por compatibilidad."
+}
