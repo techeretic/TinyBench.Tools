@@ -3062,7 +3062,7 @@
     "summarize-rewrite": {
       "name": "Résumer et reformuler un texte",
       "summary": "Résumez, reformulez, corrigez la grammaire ou transformez un texte en e-mail, avec une IA sur votre appareil.",
-      "description": "Collez un texte ou déposez un document, puis choisissez une action : un résumé court, les points clés ou une seule phrase ; une version plus courte, plus chaleureuse ou plus formelle ; la correction de la grammaire ; un e-mail ou un court message à publier ; ou la liste des tâches. Un modèle de langage fonctionne sur votre appareil, et votre texte ne le quitte donc pas ; vous pouvez aussi utiliser le fournisseur d’IA configuré dans AI Chat. Les consignes données à l’IA sont en anglais : avec un texte en français, le résultat peut être en anglais ou moins précis, surtout avec le petit modèle. Les reformulations montrent exactement ce qui a changé, mot par mot. Les longs documents sont traités par parties.",
+      "description": "Collez un texte ou déposez un document, puis choisissez une action : un résumé court, les points clés ou une seule phrase ; une version plus courte, plus chaleureuse ou plus formelle ; la correction de la grammaire ; un e-mail ou un court message à publier ; ou la liste des tâches. Un modèle de langage fonctionne sur votre appareil, et votre texte ne le quitte donc pas ; vous pouvez aussi utiliser le fournisseur d’IA configuré dans Chat IA. Les consignes données à l’IA sont en anglais : avec un texte en français, le résultat peut être en anglais ou moins précis, surtout avec le petit modèle. Les reformulations montrent exactement ce qui a changé, mot par mot. Les longs documents sont traités par parties.",
       "keywords": [
         "résumer un texte",
         "résumé automatique",
@@ -3113,7 +3113,7 @@
     "ask-documents": {
       "name": "Interroger vos documents",
       "summary": "Posez des questions sur vos PDF et vos notes, et obtenez des réponses avec la page d’origine, sur votre appareil. Fonctionne mieux en anglais.",
-      "description": "Déposez des fichiers PDF, texte ou Markdown et posez des questions à leur sujet. Un petit modèle de recherche par IA lit vos documents dans le navigateur et trouve les passages qui répondent à votre question, chacun avec un lien vers sa page. La recherche fonctionne mieux avec des documents et des questions en anglais ; en français, elle peut manquer des passages. Pour une réponse rédigée, utilisez un modèle de langage qui fonctionne sur votre appareil, ou le fournisseur d’IA configuré dans AI Chat, qui reçoit votre question, les passages correspondants et les noms de leurs fichiers. Les PDF scannés peuvent d’abord être lus par OCR.",
+      "description": "Déposez des fichiers PDF, texte ou Markdown et posez des questions à leur sujet. Un petit modèle de recherche par IA lit vos documents dans le navigateur et trouve les passages qui répondent à votre question, chacun avec un lien vers sa page. La recherche fonctionne mieux avec des documents et des questions en anglais ; en français, elle peut manquer des passages. Pour une réponse rédigée, utilisez un modèle de langage qui fonctionne sur votre appareil, ou le fournisseur d’IA configuré dans Chat IA, qui reçoit votre question, les passages correspondants et les noms de leurs fichiers. Les PDF scannés peuvent d’abord être lus par OCR.",
       "keywords": [
         "interroger un pdf",
         "chat avec un pdf",
@@ -3137,7 +3137,7 @@
       "faq": [
         {
           "q": "Mes documents sont-ils envoyés ?",
-          "a": "Non. La lecture, l’indexation et la recherche se font dans votre navigateur, et l’index est conservé uniquement dans cet onglet. Avec « IA sur cet appareil », rien ne quitte votre ordinateur. Avec « Votre fournisseur d’IA », votre question, les quelques passages correspondants, ainsi que les noms de fichiers et les numéros de page ou de ligne d’où ils viennent sont envoyés à l’adresse configurée dans AI Chat. Un document court peut tenir en entier dans ces passages. Rien d’autre de vos fichiers n’est envoyé."
+          "a": "Non. La lecture, l’indexation et la recherche se font dans votre navigateur, et l’index est conservé uniquement dans cet onglet. Avec « IA sur cet appareil », rien ne quitte votre ordinateur. Avec « Votre fournisseur d’IA », votre question, les quelques passages correspondants, ainsi que les noms de fichiers et les numéros de page ou de ligne d’où ils viennent sont envoyés à l’adresse configurée dans Chat IA. Un document court peut tenir en entier dans ces passages. Rien d’autre de vos fichiers n’est envoyé."
         },
         {
           "q": "Mon fournisseur d’IA peut-il voir ce que j’envoie ?",
@@ -3202,6 +3202,53 @@
         {
           "q": "Pourquoi le même texte donne-t-il des comptes différents ?",
           "a": "Chaque tokenizer a son propre vocabulaire. Les vocabulaires plus grands demandent en général moins de tokens, et ce sont les langues autres que l’anglais, le code et les emojis qui varient le plus."
+        }
+      ]
+    },
+    "ai-chat": {
+      "name": "Chat IA",
+      "summary": "Discutez avec n’importe quel modèle grâce à votre propre clé ou à un serveur local. Réponses en direct, branches, pièces jointes.",
+      "description": "Une application de chat qui fonctionne entièrement dans votre navigateur : connectez-vous à l’Anthropic Messages API, à n’importe quel point d’accès compatible OpenAI ou à un serveur de modèles local comme Ollama ou LM Studio, avec votre propre clé. Les réponses s’affichent au fur et à mesure, avec Markdown et code coloré. Modifiez un ancien message pour créer une branche, relancez une réponse, joignez des images et des fichiers texte, et conservez vos chats dans ce navigateur, avec recherche, export et import.",
+      "keywords": [
+        "chat ia",
+        "chat avec une ia",
+        "discuter avec une ia",
+        "chat intelligence artificielle",
+        "chat avec sa propre clé api",
+        "chat avec un modèle local",
+        "client de chat llm",
+        "chat llm",
+        "interface web ollama",
+        "chat compatible openai",
+        "chat ia dans le navigateur",
+        "utiliser ma clé api"
+      ],
+      "howTo": [
+        "Choisissez une connexion (ou ajoutez-en une sous « Connexions »), collez votre clé d’API et chargez les modèles.",
+        "Saisissez un message : Entrée envoie, Maj+Entrée ajoute une ligne, Échap arrête une réponse.",
+        "Modifiez un ancien message pour créer une branche, passez d’une version à l’autre avec les flèches et exportez les chats en Markdown ou en JSON."
+      ],
+      "faq": [
+        "network",
+        {
+          "q": "Mon fournisseur d’IA peut-il voir ce que j’envoie ?",
+          "a": "Oui. Si vous utilisez votre propre fournisseur d’IA, il peut lire tout ce que vous lui envoyez, et peut le conserver ou l’utiliser pour entraîner une IA. Cela dépend de ses conditions de confidentialité : vérifiez-les d’abord. TinyBench n’en reçoit jamais rien. Un modèle sur votre propre appareil évite cela."
+        },
+        {
+          "q": "Où ma clé d’API est-elle conservée ?",
+          "a": "Uniquement dans ce navigateur. Par défaut, elle est conservée pour cette session et oubliée quand vous fermez le navigateur ; cochez « Enregistrer la clé dans ce navigateur » pour la garder. Toute personne pouvant utiliser ce profil du navigateur pourrait lire une clé enregistrée : préférez donc des clés avec un plafond de dépenses. « Oublier toutes les clés » les supprime toutes d’un coup."
+        },
+        {
+          "q": "Pourquoi un fournisseur échoue-t-il avec une erreur CORS ?",
+          "a": "Certains fournisseurs n’acceptent pas les appels depuis des pages web. L’Anthropic Messages API les accepte. Pour un serveur local, autorisez ce site : définissez OLLAMA_ORIGINS pour Ollama, ou activez « Enable CORS » dans les réglages du serveur de LM Studio."
+        },
+        {
+          "q": "Peut-il fonctionner hors connexion ?",
+          "a": "Oui, avec un modèle qui fonctionne sur votre propre ordinateur (par exemple avec Ollama ou LM Studio). La page elle-même fonctionne hors connexion, et rien ne quitte votre ordinateur."
+        },
+        {
+          "q": "Où mes chats sont-ils stockés ?",
+          "a": "Dans l’IndexedDB de ce navigateur. Exportez-les en JSON pour les sauvegarder ou les déplacer, puis importez ce fichier ailleurs."
         }
       ]
     }

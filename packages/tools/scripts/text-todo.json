@@ -1,7 +1,6 @@
 [
  "src/flows/impl/image-flows.tsx",
  "src/flows/impl/pdf-flows.tsx",
- "src/lib/ai-chat.ts",
  "src/lib/api-request.ts",
  "src/lib/csv.ts",
  "src/lib/curl.ts",
@@ -14,7 +13,6 @@
  "src/lib/pdf-flow.ts",
  "src/lib/radix.ts",
  "src/lib/xml.ts",
- "src/tools/impl/ai-chat.tsx",
  "src/tools/impl/api-tester.tsx",
  "src/tools/impl/chmod-calculator.tsx",
  "src/tools/impl/cron-explainer.tsx",

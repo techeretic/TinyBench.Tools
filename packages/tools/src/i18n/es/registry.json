@@ -2968,7 +2968,7 @@
     "summarize-rewrite": {
       "name": "Resumir y reescribir textos",
       "summary": "Resume, reescribe, corrige la gramática o convierte un texto en un correo, con IA en tu dispositivo.",
-      "description": "Pega un texto o suelta un documento y elige una acción: un resumen corto, los puntos clave o una sola frase; reescribirlo más corto, más amable o más formal; corregir la gramática; convertirlo en un correo o una publicación corta; o sacar la lista de tareas. Un modelo de lenguaje funciona en tu dispositivo, así que tu texto no sale de él; o usa el proveedor de IA que configuraste en AI Chat. Las instrucciones para la IA están en inglés, así que con textos en español el resultado puede salir en inglés o ser menos preciso, sobre todo con el modelo pequeño. Las reescrituras muestran exactamente qué cambió, palabra por palabra. Los documentos largos se procesan por partes.",
+      "description": "Pega un texto o suelta un documento y elige una acción: un resumen corto, los puntos clave o una sola frase; reescribirlo más corto, más amable o más formal; corregir la gramática; convertirlo en un correo o una publicación corta; o sacar la lista de tareas. Un modelo de lenguaje funciona en tu dispositivo, así que tu texto no sale de él; o usa el proveedor de IA que configuraste en Chat con IA. Las instrucciones para la IA están en inglés, así que con textos en español el resultado puede salir en inglés o ser menos preciso, sobre todo con el modelo pequeño. Las reescrituras muestran exactamente qué cambió, palabra por palabra. Los documentos largos se procesan por partes.",
       "keywords": [
         "resumir texto",
         "resumidor de textos",
@@ -3019,7 +3019,7 @@
     "ask-documents": {
       "name": "Pregunta a tus documentos",
       "summary": "Haz preguntas sobre tus PDF y notas y obtén respuestas con la página de donde salen, en tu dispositivo. Funciona mejor en inglés.",
-      "description": "Suelta archivos PDF, de texto o Markdown y haz preguntas sobre ellos. Un pequeño modelo de búsqueda con IA lee tus documentos en el navegador y encuentra los fragmentos que responden a tu pregunta, cada uno con un enlace a su página. La búsqueda funciona mejor con documentos y preguntas en inglés; en español puede pasar por alto fragmentos. Si quieres una respuesta redactada, usa un modelo de lenguaje que funciona en tu dispositivo, o el proveedor de IA que configuraste en AI Chat, al que se envían tu pregunta, los fragmentos que coinciden y los nombres de sus archivos. Los PDF escaneados se pueden leer antes con OCR.",
+      "description": "Suelta archivos PDF, de texto o Markdown y haz preguntas sobre ellos. Un pequeño modelo de búsqueda con IA lee tus documentos en el navegador y encuentra los fragmentos que responden a tu pregunta, cada uno con un enlace a su página. La búsqueda funciona mejor con documentos y preguntas en inglés; en español puede pasar por alto fragmentos. Si quieres una respuesta redactada, usa un modelo de lenguaje que funciona en tu dispositivo, o el proveedor de IA que configuraste en Chat con IA, al que se envían tu pregunta, los fragmentos que coinciden y los nombres de sus archivos. Los PDF escaneados se pueden leer antes con OCR.",
       "keywords": [
         "preguntar a un pdf",
         "chat con pdf",
@@ -3042,7 +3042,7 @@
       "faq": [
         {
           "q": "¿Se suben mis documentos?",
-          "a": "No. La lectura, la indexación y la búsqueda se hacen en tu navegador, y el índice se guarda solo en esta pestaña. Con «IA en este dispositivo» no sale nada de tu equipo. Con «Tu proveedor de IA» se envían a la dirección que configuraste en AI Chat tu pregunta, los pocos fragmentos que coinciden y los nombres de archivo y números de página o línea de donde proceden. Un documento corto puede caber completo en esos fragmentos. No se envía nada más de tus archivos."
+          "a": "No. La lectura, la indexación y la búsqueda se hacen en tu navegador, y el índice se guarda solo en esta pestaña. Con «IA en este dispositivo» no sale nada de tu equipo. Con «Tu proveedor de IA» se envían a la dirección que configuraste en Chat con IA tu pregunta, los pocos fragmentos que coinciden y los nombres de archivo y números de página o línea de donde proceden. Un documento corto puede caber completo en esos fragmentos. No se envía nada más de tus archivos."
         },
         {
           "q": "¿Puede ver mi proveedor de IA lo que envío?",
@@ -3106,6 +3106,52 @@
         {
           "q": "¿Por qué el mismo texto da recuentos distintos?",
           "a": "Cada tokenizador tiene su propio vocabulario. Los vocabularios más grandes suelen necesitar menos tokens, y lo que más varía son los idiomas distintos del inglés, el código y los emojis."
+        }
+      ]
+    },
+    "ai-chat": {
+      "name": "Chat con IA",
+      "summary": "Chatea con cualquier modelo usando tu propia clave o un servidor local. Con respuestas en tiempo real, ramas y archivos adjuntos.",
+      "description": "Una app de chat que funciona por completo en tu navegador: conéctate a la Anthropic Messages API, a cualquier punto de acceso compatible con OpenAI o a un servidor de modelos local como Ollama o LM Studio, con tu propia clave. Las respuestas aparecen a medida que se escriben, con Markdown y código resaltado. Edita un mensaje anterior para crear una rama, reintenta respuestas, adjunta imágenes y archivos de texto, y conserva tus chats en este navegador, con búsqueda, exportación e importación.",
+      "keywords": [
+        "chat con ia",
+        "chat ia",
+        "chat de inteligencia artificial",
+        "chat con tu propia clave de api",
+        "chat con modelo local",
+        "cliente de chat para llm",
+        "chat llm",
+        "interfaz web para ollama",
+        "chat compatible con openai",
+        "chat ia en el navegador",
+        "usar mi clave de api"
+      ],
+      "howTo": [
+        "Elige una conexión (o añade una en «Conexiones»), pega tu clave de API y carga los modelos.",
+        "Escribe un mensaje: Intro envía, Mayús+Intro añade una línea y Esc detiene una respuesta.",
+        "Edita un mensaje anterior para crear una rama del chat, usa las flechas para cambiar de versión y exporta los chats como Markdown o JSON."
+      ],
+      "faq": [
+        "network",
+        {
+          "q": "¿Puede ver mi proveedor de IA lo que envío?",
+          "a": "Sí. Si usas tu propio proveedor de IA, puede leer todo lo que le envías, y puede conservarlo o usarlo para entrenar IA. Depende de sus condiciones de privacidad, así que consúltalas antes. TinyBench nunca recibe nada de eso. Un modelo en tu propio dispositivo lo evita."
+        },
+        {
+          "q": "¿Dónde se guarda mi clave de API?",
+          "a": "Solo en este navegador. De forma predeterminada se conserva durante esta sesión y se olvida al cerrar el navegador; marca «Guardar la clave en este navegador» para conservarla. Cualquiera que pueda usar este perfil del navegador podría leer una clave guardada, así que es mejor usar claves con un límite de gasto. «Olvidar todas las claves» las elimina todas a la vez."
+        },
+        {
+          "q": "¿Por qué un proveedor falla con un error de CORS?",
+          "a": "Algunos proveedores no aceptan llamadas desde páginas web. La Anthropic Messages API sí. En los servidores locales, permite este sitio: define OLLAMA_ORIGINS en Ollama, o activa «Enable CORS» en los ajustes del servidor de LM Studio."
+        },
+        {
+          "q": "¿Funciona sin conexión?",
+          "a": "Sí, con un modelo que se ejecute en tu propio equipo (por ejemplo, con Ollama o LM Studio). La página en sí funciona sin conexión, y nada sale de tu equipo."
+        },
+        {
+          "q": "¿Dónde se guardan mis chats?",
+          "a": "En la base de datos IndexedDB de este navegador. Expórtalos como JSON para tener una copia o llevarlos a otro sitio, e importa ese archivo allí."
         }
       ]
     }

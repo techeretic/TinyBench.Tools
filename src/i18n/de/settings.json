@@ -35,7 +35,7 @@
   "deleteModel": "Löschen: {model}",
   "noModels": "Noch keine. KI-Tools laden ihr Modell herunter, wenn du den Download startest, und speichern es hier, damit sie offline funktionieren.",
   "backup": "Sichern und umziehen",
-  "backupText": "Lade deine Favoriten, deinen Verlauf, deine Einstellungen und die Tool-Daten als Datei herunter und stelle sie in einem anderen Browser wieder her. Wenn du ein Tool Passwörter oder Schlüssel speichern lässt, stehen auch sie in der Datei. Bewahre sie also sicher auf. Unterhaltungen in AI Chat sind nicht enthalten: Exportiere sie in AI Chat.",
+  "backupText": "Lade deine Favoriten, deinen Verlauf, deine Einstellungen und die Tool-Daten als Datei herunter und stelle sie in einem anderen Browser wieder her. Wenn du ein Tool Passwörter oder Schlüssel speichern lässt, stehen auch sie in der Datei. Bewahre sie also sicher auf. Unterhaltungen im KI-Chat sind nicht enthalten: Exportiere sie im KI-Chat.",
   "download": "Sicherung herunterladen",
   "restore": "Aus Datei wiederherstellen",
   "restored": {
@@ -44,7 +44,7 @@
   },
   "notJson": "Diese Datei ist kein gültiges JSON.",
   "erase": "Alles löschen",
-  "eraseText": "Entfernt Favoriten, Verlauf, Tool-Daten, Unterhaltungen in AI Chat, Kopien abgelegter Dateien, heruntergeladene KI-Modelle, deine Sprache, deine Wahl zwischen hell und dunkel und die Offline-Kopie aus diesem Browser. Sonst ist nichts betroffen: Diese Website speichert nie etwas anderswo.",
+  "eraseText": "Entfernt Favoriten, Verlauf, Tool-Daten, Unterhaltungen im KI-Chat, Kopien abgelegter Dateien, heruntergeladene KI-Modelle, deine Sprache, deine Wahl zwischen hell und dunkel und die Offline-Kopie aus diesem Browser. Sonst ist nichts betroffen: Diese Website speichert nie etwas anderswo.",
   "eraseAll": "Alle Daten löschen",
   "eraseYes": "Ja, alles löschen",
   "cancel": "Abbrechen",
