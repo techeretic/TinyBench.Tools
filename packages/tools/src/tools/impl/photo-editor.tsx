@@ -267,7 +267,7 @@ export default function PhotoEditor() {
           <Row align="center">
             <Segmented label={t('mode')} value={mode} onChange={setMode} options={[{ value: 'adjust', label: t('adjust') }, { value: 'crop', label: t('crop') }]} />
             {mode === 'adjust' && (
-              <span className="shrink push u-d-flex-gap-6">
+              <span className="shrink push pe-actions">
                 <Button onPointerDown={() => setCompare(true)} onPointerUp={() => setCompare(false)} onPointerLeave={() => setCompare(false)} onKeyDown={holdKey(true)} onKeyUp={holdKey(false)} aria-pressed={compare}>{t('hold')}</Button>
                 <Button variant="ghost" onClick={reset} disabled={isNeutral(adjust) && !lut}>{tu('reset')}</Button>
               </span>
