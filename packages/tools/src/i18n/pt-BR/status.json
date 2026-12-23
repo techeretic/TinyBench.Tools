@@ -748,6 +748,19 @@
     "output": "checked:0cd3518a",
     "outputValid": "checked:b3443500"
   },
+  "markdown-editor": {
+    "sample": "draft:b43910bb",
+    "split": "draft:e4cd64b1",
+    "write": "draft:b05d8ddb",
+    "preview": "draft:20226b68",
+    "words": "draft:655d184d",
+    "copyHtml": "draft:bec547f7",
+    "confirmClear": "draft:f90251cb",
+    "placeholder": "draft:2912ac68",
+    "empty": "draft:22f46183",
+    "task": "draft:ec64931a",
+    "untitled": "draft:64ac8e61"
+  },
   "merge-pdf": {
     "drop": "checked:7e5ceee9",
     "merge": "checked:3d61e204",
@@ -1519,7 +1532,13 @@
     "tools.find-replace.description": "draft:7495567f",
     "tools.find-replace.keywords": "draft:4b451dd6",
     "tools.find-replace.howTo": "draft:51e4f9b8",
-    "tools.find-replace.faq": "draft:c7ee873d"
+    "tools.find-replace.faq": "draft:c7ee873d",
+    "tools.markdown-editor.name": "draft:6557ec64",
+    "tools.markdown-editor.summary": "draft:de1d522a",
+    "tools.markdown-editor.description": "draft:861fe2a7",
+    "tools.markdown-editor.keywords": "draft:114a478a",
+    "tools.markdown-editor.howTo": "draft:6e2fbe33",
+    "tools.markdown-editor.faq": "draft:f67176ff"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

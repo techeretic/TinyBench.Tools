@@ -1,0 +1,16 @@
+{
+  "sample": "# Hallo, Markdown\n\nLinks schreiben, rechts das Ergebnis sehen. Dein Entwurf wird **in diesem Browser gespeichert** und nie hochgeladen.\n\n## Listen\n\n- Aufzählungen\n- [x] Aufgabenlisten\n- [ ] … auch mit offenen Aufgaben\n\n1. Nummerierte\n2. Listen\n\n## Code\n\n{code}\n\n## Tabellen\n\n| Tool | Wo es läuft |\n| --- | --- |\n| Dieser Editor | In deinem Browser |\n\n> Zitate, *Kursives*, ~~Durchgestrichenes~~ und [Links](https://example.com) gehen auch.\n",
+  "split": "Geteilt",
+  "write": "Schreiben",
+  "preview": "Vorschau",
+  "words": {
+    "one": "{n} Wort · auf deinem Gerät gespeichert",
+    "other": "{n} Wörter · auf deinem Gerät gespeichert"
+  },
+  "copyHtml": "HTML kopieren",
+  "confirmClear": "Editor leeren? Dein gespeicherter Entwurf wird dabei gelöscht.",
+  "placeholder": "Hier Markdown schreiben …",
+  "empty": "Noch nichts anzuzeigen.",
+  "task": "Aufgabe",
+  "untitled": "dokument"
+}

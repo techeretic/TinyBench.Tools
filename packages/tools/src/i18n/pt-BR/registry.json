@@ -1768,6 +1768,34 @@
         },
         "privacy"
       ]
+    },
+    "markdown-editor": {
+      "name": "Editor de Markdown",
+      "summary": "Escreva Markdown com prévia ao vivo e exporte HTML.",
+      "description": "Escreva Markdown com uma prévia ao vivo ao lado. Copie ou baixe o HTML gerado. Seu rascunho fica guardado neste dispositivo.",
+      "keywords": [
+        "editor markdown",
+        "markdown",
+        "md",
+        "visualizar markdown",
+        "prévia markdown",
+        "markdown para html",
+        "converter markdown em html",
+        "readme",
+        "gfm"
+      ],
+      "howTo": [
+        "Digite ou cole Markdown à esquerda.",
+        "Veja a prévia à direita.",
+        "Copie o HTML ou baixe o arquivo .md."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Meu rascunho fica salvo?",
+          "a": "Sim, no armazenamento local deste navegador, então ele continua aqui quando você volta. Ele nunca sai do seu dispositivo."
+        }
+      ]
     }
   }
 }

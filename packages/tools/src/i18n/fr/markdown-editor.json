@@ -1,0 +1,16 @@
+{
+  "sample": "# Bonjour, Markdown\n\nÉcrivez à gauche, voyez le résultat à droite. Votre brouillon est **enregistré dans ce navigateur** et n’est jamais envoyé.\n\n## Listes\n\n- Listes à puces\n- [x] Listes de tâches\n- [ ] …et tâches non cochées\n\n1. Listes\n2. Numérotées\n\n## Code\n\n{code}\n\n## Tableaux\n\n| Outil | Où il fonctionne |\n| --- | --- |\n| Cet éditeur | Votre navigateur |\n\n> Les citations, l’*italique*, le texte ~~barré~~ et les [liens](https://example.com) fonctionnent aussi.\n",
+  "split": "Côte à côte",
+  "write": "Écrire",
+  "preview": "Aperçu",
+  "words": {
+    "one": "{n} mot · enregistré sur votre appareil",
+    "other": "{n} mots · enregistré sur votre appareil"
+  },
+  "copyHtml": "Copier le HTML",
+  "confirmClear": "Effacer le contenu de l’éditeur ? Votre brouillon enregistré sera supprimé.",
+  "placeholder": "Écrivez en Markdown ici…",
+  "empty": "Rien à afficher pour le moment.",
+  "task": "Tâche",
+  "untitled": "document"
+}

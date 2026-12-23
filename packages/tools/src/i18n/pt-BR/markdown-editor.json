@@ -1,0 +1,16 @@
+{
+  "sample": "# Olá, Markdown\n\nEscreva à esquerda e veja o resultado à direita. Seu rascunho **fica salvo neste navegador** e nunca é enviado para um servidor.\n\n## Listas\n\n- Marcadores\n- [x] Listas de tarefas\n- [ ] …e tarefas não marcadas\n\n1. Listas\n2. Numeradas\n\n## Código\n\n{code}\n\n## Tabelas\n\n| Ferramenta | Onde funciona |\n| --- | --- |\n| Este editor | Seu navegador |\n\n> Citações, texto em *itálico*, ~~tachado~~ e [links](https://example.com) também funcionam.\n",
+  "split": "Lado a lado",
+  "write": "Escrever",
+  "preview": "Prévia",
+  "words": {
+    "one": "{n} palavra · salvo no seu dispositivo",
+    "other": "{n} palavras · salvo no seu dispositivo"
+  },
+  "copyHtml": "Copiar HTML",
+  "confirmClear": "Limpar o editor? Isso exclui seu rascunho salvo.",
+  "placeholder": "Escreva Markdown aqui…",
+  "empty": "Ainda não há nada para mostrar.",
+  "task": "Tarefa",
+  "untitled": "documento"
+}

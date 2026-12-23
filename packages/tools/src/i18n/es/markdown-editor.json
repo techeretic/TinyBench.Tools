@@ -1,0 +1,16 @@
+{
+  "sample": "# Hola, Markdown\n\nEscribe a la izquierda y mira el resultado a la derecha. Tu borrador **se guarda en este navegador** y nunca se sube.\n\n## Listas\n\n- Viñetas\n- [x] Listas de tareas\n- [ ] …y tareas sin marcar\n\n1. Listas\n2. Numeradas\n\n## Código\n\n{code}\n\n## Tablas\n\n| Herramienta | Dónde funciona |\n| --- | --- |\n| Este editor | Tu navegador |\n\n> Las citas, el texto en *cursiva*, ~~tachado~~ y los [enlaces](https://example.com) también funcionan.\n",
+  "split": "Lado a lado",
+  "write": "Escribir",
+  "preview": "Vista previa",
+  "words": {
+    "one": "{n} palabra · guardado en tu dispositivo",
+    "other": "{n} palabras · guardado en tu dispositivo"
+  },
+  "copyHtml": "Copiar HTML",
+  "confirmClear": "¿Vaciar el editor? Se borrará tu borrador guardado.",
+  "placeholder": "Escribe Markdown aquí…",
+  "empty": "Todavía no hay nada que mostrar.",
+  "task": "Tarea",
+  "untitled": "documento"
+}

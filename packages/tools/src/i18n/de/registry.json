@@ -1816,6 +1816,35 @@
         },
         "privacy"
       ]
+    },
+    "markdown-editor": {
+      "name": "Markdown-Editor",
+      "summary": "Markdown mit Live-Vorschau schreiben und als HTML exportieren.",
+      "description": "Schreibe Markdown mit Live-Vorschau direkt daneben. Kopiere das erzeugte HTML oder lade es herunter. Dein Entwurf bleibt auf diesem Gerät gespeichert.",
+      "keywords": [
+        "markdown editor",
+        "markdown",
+        "md",
+        "markdown vorschau",
+        "markdown viewer",
+        "markdown in html",
+        "markdown zu html",
+        "md datei öffnen",
+        "readme",
+        "gfm"
+      ],
+      "howTo": [
+        "Schreib links Markdown oder füge es ein.",
+        "Rechts siehst du die Vorschau.",
+        "Kopiere das HTML oder lade die .md-Datei herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Wird mein Entwurf gespeichert?",
+          "a": "Ja, im lokalen Speicher dieses Browsers. Er ist also noch da, wenn du wiederkommst. Er verlässt nie dein Gerät."
+        }
+      ]
     }
   }
 }

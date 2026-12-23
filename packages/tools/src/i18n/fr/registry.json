@@ -1861,6 +1861,35 @@
         },
         "privacy"
       ]
+    },
+    "markdown-editor": {
+      "name": "Éditeur Markdown",
+      "summary": "Écrivez en Markdown avec un aperçu en direct et exportez en HTML.",
+      "description": "Écrivez en Markdown avec un aperçu en direct, côte à côte. Copiez ou téléchargez le HTML obtenu. Votre brouillon est conservé sur cet appareil.",
+      "keywords": [
+        "éditeur markdown",
+        "markdown",
+        "md",
+        "aperçu markdown",
+        "markdown en ligne",
+        "markdown en html",
+        "convertir markdown en html",
+        "lire fichier md",
+        "readme",
+        "gfm"
+      ],
+      "howTo": [
+        "Écrivez ou collez du Markdown à gauche.",
+        "Voyez l’aperçu à droite.",
+        "Copiez le HTML ou téléchargez le fichier .md."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Mon brouillon est-il enregistré ?",
+          "a": "Oui, dans le stockage local de ce navigateur : il est donc encore là quand vous revenez. Il ne quitte jamais votre appareil."
+        }
+      ]
     }
   }
 }
