@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as RPointerEvent } from 'react';
 import { Button, Dropzone, ErrorText, Fixed, IconButton, Note, OkText, Panel, Row, Stack, downloadBlob, formatBytes } from '../../components/ds';
 import { baseName, openPdf, pdfBlob, renderPage, type PdfHandle } from '../../lib/pdf';
+import { DropText, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/redact-pdf';
+import pdfEn from '../../i18n/en/pdf';
 import { boxId, findMatches, redact, type Box } from '../../lib/redact';
 
-const QUALITY = [[150, 'Standard (150 dpi)'], [220, 'High (220 dpi)'], [300, 'Print (300 dpi)']] as const;
+const t = messages('redact-pdf', en);
+const pdfText = messages('pdf', pdfEn);
+
+const QUALITY = [[150, 'standard'], [220, 'high'], [300, 'print']] as const;
 const MIN = 0.004; // smallest box side, as a page fraction
 
 export default function RedactPdf() {
@@ -28,7 +35,7 @@ export default function RedactPdf() {
   const openFiles = async (fs: File[]) => {
     const pdf = fs.find((f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
     const list = fs.find((f) => /\.redact\.json$/i.test(f.name));
-    if (!pdf) { setError('Choose a PDF file.'); return; }
+    if (!pdf) { setError(tu('choosePdf')); return; }
     let placed: Map<number, Box[]> | null = null;
     if (list) {
       try {
@@ -48,10 +55,10 @@ export default function RedactPdf() {
       const n = placed ? [...placed.values()].reduce((k, l) => k + l.length, 0) : 0;
       const first = placed && placed.size ? Math.min(...placed.keys()) : 1;
       setFile({ name: f.name, data }); setDoc(d); setPageNo(first); setBoxes(placed ?? new Map()); setSel(null);
-      setFound(n ? `${n} ${n === 1 ? 'box was' : 'boxes were'} placed over personal information found by Find Personal Info. Check each one, and add or remove boxes, before saving.` : '');
+      setFound(n ? t('fromFindPersonalInfo', { n }) : '');
     } catch (e) {
       const msg = String((e as Error).message);
-      setError(/password/i.test(msg) ? 'This PDF is password-protected. Remove the password first with Unlock PDF.' : 'Could not read this PDF. It may be damaged.');
+      setError(pdfText(/password/i.test(msg) ? 'locked' : 'damaged'));
     }
   };
   useEffect(() => () => { void doc?.close(); }, [doc]);
@@ -134,7 +141,7 @@ export default function RedactPdf() {
 
   const boxMatches = async () => {
     if (!doc || !query.trim()) return;
-    setBusy('Searching…');
+    setBusy(t('searching'));
     try {
       const next = new Map(boxes);
       let count = 0;
@@ -144,29 +151,29 @@ export default function RedactPdf() {
         if (m.length) { next.set(p, [...(next.get(p) ?? []), ...m]); count += m.length; pages.push(p); }
       }
       setBoxes(next);
-      setFound(count ? `Boxed ${count} ${count === 1 ? 'match' : 'matches'} on ${pages.length === 1 ? 'page' : 'pages'} ${pages.join(', ')}. Check each one before saving.` : 'No matches in the text layer. Scanned pages have no text to search: draw boxes instead.');
+      setFound(!count ? t('noMatches') : pages.length === 1 ? t('boxedOnPage', { n: count, page: pages[0] }) : t('boxedOnPages', { n: count, pages: pages.join(', ') }));
       if (pages.length && !pages.includes(pageNo)) setPageNo(pages[0]);
     } finally { setBusy(''); }
   };
 
   const save = async () => {
     if (!doc || !file) return;
-    setBusy('Preparing…'); setError(''); setResult(null);
+    setBusy(t('preparing')); setError(''); setResult(null);
     try {
-      const bytes = await redact(file.data, doc, boxes, dpi, (d, n) => setBusy(`Page ${d} of ${n}…`));
-      downloadBlob(pdfBlob(bytes), `${baseName(file.name)}-redacted.pdf`);
+      const bytes = await redact(file.data, doc, boxes, dpi, (d, n) => setBusy(t('savingPage', { page: d, total: n })));
+      downloadBlob(pdfBlob(bytes), t('fileName', { name: baseName(file.name) }));
       setResult({ size: bytes.length, pages: pagesWithBoxes.length });
     } catch (e) {
-      setError((e as Error).message || 'Could not save the redacted PDF.');
+      setError((e as Error).message || t('saveFailed'));
     } finally { setBusy(''); }
   };
 
   if (!doc || !file) {
     return (
       <Stack>
-        <Dropzone sample="pdf" accept="application/pdf" multiple onFiles={openFiles}>Drop a PDF here, or <u>browse</u></Dropzone>
+        <Dropzone sample="pdf" accept="application/pdf" multiple onFiles={openFiles}><DropText pdf /></Dropzone>
         {error && <ErrorText>{error}</ErrorText>}
-        <Note>Draw black boxes over anything you need to hide. When you save, each page with a box is rebuilt as an image with the boxes burned in, so the hidden text and images are gone from the file, not just covered.</Note>
+        <Note>{t('intro')}</Note>
       </Stack>
     );
   }
@@ -176,25 +183,25 @@ export default function RedactPdf() {
       <Panel>
         <Row align="end">
           <div className="u-flex-1">
-            <label htmlFor="rd-q">Find text to redact</label>
-            <input id="rd-q" type="text" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && boxMatches()} placeholder="A name, number or word" />
+            <label htmlFor="rd-q">{t('find')}</label>
+            <input id="rd-q" type="text" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && boxMatches()} placeholder={t('findExample')} />
           </div>
-          <Button onClick={boxMatches} disabled={!query.trim() || !!busy}>Box all matches</Button>
+          <Button onClick={boxMatches} disabled={!query.trim() || !!busy}>{t('boxAll')}</Button>
         </Row>
         {found && <p className="note u-mt-6" role="status">{found}</p>}
       </Panel>
 
       <Row align="center" bar>
-        <IconButton icon="chevron-left" label="Previous page" disabled={pageNo <= 1} onClick={() => { setPageNo(pageNo - 1); setSel(null); }} />
-        <span className="shrink" data-testid="rd-page">Page {pageNo} of {doc.numPages}</span>
-        <IconButton icon="chevron-right" label="Next page" disabled={pageNo >= doc.numPages} onClick={() => { setPageNo(pageNo + 1); setSel(null); }} />
-        <span className="muted shrink">{here.length} {here.length === 1 ? 'box' : 'boxes'} here, {total} in all</span>
-        {here.length > 0 && <Button className="push" onClick={() => { setHere([]); setSel(null); }}>Clear page</Button>}
+        <IconButton icon="chevron-left" label={tu('previousPage')} disabled={pageNo <= 1} onClick={() => { setPageNo(pageNo - 1); setSel(null); }} />
+        <span className="shrink" data-testid="rd-page">{tu('pageOf', { page: pageNo, total: doc.numPages })}</span>
+        <IconButton icon="chevron-right" label={tu('nextPage')} disabled={pageNo >= doc.numPages} onClick={() => { setPageNo(pageNo + 1); setSel(null); }} />
+        <span className="muted shrink">{t('boxes', { n: here.length, total })}</span>
+        {here.length > 0 && <Button className="push" onClick={() => { setHere([]); setSel(null); }}>{t('clearPage')}</Button>}
       </Row>
 
       <div className="rd-wrap">
-        <div ref={stage} className="rd-stage" onPointerDown={startDraw} data-testid="rd-stage" aria-label={`Page ${pageNo}. Drag to draw a redaction box.`}>
-          {img && <img src={img.url} alt={`Page ${pageNo}`} draggable={false} />}
+        <div ref={stage} className="rd-stage" onPointerDown={startDraw} data-testid="rd-stage" aria-label={t('pageLabel', { page: pageNo })}>
+          {img && <img src={img.url} alt={tu('page', { page: pageNo })} draggable={false} />}
           {here.map((b) => (
             <div
               key={b.id}
@@ -202,13 +209,13 @@ export default function RedactPdf() {
               style={{ left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` }}
               tabIndex={0}
               role="button"
-              aria-label="Redaction box. Arrow keys move it, Alt with arrows resizes, Delete removes."
+              aria-label={t('boxLabel')}
               onPointerDown={(e) => drag(e, b, false)}
               onFocus={() => setSel(b.id)}
               onKeyDown={(e) => onBoxKey(e, b)}
             >
               <span className="rd-handle" aria-hidden onPointerDown={(e) => drag(e, b, true)} />
-              <button type="button" className="rd-del" aria-label="Remove box" onPointerDown={(e) => e.stopPropagation()} onClick={() => remove(b.id)}>×</button>
+              <button type="button" className="rd-del" aria-label={t('removeBox')} onPointerDown={(e) => e.stopPropagation()} onClick={() => remove(b.id)}>×</button>
             </div>
           ))}
         </div>
@@ -216,9 +223,9 @@ export default function RedactPdf() {
 
       {pagesWithBoxes.length > 0 && (
         <Row align="center">
-          <span className="muted shrink">Pages with boxes:</span>
+          <span className="muted shrink">{t('pagesWithBoxes')}</span>
           <span className="chips flush shrink">
-            {pagesWithBoxes.map((p) => <button key={p} type="button" className="chip" aria-pressed={p === pageNo} aria-label={`Page ${p}`} onClick={() => { setPageNo(p); setSel(null); }}>{p}</button>)}
+            {pagesWithBoxes.map((p) => <button key={p} type="button" className="chip" aria-pressed={p === pageNo} aria-label={tu('page', { page: p })} onClick={() => { setPageNo(p); setSel(null); }}>{p}</button>)}
           </span>
         </Row>
       )}
@@ -226,16 +233,16 @@ export default function RedactPdf() {
       <Panel result>
         <Row align="end">
           <Fixed width={200}>
-            <label htmlFor="rd-dpi">Quality of redacted pages</label>
+            <label htmlFor="rd-dpi">{t('quality')}</label>
             <select id="rd-dpi" value={dpi} onChange={(e) => setDpi(Number(e.target.value))}>
-              {QUALITY.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              {QUALITY.map(([v, l]) => <option key={v} value={v}>{t(l, { dpi: v })}</option>)}
             </select>
           </Fixed>
-          <Button variant="primary" icon="download" onClick={save} disabled={!total || !!busy}>{busy || 'Save redacted PDF'}</Button>
-          <Button className="push" onClick={() => { void doc.close(); setDoc(null); setFile(null); setImg(null); }}>Open another PDF</Button>
+          <Button variant="primary" icon="download" onClick={save} disabled={!total || !!busy}>{busy || t('save')}</Button>
+          <Button className="push" onClick={() => { void doc.close(); setDoc(null); setFile(null); setImg(null); }}>{t('another')}</Button>
         </Row>
-        <Note>Pages with a box become images, so their text can no longer be selected or searched. Pages without boxes are kept exactly as they were. The file’s title, author and other details are not copied.</Note>
-        {result && <OkText>Saved. {result.pages} {result.pages === 1 ? 'page was' : 'pages were'} redacted; {formatBytes(result.size)}.</OkText>}
+        <Note>{t('note')}</Note>
+        {result && <OkText>{t('saved', { n: result.pages, size: formatBytes(result.size) })}</OkText>}
         {error && <ErrorText>{error}</ErrorText>}
       </Panel>
     </Stack>

@@ -386,6 +386,45 @@
         "scripts"
       ]
     },
+    "redact-pdf": {
+      "name": "Tarjar PDF",
+      "summary": "Cubra textos e imagens de um PDF com tarjas pretas e elimine-os de verdade.",
+      "description": "Oculte nomes, números e outros dados sensíveis em um PDF. Desenhe tarjas pretas, ou busque um texto e tarje todos os resultados, e depois salve. Cada página com uma tarja é refeita como imagem, com as tarjas gravadas nela. Assim, o conteúdo oculto é removido do arquivo, não apenas coberto.",
+      "keywords": [
+        "tarjar pdf",
+        "censurar pdf",
+        "ocultar texto em pdf",
+        "esconder texto pdf",
+        "riscar texto pdf",
+        "tarja preta pdf",
+        "anonimizar pdf",
+        "ocultar dados pdf",
+        "remover dados pessoais pdf",
+        "lgpd",
+        "redact pdf",
+        "privacidade"
+      ],
+      "howTo": [
+        "Adicione um PDF.",
+        "Arraste em uma página para desenhar tarjas, ou busque um texto e tarje todos os resultados.",
+        "Confira cada página e salve o PDF tarjado."
+      ],
+      "faq": [
+        {
+          "q": "O texto oculto é removido de verdade?",
+          "a": "Sim. Na maioria dos editores, um retângulo preto só cobre o texto, que ainda pode ser copiado. Aqui, cada página com uma tarja é transformada em imagem, as tarjas são pintadas nela e essa imagem substitui a página. Por isso, o texto, os desenhos e as imagens que estavam embaixo não ficam no arquivo salvo."
+        },
+        {
+          "q": "O que acontece com o resto do documento?",
+          "a": "Páginas sem tarjas são copiadas sem alterações e continuam com o texto selecionável. Páginas tarjadas viram imagens, então o texto que sobra nelas não pode ser selecionado nem buscado. O título, o autor e os outros dados do arquivo também não são copiados."
+        },
+        {
+          "q": "Por que a busca não encontrou algo que eu vejo?",
+          "a": "A busca lê a camada de texto do PDF. Páginas digitalizadas são imagens sem camada de texto, e um texto dividido em várias linhas pode não ser encontrado. Desenhe tarjas à mão sobre essas partes."
+        },
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extrair texto de PDF",
       "summary": "Extraia o texto de um PDF, página por página.",

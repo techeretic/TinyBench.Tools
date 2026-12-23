@@ -1,0 +1,43 @@
+{
+  "intro": "Dibuja recuadros negros sobre todo lo que necesites ocultar. Al guardar, cada página con un recuadro se rehace como una imagen con los recuadros integrados, así que el texto y las imágenes ocultos desaparecen del archivo: no quedan solo tapados.",
+  "find": "Buscar texto para censurar",
+  "findExample": "Un nombre, un número o una palabra",
+  "boxAll": "Marcar todas las coincidencias",
+  "searching": "Buscando…",
+  "boxedOnPage": {
+    "one": "Se puso un recuadro sobre {n} coincidencia en la página {page}. Revísala antes de guardar.",
+    "other": "Se pusieron recuadros sobre {n} coincidencias en la página {page}. Revisa cada una antes de guardar."
+  },
+  "boxedOnPages": {
+    "other": "Se pusieron recuadros sobre {n} coincidencias en las páginas {pages}. Revisa cada una antes de guardar."
+  },
+  "noMatches": "No hay coincidencias en la capa de texto. Las páginas escaneadas no tienen texto en el que buscar: dibuja recuadros en su lugar.",
+  "fromFindPersonalInfo": {
+    "one": "Se puso {n} recuadro sobre la información personal que encontró Find Personal Info. Revísalo y añade o quita recuadros antes de guardar.",
+    "other": "Se pusieron {n} recuadros sobre la información personal que encontró Find Personal Info. Revisa cada uno y añade o quita recuadros antes de guardar."
+  },
+  "boxes": {
+    "one": "{n} recuadro aquí, {total} en total",
+    "other": "{n} recuadros aquí, {total} en total"
+  },
+  "clearPage": "Vaciar la página",
+  "pageLabel": "Página {page}. Arrastra para dibujar un recuadro de censura.",
+  "boxLabel": "Recuadro de censura. Las teclas de flecha lo mueven, Alt con las flechas cambia su tamaño y Supr lo quita.",
+  "removeBox": "Quitar el recuadro",
+  "pagesWithBoxes": "Páginas con recuadros:",
+  "quality": "Calidad de las páginas censuradas",
+  "standard": "Estándar ({dpi} DPI)",
+  "high": "Alta ({dpi} DPI)",
+  "print": "Impresión ({dpi} DPI)",
+  "save": "Guardar PDF censurado",
+  "preparing": "Preparando…",
+  "savingPage": "Página {page} de {total}…",
+  "another": "Abrir otro PDF",
+  "note": "Las páginas con un recuadro se convierten en imágenes, así que su texto ya no se puede seleccionar ni buscar. Las páginas sin recuadros quedan exactamente como estaban. El título, el autor y los demás datos del archivo no se copian.",
+  "saved": {
+    "one": "Guardado. Se censuró {n} página; {size}.",
+    "other": "Guardado. Se censuraron {n} páginas; {size}."
+  },
+  "saveFailed": "No se pudo guardar el PDF censurado.",
+  "fileName": "{name}-censurado.pdf"
+}

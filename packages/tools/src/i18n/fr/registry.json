@@ -415,6 +415,46 @@
         "scripts"
       ]
     },
+    "redact-pdf": {
+      "name": "Caviarder un PDF",
+      "summary": "Noircissez du texte et des images dans un PDF pour qu’ils disparaissent vraiment.",
+      "description": "Masquez des noms, des numéros et d’autres informations sensibles dans un PDF. Dessinez des rectangles noirs, ou recherchez un texte et marquez tous les résultats, puis enregistrez. Chaque page qui contient un rectangle est recréée sous forme d’image, avec les rectangles intégrés : le contenu masqué est retiré du fichier, il n’est pas seulement recouvert.",
+      "keywords": [
+        "caviarder pdf",
+        "caviarder un pdf",
+        "censurer pdf",
+        "masquer texte pdf",
+        "noircir texte pdf",
+        "cacher texte pdf",
+        "biffer pdf",
+        "anonymiser pdf",
+        "masquer données personnelles pdf",
+        "supprimer informations sensibles pdf",
+        "rgpd",
+        "redact pdf",
+        "confidentialité"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Faites glisser sur une page pour dessiner des rectangles, ou recherchez un texte et marquez tous les résultats.",
+        "Vérifiez chaque page, puis enregistrez le PDF caviardé."
+      ],
+      "faq": [
+        {
+          "q": "Le texte masqué est-il vraiment supprimé ?",
+          "a": "Oui. Dans la plupart des éditeurs, un rectangle noir ne fait que recouvrir le texte, que l’on peut toujours copier. Ici, chaque page qui contient un rectangle est convertie en image, les rectangles sont peints dessus, et cette image remplace la page. Le texte, les dessins et les images qui se trouvaient dessous ne sont donc pas dans le fichier enregistré."
+        },
+        {
+          "q": "Que devient le reste du document ?",
+          "a": "Les pages sans rectangle sont copiées sans modification et gardent leur texte sélectionnable. Les pages caviardées deviennent des images : le texte qui y reste ne peut plus être sélectionné ni recherché. Le titre, l’auteur et les autres informations du fichier ne sont pas copiés non plus."
+        },
+        {
+          "q": "Pourquoi la recherche ne trouve-t-elle pas ce que je vois ?",
+          "a": "La recherche lit la couche de texte du PDF. Les pages scannées sont des images sans couche de texte, et un texte réparti sur plusieurs lignes peut ne pas être trouvé. Dessinez des rectangles à la main sur ces parties."
+        },
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

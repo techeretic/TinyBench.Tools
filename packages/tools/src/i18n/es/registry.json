@@ -387,6 +387,45 @@
         "scripts"
       ]
     },
+    "redact-pdf": {
+      "name": "Censurar PDF",
+      "summary": "Tacha texto e imágenes de un PDF para que desaparezcan de verdad.",
+      "description": "Oculta nombres, números y otros datos sensibles de un PDF. Dibuja recuadros negros, o busca un texto y marca todas las coincidencias, y guarda. Cada página con un recuadro se rehace como una imagen con los recuadros integrados, así que el contenido oculto se elimina del archivo: no queda solo tapado.",
+      "keywords": [
+        "censurar pdf",
+        "tachar texto en pdf",
+        "ocultar texto en pdf",
+        "tachar datos pdf",
+        "borrar datos personales pdf",
+        "anonimizar pdf",
+        "ocultar datos pdf",
+        "tapar texto pdf",
+        "testar pdf",
+        "redactar pdf",
+        "redact pdf",
+        "privacidad"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Arrastra sobre una página para dibujar recuadros, o busca un texto y marca todas las coincidencias.",
+        "Revisa cada página y guarda el PDF censurado."
+      ],
+      "faq": [
+        {
+          "q": "¿El texto oculto se elimina de verdad?",
+          "a": "Sí. En la mayoría de los editores, un rectángulo negro solo tapa el texto, que se puede seguir copiando. Aquí cada página con un recuadro se convierte en una imagen, los recuadros se pintan sobre ella y esa imagen sustituye a la página. Por eso, el texto, los dibujos y las imágenes que había debajo no están en el archivo guardado."
+        },
+        {
+          "q": "¿Qué pasa con el resto del documento?",
+          "a": "Las páginas sin recuadros se copian sin cambios y conservan su texto seleccionable. Las páginas censuradas se convierten en imágenes, así que el texto que queda en ellas no se puede seleccionar ni buscar. Tampoco se copian el título, el autor ni los demás datos del archivo."
+        },
+        {
+          "q": "¿Por qué la búsqueda no encuentra algo que yo veo?",
+          "a": "La búsqueda lee la capa de texto del PDF. Las páginas escaneadas son imágenes sin capa de texto, y un texto repartido en varias líneas puede no coincidir. Dibuja a mano recuadros sobre esas partes."
+        },
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",

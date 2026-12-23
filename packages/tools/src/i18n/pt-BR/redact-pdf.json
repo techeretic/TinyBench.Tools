@@ -1,0 +1,43 @@
+{
+  "intro": "Desenhe tarjas pretas sobre tudo o que você precisa ocultar. Ao salvar, cada página com uma tarja é refeita como imagem, com as tarjas gravadas nela. Assim, o texto e as imagens ocultos são eliminados do arquivo, não apenas cobertos.",
+  "find": "Buscar texto para tarjar",
+  "findExample": "Um nome, número ou palavra",
+  "boxAll": "Tarjar todos os resultados",
+  "searching": "Buscando…",
+  "boxedOnPage": {
+    "one": "{n} resultado marcado com tarja na página {page}. Confira antes de salvar.",
+    "other": "{n} resultados marcados com tarjas na página {page}. Confira cada um antes de salvar."
+  },
+  "boxedOnPages": {
+    "other": "{n} resultados marcados com tarjas nas páginas {pages}. Confira cada um antes de salvar."
+  },
+  "noMatches": "Nenhum resultado na camada de texto. Páginas digitalizadas não têm texto para buscar: desenhe as tarjas à mão.",
+  "fromFindPersonalInfo": {
+    "one": "{n} tarja foi colocada sobre informações pessoais encontradas por Find Personal Info. Confira e adicione ou remova tarjas antes de salvar.",
+    "other": "{n} tarjas foram colocadas sobre informações pessoais encontradas por Find Personal Info. Confira cada uma e adicione ou remova tarjas antes de salvar."
+  },
+  "boxes": {
+    "one": "{n} tarja aqui, {total} no total",
+    "other": "{n} tarjas aqui, {total} no total"
+  },
+  "clearPage": "Limpar a página",
+  "pageLabel": "Página {page}. Arraste para desenhar uma tarja.",
+  "boxLabel": "Tarja. As setas do teclado movem, Alt com as setas muda o tamanho e Delete remove.",
+  "removeBox": "Remover a tarja",
+  "pagesWithBoxes": "Páginas com tarjas:",
+  "quality": "Qualidade das páginas tarjadas",
+  "standard": "Padrão ({dpi} DPI)",
+  "high": "Alta ({dpi} DPI)",
+  "print": "Impressão ({dpi} DPI)",
+  "save": "Salvar PDF tarjado",
+  "preparing": "Preparando…",
+  "savingPage": "Página {page} de {total}…",
+  "another": "Abrir outro PDF",
+  "note": "Páginas com tarja viram imagens, então o texto delas não pode mais ser selecionado nem buscado. Páginas sem tarjas ficam exatamente como estavam. O título, o autor e os outros dados do arquivo não são copiados.",
+  "saved": {
+    "one": "Salvo. {n} página foi tarjada; {size}.",
+    "other": "Salvo. {n} páginas foram tarjadas; {size}."
+  },
+  "saveFailed": "Não foi possível salvar o PDF tarjado.",
+  "fileName": "{name}-tarjado.pdf"
+}

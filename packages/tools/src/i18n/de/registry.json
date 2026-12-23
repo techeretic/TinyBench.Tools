@@ -401,6 +401,45 @@
         "scripts"
       ]
     },
+    "redact-pdf": {
+      "name": "PDF schwärzen",
+      "summary": "Schwärze Text und Bilder in einem PDF, sodass sie wirklich weg sind.",
+      "description": "Verbirg Namen, Nummern und andere sensible Angaben in einem PDF. Zeichne schwarze Balken oder suche nach Text und setze Balken über alle Treffer. Dann speicherst du. Jede Seite mit einem Balken wird als Bild neu erstellt, in das die Balken fest eingearbeitet sind. Der verborgene Inhalt wird damit aus der Datei entfernt, nicht nur verdeckt.",
+      "keywords": [
+        "pdf schwärzen",
+        "text in pdf schwärzen",
+        "pdf schwaerzen",
+        "stellen im pdf schwärzen",
+        "daten im pdf unkenntlich machen",
+        "pdf anonymisieren",
+        "pdf zensieren",
+        "text im pdf verbergen",
+        "persönliche daten entfernen pdf",
+        "dsgvo",
+        "redact pdf",
+        "datenschutz"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Zeichne Balken, indem du auf einer Seite ziehst, oder suche nach Text und setze Balken über alle Treffer.",
+        "Prüfe jede Seite und speichere das geschwärzte PDF."
+      ],
+      "faq": [
+        {
+          "q": "Wird der verborgene Text wirklich entfernt?",
+          "a": "Ja. In den meisten Editoren verdeckt ein schwarzes Rechteck den Text nur, und man kann ihn trotzdem noch herauskopieren. Hier wird jede Seite mit einem Balken in ein Bild umgewandelt, die Balken werden darauf gemalt, und dieses Bild ersetzt die Seite. Text, Zeichnungen und Bilder darunter sind deshalb nicht in der gespeicherten Datei."
+        },
+        {
+          "q": "Was passiert mit dem Rest des Dokuments?",
+          "a": "Seiten ohne Balken werden unverändert kopiert, und ihr Text bleibt markierbar. Geschwärzte Seiten werden zu Bildern. Der übrige Text darauf lässt sich deshalb nicht mehr markieren oder durchsuchen. Auch Titel, Autor und andere Angaben der Datei werden nicht übernommen."
+        },
+        {
+          "q": "Warum findet die Suche etwas nicht, das ich sehe?",
+          "a": "Die Suche liest die Textebene des PDFs. Gescannte Seiten sind Bilder ohne Textebene, und Text, der sich über mehrere Zeilen verteilt, wird möglicherweise nicht gefunden. Zeichne über diese Stellen von Hand Balken."
+        },
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

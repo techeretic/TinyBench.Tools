@@ -1,5 +1,6 @@
 // The tools whose text is all in message files (#64), in the test language: every screen a person
 // can get to has no plain English left, nothing is cut off on a phone, and the tool still works.
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { allowConsole, expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
 
@@ -263,6 +264,43 @@ test('sign-pdf', async ({ page }) => {
   await button(page, /Sávé sígñéd PDF/).click();
   await expect(page.locator('.error').last()).toContainText('Full name');
   await clean(page, ...fields);
+});
+
+test('redact-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'redact-pdf');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken, file('blocks.png')]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  // Boxes from Find Personal Info, which comes with a list of them.
+  const placed = (pages: object) => ({ name: 'alpha.redact.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ pages })) });
+  const box = { x: 0.1, y: 0.1, w: 0.2, h: 0.1 };
+  const pdf = { name: 'alpha.pdf', mimeType: 'application/pdf', buffer: readFileSync(file('alpha.pdf')) };
+  await page.locator('input[type=file]').first().setInputFiles([pdf, placed({ 2: [box, { ...box, y: 0.5 }] })]);
+  await expect(page.getByRole('status')).toContainText('2 bóxés wéré pláçéd');
+  await expect(page.locator('.rd-stage img')).toBeVisible();
+  await expect(page.locator('.rd-box')).toHaveCount(2);
+  await clean(page, 'Find Personal Info');
+  const search = async (q: string, says: RegExp) => {
+    await page.locator('#rd-q').fill(q);
+    await button(page, /Bóx áll mátçhés/).click();
+    await expect(page.getByRole('status')).toContainText(says);
+    await clean(page);
+  };
+  await search('page 3', /1 mátçh óñ págé 3/);
+  await search('alpha', /5 mátçhés óñ págés 1, 2, 3, 4, 5/);
+  await search('nothing', /Ñó mátçhés/);
+  // Every text of the button while it saves: a page takes a moment.
+  await page.locator('.btn.primary').evaluate((b) => {
+    new MutationObserver(() => { document.body.dataset.said = (document.body.dataset.said ?? '') + b.textContent; }).observe(b, { characterData: true, childList: true, subtree: true });
+  });
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Sávé rédáçtéd PDF/).click()]);
+  expect(d.suggestedFilename()).toMatch(/rédáçtéd\.pdf/);
+  await expect(page.locator('.ok')).toContainText('5 págés');
+  expect(await page.evaluate(() => document.body.dataset.said)).toMatch(/Págé 2 óf 5/);
+  await clean(page);
 });
 
 test('image-compressor', async ({ page }) => {
