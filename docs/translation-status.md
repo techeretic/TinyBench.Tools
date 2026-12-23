@@ -128,7 +128,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
@@ -238,7 +238,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
@@ -348,7 +348,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |

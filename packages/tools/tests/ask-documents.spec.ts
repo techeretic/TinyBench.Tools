@@ -98,7 +98,7 @@ test('AI on this device: the answer streams in, with its sources', async ({ page
   await expect(page.getByTestId('ask-sources').locator('li').first().getByRole('link')).toHaveText('handbook.pdf, page 27');
 });
 
-test('your AI provider: only the question and matching passages are sent', async ({ page }) => {
+test('your AI provider: only the question, matching passages and where they are from are sent', async ({ page }) => {
   test.setTimeout(180_000);
   let body = '';
   await page.route('http://localhost:9999/v1/chat/completions', async (route) => {
@@ -108,12 +108,18 @@ test('your AI provider: only the question and matching passages are sent', async
   });
   await page.addInitScript(() => localStorage.setItem('pa:ai:profiles', JSON.stringify([{ id: 'p1', name: 'Test server', adapter: 'openai', baseUrl: 'http://localhost:9999/v1', model: 'test-model', keyless: true }])));
   await openTool(page, 'ask-documents');
+  // The search model's notice only promises that files stay here when that's so.
+  await expect(page.getByTestId('model-note').first()).toContainText('Your files never leave your device');
+  await page.getByRole('radio', { name: 'Your AI provider' }).click();
+  await expect(page.getByTestId('model-note').first()).not.toContainText('never leave');
+  await page.getByRole('radio', { name: 'Search only' }).click();
   await searchModel(page);
   await page.locator('.dropzone input[type=file]').first().setInputFiles({ name: 'handbook.pdf', mimeType: 'application/pdf', buffer: await handbook() });
   await expect(page.getByTestId('ask-indexed')).toBeVisible({ timeout: 120_000 });
   await expect(page.locator('.dz-sub')).toContainText('Nothing is uploaded');
   await page.getByRole('radio', { name: 'Your AI provider' }).click();
   await expect(page.getByTestId('network-note')).toContainText('localhost:9999');
+  await expect(page.getByTestId('network-note')).toContainText('the file names and page or line numbers they come from');
   await expect(page.getByTestId('provider-warning')).toContainText('runs on your own device');
   await expect(page.locator('.dz-sub')).toContainText('Adding a file sends nothing');
   await page.getByLabel('Your question').fill('How much is the late fee?');
@@ -125,6 +131,21 @@ test('your AI provider: only the question and matching passages are sent', async
   expect(body).toContain('handbook.pdf, page 12');
   expect(body.match(/handbook\.pdf, page/g)!.length).toBeLessThanOrEqual(5); // a few passages, not the file
   expect(body).not.toContain('wing 33');
+});
+
+test('an HTML document opens as plain text, so its scripts never run on this site', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  await openTool(page, 'ask-documents');
+  await searchModel(page);
+  await page.locator('.dropzone input[type=file]').first().setInputFiles({ name: 'saved.html', mimeType: 'text/html', buffer: Buffer.from('<p>The parking garage code is 4417.</p><script>localStorage.setItem("ran", "yes")</script>') });
+  await expect(page.getByTestId('ask-indexed')).toBeVisible({ timeout: 60_000 });
+  await page.getByLabel('Your question').fill('parking garage code');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  const [tab] = await Promise.all([context.waitForEvent('page'), page.getByTestId('ask-sources').getByRole('link').first().click()]);
+  await tab.waitForLoadState();
+  expect(await tab.evaluate(() => document.contentType)).toBe('text/plain');
+  await expect(tab.locator('body')).toContainText('<script>');
+  expect(await page.evaluate(() => localStorage.getItem('ran'))).toBeNull();
 });
 
 test('passages, ranking and prompts', () => {
