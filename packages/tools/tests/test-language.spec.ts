@@ -1581,7 +1581,7 @@ test('color-converter', async ({ page }) => {
 test('contrast-checker', async ({ page }) => {
   await openInTestLanguage(page, 'contrast-checker');
   await clean(page);
-  await expect(page.locator('.stat').first()).toContainText('14.05:1');
+  await expect(page.locator('.stat').first()).toContainText('14.04:1'); // 14.0467, cut down, not rounded up
   await page.locator('input[type=text]').first().fill('#999');
   await expect(page.locator('.stat .error').first()).toHaveText(/Fáíl/);
   await clean(page);
