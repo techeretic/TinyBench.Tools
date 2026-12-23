@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-62 tools are translated.
+68 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -48,6 +48,10 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
+| find-personal-info | translated |
+| certificate-decoder | translated |
+| ssh-key-generator | translated |
+| hash-generator | translated and checked by AI |
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
@@ -79,6 +83,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
 | unit-converter | translated and checked by AI |
+| encrypt-decrypt | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
@@ -92,12 +97,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | focus-timer | translated and checked by AI |
 | date-calculator | translated and checked by AI |
 | time-zone-converter | translated and checked by AI |
-| invoice-generator | translated |
+| invoice-generator | translated and checked by AI |
 | barcode-generator | translated |
+| totp-generator | translated and checked by AI |
 
 ## Português (Brasil) (`pt-BR`)
 
-62 tools are translated.
+68 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -141,6 +147,10 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
+| find-personal-info | translated |
+| certificate-decoder | translated |
+| ssh-key-generator | translated and checked by AI |
+| hash-generator | translated and checked by AI |
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
@@ -172,6 +182,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
 | unit-converter | translated and checked by AI |
+| encrypt-decrypt | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
@@ -187,10 +198,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | time-zone-converter | translated and checked by AI |
 | invoice-generator | translated |
 | barcode-generator | translated |
+| totp-generator | translated and checked by AI |
 
 ## Français (`fr`)
 
-62 tools are translated.
+68 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -234,6 +246,10 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated and checked by AI |
 | password-generator | translated and checked by AI |
+| find-personal-info | translated |
+| certificate-decoder | translated |
+| ssh-key-generator | translated |
+| hash-generator | translated |
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
@@ -265,6 +281,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
 | unit-converter | translated and checked by AI |
+| encrypt-decrypt | translated and checked by AI |
 | searchable-pdf | translated |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
@@ -278,12 +295,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | focus-timer | translated |
 | date-calculator | translated and checked by AI |
 | time-zone-converter | translated and checked by AI |
-| invoice-generator | translated |
+| invoice-generator | translated and checked by AI |
 | barcode-generator | translated |
+| totp-generator | translated and checked by AI |
 
 ## Deutsch (`de`)
 
-62 tools are translated.
+68 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -327,6 +345,10 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
 | password-generator | translated |
+| find-personal-info | translated |
+| certificate-decoder | translated |
+| ssh-key-generator | translated and checked by AI |
+| hash-generator | translated and checked by AI |
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
@@ -358,6 +380,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
 | unit-converter | translated and checked by AI |
+| encrypt-decrypt | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
@@ -371,5 +394,6 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | focus-timer | translated and checked by AI |
 | date-calculator | translated |
 | time-zone-converter | translated and checked by AI |
-| invoice-generator | translated |
+| invoice-generator | translated and checked by AI |
 | barcode-generator | translated |
+| totp-generator | translated |
