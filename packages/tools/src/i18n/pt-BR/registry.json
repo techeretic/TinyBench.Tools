@@ -1533,7 +1533,7 @@
         "aiPhotos",
         {
           "q": "Ele encontra todos os rostos?",
-          "a": "Ele encontra rostos nítidos de a maioria dos tamanhos, inclusive os pequenos em fotos de grupo, que ele procura em partes sobrepostas da foto. Rostos virados, minúsculos ou parcialmente escondidos podem passar despercebidos, então confira o resultado e desenhe uma caixa sobre o que não foi detectado."
+          "a": "Ele encontra rostos nítidos da maioria dos tamanhos, inclusive os pequenos em fotos de grupo, que ele procura em partes sobrepostas da foto. Rostos virados, minúsculos ou parcialmente escondidos podem passar despercebidos, então confira o resultado e desenhe uma caixa sobre o que não foi detectado."
         },
         {
           "q": "Dá para desfazer um desfoque?",

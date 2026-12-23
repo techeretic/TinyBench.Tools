@@ -2453,7 +2453,7 @@
         },
         {
           "q": "Was wird gefunden?",
-          "a": "In englischen Texten: Namen, E-Mails, Telefonnummern, Anschriften und Postleitzahlen, Orte und Organisationen, Kartennummern, IBANs, Kontonummern und Routing-Nummern von US-Banken, Ausweis- und Steuernummern (Sozialversicherungsnummer der USA, britische National-Insurance-Nummer, kanadische SIN, indische Aadhaar- und PAN-Nummern sowie Reisepass- und Führerscheinnummern nach einer englischen Beschriftung), IP-Adressen, API-Schlüssel, Tokens, private Schlüssel, Passwörter und Geburtsdaten."
+          "a": "In englischen Texten: Namen, E-Mails, Telefonnummern, Anschriften und Postleitzahlen, Orte und Organisationen, Kartennummern, IBANs, Kontonummern und Routing-Nummern von US-Banken, Identifikationsnummern (Sozialversicherungsnummer der USA, britische National-Insurance-Nummer, kanadische SIN, indische Aadhaar- und PAN-Nummern sowie Reisepass- und Führerscheinnummern nach einer englischen Beschriftung), IP-Adressen, API-Schlüssel, Tokens, private Schlüssel, Passwörter und Geburtsdaten."
         },
         {
           "q": "Kann ich Namen schwärzen, ohne das Modell herunterzuladen?",
