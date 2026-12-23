@@ -54,6 +54,36 @@ test('compress-pdf', async ({ page }) => {
   }
 });
 
+test('split-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'split-pdf');
+  await clean(page);
+  await add(page, file('alpha.pdf'));
+  const split = button(page, /Splít PDF/);
+  const save = async (name: RegExp) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), split.click()]);
+    expect(d.suggestedFilename()).toMatch(name);
+    await expect(page.locator('.ok')).toBeVisible();
+    await clean(page);
+  };
+  await save(/splít\.zíp/); // several files
+  await page.locator('input[type=checkbox]').check();
+  await save(/éxtráçt\.pdf/); // one file
+  for (const bad of ['4-x', '9-12', '']) {
+    await page.locator('input[type=text]').fill(bad);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await page.getByRole('radio').nth(1).click();
+  await clean(page);
+  await page.getByRole('radio').nth(2).click();
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+});
+
 test('image-compressor', async ({ page }) => {
   await openInTestLanguage(page, 'image-compressor');
   await clean(page);

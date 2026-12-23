@@ -112,7 +112,6 @@
  "src/tools/impl/screenshot-beautifier.tsx",
  "src/tools/impl/searchable-pdf.tsx",
  "src/tools/impl/sign-pdf.tsx",
- "src/tools/impl/split-pdf.tsx",
  "src/tools/impl/sql-formatter.tsx",
  "src/tools/impl/ssh-key-generator.tsx",
  "src/tools/impl/subnet-calculator.tsx",

@@ -1,0 +1,26 @@
+{
+  "ranges": "Plages de pages",
+  "each": "Chaque page",
+  "chunks": "Toutes les N pages",
+  "rangesLabel": "Plages de pages (p. ex. 1-3, 5, 8-)",
+  "extract": "Réunir toutes les pages choisies dans un seul PDF (extraction)",
+  "chunk": "Pages par fichier",
+  "result": {
+    "one": "Résultat : {n} PDF",
+    "other": "Résultat : {n} PDF"
+  },
+  "resultExtract": {
+    "one": "Résultat : 1 PDF de {n} page",
+    "other": "Résultat : 1 PDF de {n} pages"
+  },
+  "split": "Diviser un PDF",
+  "splitting": "Division…",
+  "downloaded": "{file} téléchargé ({size})",
+  "downloadedZip": {
+    "other": "{n} PDF téléchargés dans un ZIP ({size})"
+  },
+  "pageFile": "{name}-p{page}.pdf",
+  "rangeFile": "{name}-p{first}-{last}.pdf",
+  "extractFile": "{name}-extrait.pdf",
+  "zipFile": "{name}-divise.zip"
+}

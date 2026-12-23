@@ -184,6 +184,32 @@
         "offline"
       ]
     },
+    "split-pdf": {
+      "name": "Diviser un PDF",
+      "summary": "Divisez un PDF en pages séparées ou selon les plages de votre choix.",
+      "description": "Divisez un PDF en pages séparées, en blocs de N pages ou selon des plages de pages comme 1-3, 4-8. S’il y a plusieurs fichiers, ils se téléchargent dans un ZIP.",
+      "keywords": [
+        "diviser pdf",
+        "diviser un pdf",
+        "séparer pdf",
+        "séparer pages pdf",
+        "découper pdf",
+        "couper un pdf",
+        "extraire pages pdf",
+        "extraire une page d’un pdf",
+        "fractionner pdf",
+        "scinder pdf",
+        "pdf split"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Choisissez chaque page, toutes les N pages ou des plages au choix.",
+        "Téléchargez le résultat (un ZIP s’il y a plusieurs fichiers)."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

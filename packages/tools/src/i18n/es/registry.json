@@ -168,6 +168,29 @@
         "offline"
       ]
     },
+    "split-pdf": {
+      "name": "Dividir PDF",
+      "summary": "Divide un PDF en páginas sueltas o en los intervalos que quieras.",
+      "description": "Divide un PDF en páginas sueltas, en bloques de N páginas o en intervalos de páginas como 1-3, 4-8. Si salen varios archivos, se descargan en un ZIP.",
+      "keywords": [
+        "dividir pdf",
+        "separar pdf",
+        "cortar pdf",
+        "partir pdf",
+        "separar páginas de pdf",
+        "extraer páginas de pdf",
+        "sacar una hoja de un pdf",
+        "dividir pdf por páginas"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Elige cada página, cada N páginas o los intervalos que quieras.",
+        "Descarga el resultado (un ZIP si son varios archivos)."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",

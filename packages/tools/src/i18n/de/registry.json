@@ -175,6 +175,31 @@
         "offline"
       ]
     },
+    "split-pdf": {
+      "name": "PDF teilen",
+      "summary": "Teile ein PDF in einzelne Seiten oder eigene Bereiche.",
+      "description": "Teile ein PDF in einzelne Seiten, in Blöcke mit fester Seitenzahl oder in eigene Seitenbereiche wie 1-3, 4-8. Mehrere Ergebnisse lädst du als ZIP herunter.",
+      "keywords": [
+        "pdf teilen",
+        "pdf trennen",
+        "pdf aufteilen",
+        "pdf splitten",
+        "pdf seiten trennen",
+        "pdf seiten extrahieren",
+        "einzelne seiten aus pdf",
+        "pdf auseinandernehmen",
+        "pdf in einzelne seiten",
+        "pdf split"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Wähle jede Seite, alle N Seiten oder eigene Bereiche.",
+        "Lade das Ergebnis herunter (als ZIP, wenn es mehrere Dateien sind)."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

@@ -1,0 +1,26 @@
+{
+  "ranges": "Por intervalos",
+  "each": "Cada página",
+  "chunks": "A cada N páginas",
+  "rangesLabel": "Intervalos de páginas (ex.: 1-3, 5, 8-)",
+  "extract": "Colocar todas as páginas escolhidas em um único PDF (extrair)",
+  "chunk": "Páginas por arquivo",
+  "result": {
+    "one": "Resultado: {n} PDF",
+    "other": "Resultado: {n} PDFs"
+  },
+  "resultExtract": {
+    "one": "Resultado: 1 PDF com {n} página",
+    "other": "Resultado: 1 PDF com {n} páginas"
+  },
+  "split": "Dividir PDF",
+  "splitting": "Dividindo…",
+  "downloaded": "{file} baixado ({size})",
+  "downloadedZip": {
+    "other": "{n} PDFs baixados em um ZIP ({size})"
+  },
+  "pageFile": "{name}-p{page}.pdf",
+  "rangeFile": "{name}-p{first}-{last}.pdf",
+  "extractFile": "{name}-extraido.pdf",
+  "zipFile": "{name}-dividido.zip"
+}
