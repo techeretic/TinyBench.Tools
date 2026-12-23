@@ -2454,6 +2454,57 @@
           "a": "Sube (o baja) todo el fragmento para que su momento más fuerte quede justo por debajo del máximo, sin saturar."
         }
       ]
+    },
+    "noise-remover": {
+      "name": "Quitar ruido de audio",
+      "summary": "Quita el ruido de fondo de grabaciones de voz y del sonido de videos, de forma privada en tu dispositivo.",
+      "description": "Limpia grabaciones de voz, pódcasts, notas de voz y el sonido de videos: una IA que funciona en tu navegador quita el ruido de fondo, como ventiladores, zumbidos, teclados, tráfico y ruido de la sala, así que tu audio nunca se sube. «Estándar» funciona al instante y sin descargas; «Estudio» usa un modelo más potente para un resultado más limpio. Ajusta la intensidad, compara el antes y el después, normaliza la sonoridad a −16 LUFS para pódcasts y descarga WAV, MP3 o M4A, o el video con el sonido limpio.",
+      "keywords": [
+        "quitar ruido de audio",
+        "eliminar ruido de fondo",
+        "quitar ruido de fondo",
+        "limpiar audio",
+        "reducir ruido",
+        "reducción de ruido",
+        "quitar ruido de un video",
+        "mejorar audio",
+        "mejorar voz",
+        "limpiar audio con ia",
+        "quitar zumbido",
+        "audio para pódcast",
+        "normalizar volumen"
+      ],
+      "howTo": [
+        "Elige «Estándar» (sin descargas) o «Estudio» (un modelo pequeño que se descarga una sola vez).",
+        "Suelta una grabación o un video, ajusta la intensidad y, si es para un pódcast, normaliza la sonoridad.",
+        "Pulsa «Quitar ruido», compara con el original y descarga el audio o el video con el sonido limpio, o envíalo a la herramienta de transcripción con «Transcribir»."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi audio?",
+          "a": "No. El ruido se quita en tu navegador, así que tu grabación nunca sale de tu dispositivo. «Estudio» descarga su modelo una sola vez; «Estándar» no necesita ninguna descarga."
+        },
+        {
+          "q": "¿«Estándar» o «Estudio»?",
+          "a": "«Estándar» es rápido y va bien con ruidos constantes, como ventiladores y zumbidos. «Estudio» quita más, también ruidos que cambian, como el tráfico o los teclados, y con menos defectos. Es un poco más lento, pero aun así tarda mucho menos de lo que dura la grabación."
+        },
+        {
+          "q": "¿Qué hace la intensidad?",
+          "a": "Al 100 % se quita todo el ruido posible. Con valores más bajos se mezcla un poco del original, lo que puede sonar más natural cuando el ruido es leve."
+        },
+        {
+          "q": "¿Qué son −16 LUFS?",
+          "a": "Un nivel de sonoridad muy usado para pódcasts y audio hablado. Si activas la normalización, el sonido limpio se sube o se baja para llegar a ese nivel, sin dejar que los picos saturen."
+        },
+        {
+          "q": "¿Puedo limpiar el sonido de un video?",
+          "a": "Sí. Suelta el video y descárgalo con «Video»: la imagen se copia sin cambios y solo se reemplaza el sonido por la versión limpia."
+        },
+        {
+          "q": "¿El resultado es mono?",
+          "a": "Sí. La limpieza está pensada para la voz, así que el resultado tiene un canal a 48 kHz, que es lo habitual en grabaciones de voz y pódcasts."
+        }
+      ]
     }
   }
 }

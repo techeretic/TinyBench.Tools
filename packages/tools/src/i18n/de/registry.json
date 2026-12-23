@@ -2506,6 +2506,57 @@
           "a": "Der ganze Ausschnitt wird lauter (oder leiser), sodass seine lauteste Stelle knapp unter dem Maximum liegt, ohne zu übersteuern."
         }
       ]
+    },
+    "noise-remover": {
+      "name": "Hintergrundgeräusche entfernen",
+      "summary": "Entferne Hintergrundgeräusche aus Sprachaufnahmen und dem Ton von Videos, privat auf deinem Gerät.",
+      "description": "Bereinige Sprachaufnahmen, Podcasts, Sprachnachrichten und den Ton von Videos: Hintergrundgeräusche wie Lüfter, Brummen, Tastaturen, Verkehr und Raumgeräusche entfernt eine KI, die in deinem Browser läuft. Dein Audio wird also nie hochgeladen. „Standard“ funktioniert sofort und ohne Download, „Studio“ verwendet ein stärkeres Modell für ein saubereres Ergebnis. Stell die Stärke ein, vergleiche vorher und nachher, normalisiere die Lautheit für Podcasts auf −16 LUFS und lade WAV, MP3 oder M4A herunter, oder das Video mit bereinigtem Ton.",
+      "keywords": [
+        "hintergrundgeräusche entfernen",
+        "rauschen entfernen",
+        "audio rauschen entfernen",
+        "rauschunterdrückung",
+        "störgeräusche entfernen",
+        "audio bereinigen",
+        "audio verbessern",
+        "hintergrundgeräusche aus video entfernen",
+        "sprache verbessern",
+        "ki rauschunterdrückung",
+        "brummen entfernen",
+        "podcast audio",
+        "lautstärke normalisieren"
+      ],
+      "howTo": [
+        "Wähle „Standard“ (kein Download) oder „Studio“ (ein kleines Modell, das einmalig heruntergeladen wird).",
+        "Lege eine Aufnahme oder ein Video ab, stell die Stärke ein und normalisiere bei Bedarf die Lautheit für Podcasts.",
+        "Klicke auf „Geräusche entfernen“ und vergleiche mit dem Original. Dann lädst du das Audio oder das Video mit bereinigtem Ton herunter oder öffnest es über „Transkribieren“ im Transkriptions-Tool."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Audio hochgeladen?",
+          "a": "Nein. Die Geräusche werden in deinem Browser entfernt, deine Aufnahme verlässt dein Gerät also nie. „Studio“ lädt sein Modell einmal herunter, „Standard“ braucht gar keinen Download."
+        },
+        {
+          "q": "„Standard“ oder „Studio“?",
+          "a": "„Standard“ ist schnell und gut bei gleichmäßigen Geräuschen wie Lüftern und Brummen. „Studio“ entfernt mehr, auch wechselnde Geräusche wie Verkehr oder Tastaturen, und das mit weniger Störungen im Klang. Es ist etwas langsamer, braucht aber immer noch viel weniger Zeit, als die Aufnahme dauert."
+        },
+        {
+          "q": "Was macht die Stärke?",
+          "a": "Bei 100 % werden so viele Geräusche wie möglich entfernt. Niedrigere Werte mischen etwas vom Original wieder dazu. Das kann natürlicher klingen, wenn die Geräusche schwach sind."
+        },
+        {
+          "q": "Was bedeutet −16 LUFS?",
+          "a": "Ein Lautheitspegel, der für Podcasts und Gesprochenes weit verbreitet ist. Mit eingeschalteter Normalisierung wird der bereinigte Ton lauter oder leiser gemacht, bis er dazu passt, ohne dass die Spitzen übersteuern."
+        },
+        {
+          "q": "Kann ich den Ton eines Videos bereinigen?",
+          "a": "Ja. Lege das Video ab und lade es über „Video“ herunter: Das Bild wird unverändert kopiert, und nur der Ton wird durch die bereinigte Version ersetzt."
+        },
+        {
+          "q": "Ist das Ergebnis mono?",
+          "a": "Ja. Das Entfernen der Geräusche arbeitet mit Sprache. Das Ergebnis hat deshalb einen Kanal mit 48 kHz, wie bei Sprachaufnahmen und Podcasts üblich."
+        }
+      ]
     }
   }
 }

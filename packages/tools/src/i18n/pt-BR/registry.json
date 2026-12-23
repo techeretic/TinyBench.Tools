@@ -2448,6 +2448,57 @@
           "a": "Aumenta (ou diminui) o trecho inteiro para que o momento mais alto fique logo abaixo do máximo, sem distorcer."
         }
       ]
+    },
+    "noise-remover": {
+      "name": "Remover ruído de áudio",
+      "summary": "Remova o ruído de fundo de gravações de voz e do som de vídeos, com privacidade, no seu dispositivo.",
+      "description": "Limpe gravações de voz, podcasts, mensagens de voz e o som de vídeos: uma IA que roda no seu navegador remove o ruído de fundo, como ventiladores, zumbidos, teclados, trânsito e ruído do ambiente, então seu áudio nunca é enviado. “Padrão” funciona na hora, sem download; “Estúdio” usa um modelo mais forte para um resultado mais limpo. Ajuste a intensidade, compare o antes e o depois, normalize o volume para −16 LUFS em podcasts e baixe WAV, MP3 ou M4A, ou o vídeo com o som limpo.",
+      "keywords": [
+        "remover ruído de áudio",
+        "tirar ruído de áudio",
+        "remover ruído de fundo",
+        "tirar barulho do áudio",
+        "limpar áudio",
+        "redução de ruído",
+        "tirar chiado do áudio",
+        "remover ruído de vídeo",
+        "melhorar áudio",
+        "melhorar voz",
+        "limpar áudio com ia",
+        "áudio para podcast",
+        "normalizar volume"
+      ],
+      "howTo": [
+        "Escolha “Padrão” (sem download) ou “Estúdio” (um modelo pequeno, baixado uma única vez).",
+        "Solte uma gravação ou um vídeo, ajuste a intensidade e, se for para um podcast, normalize o volume.",
+        "Clique em “Remover ruído”, compare com o original e baixe o áudio, ou o vídeo com o som limpo, ou envie para a ferramenta de transcrição com “Transcrever”."
+      ],
+      "faq": [
+        {
+          "q": "Meu áudio é enviado para algum lugar?",
+          "a": "Não. O ruído é removido no seu navegador, então sua gravação nunca sai do seu dispositivo. “Estúdio” baixa o modelo uma única vez; “Padrão” não precisa de nenhum download."
+        },
+        {
+          "q": "“Padrão” ou “Estúdio”?",
+          "a": "“Padrão” é rápido e bom para ruídos constantes, como ventiladores e zumbidos. “Estúdio” remove mais, inclusive ruídos que variam, como trânsito ou teclados, e com menos defeitos. É um pouco mais lento, mas ainda leva bem menos tempo que a duração da gravação."
+        },
+        {
+          "q": "O que faz a intensidade?",
+          "a": "Em 100%, o máximo possível de ruído é removido. Valores menores misturam um pouco do original, o que pode soar mais natural quando o ruído é leve."
+        },
+        {
+          "q": "O que é −16 LUFS?",
+          "a": "Um nível de volume muito usado em podcasts e áudio falado. Com a normalização ligada, o som limpo é aumentado ou diminuído para chegar a esse nível, sem deixar os picos distorcerem."
+        },
+        {
+          "q": "Posso limpar o som de um vídeo?",
+          "a": "Sim. Solte o vídeo e baixe em “Vídeo”: a imagem é copiada sem mudanças e só o som é trocado pela versão limpa."
+        },
+        {
+          "q": "O resultado é mono?",
+          "a": "Sim. A remoção de ruído trabalha com fala, então o resultado tem um canal a 48 kHz, que é o usual em gravações de voz e podcasts."
+        }
+      ]
     }
   }
 }

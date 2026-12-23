@@ -2548,6 +2548,57 @@
           "a": "Cette option augmente (ou baisse) le volume de tout l’extrait pour que son moment le plus fort arrive juste sous le maximum, sans saturer."
         }
       ]
+    },
+    "noise-remover": {
+      "name": "Supprimer le bruit d’un audio",
+      "summary": "Supprimez le bruit de fond des enregistrements vocaux et du son des vidéos, en toute confidentialité, sur votre appareil.",
+      "description": "Nettoyez enregistrements vocaux, podcasts, messages vocaux et son de vidéos : une IA qui fonctionne dans votre navigateur supprime le bruit de fond (ventilateurs, bourdonnements, claviers, circulation, bruit de la pièce), et votre audio n’est donc jamais envoyé. « Standard » agit tout de suite, sans téléchargement ; « Studio » utilise un modèle plus puissant pour un résultat plus propre. Réglez l’intensité, comparez avant et après, normalisez le volume sonore à −16 LUFS pour les podcasts, puis téléchargez en WAV, MP3 ou M4A, ou récupérez la vidéo avec le son nettoyé.",
+      "keywords": [
+        "supprimer le bruit d’un audio",
+        "supprimer bruit de fond",
+        "enlever bruit de fond",
+        "réduction de bruit",
+        "nettoyer un audio",
+        "débruiter audio",
+        "améliorer un audio",
+        "enlever bruit de fond vidéo",
+        "améliorer la voix",
+        "réduction de bruit ia",
+        "enlever un bourdonnement",
+        "audio podcast",
+        "normaliser le volume"
+      ],
+      "howTo": [
+        "Choisissez « Standard » (sans téléchargement) ou « Studio » (un petit modèle, téléchargé une seule fois).",
+        "Déposez un enregistrement ou une vidéo, réglez l’intensité et, pour un podcast, normalisez le volume sonore si vous le souhaitez.",
+        "Cliquez sur « Supprimer le bruit », comparez avec l’original, puis téléchargez l’audio, ou la vidéo avec le son nettoyé, ou passez à l’outil de transcription avec « Transcrire »."
+      ],
+      "faq": [
+        {
+          "q": "Mon audio est-il envoyé quelque part ?",
+          "a": "Non. Le bruit est supprimé dans votre navigateur ; votre enregistrement ne quitte donc jamais votre appareil. « Studio » télécharge son modèle une seule fois ; « Standard » ne demande aucun téléchargement."
+        },
+        {
+          "q": "« Standard » ou « Studio » ?",
+          "a": "« Standard » est rapide et convient aux bruits constants, comme les ventilateurs et les bourdonnements. « Studio » en retire plus, y compris les bruits qui varient, comme la circulation ou les claviers, avec moins de défauts ; il est un peu plus lent, mais prend tout de même bien moins de temps que la durée de l’enregistrement."
+        },
+        {
+          "q": "À quoi sert l’intensité ?",
+          "a": "À 100 %, le plus de bruit possible est retiré. Une valeur plus basse remet un peu de l’original, ce qui peut sonner plus naturel quand le bruit est léger."
+        },
+        {
+          "q": "Que signifie −16 LUFS ?",
+          "a": "C’est un niveau sonore très utilisé pour les podcasts et la parole. Avec la normalisation activée, le son nettoyé est rendu plus fort ou plus faible pour l’atteindre, sans que les pics saturent."
+        },
+        {
+          "q": "Puis-je nettoyer le son d’une vidéo ?",
+          "a": "Oui. Déposez la vidéo et téléchargez-la avec « Vidéo » : l’image est copiée sans changement et seul le son est remplacé par la version nettoyée."
+        },
+        {
+          "q": "Le résultat est-il en mono ?",
+          "a": "Oui. La suppression du bruit travaille sur la parole ; le résultat a donc un seul canal à 48 kHz, ce qui est courant pour les enregistrements vocaux et les podcasts."
+        }
+      ]
     }
   }
 }
