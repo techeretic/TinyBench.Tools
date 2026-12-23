@@ -1943,6 +1943,43 @@
       "faq": [
         "privacy"
       ]
+    },
+    "svg-optimizer": {
+      "name": "SVG-Optimierer",
+      "summary": "SVG-Dateien verkleinern: Editor-Reste entfernen, Zahlen runden, Pfade vereinfachen.",
+      "description": "Optimiere SVG-Dateien in deinem Browser mit SVGO. Entferne Editor-Metadaten, Kommentare und verborgene Elemente, runde Zahlen und vereinfache Pfade. Jede Optimierung lässt sich ein- und ausschalten. Vergleiche vorher und nachher und kopiere dann den Code oder eine Data-URI, oder lade die Datei herunter.",
+      "keywords": [
+        "svg optimieren",
+        "svg komprimieren",
+        "svg verkleinern",
+        "svg minifizieren",
+        "svg bereinigen",
+        "svgo",
+        "svg in data uri",
+        "svg in base64",
+        "svg",
+        "vektorgrafik"
+      ],
+      "howTo": [
+        "Lege eine SVG-Datei ab oder füge ihren Code ein.",
+        "Passe die Genauigkeit der Zahlen an oder schalte einzelne Optimierungen ein oder aus.",
+        "Prüfe die Vorschau vorher und nachher. Kopiere dann das Ergebnis oder lade die optimierte Datei herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Sieht mein SVG danach anders aus?",
+          "a": "Die Standardeinstellungen sind die, die SVGO als sicher einstuft: Sie lassen die Zeichnung unverändert. Wenn du die Genauigkeit der Zahlen zu stark verringerst, können sich kleine Details verschieben. Vergleiche vor dem Speichern die beiden Vorschauen."
+        },
+        {
+          "q": "Soll ich Breite und Höhe entfernen?",
+          "a": "Ohne sie (und mit der viewBox) passt sich das SVG an die Box an, in die du es setzt. Das ist bei Icons in CSS meist erwünscht. Standardmäßig ist es aus, weil es die Größe ändert, in der ein SVG für sich allein angezeigt wird."
+        },
+        {
+          "q": "Data-URI oder Base64?",
+          "a": "Bei SVG ist eine Data-URI ohne Base64, in der nur die nötigen Zeichen maskiert sind, meist kürzer als eine mit Base64. Beide funktionieren in CSS und in img-Tags."
+        }
+      ]
     }
   }
 }

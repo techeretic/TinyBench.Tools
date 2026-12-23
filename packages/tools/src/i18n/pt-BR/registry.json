@@ -1891,6 +1891,43 @@
       "faq": [
         "privacy"
       ]
+    },
+    "svg-optimizer": {
+      "name": "Otimizador de SVG",
+      "summary": "Reduza arquivos SVG: remova restos do editor, arredonde números e simplifique caminhos.",
+      "description": "Otimize arquivos SVG no seu navegador com o SVGO. Remova metadados do editor, comentários e elementos ocultos, arredonde números e simplifique caminhos; cada otimização pode ser ativada ou desativada. Compare o antes e o depois e copie o código ou um URI de dados, ou baixe o arquivo.",
+      "keywords": [
+        "otimizar svg",
+        "comprimir svg",
+        "reduzir svg",
+        "minificar svg",
+        "limpar svg",
+        "svgo",
+        "svg para data uri",
+        "svg para base64",
+        "svg",
+        "vetor"
+      ],
+      "howTo": [
+        "Solte um arquivo SVG ou cole o código dele.",
+        "Ajuste a precisão dos números, ou ative e desative as otimizações uma a uma.",
+        "Confira a prévia do antes e do depois e copie o resultado ou baixe o arquivo otimizado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "A aparência do meu SVG vai mudar?",
+          "a": "As configurações padrão são as que o SVGO considera seguras: elas mantêm o desenho igual. Se você reduzir demais a precisão dos números, pequenos detalhes podem sair do lugar; compare as duas prévias antes de salvar."
+        },
+        {
+          "q": "Devo remover a largura e a altura?",
+          "a": "Sem elas (e com o viewBox mantido), o SVG se ajusta ao tamanho da caixa em que você o coloca, o que costuma ser o ideal para ícones em CSS. A opção vem desativada por padrão porque muda o tamanho em que um SVG aparece sozinho."
+        },
+        {
+          "q": "URI de dados ou Base64?",
+          "a": "Para SVG, um URI de dados sem Base64, em que só os caracteres necessários são escapados, costuma ser menor do que em Base64. Os dois funcionam em CSS e em tags img."
+        }
+      ]
     }
   }
 }

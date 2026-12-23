@@ -1894,6 +1894,43 @@
       "faq": [
         "privacy"
       ]
+    },
+    "svg-optimizer": {
+      "name": "Optimizador de SVG",
+      "summary": "Reduce archivos SVG: quita los restos del editor, redondea números y simplifica trazados.",
+      "description": "Optimiza archivos SVG en tu navegador con SVGO. Quita los metadatos del editor, los comentarios y los elementos ocultos, redondea los números y simplifica los trazados; cada optimización se puede activar o desactivar. Compara el antes y el después, y luego copia el código o un URI de datos, o descarga el archivo.",
+      "keywords": [
+        "optimizar svg",
+        "comprimir svg",
+        "reducir svg",
+        "minificar svg",
+        "limpiar svg",
+        "svgo",
+        "svg a data uri",
+        "svg a base64",
+        "svg",
+        "vector"
+      ],
+      "howTo": [
+        "Suelta un archivo SVG o pega su código.",
+        "Ajusta la precisión de los números, o activa y desactiva optimizaciones una por una.",
+        "Mira la vista previa del antes y el después, y luego copia el resultado o descarga el archivo optimizado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Cambiará el aspecto de mi SVG?",
+          "a": "Los ajustes predeterminados son los que SVGO considera seguros: dejan el dibujo igual. Si bajas demasiado la precisión de los números, los detalles pequeños pueden moverse; compara las dos vistas previas antes de guardar."
+        },
+        {
+          "q": "¿Conviene quitar el ancho y el alto?",
+          "a": "Si los quitas (y conservas el viewBox), el SVG se adapta al tamaño de la caja donde lo pongas, que suele ser lo que se busca para los iconos en CSS. Está desactivado de forma predeterminada porque cambia el tamaño con el que se ve un SVG por sí solo."
+        },
+        {
+          "q": "¿URI de datos o Base64?",
+          "a": "Para SVG, un URI de datos sin Base64, en el que solo se escapan los caracteres necesarios, suele ocupar menos que en Base64. Los dos funcionan en CSS y en etiquetas img."
+        }
+      ]
     }
   }
 }
