@@ -1189,6 +1189,53 @@
           "a": "Ele organiza as fotos em linhas, com as proporções de cada uma, e escolhe o número de linhas que preenche o quadro cortando o mínimo possível."
         }
       ]
+    },
+    "add-text-watermark": {
+      "name": "Colocar texto e marca d’água em fotos",
+      "summary": "Coloque um texto ou logo como marca d’água, uma linha de direitos autorais ou textos em cima e embaixo, em uma foto ou em várias de uma vez.",
+      "description": "Coloque uma marca d’água nas suas fotos antes de compartilhar: seu nome, uma linha de direitos autorais, um site ou seu logo. Posicione em um canto, no centro ou repetida em toda a foto, e ajuste o tamanho, a opacidade, a rotação, a fonte, a cor e a sombra. Os tamanhos são relativos a cada foto, então a marca d’água fica igual em todas as fotos de um lote, seja qual for o tamanho delas. Solte uma foto ou cem e baixe todas em um ZIP, com os nomes originais ou com um sufixo. Há também um modo para colocar texto branco em negrito em cima e embaixo. Funciona com qualquer sistema de escrita, com as fontes que este site já inclui. Tudo acontece no seu navegador: suas fotos nunca saem do seu dispositivo.",
+      "keywords": [
+        "colocar marca d’água em foto",
+        "marca d’água em fotos",
+        "marca dagua em foto",
+        "colocar texto em foto",
+        "escrever em foto",
+        "adicionar texto em imagem",
+        "colocar logo em foto",
+        "marca d’água grátis",
+        "marca d’água em várias fotos",
+        "assinatura em fotos",
+        "direitos autorais em fotos",
+        "criar meme",
+        "foto com legenda"
+      ],
+      "howTo": [
+        "Solte uma ou várias fotos.",
+        "Escolha texto, logo ou textos em cima e embaixo. Depois digite o texto ou escolha o logo e ajuste a posição (um canto, o centro ou repetida), o tamanho, a opacidade, a rotação, a fonte e a cor, acompanhando a prévia.",
+        "Baixe a foto, ou todas em um ZIP, com os nomes originais ou com “-marca-dagua” adicionado."
+      ],
+      "faq": [
+        {
+          "q": "Minhas fotos são enviadas?",
+          "a": "Não. A marca d’água é desenhada no seu navegador, e as fotos nunca saem do seu dispositivo. O único download é um pequeno arquivo de fonte quando você digita em um novo sistema de escrita."
+        },
+        {
+          "q": "A marca d’água fica igual em fotos de tamanhos diferentes?",
+          "a": "Sim. O tamanho, a distância da borda e o espaçamento são proporcionais a cada foto, então um lote de fotos grandes e pequenas fica com a mesma aparência."
+        },
+        {
+          "q": "A qualidade e o formato da foto são mantidos?",
+          "a": "Fotos JPEG, PNG e WebP são salvas no mesmo formato e em tamanho completo (JPEG e WebP com 92% de qualidade). Outros formatos, como HEIC ou AVIF, são salvos em JPEG. Fotos com mais de 16 megapixels são reduzidas para 16, o máximo que a maioria dos navegadores de celular consegue desenhar, e a ferramenta avisa."
+        },
+        {
+          "q": "Posso usar meu logo?",
+          "a": "Sim. Escolha “Logo” e solte uma imagem dele. O melhor resultado é com um PNG de fundo transparente. Ele pode ser posicionado, redimensionado, deixado mais transparente, girado e repetido, igual ao texto."
+        },
+        {
+          "q": "Quantas fotos posso fazer de uma vez?",
+          "a": "Quantas você quiser. Elas são processadas de duas em duas e adicionadas ao ZIP conforme ficam prontas, então um lote de 50 fotos grandes funciona sem esgotar a memória."
+        }
+      ]
     }
   }
 }

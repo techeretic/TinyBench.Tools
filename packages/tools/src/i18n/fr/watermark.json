@@ -1,0 +1,8 @@
+{
+  "sans": "Sans empattement",
+  "sans-bold": "Sans empattement, gras",
+  "script": "Manuscrite",
+  "serif": "Avec empattement (celle de cet appareil)",
+  "mono": "À chasse fixe (celle de cet appareil)",
+  "noFontList": "Impossible de charger la liste des polices."
+}

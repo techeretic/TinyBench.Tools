@@ -1280,6 +1280,53 @@
           "a": "Elle place les photos en rangées en gardant leurs proportions, et choisit le nombre de rangées qui remplit le cadre en recadrant le moins possible."
         }
       ]
+    },
+    "add-text-watermark": {
+      "name": "Ajouter un filigrane ou du texte à une photo",
+      "summary": "Ajoutez un filigrane (texte ou logo), une mention de copyright ou des textes en haut et en bas, sur une photo ou tout un lot.",
+      "description": "Ajoutez un filigrane à vos photos avant de les partager : votre nom, une mention de copyright, un site web ou votre logo. Placez-le dans un coin, au centre ou répété sur toute la photo, et réglez sa taille, son opacité, sa rotation, sa police, sa couleur et son ombre. Les tailles sont relatives à chaque photo : le filigrane a donc le même aspect sur toutes les photos d’un lot, quelle que soit leur taille. Déposez une photo ou une centaine, puis téléchargez-les toutes dans un ZIP, avec leur nom d’origine ou un suffixe. Un autre mode ajoute un texte blanc en gras en haut et en bas. Toutes les écritures fonctionnent, avec les polices déjà incluses dans ce site. Tout se passe dans votre navigateur : vos photos ne quittent jamais votre appareil.",
+      "keywords": [
+        "filigrane photo",
+        "ajouter un filigrane sur une photo",
+        "mettre un filigrane sur une photo",
+        "filigrane photo gratuit",
+        "filigrane en ligne",
+        "ajouter du texte sur une photo",
+        "écrire sur une photo",
+        "ajouter un logo sur une photo",
+        "copyright photo",
+        "signature photo",
+        "filigraner plusieurs photos",
+        "créer un mème",
+        "watermark photo"
+      ],
+      "howTo": [
+        "Déposez une ou plusieurs photos.",
+        "Choisissez un texte, un logo ou des textes en haut et en bas. Saisissez ensuite le texte ou ajoutez le logo, puis réglez la position (un coin, le centre ou répété), la taille, l’opacité, la rotation, la police et la couleur en regardant l’aperçu.",
+        "Téléchargez la photo, ou toutes les photos dans un ZIP, avec leur nom d’origine ou « -filigrane » en plus."
+      ],
+      "faq": [
+        {
+          "q": "Mes photos sont-elles envoyées quelque part ?",
+          "a": "Non. Le filigrane est dessiné dans votre navigateur et les photos ne quittent jamais votre appareil. Le seul téléchargement est un petit fichier de police lorsque vous écrivez dans une nouvelle écriture."
+        },
+        {
+          "q": "Le filigrane aura-t-il le même aspect sur des photos de tailles différentes ?",
+          "a": "Oui. La taille, la distance du bord et l’espacement sont définis en proportion de chaque photo : un lot de grandes et de petites photos garde donc le même aspect."
+        },
+        {
+          "q": "La qualité et le format de la photo sont-ils conservés ?",
+          "a": "Les photos JPEG, PNG et WebP sont enregistrées dans le même format et en taille réelle (JPEG et WebP avec une qualité de 92 %). Les autres formats, comme HEIC ou AVIF, sont enregistrés en JPEG. Les photos de plus de 16 mégapixels sont réduites à 16, le maximum que la plupart des navigateurs de téléphone peuvent dessiner, et l’outil vous le signale."
+        },
+        {
+          "q": "Puis-je utiliser mon logo ?",
+          "a": "Oui. Choisissez « Logo » et déposez-en une image. Un PNG à fond transparent donne le meilleur résultat. Vous pouvez le placer, le redimensionner, le rendre plus transparent, le faire pivoter et le répéter, comme un texte."
+        },
+        {
+          "q": "Combien de photos puis-je traiter à la fois ?",
+          "a": "Autant que vous voulez. Elles sont traitées deux par deux et ajoutées au ZIP dès qu’elles sont prêtes : un lot de 50 grandes photos passe donc sans saturer la mémoire."
+        }
+      ]
     }
   }
 }

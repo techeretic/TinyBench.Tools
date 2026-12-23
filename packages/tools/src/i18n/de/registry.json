@@ -1234,6 +1234,53 @@
           "a": "Es ordnet die Fotos in Zeilen mit ihren eigenen Seitenverhältnissen an und wählt so viele Zeilen, dass der Rahmen mit möglichst wenig Beschnitt gefüllt ist."
         }
       ]
+    },
+    "add-text-watermark": {
+      "name": "Text und Wasserzeichen in Bilder einfügen",
+      "summary": "Setze ein Wasserzeichen aus Text oder Logo, einen Copyright-Vermerk oder Text oben und unten auf ein Foto oder viele auf einmal.",
+      "description": "Versieh deine Fotos mit einem Wasserzeichen, bevor du sie teilst: mit deinem Namen, einem Copyright-Vermerk, einer Website oder deinem Logo. Setze es in eine Ecke, in die Mitte oder gekachelt über das ganze Foto und stelle Größe, Deckkraft, Drehung, Schriftart, Farbe und Schatten ein. Die Größen richten sich nach dem jeweiligen Foto. So sieht das Wasserzeichen auf jedem Foto gleich aus, egal wie groß es ist. Lege ein Foto oder hundert ab und lade alle als ZIP herunter, mit den ursprünglichen Dateinamen oder einem Zusatz. Ein weiterer Modus setzt fetten weißen Text oben und unten ins Bild. Text in jeder Schrift funktioniert, mit den Schriftarten, die diese Website schon mitbringt. Alles passiert in deinem Browser: Deine Fotos verlassen nie dein Gerät.",
+      "keywords": [
+        "wasserzeichen in bild einfügen",
+        "wasserzeichen foto",
+        "wasserzeichen erstellen",
+        "bilder mit wasserzeichen versehen",
+        "wasserzeichen kostenlos",
+        "text in bild einfügen",
+        "text auf foto schreiben",
+        "bild beschriften",
+        "logo in bild einfügen",
+        "copyright auf foto",
+        "mehrere bilder wasserzeichen",
+        "foto signieren",
+        "meme erstellen"
+      ],
+      "howTo": [
+        "Lege ein oder mehrere Fotos ab.",
+        "Wähle Text, Logo oder Text oben und unten. Gib dann den Text ein oder füge das Logo hinzu und stelle Position (Ecke, Mitte oder gekachelt), Größe, Deckkraft, Drehung, Schriftart und Farbe ein, während du die Vorschau siehst.",
+        "Lade das Foto herunter oder alle als ZIP, mit den ursprünglichen Namen oder mit dem Zusatz „-wasserzeichen“."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Fotos hochgeladen?",
+          "a": "Nein. Das Wasserzeichen wird in deinem Browser gezeichnet, und die Fotos verlassen nie dein Gerät. Heruntergeladen wird nur eine kleine Schriftdatei, wenn du in einem neuen Schriftsystem schreibst."
+        },
+        {
+          "q": "Sieht das Wasserzeichen auf verschieden großen Fotos gleich aus?",
+          "a": "Ja. Größe, Abstand zum Rand und Abstand der Kacheln werden im Verhältnis zum jeweiligen Foto berechnet. Große und kleine Fotos bekommen so das gleiche Aussehen."
+        },
+        {
+          "q": "Bleiben Qualität und Format des Fotos erhalten?",
+          "a": "JPEG-, PNG- und WebP-Fotos werden im selben Format und in voller Größe gespeichert (JPEG und WebP mit 92 % Qualität). Andere Formate wie HEIC oder AVIF werden als JPEG gespeichert. Fotos mit mehr als 16 Megapixeln werden auf 16 verkleinert, mehr können die meisten Handy-Browser nicht darstellen. Das Tool sagt es dir."
+        },
+        {
+          "q": "Kann ich mein Logo verwenden?",
+          "a": "Ja. Wähle „Logo“ und lege ein Bild davon ab. Am besten sieht ein PNG mit transparentem Hintergrund aus. Du kannst es wie Text platzieren, in der Größe ändern, durchscheinender machen, drehen und kacheln."
+        },
+        {
+          "q": "Wie viele Fotos gehen auf einmal?",
+          "a": "So viele du willst. Immer zwei werden gleichzeitig bearbeitet und kommen ins ZIP, sobald sie fertig sind. So funktionieren auch 50 große Fotos, ohne dass der Speicher ausgeht."
+        }
+      ]
     }
   }
 }

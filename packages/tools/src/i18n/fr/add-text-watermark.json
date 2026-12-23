@@ -1,0 +1,62 @@
+{
+  "drop": "Déposez une ou plusieurs photos, ou <u>parcourez</u> vos fichiers",
+  "dropMoreOne": "{name} : déposez d’autres photos, ou <u>parcourez</u> vos fichiers",
+  "dropMore": {
+    "other": "{n} photos : déposez-en d’autres, ou <u>parcourez</u> vos fichiers"
+  },
+  "kind": "Type de filigrane",
+  "text": "Texte",
+  "logo": "Logo",
+  "captions": "Textes en haut et en bas",
+  "yourName": "© Votre nom",
+  "newLine": "Allez à la ligne pour écrire une deuxième ligne.",
+  "topText": "Texte du haut",
+  "bottomText": "Texte du bas",
+  "dropLogo": "Déposez votre logo (l’idéal est un PNG à fond transparent), ou <u>parcourez</u> vos fichiers",
+  "dropLogoAnother": "{name} : déposez-en un autre, ou <u>parcourez</u> vos fichiers",
+  "logoUnreadable": "Impossible de lire {name} comme image.",
+  "fontFailed": "Impossible de charger la police. Vérifiez votre connexion et réessayez.",
+  "font": "Police",
+  "color": "Couleur",
+  "shadow": "Ombre",
+  "size": "Taille",
+  "opacity": "Opacité",
+  "rotation": "Rotation",
+  "position": "Position",
+  "tl": "En haut à gauche",
+  "tc": "En haut au centre",
+  "tr": "En haut à droite",
+  "ml": "Au milieu à gauche",
+  "mc": "Au centre",
+  "mr": "Au milieu à droite",
+  "bl": "En bas à gauche",
+  "bc": "En bas au centre",
+  "br": "En bas à droite",
+  "tiled": "Répété sur toute la photo",
+  "spacing": "Espacement",
+  "margin": "Distance du bord",
+  "relative": "Les tailles sont relatives à chaque photo : le filigrane a donc le même aspect sur les grandes photos et sur les petites.",
+  "preview": "Aperçu de {name} avec le filigrane",
+  "previewFirst": {
+    "other": "Aperçu de la première photo. Les mêmes réglages s’appliquent aux {n} photos."
+  },
+  "keepNames": "Conserver les noms d’origine (sinon, « {suffix} » est ajouté)",
+  "suffix": "-filigrane",
+  "working": "Traitement…",
+  "workingOn": "Traitement… {i} sur {total}",
+  "downloadPhoto": "Télécharger la photo",
+  "downloadAll": {
+    "other": "Télécharger les {n} photos (ZIP)"
+  },
+  "saved": "{file} enregistré ({size}).",
+  "savedZip": {
+    "other": "{n} photos enregistrées dans {file} ({size})."
+  },
+  "scaledIt": "Elle a été réduite à 16 mégapixels, le maximum que la plupart des navigateurs de téléphone peuvent dessiner.",
+  "scaled": {
+    "one": "{n} a été réduite à 16 mégapixels, le maximum que la plupart des navigateurs de téléphone peuvent dessiner.",
+    "other": "{n} ont été réduites à 16 mégapixels, le maximum que la plupart des navigateurs de téléphone peuvent dessiner."
+  },
+  "batch": "Photos de ce lot",
+  "zipFile": "images-avec-filigrane.zip"
+}

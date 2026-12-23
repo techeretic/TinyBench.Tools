@@ -1,0 +1,62 @@
+{
+  "drop": "Solte uma ou várias fotos ou <u>escolha</u>",
+  "dropMoreOne": "{name}: solte mais ou <u>escolha</u>",
+  "dropMore": {
+    "other": "{n} fotos: solte mais ou <u>escolha</u>"
+  },
+  "kind": "Tipo de marca d’água",
+  "text": "Texto",
+  "logo": "Logo",
+  "captions": "Textos em cima e embaixo",
+  "yourName": "© Seu nome",
+  "newLine": "Quebre a linha para escrever uma segunda linha.",
+  "topText": "Texto de cima",
+  "bottomText": "Texto de baixo",
+  "dropLogo": "Solte seu logo (o ideal é um PNG com fundo transparente) ou <u>escolha</u>",
+  "dropLogoAnother": "{name}: solte outro ou <u>escolha</u>",
+  "logoUnreadable": "Não foi possível ler {name} como imagem.",
+  "fontFailed": "Não foi possível carregar a fonte. Verifique sua conexão e tente de novo.",
+  "font": "Fonte",
+  "color": "Cor",
+  "shadow": "Sombra",
+  "size": "Tamanho",
+  "opacity": "Opacidade",
+  "rotation": "Rotação",
+  "position": "Posição",
+  "tl": "Em cima, à esquerda",
+  "tc": "Em cima, no centro",
+  "tr": "Em cima, à direita",
+  "ml": "No meio, à esquerda",
+  "mc": "Centro",
+  "mr": "No meio, à direita",
+  "bl": "Embaixo, à esquerda",
+  "bc": "Embaixo, no centro",
+  "br": "Embaixo, à direita",
+  "tiled": "Repetida em toda a foto",
+  "spacing": "Espaçamento",
+  "margin": "Distância da borda",
+  "relative": "Os tamanhos são relativos a cada foto, então a marca d’água fica igual em fotos grandes e pequenas.",
+  "preview": "Prévia de {name} com a marca d’água",
+  "previewFirst": {
+    "other": "Prévia da primeira foto. As mesmas configurações valem para todas as {n}."
+  },
+  "keepNames": "Manter os nomes originais (senão, “{suffix}” é adicionado)",
+  "suffix": "-marca-dagua",
+  "working": "Processando…",
+  "workingOn": "Processando… {i} de {total}",
+  "downloadPhoto": "Baixar a foto",
+  "downloadAll": {
+    "other": "Baixar todas as {n} (ZIP)"
+  },
+  "saved": "{file} salvo ({size}).",
+  "savedZip": {
+    "other": "{n} fotos salvas em {file} ({size})."
+  },
+  "scaledIt": "Ela foi reduzida para 16 megapixels, o máximo que a maioria dos navegadores de celular consegue desenhar.",
+  "scaled": {
+    "one": "{n} foi reduzida para 16 megapixels, o máximo que a maioria dos navegadores de celular consegue desenhar.",
+    "other": "{n} foram reduzidas para 16 megapixels, o máximo que a maioria dos navegadores de celular consegue desenhar."
+  },
+  "batch": "Fotos deste lote",
+  "zipFile": "imagens-com-marca-dagua.zip"
+}
