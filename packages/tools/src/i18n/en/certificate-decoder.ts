@@ -28,9 +28,9 @@ export default {
   caCertificate: 'CA certificate',
   request: 'Certificate request',
   // {days} is the number, without a separator for thousands.
-  valid: { other: 'Valid: {days} days left' },
-  expired: { other: 'Expired {days} days ago' },
-  notYet: { other: 'Not valid yet: starts in {days} days' },
+  valid: { one: 'Valid: {days} day left', other: 'Valid: {days} days left' },
+  expired: { one: 'Expired {days} day ago', other: 'Expired {days} days ago' },
+  notYet: { one: 'Not valid yet: starts in {days} day', other: 'Not valid yet: starts in {days} days' },
   noSubject: '(no subject)',
   empty: '(empty)',
   // Fields
