@@ -5,7 +5,7 @@
   "high": "Hoch (192 kbps)",
   "medium": "Kleiner (128 kbps)",
   "mp3": "Läuft überall. Wird auf diesem Gerät codiert.",
-  "m4a": "AAC-Audio, wie es Smartphones und Apple-Apps verwenden. Ist der Ton des Videos schon AAC, wird er unverändert kopiert, ohne Qualitätsverlust.",
+  "m4a": "AAC-Audio, wie es Smartphones und Apple-Apps verwenden.",
   "wav": "Unkomprimiert: die beste Qualität zum Bearbeiten und die größten Dateien.",
   "run": "{format} extrahieren",
   "noM4a": "Dieser Browser kann kein M4A-Audio (AAC) erstellen. Wähle stattdessen MP3 oder WAV."

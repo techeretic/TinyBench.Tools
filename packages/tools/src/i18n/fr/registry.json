@@ -69,6 +69,10 @@
     "aiImages": {
       "q": "Mes images sont-elles envoyées à un service d’IA ?",
       "a": "Non. Le modèle d’IA fonctionne dans votre navigateur, sur votre propre appareil. La première fois que vous utilisez l’outil, il télécharge le fichier du modèle une seule fois, depuis l’adresse affichée sur la page, et l’enregistre dans ce navigateur ; ensuite, l’outil fonctionne hors connexion. Vos images ne sont jamais envoyées où que ce soit. Vous pouvez supprimer les modèles enregistrés dans les Réglages."
+    },
+    "videoDetails": {
+      "q": "Le nouveau fichier garde-t-il la position et d’autres informations ?",
+      "a": "Non. Les informations stockées dans le fichier d’origine, comme le lieu et la date du tournage, le modèle du téléphone, le titre et les commentaires, ne sont pas copiées dans le nouveau fichier."
     }
   },
   "offline": {
@@ -2541,11 +2545,11 @@
         "privacy",
         {
           "q": "Pourquoi WAV et pas MP3 ?",
-          "a": "Les navigateurs savent décoder le MP3, mais pas l’encoder sans un gros module supplémentaire. Le WAV garde toute la qualité et s’ouvre partout ; convertissez-le en MP3 ou en Opus dans n’importe quelle application audio s’il doit être plus léger."
+          "a": "Cet outil n’enregistre qu’en WAV. Le WAV garde toute la qualité et s’ouvre partout ; convertissez-le en MP3 ou en Opus dans n’importe quelle application audio s’il doit être plus léger."
         },
         {
           "q": "Que fait « Normaliser le volume » ?",
-          "a": "Cette option augmente (ou baisse) le volume de tout l’extrait pour que son moment le plus fort arrive juste sous le maximum, sans saturer."
+          "a": "Cette option augmente (ou baisse) le volume de tout l’extrait pour que son moment le plus fort arrive juste sous le maximum, sans saturer. Un son très faible est augmenté de 18 dB au maximum."
         }
       ]
     },
@@ -2597,7 +2601,8 @@
         {
           "q": "Le résultat est-il en mono ?",
           "a": "Oui. La suppression du bruit travaille sur la parole ; le résultat a donc un seul canal à 48 kHz, ce qui est courant pour les enregistrements vocaux et les podcasts."
-        }
+        },
+        "videoDetails"
       ]
     },
     "voice-recorder": {
@@ -2624,7 +2629,7 @@
       "faq": [
         {
           "q": "Mon enregistrement est-il envoyé quelque part ?",
-          "a": "Non. Le son va directement de votre micro à cette page et reste sur votre appareil. Il n’est conservé que tant que cet onglet est ouvert ; téléchargez donc les enregistrements que vous voulez garder."
+          "a": "Non. Le son va directement de votre micro à cette page et reste sur votre appareil. Cette page ne le conserve que tant que l’onglet est ouvert ; téléchargez donc les enregistrements que vous voulez garder. « Transcrire » et « Supprimer le bruit » ouvrent une copie de l’enregistrement dans cet outil, dans un nouvel onglet."
         },
         {
           "q": "Quel format est-ce que j’obtiens ?",
@@ -2674,7 +2679,7 @@
     "compress-video": {
       "name": "Compresser une vidéo",
       "summary": "Allégez un fichier vidéo, jusqu’à un poids visé comme 25 Mo ou avec la qualité de votre choix.",
-      "description": "Réduisez vos vidéos dans votre navigateur, sans envoi. Choisissez un poids, par exemple « moins de 25 Mo » pour un e-mail ou une messagerie, ou un niveau de qualité, et si vous le souhaitez, baissez la résolution ou le nombre d’images par seconde, ou retirez le son. L’outil utilise l’encodeur vidéo de votre appareil (H.264, et H.265 ou AV1 quand le navigateur les prend en charge) : c’est rapide et confidentiel, et vous obtenez un MP4 lu partout.",
+      "description": "Réduisez vos vidéos dans votre navigateur, sans envoi. Choisissez un poids, par exemple « moins de 25 Mo » pour un e-mail ou une messagerie, ou un niveau de qualité, et si vous le souhaitez, baissez la résolution ou le nombre d’images par seconde, ou retirez le son. L’outil utilise l’encodeur vidéo de votre appareil (H.264, et H.265 ou AV1 quand le navigateur les prend en charge) : c’est rapide et confidentiel, et vous obtenez un MP4. Le H.264 est lu par presque tous les appareils.",
       "keywords": [
         "compresser une vidéo",
         "compresser vidéo",
@@ -2706,7 +2711,8 @@
         {
           "q": "Quels formats peut-il lire ?",
           "a": "MP4, MOV (y compris les vidéos de téléphone), WebM et MKV, avec une vidéo H.264, H.265, VP8, VP9 ou AV1, dans la mesure où votre navigateur sait les décoder. L’AVI n’est pas encore pris en charge."
-        }
+        },
+        "videoDetails"
       ]
     },
     "trim-video": {
@@ -2743,7 +2749,8 @@
         {
           "q": "Puis-je retirer le milieu ?",
           "a": "Oui : gardez deux parties, celle d’avant et celle d’après, et elles sont assemblées en une seule vidéo."
-        }
+        },
+        "videoDetails"
       ]
     },
     "convert-video": {
@@ -2779,13 +2786,14 @@
         {
           "q": "Peut-on convertir de l’AVI ?",
           "a": "Pas encore : les navigateurs ne savent pas lire les fichiers AVI. MP4, MOV, WebM et MKV sont pris en charge."
-        }
+        },
+        "videoDetails"
       ]
     },
     "extract-audio": {
       "name": "Extraire l’audio d’une vidéo",
       "summary": "Enregistrez le son d’une vidéo en MP3, M4A ou WAV.",
-      "description": "Récupérez la piste audio d’une vidéo dans votre navigateur : MP4 en MP3, MOV en M4A, WebM en WAV, etc. Choisissez la qualité pour le MP3 et le M4A ; le M4A copie le son AAC sans perte quand il le peut. Rien n’est envoyé.",
+      "description": "Récupérez la piste audio d’une vidéo dans votre navigateur : MP4 en MP3, MOV en M4A, WebM en WAV, etc. Choisissez la qualité pour le MP3 et le M4A. Rien n’est envoyé.",
       "keywords": [
         "extraire l’audio d’une vidéo",
         "extraire audio vidéo",
@@ -2811,8 +2819,9 @@
         },
         {
           "q": "Quel format choisir ?",
-          "a": "Le MP3 se lit partout. Le M4A est plus léger à qualité égale, et c’est ce qu’utilisent les téléphones ; si le son de la vidéo est déjà en AAC, le M4A le copie sans perte. Le WAV n’est pas compressé et convient au montage."
-        }
+          "a": "Le MP3 se lit partout. Le M4A est plus léger à qualité égale, et c’est ce qu’utilisent les téléphones. Le WAV n’est pas compressé et convient au montage."
+        },
+        "videoDetails"
       ]
     },
     "video-to-gif": {

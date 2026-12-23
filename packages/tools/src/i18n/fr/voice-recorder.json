@@ -13,7 +13,7 @@
   "micNumber": "Micro {number}",
   "clean": "Réduire le bruit et l’écho",
   "note": "Votre navigateur demande l’accès au micro la première fois. Le son est enregistré sur cet appareil et n’est jamais envoyé.",
-  "keep": "Les enregistrements restent uniquement dans cet onglet. Téléchargez ceux que vous voulez garder avant de le fermer.",
+  "keep": "Les enregistrements sont perdus quand vous fermez cet onglet. Téléchargez d’abord ceux que vous voulez garder.",
   "take": "Enregistrement {number}",
   "name": "Nom de l’enregistrement",
   "transcribe": "Transcrire",

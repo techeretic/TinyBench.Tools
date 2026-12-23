@@ -3,6 +3,7 @@
   "sound": "Incluir el sonido de la pestaña o del sistema (si el navegador lo ofrece)",
   "mic": "Incluir mi micrófono",
   "withoutMic": "{problem} Se graba sin micrófono.",
+  "endedEarly": "Se dejó de compartir la pantalla antes de empezar a grabar. Elige de nuevo qué grabar.",
   "start": "Elegir qué grabar",
   "again": "Grabar otra vez",
   "stop": "Detener la grabación",

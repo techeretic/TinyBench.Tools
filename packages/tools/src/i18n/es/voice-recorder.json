@@ -13,7 +13,7 @@
   "micNumber": "Micrófono {number}",
   "clean": "Reducir ruido y eco",
   "note": "Tu navegador pide acceso al micrófono la primera vez. El audio se graba en este dispositivo y nunca se sube.",
-  "keep": "Las grabaciones solo están en esta pestaña. Descarga las que quieras conservar antes de cerrarla.",
+  "keep": "Las grabaciones se pierden al cerrar esta pestaña. Descarga antes las que quieras conservar.",
   "take": "Grabación {number}",
   "name": "Nombre de la grabación",
   "transcribe": "Transcribir",

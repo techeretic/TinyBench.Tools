@@ -197,7 +197,11 @@ export function discardNotes(c: Pick<MB.Conversion, 'discardedTracks'>): string[
 /** Nothing of the file could go into the new one, or none of what was asked for. */
 export class CantConvert extends Error {}
 
-/** One conversion: the engine copies streams when it can and re-encodes when it must. */
+/**
+ * One conversion: the engine copies streams when it can and re-encodes when it must. The details
+ * stored in the original (where it was filmed, the phone model, title, comments) are left out:
+ * by default the engine would copy them, and people share these files.
+ */
 export async function convert(file: Blob, kind: OutKind, conv: Omit<MB.ConversionOptions, 'input' | 'output'>, o: JobOptions = {}): Promise<Result> {
   const { m, input } = await openInput(file);
   const { output, target } = await outputFor(m, kind);
@@ -209,7 +213,7 @@ export async function convert(file: Blob, kind: OutKind, conv: Omit<MB.Conversio
       const audio = await input.getPrimaryAudioTrack();
       if (audio) await ensureAac(audioOptions?.numberOfChannels ?? audio.numberOfChannels, audioOptions?.sampleRate ?? audio.sampleRate);
     }
-    const c = await m.Conversion.init({ input, output, showWarnings: false, ...conv });
+    const c = await m.Conversion.init({ input, output, showWarnings: false, tags: {}, ...conv });
     if (!c.isValid) {
       const why = discardNotes(c);
       throw new CantConvert(why[0] ?? tv('cantConvert'));

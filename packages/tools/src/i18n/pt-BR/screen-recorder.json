@@ -3,6 +3,7 @@
   "sound": "Incluir o som da aba ou do sistema (quando o navegador oferecer)",
   "mic": "Incluir meu microfone",
   "withoutMic": "{problem} Gravando sem microfone.",
+  "endedEarly": "O compartilhamento da tela parou antes de a gravação começar. Escolha de novo o que gravar.",
   "start": "Escolher o que gravar",
   "again": "Gravar de novo",
   "stop": "Parar a gravação",

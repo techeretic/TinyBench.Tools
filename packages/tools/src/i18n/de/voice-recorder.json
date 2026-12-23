@@ -13,7 +13,7 @@
   "micNumber": "Mikrofon {number}",
   "clean": "Rauschen und Echo verringern",
   "note": "Dein Browser fragt beim ersten Mal nach dem Zugriff auf das Mikrofon. Der Ton wird auf diesem Gerät aufgenommen und nie hochgeladen.",
-  "keep": "Aufnahmen bleiben nur in diesem Tab. Lade herunter, was du behalten möchtest, bevor du ihn schließt.",
+  "keep": "Aufnahmen gehen verloren, wenn du diesen Tab schließt. Lade vorher herunter, was du behalten möchtest.",
   "take": "Aufnahme {number}",
   "name": "Name der Aufnahme",
   "transcribe": "Transkribieren",

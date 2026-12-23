@@ -4,6 +4,7 @@ export default {
   mic: 'Include my microphone',
   /** {problem} is a sentence, like "No microphone was found." */
   withoutMic: '{problem} Recording without it.',
+  endedEarly: 'Screen sharing stopped before the recording began. Choose what to record again.',
   start: 'Choose what to record',
   again: 'Record again',
   stop: 'Stop recording',

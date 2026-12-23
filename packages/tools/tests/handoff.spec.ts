@@ -81,3 +81,17 @@ test('clearKeptFiles deletes them at once', async ({ page }) => {
   await page.evaluate(() => (window as unknown as H).handoff.clearKeptFiles());
   expect(await kept(page)).toBeNull();
 });
+
+test('files a tool sends on are deleted as soon as the other tool opens them', async ({ page }) => {
+  await openTool(page, 'json-formatter');
+  await page.locator('textarea').first().fill('{"private":1}');
+  const popup = page.waitForEvent('popup');
+  await page.getByRole('button', { name: 'Validate against a schema' }).click();
+  const other = await popup;
+  await expect(other.locator('textarea').nth(1)).toHaveValue(/private/);
+  const stored = await other.evaluate(() => new Promise<number>((resolve) => {
+    const r = indexedDB.open('tools-handoff');
+    r.onsuccess = () => { const c = r.result.transaction('files').objectStore('files').count(); c.onsuccess = () => resolve(c.result); };
+  }));
+  expect(stored).toBe(0);
+});

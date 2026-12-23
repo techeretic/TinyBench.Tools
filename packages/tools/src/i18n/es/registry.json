@@ -69,6 +69,10 @@
     "aiImages": {
       "q": "¿Se suben mis imágenes a un servicio de IA?",
       "a": "No. El modelo de IA funciona dentro de tu navegador, en tu propio dispositivo. La primera vez que usas la herramienta, descarga el archivo del modelo una sola vez, desde la dirección que se muestra en la página, y lo guarda en este navegador. Después, la herramienta funciona sin conexión. Tus imágenes nunca se envían a ninguna parte. Puedes eliminar los modelos guardados en Ajustes."
+    },
+    "videoDetails": {
+      "q": "¿El archivo nuevo conserva la ubicación y otros datos?",
+      "a": "No. Los datos guardados en el archivo original, como dónde y cuándo se grabó, el modelo del teléfono, el título y los comentarios, no se copian al archivo nuevo."
     }
   },
   "offline": {
@@ -2447,11 +2451,11 @@
         "privacy",
         {
           "q": "¿Por qué WAV y no MP3?",
-          "a": "Los navegadores pueden decodificar MP3, pero no codificarlo sin un complemento grande. El WAV conserva toda la calidad y se abre en cualquier parte. Si necesitas que ocupe menos, conviértelo a MP3 u Opus en cualquier aplicación de audio."
+          "a": "Esta herramienta solo guarda WAV. El WAV conserva toda la calidad y se abre en cualquier parte. Si necesitas que ocupe menos, conviértelo a MP3 u Opus en cualquier aplicación de audio."
         },
         {
           "q": "¿Qué hace «Normalizar el volumen»?",
-          "a": "Sube (o baja) todo el fragmento para que su momento más fuerte quede justo por debajo del máximo, sin saturar."
+          "a": "Sube (o baja) todo el fragmento para que su momento más fuerte quede justo por debajo del máximo, sin saturar. Un sonido muy bajo se sube 18 dB como máximo."
         }
       ]
     },
@@ -2503,7 +2507,8 @@
         {
           "q": "¿El resultado es mono?",
           "a": "Sí. La limpieza está pensada para la voz, así que el resultado tiene un canal a 48 kHz, que es lo habitual en grabaciones de voz y pódcasts."
-        }
+        },
+        "videoDetails"
       ]
     },
     "voice-recorder": {
@@ -2529,7 +2534,7 @@
       "faq": [
         {
           "q": "¿Se sube mi grabación a algún sitio?",
-          "a": "No. El audio va directamente de tu micrófono a esta página y se queda en tu dispositivo. Solo se conserva mientras esta pestaña está abierta, así que descarga las grabaciones que quieras guardar."
+          "a": "No. El audio va directamente de tu micrófono a esta página y se queda en tu dispositivo. Esta página solo la conserva mientras la pestaña está abierta, así que descarga las grabaciones que quieras guardar. «Transcribir» y «Quitar ruido» abren una copia de la grabación en esa herramienta, en una pestaña nueva."
         },
         {
           "q": "¿En qué formato queda?",
@@ -2579,7 +2584,7 @@
     "compress-video": {
       "name": "Comprimir video",
       "summary": "Reduce un archivo de video a un tamaño concreto, como 25 MB, o a la calidad que elijas.",
-      "description": "Reduce videos en tu navegador, sin subirlos. Elige un tamaño, como «menos de 25 MB» para un correo o una aplicación de mensajería, o un nivel de calidad. Si quieres, baja también la resolución o los fotogramas por segundo, o quita el sonido. Usa el codificador de video de tu dispositivo (H.264, y H.265 o AV1 si el navegador los admite), así que es rápido y privado, y guarda un MP4 que se reproduce en cualquier parte.",
+      "description": "Reduce videos en tu navegador, sin subirlos. Elige un tamaño, como «menos de 25 MB» para un correo o una aplicación de mensajería, o un nivel de calidad. Si quieres, baja también la resolución o los fotogramas por segundo, o quita el sonido. Usa el codificador de video de tu dispositivo (H.264, y H.265 o AV1 si el navegador los admite), así que es rápido y privado, y guarda un MP4. H.264 se reproduce en casi todos los dispositivos.",
       "keywords": [
         "comprimir video",
         "comprimir videos",
@@ -2611,7 +2616,8 @@
         {
           "q": "¿Qué formatos puede leer?",
           "a": "MP4, MOV (también los videos del teléfono), WebM y MKV, con video H.264, H.265, VP8, VP9 o AV1, siempre que tu navegador pueda decodificarlos. AVI todavía no se admite."
-        }
+        },
+        "videoDetails"
       ]
     },
     "trim-video": {
@@ -2648,7 +2654,8 @@
         {
           "q": "¿Puedo quitar la parte del medio?",
           "a": "Sí: conserva dos partes, la de antes y la de después, y se unen en un solo video."
-        }
+        },
+        "videoDetails"
       ]
     },
     "convert-video": {
@@ -2685,13 +2692,14 @@
         {
           "q": "¿Puede convertir AVI?",
           "a": "Todavía no: los navegadores no pueden leer archivos AVI. Se admiten MP4, MOV, WebM y MKV."
-        }
+        },
+        "videoDetails"
       ]
     },
     "extract-audio": {
       "name": "Extraer audio de un video",
       "summary": "Guarda el sonido de un video como MP3, M4A o WAV.",
-      "description": "Saca la pista de audio de un video en tu navegador: MP4 a MP3, MOV a M4A, WebM a WAV y más. Elige la calidad para MP3 y M4A; M4A copia el sonido AAC sin pérdida cuando puede. No se sube nada.",
+      "description": "Saca la pista de audio de un video en tu navegador: MP4 a MP3, MOV a M4A, WebM a WAV y más. Elige la calidad para MP3 y M4A. No se sube nada.",
       "keywords": [
         "extraer audio de un video",
         "extraer audio de video",
@@ -2717,8 +2725,9 @@
         },
         {
           "q": "¿Qué formato elijo?",
-          "a": "MP3 se reproduce en cualquier parte. M4A ocupa menos con la misma calidad y es lo que usan los teléfonos; si el sonido del video ya es AAC, M4A lo copia sin pérdida. WAV no está comprimido y sirve para editar."
-        }
+          "a": "MP3 se reproduce en cualquier parte. M4A ocupa menos con la misma calidad y es lo que usan los teléfonos. WAV no está comprimido y sirve para editar."
+        },
+        "videoDetails"
       ]
     },
     "video-to-gif": {

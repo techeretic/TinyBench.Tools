@@ -26,6 +26,13 @@ export const categories = [
 /** @type {Faq} */
 const scriptsFaq = { q: 'Can I use Hindi, Chinese, Arabic or other languages?', a: 'Yes. Plain English text uses the standard PDF font. Other scripts (Devanagari and other Indian scripts, Chinese, Japanese, Korean, Arabic, Hebrew, Thai, Cyrillic, Greek and more) use Noto Sans, and only the parts of the font your text needs are downloaded the first time. Emoji are not supported.' };
 /** @type {Faq} */
+/** @type {Faq} */
+// Trim, Compress, Convert, Extract Audio and Noise Remover (lib/video.ts convert()).
+const videoDetailsFaq = {
+  q: 'Does the new file keep the location and other details?',
+  a: 'No. Details stored in the original file, such as where and when it was filmed, the phone model, the title and comments, are not copied to the new file.',
+};
+
 const privacyFaq = {
   q: 'Is my data uploaded anywhere?',
   a: 'No. This tool runs entirely in your browser. Nothing you enter or open is sent to a server.',
@@ -62,6 +69,7 @@ const aiFaqs = { recordings: onDeviceAi('recordings'), documents: onDeviceAi('do
  */
 export const sharedFaqs = {
   privacy: privacyFaq, offline: offlineFaq, scripts: scriptsFaq, network: networkFaq,
+  videoDetails: videoDetailsFaq,
   aiRecordings: aiFaqs.recordings, aiDocuments: aiFaqs.documents, aiPhotos: aiFaqs.photos, aiImages: aiFaqs.images,
 };
 
@@ -1550,8 +1558,8 @@ export const tools = [
     howTo: ['Drop an audio file (or a video, to use its sound).', 'Drag across the waveform, or type the start and end, then add fades or normalize if you like.', 'Play the selection to check it, then download the WAV.'],
     faq: [
       privacyFaq,
-      { q: 'Why WAV and not MP3?', a: 'Browsers can decode MP3 but can’t encode it without a large add-on. WAV keeps the full quality and opens everywhere; convert it to MP3 or Opus in any audio app if you need it smaller.' },
-      { q: 'What does Normalize do?', a: 'It raises (or lowers) the whole clip so its loudest moment sits just below the maximum, without clipping.' },
+      { q: 'Why WAV and not MP3?', a: 'This tool saves WAV only. WAV keeps the full quality and opens everywhere; convert it to MP3 or Opus in any audio app if you need it smaller.' },
+      { q: 'What does Normalize do?', a: 'It raises (or lowers) the whole clip so its loudest moment sits just below the maximum, without clipping. Very quiet sound is raised by at most 18 dB.' },
     ],
   },
   {
@@ -1571,6 +1579,7 @@ export const tools = [
       { q: 'What is −16 LUFS?', a: 'A loudness level widely used for podcasts and spoken audio. With Normalize loudness on, the cleaned sound is made louder or quieter to match it, without letting the peaks clip.' },
       { q: 'Can I clean the sound of a video?', a: 'Yes. Drop the video and download it as Video: the picture is copied unchanged and only the sound is replaced with the cleaned version.' },
       { q: 'Is the output mono?', a: 'Yes. Noise removal works on speech, so the result is one channel at 48 kHz, which is what voice recordings and podcasts usually use.' },
+      videoDetailsFaq,
     ],
   },
   {
@@ -1583,7 +1592,7 @@ export const tools = [
     keywords: ['voice recorder', 'audio recorder', 'record microphone', 'online voice recorder', 'voice memo', 'record audio', 'dictaphone'],
     howTo: ['Click Start recording and allow microphone access.', 'Pause and resume as needed; the meter shows your level.', 'Stop, listen back, and download the take as the recorded format or WAV.'],
     faq: [
-      { q: 'Is my recording uploaded anywhere?', a: 'No. Audio goes from your microphone straight into this page and stays on your device. It is kept only while this tab is open, so download the takes you want to keep.' },
+      { q: 'Is my recording uploaded anywhere?', a: 'No. Audio goes from your microphone straight into this page and stays on your device. This page keeps it only while the tab is open, so download the takes you want to keep. Transcribe and Remove noise open a copy of the take in that tool, in a new tab.' },
       { q: 'Which format do I get?', a: 'Whatever your browser records natively, usually WebM with the Opus codec (MP4/AAC on Safari). You can also download any take as WAV, which plays everywhere.' },
       { q: 'The browser didn’t ask for the microphone.', a: 'You may have blocked it before. Open the site settings (the icon next to the address) and allow the microphone, then try again.' },
     ],
@@ -1609,13 +1618,14 @@ export const tools = [
     icon: 'videoCompress',
     category: 'media',
     summary: 'Make a video file smaller, to a target size like 25 MB or a quality you choose.',
-    description: 'Shrink videos in your browser, with no upload. Pick a target size, such as “under 25 MB” for an email or chat app, or a quality level, and optionally lower the resolution or frame rate or remove the sound. Uses your device’s video encoder (H.264, and H.265 or AV1 where the browser supports them), so it is fast and private, and saves an MP4 that plays everywhere.',
+    description: 'Shrink videos in your browser, with no upload. Pick a target size, such as “under 25 MB” for an email or chat app, or a quality level, and optionally lower the resolution or frame rate or remove the sound. Uses your device’s video encoder (H.264, and H.265 or AV1 where the browser supports them), so it is fast and private, and saves an MP4. H.264 plays on nearly every device.',
     keywords: ['compress video', 'video compressor', 'reduce video size', 'make video smaller', 'compress mp4', 'compress video for email', 'video under 25mb', 'shrink video', 'compress mov', 'video size reducer'],
     howTo: ['Drop a video.', 'Choose a target size (for example 25 MB) or a quality, and optionally a lower resolution or frame rate.', 'Press Compress video, then preview and download the MP4.'],
     faq: [
       { q: 'Is my video uploaded?', a: 'No. It is compressed on your device by your browser’s own video encoder, and nothing is sent anywhere. Once the page has loaded it works offline.' },
       { q: 'How small can it go?', a: 'The tool tells you the smallest sensible size for your video’s length. Lowering the resolution (for example to 720p) keeps small files looking good.' },
       { q: 'Which formats can it read?', a: 'MP4, MOV (including phone videos), WebM and MKV, with H.264, H.265, VP8, VP9 or AV1 video, as far as your browser can decode them. AVI isn’t supported yet.' },
+      videoDetailsFaq,
     ],
   },
   {
@@ -1631,6 +1641,7 @@ export const tools = [
       { q: 'Is it frame-accurate?', a: 'Yes, in Exact mode the cut lands on the frames you chose, and the kept video is re-encoded at high quality. Fast mode copies the video as is, so the start moves back to the nearest key frame.' },
       { q: 'Is my video uploaded?', a: 'No. Everything happens on your device, and it works offline once the page has loaded.' },
       { q: 'Can I cut out the middle?', a: 'Yes: keep two parts, the one before and the one after, and they are joined into one video.' },
+      videoDetailsFaq,
     ],
   },
   {
@@ -1646,6 +1657,7 @@ export const tools = [
       { q: 'Is my video uploaded?', a: 'No. Converting happens in your browser, on your device.' },
       { q: 'Does converting lower the quality?', a: 'Not when the streams can be copied as they are, which is common for MOV ↔ MP4 and WebM ↔ MKV. When they must be re-encoded, it uses a high quality setting.' },
       { q: 'Can it convert AVI?', a: 'Not yet: browsers can’t read AVI files. MP4, MOV, WebM and MKV are supported.' },
+      videoDetailsFaq,
     ],
   },
   {
@@ -1654,12 +1666,13 @@ export const tools = [
     icon: 'audioExtract',
     category: 'media',
     summary: 'Save the sound from a video as MP3, M4A or WAV.',
-    description: 'Pull the audio track out of a video, in your browser: MP4 to MP3, MOV to M4A, WebM to WAV and so on. Choose the quality for MP3 and M4A; M4A copies AAC sound with no loss when it can. Nothing is uploaded.',
+    description: 'Pull the audio track out of a video, in your browser: MP4 to MP3, MOV to M4A, WebM to WAV and so on. Choose the quality for MP3 and M4A. Nothing is uploaded.',
     keywords: ['extract audio from video', 'video to mp3', 'mp4 to mp3', 'convert video to audio', 'mov to mp3', 'video to wav', 'mp4 to m4a', 'rip audio from video', 'audio extractor'],
     howTo: ['Drop a video.', 'Choose MP3, M4A or WAV, and the quality.', 'Extract, then listen and download.'],
     faq: [
       { q: 'Is my video uploaded?', a: 'No. The sound is extracted on your device and the file never leaves it.' },
-      { q: 'Which format should I pick?', a: 'MP3 plays everywhere. M4A is smaller for the same quality and is what phones use; if the video’s sound is already AAC, M4A copies it with no loss. WAV is uncompressed, for editing.' },
+      { q: 'Which format should I pick?', a: 'MP3 plays everywhere. M4A is smaller for the same quality and is what phones use. WAV is uncompressed, for editing.' },
+      videoDetailsFaq,
     ],
   },
   {

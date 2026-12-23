@@ -18,7 +18,7 @@ export default {
   clean: 'Reduce noise and echo',
   note: 'Your browser asks for microphone access the first time. Audio is recorded on this device and never uploaded.',
   // The recordings
-  keep: 'Recordings stay in this tab only. Download the ones you want to keep before you close it.',
+  keep: 'Recordings are lost when you close this tab. Download the ones you want to keep first.',
   /** The name a recording gets, and of its file. */
   take: 'Recording {number}',
   name: 'Recording name',

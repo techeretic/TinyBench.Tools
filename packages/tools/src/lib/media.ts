@@ -44,8 +44,9 @@ export async function seekTo(el: HTMLVideoElement, at: number) {
 /** "1:04.5", with the page's decimal sign. */
 export const fmtTime = (s: number) => {
   if (!Number.isFinite(s)) return '–';
-  const m = Math.floor(s / 60);
-  const sec = s - m * 60;
+  const r = Math.round(s * 10) / 10; // first, so 59.97 is 1:00.0 and not 0:60.0
+  const m = Math.floor(r / 60);
+  const sec = r - m * 60;
   return `${m}:${fixed(sec, 1).padStart(4, '0')}`;
 };
 

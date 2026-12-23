@@ -3,6 +3,7 @@
   "sound": "Ton des Tabs oder Systems aufnehmen (wenn der Browser es anbietet)",
   "mic": "Mein Mikrofon aufnehmen",
   "withoutMic": "{problem} Es wird ohne Mikrofon aufgenommen.",
+  "endedEarly": "Die Bildschirmfreigabe endete, bevor die Aufnahme begann. Wähle noch einmal, was aufgenommen werden soll.",
   "start": "Auswählen, was aufgenommen wird",
   "again": "Noch einmal aufnehmen",
   "stop": "Aufnahme stoppen",

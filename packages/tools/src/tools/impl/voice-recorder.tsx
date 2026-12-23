@@ -27,14 +27,17 @@ export default function VoiceRecorder() {
   const audioCtx = useRef<AudioContext | null>(null);
   const timer = useRef({ startedAt: 0, banked: 0, raf: 0 });
   const nextId = useRef(1);
+  const starting = useRef(false); // waiting for the microphone prompt
+  const gone = useRef(false); // left the page
   const supported = typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined';
 
   const listDevices = async () => {
     try { setDevices((await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput' && d.deviceId)); } catch { /* ignore */ }
   };
   useEffect(() => {
+    gone.current = false;
     if (supported) listDevices();
-    return () => { release(); takesRef.current.forEach((x) => URL.revokeObjectURL(x.url)); };
+    return () => { gone.current = true; release(); takesRef.current.forEach((x) => URL.revokeObjectURL(x.url)); };
   }, []);
   const takesRef = useRef(takes);
   takesRef.current = takes;
@@ -49,9 +52,13 @@ export default function VoiceRecorder() {
   }
 
   const start = async () => {
+    // A second click during the prompt would open a second stream that nothing stops.
+    if (starting.current) return;
+    starting.current = true;
     setError('');
     try {
       const s = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: deviceId ? { exact: deviceId } : undefined, echoCancellation: clean, noiseSuppression: clean, autoGainControl: clean } });
+      if (gone.current) { s.getTracks().forEach((t) => t.stop()); return; }
       stream.current = s;
       listDevices();
       const { mime, ext } = pickMime('audio');
@@ -89,6 +96,7 @@ export default function VoiceRecorder() {
       setState('recording'); setStatus(t('recording'));
       tick();
     } catch (e) { release(); setError(captureError(e, 'microphone')); }
+    finally { starting.current = false; }
   };
 
   function elapsedNow() {

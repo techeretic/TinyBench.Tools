@@ -69,6 +69,10 @@
     "aiImages": {
       "q": "Werden meine Bilder zu einem KI-Dienst hochgeladen?",
       "a": "Nein. Das KI-Modell läuft in deinem Browser, auf deinem eigenen Gerät. Beim ersten Verwenden lädt das Tool die Modelldatei einmalig herunter, von der auf der Seite angezeigten Adresse, und speichert sie in diesem Browser. Danach funktioniert das Tool offline. Deine Bilder werden nie irgendwohin gesendet. Gespeicherte Modelle kannst du in den Einstellungen löschen."
+    },
+    "videoDetails": {
+      "q": "Behält die neue Datei den Standort und andere Angaben?",
+      "a": "Nein. In der Originaldatei gespeicherte Angaben, etwa wo und wann gefilmt wurde, das Handymodell, der Titel und Kommentare, werden nicht in die neue Datei übernommen."
     }
   },
   "offline": {
@@ -2499,11 +2503,11 @@
         "privacy",
         {
           "q": "Warum WAV und nicht MP3?",
-          "a": "Browser können MP3 decodieren, aber nicht ohne eine große Erweiterung codieren. WAV behält die volle Qualität und lässt sich überall öffnen. Wenn es kleiner sein soll, wandle es in einem beliebigen Audioprogramm in MP3 oder Opus um."
+          "a": "Dieses Tool speichert nur WAV. WAV behält die volle Qualität und lässt sich überall öffnen. Wenn es kleiner sein soll, wandle es in einem beliebigen Audioprogramm in MP3 oder Opus um."
         },
         {
           "q": "Was macht „Lautstärke normalisieren“?",
-          "a": "Der ganze Ausschnitt wird lauter (oder leiser), sodass seine lauteste Stelle knapp unter dem Maximum liegt, ohne zu übersteuern."
+          "a": "Der ganze Ausschnitt wird lauter (oder leiser), sodass seine lauteste Stelle knapp unter dem Maximum liegt, ohne zu übersteuern. Sehr leiser Ton wird um höchstens 18 dB angehoben."
         }
       ]
     },
@@ -2555,7 +2559,8 @@
         {
           "q": "Ist das Ergebnis mono?",
           "a": "Ja. Das Entfernen der Geräusche arbeitet mit Sprache. Das Ergebnis hat deshalb einen Kanal mit 48 kHz, wie bei Sprachaufnahmen und Podcasts üblich."
-        }
+        },
+        "videoDetails"
       ]
     },
     "voice-recorder": {
@@ -2583,7 +2588,7 @@
       "faq": [
         {
           "q": "Wird meine Aufnahme irgendwohin hochgeladen?",
-          "a": "Nein. Der Ton geht von deinem Mikrofon direkt in diese Seite und bleibt auf deinem Gerät. Er bleibt nur erhalten, solange dieser Tab offen ist. Lade also die Aufnahmen herunter, die du behalten möchtest."
+          "a": "Nein. Der Ton geht von deinem Mikrofon direkt in diese Seite und bleibt auf deinem Gerät. Diese Seite behält ihn nur, solange der Tab offen ist. Lade also die Aufnahmen herunter, die du behalten möchtest. „Transkribieren“ und „Geräusche entfernen“ öffnen eine Kopie der Aufnahme in diesem Tool, in einem neuen Tab."
         },
         {
           "q": "Welches Format bekomme ich?",
@@ -2634,7 +2639,7 @@
     "compress-video": {
       "name": "Video komprimieren",
       "summary": "Mach eine Videodatei kleiner, auf eine Zielgröße wie 25 MB oder mit einer Qualität deiner Wahl.",
-      "description": "Verkleinere Videos in deinem Browser, ohne Upload. Wähle eine Zielgröße, zum Beispiel „unter 25 MB“ für eine E-Mail oder einen Messenger, oder eine Qualitätsstufe. Bei Bedarf senkst du die Auflösung oder die Bildrate oder entfernst den Ton. Das Tool verwendet den Video-Encoder deines Geräts (H.264, dazu H.265 oder AV1, wo der Browser sie unterstützt). Deshalb ist es schnell und privat und speichert ein MP4, das überall läuft.",
+      "description": "Verkleinere Videos in deinem Browser, ohne Upload. Wähle eine Zielgröße, zum Beispiel „unter 25 MB“ für eine E-Mail oder einen Messenger, oder eine Qualitätsstufe. Bei Bedarf senkst du die Auflösung oder die Bildrate oder entfernst den Ton. Das Tool verwendet den Video-Encoder deines Geräts (H.264, dazu H.265 oder AV1, wo der Browser sie unterstützt). Deshalb ist es schnell und privat und speichert ein MP4. H.264 läuft auf fast jedem Gerät.",
       "keywords": [
         "video komprimieren",
         "video verkleinern",
@@ -2665,7 +2670,8 @@
         {
           "q": "Welche Formate kann es lesen?",
           "a": "MP4, MOV (auch Videos vom Handy), WebM und MKV, mit Video in H.264, H.265, VP8, VP9 oder AV1, soweit dein Browser sie decodieren kann. AVI wird noch nicht unterstützt."
-        }
+        },
+        "videoDetails"
       ]
     },
     "trim-video": {
@@ -2702,7 +2708,8 @@
         {
           "q": "Kann ich die Mitte herausschneiden?",
           "a": "Ja: Behalte zwei Teile, den davor und den danach. Sie werden zu einem Video zusammengefügt."
-        }
+        },
+        "videoDetails"
       ]
     },
     "convert-video": {
@@ -2739,13 +2746,14 @@
         {
           "q": "Kann es AVI umwandeln?",
           "a": "Noch nicht: Browser können AVI-Dateien nicht lesen. MP4, MOV, WebM und MKV werden unterstützt."
-        }
+        },
+        "videoDetails"
       ]
     },
     "extract-audio": {
       "name": "Audio aus Video extrahieren",
       "summary": "Speichere den Ton eines Videos als MP3, M4A oder WAV.",
-      "description": "Hol die Tonspur aus einem Video, in deinem Browser: MP4 in MP3, MOV in M4A, WebM in WAV und so weiter. Für MP3 und M4A wählst du die Qualität. M4A kopiert AAC-Ton verlustfrei, wenn es geht. Nichts wird hochgeladen.",
+      "description": "Hol die Tonspur aus einem Video, in deinem Browser: MP4 in MP3, MOV in M4A, WebM in WAV und so weiter. Für MP3 und M4A wählst du die Qualität. Nichts wird hochgeladen.",
       "keywords": [
         "audio aus video extrahieren",
         "ton aus video extrahieren",
@@ -2771,8 +2779,9 @@
         },
         {
           "q": "Welches Format soll ich nehmen?",
-          "a": "MP3 läuft überall. M4A ist bei gleicher Qualität kleiner, und Smartphones verwenden es. Ist der Ton des Videos schon AAC, kopiert M4A ihn verlustfrei. WAV ist unkomprimiert und für die Bearbeitung gedacht."
-        }
+          "a": "MP3 läuft überall. M4A ist bei gleicher Qualität kleiner, und Smartphones verwenden es. WAV ist unkomprimiert und für die Bearbeitung gedacht."
+        },
+        "videoDetails"
       ]
     },
     "video-to-gif": {
