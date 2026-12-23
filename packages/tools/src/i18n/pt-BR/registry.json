@@ -1708,6 +1708,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "text-cleaner": {
+      "name": "Limpar texto",
+      "summary": "Tire espaços e duplicatas, ordene e arrume linhas de texto.",
+      "description": "Limpe textos bagunçados: tire os espaços do início e do fim, remova linhas duplicadas ou vazias, ordene, inverta a ordem, junte espaços repetidos, remova HTML, e localize e substitua.",
+      "keywords": [
+        "limpar texto",
+        "remover linhas duplicadas",
+        "remover duplicatas",
+        "ordenar linhas",
+        "ordem alfabética",
+        "remover espaços",
+        "remover linhas vazias",
+        "localizar e substituir",
+        "remover html",
+        "tirar formatação"
+      ],
+      "howTo": [
+        "Cole seu texto.",
+        "Ative as etapas de limpeza que quiser.",
+        "Copie o resultado."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

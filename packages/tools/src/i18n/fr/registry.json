@@ -1800,6 +1800,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "text-cleaner": {
+      "name": "Nettoyer du texte",
+      "summary": "Retirez les espaces et les doublons, triez et remettez en ordre des lignes de texte.",
+      "description": "Nettoyez un texte en désordre : supprimez les espaces en début et fin de ligne, les lignes en double ou vides, triez, inversez l’ordre, réduisez les espaces répétés, retirez le HTML, et recherchez et remplacez.",
+      "keywords": [
+        "nettoyer un texte",
+        "nettoyeur de texte",
+        "supprimer les doublons",
+        "supprimer les lignes en double",
+        "trier des lignes",
+        "trier par ordre alphabétique",
+        "supprimer les espaces",
+        "supprimer les lignes vides",
+        "rechercher et remplacer",
+        "supprimer le html"
+      ],
+      "howTo": [
+        "Collez votre texte.",
+        "Activez les étapes de nettoyage souhaitées.",
+        "Copiez le résultat."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

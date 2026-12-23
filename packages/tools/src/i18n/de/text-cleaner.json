@@ -1,0 +1,33 @@
+{
+  "sample": "  Banane  \nApfel\n\nbanane\nStück   Kirschkuchen\nApfel\n<b>fett</b> „in Anführungszeichen“\n",
+  "trim": "Leerzeichen am Zeilenrand entfernen",
+  "spaces": "Mehrfache Leerzeichen kürzen",
+  "empty": "Leere Zeilen entfernen",
+  "dedupe": "Doppelte Zeilen entfernen",
+  "dedupeCase": "… Groß-/Kleinschreibung egal",
+  "html": "HTML-Tags entfernen",
+  "quotes": "Gerade Anführungszeichen",
+  "sort": "Zeilen sortieren A→Z",
+  "sortDesc": "Sortieren Z→A",
+  "reverse": "Reihenfolge umkehren",
+  "number": "Zeilen nummerieren",
+  "find": "Suchen",
+  "optional": "Optional",
+  "replaceWith": "Ersetzen durch",
+  "groups": "$1 steht für die erste Gruppe",
+  "regex": "Regex",
+  "input": {
+    "one": "Eingabe · {n} Zeile",
+    "other": "Eingabe · {n} Zeilen"
+  },
+  "result": {
+    "one": "Ergebnis · {n} Zeile",
+    "other": "Ergebnis · {n} Zeilen"
+  },
+  "replaced": {
+    "one": "{n} ersetzt",
+    "other": "{n} ersetzt"
+  },
+  "resultLabel": "Ergebnis",
+  "useResult": "Ergebnis als Eingabe verwenden"
+}

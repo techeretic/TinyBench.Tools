@@ -1755,6 +1755,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "text-cleaner": {
+      "name": "Text bereinigen",
+      "summary": "Leerzeichen und Duplikate entfernen, Zeilen sortieren und aufräumen.",
+      "description": "Räume unordentlichen Text auf: Leerzeichen am Zeilenrand, doppelte oder leere Zeilen entfernen, sortieren, die Reihenfolge umkehren, mehrfache Leerzeichen kürzen, HTML entfernen, suchen und ersetzen.",
+      "keywords": [
+        "text bereinigen",
+        "text säubern",
+        "doppelte zeilen entfernen",
+        "duplikate entfernen",
+        "zeilen sortieren",
+        "alphabetisch sortieren",
+        "leerzeichen entfernen",
+        "leere zeilen entfernen",
+        "suchen und ersetzen",
+        "html entfernen"
+      ],
+      "howTo": [
+        "Füge deinen Text ein.",
+        "Schalte die gewünschten Schritte ein.",
+        "Kopiere das Ergebnis."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

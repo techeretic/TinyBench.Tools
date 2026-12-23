@@ -1,0 +1,33 @@
+{
+  "sample": "  plátano  \nmanzana\n\nPlátano\ntarta   de   cereza\nmanzana\n<b>negrita</b> “entre comillas”\n",
+  "trim": "Quitar espacios al inicio y al final",
+  "spaces": "Unir espacios repetidos",
+  "empty": "Quitar líneas vacías",
+  "dedupe": "Quitar líneas duplicadas",
+  "dedupeCase": "…sin distinguir mayúsculas",
+  "html": "Quitar etiquetas HTML",
+  "quotes": "Comillas curvas a rectas",
+  "sort": "Ordenar líneas A→Z",
+  "sortDesc": "Ordenar Z→A",
+  "reverse": "Invertir el orden de las líneas",
+  "number": "Numerar líneas",
+  "find": "Buscar",
+  "optional": "Opcional",
+  "replaceWith": "Reemplazar con",
+  "groups": "Usa $1 para los grupos",
+  "regex": "Regex",
+  "input": {
+    "one": "Entrada · {n} línea",
+    "other": "Entrada · {n} líneas"
+  },
+  "result": {
+    "one": "Resultado · {n} línea",
+    "other": "Resultado · {n} líneas"
+  },
+  "replaced": {
+    "one": "{n} reemplazo",
+    "other": "{n} reemplazos"
+  },
+  "resultLabel": "Resultado",
+  "useResult": "Usar el resultado como entrada"
+}

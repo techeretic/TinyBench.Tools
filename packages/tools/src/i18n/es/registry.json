@@ -1712,6 +1712,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "text-cleaner": {
+      "name": "Limpiar texto",
+      "summary": "Quita espacios y duplicados, ordena y arregla líneas de texto.",
+      "description": "Limpia textos desordenados: quita los espacios sobrantes al inicio y al final, elimina líneas duplicadas o vacías, ordena, invierte el orden, une espacios repetidos, quita HTML, y busca y reemplaza.",
+      "keywords": [
+        "limpiar texto",
+        "quitar líneas duplicadas",
+        "eliminar duplicados",
+        "ordenar líneas",
+        "ordenar alfabéticamente",
+        "quitar espacios",
+        "quitar líneas vacías",
+        "buscar y reemplazar",
+        "quitar html"
+      ],
+      "howTo": [
+        "Pega tu texto.",
+        "Activa los pasos de limpieza que quieras.",
+        "Copia el resultado."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
