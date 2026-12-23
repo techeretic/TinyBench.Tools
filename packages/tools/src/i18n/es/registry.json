@@ -889,6 +889,39 @@
       "faq": [
         "privacy"
       ]
+    },
+    "image-color-picker": {
+      "name": "Selector de colores de imagen",
+      "summary": "Toma colores de una imagen y obtén su paleta principal.",
+      "description": "Abre o pega una imagen y haz clic en cualquier píxel para obtener sus valores HEX, RGB y HSL, con una lupa para acertar con precisión. Mira los colores principales de la imagen y cuánto ocupa cada uno, y exporta la paleta como variables CSS o JSON.",
+      "keywords": [
+        "selector de color",
+        "cuentagotas",
+        "color de una imagen",
+        "sacar color de una imagen",
+        "identificar color",
+        "extraer paleta de colores",
+        "paleta de colores de una imagen",
+        "colores dominantes",
+        "código de color",
+        "hex de una imagen"
+      ],
+      "howTo": [
+        "Suelta, pega o elige una imagen.",
+        "Apunta a un píxel y haz clic (o usa las teclas de flecha e Intro) para tomar su color.",
+        "Copia los colores o exporta los principales como variables CSS o JSON."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo se eligen los colores principales?",
+          "a": "La imagen se reduce a unos 160 píxeles de lado y sus colores se dividen en grupos con el método de corte por la mediana. Luego, cada píxel se asigna varias veces al grupo más cercano. Cada muestra es el color medio de un grupo, y su porcentaje indica cuánto ocupan esos píxeles en la imagen. Los píxeles totalmente transparentes no se cuentan."
+        },
+        {
+          "q": "¿El valor del color es exacto?",
+          "a": "Sí, en imágenes de hasta 4096 píxeles en el lado más largo: el píxel se lee directamente de la imagen. Las más grandes se reducen antes, y eso puede mezclar un poco los píxeles vecinos."
+        },
+        "privacy"
+      ]
     }
   }
 }

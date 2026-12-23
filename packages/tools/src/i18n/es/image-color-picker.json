@@ -1,0 +1,21 @@
+{
+  "drop": "Suelta una imagen, pégala o <u>elígela</u>",
+  "dropAnother": "{name}: suelta otra, pégala o <u>elígela</u>",
+  "image": "Imagen. Mueve el puntero o usa las teclas de flecha (con Mayús, de 10 en 10 píxeles) y luego haz clic o pulsa Intro para tomar el color.",
+  "at": "en {x}, {y}",
+  "pick": "Tomar este color",
+  "copyHex": "Copiar HEX",
+  "scaled": "Esta imagen es grande, así que se redujo a {w}×{h} para leer los colores.",
+  "picked": "Elegidos",
+  "copyAll": "Copiar todo",
+  "pickedColors": "Colores elegidos",
+  "mainColors": "Colores principales",
+  "count": "Número de colores",
+  "colors": {
+    "one": "{n} color",
+    "other": "{n} colores"
+  },
+  "add": "Añadir {color} a los colores elegidos",
+  "cssVariables": "Variables CSS",
+  "file": "paleta.{ext}"
+}

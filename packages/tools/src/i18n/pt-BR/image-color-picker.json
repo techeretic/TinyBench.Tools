@@ -1,0 +1,21 @@
+{
+  "drop": "Solte uma imagem, cole ou <u>escolha</u>",
+  "dropAnother": "{name}: solte outra, cole ou <u>escolha</u>",
+  "image": "Imagem. Mova o ponteiro ou use as setas do teclado (com Shift, de 10 em 10 pixels) e depois clique ou pressione Enter para pegar a cor.",
+  "at": "em {x}, {y}",
+  "pick": "Pegar esta cor",
+  "copyHex": "Copiar HEX",
+  "scaled": "Esta imagem é grande, então foi reduzida para {w}×{h} para a leitura das cores.",
+  "picked": "Escolhidas",
+  "copyAll": "Copiar tudo",
+  "pickedColors": "Cores escolhidas",
+  "mainColors": "Cores principais",
+  "count": "Número de cores",
+  "colors": {
+    "one": "{n} cor",
+    "other": "{n} cores"
+  },
+  "add": "Adicionar {color} às cores escolhidas",
+  "cssVariables": "Variáveis CSS",
+  "file": "paleta.{ext}"
+}

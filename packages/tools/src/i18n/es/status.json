@@ -69,6 +69,24 @@
     "speechNotOpen": "checked:a6bcef8d",
     "captionNotOpen": "checked:94897d88"
   },
+  "image-color-picker": {
+    "drop": "draft:fb63abf6",
+    "dropAnother": "draft:4db3fdf1",
+    "image": "draft:5158e126",
+    "at": "draft:1e951395",
+    "pick": "draft:97e8abf1",
+    "copyHex": "draft:53ce3d4f",
+    "scaled": "draft:2e7aae67",
+    "picked": "draft:327fc117",
+    "copyAll": "draft:7d3cdf53",
+    "pickedColors": "draft:d3a0ff41",
+    "mainColors": "draft:9f6a44b4",
+    "count": "draft:6e68e0c9",
+    "colors": "draft:ffe58188",
+    "add": "draft:50ce69f1",
+    "cssVariables": "draft:64b4e276",
+    "file": "draft:6dc16e73"
+  },
   "image-compressor": {
     "drop": "checked:8c5aeaed",
     "maxSize": "checked:6714c2a7",
@@ -600,7 +618,13 @@
     "tools.image-cropper.description": "draft:6c63cf9e",
     "tools.image-cropper.keywords": "draft:3c696c7e",
     "tools.image-cropper.howTo": "draft:6c24e049",
-    "tools.image-cropper.faq": "draft:c44380db"
+    "tools.image-cropper.faq": "draft:c44380db",
+    "tools.image-color-picker.name": "draft:4e4cb42c",
+    "tools.image-color-picker.summary": "draft:44b4c080",
+    "tools.image-color-picker.description": "draft:a89fceed",
+    "tools.image-color-picker.keywords": "draft:01e33352",
+    "tools.image-color-picker.howTo": "draft:c5d83a35",
+    "tools.image-color-picker.faq": "draft:570aa489"
   },
   "rotate-pdf": {
     "allLeft": "checked:606a0c37",

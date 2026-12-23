@@ -975,6 +975,39 @@
       "faq": [
         "privacy"
       ]
+    },
+    "image-color-picker": {
+      "name": "Pipette de couleurs pour images",
+      "summary": "Prélevez des couleurs dans une image et obtenez sa palette principale.",
+      "description": "Ouvrez ou collez une image et cliquez sur n’importe quel pixel pour obtenir ses valeurs HEX, RGB et HSL, avec une loupe pour viser juste. Découvrez les couleurs principales de l’image et la place que chacune occupe, puis exportez la palette en variables CSS ou en JSON.",
+      "keywords": [
+        "pipette couleur",
+        "pipette couleur image",
+        "trouver couleur image",
+        "identifier couleur photo",
+        "sélecteur de couleur",
+        "extraire palette de couleurs",
+        "palette de couleurs image",
+        "couleurs dominantes",
+        "code couleur image",
+        "code hexadécimal image"
+      ],
+      "howTo": [
+        "Déposez, collez ou choisissez une image.",
+        "Pointez un pixel et cliquez (ou utilisez les touches fléchées et Entrée) pour prélever sa couleur.",
+        "Copiez les couleurs, ou exportez les couleurs principales en variables CSS ou en JSON."
+      ],
+      "faq": [
+        {
+          "q": "Comment les couleurs principales sont-elles choisies ?",
+          "a": "L’image est réduite à environ 160 pixels de côté et ses couleurs sont réparties en groupes par la méthode de la coupe médiane. Ensuite, chaque pixel est rattaché plusieurs fois de suite au groupe le plus proche. Chaque échantillon est la couleur moyenne d’un groupe, et son pourcentage indique la part de l’image que ces pixels occupent. Les pixels entièrement transparents sont ignorés."
+        },
+        {
+          "q": "La valeur prélevée est-elle exacte ?",
+          "a": "Oui, pour les images dont le plus grand côté ne dépasse pas 4096 pixels : le pixel est lu directement dans l’image. Les images plus grandes sont d’abord réduites, ce qui peut mélanger légèrement les pixels voisins."
+        },
+        "privacy"
+      ]
     }
   }
 }

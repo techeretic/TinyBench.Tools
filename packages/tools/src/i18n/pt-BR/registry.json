@@ -887,6 +887,39 @@
       "faq": [
         "privacy"
       ]
+    },
+    "image-color-picker": {
+      "name": "Seletor de cores de imagem",
+      "summary": "Pegue cores de uma imagem e veja a paleta principal dela.",
+      "description": "Abra ou cole uma imagem e clique em qualquer pixel para ver os valores HEX, RGB e HSL, com uma lupa para acertar o ponto exato. Veja as cores principais da imagem e quanto cada uma ocupa, e exporte a paleta como variáveis CSS ou JSON.",
+      "keywords": [
+        "seletor de cor",
+        "conta-gotas",
+        "pegar cor de imagem",
+        "identificar cor da imagem",
+        "descobrir cor de uma foto",
+        "extrair paleta de cores",
+        "paleta de cores de imagem",
+        "cores dominantes",
+        "código da cor",
+        "hex da imagem"
+      ],
+      "howTo": [
+        "Solte, cole ou escolha uma imagem.",
+        "Aponte para um pixel e clique (ou use as setas do teclado e Enter) para pegar a cor.",
+        "Copie as cores ou exporte as principais como variáveis CSS ou JSON."
+      ],
+      "faq": [
+        {
+          "q": "Como as cores principais são escolhidas?",
+          "a": "A imagem é reduzida para cerca de 160 pixels de lado, e as cores são divididas em grupos pelo método do corte mediano. Depois, cada pixel é associado algumas vezes ao grupo mais próximo. Cada amostra é a cor média de um grupo, e a porcentagem mostra quanto da imagem esses pixels ocupam. Pixels totalmente transparentes são ignorados."
+        },
+        {
+          "q": "O valor da cor é exato?",
+          "a": "Sim, para imagens de até 4096 pixels no lado maior: o pixel é lido direto da imagem. Imagens maiores são reduzidas antes, o que pode misturar um pouco os pixels vizinhos."
+        },
+        "privacy"
+      ]
     }
   }
 }

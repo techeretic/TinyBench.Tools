@@ -928,6 +928,39 @@
       "faq": [
         "privacy"
       ]
+    },
+    "image-color-picker": {
+      "name": "Farbpipette für Bilder",
+      "summary": "Nimm Farben aus einem Bild auf und sieh dir seine wichtigsten Farben an.",
+      "description": "Öffne ein Bild oder füge es ein und klicke auf einen beliebigen Pixel, um seine HEX-, RGB- und HSL-Werte zu sehen. Eine Lupe hilft beim genauen Zielen. Du siehst auch die Hauptfarben des Bildes und wie viel Fläche jede einnimmt. Die Palette kannst du als CSS-Variablen oder JSON exportieren.",
+      "keywords": [
+        "farbpipette",
+        "farbe aus bild",
+        "farbe aus bild ermitteln",
+        "farbcode aus bild",
+        "farbwähler",
+        "color picker",
+        "farbpalette aus bild",
+        "hauptfarben bild",
+        "farbe bestimmen",
+        "hex aus bild"
+      ],
+      "howTo": [
+        "Lege ein Bild ab, füge es ein oder wähle es aus.",
+        "Zeige auf einen Pixel und klicke (oder nutze die Pfeiltasten und die Eingabetaste), um die Farbe aufzunehmen.",
+        "Kopiere die Farben oder exportiere die Hauptfarben als CSS-Variablen oder JSON."
+      ],
+      "faq": [
+        {
+          "q": "Wie werden die Hauptfarben bestimmt?",
+          "a": "Das Bild wird auf etwa 160 Pixel Seitenlänge verkleinert, und seine Farben werden mit dem Median-Cut-Verfahren in Gruppen aufgeteilt. Dann wird jeder Pixel mehrmals der nächstliegenden Gruppe zugeordnet. Jedes Farbfeld zeigt die Durchschnittsfarbe einer Gruppe, und die Prozentzahl gibt an, wie viel vom Bild diese Pixel einnehmen. Vollständig transparente Pixel werden übersprungen."
+        },
+        {
+          "q": "Ist der aufgenommene Farbwert genau?",
+          "a": "Ja, bei Bildern bis 4096 Pixel an der längsten Seite: Der Pixel wird direkt aus dem Bild gelesen. Größere Bilder werden vorher verkleinert, dabei können sich benachbarte Pixel leicht vermischen."
+        },
+        "privacy"
+      ]
     }
   }
 }

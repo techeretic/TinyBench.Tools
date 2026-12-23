@@ -1,0 +1,21 @@
+{
+  "drop": "Bild ablegen, einfügen oder <u>auswählen</u>",
+  "dropAnother": "{name}: anderes Bild ablegen, einfügen oder <u>auswählen</u>",
+  "image": "Bild. Bewege den Zeiger oder nutze die Pfeiltasten (mit Umschalt in 10-Pixel-Schritten). Klicke dann oder drücke die Eingabetaste, um die Farbe aufzunehmen.",
+  "at": "bei {x}, {y}",
+  "pick": "Diese Farbe aufnehmen",
+  "copyHex": "HEX kopieren",
+  "scaled": "Dieses Bild ist groß und wurde zum Auslesen der Farben auf {w}×{h} verkleinert.",
+  "picked": "Aufgenommen",
+  "copyAll": "Alle kopieren",
+  "pickedColors": "Aufgenommene Farben",
+  "mainColors": "Hauptfarben",
+  "count": "Anzahl der Farben",
+  "colors": {
+    "one": "{n} Farbe",
+    "other": "{n} Farben"
+  },
+  "add": "{color} zu den aufgenommenen Farben hinzufügen",
+  "cssVariables": "CSS-Variablen",
+  "file": "palette.{ext}"
+}
