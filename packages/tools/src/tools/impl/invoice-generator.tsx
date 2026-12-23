@@ -217,7 +217,7 @@ export default function InvoiceGenerator() {
             <Button onClick={newInvoice}>New invoice</Button>
           </Row>
           {saved && <p className="ok" role="status">{saved}</p>}
-          <Note>Your details, logo and the next invoice number are kept in this browser only. Clear them any time in <a href={toolsConfig().href({ page: 'settings' })}>Settings</a>.</Note>
+          <Note>Your details, logo and the next invoice number are kept in this browser only. So is the invoice you are working on, with your client’s details, until you press New invoice. Clear them any time in <a href={toolsConfig().href({ page: 'settings' })}>Settings</a>.</Note>
         </div>
       </div>
     </div>
