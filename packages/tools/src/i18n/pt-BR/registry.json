@@ -1142,6 +1142,53 @@
           "a": "As fotos são salvas com no máximo cerca de 16 megapixels, o limite do que o navegador de um iPhone consegue desenhar; fotos maiores são reduzidas a esse tamanho, e a ferramenta avisa. A prévia é sempre ao vivo."
         }
       ]
+    },
+    "collage-maker": {
+      "name": "Fazer colagem de fotos",
+      "summary": "Faça uma colagem com 2 a 12 fotos: grades, mosaicos e tiras, com até 4096 px.",
+      "description": "Solte de 2 a 12 fotos e organize-as em uma grade, em um mosaico que mantém a forma de cada foto, em uma tira ou em um dos muitos layouts fixos. Escolha quadrado, 4:5, 9:16 para stories ou 16:9; depois arraste as fotos para enquadrá-las ou trocá-las de célula, ajuste o zoom de cada uma e defina o espaçamento, os cantos arredondados e um fundo colorido ou desfocado. Baixe um PNG ou JPEG com até 4096 pixels no lado maior. Suas fotos nunca saem do seu dispositivo.",
+      "keywords": [
+        "colagem de fotos",
+        "montagem de fotos",
+        "fazer montagem de fotos",
+        "fazer colagem",
+        "colagem online",
+        "montagem de fotos grátis",
+        "colagem sem marca d’água",
+        "juntar fotos",
+        "juntar fotos em uma só",
+        "grade de fotos",
+        "mosaico de fotos",
+        "colagem para stories",
+        "tira de fotos"
+      ],
+      "howTo": [
+        "Solte de 2 a 12 fotos (você pode adicionar mais depois).",
+        "Escolha um layout e um formato. Arraste cada foto para enquadrá-la ou solte-a em outra célula para trocar as duas; ajuste o zoom com o controle, a roda do mouse ou + e −.",
+        "Defina o espaçamento, o raio dos cantos e o fundo, escolha o tamanho e o formato do arquivo, e baixe."
+      ],
+      "faq": [
+        {
+          "q": "Minhas fotos são enviadas?",
+          "a": "Não. A colagem é desenhada no seu navegador e salva direto no seu dispositivo."
+        },
+        {
+          "q": "Posso usar com o teclado?",
+          "a": "Sim. Vá com Tab até uma célula e use as setas para mover a foto dentro dela, + e − para o zoom, e [ e ] para trocá-la com a da célula anterior ou seguinte. Layouts, formatos e configurações são botões e campos comuns."
+        },
+        {
+          "q": "Qual é o tamanho do resultado?",
+          "a": "Você escolhe 1080, 2048 ou 4096 pixels no lado maior; o lado menor depende do formato. 4096 é o maior tamanho que alguns celulares conseguem desenhar."
+        },
+        {
+          "q": "Tem marca d’água?",
+          "a": "Não tem marca d’água e não precisa de cadastro."
+        },
+        {
+          "q": "O que o Mosaico faz?",
+          "a": "Ele organiza as fotos em linhas, com as proporções de cada uma, e escolhe o número de linhas que preenche o quadro cortando o mínimo possível."
+        }
+      ]
     }
   }
 }

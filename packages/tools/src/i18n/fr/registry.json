@@ -1233,6 +1233,53 @@
           "a": "Les photos enregistrées sont limitées à environ 16 mégapixels, le maximum que le navigateur d’un iPhone peut dessiner ; les photos plus grandes sont réduites à cette taille, et l’outil vous le signale. L’aperçu est toujours en direct."
         }
       ]
+    },
+    "collage-maker": {
+      "name": "Créer un collage photo",
+      "summary": "Faites un collage de 2 à 12 photos : grilles, mosaïques et bandes, jusqu’à 4096 px.",
+      "description": "Déposez de 2 à 12 photos et disposez-les en grille, en mosaïque qui respecte la forme de chaque photo, en bande ou selon l’une des nombreuses dispositions prêtes à l’emploi. Choisissez carré, 4:5, 9:16 pour les stories ou 16:9, puis faites glisser les photos pour les cadrer ou les échanger, zoomez sur chacune et réglez l’espacement, les coins arrondis et un arrière-plan uni ou flouté. Téléchargez un PNG ou un JPEG jusqu’à 4096 pixels sur le côté le plus long. Vos photos ne quittent jamais votre appareil.",
+      "keywords": [
+        "collage photo",
+        "créer un collage photo",
+        "faire un collage photo",
+        "collage photo gratuit",
+        "collage photo en ligne",
+        "montage photo",
+        "pêle-mêle photo",
+        "assembler des photos",
+        "grille de photos",
+        "mosaïque de photos",
+        "collage story",
+        "collage sans filigrane",
+        "bande de photos"
+      ],
+      "howTo": [
+        "Déposez de 2 à 12 photos (vous pourrez en ajouter ensuite).",
+        "Choisissez une disposition et un format. Faites glisser chaque photo pour la cadrer, ou déposez-la sur une autre case pour les échanger ; zoomez avec le curseur, la molette de la souris ou + et −.",
+        "Réglez l’espacement, le rayon des coins et l’arrière-plan, choisissez la taille et le format du fichier, puis téléchargez."
+      ],
+      "faq": [
+        {
+          "q": "Mes photos sont-elles envoyées quelque part ?",
+          "a": "Non. Le collage est dessiné dans votre navigateur et enregistré directement sur votre appareil."
+        },
+        {
+          "q": "Puis-je l’utiliser au clavier ?",
+          "a": "Oui. Allez jusqu’à une case avec Tab, puis utilisez les flèches pour déplacer la photo, + et − pour zoomer, et [ et ] pour l’échanger avec la case précédente ou suivante. Les dispositions, les formats et les réglages sont des boutons et des champs ordinaires."
+        },
+        {
+          "q": "Quelle est la taille du résultat ?",
+          "a": "Vous choisissez 1080, 2048 ou 4096 pixels pour le côté le plus long ; le côté court dépend du format choisi. 4096 est la plus grande taille que certains téléphones peuvent dessiner."
+        },
+        {
+          "q": "Y a-t-il un filigrane ?",
+          "a": "Pas de filigrane et pas d’inscription."
+        },
+        {
+          "q": "Que fait la disposition Mosaïque ?",
+          "a": "Elle place les photos en rangées en gardant leurs proportions, et choisit le nombre de rangées qui remplit le cadre en recadrant le moins possible."
+        }
+      ]
     }
   }
 }

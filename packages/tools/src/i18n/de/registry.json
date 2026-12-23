@@ -1186,6 +1186,54 @@
           "a": "Gespeicherte Fotos haben höchstens etwa 16 Megapixel, mehr kann der Browser eines iPhones nicht darstellen. Größere Fotos werden darauf verkleinert, und das Tool sagt es dir. Die Vorschau ist immer live."
         }
       ]
+    },
+    "collage-maker": {
+      "name": "Fotocollage erstellen",
+      "summary": "Erstelle eine Collage aus 2 bis 12 Fotos: Raster, Mosaik oder Fotostreifen, bis 4096 px.",
+      "description": "Lege 2 bis 12 Fotos ab und ordne sie als Raster, als Mosaik, das die Form jedes Fotos beibehält, als Fotostreifen oder in einem der vielen festen Layouts an. Wähle Quadrat, 4:5, 9:16 für Storys oder 16:9. Ziehe die Fotos dann zurecht oder tausche sie, zoome in jedes einzelne und stelle Abstand, runde Ecken und einen farbigen oder unscharfen Hintergrund ein. Lade ein PNG oder JPEG mit bis zu 4096 Pixeln auf der langen Seite herunter. Deine Fotos verlassen nie dein Gerät.",
+      "keywords": [
+        "fotocollage erstellen",
+        "collage erstellen",
+        "fotocollage",
+        "collage maker",
+        "fotocollage kostenlos",
+        "collage online erstellen",
+        "bilder zusammenfügen",
+        "fotos zusammenfügen",
+        "fotoraster",
+        "fotomosaik",
+        "collage für story",
+        "bildercollage",
+        "collage ohne wasserzeichen",
+        "fotostreifen"
+      ],
+      "howTo": [
+        "Lege 2 bis 12 Fotos ab (weitere kannst du später hinzufügen).",
+        "Wähle ein Layout und eine Form. Ziehe jedes Foto zurecht oder lege es auf einem anderen Feld ab, um beide zu tauschen. Zoome mit dem Regler, dem Mausrad oder + und −.",
+        "Stelle Abstand, Eckenradius und Hintergrund ein, wähle Größe und Format und lade die Collage herunter."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Fotos hochgeladen?",
+          "a": "Nein. Die Collage wird in deinem Browser gezeichnet und direkt auf deinem Gerät gespeichert."
+        },
+        {
+          "q": "Kann ich es mit der Tastatur bedienen?",
+          "a": "Ja. Gehe mit Tab zu einem Feld, bewege das Foto darin mit den Pfeiltasten, zoome mit + und − und tausche es mit [ und ] mit dem vorherigen oder nächsten Feld. Layouts, Formen und Einstellungen sind gewöhnliche Schaltflächen und Felder."
+        },
+        {
+          "q": "Wie groß ist das Ergebnis?",
+          "a": "Du wählst 1080, 2048 oder 4096 Pixel für die lange Seite, die kurze richtet sich nach der Form. 4096 ist die größte Fläche, die manche Handys darstellen können."
+        },
+        {
+          "q": "Gibt es ein Wasserzeichen?",
+          "a": "Kein Wasserzeichen und keine Anmeldung."
+        },
+        {
+          "q": "Was macht das Mosaik?",
+          "a": "Es ordnet die Fotos in Zeilen mit ihren eigenen Seitenverhältnissen an und wählt so viele Zeilen, dass der Rahmen mit möglichst wenig Beschnitt gefüllt ist."
+        }
+      ]
     }
   }
 }

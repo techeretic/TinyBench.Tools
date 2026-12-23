@@ -1147,6 +1147,53 @@
           "a": "Las fotos se guardan con unos 16 megapíxeles como máximo, lo más que puede dibujar el navegador de un iPhone; las más grandes se reducen a ese tamaño y la herramienta te avisa. La vista previa siempre es en vivo."
         }
       ]
+    },
+    "collage-maker": {
+      "name": "Crear collage de fotos",
+      "summary": "Haz un collage con 2 a 12 fotos: cuadrículas, mosaicos y tiras, de hasta 4096 px.",
+      "description": "Suelta de 2 a 12 fotos y colócalas en una cuadrícula, en un mosaico que respeta la forma de cada foto, en una tira o en uno de los muchos diseños fijos. Elige cuadrado, 4:5, 9:16 para historias o 16:9; después arrastra las fotos para encuadrarlas o cambiarlas de celda, ajusta el zoom de cada una y define la separación, las esquinas redondeadas y un fondo de color o desenfocado. Descarga un PNG o JPEG de hasta 4096 píxeles en el lado largo. Tus fotos nunca salen de tu dispositivo.",
+      "keywords": [
+        "collage de fotos",
+        "crear collage",
+        "hacer un collage",
+        "collage online",
+        "collage de fotos gratis",
+        "collage sin marca de agua",
+        "juntar fotos",
+        "unir fotos en una",
+        "cuadrícula de fotos",
+        "mosaico de fotos",
+        "collage para historias",
+        "montaje de fotos",
+        "tira de fotos"
+      ],
+      "howTo": [
+        "Suelta de 2 a 12 fotos (puedes añadir más después).",
+        "Elige un diseño y una forma. Arrastra cada foto para encuadrarla, o suéltala en otra celda para intercambiarlas; ajusta el zoom con el control deslizante, la rueda del ratón o + y −.",
+        "Define la separación, el radio de las esquinas y el fondo, elige el tamaño y el formato, y descarga."
+      ],
+      "faq": [
+        {
+          "q": "¿Se suben mis fotos?",
+          "a": "No. El collage se dibuja en tu navegador y se guarda directamente en tu dispositivo."
+        },
+        {
+          "q": "¿Puedo usarlo con el teclado?",
+          "a": "Sí. Ve con Tab hasta una celda y usa las flechas para mover la foto dentro de ella, + y − para el zoom, y [ y ] para intercambiarla con la celda anterior o siguiente. Los diseños, las formas y los ajustes son botones y campos normales."
+        },
+        {
+          "q": "¿Qué tamaño tiene el resultado?",
+          "a": "Eliges 1080, 2048 o 4096 píxeles en el lado largo; el lado corto depende de la forma. 4096 es el lienzo más grande que pueden dibujar algunos teléfonos."
+        },
+        {
+          "q": "¿Lleva marca de agua?",
+          "a": "No lleva marca de agua y no hace falta registrarse."
+        },
+        {
+          "q": "¿Qué hace Mosaico?",
+          "a": "Coloca las fotos en filas con sus propias proporciones y elige el número de filas que llena el marco recortando lo menos posible."
+        }
+      ]
     }
   }
 }
