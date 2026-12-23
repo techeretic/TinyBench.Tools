@@ -2026,6 +2026,29 @@
           "a": "Pour un SVG, un URI de données sans Base64, où seuls les caractères nécessaires sont échappés, est généralement plus court qu’en Base64. Les deux fonctionnent en CSS et dans les balises img."
         }
       ]
+    },
+    "gradient-generator": {
+      "name": "Générateur de dégradés",
+      "summary": "Créez des dégradés CSS linéaires, radiaux et coniques.",
+      "description": "Composez des dégradés CSS avec les points de couleur, les angles et les formes de votre choix, avec un aperçu en direct et le CSS prêt à copier.",
+      "keywords": [
+        "générateur de dégradé",
+        "dégradé css",
+        "css gradient",
+        "linear-gradient",
+        "radial-gradient",
+        "conic-gradient",
+        "fond dégradé",
+        "dégradé de couleurs"
+      ],
+      "howTo": [
+        "Choisissez un type et un angle.",
+        "Ajoutez des points de couleur, déplacez-les et changez leurs couleurs.",
+        "Copiez le CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

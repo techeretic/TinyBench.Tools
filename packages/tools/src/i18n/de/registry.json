@@ -1980,6 +1980,30 @@
           "a": "Bei SVG ist eine Data-URI ohne Base64, in der nur die nötigen Zeichen maskiert sind, meist kürzer als eine mit Base64. Beide funktionieren in CSS und in img-Tags."
         }
       ]
+    },
+    "gradient-generator": {
+      "name": "Farbverlauf-Generator",
+      "summary": "Erstelle lineare, radiale und konische CSS-Verläufe.",
+      "description": "Gestalte CSS-Verläufe mit Farbstopps, Winkeln und Formen deiner Wahl, mit Live-Vorschau und fertigem CSS zum Kopieren.",
+      "keywords": [
+        "farbverlauf generator",
+        "css verlauf",
+        "css farbverlauf",
+        "css gradient",
+        "gradient generator",
+        "linear-gradient",
+        "radial-gradient",
+        "conic-gradient",
+        "hintergrund verlauf"
+      ],
+      "howTo": [
+        "Wähle Art und Winkel aus.",
+        "Füge Farbstopps hinzu, verschiebe sie und ändere ihre Farben.",
+        "Kopiere das CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

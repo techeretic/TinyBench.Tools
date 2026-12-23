@@ -380,6 +380,21 @@
     "failed": "checked:07d3916a",
     "file": "checked:e3033c29"
   },
+  "gradient-generator": {
+    "preview": "draft:d3593d4d",
+    "stopAt": "draft:6968b32e",
+    "linear": "draft:d442a8d2",
+    "radial": "draft:dc73db10",
+    "conic": "draft:2f3786a0",
+    "angle": "draft:c69865ec",
+    "circle": "draft:207a787b",
+    "ellipse": "draft:1d2855a9",
+    "stopColor": "draft:785a3504",
+    "position": "draft:9da0cbfa",
+    "add": "draft:499ef94a",
+    "remove": "draft:3f6e25cb",
+    "reverse": "draft:8fbfbc4c"
+  },
   "heic-raw-converter": {
     "drop": "checked:70e8cd2f",
     "dropMore": "checked:40a2bd08",
@@ -1610,7 +1625,13 @@
     "tools.svg-optimizer.description": "draft:90b86e36",
     "tools.svg-optimizer.keywords": "draft:2d0ed65e",
     "tools.svg-optimizer.howTo": "draft:f8a1ca21",
-    "tools.svg-optimizer.faq": "draft:6222b454"
+    "tools.svg-optimizer.faq": "draft:6222b454",
+    "tools.gradient-generator.name": "draft:e7b0ccf0",
+    "tools.gradient-generator.summary": "draft:506eb2af",
+    "tools.gradient-generator.description": "draft:667252db",
+    "tools.gradient-generator.keywords": "draft:2b690c04",
+    "tools.gradient-generator.howTo": "draft:e80b6e3c",
+    "tools.gradient-generator.faq": "draft:c44380db"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

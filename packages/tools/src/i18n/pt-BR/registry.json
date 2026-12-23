@@ -1928,6 +1928,30 @@
           "a": "Para SVG, um URI de dados sem Base64, em que só os caracteres necessários são escapados, costuma ser menor do que em Base64. Os dois funcionam em CSS e em tags img."
         }
       ]
+    },
+    "gradient-generator": {
+      "name": "Gerador de gradientes",
+      "summary": "Crie gradientes CSS lineares, radiais e cônicos.",
+      "description": "Crie gradientes CSS com pontos de cor, ângulos e formas à sua escolha, com prévia ao vivo e o CSS pronto para copiar.",
+      "keywords": [
+        "gerador de gradiente",
+        "gradiente css",
+        "degradê css",
+        "linear-gradient",
+        "radial-gradient",
+        "conic-gradient",
+        "fundo degradê",
+        "fundo gradiente",
+        "degradê de cores"
+      ],
+      "howTo": [
+        "Escolha o tipo e o ângulo.",
+        "Adicione pontos de cor, mova-os e mude as cores.",
+        "Copie o CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
