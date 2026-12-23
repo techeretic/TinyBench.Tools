@@ -1819,6 +1819,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "slug-generator": {
+      "name": "Generador de slugs",
+      "summary": "Convierte títulos en slugs limpios para URL.",
+      "description": "Convierte títulos en slugs aptos para URL: en minúsculas, sin acentos y con las palabras unidas por guiones o guiones bajos. Uno por línea, varios a la vez.",
+      "keywords": [
+        "slug",
+        "generador de slug",
+        "slug url",
+        "url amigable",
+        "crear slug",
+        "título a url",
+        "enlace permanente",
+        "seo",
+        "kebab"
+      ],
+      "howTo": [
+        "Pega uno o más títulos, uno por línea.",
+        "Elige el separador y las opciones.",
+        "Copia los slugs."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

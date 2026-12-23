@@ -1866,6 +1866,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "slug-generator": {
+      "name": "Slug-Generator",
+      "summary": "Mach aus Titeln saubere URL-Slugs.",
+      "description": "Wandle Titel in URL-taugliche Slugs um: kleingeschrieben, ohne Akzente, Wörter mit Bindestrichen oder Unterstrichen verbunden. Einer pro Zeile, viele auf einmal.",
+      "keywords": [
+        "slug",
+        "slug generator",
+        "url slug",
+        "slug erstellen",
+        "sprechende url",
+        "titel in url",
+        "permalink",
+        "seo",
+        "kebab"
+      ],
+      "howTo": [
+        "Füge einen oder mehrere Titel ein, einen pro Zeile.",
+        "Wähle Trennzeichen und Optionen.",
+        "Kopiere die Slugs."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

@@ -1,0 +1,16 @@
+{
+  "sample": "10 conseils pour mieux présenter la carte de votre café — édition 2026 !\nQuoi de neuf dans Astro & React ?\nPDF ultrarapides : fusionner, diviser + compresser",
+  "lowercase": "Minuscules",
+  "dropSmall": "Retirer les petits mots (le, la, de…)",
+  "smallWords": "à au aux avec ce ces cet cette comment dans de des du en est et la le les mais ou où par pour pourquoi quand que qui quoi sont sur un une vos votre",
+  "and": "et",
+  "at": "à",
+  "percent": "pour cent",
+  "plus": "plus",
+  "maxLength": "Longueur max.",
+  "maxLengthLabel": "Longueur maximale, 0 pour ne pas limiter",
+  "copyAll": "Tout copier",
+  "input": "Titres, un par ligne",
+  "output": "Slugs",
+  "note": "Les accents sont retirés (café → cafe), & devient « et », et les lettres des autres alphabets sont conservées."
+}

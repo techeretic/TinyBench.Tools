@@ -1,0 +1,16 @@
+{
+  "sample": "10 dicas para melhorar o cardápio do seu café: edição 2026!\nO que há de novo no Astro & React?\nPDFs ultrarrápidos: juntar, dividir + comprimir",
+  "lowercase": "Minúsculas",
+  "dropSmall": "Tirar palavras curtas (o, a, de…)",
+  "smallWords": "a à ao aos as às com como da das de do dos e é em esta este isto mas na nas no nos o os onde ou para pela pelo por porque qual quando que quem são seu seus sua suas um uma",
+  "and": "e",
+  "at": "em",
+  "percent": "por cento",
+  "plus": "mais",
+  "maxLength": "Tamanho máximo",
+  "maxLengthLabel": "Tamanho máximo, 0 para não limitar",
+  "copyAll": "Copiar tudo",
+  "input": "Títulos, um por linha",
+  "output": "Slugs",
+  "note": "Os acentos são removidos (café → cafe), & vira “e” e as letras de outros alfabetos são mantidas."
+}

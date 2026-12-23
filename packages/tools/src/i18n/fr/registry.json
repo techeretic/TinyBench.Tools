@@ -1911,6 +1911,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "slug-generator": {
+      "name": "Générateur de slugs",
+      "summary": "Transformez des titres en slugs propres pour vos URL.",
+      "description": "Convertissez des titres en slugs adaptés aux URL : en minuscules, sans accents, avec des mots reliés par des tirets ou des tirets bas. Un par ligne, plusieurs à la fois.",
+      "keywords": [
+        "slug",
+        "générateur de slug",
+        "slug url",
+        "url propre",
+        "créer un slug",
+        "titre en url",
+        "permalien",
+        "réécriture url",
+        "seo",
+        "kebab"
+      ],
+      "howTo": [
+        "Collez un ou plusieurs titres, un par ligne.",
+        "Choisissez le séparateur et les options.",
+        "Copiez les slugs."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
