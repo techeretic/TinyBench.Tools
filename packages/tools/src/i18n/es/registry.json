@@ -1870,6 +1870,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "contrast-checker": {
+      "name": "Comprobador de contraste",
+      "summary": "Comprueba el contraste de color del texto según las WCAG.",
+      "description": "Comprueba la relación de contraste de las WCAG 2 entre el color del texto y el del fondo, con los resultados para AA y AAA.",
+      "keywords": [
+        "comprobador de contraste",
+        "contraste de colores",
+        "verificar contraste",
+        "relación de contraste",
+        "ratio de contraste",
+        "wcag",
+        "accesibilidad web",
+        "aa",
+        "aaa",
+        "a11y"
+      ],
+      "howTo": [
+        "Elige los colores del texto y del fondo.",
+        "Mira la relación de contraste y qué requisitos cumple o no."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

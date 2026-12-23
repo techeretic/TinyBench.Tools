@@ -252,6 +252,24 @@
     "alreadyLossless": "checked:f65a4ea1",
     "alreadySmall": "checked:da45cfd1"
   },
+  "contrast-checker": {
+    "textColor": "draft:6cd3c310",
+    "backgroundColor": "draft:b97fc997",
+    "pick": "draft:6b264681",
+    "swap": "draft:b8243c04",
+    "large": "draft:d5a66f73",
+    "body": "draft:6c8912e7",
+    "invalid": "draft:fad5d6bd",
+    "ratio": "draft:9d6c71e2",
+    "pass": "draft:282ef0a4",
+    "fail": "draft:21795faf",
+    "aaNormal": "draft:edfb3c80",
+    "aaLarge": "draft:f748a73c",
+    "aaaNormal": "draft:2fe58628",
+    "aaaLarge": "draft:541b999f",
+    "ui": "draft:6d0c3a98",
+    "note": "draft:f49bb36e"
+  },
   "crop": {
     "ratio": "checked:d248034f",
     "free": "checked:2b23d9ec",
@@ -1580,7 +1598,13 @@
     "tools.color-converter.description": "draft:be7ecfce",
     "tools.color-converter.keywords": "draft:b2984eab",
     "tools.color-converter.howTo": "draft:11494878",
-    "tools.color-converter.faq": "draft:c44380db"
+    "tools.color-converter.faq": "draft:c44380db",
+    "tools.contrast-checker.name": "draft:b5c9ba22",
+    "tools.contrast-checker.summary": "draft:4491fa49",
+    "tools.contrast-checker.description": "draft:da2983a2",
+    "tools.contrast-checker.keywords": "draft:be5fcf96",
+    "tools.contrast-checker.howTo": "draft:2424feac",
+    "tools.contrast-checker.faq": "draft:c44380db"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

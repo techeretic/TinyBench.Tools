@@ -1,0 +1,18 @@
+{
+  "textColor": "Cor do texto",
+  "backgroundColor": "Cor de fundo",
+  "pick": "{label}: escolha uma cor",
+  "swap": "Trocar",
+  "large": "Texto grande de título",
+  "body": "O texto normal fica assim. Um pequeno jabuti xereta viu dez cegonhas felizes.",
+  "invalid": "Digite duas cores válidas.",
+  "ratio": "Relação de contraste",
+  "pass": "Aprovado",
+  "fail": "Reprovado",
+  "aaNormal": "AA · texto normal ({ratio})",
+  "aaLarge": "AA · texto grande ({ratio})",
+  "aaaNormal": "AAA · texto normal ({ratio})",
+  "aaaLarge": "AAA · texto grande ({ratio})",
+  "ui": "Componentes da interface ({ratio})",
+  "note": "Texto grande significa pelo menos {regular} px em fonte normal ou {bold} px em negrito. A transparência é ignorada."
+}

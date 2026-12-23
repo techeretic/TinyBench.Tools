@@ -1918,6 +1918,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "contrast-checker": {
+      "name": "Kontrastprüfer",
+      "summary": "Prüfe den Farbkontrast von Text nach WCAG.",
+      "description": "Prüfe das Kontrastverhältnis nach WCAG 2 zwischen Text- und Hintergrundfarbe, mit Ergebnissen für AA und AAA.",
+      "keywords": [
+        "kontrastprüfer",
+        "kontrast checker",
+        "farbkontrast prüfen",
+        "kontrastverhältnis",
+        "kontrastrechner",
+        "wcag",
+        "barrierefreiheit",
+        "barrierefreie farben",
+        "aa",
+        "aaa",
+        "a11y"
+      ],
+      "howTo": [
+        "Wähle Text- und Hintergrundfarbe aus.",
+        "Sieh dir das Kontrastverhältnis und die Ergebnisse an: erfüllt oder nicht erfüllt."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

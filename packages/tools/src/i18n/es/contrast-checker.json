@@ -1,0 +1,18 @@
+{
+  "textColor": "Color del texto",
+  "backgroundColor": "Color de fondo",
+  "pick": "{label}: elige un color",
+  "swap": "Intercambiar",
+  "large": "Texto grande de título",
+  "body": "Así se ve el texto normal. El veloz murciélago hindú comía feliz cardillo y kiwi.",
+  "invalid": "Escribe dos colores válidos.",
+  "ratio": "Relación de contraste",
+  "pass": "Cumple",
+  "fail": "No cumple",
+  "aaNormal": "AA · texto normal ({ratio})",
+  "aaLarge": "AA · texto grande ({ratio})",
+  "aaaNormal": "AAA · texto normal ({ratio})",
+  "aaaLarge": "AAA · texto grande ({ratio})",
+  "ui": "Componentes de la interfaz ({ratio})",
+  "note": "Texto grande significa al menos {regular} px en letra normal o {bold} px en negrita. La transparencia no se tiene en cuenta."
+}
