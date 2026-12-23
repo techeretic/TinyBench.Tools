@@ -1629,6 +1629,45 @@
           "a": "Les photos enregistrées sont de nouveaux fichiers image sans métadonnées : la position GPS, l’appareil photo, la date et les autres données EXIF n’y figurent pas."
         }
       ]
+    },
+    "image-to-text": {
+      "name": "Convertir une image en texte (OCR)",
+      "summary": "Copiez le texte de captures d’écran, de photos et de scans, sur votre appareil. Garde les lignes et les tableaux simples.",
+      "description": "Lisez le texte d’une capture d’écran, d’une photo de page ou d’une image scannée grâce à l’OCR (reconnaissance optique de caractères), qui fonctionne dans votre navigateur : l’image n’est jamais envoyée. Les sauts de ligne et les paragraphes sont conservés, et les tableaux simples peuvent être copiés en CSV. Copiez le texte ou enregistrez-le en .txt ou en Markdown. Fonctionne en français, en anglais et dans des dizaines d’autres langues, chacune téléchargée une seule fois, quand vous la choisissez pour la première fois.",
+      "keywords": [
+        "image en texte",
+        "convertir image en texte",
+        "extraire texte d’une image",
+        "ocr",
+        "ocr français",
+        "copier le texte d’une image",
+        "capture d’écran en texte",
+        "photo en texte",
+        "reconnaissance de texte",
+        "scan en texte",
+        "ocr hors connexion",
+        "extraire un tableau d’une image"
+      ],
+      "howTo": [
+        "Choisissez la langue du texte et téléchargez une seule fois ses données de reconnaissance (environ 4 Mo pour l’anglais).",
+        "Déposez, collez ou choisissez une ou plusieurs images, puis cliquez sur « Lire le texte ».",
+        "Copiez le texte, ou enregistrez-le en .txt, en .md ou, pour les tableaux, en .csv."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "Est-ce précis ?",
+          "a": "Très bon sur les captures d’écran et les scans propres, bon sur les photos nettes de pages imprimées, et faible sur l’écriture manuscrite, les pages courbées et les textes minuscules ou flous. Pour une photo, remplissez le cadre avec la page, bien droite et bien éclairée. La confiance affichée sous le résultat est une estimation du moteur de reconnaissance lui-même."
+        },
+        {
+          "q": "Peut-il lire des tableaux ?",
+          "a": "Les tableaux simples, oui : quand plusieurs lignes se divisent en un même nombre de colonnes, « Copier comme tableau » vous donne du CSV pour un tableur, et le fichier Markdown le présente sous forme de tableau. Les tableaux avec des cellules fusionnées ou du texte sur plusieurs lignes peuvent demander quelques corrections."
+        },
+        {
+          "q": "Quelles langues sont reconnues ?",
+          "a": "L’anglais et plus de trente autres, dont le français, l’espagnol, l’allemand, le portugais, l’italien, le néerlandais, le polonais, le russe, l’ukrainien, l’arabe, l’hébreu, le hindi, le chinois, le japonais, le coréen, le thaï et le vietnamien. Choisissez la langue avant la lecture ; chacune est un petit téléchargement (1 à 4 Mo) enregistré dans ce navigateur."
+        }
+      ]
     }
   }
 }

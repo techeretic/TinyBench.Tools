@@ -1540,6 +1540,45 @@
           "a": "As fotos são salvas como arquivos de imagem novos, sem metadados: a localização por GPS, a câmera, a data e outros dados EXIF ficam de fora."
         }
       ]
+    },
+    "image-to-text": {
+      "name": "Extrair texto de imagem (OCR)",
+      "summary": "Copie o texto de capturas de tela, fotos e digitalizações, no seu dispositivo. Mantém as linhas e tabelas simples.",
+      "description": "Leia o texto de uma captura de tela, da foto de uma página ou de uma imagem digitalizada com OCR (reconhecimento óptico de caracteres) que roda no seu navegador, então a imagem nunca é enviada. As quebras de linha e os parágrafos são mantidos, e tabelas simples podem ser copiadas como CSV. Copie o texto ou salve em .txt ou Markdown. Funciona em português, inglês e dezenas de outros idiomas, cada um baixado uma única vez, quando você o escolhe pela primeira vez.",
+      "keywords": [
+        "extrair texto de imagem",
+        "imagem para texto",
+        "copiar texto de imagem",
+        "ocr",
+        "ocr em português",
+        "converter imagem em texto",
+        "print para texto",
+        "foto para texto",
+        "tirar texto de foto",
+        "reconhecimento de texto",
+        "ocr sem conexão",
+        "tabela de imagem"
+      ],
+      "howTo": [
+        "Escolha o idioma do texto e baixe uma única vez os dados de reconhecimento dele (os do inglês têm cerca de 4 MB).",
+        "Solte, cole ou escolha uma ou mais imagens e clique em “Ler texto”.",
+        "Copie o texto ou salve em .txt, .md ou, no caso de tabelas, .csv."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "Qual é a precisão?",
+          "a": "Muito boa em capturas de tela e digitalizações limpas, boa em fotos nítidas de páginas impressas e fraca em escrita à mão, páginas curvas e textos minúsculos ou desfocados. Nas fotos, preencha o quadro com a página e a mantenha reta e bem iluminada. A confiança mostrada abaixo do resultado é uma estimativa do próprio mecanismo de reconhecimento."
+        },
+        {
+          "q": "Ele lê tabelas?",
+          "a": "As simples, sim: quando várias linhas se dividem no mesmo número de colunas, “Copiar como tabela” gera um CSV para uma planilha, e o arquivo Markdown traz o conteúdo como tabela. Tabelas com células mescladas ou texto em várias linhas podem precisar de ajustes."
+        },
+        {
+          "q": "Quais idiomas ele lê?",
+          "a": "Inglês e mais de trinta outros, incluindo português, espanhol, francês, alemão, italiano, holandês, polonês, russo, ucraniano, árabe, hebraico, hindi, chinês, japonês, coreano, tailandês e vietnamita. Escolha o idioma antes da leitura; cada um é um download pequeno (1–4 MB) salvo neste navegador."
+        }
+      ]
     }
   }
 }

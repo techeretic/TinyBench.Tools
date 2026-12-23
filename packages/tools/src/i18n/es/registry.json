@@ -1544,6 +1544,45 @@
           "a": "Las fotos se guardan como archivos de imagen nuevos, sin metadatos: no se incluyen la ubicación GPS, la cámara, la fecha ni otros datos EXIF."
         }
       ]
+    },
+    "image-to-text": {
+      "name": "Extraer texto de imágenes (OCR)",
+      "summary": "Copia el texto de capturas de pantalla, fotos y escaneos, en tu dispositivo. Conserva las líneas y las tablas sencillas.",
+      "description": "Lee el texto de una captura de pantalla, la foto de una página o una imagen escaneada con OCR (reconocimiento óptico de caracteres) que funciona en tu navegador, así que la imagen nunca se sube. Se conservan los saltos de línea y los párrafos, y las tablas sencillas se pueden copiar como CSV. Copia el texto o guárdalo como .txt o Markdown. Funciona en español, inglés y decenas de idiomas más; cada uno se descarga una sola vez, cuando lo eliges por primera vez.",
+      "keywords": [
+        "extraer texto de imagen",
+        "imagen a texto",
+        "pasar imagen a texto",
+        "ocr",
+        "copiar texto de una imagen",
+        "convertir foto a texto",
+        "captura de pantalla a texto",
+        "sacar texto de una foto",
+        "escanear texto",
+        "convertir imagen en texto",
+        "ocr sin conexión",
+        "extraer tabla de una imagen"
+      ],
+      "howTo": [
+        "Elige el idioma del texto y descarga una sola vez sus datos de reconocimiento (los del inglés ocupan unos 4 MB).",
+        "Suelta, pega o elige una o varias imágenes y pulsa «Leer texto».",
+        "Copia el texto o guárdalo como .txt, .md o, si hay tablas, .csv."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "¿Qué tan preciso es?",
+          "a": "Muy bueno con capturas de pantalla y escaneos limpios, bueno con fotos claras de páginas impresas, y flojo con la escritura a mano, las páginas curvadas y el texto diminuto o borroso. En las fotos, llena el encuadre con la página y mantenla recta y bien iluminada. La confianza que aparece debajo del resultado es una estimación del propio motor de reconocimiento."
+        },
+        {
+          "q": "¿Puede leer tablas?",
+          "a": "Las sencillas, sí: cuando varias líneas se dividen en el mismo número de columnas, «Copiar como tabla» te da CSV para una hoja de cálculo, y la descarga en Markdown lo escribe como tabla. Las tablas con celdas combinadas o texto en varias líneas pueden necesitar retoques."
+        },
+        {
+          "q": "¿Qué idiomas lee?",
+          "a": "Inglés y más de treinta idiomas más, entre ellos español, francés, alemán, portugués, italiano, neerlandés, polaco, ruso, ucraniano, árabe, hebreo, hindi, chino, japonés, coreano, tailandés y vietnamita. Elige el idioma antes de leer; cada uno es una descarga pequeña (1–4 MB) que se guarda en este navegador."
+        }
+      ]
     }
   }
 }

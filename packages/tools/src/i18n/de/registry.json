@@ -1583,6 +1583,45 @@
           "a": "Gespeicherte Fotos sind neue Bilddateien ohne Metadaten: GPS-Standort, Kamera, Datum und andere EXIF-Angaben sind alle weggelassen."
         }
       ]
+    },
+    "image-to-text": {
+      "name": "Bild in Text umwandeln (OCR)",
+      "summary": "Kopiere den Text aus Screenshots, Fotos und Scans, auf deinem Gerät. Zeilen und einfache Tabellen bleiben erhalten.",
+      "description": "Lies den Text in einem Screenshot, einem Foto einer Seite oder einem gescannten Bild aus, mit OCR (optischer Zeichenerkennung), die in deinem Browser läuft. Deshalb wird das Bild nie hochgeladen. Zeilenumbrüche und Absätze bleiben erhalten, und einfache Tabellen kannst du als CSV kopieren. Kopiere den Text oder speichere ihn als .txt oder Markdown. Funktioniert mit Deutsch, Englisch und Dutzenden weiteren Sprachen, die jeweils einmalig heruntergeladen werden, wenn du sie zum ersten Mal auswählst.",
+      "keywords": [
+        "bild in text umwandeln",
+        "text aus bild kopieren",
+        "text aus bild auslesen",
+        "ocr",
+        "texterkennung",
+        "screenshot in text",
+        "foto in text umwandeln",
+        "bild zu text",
+        "scan in text umwandeln",
+        "schrift aus bild kopieren",
+        "ocr offline",
+        "tabelle aus bild"
+      ],
+      "howTo": [
+        "Wähle die Sprache des Textes und lade einmalig ihre Erkennungsdaten herunter (Englisch hat etwa 4 MB).",
+        "Lege ein oder mehrere Bilder ab, füge sie ein oder wähle sie aus und klicke dann auf „Text auslesen“.",
+        "Kopiere den Text oder speichere ihn als .txt, .md oder (bei Tabellen) als .csv."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "Wie genau ist die Erkennung?",
+          "a": "Sehr gut bei sauberen Screenshots und Scans, gut bei klaren Fotos gedruckter Seiten und schwach bei Handschrift, gewölbten Seiten und winzigem oder unscharfem Text. Bei Fotos sollte die Seite das Bild ausfüllen, gerade liegen und gut beleuchtet sein. Die Sicherheit, die unter dem Ergebnis steht, ist eine Schätzung der Texterkennung selbst."
+        },
+        {
+          "q": "Kann das Tool Tabellen lesen?",
+          "a": "Einfache schon: Wenn sich mehrere Zeilen in gleich viele Spalten teilen, liefert „Als Tabelle kopieren“ CSV für eine Tabellenkalkulation, und die Markdown-Datei enthält sie als Tabelle. Tabellen mit verbundenen Zellen oder umbrochenem Text musst du eventuell nachbearbeiten."
+        },
+        {
+          "q": "Welche Sprachen werden gelesen?",
+          "a": "Englisch und mehr als dreißig weitere, darunter Deutsch, Spanisch, Französisch, Portugiesisch, Italienisch, Niederländisch, Polnisch, Russisch, Ukrainisch, Arabisch, Hebräisch, Hindi, Chinesisch, Japanisch, Koreanisch, Thai und Vietnamesisch. Wähle die Sprache vor dem Auslesen. Jede ist ein kleiner Download (1–4 MB), der in diesem Browser gespeichert wird."
+        }
+      ]
     }
   }
 }

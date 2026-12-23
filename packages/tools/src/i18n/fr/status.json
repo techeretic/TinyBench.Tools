@@ -597,6 +597,28 @@
     "verticalFile": "checked:5b519b1b",
     "horizontalFile": "checked:63c9c881"
   },
+  "image-to-text": {
+    "language": "draft:d188b0c0",
+    "drop": "draft:f9cbffce",
+    "dropMore": "draft:4dcc7c1f",
+    "notAnImage": "draft:983287e4",
+    "pastedFile": "draft:3cdbbf0a",
+    "images": "draft:941b085d",
+    "run": "draft:58023c97",
+    "runMany": "draft:dbe8bb5f",
+    "needsData": "draft:a415b347",
+    "progress": "draft:3a2a6c5b",
+    "reading": "draft:85197f7d",
+    "readingMany": "draft:a4d8c3b1",
+    "textFrom": "draft:43fb3148",
+    "noText": "draft:4a6a256a",
+    "lines": "draft:49639856",
+    "confidence": "draft:2a26e3ac",
+    "copyText": "draft:b75c7a81",
+    "copyTable": "draft:45a3224f",
+    "allImages": "draft:1a55618a",
+    "allFile": "draft:37e580e8"
+  },
   "image": {
     "cannotEncode": "checked:92a0ad9b",
     "drop": "checked:71157d94",
@@ -1329,7 +1351,13 @@
     "tools.blur-faces.description": "draft:75a92edd",
     "tools.blur-faces.keywords": "draft:2066b1a4",
     "tools.blur-faces.howTo": "draft:6d83520a",
-    "tools.blur-faces.faq": "draft:b703d87c"
+    "tools.blur-faces.faq": "draft:b703d87c",
+    "tools.image-to-text.name": "draft:e9008ed2",
+    "tools.image-to-text.summary": "draft:b71fe258",
+    "tools.image-to-text.description": "draft:a28148c7",
+    "tools.image-to-text.keywords": "draft:1149caf6",
+    "tools.image-to-text.howTo": "draft:64bbff07",
+    "tools.image-to-text.faq": "draft:8b28c210"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

@@ -1,0 +1,32 @@
+{
+  "language": "Sprache des Textes",
+  "drop": "Screenshot, Foto oder Scan ablegen, einfügen (Strg+V) oder <u>auswählen</u>",
+  "dropMore": {
+    "one": "{n} Bild hinzugefügt: weitere ablegen, einfügen oder <u>auswählen</u>",
+    "other": "{n} Bilder hinzugefügt: weitere ablegen, einfügen oder <u>auswählen</u>"
+  },
+  "notAnImage": "Wähle ein Bild aus: einen Screenshot, ein Foto oder einen Scan.",
+  "pastedFile": "eingefuegt-{number}.png",
+  "images": "Bilder",
+  "run": "Text auslesen",
+  "runMany": {
+    "other": "Text auslesen ({n} Bilder)"
+  },
+  "needsData": "Lade zuerst oben die Erkennungsdaten herunter.",
+  "progress": "Fortschritt beim Lesen",
+  "reading": "Das Bild wird gelesen …",
+  "readingMany": "Bild {image} von {total} wird gelesen …",
+  "textFrom": "Text aus {name}",
+  "noText": "In diesem Bild wurde kein Text gefunden.",
+  "lines": {
+    "one": "{n} Zeile",
+    "other": "{n} Zeilen"
+  },
+  "confidence": "durchschnittliche Sicherheit {percent} %",
+  "copyText": "Text kopieren",
+  "copyTable": {
+    "other": "Als Tabelle kopieren (CSV, {n} Zeilen)"
+  },
+  "allImages": "Alle Bilder (.txt)",
+  "allFile": "text-aus-bildern.txt"
+}
