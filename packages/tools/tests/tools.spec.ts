@@ -315,6 +315,17 @@ test('barcode generator: EAN-13 check digit, PNG', async ({ page }) => {
   expect(imageSize(readFileSync(path)).w).toBeGreaterThan(100);
 });
 
+test('barcode generator: Code 128 refuses letters it would encode as something else', async ({ page }) => {
+  await openTool(page, 'barcode-generator');
+  for (const value of ['CAFÉ', 'NIÑO', 'Müller', '日本']) {
+    await page.locator('#bc-v').fill(value);
+    await expect(page.locator('.error')).toContainText('accented letters');
+    await expect(page.getByRole('button', { name: 'PNG' })).toBeDisabled();
+  }
+  await page.locator('#bc-v').fill('CAFE');
+  await expect(page.locator('.error')).toHaveCount(0);
+});
+
 test('TOTP matches an RFC 6238 reference', async ({ page }) => {
   await openTool(page, 'totp-generator');
   await page.locator('#tp-s').fill('JBSWY3DPEHPK3PXP');
