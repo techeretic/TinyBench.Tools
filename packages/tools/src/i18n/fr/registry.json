@@ -1457,7 +1457,7 @@
         },
         {
           "q": "Un texte flouté est-il sûr ?",
-          "a": "Flouter et pixeliser modifient les pixels de l’image enregistrée, et les pixels d’origine n’y sont pas conservés. Pour quelque chose de très sensible, utilisez « Pixeliser » sur une zone large, ou un cadre plein."
+          "a": "Flouter et pixeliser modifient les pixels de l’image enregistrée, et les pixels d’origine n’y sont pas conservés. Pour quelque chose de très sensible, utilisez « Pixeliser » sur une zone large."
         },
         {
           "q": "Quelles tailles puis-je obtenir ?",

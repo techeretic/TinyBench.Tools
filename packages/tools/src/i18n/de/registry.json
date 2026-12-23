@@ -1379,7 +1379,7 @@
     },
     "screenshot-beautifier": {
       "name": "Screenshots verschönern",
-      "summary": "Füge einen Screenshot ein, gib ihm Hintergrund, Abstand, Schatten und Fensterrahmen und kopiere ihn oder lade ihn herunter.",
+      "summary": "Füge einen Screenshot ein, gib ihm Hintergrund, Innenabstand, Schatten und Fensterrahmen und kopiere ihn oder lade ihn herunter.",
       "description": "Mach deine Screenshots bereit zum Teilen. Füge einen mit ⌘V oder Strg+V ein, und er steht auf einem Verlauf, mit Innenabstand, runden Ecken und weichem Schatten. Kopiere das Ergebnis direkt zurück in die Zwischenablage. Ändere den Hintergrund in eine Farbe oder dein eigenes Bild, füge einen hellen oder dunklen Fensterrahmen hinzu, wähle eine Größe für soziale Netzwerke oder Folien, zeichne Privates weich oder verpixle es, zeichne Pfeile, Rahmen und Text ein und setze ein Wasserzeichen. Gespeichert wird ein scharfes PNG in 1×, 2× oder 3×. Alles passiert in deinem Browser.",
       "keywords": [
         "screenshots verschönern",
@@ -1411,7 +1411,7 @@
         },
         {
           "q": "Ist weichgezeichneter Text sicher?",
-          "a": "Weichzeichnen und Verpixeln verändern die Pixel des gespeicherten Bildes, und die ursprünglichen Pixel bleiben darin nicht erhalten. Bei sehr heiklen Inhalten nimm „Verpixeln“ über einen großzügigen Bereich oder einen ausgefüllten Kasten."
+          "a": "Weichzeichnen und Verpixeln verändern die Pixel des gespeicherten Bildes, und die ursprünglichen Pixel bleiben darin nicht erhalten. Bei sehr heiklen Inhalten nimm „Verpixeln“ über einen großzügigen Bereich."
         },
         {
           "q": "Welche Größen kann ich machen?",

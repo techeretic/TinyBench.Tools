@@ -1140,7 +1140,7 @@
         },
         {
           "q": "¿Qué es una LUT .cube?",
-          "a": "Una tabla de consulta de colores: un archivo que convierte cada color en otro y que se usa para la gradación de color en programas de vídeo y foto. Muchos estilos gratuitos y de pago se distribuyen como archivos .cube. Añade uno y ajusta su intensidad."
+          "a": "Una tabla de consulta de colores: un archivo que convierte cada color en otro y que se usa para la gradación de color en programas de video y foto. Muchos estilos gratuitos y de pago se distribuyen como archivos .cube. Añade uno y ajusta su intensidad."
         },
         {
           "q": "¿Hay un límite de tamaño?",
@@ -1371,11 +1371,11 @@
         },
         {
           "q": "¿Es seguro el texto desenfocado?",
-          "a": "Desenfocar y pixelar cambian los píxeles de la imagen guardada, y los píxeles originales no se conservan en ella. Para algo muy delicado, usa «Pixelar» sobre una zona amplia o un recuadro sólido."
+          "a": "Desenfocar y pixelar cambian los píxeles de la imagen guardada, y los píxeles originales no se conservan en ella. Para algo muy delicado, usa «Pixelar» sobre una zona amplia."
         },
         {
           "q": "¿Qué tamaños puedo hacer?",
-          "a": "Ajustado (solo el margen que elijas), cuadrado, vertical 4:5, 16:9 para diapositivas y vídeo, 9:16 para historias, 4:3 y una forma ancha de tarjeta de enlace. La captura queda centrada y el fondo llena el resto."
+          "a": "Ajustada (solo el margen que elijas), cuadrado, vertical 4:5, 16:9 para diapositivas y video, 9:16 para historias, 4:3 y una forma ancha de tarjeta de enlace. La captura queda centrada y el fondo llena el resto."
         }
       ]
     }

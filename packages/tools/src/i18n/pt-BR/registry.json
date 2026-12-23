@@ -1368,7 +1368,7 @@
         },
         {
           "q": "Texto desfocado é seguro?",
-          "a": "Desfocar e pixelar mudam os pixels da imagem salva, e os pixels originais não são mantidos nela. Para algo muito sensível, use “Pixelar” em uma área generosa ou uma caixa sólida."
+          "a": "Desfocar e pixelar mudam os pixels da imagem salva, e os pixels originais não são mantidos nela. Para algo muito sensível, use “Pixelar” em uma área generosa."
         },
         {
           "q": "Que tamanhos posso fazer?",
