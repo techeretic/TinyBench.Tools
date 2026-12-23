@@ -176,6 +176,15 @@ test('unit converter', async ({ page }) => {
   await expect(page.locator('.result-card')).toContainText(/953\.67\d* Mebibyte/);
 });
 
+test('unit converter: a decimal comma is not thousands', async ({ page }) => {
+  await openTool(page, 'unit-converter');
+  await page.getByRole('button', { name: 'Temperature' }).click();
+  for (const typed of ['1,5', '1.5']) {
+    await page.locator('input[type=text]').fill(typed);
+    await expect(page.locator('.result-card')).toContainText('34.7 ');
+  }
+});
+
 test('encrypt/decrypt: text and file round-trip', async ({ page }) => {
   await openTool(page, 'encrypt-decrypt');
   await page.locator('textarea').fill('top secret ✓ 日本');
