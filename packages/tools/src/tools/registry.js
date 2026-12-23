@@ -941,7 +941,7 @@ export const tools = [
     description: 'Write Markdown with a live, side-by-side preview. Copy or download the rendered HTML. Your draft is kept on this device.',
     keywords: ['markdown', 'md', 'editor', 'preview', 'html', 'readme', 'gfm'],
     howTo: ['Type or paste Markdown on the left.', 'See the preview on the right.', 'Copy the HTML or download the .md file.'],
-    faq: [privacyFaq, { q: 'Is my draft saved?', a: 'Yes, in this browser’s local storage, so it is still here when you come back. It never leaves your device.' }],
+    faq: [privacyFaq, { q: 'Is my draft saved?', a: 'Yes, in this browser’s local storage, so it is still here when you come back. It never leaves your device.' }, { q: 'Does the preview load images from other sites?', a: 'Not by itself. Loading an image tells the site it is on that someone is viewing the text, so the preview shows a link instead. Press Load images if you want to see them.' }],
   },
   {
     slug: 'background-remover',
