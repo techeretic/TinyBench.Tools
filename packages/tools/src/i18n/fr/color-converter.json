@@ -1,0 +1,6 @@
+{
+  "pick": "Choisir une couleur",
+  "placeholder": "Toute couleur CSS : {examples}",
+  "invalid": "Le navigateur ne reconnaît pas cette couleur.",
+  "scale": "Nuances claires et foncées (cliquez pour en choisir une)"
+}

@@ -1844,6 +1844,29 @@
       "faq": [
         "privacy"
       ]
+    },
+    "color-converter": {
+      "name": "Conversor de cores",
+      "summary": "Escolha cores e converta entre HEX, RGB, HSL e OKLCH.",
+      "description": "Escolha uma cor ou digite qualquer cor CSS e veja os valores HEX, RGB, HSL e OKLCH, além de tons mais claros e mais escuros.",
+      "keywords": [
+        "conversor de cores",
+        "converter hex para rgb",
+        "rgb para hex",
+        "hex para hsl",
+        "código de cor",
+        "código de cores html",
+        "seletor de cores",
+        "cores css",
+        "oklch"
+      ],
+      "howTo": [
+        "Escolha uma cor ou digite um valor.",
+        "Copie o formato de que precisar."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

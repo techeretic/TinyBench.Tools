@@ -228,6 +228,12 @@
     "photos": "checked:a9e5b426",
     "collageFile": "checked:e2a99189"
   },
+  "color-converter": {
+    "pick": "draft:88ba9f07",
+    "placeholder": "draft:b83da12a",
+    "invalid": "draft:5cbd20be",
+    "scale": "draft:c00a9436"
+  },
   "compress-pdf": {
     "lossless": "checked:c134550c",
     "losslessNote": "checked:25e0ea0e",
@@ -1568,7 +1574,13 @@
     "tools.slug-generator.description": "checked:6486d98f",
     "tools.slug-generator.keywords": "checked:d5b53d44",
     "tools.slug-generator.howTo": "checked:342e8d4c",
-    "tools.slug-generator.faq": "checked:c44380db"
+    "tools.slug-generator.faq": "checked:c44380db",
+    "tools.color-converter.name": "draft:df306885",
+    "tools.color-converter.summary": "draft:4abbfa06",
+    "tools.color-converter.description": "draft:be7ecfce",
+    "tools.color-converter.keywords": "draft:b2984eab",
+    "tools.color-converter.howTo": "draft:11494878",
+    "tools.color-converter.faq": "draft:c44380db"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

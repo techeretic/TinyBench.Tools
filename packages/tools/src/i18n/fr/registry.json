@@ -1940,6 +1940,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "color-converter": {
+      "name": "Convertisseur de couleurs",
+      "summary": "Choisissez des couleurs et convertissez-les entre HEX, RGB, HSL et OKLCH.",
+      "description": "Choisissez une couleur ou saisissez n’importe quelle couleur CSS pour obtenir ses valeurs HEX, RGB, HSL et OKLCH, ainsi que des nuances plus claires et plus foncées.",
+      "keywords": [
+        "convertisseur de couleurs",
+        "convertir hex en rgb",
+        "rgb en hex",
+        "rvb en hexadécimal",
+        "hex en hsl",
+        "code couleur",
+        "code couleur html",
+        "sélecteur de couleur",
+        "couleurs css",
+        "oklch"
+      ],
+      "howTo": [
+        "Choisissez une couleur ou saisissez une valeur.",
+        "Copiez le format voulu."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

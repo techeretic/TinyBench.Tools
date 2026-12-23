@@ -1894,6 +1894,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "color-converter": {
+      "name": "Farbcode-Umrechner",
+      "summary": "Wähle Farben aus und rechne sie zwischen HEX, RGB, HSL und OKLCH um.",
+      "description": "Wähle eine Farbe aus oder gib eine beliebige CSS-Farbe ein. Du bekommst ihre HEX-, RGB-, HSL- und OKLCH-Werte sowie hellere und dunklere Töne.",
+      "keywords": [
+        "farbcode umrechner",
+        "farben umrechnen",
+        "hex in rgb umrechnen",
+        "rgb in hex",
+        "hex in hsl",
+        "farbcodes html",
+        "farbwähler",
+        "color picker",
+        "css farben",
+        "oklch"
+      ],
+      "howTo": [
+        "Wähle eine Farbe aus oder gib einen Wert ein.",
+        "Kopiere das Format, das du brauchst."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

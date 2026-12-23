@@ -1,0 +1,6 @@
+{
+  "pick": "Elige un color",
+  "placeholder": "Cualquier color CSS: {examples}",
+  "invalid": "El navegador no reconoce este color.",
+  "scale": "Tonos claros y oscuros (haz clic para elegir uno)"
+}
