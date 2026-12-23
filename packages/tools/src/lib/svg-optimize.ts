@@ -83,11 +83,14 @@ export function svgoConfig(o: OptimizeOptions) {
 
 /**
  * A compact `data:image/svg+xml,` URI: only the characters that must be escaped are,
- * which is usually smaller than base64.
+ * which is usually smaller than base64. Runs of white space become one space.
+ * Double quotes are escaped (not swapped for single ones, which breaks an attribute like
+ * `font-family="'My Font'"`), so the URI can sit inside `url("…")` or `src="…"`;
+ * `&` is escaped so that an HTML attribute doesn't read `&amp;` as an entity.
  */
 export function svgDataUri(svg: string): string {
-  const s = svg.trim().replace(/\s+/g, ' ').replace(/"/g, "'");
-  return 'data:image/svg+xml,' + s.replace(/[\r\n%#()<>?[\\\]^`{|}]/g, encodeURIComponent);
+  const s = svg.trim().replace(/\s+/g, ' ');
+  return 'data:image/svg+xml,' + s.replace(/["&%#()<>?[\\\]^`{|}]/g, encodeURIComponent);
 }
 
 export function svgBase64Uri(svg: string): string {
