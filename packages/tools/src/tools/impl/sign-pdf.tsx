@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import type { PDFDocument } from 'pdf-lib';
 import '@fontsource/dancing-script/latin-400.css';
-import { Button, Checkbox, Dropzone, ErrorText, Field, Grid2, Note, Panel, Row, Segmented, Stack, downloadBlob, formatBytes } from '../../components/ds';
+import { Button, Checkbox, Dropzone, ErrorText, Field, Grid2, Note, Panel, Row, Segmented, Stack, downloadBlob } from '../../components/ds';
+import { DropText, MARKS, tu } from '../../components/ui';
 import { baseName, loadPdfLib, openPdf, pdfBlob, renderPage, type PdfHandle } from '../../lib/pdf';
 import { drawImageVisual, drawTextVisual, hexToRgb, visualSize } from '../../lib/pdf-stamp';
 import { isPlainLatin, prepareText, setUnicodeFieldText } from '../../lib/pdf-fonts';
-import { date } from '../../i18n';
+import { date, messages } from '../../i18n';
+import en from '../../i18n/en/sign-pdf';
+
+const t = messages('sign-pdf', en);
 
 /* ---------- Model ---------- */
 
@@ -126,7 +130,7 @@ function SignaturePad({ color, strokes, setStrokes }: { color: string; strokes: 
     <canvas
       ref={ref}
       className="sign-pad"
-      aria-label="Signature pad: draw your signature here"
+      aria-label={t('padLabel')}
       onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); live.current = [at(e)]; redraw([...strokes, live.current]); }}
       onPointerMove={(e) => { if (!live.current) return; live.current.push(at(e)); redraw([...strokes, live.current]); }}
       onPointerUp={() => { if (live.current) setStrokes([...strokes, live.current]); live.current = null; }}
@@ -186,7 +190,7 @@ async function applyFields(doc: PDFDocument, fields: FormField[], values: Values
       // Latin text: Helvetica, drawn by updateFieldAppearances below. Anything else: Noto fonts.
       if (await isPlainLatin(doc, value.replace(/[\r\n]+/g, ' '))) field.setText(value);
       else {
-        try { await setUnicodeFieldText(doc, field, value); } catch (e) { throw new Error(`“${f.name}”: ${(e as Error).message}`); }
+        try { await setUnicodeFieldText(doc, field, value); } catch (e) { throw new Error(t('fieldError', { field: f.name, reason: (e as Error).message })); }
       }
     } else if (field instanceof lib.PDFCheckBox) (v ? field.check() : field.uncheck());
     else if (field instanceof lib.PDFDropdown || field instanceof lib.PDFOptionList) { if (v) field.select(String(v)); else field.clear(); }
@@ -290,7 +294,7 @@ export default function SignPdf() {
       if (pad && strokes.length) { const r = pad.getBoundingClientRect(); c = strokesToCanvas(strokes, color, r.width, r.height); }
     } else if (mode === 'type') { if (typed.trim()) c = await typedSignature(typed.trim(), color); }
     else if (upload) c = await uploadedSignature(upload, dropWhite);
-    if (!c) { setSigError(mode === 'draw' ? 'Draw your signature first.' : mode === 'type' ? 'Type your name first.' : 'Choose an image first.'); return; }
+    if (!c) { setSigError(t(mode === 'draw' ? 'drawFirst' : mode === 'type' ? 'typeFirst' : 'imageFirst')); return; }
     const aspect = c.width / c.height;
     const w = Math.min(0.35, (0.12 * size.h * aspect) / size.w); // about 12% of the page tall, at most 35% wide
     const h = (w * size.w) / aspect / size.h;
@@ -360,7 +364,7 @@ export default function SignPdf() {
             await drawTextVisual(page, await prepareText(out, line), { x: it.x * W, y: H - it.y * H - it.size * (BASELINE + i), size: it.size, color: hexToRgb(it.color) });
         }
       }
-      downloadBlob(pdfBlob(await out.save()), `${baseName(file.name)}-signed.pdf`);
+      downloadBlob(pdfBlob(await out.save()), t('fileName', { name: baseName(file.name) }));
     } catch (e) { setError((e as Error).message); }
     setBusy(false);
   };
@@ -371,17 +375,17 @@ export default function SignPdf() {
   return (
     <Stack>
       <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={load}>
-        {file ? <><b>{file.name}</b> · {formatBytes(file.size)} · drop another to replace</> : <>Drop a PDF here, or <u>browse</u></>}
+        <DropText file={file} pdf />
       </Dropzone>
-      <Note>This adds a visual signature (an image of your signature on the page), not a certificate-based digital signature.</Note>
+      <Note>{t('visualOnly')}</Note>
       {!doc && <ErrorText>{error}</ErrorText>}
       {doc && (
         <Grid2 top className="sign-grid">
           <Stack>
             <Row align="center">
-              <Button compact disabled={pageNo === 0} onClick={() => setPageNo(pageNo - 1)} aria-label="Previous page">‹ Prev</Button>
-              <span className="muted small">Page {pageNo + 1} of {pageCount}{items.length ? ` · ${items.length} placed` : ''}</span>
-              <Button compact disabled={pageNo >= pageCount - 1} onClick={() => setPageNo(pageNo + 1)} aria-label="Next page">Next ›</Button>
+              <Button compact disabled={pageNo === 0} onClick={() => setPageNo(pageNo - 1)} aria-label={tu('previousPage')}>‹ {t('prev')}</Button>
+              <span className="muted small">{tu('pageOf', { page: pageNo + 1, total: pageCount })}{items.length ? ` · ${t('placed', { n: items.length })}` : ''}</span>
+              <Button compact disabled={pageNo >= pageCount - 1} onClick={() => setPageNo(pageNo + 1)} aria-label={tu('nextPage')}>{t('next')} ›</Button>
             </Row>
             <div
               ref={stage}
@@ -389,7 +393,7 @@ export default function SignPdf() {
               style={{ aspectRatio: `${size.w} / ${size.h}` }}
               onPointerDown={() => setSel(null)}
             >
-              {pageImg[pageNo] && <img src={pageImg[pageNo]} alt={`Page ${pageNo + 1}`} draggable={false} />}
+              {pageImg[pageNo] && <img src={pageImg[pageNo]} alt={tu('page', { page: pageNo + 1 })} draggable={false} />}
               {onPage.map((it) => (
                 <div
                   key={it.id}
@@ -397,7 +401,7 @@ export default function SignPdf() {
                   data-kind={it.kind}
                   tabIndex={0}
                   role="button"
-                  aria-label={it.kind === 'image' ? 'Signature (drag to move, arrow keys to nudge, Delete to remove)' : `Text “${it.text}” (drag to move)`}
+                  aria-label={it.kind === 'image' ? t('signatureLabel') : t('textLabel', { text: it.text })}
                   style={it.kind === 'image'
                     ? { left: `${it.x * 100}%`, top: `${it.y * 100}%`, width: `${it.w * 100}%`, aspectRatio: String(it.aspect) }
                     : { left: `${it.x * 100}%`, top: `${it.y * 100}%` }}
@@ -409,54 +413,54 @@ export default function SignPdf() {
                     ? <img src={it.src} alt="" draggable={false} />
                     : <span className="sign-txt" style={{ fontSize: it.size * pxPerPt, color: it.color }}>{it.text}</span>}
                   <span className="sign-handle" aria-hidden onPointerDown={(e) => drag(e, it, true)} />
-                  <button type="button" className="sign-del" aria-label="Remove" onPointerDown={(e) => e.stopPropagation()} onClick={() => remove(it.id)}>×</button>
+                  <button type="button" className="sign-del" aria-label={tu('remove')} onPointerDown={(e) => e.stopPropagation()} onClick={() => remove(it.id)}>×</button>
                 </div>
               ))}
             </div>
-            <Note>Drag to move. Use the corner dot to resize, arrow keys to nudge, and Delete to remove.</Note>
+            <Note>{t('moveHint')}</Note>
           </Stack>
 
           <Stack>
             <Panel>
               <Stack>
                 <Row align="center" className="sign-pickers">
-                  <Segmented value={mode} onChange={setMode} options={[{ value: 'draw', label: 'Draw' }, { value: 'type', label: 'Type' }, { value: 'upload', label: 'Upload' }]} />
-                  <Segmented<Ink> value={ink} onChange={setInk} options={[{ value: 'black', label: 'Black' }, { value: 'blue', label: 'Blue' }]} />
+                  <Segmented value={mode} onChange={setMode} options={[{ value: 'draw', label: t('draw') }, { value: 'type', label: t('type') }, { value: 'upload', label: t('upload') }]} />
+                  <Segmented<Ink> value={ink} onChange={setInk} options={[{ value: 'black', label: t('black') }, { value: 'blue', label: t('blue') }]} />
                 </Row>
                 {mode === 'draw' && (
                   <>
                     <SignaturePad color={INKS[ink]} strokes={strokes} setStrokes={setStrokes} />
-                    <Row align="center"><Button compact variant="ghost" disabled={!strokes.length} onClick={() => setStrokes([])}>Clear</Button></Row>
+                    <Row align="center"><Button compact variant="ghost" disabled={!strokes.length} onClick={() => setStrokes([])}>{tu('clear')}</Button></Row>
                   </>
                 )}
                 {mode === 'type' && (
                   <>
-                    <Field label="Your name" htmlFor="sp-name"><input id="sp-name" type="text" value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={60} autoComplete="name" /></Field>
-                    <div className="sign-typed" style={{ color: INKS[ink] }} aria-hidden>{typed || 'Your name'}</div>
+                    <Field label={t('yourName')} htmlFor="sp-name"><input id="sp-name" type="text" value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={60} autoComplete="name" /></Field>
+                    <div className="sign-typed" style={{ color: INKS[ink] }} aria-hidden>{typed || t('yourName')}</div>
                   </>
                 )}
                 {mode === 'upload' && (
                   <>
                     <Dropzone accept="image/png,image/jpeg,image/webp" multiple={false} onFiles={(fs) => setUpload(fs[0] ?? null)}>
-                      {upload ? <><b>{upload.name}</b> · drop another to replace</> : <>Drop a photo or scan of your signature</>}
+                      {upload ? t.rich('dropSignatureReplace', { b: MARKS.b }, { name: upload.name }) : t('dropSignature')}
                     </Dropzone>
-                    <Checkbox label="Make the white background transparent" checked={dropWhite} onChange={(e) => setDropWhite(e.target.checked)} />
+                    <Checkbox label={t('transparent')} checked={dropWhite} onChange={(e) => setDropWhite(e.target.checked)} />
                   </>
                 )}
                 <ErrorText>{sigError}</ErrorText>
-                <Button variant="primary" icon="signature" onClick={placeSignature}>Place signature on page {pageNo + 1}</Button>
+                <Button variant="primary" icon="signature" onClick={placeSignature}>{t('place', { page: pageNo + 1 })}</Button>
               </Stack>
             </Panel>
 
             <Panel>
               <Stack>
                 <Row>
-                  <Field label="Date" htmlFor="sp-date"><input id="sp-date" type="text" value={dateText} onChange={(e) => setDateText(e.target.value)} /></Field>
-                  <Button onClick={() => placeText(dateText)} disabled={!dateText.trim()}>Add date</Button>
+                  <Field label={t('date')} htmlFor="sp-date"><input id="sp-date" type="text" value={dateText} onChange={(e) => setDateText(e.target.value)} /></Field>
+                  <Button onClick={() => placeText(dateText)} disabled={!dateText.trim()}>{t('addDate')}</Button>
                 </Row>
                 <Row>
-                  <Field label="Text" htmlFor="sp-text"><input id="sp-text" type="text" value={freeText} onChange={(e) => setFreeText(e.target.value)} placeholder="Initials, name, title…" /></Field>
-                  <Button onClick={() => placeText(freeText)} disabled={!freeText.trim()}>Add text</Button>
+                  <Field label={t('text')} htmlFor="sp-text"><input id="sp-text" type="text" value={freeText} onChange={(e) => setFreeText(e.target.value)} placeholder={t('textExample')} /></Field>
+                  <Button onClick={() => placeText(freeText)} disabled={!freeText.trim()}>{t('addText')}</Button>
                 </Row>
               </Stack>
             </Panel>
@@ -464,7 +468,7 @@ export default function SignPdf() {
             {fields.length > 0 && (
               <Panel>
                 <Stack>
-                  <b>Form fields ({fields.length})</b>
+                  <b>{t('formFields', { count: fields.length })}</b>
                   {fields.map((f, i) => {
                     const id = `sp-f${i}`;
                     const v = values[f.name];
@@ -478,20 +482,20 @@ export default function SignPdf() {
                             : <input id={id} type="text" value={String(v ?? '')} onChange={(e) => set(e.target.value)} />)
                           : (
                             <select id={id} value={String(v ?? '')} onChange={(e) => set(e.target.value)}>
-                              <option value="">(none)</option>
+                              <option value="">{t('none')}</option>
                               {f.options.map((o) => <option key={o} value={o}>{o}</option>)}
                             </select>
                           )}
                       </Field>
                     );
                   })}
-                  <Checkbox label="Flatten the form (values can no longer be edited)" checked={flatten} onChange={(e) => setFlatten(e.target.checked)} />
+                  <Checkbox label={t('flatten')} checked={flatten} onChange={(e) => setFlatten(e.target.checked)} />
                 </Stack>
               </Panel>
             )}
 
             <ErrorText>{error}</ErrorText>
-            <Button variant="primary" icon="download" disabled={busy} onClick={save}>{busy ? 'Saving…' : 'Save signed PDF'}</Button>
+            <Button variant="primary" icon="download" disabled={busy} onClick={save}>{busy ? tu('saving') : t('save')}</Button>
           </Stack>
         </Grid2>
       )}

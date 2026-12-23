@@ -14,6 +14,7 @@
   "dropFile": "Datei hier ablegen oder <u>auswählen</u>",
   "dropPdf": "PDF hier ablegen oder <u>auswählen</u>",
   "dropReplace": "<b>{name}</b> · {size}. Zum Ersetzen eine andere Datei ablegen",
+  "choosePdf": "Wähle eine PDF-Datei aus.",
   "dropPrivate": "Nichts wird hochgeladen. Deine Daten bleiben auf diesem Gerät.",
   "dropMany": "Loslassen, um die Dateien hinzuzufügen",
   "dropOne": "Loslassen, um die Datei hinzuzufügen",
@@ -36,6 +37,9 @@
     "other": "{n} Dateien"
   },
   "page": "Seite {page}",
+  "pageOf": "Seite {page} von {total}",
+  "previousPage": "Vorherige Seite",
+  "nextPage": "Nächste Seite",
   "previewPage": "Vorschau · Seite {page}",
   "rendering": "Wird vorbereitet …",
   "quality": "Qualität: {percent} %",

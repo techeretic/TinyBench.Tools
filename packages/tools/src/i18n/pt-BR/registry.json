@@ -346,6 +346,46 @@
         }
       ]
     },
+    "sign-pdf": {
+      "name": "Assinar e preencher PDF",
+      "summary": "Preencha formulários PDF e adicione sua assinatura, data ou texto.",
+      "description": "Preencha os campos de um formulário PDF e assine documentos no seu navegador: desenhe ou digite sua assinatura, ou use uma imagem dela, coloque onde quiser em qualquer página e adicione datas ou textos. Se quiser, achate o formulário para que ele não possa mais ser editado.",
+      "keywords": [
+        "assinar pdf",
+        "assinar documento pdf",
+        "preencher pdf",
+        "preencher formulário pdf",
+        "colocar assinatura em pdf",
+        "inserir assinatura em pdf",
+        "assinatura em pdf",
+        "assinatura eletrônica pdf",
+        "escrever em pdf",
+        "adicionar data em pdf",
+        "achatar pdf",
+        "sign pdf"
+      ],
+      "howTo": [
+        "Adicione um PDF.",
+        "Desenhe ou digite sua assinatura, ou use uma imagem dela. Depois, coloque-a na página e arraste para o lugar certo.",
+        "Preencha os campos do formulário, adicione uma data ou um texto se precisar e salve o PDF assinado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "É uma assinatura digital com validade jurídica?",
+          "a": "É uma assinatura visual: uma imagem da sua assinatura colocada na página, como assinar uma cópia impressa e digitalizá-la. Não é uma assinatura digital criptográfica com certificado, então ela não prova que o documento não foi alterado depois. Isso basta para muitos formulários do dia a dia. Se um documento exigir uma assinatura digital certificada, use um serviço especializado em assinaturas."
+        },
+        {
+          "q": "Minha assinatura fica salva em algum lugar?",
+          "a": "Não. Ela só existe nesta aba enquanto você trabalha e some quando você a fecha."
+        },
+        {
+          "q": "O que significa “achatar”?",
+          "a": "Transforma os campos do formulário em conteúdo normal da página, então os valores não podem mais ser editados em um leitor de PDF."
+        },
+        "scripts"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extrair texto de PDF",
       "summary": "Extraia o texto de um PDF, página por página.",

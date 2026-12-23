@@ -373,6 +373,48 @@
         }
       ]
     },
+    "sign-pdf": {
+      "name": "Signer et remplir un PDF",
+      "summary": "Remplissez des formulaires PDF et ajoutez votre signature, la date ou du texte.",
+      "description": "Remplissez les champs d’un formulaire PDF et signez des documents dans votre navigateur : dessinez ou saisissez votre signature, ou utilisez une image, placez-la où vous voulez sur n’importe quelle page, et ajoutez des dates ou du texte. Si vous le souhaitez, aplatissez le formulaire pour qu’il ne soit plus modifiable.",
+      "keywords": [
+        "signer pdf",
+        "signer un pdf",
+        "signer un document pdf",
+        "remplir pdf",
+        "remplir un formulaire pdf",
+        "remplir un pdf",
+        "ajouter signature pdf",
+        "insérer une signature dans un pdf",
+        "signature pdf",
+        "signature électronique pdf",
+        "écrire sur un pdf",
+        "ajouter date pdf",
+        "aplatir pdf",
+        "sign pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Dessinez ou saisissez votre signature, ou utilisez une image, puis placez-la sur la page et faites-la glisser au bon endroit.",
+        "Remplissez les champs du formulaire, ajoutez une date ou du texte si besoin, puis enregistrez le PDF signé."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Est-ce une signature numérique juridiquement valable ?",
+          "a": "C’est une signature visuelle : une image de votre signature placée sur la page, comme si vous signiez une version imprimée avant de la scanner. Ce n’est pas une signature numérique cryptographique avec certificat ; elle ne peut donc pas prouver que le document n’a pas été modifié par la suite. Cela suffit pour beaucoup de formulaires du quotidien. Si un document exige une signature numérique certifiée, utilisez un service de signature spécialisé."
+        },
+        {
+          "q": "Ma signature est-elle enregistrée quelque part ?",
+          "a": "Non. Elle n’existe que dans cet onglet pendant que vous travaillez, et elle disparaît quand vous le fermez."
+        },
+        {
+          "q": "Que veut dire « aplatir » ?",
+          "a": "Cela transforme les champs du formulaire en contenu ordinaire de la page : les valeurs ne sont plus modifiables dans un lecteur de PDF."
+        },
+        "scripts"
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

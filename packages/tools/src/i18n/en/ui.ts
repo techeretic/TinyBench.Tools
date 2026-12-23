@@ -17,6 +17,8 @@ export default {
   dropPdf: 'Drop a PDF here, or <u>browse</u>',
   /** The file that is open. {size} is like "1.2 MB", or "3 pages · 1.2 MB". */
   dropReplace: '<b>{name}</b> · {size} — drop another to replace',
+  /** A file that isn't a PDF was added. */
+  choosePdf: 'Choose a PDF file.',
   dropPrivate: 'Nothing is uploaded. It stays on this device.',
   dropMany: 'Let go to add them',
   dropOne: 'Let go to add it',
@@ -38,6 +40,10 @@ export default {
   // Pages and previews
   /** One page, by its number. */
   page: 'Page {page}',
+  /** Between the buttons to the previous and the next page. */
+  pageOf: 'Page {page} of {total}',
+  previousPage: 'Previous page',
+  nextPage: 'Next page',
   previewPage: 'Preview · page {page}',
   /** A page or its preview is being drawn. */
   rendering: 'Rendering…',

@@ -346,6 +346,47 @@
         }
       ]
     },
+    "sign-pdf": {
+      "name": "Firmar y rellenar PDF",
+      "summary": "Rellena formularios PDF y añade tu firma, la fecha o texto.",
+      "description": "Rellena los campos de un formulario PDF y firma documentos en tu navegador: dibuja tu firma, escríbela o usa una imagen, colócala donde quieras en cualquier página y añade fechas o texto. Si quieres, aplana el formulario para que ya no se pueda editar.",
+      "keywords": [
+        "firmar pdf",
+        "firmar documento pdf",
+        "rellenar pdf",
+        "rellenar formulario pdf",
+        "llenar pdf",
+        "completar formulario pdf",
+        "poner firma en pdf",
+        "insertar firma en pdf",
+        "firma pdf",
+        "firma electrónica pdf",
+        "añadir fecha a pdf",
+        "aplanar pdf",
+        "sign pdf"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Dibuja tu firma, escríbela o usa una imagen. Después, colócala en la página y arrástrala a su sitio.",
+        "Rellena los campos del formulario, añade una fecha o texto si hace falta y guarda el PDF firmado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Es una firma digital con validez legal?",
+          "a": "Es una firma visual: una imagen de tu firma puesta sobre la página, como si firmaras una copia impresa y la escanearas. No es una firma digital criptográfica con certificado, así que no puede demostrar que el documento no se modificó después. Es suficiente para muchos formularios del día a día. Si un documento exige una firma digital certificada, usa un servicio de firma especializado."
+        },
+        {
+          "q": "¿Se guarda mi firma en algún sitio?",
+          "a": "No. Solo existe en esta pestaña mientras trabajas y desaparece cuando la cierras."
+        },
+        {
+          "q": "¿Qué significa «aplanar»?",
+          "a": "Convierte los campos del formulario en contenido normal de la página, así que los valores ya no se pueden editar en un lector de PDF."
+        },
+        "scripts"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",

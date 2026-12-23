@@ -14,6 +14,7 @@
   "dropFile": "Déposez un fichier ici, ou <u>parcourez</u> votre appareil",
   "dropPdf": "Déposez un PDF ici, ou <u>parcourez</u> vos fichiers",
   "dropReplace": "<b>{name}</b> · {size}. Déposez un autre fichier pour le remplacer",
+  "choosePdf": "Choisissez un fichier PDF.",
   "dropPrivate": "Rien n’est envoyé. Vos données restent sur cet appareil.",
   "dropMany": "Relâchez pour les ajouter",
   "dropOne": "Relâchez pour l’ajouter",
@@ -36,6 +37,9 @@
     "other": "{n} fichiers"
   },
   "page": "Page {page}",
+  "pageOf": "Page {page} sur {total}",
+  "previousPage": "Page précédente",
+  "nextPage": "Page suivante",
   "previewPage": "Aperçu · page {page}",
   "rendering": "Préparation…",
   "quality": "Qualité : {percent} %",

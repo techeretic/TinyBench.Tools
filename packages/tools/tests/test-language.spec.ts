@@ -217,6 +217,54 @@ test('watermark-pdf', async ({ page }) => {
   await clean(page);
 });
 
+test('sign-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'sign-pdf');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await add(page, file('form.pdf'));
+  await expect(page.locator('.sign-stage > img')).toBeVisible();
+  // The names of the form's fields and choices come from the PDF.
+  const fields = ['Full name', 'Notes', 'Agree', 'Country', 'Plan', /^(India|USA|UK|Basic|Pro)$/, ...await page.locator('.sign-grid option').allTextContents().then((all) => all.filter((o) => !o.includes('~')))];
+  await clean(page, ...fields);
+  const place = button(page, /Pláçé sígñátúré/);
+  await place.click(); // nothing drawn yet
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...fields);
+  const pad = page.locator('.sign-pad');
+  await pad.scrollIntoViewIfNeeded();
+  const box = (await pad.boundingBox())!;
+  await page.mouse.move(box.x + 30, box.y + 60);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 150, box.y + 100, { steps: 5 });
+  await page.mouse.up();
+  await place.click();
+  await expect(page.locator('.sign-item[data-kind=image]')).toHaveCount(1);
+  await page.getByRole('radio', { name: /Týpé/ }).click();
+  await place.click();
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...fields);
+  await page.getByRole('radio', { name: /Úplóád/ }).click();
+  await place.click();
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...fields);
+  await page.locator('input[type=file]').nth(1).setInputFiles(file('blocks.png'));
+  await clean(page, ...fields);
+  await page.locator('#sp-text').fill('123');
+  await button(page, /Ádd téxt/).click();
+  await expect(page.locator('.sign-item')).toHaveCount(2);
+  await clean(page, ...fields);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Sávé sígñéd PDF/).click()]);
+  expect(d.suggestedFilename()).toMatch(/sígñéd\.pdf/);
+  await page.getByLabel('Full name').fill('🚀');
+  await button(page, /Sávé sígñéd PDF/).click();
+  await expect(page.locator('.error').last()).toContainText('Full name');
+  await clean(page, ...fields);
+});
+
 test('image-compressor', async ({ page }) => {
   await openInTestLanguage(page, 'image-compressor');
   await clean(page);

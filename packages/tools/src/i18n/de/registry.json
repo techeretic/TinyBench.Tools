@@ -360,6 +360,47 @@
         }
       ]
     },
+    "sign-pdf": {
+      "name": "PDF unterschreiben und ausfüllen",
+      "summary": "Fülle PDF-Formulare aus und füge Unterschrift, Datum oder Text ein.",
+      "description": "Fülle PDF-Formulare aus und unterschreibe Dokumente in deinem Browser: Zeichne oder tippe deine Unterschrift oder nimm ein Bild davon, setze sie auf jeder Seite an die gewünschte Stelle und füge Datum oder Text hinzu. Auf Wunsch reduzierst du das Formular, damit es nicht mehr bearbeitet werden kann.",
+      "keywords": [
+        "pdf unterschreiben",
+        "pdf ausfüllen",
+        "pdf formular ausfüllen",
+        "pdf signieren",
+        "unterschrift in pdf einfügen",
+        "dokument unterschreiben",
+        "pdf beschriften",
+        "elektronische unterschrift pdf",
+        "datum in pdf einfügen",
+        "pdf ausfüllen und unterschreiben",
+        "pdf formular reduzieren",
+        "digital unterschreiben",
+        "sign pdf"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Zeichne oder tippe deine Unterschrift oder nimm ein Bild davon. Füge sie dann auf der Seite ein und ziehe sie an die richtige Stelle.",
+        "Fülle die Formularfelder aus, ergänze bei Bedarf Datum oder Text und speichere das unterschriebene PDF."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Ist das eine rechtsverbindliche digitale Signatur?",
+          "a": "Es ist eine sichtbare Unterschrift: ein Bild deiner Unterschrift auf der Seite, so als würdest du einen Ausdruck unterschreiben und einscannen. Es ist keine kryptografische digitale Signatur mit Zertifikat und kann deshalb nicht beweisen, dass das Dokument danach nicht verändert wurde. Für viele alltägliche Formulare reicht das. Wenn ein Dokument eine zertifizierte digitale Signatur verlangt, nutze einen speziellen Signaturdienst."
+        },
+        {
+          "q": "Wird meine Unterschrift irgendwo gespeichert?",
+          "a": "Nein. Sie existiert nur in diesem Tab, während du arbeitest, und ist weg, sobald du ihn schließt."
+        },
+        {
+          "q": "Was bedeutet „reduzieren“?",
+          "a": "Dabei werden die Formularfelder zu normalem Seiteninhalt. Die Werte lassen sich in einem PDF-Reader dann nicht mehr bearbeiten."
+        },
+        "scripts"
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",
