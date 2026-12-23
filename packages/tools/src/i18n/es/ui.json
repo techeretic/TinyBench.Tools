@@ -42,6 +42,8 @@
   "nextPage": "Página siguiente",
   "previewPage": "Vista previa · página {page}",
   "rendering": "Preparando…",
+  "setting": "{label}: {value}",
+  "percent": "{n} %",
   "quality": "Calidad: {percent} %",
   "outputFormat": "Formato de salida",
   "format": "Formato",

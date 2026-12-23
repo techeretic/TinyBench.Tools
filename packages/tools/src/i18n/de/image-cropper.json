@@ -1,0 +1,7 @@
+{
+  "size": "{w} × {h} px <muted>von {W} × {H}</muted>",
+  "sameFormat": "Gleiches Format",
+  "crop": "Zuschneiden",
+  "result": "Zugeschnittenes Bild",
+  "croppedFile": "{name}.zugeschnitten.{ext}"
+}

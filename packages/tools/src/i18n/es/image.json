@@ -1,3 +1,8 @@
 {
-  "cannotEncode": "Este navegador no puede guardar en {type}"
+  "cannotEncode": "Este navegador no puede guardar en {type}",
+  "drop": "Suelta una imagen aquí o <u>elígela</u>",
+  "dropAnother": "{name}: suelta otra o <u>elígela</u>",
+  "unreadable": "No se pudo leer esa imagen. Puede que este navegador no admita su formato.",
+  "notAnImage": "Ese archivo no se pudo abrir como imagen.",
+  "notAnImageNamed": "{name} no se pudo abrir como imagen."
 }

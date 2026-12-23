@@ -903,6 +903,31 @@
         },
         "offline"
       ]
+    },
+    "image-cropper": {
+      "name": "Bild zuschneiden und drehen",
+      "summary": "Bilder in jedem Seitenverhältnis zuschneiden, drehen und spiegeln.",
+      "description": "Schneide ein Bild frei oder in einem festen Seitenverhältnis wie 1:1 oder 16:9 zu, drehe oder spiegle es und exportiere es als PNG, JPEG oder WebP.",
+      "keywords": [
+        "bild zuschneiden",
+        "foto zuschneiden",
+        "bild beschneiden",
+        "bildausschnitt",
+        "bild drehen",
+        "foto drehen",
+        "bild spiegeln",
+        "seitenverhältnis",
+        "quadratisches bild",
+        "bild 16:9"
+      ],
+      "howTo": [
+        "Lege ein Bild ab.",
+        "Ziehe den Rahmen und wähle ein Seitenverhältnis. Drehe oder spiegle das Bild bei Bedarf.",
+        "Lade das Ergebnis herunter."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

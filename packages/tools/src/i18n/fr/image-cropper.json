@@ -1,0 +1,7 @@
+{
+  "size": "{w} × {h} px <muted>sur {W} × {H}</muted>",
+  "sameFormat": "Même format",
+  "crop": "Recadrer",
+  "result": "Image recadrée",
+  "croppedFile": "{name}.recadree.{ext}"
+}

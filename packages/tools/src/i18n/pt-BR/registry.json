@@ -862,6 +862,31 @@
         },
         "offline"
       ]
+    },
+    "image-cropper": {
+      "name": "Cortar e girar imagens",
+      "summary": "Corte em qualquer proporção, gire e espelhe.",
+      "description": "Corte uma imagem livremente ou em uma proporção fixa, como 1:1 ou 16:9, e gire ou espelhe. Depois, exporte como PNG, JPEG ou WebP.",
+      "keywords": [
+        "cortar imagem",
+        "cortar foto",
+        "recortar imagem",
+        "recortar foto",
+        "girar imagem",
+        "rotacionar foto",
+        "espelhar imagem",
+        "inverter imagem",
+        "imagem quadrada",
+        "proporção da imagem"
+      ],
+      "howTo": [
+        "Solte uma imagem.",
+        "Arraste a caixa de corte e escolha uma proporção. Gire ou espelhe, se precisar.",
+        "Baixe o resultado."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

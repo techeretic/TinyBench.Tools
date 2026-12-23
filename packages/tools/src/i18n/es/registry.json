@@ -864,6 +864,31 @@
         },
         "offline"
       ]
+    },
+    "image-cropper": {
+      "name": "Recortar y girar imágenes",
+      "summary": "Recorta con cualquier proporción, gira y voltea.",
+      "description": "Recorta una imagen libremente o con una proporción fija, como 1:1 o 16:9, y gírala o voltéala. Después, expórtala como PNG, JPEG o WebP.",
+      "keywords": [
+        "recortar imagen",
+        "recortar foto",
+        "cortar imagen",
+        "girar imagen",
+        "rotar foto",
+        "voltear imagen",
+        "efecto espejo",
+        "imagen cuadrada",
+        "proporción de imagen",
+        "recortar 16:9"
+      ],
+      "howTo": [
+        "Suelta una imagen.",
+        "Arrastra el recuadro de recorte y elige una proporción. Gira o voltea la imagen si hace falta.",
+        "Descarga el resultado."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

@@ -949,6 +949,32 @@
         },
         "offline"
       ]
+    },
+    "image-cropper": {
+      "name": "Recadrer et pivoter une image",
+      "summary": "Recadrez dans toutes les proportions, faites pivoter et retournez vos images.",
+      "description": "Recadrez une image librement ou dans des proportions fixes, comme 1:1 ou 16:9, faites-la pivoter ou retournez-la, puis exportez-la en PNG, JPEG ou WebP.",
+      "keywords": [
+        "recadrer image",
+        "recadrer une photo",
+        "rogner image",
+        "rogner photo",
+        "couper une image",
+        "pivoter image",
+        "tourner une photo",
+        "retourner image",
+        "effet miroir",
+        "image carrée",
+        "format 16:9"
+      ],
+      "howTo": [
+        "Déposez une image.",
+        "Faites glisser le cadre et choisissez des proportions. Faites pivoter ou retournez l’image si besoin.",
+        "Téléchargez le résultat."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

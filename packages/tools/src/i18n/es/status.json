@@ -50,6 +50,13 @@
     "alreadyLossless": "checked:f65a4ea1",
     "alreadySmall": "checked:da45cfd1"
   },
+  "crop": {
+    "ratio": "draft:d248034f",
+    "free": "draft:2b23d9ec",
+    "rotateLeft": "draft:473a9d44",
+    "rotateRight": "draft:b1bf4e65",
+    "flip": "draft:bcf5ee2e"
+  },
   "errors": {
     "avifFailed": "checked:ebd86a2d",
     "heicEmpty": "checked:338cfad9",
@@ -83,6 +90,13 @@
     "elsewhereMany": "checked:70a80b86",
     "openThere": "checked:7fd10492"
   },
+  "image-cropper": {
+    "size": "draft:01c887f4",
+    "sameFormat": "draft:0427b4e3",
+    "crop": "draft:1657a2a4",
+    "result": "draft:59dc1341",
+    "croppedFile": "draft:bc0c9430"
+  },
   "image-resizer": {
     "drop": "checked:7f5d1fc6",
     "dropMore": "checked:ab4de268",
@@ -104,7 +118,12 @@
     "zipName": "checked:9b42e1e4"
   },
   "image": {
-    "cannotEncode": "checked:92a0ad9b"
+    "cannotEncode": "checked:92a0ad9b",
+    "drop": "draft:71157d94",
+    "dropAnother": "draft:87d8f386",
+    "unreadable": "draft:b1a9a879",
+    "notAnImage": "draft:63c3c34f",
+    "notAnImageNamed": "draft:fac49cbb"
   },
   "images-to-pdf": {
     "drop": "checked:d2500ab5",
@@ -575,7 +594,13 @@
     "tools.qr-code-generator.keywords": "checked:b29d43c4",
     "tools.qr-code-generator.howTo": "draft:17ae0841",
     "tools.qr-code-generator.about": "draft:255f3cbe",
-    "tools.qr-code-generator.faq": "checked:7e885dea"
+    "tools.qr-code-generator.faq": "checked:7e885dea",
+    "tools.image-cropper.name": "draft:45ad7f25",
+    "tools.image-cropper.summary": "draft:c97ec81f",
+    "tools.image-cropper.description": "draft:6c63cf9e",
+    "tools.image-cropper.keywords": "draft:3c696c7e",
+    "tools.image-cropper.howTo": "draft:6c24e049",
+    "tools.image-cropper.faq": "draft:c44380db"
   },
   "rotate-pdf": {
     "allLeft": "checked:606a0c37",
@@ -694,6 +719,8 @@
     "nextPage": "checked:360bb710",
     "previewPage": "checked:2490d920",
     "rendering": "checked:09c8c03b",
+    "setting": "draft:ed5ca1df",
+    "percent": "draft:a64b35d0",
     "quality": "checked:6da2386e",
     "outputFormat": "checked:01b4fce7",
     "format": "checked:cf36dd0b",
