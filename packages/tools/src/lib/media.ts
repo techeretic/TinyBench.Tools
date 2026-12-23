@@ -43,9 +43,9 @@ export const fmtTime = (s: number) => {
   return `${m}:${sec.toFixed(1).padStart(4, '0')}`;
 };
 
-/** "1:02.5", "62.5", "1:02" → seconds (NaN when unreadable). */
+/** "1:02.5", "62.5", "1:02" → seconds (NaN when unreadable). A comma is a decimal sign, as in "1:02,5". */
 export function parseTime(v: string): number {
-  const parts = v.trim().split(':').map(Number);
+  const parts = v.trim().replace(/,/g, '.').split(':').map(Number);
   if (!parts.length || parts.some((n) => Number.isNaN(n))) return NaN;
   return parts.reduce((a, n) => a * 60 + n, 0);
 }

@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool, download, allowConsole } from './helpers';
+import { parseTime } from '../src/lib/media';
 import { bitrateFor, fitSize, minTargetMB, normalize } from '../src/lib/video';
 
 const require = createRequire(import.meta.url);
@@ -273,6 +274,24 @@ test('extract audio as MP3 and WAV; clear messages for M4A without AAC and for A
   await expect(page.getByText('This video has no sound to extract.')).toBeVisible();
   await page.locator('.dropzone input[type=file]').first().setInputFiles({ name: 'old.avi', mimeType: 'video/x-msvideo', buffer: Buffer.from('RIFF\0\0\0\0AVI LIST') });
   await expect(page.getByText('AVI files can’t be read in the browser yet.')).toBeVisible();
+});
+
+test('a decimal comma is read as one, in the target size and the times', async ({ page }) => {
+  const src = await openTool(page, 'trim-video').then(() => makeVideo(page, { w: 320, h: 180, seconds: 2 }));
+  await load(page, 'trim-video', 'clip.mp4', src);
+  // Typed key by key: a browser's number field drops the comma, and 0,5 became 5.
+  const type = async (label: string, text: string) => { await page.getByLabel(label).fill(''); await page.getByLabel(label).pressSequentially(text); };
+  await type('Part 1 start (seconds)', '0,5');
+  await type('Part 1 end (seconds)', '1.25');
+  await expect(page.getByTestId('vt-kept')).toContainText('Keeping 0:00.750 of');
+  await load(page, 'compress-video', 'clip.mp4', src);
+  await type('Make it under (MB)', '0,01'); // was 1 MB
+  await expect(page.getByText(/For this video, choose at least/)).toBeVisible();
+  await type('Make it under (MB)', '12,5');
+  await expect(page.getByText(/For this video, choose at least/)).toHaveCount(0);
+  await page.getByLabel('Resolution').focus();
+  await expect(page.getByLabel('Make it under (MB)')).toHaveValue('12.5'); // was 125
+  expect(['4.5', '4,5', '1:04.5', '1:04,5', '1:02', 'x', '1,2,3'].map(parseTime)).toEqual([4.5, 4.5, 64.5, 64.5, 62, NaN, NaN]);
 });
 
 test('sizes, bitrates and parts', () => {

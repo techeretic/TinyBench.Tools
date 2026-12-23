@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, Checkbox, Dropzone, ErrorText, Note, Panel, Row, Segmented, Stack } from '../../components/ds';
+import { Button, Checkbox, Dropzone, ErrorText, Note, NumberInput, Panel, Row, Segmented, Stack } from '../../components/ds';
 import { JobRunner, VideoSummary, useVideoFile } from '../../components/VideoJob';
 import { VIDEO_ACCEPT, convert, joinSegments, normalize, outName, sameContainer, type Segment } from '../../lib/video';
 
@@ -58,9 +58,9 @@ export default function TrimVideo() {
               {segs.map((s, i) => (
                 <li key={i} className="vt-seg">
                   <span className="shrink">Part {i + 1}</span>
-                  <label className="shrink">From <input type="number" min={0} max={dur} step={0.001} value={Number(s.start.toFixed(3))} onChange={(e) => upd(i, { start: Number(e.target.value) })} aria-label={`Part ${i + 1} start (seconds)`} /></label>
+                  <label className="shrink">From <NumberInput min={0} value={Number(s.start.toFixed(3))} onValue={(start) => upd(i, { start })} aria-label={`Part ${i + 1} start (seconds)`} /></label>
                   <Button compact onClick={() => upd(i, { start: now })}>Set to {fmt(now)}</Button>
-                  <label className="shrink">to <input type="number" min={0} max={dur} step={0.001} value={Number(s.end.toFixed(3))} onChange={(e) => upd(i, { end: Number(e.target.value) })} aria-label={`Part ${i + 1} end (seconds)`} /></label>
+                  <label className="shrink">to <NumberInput min={0} value={Number(s.end.toFixed(3))} onValue={(end) => upd(i, { end })} aria-label={`Part ${i + 1} end (seconds)`} /></label>
                   <Button compact onClick={() => upd(i, { end: now })}>Set to {fmt(now)}</Button>
                   {segs.length > 1 && <Button compact variant="ghost" onClick={() => setSegs(segs.filter((_, j) => j !== i))} aria-label={`Remove part ${i + 1}`}>Remove</Button>}
                 </li>

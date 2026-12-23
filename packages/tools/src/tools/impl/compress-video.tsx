@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Checkbox, Dropzone, ErrorText, Field, Fixed, Note, Panel, Row, Segmented, Stack } from '../../components/ds';
+import { Checkbox, Dropzone, ErrorText, Field, Fixed, Note, NumberInput, Panel, Row, Segmented, Stack } from '../../components/ds';
 import { JobRunner, VideoSummary, useVideoFile } from '../../components/VideoJob';
 import { VIDEO_ACCEPT, bitrateFor, convert, encodableVideoCodecs, fitSize, loadMedia, minTargetMB, outName } from '../../lib/video';
 
@@ -13,7 +13,7 @@ export default function CompressVideo() {
   const v = useVideoFile();
   const [mode, setMode] = useState<Mode>('size');
   const [level, setLevel] = useState<Level>('medium');
-  const [target, setTarget] = useState('25');
+  const [targetMB, setTarget] = useState(25);
   const [maxShort, setMaxShort] = useState(0);
   const [fps, setFps] = useState(0);
   const [codec, setCodec] = useState('avc');
@@ -25,14 +25,13 @@ export default function CompressVideo() {
   useEffect(() => {
     if (!v.file || !v.info) return;
     const fifth = v.file.size / 5 / 1e6;
-    setTarget(String(Math.max(minTargetMB(v.info.duration, AUDIO_BPS), Math.round(fifth * 10) / 10)));
+    setTarget(Math.max(minTargetMB(v.info.duration, AUDIO_BPS), Math.round(fifth * 10) / 10));
   }, [v.file, v.info]);
 
   const info = v.info;
   const short = info ? Math.min(info.width, info.height) : 0;
-  const targetMB = Number(target);
   const min = info ? minTargetMB(info.duration, mute ? 0 : AUDIO_BPS) : 0;
-  const sizeError = mode === 'size' && info && (!Number.isFinite(targetMB) || targetMB < min) ? `For this video, choose at least ${min} MB.` : '';
+  const sizeError = mode === 'size' && info && targetMB < min ? `For this video, choose at least ${min} MB.` : '';
 
   return (
     <Stack>
@@ -47,10 +46,10 @@ export default function CompressVideo() {
             {mode === 'size' ? (
               <Row align="center">
                 <Fixed width={180}>
-                  <Field label="Make it under (MB)" htmlFor="cv-target"><input id="cv-target" type="number" min={min} step="0.1" value={target} onChange={(e) => setTarget(e.target.value)} /></Field>
+                  <Field label="Make it under (MB)" htmlFor="cv-target"><NumberInput id="cv-target" min={0} value={targetMB} onValue={setTarget} /></Field>
                 </Fixed>
                 <span className="shrink u-d-flex-gap-6">
-                  {[8, 10, 25, 50].map((mb) => <button key={mb} type="button" className="chip" onClick={() => setTarget(String(mb))}>{mb} MB</button>)}
+                  {[8, 10, 25, 50].map((mb) => <button key={mb} type="button" className="chip" onClick={() => setTarget(mb)}>{mb} MB</button>)}
                 </span>
               </Row>
             ) : (
