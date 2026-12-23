@@ -21,7 +21,7 @@
   "exact": "Exacto (recodifica)",
   "fast": "Rápido, sin pérdida de calidad",
   "exactNote": "Corta en los fotogramas exactos que elegiste. El video que se conserva se recodifica en alta calidad.",
-  "fastNote": "Copia el video sin recodificarlo: es inmediato y sin pérdida, pero el inicio se adelanta al fotograma clave más cercano (hasta unos segundos antes).",
+  "fastNote": "Copia el video sin recodificarlo: es inmediato y sin pérdida, pero el inicio retrocede hasta el fotograma clave anterior (hasta unos segundos antes).",
   "trim": "Cortar video",
   "join": "Cortar y unir",
   "suffix": "-cortado"

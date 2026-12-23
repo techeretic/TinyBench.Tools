@@ -2567,7 +2567,7 @@
         },
         {
           "q": "Por que não há som?",
-          "a": "O som de uma aba pode ser compartilhado no Chrome e no Edge (ative “Compartilhar também o áudio da guia” na hora de escolher). O som da tela inteira depende do seu sistema. Ative “Incluir meu microfone” para narrar."
+          "a": "O som de uma aba pode ser compartilhado no Chrome e no Edge (ative “Compartilhar também o áudio da guia” na hora de escolher; o Chrome chama as abas de “guias”). O som da tela inteira depende do seu sistema. Ative “Incluir meu microfone” para narrar."
         },
         {
           "q": "Funciona no celular?",
@@ -2637,7 +2637,7 @@
       "faq": [
         {
           "q": "O corte é preciso até o quadro?",
-          "a": "Sim. No modo exato, o corte cai nos quadros que você escolheu, e o vídeo mantido é recodificado em alta qualidade. O modo rápido copia o vídeo como está, então o início volta para o quadro-chave mais próximo."
+          "a": "Sim. No modo exato, o corte cai nos quadros que você escolheu, e o vídeo mantido é recodificado em alta qualidade. O modo rápido copia o vídeo como está, então o início volta para o quadro-chave anterior."
         },
         {
           "q": "Meu vídeo é enviado para algum lugar?",

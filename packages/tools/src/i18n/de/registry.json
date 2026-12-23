@@ -2632,7 +2632,7 @@
         },
         {
           "q": "Funktioniert es auf Smartphones?",
-          "a": "Nein. Mobile Browser erlauben Webseiten nicht, den Bildschirm aufzunehmen. Nimm die Bildschirmaufnahme deines Smartphones."
+          "a": "Nein. Mobile Browser erlauben Webseiten nicht, den Bildschirm aufzunehmen. Nutze die eingebaute Bildschirmaufnahme deines Smartphones."
         }
       ]
     },
@@ -2699,7 +2699,7 @@
       "faq": [
         {
           "q": "Ist der Schnitt bildgenau?",
-          "a": "Ja. Im genauen Modus sitzt der Schnitt auf den Bildern, die du gewählt hast, und das Video, das bleibt, wird in hoher Qualität neu codiert. Der schnelle Modus kopiert das Video unverändert, deshalb rückt der Anfang zum nächsten Keyframe zurück."
+          "a": "Ja. Im genauen Modus sitzt der Schnitt auf den Bildern, die du gewählt hast, und das Video, das bleibt, wird in hoher Qualität neu codiert. Der schnelle Modus kopiert das Video unverändert, deshalb springt der Anfang zum vorherigen Keyframe zurück."
         },
         {
           "q": "Wird mein Video hochgeladen?",

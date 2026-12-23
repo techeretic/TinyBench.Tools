@@ -21,7 +21,7 @@
   "exact": "Exato (recodifica)",
   "fast": "Rápido, sem perda de qualidade",
   "exactNote": "Corta nos quadros exatos que você escolheu. O vídeo mantido é recodificado em alta qualidade.",
-  "fastNote": "Copia o vídeo sem recodificar: é instantâneo e sem perda, mas o início volta para o quadro-chave mais próximo (até alguns segundos antes).",
+  "fastNote": "Copia o vídeo sem recodificar: é instantâneo e sem perda, mas o início volta para o quadro-chave anterior (até alguns segundos antes).",
   "trim": "Cortar vídeo",
   "join": "Cortar e juntar",
   "suffix": "-cortado"

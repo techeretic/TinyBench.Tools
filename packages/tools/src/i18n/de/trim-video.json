@@ -21,7 +21,7 @@
   "exact": "Genau (neu codiert)",
   "fast": "Schnell, ohne Qualitätsverlust",
   "exactNote": "Schneidet genau an den Bildern, die du gewählt hast. Das Video, das bleibt, wird in hoher Qualität neu codiert.",
-  "fastNote": "Kopiert das Video, ohne es neu zu codieren: sofort und verlustfrei, aber der Anfang rückt zum nächsten Keyframe zurück (bis zu ein paar Sekunden früher).",
+  "fastNote": "Kopiert das Video, ohne es neu zu codieren: sofort und verlustfrei, aber der Anfang springt zum vorherigen Keyframe zurück (bis zu ein paar Sekunden früher).",
   "trim": "Video schneiden",
   "join": "Schneiden und zusammenfügen",
   "suffix": "-geschnitten"

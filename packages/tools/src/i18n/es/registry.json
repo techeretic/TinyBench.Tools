@@ -2645,7 +2645,7 @@
       "faq": [
         {
           "q": "¿Es exacto al fotograma?",
-          "a": "Sí. En el modo exacto el corte cae en los fotogramas que elegiste, y el video que se conserva se recodifica en alta calidad. El modo rápido copia el video tal cual, así que el inicio se adelanta al fotograma clave más cercano."
+          "a": "Sí. En el modo exacto el corte cae en los fotogramas que elegiste, y el video que se conserva se recodifica en alta calidad. El modo rápido copia el video tal cual, así que el inicio retrocede hasta el fotograma clave anterior."
         },
         {
           "q": "¿Se sube mi video?",

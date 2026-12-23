@@ -71,7 +71,7 @@
       "a": "Non. Le modèle d’IA fonctionne dans votre navigateur, sur votre propre appareil. La première fois que vous utilisez l’outil, il télécharge le fichier du modèle une seule fois, depuis l’adresse affichée sur la page, et l’enregistre dans ce navigateur ; ensuite, l’outil fonctionne hors connexion. Vos images ne sont jamais envoyées où que ce soit. Vous pouvez supprimer les modèles enregistrés dans les Réglages."
     },
     "videoDetails": {
-      "q": "Le nouveau fichier garde-t-il la position et d’autres informations ?",
+      "q": "Le nouveau fichier garde-t-il la localisation et d’autres informations ?",
       "a": "Non. Les informations stockées dans le fichier d’origine, comme le lieu et la date du tournage, le modèle du téléphone, le titre et les commentaires, ne sont pas copiées dans le nouveau fichier."
     }
   },
@@ -2740,7 +2740,7 @@
       "faq": [
         {
           "q": "La coupe est-elle précise à l’image près ?",
-          "a": "Oui. En mode exact, la coupe tombe sur les images que vous avez choisies, et la vidéo gardée est réencodée en haute qualité. Le mode rapide copie la vidéo telle quelle ; le début recule donc jusqu’à l’image clé la plus proche."
+          "a": "Oui. En mode exact, la coupe tombe sur les images que vous avez choisies, et la vidéo gardée est réencodée en haute qualité. Le mode rapide copie la vidéo telle quelle ; le début recule donc jusqu’à l’image clé précédente."
         },
         {
           "q": "Ma vidéo est-elle envoyée quelque part ?",
