@@ -821,7 +821,7 @@ button.chip[aria-pressed='true'] { background: var(--cat); color: var(--color-su
 .tc-windows li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 7.5rem; gap: var(--space-2); align-items: center; }
 .tc-wl { font-weight: 600; font-variant-numeric: tabular-nums; }
 .tc-wv { font-variant-numeric: tabular-nums; text-align: right; color: var(--color-text-2); font-size: 0.875rem; }
-.tc-prices input { width: 100%; min-width: 6rem; }
+.tc-prices input { width: 100%; min-width: 4rem; }
 .tc-tokens { font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-2); }
 .tc-t { border-radius: 3px; color: var(--color-text); }
 .tc-c0 { background: color-mix(in srgb, var(--chart-1) 22%, transparent); }

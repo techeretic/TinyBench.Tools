@@ -54,6 +54,7 @@ export default function TokenCounter() {
   const [showIds, setShowIds] = useState(false);
   const [prices, setPrices] = useState<Price[]>(loadPrices);
   const [error, setError] = useState('');
+  const [countError, setCountError] = useState('');
   const [busy, setBusy] = useState(false);
   const [loadedIds, setLoadedIds] = useState<string[]>([]);
   const worker = useRef<Worker | null>(null);
@@ -66,8 +67,9 @@ export default function TokenCounter() {
     w.onmessage = (e: MessageEvent<Reply>) => {
       const r = e.data;
       if (r.type === 'loaded') setLoadedIds((l) => (l.includes(r.id) ? l : [...l, r.id]));
-      else if (r.type === 'counted') { if (r.seq === seq.current) { setCounts(r.counts); setChunks(r.pieces); setCut(r.shown); setBusy(false); } }
-      else { setError(r.message); setBusy(false); if (r.id) sent.current.delete(r.id); }
+      else if (r.type === 'counted') { if (r.seq === seq.current) { setCounts(r.counts); setChunks(r.pieces); setCut(r.shown); setCountError(''); setBusy(false); } }
+      else if (r.id) { setError(r.message); sent.current.delete(r.id); }
+      else if (r.seq === seq.current) { setCountError(r.message); setCounts([]); setBusy(false); }
     };
     return () => w.terminate();
   }, []);
@@ -153,11 +155,12 @@ export default function TokenCounter() {
       {mode === 'chat' && !text.trim() && <Row><Button compact onClick={() => setText(sampleChat())}>{t('example')}</Button></Row>}
       {input.error && <ErrorText>{input.error}</ErrorText>}
       {error && <ErrorText>{error}</ErrorText>}
+      {countError && !input.error && <ErrorText>{countError}</ErrorText>}
 
-      {model.status === 'ready' && current && (
+      {model.status === 'ready' && current && !input.error && (
         <>
           <StatGrid>
-            <Stat value={<span data-testid="tc-tokens">{number(tokens)}</span>} label={current.estimated ? t('tokensEstimated') : t('tokens')} />
+            <Stat value={<bdi data-testid="tc-tokens">{number(tokens)}</bdi>} label={current.estimated ? t('tokensEstimated') : t('tokens')} />
             <Stat value={number(chars)} label={t('characters')} />
             <Stat value={number(words)} label={t('words')} />
             <Stat value={tokens ? fixed(chars / tokens, 2) : '–'} label={t('perToken')} />

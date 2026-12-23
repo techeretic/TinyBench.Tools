@@ -73,6 +73,32 @@ test('chat messages: exact by template, estimated without one', async ({ page })
   await expect(page.getByText('Not valid JSON: Expected a quoted name (line 1, column 3)')).toBeVisible();
 });
 
+test('a count that no longer fits the messages goes away, and so does an error', async ({ page }) => {
+  await openTool(page, 'token-counter');
+  await seed(page, ['tok-152k-v1']);
+  await page.evaluate(async () => {
+    const dir = await (await (await navigator.storage.getDirectory()).getDirectoryHandle('ai-models')).getDirectoryHandle('tok-152k-v1');
+    const w = await (await dir.getFileHandle('tokenizer_config.json')).createWritable();
+    await w.write(JSON.stringify({ chat_template: "{% if messages[0]['role'] == 'odd' %}{{ raise_exception('No odd roles') }}{% endif %}{{ messages[0]['content'] }}" }));
+    await w.close();
+  });
+  await page.reload();
+  await page.getByLabel('Tokenizer', { exact: true }).selectOption('tok-152k-v1');
+  await page.getByRole('radio', { name: 'Chat messages (JSON)' }).click();
+  const input = page.getByLabel('Messages as JSON');
+  await input.fill('[{"role": "user", "content": "hello"}]');
+  await expect(page.getByTestId('tc-tokens')).toBeVisible();
+  await input.fill('[{"content": "no role"}]');
+  await expect(page.locator('.error')).toBeVisible();
+  await expect(page.getByTestId('tc-tokens')).toHaveCount(0);
+  await input.fill('[{"role": "odd", "content": "hello"}]');
+  await expect(page.locator('.error')).toContainText('No odd roles');
+  await expect(page.getByTestId('tc-tokens')).toHaveCount(0);
+  await input.fill('[{"role": "user", "content": "hello"}]');
+  await expect(page.getByTestId('tc-tokens')).toBeVisible();
+  await expect(page.locator('.error')).toHaveCount(0);
+});
+
 test('cost from your own prices, kept on this device', async ({ page }) => {
   await ready(page);
   await page.getByLabel('Text or prompt').fill(TEXT);
