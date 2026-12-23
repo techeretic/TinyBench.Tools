@@ -253,3 +253,22 @@ test('redact: "Box all matches" covers every letter of a match, and not its neig
     }
   }
 });
+
+test('redact: "Box all matches" finds a match drawn in pieces or going on to the next line', async ({ page }) => {
+  const { PDFDocument, StandardFonts } = await import('pdf-lib');
+  const doc = await PDFDocument.create();
+  const [plain, bold] = [await doc.embedFont(StandardFonts.Helvetica), await doc.embedFont(StandardFonts.HelveticaBold)];
+  const p = doc.addPage([600, 400]);
+  // "Will" + "iam" in two fonts, then the surname on the next line.
+  p.drawText('Dear Will', { x: 40, y: 300, size: 14, font: plain });
+  p.drawText('iam', { x: 40 + plain.widthOfTextAtSize('Dear Will', 14), y: 300, size: 14, font: bold });
+  p.drawText('Hammond, hello', { x: 40, y: 282, size: 14, font: plain });
+  await openTool(page, 'redact-pdf');
+  await page.locator('input[type=file]').setInputFiles({ name: 'pieces.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await doc.save()) });
+  await page.locator('#rd-q').fill('william hammond');
+  await page.getByRole('button', { name: 'Box all matches' }).click();
+  await expect(page.locator('.rd-box')).toHaveCount(3);
+  await page.locator('#rd-q').fill('dear hammond');
+  await page.getByRole('button', { name: 'Box all matches' }).click();
+  await expect(page.getByText(/No matches in the text layer/)).toBeVisible();
+});
