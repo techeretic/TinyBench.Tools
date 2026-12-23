@@ -2745,6 +2745,42 @@
           "a": "Oui : gardez deux parties, celle d’avant et celle d’après, et elles sont assemblées en une seule vidéo."
         }
       ]
+    },
+    "convert-video": {
+      "name": "Convertir une vidéo",
+      "summary": "Convertissez des vidéos entre MP4, WebM, MOV et MKV dans votre navigateur.",
+      "description": "Changez le format d’une vidéo sans l’envoyer : MOV en MP4, WebM en MP4, MKV en MP4, MP4 en WebM et bien d’autres. Quand l’image et le son conviennent tels quels au nouveau format, ils sont copiés sans réencodage : c’est rapide et rien n’est perdu ; sinon, ils sont réencodés avec l’encodeur de votre appareil.",
+      "keywords": [
+        "convertir une vidéo",
+        "convertisseur vidéo",
+        "convertir vidéo en mp4",
+        "mov en mp4",
+        "webm en mp4",
+        "mkv en mp4",
+        "mp4 en webm",
+        "convertir mov",
+        "convertisseur mp4",
+        "convertir vidéo en ligne"
+      ],
+      "howTo": [
+        "Déposez une vidéo.",
+        "Choisissez MP4, WebM, MOV ou MKV.",
+        "Convertissez, puis regardez l’aperçu et téléchargez."
+      ],
+      "faq": [
+        {
+          "q": "Ma vidéo est-elle envoyée quelque part ?",
+          "a": "Non. La conversion se fait dans votre navigateur, sur votre appareil."
+        },
+        {
+          "q": "La conversion fait-elle baisser la qualité ?",
+          "a": "Pas quand l’image et le son peuvent être copiés tels quels, ce qui est courant pour MOV ↔ MP4 et WebM ↔ MKV. Quand ils doivent être réencodés, un réglage de haute qualité est utilisé."
+        },
+        {
+          "q": "Peut-on convertir de l’AVI ?",
+          "a": "Pas encore : les navigateurs ne savent pas lire les fichiers AVI. MP4, MOV, WebM et MKV sont pris en charge."
+        }
+      ]
     }
   }
 }

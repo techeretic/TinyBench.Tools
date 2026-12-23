@@ -1,0 +1,10 @@
+{
+  "drop": "Video (MP4, MOV, WebM, MKV) hier ablegen oder <u>auswählen</u>",
+  "convertTo": "Umwandeln in",
+  "mp4": "Läuft fast überall: auf Smartphones, in Browsern, Schnittprogrammen und auf Fernsehern.",
+  "webm": "Ein offenes Format fürs Web. Läuft in Browsern, aber nicht jedes Smartphone oder Schnittprogramm öffnet es.",
+  "mov": "Das QuickTime-Format, das Apple-Apps verwenden.",
+  "mkv": "Ein flexibles Format, beliebt bei Playern am Computer.",
+  "copied": "Wenn Bild und Ton unverändert in {format} passen, werden sie kopiert und nicht neu codiert. Das geht schnell, und nichts geht verloren.",
+  "run": "In {format} umwandeln"
+}

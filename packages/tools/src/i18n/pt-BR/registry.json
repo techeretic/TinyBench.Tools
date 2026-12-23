@@ -2642,6 +2642,42 @@
           "a": "Sim: mantenha duas partes, a de antes e a de depois, e elas são unidas em um só vídeo."
         }
       ]
+    },
+    "convert-video": {
+      "name": "Converter vídeo",
+      "summary": "Converta vídeos entre MP4, WebM, MOV e MKV no seu navegador.",
+      "description": "Mude o formato de um vídeo sem enviá-lo: MOV para MP4, WebM para MP4, MKV para MP4, MP4 para WebM e mais. Quando o vídeo e o som cabem no novo formato como estão, eles são copiados sem recodificar, então é rápido e nada se perde; caso contrário, são recodificados com o codificador do seu dispositivo.",
+      "keywords": [
+        "converter vídeo",
+        "conversor de vídeo",
+        "converter vídeo para mp4",
+        "mov para mp4",
+        "webm para mp4",
+        "mkv para mp4",
+        "mp4 para webm",
+        "converter mov",
+        "conversor mp4",
+        "converter vídeo online"
+      ],
+      "howTo": [
+        "Solte um vídeo.",
+        "Escolha MP4, WebM, MOV ou MKV.",
+        "Converta, veja o resultado e baixe."
+      ],
+      "faq": [
+        {
+          "q": "Meu vídeo é enviado para algum lugar?",
+          "a": "Não. A conversão acontece no seu navegador, no seu dispositivo."
+        },
+        {
+          "q": "Converter diminui a qualidade?",
+          "a": "Não quando a imagem e o som podem ser copiados como estão, o que é comum em MOV ↔ MP4 e WebM ↔ MKV. Quando precisam ser recodificados, é usada uma configuração de alta qualidade."
+        },
+        {
+          "q": "Dá para converter AVI?",
+          "a": "Ainda não: os navegadores não conseguem ler arquivos AVI. MP4, MOV, WebM e MKV são aceitos."
+        }
+      ]
     }
   }
 }

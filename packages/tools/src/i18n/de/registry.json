@@ -2704,6 +2704,43 @@
           "a": "Ja: Behalte zwei Teile, den davor und den danach. Sie werden zu einem Video zusammengefügt."
         }
       ]
+    },
+    "convert-video": {
+      "name": "Video umwandeln",
+      "summary": "Wandle Videos in deinem Browser zwischen MP4, WebM, MOV und MKV um.",
+      "description": "Ändere das Format eines Videos, ohne es hochzuladen: MOV in MP4, WebM in MP4, MKV in MP4, MP4 in WebM und mehr. Wenn Bild und Ton unverändert in das neue Format passen, werden sie kopiert und nicht neu codiert. Das geht schnell, und nichts geht verloren. Sonst werden sie mit dem Encoder deines Geräts neu codiert.",
+      "keywords": [
+        "video umwandeln",
+        "video konvertieren",
+        "video converter",
+        "video in mp4 umwandeln",
+        "mov in mp4",
+        "webm in mp4",
+        "mkv in mp4",
+        "mp4 in webm",
+        "mov umwandeln",
+        "mp4 converter",
+        "videoformat ändern"
+      ],
+      "howTo": [
+        "Lege ein Video ab.",
+        "Wähle MP4, WebM, MOV oder MKV.",
+        "Wandle es um, sieh dir die Vorschau an und lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Video hochgeladen?",
+          "a": "Nein. Das Umwandeln passiert in deinem Browser, auf deinem Gerät."
+        },
+        {
+          "q": "Wird die Qualität beim Umwandeln schlechter?",
+          "a": "Nicht, wenn Bild und Ton unverändert kopiert werden können. Das ist bei MOV ↔ MP4 und WebM ↔ MKV häufig der Fall. Müssen sie neu codiert werden, wird eine Einstellung mit hoher Qualität verwendet."
+        },
+        {
+          "q": "Kann es AVI umwandeln?",
+          "a": "Noch nicht: Browser können AVI-Dateien nicht lesen. MP4, MOV, WebM und MKV werden unterstützt."
+        }
+      ]
     }
   }
 }

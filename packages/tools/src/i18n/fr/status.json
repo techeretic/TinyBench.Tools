@@ -629,6 +629,16 @@
     "ui": "draft:6d0c3a98",
     "note": "draft:f49bb36e"
   },
+  "convert-video": {
+    "drop": "draft:5b4f64fc",
+    "convertTo": "draft:c52767cc",
+    "mp4": "draft:96296f25",
+    "webm": "draft:b24dd991",
+    "mov": "draft:d7795263",
+    "mkv": "draft:11542cf0",
+    "copied": "draft:b40cb520",
+    "run": "draft:7d03a604"
+  },
   "crop": {
     "ratio": "checked:d248034f",
     "free": "checked:2b23d9ec",
@@ -2423,7 +2433,13 @@
     "tools.trim-video.description": "draft:94d2a1ff",
     "tools.trim-video.keywords": "draft:200ff768",
     "tools.trim-video.howTo": "draft:2eed3347",
-    "tools.trim-video.faq": "draft:917d3e9b"
+    "tools.trim-video.faq": "draft:917d3e9b",
+    "tools.convert-video.name": "draft:dd2492f8",
+    "tools.convert-video.summary": "draft:a6d9c1a7",
+    "tools.convert-video.description": "draft:49e94ba3",
+    "tools.convert-video.keywords": "draft:1cabb1f0",
+    "tools.convert-video.howTo": "draft:6c45bb97",
+    "tools.convert-video.faq": "draft:ee211059"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
