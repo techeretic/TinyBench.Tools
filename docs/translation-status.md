@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-50 tools are translated.
+56 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -41,6 +41,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | base64 | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
+| color-converter | translated and checked by AI |
+| contrast-checker | translated |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
@@ -56,7 +58,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | portrait-blur | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
-| markdown-editor | translated |
+| markdown-editor | translated and checked by AI |
 | background-remover | translated and checked by AI |
 | blur-faces | translated |
 | image-to-text | translated and checked by AI |
@@ -81,10 +83,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
+| svg-optimizer | translated |
+| gradient-generator | translated and checked by AI |
+| palette-generator | translated and checked by AI |
+| box-shadow-generator | translated and checked by AI |
 
 ## Português (Brasil) (`pt-BR`)
 
-50 tools are translated.
+56 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -121,6 +127,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | base64 | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
+| color-converter | translated and checked by AI |
+| contrast-checker | translated |
 | image-compressor | translated |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
@@ -136,7 +144,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | portrait-blur | translated |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
-| markdown-editor | translated |
+| markdown-editor | translated and checked by AI |
 | background-remover | translated |
 | blur-faces | translated |
 | image-to-text | translated and checked by AI |
@@ -161,10 +169,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
+| svg-optimizer | translated |
+| gradient-generator | translated and checked by AI |
+| palette-generator | translated and checked by AI |
+| box-shadow-generator | translated and checked by AI |
 
 ## Français (`fr`)
 
-50 tools are translated.
+56 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -201,6 +213,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | base64 | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated |
+| color-converter | translated and checked by AI |
+| contrast-checker | translated |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated and checked by AI |
@@ -218,7 +232,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | find-replace | translated and checked by AI |
 | markdown-editor | translated |
 | background-remover | translated and checked by AI |
-| blur-faces | translated |
+| blur-faces | translated and checked by AI |
 | image-to-text | translated and checked by AI |
 | image-upscaler | translated and checked by AI |
 | photo-noise-remover | translated |
@@ -231,7 +245,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-compare | translated and checked by AI |
 | image-splitter | translated and checked by AI |
 | heic-raw-converter | translated and checked by AI |
-| screenshot-beautifier | translated |
+| screenshot-beautifier | translated and checked by AI |
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
@@ -241,10 +255,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
+| svg-optimizer | translated |
+| gradient-generator | translated and checked by AI |
+| palette-generator | translated and checked by AI |
+| box-shadow-generator | translated |
 
 ## Deutsch (`de`)
 
-50 tools are translated.
+56 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -281,6 +299,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | base64 | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
+| color-converter | translated and checked by AI |
+| contrast-checker | translated and checked by AI |
 | image-compressor | translated and checked by AI |
 | image-converter | translated and checked by AI |
 | qr-code-generator | translated |
@@ -298,7 +318,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | find-replace | translated and checked by AI |
 | markdown-editor | translated |
 | background-remover | translated and checked by AI |
-| blur-faces | translated |
+| blur-faces | translated and checked by AI |
 | image-to-text | translated |
 | image-upscaler | translated and checked by AI |
 | photo-noise-remover | translated |
@@ -321,3 +341,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
+| svg-optimizer | translated |
+| gradient-generator | translated and checked by AI |
+| palette-generator | translated and checked by AI |
+| box-shadow-generator | translated and checked by AI |
