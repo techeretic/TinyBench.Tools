@@ -1,0 +1,12 @@
+{
+  "stopped": "Das Video reagiert nicht mehr. Versuche es mit einer anderen Datei.",
+  "cantPlay": "Dein Browser kann diese Datei nicht abspielen. Versuche es mit MP4 (H.264) oder WebM.",
+  "micBlocked": "Der Zugriff auf das Mikrofon wurde blockiert. Erlaube ihn in den Website-Einstellungen deines Browsers und versuche es noch einmal.",
+  "micMissing": "Es wurde kein Mikrofon gefunden.",
+  "micBusy": "Das Mikrofon wird gerade von einer anderen App verwendet.",
+  "micFailed": "Das Mikrofon konnte nicht gestartet werden.",
+  "screenBlocked": "Die Bildschirmfreigabe wurde abgebrochen oder blockiert.",
+  "screenMissing": "Es konnte kein Bildschirm aufgenommen werden.",
+  "screenBusy": "Der Bildschirm wird gerade von einer anderen App verwendet.",
+  "screenFailed": "Die Bildschirmaufnahme konnte nicht gestartet werden."
+}

@@ -1407,6 +1407,18 @@
     "task": "checked:ec64931a",
     "untitled": "checked:64ac8e61"
   },
+  "media": {
+    "stopped": "draft:0ca079a9",
+    "cantPlay": "draft:401ee77c",
+    "micBlocked": "draft:41462af1",
+    "micMissing": "draft:d6945309",
+    "micBusy": "draft:e1287410",
+    "micFailed": "draft:10ca247f",
+    "screenBlocked": "draft:a51c9d05",
+    "screenMissing": "draft:2cdfaac7",
+    "screenBusy": "draft:3372cf96",
+    "screenFailed": "draft:2d92e899"
+  },
   "merge-pdf": {
     "drop": "checked:7e5ceee9",
     "merge": "checked:3d61e204",
@@ -2363,7 +2375,13 @@
     "tools.noise-remover.description": "draft:3eb80b69",
     "tools.noise-remover.keywords": "draft:d9296643",
     "tools.noise-remover.howTo": "draft:8ad0598d",
-    "tools.noise-remover.faq": "draft:087fdc96"
+    "tools.noise-remover.faq": "draft:087fdc96",
+    "tools.voice-recorder.name": "draft:4a88c837",
+    "tools.voice-recorder.summary": "draft:e1081773",
+    "tools.voice-recorder.description": "draft:26b56795",
+    "tools.voice-recorder.keywords": "draft:1abe045a",
+    "tools.voice-recorder.howTo": "draft:1aec6406",
+    "tools.voice-recorder.faq": "draft:a79213ff"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
@@ -2859,6 +2877,29 @@
     "removeRestrictions": "checked:e78b6212",
     "unlocked": "checked:4784c755",
     "fileName": "checked:ee38116f"
+  },
+  "voice-recorder": {
+    "unsupported": "draft:db89e149",
+    "start": "draft:6147172c",
+    "pause": "draft:1550d727",
+    "resume": "draft:77f38f38",
+    "stop": "draft:4a784e3e",
+    "level": "draft:bef7ff02",
+    "recording": "draft:467d50ba",
+    "paused": "draft:6f3caf0f",
+    "saved": "draft:908e7fa2",
+    "microphone": "draft:a0b39d22",
+    "defaultMic": "draft:4ca0e0e7",
+    "micNumber": "draft:3f4c2dc1",
+    "clean": "draft:7ee889ed",
+    "note": "draft:6494f039",
+    "keep": "draft:3820a1c9",
+    "take": "draft:4d9bb934",
+    "name": "draft:a3459734",
+    "transcribe": "draft:c9274819",
+    "removeNoise": "draft:9bc1f7c1",
+    "remove": "draft:555240ff",
+    "wavFailed": "draft:24da5819"
   },
   "watermark-pdf": {
     "text": "checked:a12ce423",

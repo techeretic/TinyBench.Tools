@@ -1,0 +1,12 @@
+{
+  "stopped": "O vídeo parou de responder. Tente outro arquivo.",
+  "cantPlay": "Seu navegador não consegue reproduzir este arquivo. Tente MP4 (H.264) ou WebM.",
+  "micBlocked": "O acesso ao microfone foi bloqueado. Permita-o nas configurações do site no navegador e tente de novo.",
+  "micMissing": "Nenhum microfone foi encontrado.",
+  "micBusy": "O microfone está em uso por outro aplicativo.",
+  "micFailed": "Não foi possível iniciar o microfone.",
+  "screenBlocked": "O compartilhamento de tela foi cancelado ou bloqueado.",
+  "screenMissing": "Não foi possível capturar nenhuma tela.",
+  "screenBusy": "A tela está em uso por outro aplicativo.",
+  "screenFailed": "Não foi possível iniciar a captura de tela."
+}

@@ -1,0 +1,12 @@
+{
+  "stopped": "La vidéo ne répond plus. Essayez un autre fichier.",
+  "cantPlay": "Votre navigateur ne peut pas lire ce fichier. Essayez un fichier MP4 (H.264) ou WebM.",
+  "micBlocked": "L’accès au micro a été bloqué. Autorisez-le dans les paramètres du site de votre navigateur, puis réessayez.",
+  "micMissing": "Aucun micro n’a été trouvé.",
+  "micBusy": "Le micro est utilisé par une autre application.",
+  "micFailed": "Impossible de démarrer le micro.",
+  "screenBlocked": "Le partage d’écran a été annulé ou bloqué.",
+  "screenMissing": "Aucun écran n’a pu être capturé.",
+  "screenBusy": "L’écran est utilisé par une autre application.",
+  "screenFailed": "Impossible de démarrer la capture d’écran."
+}

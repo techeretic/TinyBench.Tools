@@ -2599,6 +2599,42 @@
           "a": "Oui. La suppression du bruit travaille sur la parole ; le résultat a donc un seul canal à 48 kHz, ce qui est courant pour les enregistrements vocaux et les podcasts."
         }
       ]
+    },
+    "voice-recorder": {
+      "name": "Enregistreur vocal",
+      "summary": "Enregistrez votre voix avec le micro et téléchargez-la.",
+      "description": "Enregistrez le son de votre micro dans le navigateur, avec un indicateur de niveau, une pause et une réduction du bruit. Réécoutez chaque enregistrement, renommez-le et téléchargez-le en WebM/Opus (ou dans le format de votre navigateur) ou en WAV. Rien n’est envoyé.",
+      "keywords": [
+        "enregistreur vocal",
+        "enregistrer sa voix",
+        "dictaphone",
+        "dictaphone en ligne",
+        "enregistreur audio",
+        "enregistrer un audio",
+        "enregistreur vocal en ligne",
+        "enregistrer micro",
+        "mémo vocal",
+        "enregistrer du son"
+      ],
+      "howTo": [
+        "Cliquez sur « Démarrer l’enregistrement » et autorisez l’accès au micro.",
+        "Mettez en pause et reprenez quand vous voulez ; l’indicateur montre votre niveau.",
+        "Arrêtez, réécoutez, puis téléchargez l’enregistrement dans son format d’origine ou en WAV."
+      ],
+      "faq": [
+        {
+          "q": "Mon enregistrement est-il envoyé quelque part ?",
+          "a": "Non. Le son va directement de votre micro à cette page et reste sur votre appareil. Il n’est conservé que tant que cet onglet est ouvert ; téléchargez donc les enregistrements que vous voulez garder."
+        },
+        {
+          "q": "Quel format est-ce que j’obtiens ?",
+          "a": "Celui dans lequel votre navigateur enregistre, en général WebM avec le codec Opus (MP4/AAC sur Safari). Vous pouvez aussi télécharger n’importe quel enregistrement en WAV, qui se lit partout."
+        },
+        {
+          "q": "Le navigateur n’a pas demandé l’accès au micro.",
+          "a": "Vous l’avez peut-être bloqué auparavant. Ouvrez les paramètres du site (l’icône à côté de l’adresse), autorisez le micro, puis réessayez."
+        }
+      ]
     }
   }
 }

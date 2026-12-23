@@ -1,0 +1,23 @@
+{
+  "unsupported": "Ce navigateur ne peut pas enregistrer de son. Essayez une version récente de Chrome, Edge, Firefox ou Safari.",
+  "start": "Démarrer l’enregistrement",
+  "pause": "Pause",
+  "resume": "Reprendre",
+  "stop": "Arrêter",
+  "level": "Niveau d’entrée",
+  "recording": "Enregistrement en cours.",
+  "paused": "En pause.",
+  "saved": "Enregistré : « {name} », {time}.",
+  "microphone": "Micro",
+  "defaultMic": "Par défaut",
+  "micNumber": "Micro {number}",
+  "clean": "Réduire le bruit et l’écho",
+  "note": "Votre navigateur demande l’accès au micro la première fois. Le son est enregistré sur cet appareil et n’est jamais envoyé.",
+  "keep": "Les enregistrements restent uniquement dans cet onglet. Téléchargez ceux que vous voulez garder avant de le fermer.",
+  "take": "Enregistrement {number}",
+  "name": "Nom de l’enregistrement",
+  "transcribe": "Transcrire",
+  "removeNoise": "Supprimer le bruit",
+  "remove": "Supprimer {name}",
+  "wavFailed": "Impossible de convertir cet enregistrement en WAV."
+}

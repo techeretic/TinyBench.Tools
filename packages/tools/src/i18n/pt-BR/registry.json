@@ -2499,6 +2499,41 @@
           "a": "Sim. A remoção de ruído trabalha com fala, então o resultado tem um canal a 48 kHz, que é o usual em gravações de voz e podcasts."
         }
       ]
+    },
+    "voice-recorder": {
+      "name": "Gravador de voz",
+      "summary": "Grave sua voz pelo microfone e baixe a gravação.",
+      "description": "Grave áudio do microfone no navegador, com medidor de nível, pausa e redução de ruído. Ouça cada gravação, dê um nome a ela e baixe como WebM/Opus (ou no formato em que o seu navegador grava) ou como WAV. Nada é enviado.",
+      "keywords": [
+        "gravador de voz",
+        "gravar voz",
+        "gravar áudio",
+        "gravador de voz online",
+        "gravador de áudio",
+        "gravar áudio online",
+        "gravar microfone",
+        "mensagem de voz",
+        "gravador online"
+      ],
+      "howTo": [
+        "Clique em “Começar a gravar” e permita o acesso ao microfone.",
+        "Pause e continue quando precisar; o medidor mostra o seu nível.",
+        "Pare, ouça e baixe a gravação no formato gravado ou como WAV."
+      ],
+      "faq": [
+        {
+          "q": "Minha gravação é enviada para algum lugar?",
+          "a": "Não. O áudio vai direto do seu microfone para esta página e fica no seu dispositivo. Ele só é mantido enquanto esta aba está aberta, então baixe as gravações que você quer guardar."
+        },
+        {
+          "q": "Em que formato fica?",
+          "a": "No formato em que o seu navegador grava, normalmente WebM com o codec Opus (MP4/AAC no Safari). Você também pode baixar qualquer gravação como WAV, que toca em qualquer lugar."
+        },
+        {
+          "q": "O navegador não pediu para usar o microfone.",
+          "a": "Talvez você o tenha bloqueado antes. Abra as configurações do site (o ícone ao lado do endereço), permita o microfone e tente de novo."
+        }
+      ]
     }
   }
 }

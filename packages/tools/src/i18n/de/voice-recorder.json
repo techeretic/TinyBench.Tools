@@ -1,0 +1,23 @@
+{
+  "unsupported": "Dieser Browser kann keinen Ton aufnehmen. Versuche es mit einer aktuellen Version von Chrome, Edge, Firefox oder Safari.",
+  "start": "Aufnahme starten",
+  "pause": "Pause",
+  "resume": "Weiter",
+  "stop": "Stoppen",
+  "level": "Eingangspegel",
+  "recording": "Aufnahme läuft.",
+  "paused": "Pausiert.",
+  "saved": "Gespeichert: „{name}“, {time}.",
+  "microphone": "Mikrofon",
+  "defaultMic": "Standard",
+  "micNumber": "Mikrofon {number}",
+  "clean": "Rauschen und Echo verringern",
+  "note": "Dein Browser fragt beim ersten Mal nach dem Zugriff auf das Mikrofon. Der Ton wird auf diesem Gerät aufgenommen und nie hochgeladen.",
+  "keep": "Aufnahmen bleiben nur in diesem Tab. Lade herunter, was du behalten möchtest, bevor du ihn schließt.",
+  "take": "Aufnahme {number}",
+  "name": "Name der Aufnahme",
+  "transcribe": "Transkribieren",
+  "removeNoise": "Geräusche entfernen",
+  "remove": "{name} löschen",
+  "wavFailed": "Diese Aufnahme konnte nicht in WAV umgewandelt werden."
+}

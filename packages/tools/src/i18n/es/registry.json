@@ -2505,6 +2505,41 @@
           "a": "Sí. La limpieza está pensada para la voz, así que el resultado tiene un canal a 48 kHz, que es lo habitual en grabaciones de voz y pódcasts."
         }
       ]
+    },
+    "voice-recorder": {
+      "name": "Grabadora de voz",
+      "summary": "Graba tu voz con el micrófono y descárgala.",
+      "description": "Graba audio con el micrófono en el navegador, con medidor de nivel, pausa y reducción de ruido. Escucha cada grabación, cámbiale el nombre y descárgala como WebM/Opus (o en el formato en que grabe tu navegador) o como WAV. No se sube nada.",
+      "keywords": [
+        "grabadora de voz",
+        "grabar voz",
+        "grabar audio",
+        "grabadora de voz online",
+        "grabadora de audio",
+        "grabar micrófono",
+        "nota de voz",
+        "grabar audio online",
+        "dictáfono"
+      ],
+      "howTo": [
+        "Haz clic en «Empezar a grabar» y permite el acceso al micrófono.",
+        "Haz pausas cuando lo necesites; el medidor muestra tu nivel.",
+        "Detén la grabación, escúchala y descárgala en el formato grabado o como WAV."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi grabación a algún sitio?",
+          "a": "No. El audio va directamente de tu micrófono a esta página y se queda en tu dispositivo. Solo se conserva mientras esta pestaña está abierta, así que descarga las grabaciones que quieras guardar."
+        },
+        {
+          "q": "¿En qué formato queda?",
+          "a": "En el que grabe tu navegador, normalmente WebM con el códec Opus (MP4/AAC en Safari). También puedes descargar cualquier grabación como WAV, que se reproduce en cualquier parte."
+        },
+        {
+          "q": "El navegador no pidió permiso para usar el micrófono.",
+          "a": "Puede que lo hayas bloqueado antes. Abre los ajustes del sitio (el icono junto a la dirección), permite el micrófono e inténtalo otra vez."
+        }
+      ]
     }
   }
 }

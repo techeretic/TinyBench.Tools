@@ -2557,6 +2557,43 @@
           "a": "Ja. Das Entfernen der Geräusche arbeitet mit Sprache. Das Ergebnis hat deshalb einen Kanal mit 48 kHz, wie bei Sprachaufnahmen und Podcasts üblich."
         }
       ]
+    },
+    "voice-recorder": {
+      "name": "Sprachrekorder",
+      "summary": "Nimm deine Stimme mit dem Mikrofon auf und lade sie herunter.",
+      "description": "Nimm im Browser Ton mit deinem Mikrofon auf, mit Pegelanzeige, Pause und Rauschunterdrückung. Hör dir jede Aufnahme an, benenne sie um und lade sie als WebM/Opus (oder in dem Format, in dem dein Browser aufnimmt) oder als WAV herunter. Nichts wird hochgeladen.",
+      "keywords": [
+        "sprachrekorder",
+        "diktiergerät",
+        "stimme aufnehmen",
+        "audio aufnehmen",
+        "sprachaufnahme",
+        "diktiergerät online",
+        "mikrofon aufnehmen",
+        "sprachmemo",
+        "ton aufnehmen",
+        "audiorekorder",
+        "voice recorder"
+      ],
+      "howTo": [
+        "Klicke auf „Aufnahme starten“ und erlaube den Zugriff auf das Mikrofon.",
+        "Mach Pausen, wenn du sie brauchst. Die Anzeige zeigt deinen Pegel.",
+        "Stoppe, hör dir die Aufnahme an und lade sie im aufgenommenen Format oder als WAV herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird meine Aufnahme irgendwohin hochgeladen?",
+          "a": "Nein. Der Ton geht von deinem Mikrofon direkt in diese Seite und bleibt auf deinem Gerät. Er bleibt nur erhalten, solange dieser Tab offen ist. Lade also die Aufnahmen herunter, die du behalten möchtest."
+        },
+        {
+          "q": "Welches Format bekomme ich?",
+          "a": "Das, in dem dein Browser aufnimmt, meist WebM mit dem Codec Opus (MP4/AAC in Safari). Du kannst jede Aufnahme auch als WAV herunterladen, das überall läuft."
+        },
+        {
+          "q": "Der Browser hat nicht nach dem Mikrofon gefragt.",
+          "a": "Vielleicht hast du es früher blockiert. Öffne die Website-Einstellungen (das Symbol neben der Adresse), erlaube das Mikrofon und versuche es noch einmal."
+        }
+      ]
     }
   }
 }
