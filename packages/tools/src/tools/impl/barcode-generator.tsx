@@ -29,6 +29,8 @@ export default function BarcodeGenerator() {
 
   useEffect(() => {
     if (!svg.current) return;
+    // The library reads É, Ñ and some others as Code 128 control codes: "CAFÉ" became a barcode for "CAF".
+    if (fmt.id === 'CODE128' && /[^\x00-\x7f]/.test(value)) { setError('Code 128 can’t hold accented letters, other scripts or emoji. Use A–Z, digits and common symbols.'); return; }
     let ok = true;
     try {
       JsBarcode(svg.current, value || ' ', { format: fmt.id, width, height, displayValue: showText, lineColor: fg, background: bg, margin: 12, font: 'ui-monospace, monospace', fontSize: 16, valid: (v: boolean) => { ok = v; } });

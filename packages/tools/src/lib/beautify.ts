@@ -13,7 +13,7 @@ export type Background =
   | { kind: 'none' };
 export type Frame = 'none' | 'light' | 'dark';
 export type Mark =
-  | { type: 'box' | 'arrow' | 'blur' | 'pixelate'; x: number; y: number; x2: number; y2: number; color: string }
+  | { type: 'box' | 'arrow' | 'cover' | 'blur' | 'pixelate'; x: number; y: number; x2: number; y2: number; color: string }
   | { type: 'text'; x: number; y: number; text: string; color: string };
 
 export interface Options {
@@ -101,7 +101,8 @@ const hexA = (hex: string, a: number) => `rgb(${[1, 3, 5].map((i) => parseInt(he
 
 /**
  * The screenshot with redactions and annotations, at its own resolution. Marks are in screenshot
- * pixels. Blur and pixelation change the real pixels, so the hidden text can't be recovered.
+ * pixels. A solid box leaves nothing of what was under it. Blur and pixelation change the real pixels,
+ * in steps coarse enough that a line of text can't be read, but some of its light and dark remains.
  */
 export function marked(img: CanvasImageSource & { width: number; height: number }, marks: Mark[], density: number): HTMLCanvasElement {
   const c = document.createElement('canvas');
@@ -110,12 +111,15 @@ export function marked(img: CanvasImageSource & { width: number; height: number 
   ctx.drawImage(img, 0, 0);
   const norm = (m: { x: number; y: number; x2: number; y2: number }) => ({ x: Math.min(m.x, m.x2), y: Math.min(m.y, m.y2), w: Math.abs(m.x2 - m.x), h: Math.abs(m.y2 - m.y) });
   for (const m of marks) {
-    if (m.type === 'blur' || m.type === 'pixelate') {
+    if (m.type === 'cover' || m.type === 'blur' || m.type === 'pixelate') {
       const r = norm(m);
+      // Outward to whole pixels, so no half-covered edge is left.
       const x = Math.max(0, Math.floor(r.x)), y = Math.max(0, Math.floor(r.y));
-      const w = Math.min(c.width - x, Math.ceil(r.w)), h = Math.min(c.height - y, Math.ceil(r.h));
-      if (w < 2 || h < 2) continue;
-      const cell = m.type === 'pixelate' ? Math.max(6, Math.round(8 * density)) : Math.max(4, Math.round(5 * density));
+      const w = Math.min(c.width, Math.ceil(r.x + r.w)) - x, h = Math.min(c.height, Math.ceil(r.y + r.h)) - y;
+      if (w < 1 || h < 1) continue;
+      if (m.type === 'cover') { ctx.fillStyle = m.color; ctx.fillRect(x, y, w, h); continue; }
+      // About as wide as a letter or wider: larger text needs a larger area, so the steps grow with it.
+      const cell = Math.round(Math.min(48 * density, Math.max(16 * density, Math.min(w, h) / 2)) * (m.type === 'pixelate' ? 1 : 0.75));
       const t = document.createElement('canvas');
       t.width = Math.max(1, Math.round(w / cell)); t.height = Math.max(1, Math.round(h / cell));
       const tc = t.getContext('2d')!;

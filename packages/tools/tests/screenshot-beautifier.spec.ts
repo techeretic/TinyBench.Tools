@@ -7,18 +7,18 @@ import { test, expect, openTool, settleToolTransitions, download } from './helpe
 import { fitScale, layout } from '../src/lib/beautify';
 
 /** Makes a fake screenshot (fine 1-pixel detail) in the page and pastes it, as ⌘V would. */
-async function paste(page: Page, w = 1600, h = 1000) {
-  await page.evaluate(async ([w, h]) => {
+async function paste(page: Page, w = 1600, h = 1000, number = '1234 5678 9012') {
+  await page.evaluate(async ([w, h, number]) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     const g = c.getContext('2d')!;
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 2) for (let x = (y / 2) % 2; x < w; x += 7) { g.fillStyle = `rgb(${(x * 3) % 255} ${(y * 5) % 255} 90)`; g.fillRect(x, y, 1, 1); }
-    g.fillStyle = '#111'; g.font = '28px sans-serif'; g.fillText('Account number 1234 5678 9012', 100, 200);
+    g.fillStyle = '#111'; g.font = '28px sans-serif'; g.fillText(`Account number ${number}`, 100, 200);
     const blob = await new Promise<Blob>((r) => c.toBlob((b) => r(b!), 'image/png'));
     const dt = new DataTransfer();
     dt.items.add(new File([blob], 'image.png', { type: 'image/png' }));
     window.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true }));
-  }, [w, h]);
+  }, [w, h, number] as const);
   await expect(page.getByTestId('sb-preview')).toBeVisible();
 }
 
@@ -124,7 +124,7 @@ test('pixelate and blur hide text; boxes, arrows and labels can be removed', asy
   await dragOn([80, 160], [560, 230]);
   await page.getByRole('radio', { name: 'Blur' }).click();
   await dragOn([900, 600], [1300, 800]);
-  await page.getByRole('radio', { name: 'Box' }).click();
+  await page.getByRole('radio', { name: 'Box', exact: true }).click();
   await dragOn([1000, 100], [1400, 300]);
   await page.getByRole('radio', { name: 'Arrow' }).click();
   await dragOn([700, 500], [950, 250]);
@@ -140,6 +140,41 @@ test('pixelate and blur hide text; boxes, arrows and labels can be removed', asy
 
   await page.getByRole('button', { name: 'Remove Box 3' }).click();
   await expect(page.getByRole('button', { name: /Remove Box/ })).toHaveCount(0);
+});
+
+test('a solid box leaves nothing, and pixelated or blurred numbers can hardly be told apart', async ({ page }) => {
+  test.setTimeout(150_000);
+  // Two screenshots that differ only in the number, covered the same way: what still differs
+  // between the results is what someone could read the number from.
+  const NUMBERS = ['1234 5678 9012', '8087 3365 2741'];
+  const l = layout(1600, 1000, { density: 2, padding: 64, frame: 'none', aspect: 0 });
+  const area = { x: 90, y: 150, w: 460, h: 80 };
+  const saved: Record<string, number[][]> = {};
+  for (const n of NUMBERS) {
+    await openTool(page, 'screenshot-beautifier');
+    await paste(page, 1600, 1000, n);
+    for (const how of ['none', 'Solid box', 'Pixelate', 'Blur']) {
+      if (how !== 'none') {
+        await page.getByRole('radio', { name: how }).click();
+        const canvas = page.getByTestId('sb-preview');
+        await canvas.scrollIntoViewIfNeeded();
+        const box = (await canvas.boundingBox())!;
+        const at = (x: number, y: number) => [box.x + ((l.x + x / 2) / l.w) * box.width, box.y + ((l.y + y / 2) / l.h) * box.height] as const;
+        await page.mouse.move(...at(area.x, area.y)); await page.mouse.down();
+        await page.mouse.move(...at(area.x + area.w, area.y + area.h), { steps: 3 }); await page.mouse.up();
+      }
+      const d = await download(page, () => page.getByRole('button', { name: 'Download PNG' }).click());
+      (saved[how] ??= []).push((await region(page, d.path, l.x * 2 + 100, l.y * 2 + 165, 430, 50)).px);
+      if (how !== 'none') await page.getByRole('button', { name: /^Remove / }).click();
+    }
+  }
+  /** The largest difference in brightness between the two, 0 to 255. */
+  const apart = ([a, b]: number[][]) => a.reduce((m, v, i) => Math.max(m, Math.abs(v - b[i])), 0);
+  expect(apart(saved.none)).toBeGreaterThan(200);
+  expect(new Set(saved['Solid box'][0].map((v, i) => `${i % 4}:${v}`)).size, 'one flat color').toBe(4);
+  expect(apart(saved['Solid box'])).toBe(0);
+  expect(apart(saved.Pixelate)).toBeLessThan(60);
+  expect(apart(saved.Blur)).toBeLessThan(40);
 });
 
 test('a huge screenshot stays within the canvas limit', async ({ page }) => {

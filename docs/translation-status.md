@@ -26,7 +26,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated |
-| categories, shared questions and offline notes | translated |
+| categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated and checked by AI |
@@ -75,7 +75,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated |
-| categories, shared questions and offline notes | translated |
+| categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated |
 | organize-pdf | translated and checked by AI |
@@ -124,7 +124,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated and checked by AI |
-| categories, shared questions and offline notes | translated |
+| categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated |
@@ -173,7 +173,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated |
-| categories, shared questions and offline notes | translated |
+| categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated |

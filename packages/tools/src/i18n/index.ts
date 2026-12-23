@@ -104,6 +104,32 @@ export function locale(): string {
 }
 
 export const number = (n: number, options?: Intl.NumberFormatOptions) => n.toLocaleString(locale(), options);
+/** Every digit and no thousands separators: a number in a text field, or to copy. */
+export const plainNumber = (n: number) => number(n, { useGrouping: false, maximumFractionDigits: 20 });
+/** "." or ",", as the page writes 1.5. */
+export const decimalSign = () => new Intl.NumberFormat(locale()).formatToParts(1.5).find((p) => p.type === 'decimal')?.value ?? '.';
+/**
+ * A number a person typed, with either decimal sign: "1.5" and "1,5" are the same number on every
+ * page. Only "1.234" and "1,234" can mean two things, and there the page's language decides. NaN
+ * for what isn't clearly a number, so nothing is ever read as another number without a sign of it.
+ */
+export function parseNumber(text: string): number {
+  const s = text.trim().replace(/\s/g, ' ').replace(/’/g, "'").replace(/^\u2212/, '-');
+  const m = /^([+-]?)([\d., ']+)(e[+-]?\d+)?$/i.exec(s);
+  if (!m || !/\d/.test(m[2])) return NaN;
+  const [, sign, body, exponent = ''] = m;
+  const signs = body.match(/[.,]/g) ?? [];
+  const last = signs[signs.length - 1] ?? '';
+  const at = body.lastIndexOf(last);
+  let point = signs.length > 0;
+  if (signs.length > 1 && signs.every((x) => x === last)) point = false; // 1,234,567
+  else if (signs.length === 1 && last !== decimalSign() && !exponent && /^[1-9]\d{0,2}.\d{3}$/.test(body)) point = false; // 1,234
+  const whole = point ? body.slice(0, at) : body, fraction = point ? body.slice(at + 1) : '';
+  // Thousands, or the Indian 12,34,567, all with the same separator.
+  const grouped = /^\d{1,3}(?:([., '])\d{3}(?:\1\d{3})*)?$/.test(whole) || /^\d{1,2}([., '])(?:\d{2}\1)*\d{3}$/.test(whole);
+  if (!(grouped || /^\d*$/.test(whole)) || !/^\d*$/.test(fraction)) return NaN;
+  return Number(`${sign}${whole.replace(/\D/g, '') || '0'}.${fraction || '0'}${exponent}`);
+}
 /** Without options: the short date. */
 export const date = (d: Date | number, options?: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(), options).format(d);
 /** The short date and the time, to the second. */

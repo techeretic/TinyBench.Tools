@@ -208,3 +208,67 @@ test('redact: boxes burn in, the text under them is gone, other pages untouched 
   expect(Math.round(out.getPage(0).getWidth())).toBe(595);
   expect(Math.round(out.getPage(0).getHeight())).toBe(842);
 });
+
+test('redact: "Box all matches" covers every letter of a match, and not its neighbours', async ({ page }) => {
+  const { PDFDocument, StandardFonts, degrees, pushGraphicsState, popGraphicsState, setCharacterSpacing, setWordSpacing, setCharacterSqueeze } = await import('pdf-lib');
+  // Runs whose letters differ a lot in width, so a guess from the number of characters is far off.
+  const CASES = [
+    { text: 'MR WILLIAM HAMMOND, bill still in the till, ID 12345678', q: 'William Hammond' },
+    { text: 'Social Security number: 123-45-6789 (filed in full)', q: '123-45-6789' },
+    { text: 'The initial bill is still with little Emma Hammond', q: 'emma hammond' },
+    { text: 'Patient ID: 4471882, Willowmere Medical Group, MMXWW', q: '4471882', font: StandardFonts.TimesRomanItalic },
+    { text: 'illicit little WWWW lilt', q: 'wwww', spacing: 1, word: 6 },
+    { text: 'illicit little MMMM lilt', q: 'mmmm', squeeze: 60 },
+    { text: 'ill WW ill MM ill WW ill', q: 'ww', n: 2 },
+    { text: 'illicit little OMWOMW lilt', q: 'omwomw', turned: true },
+  ];
+  const SIZE = 14, X = 40, Y = 100, W = 600, H = 400;
+  for (const c of CASES) {
+    const doc = await PDFDocument.create();
+    const font = await doc.embedFont(c.font ?? StandardFonts.Helvetica);
+    const p = doc.addPage([W, H]);
+    p.pushOperators(pushGraphicsState(), setCharacterSpacing(c.spacing ?? 0), setWordSpacing(c.word ?? 0), setCharacterSqueeze(c.squeeze ?? 100));
+    p.drawText(c.text, { x: X, y: Y, size: SIZE, font, rotate: degrees(c.turned ? 90 : 0) });
+    p.pushOperators(popGraphicsState());
+    /** Where a piece of the text starts or ends, from the font's own widths. */
+    const upTo = (n: number) => { const s = c.text.slice(0, n); return ([...s].reduce((w, ch) => w + font.widthOfTextAtSize(ch, SIZE), 0) + n * (c.spacing ?? 0) + (s.split(' ').length - 1) * (c.word ?? 0)) * ((c.squeeze ?? 100) / 100); };
+    await openTool(page, 'redact-pdf');
+    await page.locator('input[type=file]').setInputFiles({ name: 'case.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await doc.save()) });
+    await page.locator('#rd-q').fill(c.q);
+    await page.getByRole('button', { name: 'Box all matches' }).click();
+    await expect(page.locator('.rd-box'), c.q).toHaveCount(c.n ?? 1);
+    const boxes = await page.locator('.rd-box').evaluateAll((els) => els.map((el) => {
+      const r = el.getBoundingClientRect(), s = el.closest('[data-testid=rd-stage]')!.getBoundingClientRect();
+      return { x: (r.x - s.x) / s.width, y: (r.y - s.y) / s.height, w: r.width / s.width, h: r.height / s.height };
+    }));
+    const low = c.text.toLowerCase();
+    for (let i = low.indexOf(c.q.toLowerCase()), k = 0; i >= 0; i = low.indexOf(c.q.toLowerCase(), i + c.q.length), k++) {
+      const from = upTo(i), to = upTo(i + c.q.length) - (c.spacing ?? 0) * ((c.squeeze ?? 100) / 100);
+      // Along the text: across the page, or up it when turned.
+      const [b0, b1] = c.turned ? [H * (1 - boxes[k].y - boxes[k].h) - Y, H * (1 - boxes[k].y) - Y] : [boxes[k].x * W - X, (boxes[k].x + boxes[k].w) * W - X];
+      expect(b0, `${c.q}: start`).toBeLessThanOrEqual(from - 0.5);
+      expect(b1, `${c.q}: end`).toBeGreaterThanOrEqual(to + 0.5);
+      expect(b0, `${c.q}: not much before it`).toBeGreaterThan(from - 4);
+      expect(b1, `${c.q}: not much after it`).toBeLessThan(to + 4);
+    }
+  }
+});
+
+test('redact: "Box all matches" finds a match drawn in pieces or going on to the next line', async ({ page }) => {
+  const { PDFDocument, StandardFonts } = await import('pdf-lib');
+  const doc = await PDFDocument.create();
+  const [plain, bold] = [await doc.embedFont(StandardFonts.Helvetica), await doc.embedFont(StandardFonts.HelveticaBold)];
+  const p = doc.addPage([600, 400]);
+  // "Will" + "iam" in two fonts, then the surname on the next line.
+  p.drawText('Dear Will', { x: 40, y: 300, size: 14, font: plain });
+  p.drawText('iam', { x: 40 + plain.widthOfTextAtSize('Dear Will', 14), y: 300, size: 14, font: bold });
+  p.drawText('Hammond, hello', { x: 40, y: 282, size: 14, font: plain });
+  await openTool(page, 'redact-pdf');
+  await page.locator('input[type=file]').setInputFiles({ name: 'pieces.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await doc.save()) });
+  await page.locator('#rd-q').fill('william hammond');
+  await page.getByRole('button', { name: 'Box all matches' }).click();
+  await expect(page.locator('.rd-box')).toHaveCount(3);
+  await page.locator('#rd-q').fill('dear hammond');
+  await page.getByRole('button', { name: 'Box all matches' }).click();
+  await expect(page.getByText(/No matches in the text layer/)).toBeVisible();
+});

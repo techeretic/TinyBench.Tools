@@ -124,6 +124,35 @@ test('a voice recording opens here from Voice Recorder', async ({ page, context 
   await expect(page.locator('.vr-take')).toHaveCount(1); // the recorder kept its take
 });
 
+test('no microphone stays on after two clicks, or when recording can’t start', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { given: MediaStream[]; answer: () => void };
+    const waiting: (() => void)[] = [];
+    w.given = [];
+    w.answer = () => waiting.splice(0).forEach((f) => f());
+    navigator.mediaDevices.getUserMedia = async () => {
+      await new Promise<void>((r) => waiting.push(r));
+      const ac = new AudioContext(); const o = ac.createOscillator(); const d = ac.createMediaStreamDestination();
+      o.connect(d); o.start(); w.given.push(d.stream); return d.stream;
+    };
+  });
+  const answer = () => page.evaluate(() => (window as unknown as { answer: () => void }).answer());
+  const mics = () => page.evaluate(() => (window as unknown as { given: MediaStream[] }).given.map((s) => s.getTracks()[0].readyState));
+  await openTool(page, 'transcribe-audio');
+  const record = page.getByRole('button', { name: /^Record/ });
+  await record.dblclick();
+  await answer();
+  await page.waitForTimeout(600);
+  await page.getByRole('button', { name: 'Stop recording' }).click();
+  await expect(page.locator('.dropzone')).toContainText(/recording-/);
+  expect(await mics()).toEqual(['ended']);
+  await page.evaluate(() => { window.MediaRecorder = class { static isTypeSupported() { return true; } constructor() { throw new Error('no recorder'); } } as unknown as typeof MediaRecorder; });
+  await record.click();
+  await answer();
+  await expect(page.getByRole('alert')).toContainText('no recorder');
+  expect(await mics()).toEqual(['ended', 'ended']);
+});
+
 for (const scheme of ['light', 'dark'] as const) {
   test(`accessibility with a file loaded, ${scheme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
