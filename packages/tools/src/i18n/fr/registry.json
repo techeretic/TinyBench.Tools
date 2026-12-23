@@ -2209,6 +2209,43 @@
       "faq": [
         "privacy"
       ]
+    },
+    "invoice-generator": {
+      "name": "Générateur de factures",
+      "summary": "Créez une facture PDF avec lignes, taxe et remise.",
+      "description": "Créez une facture PDF soignée dans votre navigateur : vos informations et votre logo, votre client, les lignes de la facture, la taxe et la remise dans n’importe quelle devise, ainsi que des notes pour les informations de paiement. L’outil conserve vos informations et le numéro de la prochaine facture dans ce navigateur : la suivante ne prend que quelques secondes.",
+      "keywords": [
+        "générateur de factures",
+        "créer une facture",
+        "faire une facture",
+        "modèle de facture",
+        "facture pdf",
+        "facture en ligne",
+        "facture freelance",
+        "facture auto-entrepreneur",
+        "facturation",
+        "reçu"
+      ],
+      "howTo": [
+        "Remplissez vos informations, celles de votre client et les lignes de la facture.",
+        "Réglez la devise, le taux de la taxe et une éventuelle remise ; les totaux et l’aperçu se mettent à jour pendant la saisie.",
+        "Téléchargez le PDF. Vos informations et le numéro de la prochaine facture sont conservés pour la prochaine fois."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Où mes informations sont-elles conservées ?",
+          "a": "Uniquement dans le stockage local de ce navigateur : vos propres informations, le logo, les notes et le numéro de la prochaine facture. Rien n’est envoyé nulle part. Vous pouvez les supprimer dans les Réglages."
+        },
+        {
+          "q": "Comment la taxe est-elle calculée ?",
+          "a": "Chaque ligne est arrondie à la plus petite unité de la devise, puis la remise est déduite du sous-total, et la taxe est ajoutée sur ce qui reste."
+        },
+        {
+          "q": "Puis-je écrire dans d’autres langues ?",
+          "a": "Oui. Les noms, les adresses et les descriptions peuvent utiliser la plupart des écritures ; les polices Noto Sans nécessaires sont téléchargées la première fois."
+        }
+      ]
     }
   }
 }

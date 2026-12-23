@@ -2169,6 +2169,42 @@
       "faq": [
         "privacy"
       ]
+    },
+    "invoice-generator": {
+      "name": "Rechnung erstellen",
+      "summary": "Eine PDF-Rechnung mit Positionen, Steuer und Rabatt.",
+      "description": "Erstelle eine übersichtliche PDF-Rechnung in deinem Browser: deine Angaben und dein Logo, dein Kunde, Rechnungspositionen, Steuer und Rabatt in jeder Währung, dazu Hinweise mit den Zahlungsangaben. Das Tool merkt sich deine Angaben und die nächste Rechnungsnummer in diesem Browser. So dauert die nächste nur Sekunden.",
+      "keywords": [
+        "rechnung erstellen",
+        "rechnung schreiben",
+        "rechnungsgenerator",
+        "rechnungsvorlage",
+        "rechnung pdf",
+        "rechnung vorlage",
+        "rechnung freiberufler",
+        "rechnung online erstellen",
+        "quittung"
+      ],
+      "howTo": [
+        "Trage deine Angaben, deinen Kunden und die Rechnungspositionen ein.",
+        "Stelle Währung, Steuersatz und bei Bedarf einen Rabatt ein. Summen und Vorschau ändern sich beim Tippen.",
+        "Lade das PDF herunter. Deine Angaben und die nächste Rechnungsnummer sind für das nächste Mal gespeichert."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Wo werden meine Angaben gespeichert?",
+          "a": "Nur im lokalen Speicher dieses Browsers: deine eigenen Angaben, das Logo, die Hinweise und die nächste Rechnungsnummer. Nichts wird irgendwohin gesendet. Du kannst sie in den Einstellungen löschen."
+        },
+        {
+          "q": "Wie wird die Steuer berechnet?",
+          "a": "Jede Position wird auf die kleinste Einheit der Währung gerundet. Dann wird der Rabatt von der Zwischensumme abgezogen und auf den Rest die Steuer aufgeschlagen."
+        },
+        {
+          "q": "Kann ich in anderen Sprachen schreiben?",
+          "a": "Ja. Namen, Adressen und Beschreibungen können in den meisten Schriften stehen. Die nötigen Noto-Sans-Schriften werden beim ersten Mal heruntergeladen."
+        }
+      ]
     }
   }
 }

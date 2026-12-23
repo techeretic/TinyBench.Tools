@@ -2116,6 +2116,43 @@
       "faq": [
         "privacy"
       ]
+    },
+    "invoice-generator": {
+      "name": "Generador de facturas",
+      "summary": "Crea una factura en PDF con conceptos, impuestos y descuento.",
+      "description": "Crea una factura limpia en PDF en tu navegador: tus datos y tu logotipo, tu cliente, los conceptos, los impuestos y el descuento en cualquier moneda, además de notas con los datos de pago. Recuerda tus datos y el número de la próxima factura en este navegador, así que la siguiente te lleva segundos.",
+      "keywords": [
+        "generador de facturas",
+        "crear factura",
+        "hacer factura",
+        "plantilla de factura",
+        "factura pdf",
+        "modelo de factura",
+        "factura autónomo",
+        "factura freelance",
+        "facturación",
+        "recibo"
+      ],
+      "howTo": [
+        "Rellena tus datos, los de tu cliente y los conceptos.",
+        "Define la moneda, el porcentaje de impuesto y un descuento si lo hay; los totales y la vista previa se actualizan mientras escribes.",
+        "Descarga el PDF. Tus datos y el número de la próxima factura se recuerdan para la próxima vez."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Dónde se guardan mis datos?",
+          "a": "Solo en el almacenamiento local de este navegador: tus propios datos, el logotipo, las notas y el número de la próxima factura. No se envía nada a ningún sitio. Puedes borrarlos en Ajustes."
+        },
+        {
+          "q": "¿Cómo se calculan los impuestos?",
+          "a": "Cada línea se redondea a la unidad más pequeña de la moneda, después se resta el descuento del subtotal y, por último, se suma el impuesto sobre lo que queda."
+        },
+        {
+          "q": "¿Puedo escribir en otros idiomas?",
+          "a": "Sí. Los nombres, las direcciones y las descripciones pueden usar la mayoría de los alfabetos; las fuentes Noto Sans necesarias se descargan la primera vez."
+        }
+      ]
     }
   }
 }
