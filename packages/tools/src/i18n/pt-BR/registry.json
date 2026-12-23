@@ -2028,6 +2028,43 @@
       "faq": [
         "privacy"
       ]
+    },
+    "focus-timer": {
+      "name": "Temporizador de foco",
+      "summary": "Um temporizador de trabalho e pausa que continua contando em segundo plano.",
+      "description": "Trabalhe em sessões de foco com pausas curtas e uma pausa mais longa a cada algumas rodadas. Escolha suas durações ou uma predefinição (25/5, 50/10), veja o tempo restante no título da aba e, se quiser, receba um som ou uma notificação na área de trabalho a cada mudança. O tempo é calculado pelo relógio, então continua certo em uma aba em segundo plano.",
+      "keywords": [
+        "temporizador de foco",
+        "timer pomodoro",
+        "pomodoro",
+        "timer de foco",
+        "cronômetro de estudo",
+        "temporizador de estudo",
+        "técnica pomodoro",
+        "temporizador de intervalos",
+        "produtividade",
+        "contagem regressiva",
+        "25 5"
+      ],
+      "howTo": [
+        "Escolha uma predefinição ou defina a duração do foco, da pausa curta e da pausa longa.",
+        "Pressione “Iniciar” (ou a barra de espaço). O tempo restante aparece na página e no título da aba.",
+        "A cada mudança você ouve um aviso ou recebe uma notificação; inicie a próxima fase ou deixe que ela comece automaticamente."
+      ],
+      "faq": [
+        {
+          "q": "O tempo continua certo se eu mudar de aba?",
+          "a": "Sim. Os navegadores deixam os temporizadores mais lentos em abas em segundo plano, então este não conta segundos. Ele calcula o tempo restante pelo relógio a cada vez, por isso está certo quando você volta, mesmo depois que o computador ficou em suspensão. Com o início automático ligado, ele também passa pelas fases que terminaram enquanto você estava fora."
+        },
+        {
+          "q": "Por que ele pede para mostrar notificações?",
+          "a": "Só se você ativar as notificações na área de trabalho, para avisar quando uma fase termina enquanto você está em outro aplicativo. Você pode recusar e ainda usar o som ou acompanhar o título da aba."
+        },
+        {
+          "q": "Minhas configurações ficam salvas?",
+          "a": "Suas durações e opções ficam salvas no armazenamento local deste navegador. Nada é enviado para lugar nenhum, e o temporizador em si não é salvo: se você recarregar a página, ele começa do zero."
+        }
+      ]
     }
   }
 }

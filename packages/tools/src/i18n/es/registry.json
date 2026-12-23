@@ -2031,6 +2031,43 @@
       "faq": [
         "privacy"
       ]
+    },
+    "focus-timer": {
+      "name": "Temporizador de concentración",
+      "summary": "Un temporizador de trabajo y descanso que sigue contando en segundo plano.",
+      "description": "Trabaja en sesiones de concentración con descansos cortos y uno más largo cada varias rondas. Elige tus duraciones o un preajuste (25/5, 50/10), mira el tiempo restante en el título de la pestaña y, si quieres, recibe un sonido o una notificación de escritorio en cada cambio. El tiempo se calcula con el reloj, así que sigue siendo correcto en una pestaña en segundo plano.",
+      "keywords": [
+        "temporizador pomodoro",
+        "pomodoro",
+        "temporizador de concentración",
+        "temporizador de estudio",
+        "temporizador de trabajo",
+        "técnica pomodoro",
+        "temporizador de intervalos",
+        "productividad",
+        "cuenta atrás",
+        "cuenta regresiva",
+        "25 5"
+      ],
+      "howTo": [
+        "Elige un preajuste o define la duración de la concentración, del descanso corto y del descanso largo.",
+        "Pulsa «Iniciar» (o la barra espaciadora). El tiempo restante se ve en la página y en el título de la pestaña.",
+        "En cada cambio oyes un aviso o recibes una notificación; inicia la fase siguiente, o deja que empiece automáticamente."
+      ],
+      "faq": [
+        {
+          "q": "¿Sigue contando el tiempo si cambio de pestaña?",
+          "a": "Sí. Los navegadores ralentizan los temporizadores de las pestañas en segundo plano, así que este no cuenta segundos. Calcula cada vez el tiempo restante a partir del reloj, por lo que es correcto cuando vuelves, incluso después de que tu dispositivo haya estado en suspensión. Con el inicio automático activado, también recorre las fases que terminaron mientras no estabas."
+        },
+        {
+          "q": "¿Por qué pide permiso para mostrar notificaciones?",
+          "a": "Solo si activas las notificaciones de escritorio, para poder avisarte de que termina una fase mientras estás en otra aplicación. Puedes decir que no y usar el sonido o mirar el título de la pestaña."
+        },
+        {
+          "q": "¿Se guardan mis ajustes?",
+          "a": "Tus duraciones y opciones se recuerdan en el almacenamiento local de este navegador. No se envía nada a ningún sitio, y el temporizador en sí no se guarda: si recargas la página, empieza de cero."
+        }
+      ]
     }
   }
 }

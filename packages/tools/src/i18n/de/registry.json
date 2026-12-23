@@ -2082,6 +2082,43 @@
       "faq": [
         "privacy"
       ]
+    },
+    "focus-timer": {
+      "name": "Fokus-Timer",
+      "summary": "Ein Timer für Arbeit und Pausen, der auch im Hintergrund richtig läuft.",
+      "description": "Arbeite in konzentrierten Einheiten mit kurzen Pausen und einer längeren Pause nach einigen Runden. Wähle eigene Längen oder eine Vorgabe (25/5, 50/10), sieh die verbleibende Zeit im Titel des Tabs und lass dir auf Wunsch jeden Wechsel mit einem Ton oder einer Desktop-Benachrichtigung melden. Die Zeit wird anhand der Uhr berechnet und stimmt deshalb auch in einem Tab im Hintergrund.",
+      "keywords": [
+        "fokus timer",
+        "pomodoro timer",
+        "pomodoro",
+        "arbeitstimer",
+        "pausentimer",
+        "lerntimer",
+        "intervall timer",
+        "pomodoro technik",
+        "produktivität",
+        "countdown",
+        "25 5"
+      ],
+      "howTo": [
+        "Wähle eine Vorgabe oder stelle die Länge für Fokus, kurze Pause und lange Pause ein.",
+        "Drücke „Start“ (oder die Leertaste). Die verbleibende Zeit steht auf der Seite und im Titel des Tabs.",
+        "Bei jedem Wechsel hörst du einen Ton oder bekommst eine Benachrichtigung. Starte die nächste Phase selbst oder lass sie automatisch starten."
+      ],
+      "faq": [
+        {
+          "q": "Stimmt die Zeit, wenn ich den Tab wechsle?",
+          "a": "Ja. Browser verlangsamen Timer in Hintergrund-Tabs, deshalb zählt dieser keine Sekunden. Er berechnet die verbleibende Zeit jedes Mal anhand der Uhr und stimmt daher, wenn du zurückkommst, auch nachdem dein Computer im Ruhezustand war. Mit automatischem Start holt er auch die Phasen nach, die in deiner Abwesenheit abgelaufen sind."
+        },
+        {
+          "q": "Warum fragt er, ob er Benachrichtigungen anzeigen darf?",
+          "a": "Nur wenn du Desktop-Benachrichtigungen einschaltest, damit du vom Ende einer Phase erfährst, während du in einer anderen App bist. Du kannst ablehnen und trotzdem den Ton nutzen oder auf den Titel des Tabs achten."
+        },
+        {
+          "q": "Werden meine Einstellungen gespeichert?",
+          "a": "Deine Längen und Optionen bleiben im lokalen Speicher dieses Browsers. Nichts wird irgendwohin gesendet, und der Timer selbst wird nicht gespeichert: Wenn du die Seite neu lädst, beginnt er von vorn."
+        }
+      ]
     }
   }
 }

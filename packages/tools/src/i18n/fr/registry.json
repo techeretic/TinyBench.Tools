@@ -2125,6 +2125,43 @@
       "faq": [
         "privacy"
       ]
+    },
+    "focus-timer": {
+      "name": "Minuteur de concentration",
+      "summary": "Un minuteur de travail et de pause qui reste juste en arrière-plan.",
+      "description": "Travaillez par sessions de concentration avec des pauses courtes, et une pause plus longue après quelques tours. Choisissez vos durées ou un préréglage (25/5, 50/10), voyez le temps restant dans le titre de l’onglet et, si vous le souhaitez, recevez un son ou une notification sur le bureau à chaque changement. Le temps est calculé à partir de l’horloge : il reste donc juste dans un onglet en arrière-plan.",
+      "keywords": [
+        "minuteur pomodoro",
+        "pomodoro",
+        "minuteur de concentration",
+        "timer pomodoro",
+        "minuteur de travail",
+        "minuteur pour étudier",
+        "technique pomodoro",
+        "minuteur à intervalles",
+        "productivité",
+        "compte à rebours",
+        "25 5"
+      ],
+      "howTo": [
+        "Choisissez un préréglage ou réglez la durée de la concentration, de la pause courte et de la pause longue.",
+        "Cliquez sur « Démarrer » (ou appuyez sur la barre d’espace). Le temps restant s’affiche sur la page et dans le titre de l’onglet.",
+        "À chaque changement, vous entendez un signal ou recevez une notification ; démarrez la phase suivante, ou laissez-la démarrer automatiquement."
+      ],
+      "faq": [
+        {
+          "q": "Le temps reste-t-il juste si je change d’onglet ?",
+          "a": "Oui. Les navigateurs ralentissent les minuteurs des onglets en arrière-plan, alors celui-ci ne compte pas les secondes. Il calcule à chaque fois le temps restant à partir de l’horloge : il est donc juste quand vous revenez, même après une mise en veille de votre ordinateur. Avec le démarrage automatique, il rejoue aussi les phases qui se sont terminées pendant votre absence."
+        },
+        {
+          "q": "Pourquoi demande-t-il à afficher des notifications ?",
+          "a": "Seulement si vous activez les notifications sur le bureau, afin de vous prévenir de la fin d’une phase quand vous êtes dans une autre application. Vous pouvez refuser et utiliser quand même le son ou surveiller le titre de l’onglet."
+        },
+        {
+          "q": "Mes réglages sont-ils enregistrés ?",
+          "a": "Vos durées et options sont conservées dans le stockage local de ce navigateur. Rien n’est envoyé nulle part, et le minuteur lui-même n’est pas enregistré : si vous rechargez la page, il repart de zéro."
+        }
+      ]
     }
   }
 }

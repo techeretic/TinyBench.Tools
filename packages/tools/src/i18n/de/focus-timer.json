@@ -1,0 +1,32 @@
+{
+  "work": "Fokus",
+  "short": "Kurze Pause",
+  "long": "Lange Pause",
+  "tabTitle": "{time} · {phase}",
+  "tabTitlePaused": "{time} · {phase} (pausiert)",
+  "workNow": "Zeit, dich zu konzentrieren.",
+  "shortNow": "Zeit für eine kurze Pause.",
+  "longNow": "Zeit für eine lange Pause.",
+  "pressStart": "{what} Drücke „Start“, wenn du bereit bist.",
+  "left": "Noch {time}",
+  "elapsed": "Verstrichene Zeit",
+  "round": "Runde {round} von {every}",
+  "sessions": {
+    "one": "{n} Einheit geschafft",
+    "other": "{n} Einheiten geschafft"
+  },
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Weiter",
+  "skip": "Überspringen",
+  "presets": "Vorgaben",
+  "longEvery": "Lange Pause alle",
+  "min": "Min.",
+  "rounds": "Runden",
+  "autoStart": "Nächste Phase automatisch starten",
+  "sound": "Bei jedem Wechsel einen Ton abspielen",
+  "notify": "Desktop-Benachrichtigung anzeigen",
+  "notifyMissing": "Dieser Browser unterstützt keine Benachrichtigungen.",
+  "notifyBlocked": "Benachrichtigungen sind für diese Website blockiert. Erlaube sie in den Website-Einstellungen deines Browsers, um diese Option zu nutzen.",
+  "note": "Die Zeit wird anhand der Uhr berechnet. Sie stimmt also auch in einem Tab im Hintergrund oder nachdem dein Computer im Ruhezustand war. Die Einstellungen merkt sich dieser Browser. Mit der Leertaste startest und pausierst du."
+}

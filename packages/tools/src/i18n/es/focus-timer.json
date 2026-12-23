@@ -1,0 +1,32 @@
+{
+  "work": "Concentración",
+  "short": "Descanso corto",
+  "long": "Descanso largo",
+  "tabTitle": "{time} · {phase}",
+  "tabTitlePaused": "{time} · {phase} (en pausa)",
+  "workNow": "Es hora de concentrarse.",
+  "shortNow": "Es hora de un descanso corto.",
+  "longNow": "Es hora de un descanso largo.",
+  "pressStart": "{what} Pulsa «Iniciar» cuando quieras empezar.",
+  "left": "Quedan {time}",
+  "elapsed": "Tiempo transcurrido",
+  "round": "Ronda {round} de {every}",
+  "sessions": {
+    "one": "{n} sesión completada",
+    "other": "{n} sesiones completadas"
+  },
+  "start": "Iniciar",
+  "pause": "Pausar",
+  "resume": "Continuar",
+  "skip": "Saltar",
+  "presets": "Preajustes",
+  "longEvery": "Descanso largo cada",
+  "min": "min",
+  "rounds": "rondas",
+  "autoStart": "Iniciar la fase siguiente automáticamente",
+  "sound": "Reproducir un sonido en cada cambio",
+  "notify": "Mostrar una notificación de escritorio",
+  "notifyMissing": "Este navegador no admite notificaciones.",
+  "notifyBlocked": "Las notificaciones están bloqueadas para este sitio. Permítelas en los ajustes del sitio de tu navegador para usar esta opción.",
+  "note": "El tiempo se calcula con el reloj, así que sigue siendo correcto en una pestaña en segundo plano o después de que tu dispositivo haya estado en suspensión. Los ajustes se recuerdan en este navegador. Pulsa la barra espaciadora para iniciar o pausar."
+}

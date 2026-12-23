@@ -1,0 +1,32 @@
+{
+  "work": "Foco",
+  "short": "Pausa curta",
+  "long": "Pausa longa",
+  "tabTitle": "{time} · {phase}",
+  "tabTitlePaused": "{time} · {phase} (pausado)",
+  "workNow": "Hora de focar.",
+  "shortNow": "Hora de uma pausa curta.",
+  "longNow": "Hora de uma pausa longa.",
+  "pressStart": "{what} Pressione “Iniciar” quando quiser começar.",
+  "left": "Faltam {time}",
+  "elapsed": "Tempo decorrido",
+  "round": "Rodada {round} de {every}",
+  "sessions": {
+    "one": "{n} sessão concluída",
+    "other": "{n} sessões concluídas"
+  },
+  "start": "Iniciar",
+  "pause": "Pausar",
+  "resume": "Continuar",
+  "skip": "Pular",
+  "presets": "Predefinições",
+  "longEvery": "Pausa longa a cada",
+  "min": "min",
+  "rounds": "rodadas",
+  "autoStart": "Iniciar a próxima fase automaticamente",
+  "sound": "Tocar um som a cada mudança",
+  "notify": "Mostrar uma notificação na área de trabalho",
+  "notifyMissing": "Este navegador não oferece suporte a notificações.",
+  "notifyBlocked": "As notificações estão bloqueadas para este site. Permita-as nas configurações do site no navegador para usar esta opção.",
+  "note": "O tempo é calculado pelo relógio, então continua certo em uma aba em segundo plano ou depois que o computador fica em suspensão. As configurações ficam salvas neste navegador. Pressione a barra de espaço para iniciar ou pausar."
+}
