@@ -11,7 +11,7 @@
   "copyBlocked": "Dieser Browser hat das Kopieren von Bildern nicht erlaubt. Nutze „PNG herunterladen“.",
   "saved": "{file} gespeichert: {w} × {h}, {size}.",
   "saveFailed": "Dieser Browser konnte das Bild nicht speichern.",
-  "scaled": "Auf etwa 16 Megapixel verkleinert. Mehr können die meisten Handys nicht anzeigen.",
+  "scaled": "Auf etwa 16 Megapixel verkleinert. Mehr können Handys nicht anzeigen.",
   "preview": "Vorschau des gestalteten Screenshots",
   "pastedName": "screenshot",
   "styledFile": "{name}.gestaltet{scale}.png",

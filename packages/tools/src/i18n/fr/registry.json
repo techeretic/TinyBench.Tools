@@ -1316,7 +1316,7 @@
         },
         {
           "q": "La qualité et le format de la photo sont-ils conservés ?",
-          "a": "Les photos JPEG, PNG et WebP sont enregistrées dans le même format et en taille réelle (JPEG et WebP avec une qualité de 92 %). Les autres formats, comme HEIC ou AVIF, sont enregistrés en JPEG. Les photos de plus de 16 mégapixels sont réduites à 16, le maximum que la plupart des navigateurs de téléphone peuvent dessiner, et l’outil vous le signale."
+          "a": "Les photos JPEG, PNG et WebP sont enregistrées dans le même format et en taille réelle (JPEG et WebP avec une qualité de 92 %). Les autres formats, comme HEIC ou AVIF, sont enregistrés en JPEG. Les photos de plus de 16 mégapixels sont réduites à 16, le maximum que les navigateurs de téléphone peuvent dessiner, et l’outil vous le signale."
         },
         {
           "q": "Puis-je utiliser mon logo ?",

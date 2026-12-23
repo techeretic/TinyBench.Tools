@@ -1270,7 +1270,7 @@
         },
         {
           "q": "Bleiben Qualität und Format des Fotos erhalten?",
-          "a": "JPEG-, PNG- und WebP-Fotos werden im selben Format und in voller Größe gespeichert (JPEG und WebP mit 92 % Qualität). Andere Formate wie HEIC oder AVIF werden als JPEG gespeichert. Fotos mit mehr als 16 Megapixeln werden auf 16 verkleinert, mehr können die meisten Handy-Browser nicht darstellen. Das Tool sagt es dir."
+          "a": "JPEG-, PNG- und WebP-Fotos werden im selben Format und in voller Größe gespeichert (JPEG und WebP mit 92 % Qualität). Andere Formate wie HEIC oder AVIF werden als JPEG gespeichert. Fotos mit mehr als 16 Megapixeln werden auf 16 verkleinert, mehr können Handy-Browser nicht darstellen. Das Tool sagt es dir."
         },
         {
           "q": "Kann ich mein Logo verwenden?",

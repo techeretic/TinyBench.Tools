@@ -52,10 +52,10 @@
   "savedZip": {
     "other": "{n} photos enregistrées dans {file} ({size})."
   },
-  "scaledIt": "Elle a été réduite à 16 mégapixels, le maximum que la plupart des navigateurs de téléphone peuvent dessiner.",
+  "scaledIt": "Elle a été réduite à 16 mégapixels, le maximum que les navigateurs de téléphone peuvent dessiner.",
   "scaled": {
-    "one": "{n} a été réduite à 16 mégapixels, le maximum que la plupart des navigateurs de téléphone peuvent dessiner.",
-    "other": "{n} ont été réduites à 16 mégapixels, le maximum que la plupart des navigateurs de téléphone peuvent dessiner."
+    "one": "{n} a été réduite à 16 mégapixels, le maximum que les navigateurs de téléphone peuvent dessiner.",
+    "other": "{n} ont été réduites à 16 mégapixels, le maximum que les navigateurs de téléphone peuvent dessiner."
   },
   "batch": "Photos de ce lot",
   "zipFile": "images-avec-filigrane.zip"

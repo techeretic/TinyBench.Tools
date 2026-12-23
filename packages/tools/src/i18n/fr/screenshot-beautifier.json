@@ -11,7 +11,7 @@
   "copyBlocked": "Ce navigateur n’a pas autorisé la copie d’images. Utilisez « Télécharger le PNG ».",
   "saved": "{file} enregistré : {w} × {h}, {size}.",
   "saveFailed": "Ce navigateur n’a pas pu enregistrer l’image.",
-  "scaled": "Réduite à environ 16 mégapixels, le maximum que la plupart des téléphones peuvent afficher.",
+  "scaled": "Réduite à environ 16 mégapixels, le maximum que les téléphones peuvent afficher.",
   "preview": "Aperçu de la capture mise en forme",
   "pastedName": "capture",
   "styledFile": "{name}.embellie{scale}.png",

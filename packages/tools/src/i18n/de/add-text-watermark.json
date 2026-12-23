@@ -52,10 +52,10 @@
   "savedZip": {
     "other": "{n} Fotos in {file} gespeichert ({size})."
   },
-  "scaledIt": "Es wurde auf 16 Megapixel verkleinert. Mehr können die meisten Handy-Browser nicht darstellen.",
+  "scaledIt": "Es wurde auf 16 Megapixel verkleinert. Mehr können Handy-Browser nicht darstellen.",
   "scaled": {
-    "one": "{n} wurde auf 16 Megapixel verkleinert. Mehr können die meisten Handy-Browser nicht darstellen.",
-    "other": "{n} wurden auf 16 Megapixel verkleinert. Mehr können die meisten Handy-Browser nicht darstellen."
+    "one": "{n} wurde auf 16 Megapixel verkleinert. Mehr können Handy-Browser nicht darstellen.",
+    "other": "{n} wurden auf 16 Megapixel verkleinert. Mehr können Handy-Browser nicht darstellen."
   },
   "batch": "Fotos in diesem Stapel",
   "zipFile": "bilder-mit-wasserzeichen.zip"

@@ -11,7 +11,7 @@
   "copyBlocked": "Este navegador não permitiu copiar imagens. Use “Baixar PNG”.",
   "saved": "{file} salvo: {w} × {h}, {size}.",
   "saveFailed": "Este navegador não conseguiu salvar a imagem.",
-  "scaled": "Reduzida para cerca de 16 megapixels, o máximo que a maioria dos celulares consegue exibir.",
+  "scaled": "Reduzida para cerca de 16 megapixels, o máximo que os celulares conseguem exibir.",
   "preview": "Prévia da captura estilizada",
   "pastedName": "captura",
   "styledFile": "{name}.estilizada{scale}.png",

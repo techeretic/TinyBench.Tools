@@ -13,7 +13,7 @@
   "lineUp": "Ausrichten",
   "fit": "Zweites an die Größe des ersten anpassen",
   "topleft": "Oben links, Originalgröße",
-  "scaled": "Verglichen mit {w} × {h}, auf 16 Megapixel verkleinert. Mehr können die meisten Handy-Browser nicht darstellen.",
+  "scaled": "Verglichen mit {w} × {h}, auf 16 Megapixel verkleinert. Mehr können Handy-Browser nicht darstellen.",
   "divider": "Trennlinie",
   "secondOpacity": "Deckkraft des zweiten Bildes",
   "drag": "Zum Vergleichen ziehen: links das erste Bild, rechts das zweite",

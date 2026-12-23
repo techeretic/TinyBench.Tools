@@ -13,7 +13,7 @@
   "lineUp": "Alinhar",
   "fit": "Ajustar a segunda ao tamanho da primeira",
   "topleft": "No canto superior esquerdo, tamanho real",
-  "scaled": "Comparadas em {w} × {h}, reduzidas para 16 megapixels, o máximo que a maioria dos navegadores de celular consegue desenhar.",
+  "scaled": "Comparadas em {w} × {h}, reduzidas para 16 megapixels, o máximo que os navegadores de celular conseguem desenhar.",
   "divider": "Linha divisória",
   "secondOpacity": "Opacidade da segunda imagem",
   "drag": "Arraste para comparar: a primeira imagem à esquerda, a segunda à direita",

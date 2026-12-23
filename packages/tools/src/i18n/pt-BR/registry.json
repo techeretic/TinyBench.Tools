@@ -1225,7 +1225,7 @@
         },
         {
           "q": "A qualidade e o formato da foto são mantidos?",
-          "a": "Fotos JPEG, PNG e WebP são salvas no mesmo formato e em tamanho completo (JPEG e WebP com 92% de qualidade). Outros formatos, como HEIC ou AVIF, são salvos em JPEG. Fotos com mais de 16 megapixels são reduzidas para 16, o máximo que a maioria dos navegadores de celular consegue desenhar, e a ferramenta avisa."
+          "a": "Fotos JPEG, PNG e WebP são salvas no mesmo formato e em tamanho completo (JPEG e WebP com 92% de qualidade). Outros formatos, como HEIC ou AVIF, são salvos em JPEG. Fotos com mais de 16 megapixels são reduzidas para 16, o máximo que os navegadores de celular conseguem desenhar, e a ferramenta avisa."
         },
         {
           "q": "Posso usar meu logo?",

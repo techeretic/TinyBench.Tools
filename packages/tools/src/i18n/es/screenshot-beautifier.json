@@ -11,7 +11,7 @@
   "copyBlocked": "Este navegador no permitió copiar imágenes. Usa «Descargar PNG».",
   "saved": "Se guardó {file}: {w} × {h}, {size}.",
   "saveFailed": "Este navegador no pudo guardar la imagen.",
-  "scaled": "Se redujo a unos 16 megapíxeles, lo máximo que puede mostrar la mayoría de los teléfonos.",
+  "scaled": "Se redujo a unos 16 megapíxeles, lo máximo que pueden mostrar los teléfonos.",
   "preview": "Vista previa de la captura con estilo",
   "pastedName": "captura",
   "styledFile": "{name}.con-estilo{scale}.png",

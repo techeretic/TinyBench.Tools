@@ -52,10 +52,10 @@
   "savedZip": {
     "other": "{n} fotos salvas em {file} ({size})."
   },
-  "scaledIt": "Ela foi reduzida para 16 megapixels, o máximo que a maioria dos navegadores de celular consegue desenhar.",
+  "scaledIt": "Ela foi reduzida para 16 megapixels, o máximo que os navegadores de celular conseguem desenhar.",
   "scaled": {
-    "one": "{n} foi reduzida para 16 megapixels, o máximo que a maioria dos navegadores de celular consegue desenhar.",
-    "other": "{n} foram reduzidas para 16 megapixels, o máximo que a maioria dos navegadores de celular consegue desenhar."
+    "one": "{n} foi reduzida para 16 megapixels, o máximo que os navegadores de celular conseguem desenhar.",
+    "other": "{n} foram reduzidas para 16 megapixels, o máximo que os navegadores de celular conseguem desenhar."
   },
   "batch": "Fotos deste lote",
   "zipFile": "imagens-com-marca-dagua.zip"
