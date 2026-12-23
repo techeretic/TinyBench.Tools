@@ -4,5 +4,9 @@
   "dropAnother": "{name}: anderes Bild ablegen oder <u>auswählen</u>",
   "unreadable": "Dieses Bild konnte nicht gelesen werden. Vielleicht unterstützt dieser Browser das Format nicht.",
   "notAnImage": "Diese Datei konnte nicht als Bild geöffnet werden.",
-  "notAnImageNamed": "{name} konnte nicht als Bild geöffnet werden."
+  "notAnImageNamed": "{name} konnte nicht als Bild geöffnet werden.",
+  "unreadableNamed": "{name} konnte nicht gelesen werden. Vielleicht unterstützt dieser Browser das Format nicht.",
+  "noImages": "Diese Dateien sind keine Bilder.",
+  "failed": "Etwas ist schiefgelaufen: {message}",
+  "background": "Hintergrund"
 }

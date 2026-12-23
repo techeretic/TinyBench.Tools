@@ -1139,6 +1139,53 @@
           "a": "HEIC verwendet den Video-Codec HEVC, den die meisten Browser außerhalb von Apple-Geräten nicht enthalten. Dieses Tool bringt einen eigenen Open-Source-Decoder mit und funktioniert deshalb in jedem modernen Browser."
         }
       ]
+    },
+    "photo-editor": {
+      "name": "Fotos bearbeiten",
+      "summary": "Bearbeite Fotos mit Live-Reglern, Looks und Farblooks und speichere sie als JPEG, PNG, WebP oder AVIF.",
+      "description": "Eine kostenlose Fotobearbeitung, die in deinem Browser läuft. Passe Belichtung, Kontrast, Lichter, Tiefen, Weißabgleich, Sättigung, Schärfe, Klarheit, Vignette und Körnung mit Reglern an, die sofort wirken, auch bei großen Fotos, denn die Arbeit übernimmt dein Grafikchip. Beginne mit einem der fertigen Looks oder einem selbst gespeicherten, gib dem Foto mit einer .cube-LUT einen Farblook, schneide zu, drehe und vergleiche mit dem Original. Wende dieselbe Bearbeitung auf viele Fotos an und lade ein ZIP herunter. Deine Fotos verlassen nie dein Gerät.",
+      "keywords": [
+        "fotos bearbeiten",
+        "fotobearbeitung online",
+        "bilder bearbeiten",
+        "bildbearbeitung online",
+        "bildbearbeitung kostenlos",
+        "fotobearbeitung kostenlos",
+        "helligkeit und kontrast ändern",
+        "fotofilter",
+        "weißabgleich",
+        "lut auf foto anwenden",
+        "cube lut",
+        "mehrere fotos bearbeiten",
+        "belichtung korrigieren",
+        "vignette",
+        "filmkorn",
+        "foto schwarz weiß",
+        "in avif umwandeln"
+      ],
+      "howTo": [
+        "Lege ein oder mehrere Fotos ab.",
+        "Wähle einen Look oder bewege die Regler. Mit „Zum Vergleichen gedrückt halten“ siehst du das Original. „Zuschneiden und drehen“ ist ein eigener Modus ganz oben.",
+        "Wähle Format und Qualität und lade das Foto herunter, oder wende dieselbe Bearbeitung auf alle Fotos an und lade sie als ZIP herunter."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Fotos hochgeladen?",
+          "a": "Nein. Bearbeiten und Speichern passieren in deinem Browser, die Fotos bleiben also auf deinem Gerät. Sobald die Seite geladen ist, funktioniert es auch offline."
+        },
+        {
+          "q": "Bleiben die Kameradaten erhalten?",
+          "a": "Normalerweise enthält das gespeicherte Foto weder Kameradaten noch Standort. Setze ein Häkchen bei „Kameradaten behalten“, um sie in JPEG-Dateien zu übernehmen (die eingebettete Miniaturansicht, die noch das unbearbeitete Foto zeigen würde, wird weggelassen)."
+        },
+        {
+          "q": "Was ist eine .cube-LUT?",
+          "a": "Eine Farbtabelle: eine Datei, die jeder Farbe eine neue zuordnet. Video- und Fotoprogramme erzeugen damit Farblooks. Viele kostenlose und kostenpflichtige Looks gibt es als .cube-Dateien. Füge eine hinzu und stelle ihre Stärke ein."
+        },
+        {
+          "q": "Gibt es eine Größengrenze?",
+          "a": "Gespeicherte Fotos haben höchstens etwa 16 Megapixel, mehr kann der Browser eines iPhones nicht darstellen. Größere Fotos werden darauf verkleinert, und das Tool sagt es dir. Die Vorschau ist immer live."
+        }
+      ]
     }
   }
 }

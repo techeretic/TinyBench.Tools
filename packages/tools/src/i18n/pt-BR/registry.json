@@ -1096,6 +1096,52 @@
           "a": "O HEIC usa o codec de vídeo HEVC, que a maioria dos navegadores fora dos dispositivos Apple não inclui. Esta ferramenta traz seu próprio decodificador de código aberto, então funciona em qualquer navegador moderno."
         }
       ]
+    },
+    "photo-editor": {
+      "name": "Editor de fotos",
+      "summary": "Edite fotos com ajustes ao vivo, estilos e gradação de cores, e salve em JPEG, PNG, WebP ou AVIF.",
+      "description": "Um editor de fotos grátis que funciona no seu navegador. Ajuste exposição, contraste, realces, sombras, balanço de branco, saturação, nitidez, claridade, vinheta e granulação com controles que respondem na hora, mesmo em fotos grandes, porque o trabalho é feito pelo seu chip gráfico. Comece por um dos estilos prontos ou pelos que você salvou, adicione gradação de cores com uma LUT .cube, corte e gire, e compare com o original. Aplique as mesmas edições a várias fotos de uma vez e baixe um ZIP. Suas fotos nunca saem do seu dispositivo.",
+      "keywords": [
+        "editor de fotos",
+        "editar fotos",
+        "editor de fotos online",
+        "editar fotos grátis",
+        "editar foto online",
+        "ajustar brilho e contraste",
+        "filtros para fotos",
+        "balanço de branco",
+        "aplicar lut em foto",
+        "lut cube",
+        "editar várias fotos de uma vez",
+        "exposição da foto",
+        "vinheta",
+        "efeito de filme",
+        "foto preto e branco",
+        "converter para avif"
+      ],
+      "howTo": [
+        "Solte uma ou mais fotos.",
+        "Escolha um estilo ou mova os controles; use “Segure para comparar” para ver o original. “Cortar e girar” é um modo que fica no topo.",
+        "Escolha o formato e a qualidade, e baixe a foto ou aplique as mesmas edições a todas as fotos em um ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Minhas fotos são enviadas?",
+          "a": "Não. A edição e o salvamento acontecem no seu navegador, então as fotos ficam no seu dispositivo. Funciona sem conexão depois que a página é carregada."
+        },
+        {
+          "q": "Os dados da câmera são mantidos?",
+          "a": "Por padrão, a foto salva não tem dados da câmera nem localização. Marque “Manter os dados da câmera” para copiá-los para os arquivos JPEG (a miniatura embutida, que ainda mostraria a foto sem edição, fica de fora)."
+        },
+        {
+          "q": "O que é uma LUT .cube?",
+          "a": "Uma tabela de cores: um arquivo que transforma cada cor em outra, usado para gradação de cores em programas de vídeo e foto. Muitos estilos gratuitos e pagos vêm como arquivos .cube. Adicione um e defina a intensidade."
+        },
+        {
+          "q": "Existe limite de tamanho?",
+          "a": "As fotos são salvas com no máximo cerca de 16 megapixels, o limite do que o navegador de um iPhone consegue desenhar; fotos maiores são reduzidas a esse tamanho, e a ferramenta avisa. A prévia é sempre ao vivo."
+        }
+      ]
     }
   }
 }

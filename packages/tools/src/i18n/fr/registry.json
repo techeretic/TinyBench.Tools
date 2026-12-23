@@ -1185,6 +1185,54 @@
           "a": "Le HEIC utilise le codec vidéo HEVC, que la plupart des navigateurs n’intègrent pas en dehors des appareils Apple. Cet outil apporte son propre décodeur open source et fonctionne donc dans tout navigateur moderne."
         }
       ]
+    },
+    "photo-editor": {
+      "name": "Retouche photo",
+      "summary": "Retouchez des photos avec des réglages en direct, des styles et un étalonnage des couleurs, puis enregistrez en JPEG, PNG, WebP ou AVIF.",
+      "description": "Un outil de retouche photo gratuit qui fonctionne dans votre navigateur. Réglez l’exposition, le contraste, les hautes lumières, les ombres, la balance des blancs, la saturation, la netteté, la clarté, le vignettage et le grain avec des curseurs qui réagissent en direct, même sur de grandes photos, car c’est votre puce graphique qui fait le travail. Partez d’un des styles fournis ou de ceux que vous avez enregistrés, ajoutez un étalonnage des couleurs avec une LUT .cube, recadrez, pivotez et comparez avec l’original. Appliquez les mêmes retouches à tout un lot et téléchargez un ZIP. Vos photos ne quittent jamais votre appareil.",
+      "keywords": [
+        "retouche photo",
+        "retouche photo en ligne",
+        "retouche photo gratuit",
+        "éditeur photo",
+        "éditeur de photos en ligne",
+        "modifier une photo",
+        "retoucher une photo",
+        "régler luminosité contraste",
+        "filtre photo",
+        "balance des blancs",
+        "appliquer une lut photo",
+        "lut cube",
+        "retoucher plusieurs photos",
+        "exposition photo",
+        "vignettage",
+        "effet argentique",
+        "photo noir et blanc",
+        "convertir en avif"
+      ],
+      "howTo": [
+        "Déposez une ou plusieurs photos.",
+        "Choisissez un style ou déplacez les curseurs ; utilisez « Maintenir pour comparer » pour voir l’original. « Recadrer et pivoter » est un mode situé en haut.",
+        "Choisissez le format et la qualité, puis téléchargez la photo, ou appliquez les mêmes retouches à toutes les photos dans un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Mes photos sont-elles envoyées quelque part ?",
+          "a": "Non. La retouche et l’enregistrement se font dans votre navigateur : les photos restent sur votre appareil. L’outil fonctionne hors connexion une fois la page chargée."
+        },
+        {
+          "q": "Les données de prise de vue sont-elles conservées ?",
+          "a": "Par défaut, la photo enregistrée ne contient ni données de prise de vue ni localisation. Cochez « Conserver les données de prise de vue » pour les copier dans les fichiers JPEG (la miniature intégrée, qui montrerait encore la photo non retouchée, n’est pas reprise)."
+        },
+        {
+          "q": "Qu’est-ce qu’une LUT .cube ?",
+          "a": "Une table de correspondance des couleurs : un fichier qui associe à chaque couleur une nouvelle couleur, utilisé pour l’étalonnage dans les logiciels de vidéo et de photo. Beaucoup de styles gratuits et payants sont fournis sous forme de fichiers .cube. Ajoutez-en un et réglez son intensité."
+        },
+        {
+          "q": "Y a-t-il une limite de taille ?",
+          "a": "Les photos enregistrées sont limitées à environ 16 mégapixels, le maximum que le navigateur d’un iPhone peut dessiner ; les photos plus grandes sont réduites à cette taille, et l’outil vous le signale. L’aperçu est toujours en direct."
+        }
+      ]
     }
   }
 }

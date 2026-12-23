@@ -4,5 +4,9 @@
   "dropAnother": "{name}: suelta otra o <u>elígela</u>",
   "unreadable": "No se pudo leer esa imagen. Puede que este navegador no admita su formato.",
   "notAnImage": "Ese archivo no se pudo abrir como imagen.",
-  "notAnImageNamed": "{name} no se pudo abrir como imagen."
+  "notAnImageNamed": "{name} no se pudo abrir como imagen.",
+  "unreadableNamed": "No se pudo leer {name}. Puede que este navegador no admita su formato.",
+  "noImages": "Esos archivos no son imágenes.",
+  "failed": "Algo salió mal: {message}",
+  "background": "Fondo"
 }

@@ -4,5 +4,9 @@
   "dropAnother": "{name} : déposez-en une autre, ou <u>parcourez</u> vos fichiers",
   "unreadable": "Impossible de lire cette image. Ce navigateur ne prend peut-être pas son format en charge.",
   "notAnImage": "Impossible d’ouvrir ce fichier comme image.",
-  "notAnImageNamed": "Impossible d’ouvrir {name} comme image."
+  "notAnImageNamed": "Impossible d’ouvrir {name} comme image.",
+  "unreadableNamed": "Impossible de lire {name}. Ce navigateur ne prend peut-être pas son format en charge.",
+  "noImages": "Ces fichiers ne sont pas des images.",
+  "failed": "Une erreur s’est produite : {message}",
+  "background": "Arrière-plan"
 }
