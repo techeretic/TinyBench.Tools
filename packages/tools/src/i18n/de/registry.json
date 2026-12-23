@@ -1039,6 +1039,55 @@
       "faq": [
         "privacy"
       ]
+    },
+    "id-photo": {
+      "name": "Passbilder und Ausweisfotos erstellen",
+      "summary": "Mach aus einem Foto deines Gesichts ein Foto für Pass, Visum oder Ausweis in der richtigen Größe, mit Druckbogen.",
+      "description": "Erstelle aus einem beliebigen Foto deines Gesichts ein Foto für Pass, Visum oder Ausweis. Wähle das Dokument. Das Tool findet deine Augen und den Scheitel, richtet den Kopf gerade aus, bringt ihn nach den Regeln des Dokuments auf die richtige Größe und Position und ersetzt den Hintergrund durch Weiß oder Hellgrau. Eine Liste vergleicht Kopfhöhe und Augenlinie mit den erlaubten Bereichen und warnt bei schiefem Kopf, ungleichmäßigem Licht und wenig Details. Lade das Foto mit 300 DPI herunter, oder einen Druckbogen mit 4 × 6 Zoll oder 10 × 15 cm mit mehreren Kopien und Schnittmarken. Vorlagen gibt es für die USA, das Vereinigte Königreich, die EU und Schengen, Indien, Kanada und China. Dein Foto verlässt nie dein Gerät.",
+      "keywords": [
+        "passbild erstellen",
+        "passfoto erstellen",
+        "biometrisches passbild",
+        "passbild online",
+        "ausweisfoto",
+        "visum foto",
+        "passbild größe",
+        "passbild 35x45",
+        "foto 5x5",
+        "us visum foto",
+        "schengen visum foto",
+        "passbild drucken",
+        "passbilder 10x15",
+        "passbild weißer hintergrund",
+        "passbild selber machen"
+      ],
+      "howTo": [
+        "Wähle das Dokument und lade einmalig die zwei kleinen Modelle herunter (eines findet das Gesicht, das andere entfernt den Hintergrund, zusammen unter 5 MB).",
+        "Lege ein Foto von deinem Gesicht ab: gerade von vorn, Augen offen, gleichmäßiges Licht, Kopf und Schultern im Bild.",
+        "Prüfe Vorschau und Liste und passe bei Bedarf Größe oder Position des Kopfes an. Lade dann das Foto oder einen Druckbogen mit 4 × 6 Zoll / 10 × 15 cm herunter und drucke ihn in Originalgröße."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Foto hochgeladen?",
+          "a": "Nein. Das Gesicht wird in deinem Browser gesucht, und auch der Hintergrund wird dort entfernt und das Foto zusammengestellt. Nur die zwei kleinen Modelle werden heruntergeladen, einmalig."
+        },
+        {
+          "q": "Wird das Foto akzeptiert?",
+          "a": "Größe, Kopfhöhe und Augenlinie folgen den veröffentlichten Regeln der jeweiligen Behörde, und die Liste zeigt die gemessenen Werte. Ob das Foto angenommen wird, hängt auch von Dingen ab, die nur du prüfen kannst, etwa Gesichtsausdruck, Spiegelungen auf der Brille und Beleuchtung, und Ämter können streng sein. Vergleiche es deshalb mit den aktuellen Vorgaben der Behörde."
+        },
+        {
+          "q": "Wie drucke ich es?",
+          "a": "Lade den Druckbogen herunter und drucke ihn mit 100 % (Originalgröße) auf Fotopapier mit 4 × 6 Zoll oder 10 × 15 cm, zu Hause oder in einem Fotogeschäft. Schneide dann an den Marken entlang."
+        },
+        {
+          "q": "Wie groß ist die Datei?",
+          "a": "Genau so groß, wie es das Dokument bei 300 DPI verlangt, zum Beispiel 600 × 600 Pixel für ein Foto mit 2 × 2 Zoll und 413 × 531 Pixel für 35 × 45 mm. Die 300 DPI sind in der Datei vermerkt."
+        },
+        {
+          "q": "Welche Dokumente gibt es?",
+          "a": "Pass und Visum der USA (2 × 2 Zoll), Pass des Vereinigten Königreichs, Pass, Personalausweis und Visum für EU und Schengen (35 × 45 mm), Pass Indiens (35 × 45 mm) sowie Visum oder OCI (2 × 2 Zoll), Pass Kanadas (50 × 70 mm) und Pass und Visum Chinas (33 × 48 mm)."
+        }
+      ]
     }
   }
 }

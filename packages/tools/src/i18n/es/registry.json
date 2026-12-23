@@ -1000,6 +1000,56 @@
       "faq": [
         "privacy"
       ]
+    },
+    "id-photo": {
+      "name": "Fotos de pasaporte y carnet",
+      "summary": "Convierte una foto de tu cara en una foto de pasaporte, visa o carnet del tamaño correcto, con una hoja para imprimir.",
+      "description": "Haz una foto de pasaporte, visa o carnet a partir de cualquier foto de tu cara. Elige el documento y la herramienta localiza tus ojos y la parte más alta de la cabeza, endereza la cabeza, ajusta su tamaño y posición según las normas del documento y cambia el fondo por uno blanco o gris claro. Una lista compara la altura de la cabeza y la línea de los ojos con los márgenes permitidos, y te avisa si hay inclinación, luz desigual o poco detalle. Descarga la foto a 300 DPI, o una hoja de 4 × 6 pulgadas o 10 × 15 cm con varias copias y marcas de corte. Incluye Estados Unidos, Reino Unido, la UE y Schengen, India, Canadá y China. Tu foto nunca sale de tu dispositivo.",
+      "keywords": [
+        "foto carnet",
+        "foto de pasaporte",
+        "hacer foto carnet",
+        "foto para visa",
+        "foto para visado",
+        "foto carnet online",
+        "foto 2x2",
+        "foto 5x5",
+        "foto 35x45",
+        "tamaño foto pasaporte",
+        "foto visa americana",
+        "foto visado schengen",
+        "foto pasaporte fondo blanco",
+        "imprimir fotos carnet",
+        "foto dni",
+        "foto tamaño pasaporte"
+      ],
+      "howTo": [
+        "Elige el documento y descarga una sola vez los dos modelos pequeños (el que busca la cara y el que quita el fondo, menos de 5 MB entre los dos).",
+        "Suelta una foto de tu cara: de frente, con los ojos abiertos, luz uniforme y la cabeza y los hombros en la imagen.",
+        "Revisa la vista previa y la lista, ajusta el tamaño o la posición de la cabeza si hace falta, y descarga la foto o una hoja de 4 × 6 pulgadas / 10 × 15 cm e imprímela a tamaño real."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi foto?",
+          "a": "No. La búsqueda de la cara, la eliminación del fondo y la composición se hacen en tu navegador. Solo se descargan los dos modelos pequeños, una sola vez."
+        },
+        {
+          "q": "¿Me la aceptarán?",
+          "a": "El tamaño, la altura de la cabeza y la línea de los ojos siguen las normas publicadas por cada organismo, y la lista muestra los valores medidos. Que la acepten también depende de cosas que solo tú puedes comprobar, como la expresión, los reflejos en las gafas y la iluminación, y algunas oficinas son estrictas. Compárala con las normas actuales del organismo."
+        },
+        {
+          "q": "¿Cómo la imprimo?",
+          "a": "Descarga la hoja e imprímela al 100 % (tamaño real) en papel fotográfico de 4 × 6 pulgadas o 10 × 15 cm, en casa o en cualquier tienda de fotos. Después, corta por las marcas."
+        },
+        {
+          "q": "¿Qué tamaño tiene el archivo?",
+          "a": "El tamaño exacto del documento a 300 DPI: por ejemplo, 600 × 600 píxeles para una foto de 2 × 2 pulgadas y 413 × 531 píxeles para 35 × 45 mm. El archivo indica los 300 DPI."
+        },
+        {
+          "q": "¿Qué documentos incluye?",
+          "a": "Pasaporte y visa de Estados Unidos (2 × 2 pulgadas), pasaporte del Reino Unido, pasaporte, documento de identidad y visado de la UE y Schengen (35 × 45 mm), pasaporte de la India (35 × 45 mm) y visa u OCI (2 × 2 pulgadas), pasaporte de Canadá (50 × 70 mm), y pasaporte y visa de China (33 × 48 mm)."
+        }
+      ]
     }
   }
 }

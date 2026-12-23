@@ -998,6 +998,54 @@
       "faq": [
         "privacy"
       ]
+    },
+    "id-photo": {
+      "name": "Foto para passaporte e documentos",
+      "summary": "Transforme uma foto do seu rosto em uma foto de passaporte, visto ou documento no tamanho certo, com uma folha para impressão.",
+      "description": "Faça uma foto de passaporte, visto ou documento a partir de qualquer foto do seu rosto. Escolha o documento, e a ferramenta encontra os olhos e o topo da cabeça, endireita a cabeça, ajusta o tamanho e a posição conforme as regras do documento e troca o fundo por branco ou cinza-claro. Uma lista compara a altura da cabeça e a linha dos olhos com as faixas permitidas e avisa sobre inclinação, luz desigual e pouco detalhe. Baixe a foto a 300 DPI, ou uma folha de 4 × 6 polegadas ou 10 × 15 cm com várias cópias e marcas de corte. Inclui Estados Unidos, Reino Unido, UE e Schengen, Índia, Canadá e China. Sua foto nunca sai do seu dispositivo.",
+      "keywords": [
+        "foto para passaporte",
+        "foto para visto",
+        "foto para documento",
+        "foto visto americano",
+        "foto 5x5",
+        "foto 2x2",
+        "foto 35x45",
+        "tamanho foto passaporte",
+        "foto passaporte online",
+        "foto fundo branco",
+        "foto visto schengen",
+        "foto visto canadá",
+        "imprimir foto passaporte",
+        "foto de identidade"
+      ],
+      "howTo": [
+        "Escolha o documento e baixe uma única vez os dois modelos pequenos (o que encontra o rosto e o que remove o fundo, menos de 5 MB juntos).",
+        "Solte uma foto do seu rosto: de frente, com os olhos abertos, luz uniforme e a cabeça e os ombros na imagem.",
+        "Confira a prévia e a lista, ajuste o tamanho ou a posição da cabeça se precisar, e baixe a foto ou uma folha de 4 × 6 polegadas / 10 × 15 cm para imprimir em tamanho real."
+      ],
+      "faq": [
+        {
+          "q": "Minha foto é enviada?",
+          "a": "Não. A busca do rosto, a remoção do fundo e a montagem acontecem no seu navegador. Só os dois modelos pequenos são baixados, uma única vez."
+        },
+        {
+          "q": "A foto vai ser aceita?",
+          "a": "O tamanho, a altura da cabeça e a linha dos olhos seguem as regras publicadas por cada órgão emissor, e a lista mostra os valores medidos. A aceitação também depende de coisas que só você pode conferir, como a expressão, o reflexo nos óculos e a iluminação, e alguns órgãos são rigorosos. Por isso, compare com as regras atuais do órgão emissor."
+        },
+        {
+          "q": "Como eu imprimo?",
+          "a": "Baixe a folha e imprima em 100% (tamanho real) em papel fotográfico de 4 × 6 polegadas ou 10 × 15 cm, em casa ou em qualquer loja de fotos. Depois, corte nas marcas."
+        },
+        {
+          "q": "Qual é o tamanho do arquivo?",
+          "a": "O tamanho exato do documento a 300 DPI: por exemplo, 600 × 600 pixels para uma foto de 2 × 2 polegadas e 413 × 531 pixels para 35 × 45 mm. Os 300 DPI ficam registrados no arquivo."
+        },
+        {
+          "q": "Quais documentos estão incluídos?",
+          "a": "Passaporte e visto dos Estados Unidos (2 × 2 polegadas), passaporte do Reino Unido, passaporte, documento de identidade e visto da UE e Schengen (35 × 45 mm), passaporte da Índia (35 × 45 mm) e visto ou OCI (2 × 2 polegadas), passaporte do Canadá (50 × 70 mm), e passaporte e visto da China (33 × 48 mm)."
+        }
+      ]
     }
   }
 }

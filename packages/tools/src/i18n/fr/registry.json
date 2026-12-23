@@ -1087,6 +1087,54 @@
       "faq": [
         "privacy"
       ]
+    },
+    "id-photo": {
+      "name": "Photo d’identité et de passeport",
+      "summary": "Transformez une photo de votre visage en photo de passeport, de visa ou d’identité à la bonne taille, avec une planche à imprimer.",
+      "description": "Créez une photo de passeport, de visa ou d’identité à partir de n’importe quelle photo de votre visage. Choisissez le document : l’outil trouve vos yeux et le sommet de votre tête, redresse la tête, règle sa taille et sa position selon les règles du document, et remplace l’arrière-plan par du blanc ou du gris clair. Une liste compare la hauteur de la tête et la ligne des yeux aux limites autorisées, et signale une tête penchée, une lumière inégale ou un manque de détails. Téléchargez la photo à 300 PPP, ou une planche de 4 × 6 pouces ou de 10 × 15 cm avec plusieurs exemplaires et des repères de coupe. Documents proposés : États-Unis, Royaume-Uni, UE et Schengen, Inde, Canada et Chine. Votre photo ne quitte jamais votre appareil.",
+      "keywords": [
+        "photo d’identité",
+        "photo identité en ligne",
+        "photo passeport",
+        "photo visa",
+        "faire photo identité soi-même",
+        "photo 35x45",
+        "photo 5x5",
+        "photo visa américain",
+        "photo visa schengen",
+        "photo passeport canada",
+        "taille photo identité",
+        "planche photo identité",
+        "photo identité fond blanc",
+        "imprimer photo identité"
+      ],
+      "howTo": [
+        "Choisissez le document et téléchargez une seule fois les deux petits modèles (celui qui trouve le visage et celui qui supprime l’arrière-plan, moins de 5 Mo à eux deux).",
+        "Déposez une photo de votre visage : bien de face, les yeux ouverts, avec une lumière uniforme, la tête et les épaules dans l’image.",
+        "Vérifiez l’aperçu et la liste, réglez la taille ou la position de la tête si besoin, puis téléchargez la photo ou une planche de 4 × 6 pouces / 10 × 15 cm et imprimez-la en taille réelle."
+      ],
+      "faq": [
+        {
+          "q": "Ma photo est-elle envoyée quelque part ?",
+          "a": "Non. La recherche du visage, la suppression de l’arrière-plan et la mise en page se font dans votre navigateur. Seuls les deux petits modèles sont téléchargés, une seule fois."
+        },
+        {
+          "q": "Sera-t-elle acceptée ?",
+          "a": "La taille, la hauteur de la tête et la ligne des yeux suivent les règles publiées par chaque organisme émetteur, et la liste affiche les valeurs mesurées. L’acceptation dépend aussi de points que vous seul pouvez vérifier, comme l’expression, les reflets sur les lunettes et l’éclairage, et certaines administrations sont strictes. Comparez donc avec les règles en vigueur de l’organisme émetteur."
+        },
+        {
+          "q": "Comment l’imprimer ?",
+          "a": "Téléchargez la planche et imprimez-la à 100 % (taille réelle) sur du papier photo de 4 × 6 pouces ou de 10 × 15 cm, chez vous ou chez un photographe, puis découpez le long des repères."
+        },
+        {
+          "q": "Quelle est la taille du fichier ?",
+          "a": "La taille exacte du document à 300 PPP, par exemple 600 × 600 pixels pour une photo de 2 × 2 pouces et 413 × 531 pixels pour 35 × 45 mm. La résolution de 300 PPP est inscrite dans le fichier."
+        },
+        {
+          "q": "Quels documents sont proposés ?",
+          "a": "Passeport et visa des États-Unis (2 × 2 pouces), passeport du Royaume-Uni, passeport, carte d’identité et visa de l’UE et de Schengen (35 × 45 mm), passeport de l’Inde (35 × 45 mm) et visa ou OCI (2 × 2 pouces), passeport du Canada (50 × 70 mm), et passeport et visa de la Chine (33 × 48 mm)."
+        }
+      ]
     }
   }
 }
