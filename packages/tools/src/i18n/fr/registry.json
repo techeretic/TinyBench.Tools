@@ -1710,8 +1710,8 @@
     },
     "photo-noise-remover": {
       "name": "Réduire le bruit d’une photo",
-      "summary": "Nettoyez le grain et les taches de couleur des photos de nuit, d’intérieur et à ISO élevé, fichiers RAW compris.",
-      "description": "Réduisez le bruit des photos prises en basse lumière ou à ISO élevé, sur votre propre appareil. Les fichiers RAW des appareils photo (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF et d’autres) sont nettoyés à partir des données 16 bits du décodeur, avant tout arrondi à 8 bits, là où le grain se distingue le mieux des détails. Choisissez le modèle d’IA pour la meilleure qualité ou le filtre classique pour la rapidité, réglez la quantité de grain et de taches de couleur à retirer, et vérifiez le résultat à 100 %. Enregistrez en JPEG, PNG, WebP ou AVIF, ou en PNG ou TIFF 16 bits pour continuer les retouches, avec l’EXIF. Plusieurs photos à la fois arrivent dans un ZIP. Rien n’est envoyé.",
+      "summary": "Nettoyez le grain et le bruit de couleur des photos de nuit, d’intérieur et à ISO élevé, fichiers RAW compris.",
+      "description": "Réduisez le bruit des photos prises en basse lumière ou à ISO élevé, sur votre propre appareil. Les fichiers RAW des appareils photo (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF et d’autres) sont nettoyés à partir des données 16 bits du décodeur, avant tout arrondi à 8 bits, là où le grain se distingue le mieux des détails. Choisissez le modèle d’IA pour la meilleure qualité ou le filtre classique pour la rapidité, réglez la quantité de grain et de bruit de couleur à retirer, et vérifiez le résultat à 100 %. Enregistrez en JPEG, PNG, WebP ou AVIF, ou en PNG ou TIFF 16 bits pour continuer les retouches, avec l’EXIF. Plusieurs photos à la fois arrivent dans un ZIP. Rien n’est envoyé.",
       "keywords": [
         "réduire le bruit d’une photo",
         "supprimer le bruit d’une photo",

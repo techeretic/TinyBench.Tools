@@ -16,7 +16,7 @@
   "preview": "Ver esta",
   "strength": "Intensidade",
   "grain": "Granulação (ruído de luminância)",
-  "speckles": "Manchas coloridas",
+  "speckles": "Ruído de cor",
   "detail": "Manter detalhes",
   "auto": "Ajustar a intensidade pelo ISO de cada foto",
   "speed": "O tempo que isso leva depende totalmente deste dispositivo: do chip gráfico, quando o navegador pode usá-lo, ou então do processador. Uma foto RAW de 24 megapixels pode levar menos de um minuto em um chip gráfico rápido e muitos minutos em um celular ou computador mais antigo. O progresso e o tempo restante aparecem durante o processo.",

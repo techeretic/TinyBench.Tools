@@ -11,7 +11,7 @@
   "noImages": "Diese Dateien sind keine Bilder.",
   "failed": "Etwas ist schiefgelaufen: {message}",
   "background": "Hintergrund",
-  "photoUnreadable": "{name} konnte nicht gelesen werden. Nimm ein Foto im Format JPEG, PNG oder WebP.",
+  "photoUnreadable": "{name} konnte nicht gelesen werden. Wähle ein Foto im Format JPEG, PNG oder WebP.",
   "photos": "Fotos",
   "show": "{name} anzeigen"
 }

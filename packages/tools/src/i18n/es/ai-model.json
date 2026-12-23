@@ -12,7 +12,7 @@
   "onCpu": "Funciona con tu procesador (WebAssembly)",
   "readyGpu": "Funciona con tu chip gráfico (WebGPU). Guardado en este navegador: {model} ({size}). Puedes borrarlo en <link>Ajustes</link>.",
   "readyCpu": "Funciona con tu procesador (WebAssembly). Guardado en este navegador: {model} ({size}). Puedes borrarlo en <link>Ajustes</link>.",
-  "needsHttps": "Las herramientas de IA necesitan una dirección segura, y esta página se abrió con http:// sin cifrar. Ábrela en una dirección https://, o en http://localhost en el ordenador donde se ejecuta.",
+  "needsHttps": "Las herramientas de IA necesitan una dirección segura, y esta página se abrió con http:// sin cifrar. Ábrela en una dirección https://, o en http://localhost en el dispositivo donde se ejecuta.",
   "needsStorage": "Este navegador no puede guardar modelos de IA en el dispositivo, así que esta herramienta no puede funcionar aquí. Una versión actual de cualquier navegador conocido sí puede.",
   "needsWebgpu": "Esta herramienta necesita WebGPU (el acceso del navegador al chip gráfico), y este navegador o dispositivo no lo ofrece. Un navegador de escritorio reciente normalmente sí.",
   "needsMemory": "Este modelo necesita unos {need} de memoria, y este dispositivo indica que tiene {have}.",

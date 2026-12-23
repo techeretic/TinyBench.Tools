@@ -16,7 +16,7 @@
   "preview": "Vorschau anzeigen",
   "strength": "Stärke",
   "grain": "Körnung (Helligkeitsrauschen)",
-  "speckles": "Farbflecken",
+  "speckles": "Farbrauschen",
   "detail": "Details erhalten",
   "auto": "Stärke nach dem ISO-Wert jedes Fotos einstellen",
   "speed": "Wie lange das dauert, hängt ganz von diesem Gerät ab: vom Grafikchip, wenn der Browser ihn nutzen kann, sonst vom Prozessor. Ein RAW-Foto mit 24 Megapixeln kann auf einem schnellen Grafikchip weniger als eine Minute dauern und auf einem Handy oder älteren Computer viele Minuten. Fortschritt und verbleibende Zeit werden dabei angezeigt.",

@@ -8,7 +8,7 @@
   "needsModel": "Primeiro baixe o modelo de profundidade acima.",
   "scaled": "Esta foto é grande demais para ser editada em um celular, então é salva com {w} × {h} px.",
   "estimating": "Calculando a profundidade…",
-  "finding": "Procurando o assunto da foto…",
+  "finding": "Procurando a pessoa ou o objeto principal…",
   "ready": "Profundidade calculada em {seconds} s, neste dispositivo. Toque na foto para escolher o que fica nítido.",
   "depthFailed": "Não foi possível calcular a profundidade: {message}",
   "rendering": "Gerando a foto em tamanho completo…",

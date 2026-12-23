@@ -1422,7 +1422,7 @@
     "object-eraser": {
       "name": "Objekte aus Fotos entfernen",
       "summary": "Entferne Personen, Gegenstände, Kabel und Flecken aus Fotos, mit KI auf deinem Gerät.",
-      "description": "Übermale alles, was verschwinden soll, etwa eine Person im Hintergrund, eine Stromleitung, ein Schild oder einen Fleck, und ein KI-Modell füllt die Stelle mit dem, was dahinter sein könnte. Es läuft in deinem Browser, deshalb wird dein Foto nie hochgeladen. Jede Stelle wird in der Auflösung des Fotos aufgefüllt und eingeblendet, deshalb behält das Foto seine volle Größe. Du kannst Schritte rückgängig machen und wiederholen, mit dem Original vergleichen, für Details hineinzoomen und das bearbeitete Foto herunterladen.",
+      "description": "Übermale alles, was verschwinden soll, etwa eine Person im Hintergrund, eine Stromleitung, ein Schild oder einen Fleck, und ein KI-Modell füllt die Stelle mit dem, was dahinter sein könnte. Es läuft in deinem Browser, deshalb wird dein Foto nie hochgeladen. Jede Stelle wird in der Auflösung des Fotos aufgefüllt und nahtlos eingefügt, deshalb behält das Foto seine volle Größe. Du kannst Schritte rückgängig machen und wiederholen, mit dem Original vergleichen, für Details hineinzoomen und das bearbeitete Foto herunterladen.",
       "keywords": [
         "objekte aus fotos entfernen",
         "personen aus foto entfernen",
@@ -1450,7 +1450,7 @@
         },
         {
           "q": "Verliert das Foto an Qualität?",
-          "a": "Nein. Nur der Bereich um die übermalte Stelle wird aufgefüllt und eingeblendet, bei kleinen Stellen in der Auflösung des Fotos. Der Rest des Fotos bleibt unverändert. Fotos über 16 Megapixel werden auf diese Größe verkleinert. Mehr können Handys nicht bearbeiten."
+          "a": "Nein. Nur der Bereich um die übermalte Stelle wird aufgefüllt und nahtlos eingefügt, bei kleinen Stellen in der Auflösung des Fotos. Der Rest des Fotos bleibt unverändert. Fotos über 16 Megapixel werden auf diese Größe verkleinert. Mehr können Handys nicht bearbeiten."
         },
         {
           "q": "Was funktioniert am besten?",
@@ -1611,7 +1611,7 @@
         "aiImages",
         {
           "q": "Wie genau ist die Erkennung?",
-          "a": "Sehr gut bei sauberen Screenshots und Scans, gut bei klaren Fotos gedruckter Seiten und schwach bei Handschrift, gewölbten Seiten und winzigem oder unscharfem Text. Bei Fotos sollte die Seite das Bild ausfüllen, gerade liegen und gut beleuchtet sein. Die Sicherheit, die unter dem Ergebnis steht, ist eine Schätzung der Texterkennung selbst."
+          "a": "Sehr gut bei sauberen Screenshots und Scans, gut bei klaren Fotos gedruckter Seiten und schwach bei Handschrift, gewölbten Seiten und winzigem oder unscharfem Text. Bei Fotos sollte die Seite das Bild ausfüllen, gerade liegen und gut beleuchtet sein. Die Erkennungssicherheit, die unter dem Ergebnis steht, ist eine Schätzung der Texterkennung selbst."
         },
         {
           "q": "Kann das Tool Tabellen lesen?",
@@ -1664,8 +1664,8 @@
     },
     "photo-noise-remover": {
       "name": "Bildrauschen entfernen",
-      "summary": "Entferne Körnung und Farbflecken aus Nacht-, Innen- und High-ISO-Fotos, auch aus RAW-Dateien von Kameras.",
-      "description": "Entferne das Rauschen aus Fotos, die bei wenig Licht oder mit hohem ISO-Wert aufgenommen wurden, auf deinem eigenen Gerät. RAW-Dateien von Kameras (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF und weitere) werden mit den 16-Bit-Daten des Decoders bereinigt, bevor etwas auf 8 Bit gerundet wird. Dort lässt sich Körnung am leichtesten von Details unterscheiden. Nimm das KI-Modell für die beste Qualität oder den klassischen Filter, wenn es schnell gehen soll. Stelle ein, wie viel Körnung und wie viele Farbflecken entfernt werden, und prüfe das Ergebnis bei 100 %. Speichere als JPEG, PNG, WebP, AVIF oder für die weitere Bearbeitung als PNG oder TIFF mit 16 Bit, mit den EXIF-Daten. Mehrere Fotos auf einmal bekommst du als ZIP. Nichts wird hochgeladen.",
+      "summary": "Entferne Körnung und Farbrauschen aus Nacht-, Innen- und High-ISO-Fotos, auch aus RAW-Dateien von Kameras.",
+      "description": "Entferne das Rauschen aus Fotos, die bei wenig Licht oder mit hohem ISO-Wert aufgenommen wurden, auf deinem eigenen Gerät. RAW-Dateien von Kameras (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF und weitere) werden mit den 16-Bit-Daten des Decoders bereinigt, bevor etwas auf 8 Bit gerundet wird. Dort lässt sich Körnung am leichtesten von Details unterscheiden. Nimm das KI-Modell für die beste Qualität oder den klassischen Filter, wenn es schnell gehen soll. Stelle ein, wie viel Körnung und wie viel Farbrauschen entfernt wird, und prüfe das Ergebnis bei 100 %. Speichere als JPEG, PNG, WebP, AVIF oder für die weitere Bearbeitung als PNG oder TIFF mit 16 Bit, mit den EXIF-Daten. Mehrere Fotos auf einmal bekommst du als ZIP. Nichts wird hochgeladen.",
       "keywords": [
         "bildrauschen entfernen",
         "rauschen aus foto entfernen",
@@ -1684,7 +1684,7 @@
       "howTo": [
         "Wähle „KI“ (dafür lädst du einmalig das Modell herunter, 118 MB) oder „Klassisch“.",
         "Lege eine oder mehrere RAW-Dateien oder Fotos ab und klicke auf „Rauschen entfernen“.",
-        "Vergleiche bei 100 %, passe Körnung, Farbflecken und Details an und lade das Foto herunter oder speichere alle Fotos als ZIP."
+        "Vergleiche bei 100 %, passe Körnung, Farbrauschen und Details an und lade das Foto herunter oder speichere alle Fotos als ZIP."
       ],
       "faq": [
         "aiPhotos",

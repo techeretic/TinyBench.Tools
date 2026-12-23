@@ -22,7 +22,7 @@
     "one": "{n} Zeile",
     "other": "{n} Zeilen"
   },
-  "confidence": "durchschnittliche Sicherheit {percent} %",
+  "confidence": "durchschnittliche Erkennungssicherheit {percent} %",
   "copyText": "Text kopieren",
   "copyTable": {
     "other": "Als Tabelle kopieren (CSV, {n} Zeilen)"

@@ -22,7 +22,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| image | translated |
+| image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
@@ -51,11 +51,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
 | object-eraser | translated |
-| portrait-blur | translated |
-| background-remover | translated |
+| portrait-blur | translated and checked by AI |
+| background-remover | translated and checked by AI |
 | blur-faces | translated |
-| image-to-text | translated |
-| image-upscaler | translated |
+| image-to-text | translated and checked by AI |
+| image-upscaler | translated and checked by AI |
 | photo-noise-remover | translated |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated |
@@ -91,11 +91,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated |
+| ai-model | translated and checked by AI |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| image | translated |
+| image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
@@ -123,12 +123,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| object-eraser | translated |
+| object-eraser | translated and checked by AI |
 | portrait-blur | translated |
 | background-remover | translated |
 | blur-faces | translated |
-| image-to-text | translated |
-| image-upscaler | translated |
+| image-to-text | translated and checked by AI |
+| image-upscaler | translated and checked by AI |
 | photo-noise-remover | translated |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated |
@@ -164,17 +164,17 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated |
+| ai-model | translated and checked by AI |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| image | translated |
+| image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
-| ui | translated |
+| ui | translated and checked by AI |
 | watermark | translated and checked by AI |
 | categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
@@ -196,12 +196,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| object-eraser | translated |
-| portrait-blur | translated |
-| background-remover | translated |
-| blur-faces | translated |
-| image-to-text | translated |
-| image-upscaler | translated |
+| object-eraser | translated and checked by AI |
+| portrait-blur | translated and checked by AI |
+| background-remover | translated and checked by AI |
+| blur-faces | translated and checked by AI |
+| image-to-text | translated and checked by AI |
+| image-upscaler | translated and checked by AI |
 | photo-noise-remover | translated |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
@@ -237,7 +237,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated |
+| ai-model | translated and checked by AI |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
@@ -270,11 +270,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
 | object-eraser | translated |
-| portrait-blur | translated |
-| background-remover | translated |
-| blur-faces | translated |
+| portrait-blur | translated and checked by AI |
+| background-remover | translated and checked by AI |
+| blur-faces | translated and checked by AI |
 | image-to-text | translated |
-| image-upscaler | translated |
+| image-upscaler | translated and checked by AI |
 | photo-noise-remover | translated |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |

@@ -11,7 +11,7 @@
     "other": "{n} fotos: suelta más o <u>elígelas</u>"
   },
   "working": "Procesando…",
-  "done": "Lista: {name}, {size}",
+  "done": "Listo: {name}, {size}",
   "previewing": "En vista previa",
   "preview": "Ver esta",
   "strength": "Intensidad",

@@ -1428,7 +1428,7 @@
         "fundo desfocado",
         "modo retrato",
         "efeito bokeh",
-        "embaçar fundo da foto",
+        "borrar fundo da foto",
         "profundidade de campo",
         "foto com fundo desfocado",
         "desfoque de fundo",
@@ -1452,7 +1452,7 @@
         },
         {
           "q": "Para que servem os controles?",
-          "a": "“Intensidade do desfoque” define o quanto o fundo mais distante fica desfocado. “Transição” define o quanto o desfoque aumenta aos poucos a partir do foco: um valor baixo cria um corte brusco, e um alto, uma passagem suave. “Bordas mais nítidas na pessoa ou objeto” usa também um modelo pequeno que reconhece o assunto da foto, para que cabelos e contornos continuem nítidos."
+          "a": "“Intensidade do desfoque” define o quanto o fundo mais distante fica desfocado. “Transição” define o quanto o desfoque aumenta aos poucos a partir do foco: um valor baixo cria um corte brusco, e um alto, uma passagem suave. “Bordas mais nítidas na pessoa ou objeto” usa também um modelo pequeno que reconhece a pessoa ou o objeto principal, para que cabelos e contornos continuem nítidos."
         },
         {
           "q": "A foto perde resolução?",
@@ -1467,7 +1467,7 @@
     "background-remover": {
       "name": "Remover fundo de imagem",
       "summary": "Remova o fundo das suas fotos no seu dispositivo, com IA. PNG transparente ou um fundo novo.",
-      "description": "Recorte o assunto de uma foto (uma pessoa, um produto, um animal de estimação) com um modelo de IA que roda no seu navegador, então suas fotos nunca são enviadas. Salve um PNG ou WebP transparente, ou coloque o recorte sobre uma cor sólida, uma cópia desfocada da original ou uma imagem sua. Ajuste a borda, compare o antes e o depois e processe várias fotos de uma vez em um único ZIP.",
+      "description": "Recorte o elemento principal de uma foto (uma pessoa, um produto, um animal de estimação) com um modelo de IA que roda no seu navegador, então suas fotos nunca são enviadas. Salve um PNG ou WebP transparente, ou coloque o recorte sobre uma cor sólida, uma cópia desfocada da original ou uma imagem sua. Ajuste a borda, compare o antes e o depois e processe várias fotos de uma vez em um único ZIP.",
       "keywords": [
         "remover fundo",
         "remover fundo de imagem",
@@ -1510,7 +1510,7 @@
       "keywords": [
         "desfocar rosto",
         "borrar rosto em foto",
-        "embaçar rosto",
+        "ocultar rosto",
         "desfocar placa de carro",
         "pixelizar rosto",
         "esconder rosto na foto",
@@ -1529,7 +1529,7 @@
         "aiPhotos",
         {
           "q": "Ele encontra todos os rostos?",
-          "a": "Ele encontra rostos nítidos de quase todos os tamanhos, inclusive os pequenos em fotos de grupo, que ele procura em partes sobrepostas da foto. Rostos virados, minúsculos ou parcialmente escondidos podem passar despercebidos, então confira o resultado e desenhe uma caixa sobre o que não foi detectado."
+          "a": "Ele encontra rostos nítidos de a maioria dos tamanhos, inclusive os pequenos em fotos de grupo, que ele procura em partes sobrepostas da foto. Rostos virados, minúsculos ou parcialmente escondidos podem passar despercebidos, então confira o resultado e desenhe uma caixa sobre o que não foi detectado."
         },
         {
           "q": "Dá para desfazer um desfoque?",
@@ -1621,8 +1621,8 @@
     },
     "photo-noise-remover": {
       "name": "Remover ruído de fotos",
-      "summary": "Limpe a granulação e as manchas coloridas de fotos noturnas, em ambientes internos e com ISO alto, inclusive RAW de câmera.",
-      "description": "Remova o ruído de fotos feitas com pouca luz ou com ISO alto, no seu próprio dispositivo. Arquivos RAW de câmera (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF e mais) são limpos a partir dos dados de 16 bits do decodificador, antes de qualquer arredondamento para 8 bits, onde é mais fácil distinguir a granulação dos detalhes. Escolha o modelo de IA para a melhor qualidade ou o filtro clássico para ir mais rápido, ajuste quanta granulação e quantas manchas coloridas remover e confira o resultado em 100%. Salve em JPEG, PNG, WebP ou AVIF, ou em PNG ou TIFF de 16 bits para continuar editando, com o EXIF. Várias fotos de uma vez vêm em um ZIP. Nada é enviado.",
+      "summary": "Limpe a granulação e o ruído de cor de fotos noturnas, em ambientes internos e com ISO alto, inclusive RAW de câmera.",
+      "description": "Remova o ruído de fotos feitas com pouca luz ou com ISO alto, no seu próprio dispositivo. Arquivos RAW de câmera (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF e mais) são limpos a partir dos dados de 16 bits do decodificador, antes de qualquer arredondamento para 8 bits, onde é mais fácil distinguir a granulação dos detalhes. Escolha o modelo de IA para a melhor qualidade ou o filtro clássico para ir mais rápido, ajuste quanta granulação e quanto ruído de cor remover e confira o resultado em 100%. Salve em JPEG, PNG, WebP ou AVIF, ou em PNG ou TIFF de 16 bits para continuar editando, com o EXIF. Várias fotos de uma vez vêm em um ZIP. Nada é enviado.",
       "keywords": [
         "remover ruído de foto",
         "tirar ruído da foto",

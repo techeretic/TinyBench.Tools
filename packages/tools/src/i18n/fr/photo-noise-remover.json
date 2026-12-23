@@ -16,7 +16,7 @@
   "preview": "Voir celle-ci",
   "strength": "Intensité",
   "grain": "Grain (bruit de luminance)",
-  "speckles": "Taches de couleur",
+  "speckles": "Bruit de couleur",
   "detail": "Garder les détails",
   "auto": "Régler l’intensité selon l’ISO de chaque photo",
   "speed": "La durée dépend entièrement de cet appareil : de sa puce graphique quand le navigateur peut l’utiliser, sinon de son processeur. Une photo RAW de 24 mégapixels peut prendre moins d’une minute sur une puce graphique rapide, et de nombreuses minutes sur un téléphone ou un ordinateur ancien. La progression et le temps restant s’affichent au fur et à mesure.",

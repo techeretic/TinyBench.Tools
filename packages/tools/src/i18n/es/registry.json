@@ -1413,7 +1413,7 @@
         },
         {
           "q": "¿Con qué funciona mejor?",
-          "a": "Con cosas sobre un fondo bastante uniforme: personas o coches a lo lejos, cables contra el cielo, basura en el césped, manchas e imperfecciones. Pinta un poco más allá de los bordes e incluye las sombras. Las zonas grandes o los fondos con mucho detalle pueden necesitar una segunda pasada; siempre puedes deshacer."
+          "a": "Con cosas sobre un fondo bastante uniforme: personas o vehículos a lo lejos, cables contra el cielo, basura en el césped, manchas e imperfecciones. Pinta un poco más allá de los bordes e incluye las sombras. Las zonas grandes o los fondos con mucho detalle pueden necesitar una segunda pasada; siempre puedes deshacer."
         },
         {
           "q": "¿Qué modelo usa?",
@@ -1533,11 +1533,11 @@
         "aiPhotos",
         {
           "q": "¿Encuentra todas las caras?",
-          "a": "Encuentra caras nítidas de casi todos los tamaños, incluidas las pequeñas de las fotos de grupo, que busca en partes superpuestas de la foto. Las caras giradas, diminutas o parcialmente ocultas pueden pasar desapercibidas, así que revisa el resultado y dibuja un recuadro sobre lo que no se haya detectado."
+          "a": "Encuentra caras nítidas de la mayoría de los tamaños, incluidas las pequeñas de las fotos de grupo, que busca en partes superpuestas de la foto. Las caras giradas, diminutas o parcialmente ocultas pueden pasar desapercibidas, así que revisa el resultado y dibuja un recuadro sobre lo que no se haya detectado."
         },
         {
           "q": "¿Se puede deshacer un desenfoque?",
-          "a": "No. La zona cubierta se reduce a unos pocos píxeles y se vuelve a ampliar, así que el detalle desaparece del archivo guardado, no solo queda oculto. Para la máxima seguridad, usa «Color sólido»."
+          "a": "No. La zona cubierta se reduce a unos pocos píxeles y se vuelve a ampliar, así que el detalle desaparece del archivo guardado, no solo queda oculto. Para tener la mayor certeza posible, usa «Color sólido»."
         },
         {
           "q": "¿Y los datos de ubicación?",
