@@ -115,8 +115,8 @@ export const decimalSign = () => new Intl.NumberFormat(locale()).formatToParts(1
  */
 export function parseNumber(text: string): number {
   const s = text.trim().replace(/\s/g, ' ').replace(/’/g, "'").replace(/^\u2212/, '-');
-  const m = /^([+-]?)([\d., ']*\d[\d., ']*)(e[+-]?\d+)?$/i.exec(s);
-  if (!m) return NaN;
+  const m = /^([+-]?)([\d., ']+)(e[+-]?\d+)?$/i.exec(s);
+  if (!m || !/\d/.test(m[2])) return NaN;
   const [, sign, body, exponent = ''] = m;
   const signs = body.match(/[.,]/g) ?? [];
   const last = signs[signs.length - 1] ?? '';
