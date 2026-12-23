@@ -2781,6 +2781,39 @@
           "a": "Pas encore : les navigateurs ne savent pas lire les fichiers AVI. MP4, MOV, WebM et MKV sont pris en charge."
         }
       ]
+    },
+    "extract-audio": {
+      "name": "Extraire l’audio d’une vidéo",
+      "summary": "Enregistrez le son d’une vidéo en MP3, M4A ou WAV.",
+      "description": "Récupérez la piste audio d’une vidéo dans votre navigateur : MP4 en MP3, MOV en M4A, WebM en WAV, etc. Choisissez la qualité pour le MP3 et le M4A ; le M4A copie le son AAC sans perte quand il le peut. Rien n’est envoyé.",
+      "keywords": [
+        "extraire l’audio d’une vidéo",
+        "extraire audio vidéo",
+        "vidéo en mp3",
+        "mp4 en mp3",
+        "convertir vidéo en mp3",
+        "convertir vidéo en audio",
+        "récupérer le son d’une vidéo",
+        "mov en mp3",
+        "vidéo en wav",
+        "mp4 en m4a",
+        "extraire le son d’une vidéo"
+      ],
+      "howTo": [
+        "Déposez une vidéo.",
+        "Choisissez MP3, M4A ou WAV, et la qualité.",
+        "Lancez l’extraction, puis écoutez et téléchargez."
+      ],
+      "faq": [
+        {
+          "q": "Ma vidéo est-elle envoyée quelque part ?",
+          "a": "Non. Le son est extrait sur votre appareil et le fichier ne le quitte jamais."
+        },
+        {
+          "q": "Quel format choisir ?",
+          "a": "Le MP3 se lit partout. Le M4A est plus léger à qualité égale, et c’est ce qu’utilisent les téléphones ; si le son de la vidéo est déjà en AAC, le M4A le copie sans perte. Le WAV n’est pas compressé et convient au montage."
+        }
+      ]
     }
   }
 }

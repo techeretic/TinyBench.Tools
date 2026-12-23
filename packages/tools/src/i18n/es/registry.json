@@ -2687,6 +2687,39 @@
           "a": "Todavía no: los navegadores no pueden leer archivos AVI. Se admiten MP4, MOV, WebM y MKV."
         }
       ]
+    },
+    "extract-audio": {
+      "name": "Extraer audio de un video",
+      "summary": "Guarda el sonido de un video como MP3, M4A o WAV.",
+      "description": "Saca la pista de audio de un video en tu navegador: MP4 a MP3, MOV a M4A, WebM a WAV y más. Elige la calidad para MP3 y M4A; M4A copia el sonido AAC sin pérdida cuando puede. No se sube nada.",
+      "keywords": [
+        "extraer audio de un video",
+        "extraer audio de video",
+        "video a mp3",
+        "mp4 a mp3",
+        "convertir video a audio",
+        "convertir video a mp3",
+        "sacar audio de un video",
+        "mov a mp3",
+        "video a wav",
+        "mp4 a m4a",
+        "separar audio de video"
+      ],
+      "howTo": [
+        "Suelta un video.",
+        "Elige MP3, M4A o WAV, y la calidad.",
+        "Extrae el audio, escúchalo y descárgalo."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi video?",
+          "a": "No. El sonido se extrae en tu dispositivo y el archivo nunca sale de él."
+        },
+        {
+          "q": "¿Qué formato elijo?",
+          "a": "MP3 se reproduce en cualquier parte. M4A ocupa menos con la misma calidad y es lo que usan los teléfonos; si el sonido del video ya es AAC, M4A lo copia sin pérdida. WAV no está comprimido y sirve para editar."
+        }
+      ]
     }
   }
 }

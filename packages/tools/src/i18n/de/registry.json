@@ -2741,6 +2741,39 @@
           "a": "Noch nicht: Browser können AVI-Dateien nicht lesen. MP4, MOV, WebM und MKV werden unterstützt."
         }
       ]
+    },
+    "extract-audio": {
+      "name": "Audio aus Video extrahieren",
+      "summary": "Speichere den Ton eines Videos als MP3, M4A oder WAV.",
+      "description": "Hol die Tonspur aus einem Video, in deinem Browser: MP4 in MP3, MOV in M4A, WebM in WAV und so weiter. Für MP3 und M4A wählst du die Qualität. M4A kopiert AAC-Ton verlustfrei, wenn es geht. Nichts wird hochgeladen.",
+      "keywords": [
+        "audio aus video extrahieren",
+        "ton aus video extrahieren",
+        "video in mp3",
+        "mp4 in mp3",
+        "video in mp3 umwandeln",
+        "mp4 zu mp3",
+        "video in audio umwandeln",
+        "mov in mp3",
+        "video in wav",
+        "mp4 in m4a",
+        "tonspur extrahieren"
+      ],
+      "howTo": [
+        "Lege ein Video ab.",
+        "Wähle MP3, M4A oder WAV und die Qualität.",
+        "Extrahiere den Ton, hör ihn dir an und lade ihn herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Video hochgeladen?",
+          "a": "Nein. Der Ton wird auf deinem Gerät extrahiert, und die Datei verlässt es nie."
+        },
+        {
+          "q": "Welches Format soll ich nehmen?",
+          "a": "MP3 läuft überall. M4A ist bei gleicher Qualität kleiner, und Smartphones verwenden es. Ist der Ton des Videos schon AAC, kopiert M4A ihn verlustfrei. WAV ist unkomprimiert und für die Bearbeitung gedacht."
+        }
+      ]
     }
   }
 }

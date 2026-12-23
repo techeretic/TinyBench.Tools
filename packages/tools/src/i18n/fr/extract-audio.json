@@ -1,0 +1,12 @@
+{
+  "noSound": "Cette vidéo n’a pas de son à extraire.",
+  "saveAs": "Enregistrer en",
+  "quality": "Qualité",
+  "high": "Haute (192 kbps)",
+  "medium": "Plus léger (128 kbps)",
+  "mp3": "Se lit partout. Encodé sur cet appareil.",
+  "m4a": "Du son AAC, comme sur les téléphones et dans les applications Apple. Si le son de la vidéo est déjà en AAC, il est copié tel quel, sans perte de qualité.",
+  "wav": "Non compressé : la meilleure qualité pour le montage, et les fichiers les plus lourds.",
+  "run": "Extraire en {format}",
+  "noM4a": "Ce navigateur ne peut pas créer de son M4A (AAC). Choisissez plutôt MP3 ou WAV."
+}

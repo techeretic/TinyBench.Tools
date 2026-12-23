@@ -731,6 +731,18 @@
     "speechNotOpen": "checked:a6bcef8d",
     "captionNotOpen": "checked:94897d88"
   },
+  "extract-audio": {
+    "noSound": "draft:d8f472b7",
+    "saveAs": "draft:180c744f",
+    "quality": "draft:bfeb2870",
+    "high": "draft:ba8cfeee",
+    "medium": "draft:d6527908",
+    "mp3": "draft:6ba81919",
+    "m4a": "draft:b99bbcac",
+    "wav": "draft:3c5d0a7c",
+    "run": "draft:f464f576",
+    "noM4a": "draft:3b8fa3ac"
+  },
   "favicon-generator": {
     "fromText": "checked:380b757c",
     "fromImage": "checked:53f791b4",
@@ -2439,7 +2451,13 @@
     "tools.convert-video.description": "draft:49e94ba3",
     "tools.convert-video.keywords": "draft:1cabb1f0",
     "tools.convert-video.howTo": "draft:6c45bb97",
-    "tools.convert-video.faq": "draft:ee211059"
+    "tools.convert-video.faq": "draft:ee211059",
+    "tools.extract-audio.name": "draft:ee8253e5",
+    "tools.extract-audio.summary": "draft:17d65f68",
+    "tools.extract-audio.description": "draft:5fd52d83",
+    "tools.extract-audio.keywords": "draft:5a96f37c",
+    "tools.extract-audio.howTo": "draft:291c84cc",
+    "tools.extract-audio.faq": "draft:c858168e"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",
