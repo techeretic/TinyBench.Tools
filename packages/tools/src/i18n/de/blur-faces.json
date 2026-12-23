@@ -53,6 +53,13 @@
   "strength": "Stärke",
   "metadata": "Aus gespeicherten Fotos sind der Standort und die Kameradaten entfernt.",
   "scaled": "Sehr große Fotos werden mit etwa 16 MP gespeichert. Mehr können Handy-Browser nicht zuverlässig verarbeiten.",
+  "unchecked": {
+    "one": "Dieses Foto wurde nicht geprüft, Gesichter darin sind also vielleicht nicht verdeckt: {names}",
+    "other": "Diese Fotos wurden nicht geprüft, Gesichter darin sind also vielleicht nicht verdeckt: {names}"
+  },
+  "uncheckedHelp": "Klicke auf „Gesichter suchen“, um sie zu prüfen, verdecke Gesichter von Hand oder wähle, was gespeichert werden soll.",
+  "saveChecked": "Nur die geprüften Fotos speichern",
+  "saveAnyway": "Trotzdem alle speichern",
   "blurredFile": "{name}-verdeckt.{ext}",
   "zipFile": "verdeckte-fotos.zip"
 }

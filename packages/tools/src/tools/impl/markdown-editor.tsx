@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import { CopyButton, downloadBlob, Segmented } from '../../components/ui';
-import { Button, Row, Stack } from '../../components/ds';
+import { Button, Fixed, Note, Row, Stack } from '../../components/ds';
+import { blockRemote } from '../../lib/remote-content';
 import { number } from '../../i18n';
 
 const KEY = 'pa:markdown-draft';
@@ -49,6 +50,9 @@ export default function MarkdownEditor() {
 
   // Code blocks scroll sideways, so they take keyboard focus (tabindex) to be scrollable without a mouse.
   const html = useMemo(() => DOMPurify.sanitize(marked.parse(md, { gfm: true, breaks: false, async: false }) as string).replace(/<pre>/g, '<pre tabindex="0">').replace(/<input ([^>]*type="checkbox")/g, '<input aria-label="Task" $1'), [md]);
+  // The preview contacts no other site until asked to. What is copied or downloaded keeps its images.
+  const [allowed, setAllowed] = useState<ReadonlySet<string>>(new Set());
+  const preview = useMemo(() => blockRemote(html, allowed), [html, allowed]);
   const words = md.trim() ? md.trim().split(/\s+/).length : 0;
   const title = (/^#\s+(.+)$/m.exec(md)?.[1] ?? 'document').trim();
   const fileBase = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'document';
@@ -67,12 +71,18 @@ export default function MarkdownEditor() {
           <Button variant="ghost" onClick={() => { if (confirm('Clear the editor? This deletes your saved draft.')) setMd(''); }}>Clear</Button>
         </span>
       </Row>
+      {view !== 'write' && preview.blocked.length > 0 && (
+        <Row align="center" data-testid="md-blocked">
+          <Note>Images from other sites aren’t loaded, because that tells those sites you are viewing this text. They are shown as links.</Note>
+          <Fixed><Button onClick={() => setAllowed(new Set([...allowed, ...preview.blocked]))}>Load images</Button></Fixed>
+        </Row>
+      )}
       <div className={view === 'split' ? 'grid-2' : ''}>
         {view !== 'preview' && (
           <textarea className="u-minh-480-h-100pc" value={md} onChange={(e) => setMd(e.target.value)} spellCheck={false} aria-label="Markdown" placeholder="Write Markdown here…" />
         )}
         {view !== 'write' && (
-          <div className="panel prose md-preview u-minh-480-of-auto" dangerouslySetInnerHTML={{ __html: html || '<p class="muted">Nothing to preview yet.</p>' }} />
+          <div className="panel prose md-preview u-minh-480-of-auto" dangerouslySetInnerHTML={{ __html: preview.html || '<p class="muted">Nothing to preview yet.</p>' }} />
         )}
       </div>
     </Stack>

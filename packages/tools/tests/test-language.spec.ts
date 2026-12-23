@@ -1003,7 +1003,7 @@ test('screenshot-beautifier', async ({ page }) => {
   await page.getByRole('radio', { name: '3×' }).click();
   // Everything that can be drawn.
   const tools = page.getByRole('radiogroup').nth(1).getByRole('radio');
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     await tools.nth(i).click();
     await canvas.scrollIntoViewIfNeeded();
     const b = (await canvas.boundingBox())!;
@@ -1254,6 +1254,10 @@ test('blur-faces', async ({ page }) => {
   await clean(page, ...modelText);
   await page.locator('.tool-root input[type=checkbox]').uncheck();
   await add(page, file('group-gps.jpg'));
+  // Saving all before they are checked.
+  await button(page, /Dówñlóád áll/).click();
+  await expect(page.getByTestId('fb-unchecked')).toContainText('group-gps.jpg');
+  await clean(page, ...modelText);
   await button(page, /Fíñd fáçés.*2 phótós/).click();
   await page.locator('.bgr-thumb').nth(1).click();
   await expect(summary).toContainText(/Fóúñd 1[01] fáçés/, { timeout: 120_000 });

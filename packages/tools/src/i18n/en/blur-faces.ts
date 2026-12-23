@@ -45,6 +45,12 @@ export default {
   strength: 'Strength',
   metadata: 'Saved photos have their location and camera details removed.',
   scaled: 'Very large photos are saved at about 16 MP, the most phone browsers can reliably hold.',
+  // Before saving all, when some photos were never searched for faces. {names} are file names.
+  unchecked: { one: 'This photo wasn’t checked, so faces in it may not be covered: {names}', other: 'These photos weren’t checked, so faces in them may not be covered: {names}' },
+  /** Names the button above (find). */
+  uncheckedHelp: 'Press Find faces to check them, cover them by hand, or choose what to save.',
+  saveChecked: 'Save only the checked photos',
+  saveAnyway: 'Save all anyway',
   blurredFile: '{name}-blurred.{ext}',
   zipFile: 'blurred-photos.zip',
 } as const;

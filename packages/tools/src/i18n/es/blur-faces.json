@@ -53,6 +53,13 @@
   "strength": "Intensidad",
   "metadata": "Las fotos se guardan sin la ubicación ni los datos de la cámara.",
   "scaled": "Las fotos muy grandes se guardan a unos 16 MP, el máximo que los navegadores de los teléfonos pueden manejar de forma fiable.",
+  "unchecked": {
+    "one": "Esta foto no se ha revisado, así que puede haber caras sin cubrir en ella: {names}",
+    "other": "Estas fotos no se han revisado, así que puede haber caras sin cubrir en ellas: {names}"
+  },
+  "uncheckedHelp": "Pulsa «Buscar caras» para revisarlas, cubre las caras a mano o elige qué guardar.",
+  "saveChecked": "Guardar solo las fotos revisadas",
+  "saveAnyway": "Guardar todas de todos modos",
   "blurredFile": "{name}-cubierta.{ext}",
   "zipFile": "fotos-cubiertas.zip"
 }

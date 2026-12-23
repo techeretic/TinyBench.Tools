@@ -85,8 +85,37 @@ test('markdown editor: preview, sanitizing, draft, export', async ({ page, error
   await page.reload({ waitUntil: 'networkidle' });
   const { path } = await download(page, () => page.getByRole('button', { name: '.html' }).click());
   expect(readFileSync(path, 'utf8')).toContain('<h1');
-  // The sanitized <img src=x> still requests "x" and 404s; that's the test input, not a bug.
-  errors.splice(0, errors.length, ...errors.filter((e) => !/status of 404/.test(e)));
+});
+
+test('markdown editor: the preview contacts no other site until asked', async ({ page }) => {
+  const asked: string[] = [];
+  await page.route(/\.example\//, (r) => { asked.push(new URL(r.request().url()).hostname); return r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"/>' }); });
+  await openTool(page, 'markdown-editor');
+  await page.locator('textarea').fill([
+    '![A chart](https://img.example/a.png)', '[![Badge](https://badge.example/b.svg)](https://example.com)',
+    '<img srcset="https://set.example/c.png 2x" alt="set">', '<div style="background:url(https://css.example/d.png)">css</div>', '<div style="background:u\\72l(https://esc.example/d.png)">css</div>',
+    '<p>x</p><style>.md-preview{background:url(https://sheet.example/e.png)}</style>', '<video poster="https://poster.example/f.png" src="https://video.example/f.mp4"></video>', '<audio src="https://audio.example/f.mp3"></audio>',
+    '<svg><image href="https://svg.example/g.png"/><rect width="9" height="9" fill="url(https://fill.example/g.svg#a)"/></svg>', '<table background="https://table.example/h.png"><tr><td background="https://cell.example/h.png">t</td></tr></table>',
+    '![in the text](data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==)', '[link](https://example.com)',
+  ].join('\n\n'));
+  const preview = page.locator('.md-preview');
+  await expect(preview.getByRole('link', { name: 'A chart' })).toHaveAttribute('href', 'https://img.example/a.png');
+  await expect(preview.getByRole('link', { name: 'Badge' })).toHaveAttribute('href', 'https://example.com');
+  await expect(preview.locator('img[src^="data:"]')).toHaveCount(1);
+  await page.waitForTimeout(500);
+  expect(asked).toEqual([]);
+
+  // Exports keep the images, and the preview loads them when asked.
+  const { path } = await download(page, () => page.getByRole('button', { name: '.html' }).click());
+  expect(readFileSync(path, 'utf8')).toContain('<img src="https://img.example/a.png"');
+  await page.getByRole('button', { name: 'Load images' }).click();
+  await expect(preview.getByRole('img', { name: 'A chart' })).toBeVisible();
+  await expect.poll(() => asked).toContain('img.example');
+  await expect(page.getByTestId('md-blocked')).toHaveCount(0);
+  // A new address is asked about again.
+  await page.locator('textarea').fill('![New](https://new.example/n.png)');
+  await expect(page.getByTestId('md-blocked')).toBeVisible();
+  expect(asked).not.toContain('new.example');
 });
 
 test('image resizer: percent, zip', async ({ page }) => {
