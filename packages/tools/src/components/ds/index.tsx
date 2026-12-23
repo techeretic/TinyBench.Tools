@@ -8,9 +8,9 @@
  * Use these in new tools (and when touching old ones) instead of inline styles.
  * Live reference: /design/
  */
-import type { ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes, ReactNode } from 'react';
+import { useState, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 import Icon from '../Icon';
-import { number } from '../../i18n';
+import { number, parseNumber, plainNumber } from '../../i18n';
 import type { IconName } from '../../lib/icons';
 import { tu } from '../ui';
 
@@ -116,6 +116,25 @@ export function Checkbox({ label, atInput, className, ...rest }: Omit<InputHTMLA
     <label className={cx('check shrink', atInput && 'at-input', className)}>
       <input type="checkbox" {...rest} /> {label}
     </label>
+  );
+}
+
+/**
+ * A field for a number, read the way it was typed: with a decimal comma or a point. A browser's own
+ * number field drops the comma it doesn't expect, so "12,50" became 1250. What isn't a number (or is
+ * outside `min` and `max`) changes nothing, and leaving the field shows the number that is used.
+ */
+export function NumberInput({ value, onValue, min = -Infinity, max = Infinity, whole, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange' | 'onBlur' | 'min' | 'max' | 'inputMode'> & { value: number; onValue: (v: number) => void; min?: number; max?: number; whole?: boolean }) {
+  const [typed, setTyped] = useState<string | null>(null);
+  const read = (s: string) => {
+    const n = s.trim() ? parseNumber(s) : 0;
+    return n >= min && n <= max && (whole ? Number.isInteger(n) : Number.isFinite(n)) ? n : NaN;
+  };
+  return (
+    <input {...rest} type="text" inputMode={whole ? 'numeric' : 'decimal'} autoComplete="off" value={typed ?? plainNumber(value)}
+      aria-invalid={typed !== null && isNaN(read(typed)) ? true : undefined}
+      onChange={(e) => { setTyped(e.target.value); const n = read(e.target.value); if (!isNaN(n)) onValue(n); }}
+      onBlur={() => setTyped(null)} />
   );
 }
 

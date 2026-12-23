@@ -176,6 +176,15 @@ test('unit converter', async ({ page }) => {
   await expect(page.locator('.result-card')).toContainText(/953\.67\d* Mebibyte/);
 });
 
+test('unit converter: a decimal comma is not thousands', async ({ page }) => {
+  await openTool(page, 'unit-converter');
+  await page.getByRole('button', { name: 'Temperature' }).click();
+  for (const typed of ['1,5', '1.5']) {
+    await page.locator('input[type=text]').fill(typed);
+    await expect(page.locator('.result-card')).toContainText('34.7 ');
+  }
+});
+
 test('encrypt/decrypt: text and file round-trip', async ({ page }) => {
   await openTool(page, 'encrypt-decrypt');
   await page.locator('textarea').fill('top secret ✓ 日本');
@@ -313,6 +322,17 @@ test('barcode generator: EAN-13 check digit, PNG', async ({ page }) => {
   await expect(page.locator('.error')).toHaveCount(0);
   const { path } = await download(page, () => page.getByRole('button', { name: 'PNG' }).click());
   expect(imageSize(readFileSync(path)).w).toBeGreaterThan(100);
+});
+
+test('barcode generator: Code 128 refuses letters it would encode as something else', async ({ page }) => {
+  await openTool(page, 'barcode-generator');
+  for (const value of ['CAFÉ', 'NIÑO', 'Müller', '日本']) {
+    await page.locator('#bc-v').fill(value);
+    await expect(page.locator('.error')).toContainText('accented letters');
+    await expect(page.getByRole('button', { name: 'PNG' })).toBeDisabled();
+  }
+  await page.locator('#bc-v').fill('CAFE');
+  await expect(page.locator('.error')).toHaveCount(0);
 });
 
 test('TOTP matches an RFC 6238 reference', async ({ page }) => {

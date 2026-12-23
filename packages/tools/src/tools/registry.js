@@ -1510,7 +1510,7 @@ export const tools = [
     howTo: ['Fill in your details, your client and the line items.', 'Set the currency, tax rate and any discount; the totals and the preview update as you type.', 'Download the PDF. Your details and the next invoice number are remembered for next time.'],
     faq: [
       privacyFaq,
-      { q: 'Where are my details stored?', a: 'In this browser’s local storage only: your own details, logo, notes and the next invoice number. Nothing is sent anywhere. You can remove them in Settings.' },
+      { q: 'Where are my details stored?', a: 'In this browser’s local storage only: your own details, logo, notes and the next invoice number, and the invoice you are working on, with your client’s details, so it isn’t lost if you close the page. New invoice clears that one. Nothing is sent anywhere. You can remove everything in Settings.' },
       { q: 'How is tax worked out?', a: 'Each line is rounded to the currency’s smallest unit, then the discount comes off the subtotal, then tax is added on what is left.' },
       { q: 'Can I write in other languages?', a: 'Yes. Names, addresses and descriptions can use most scripts; the needed Noto Sans fonts are downloaded the first time.' },
     ],
