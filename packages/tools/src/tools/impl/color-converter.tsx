@@ -37,7 +37,7 @@ export default function ColorConverter() {
         <Grid2>
           <div style={{ background: toRgbString(rgb), borderRadius: 'var(--radius-lg)', minHeight: 200, border: '1px solid var(--color-border)' }} />
           <Panel>
-            <table className="list"><tbody>
+            <table className="list named"><tbody>
               {formats.map((f) => (
                 <tr key={f.label}><td className="muted u-w-70">{f.label}</td><td className="mono">{f.v}</td><td className="u-w-90"><CopyButton text={f.v} className="btn ghost" /></td></tr>
               ))}
@@ -48,7 +48,7 @@ export default function ColorConverter() {
       {scale.length > 0 && (
         <div>
           <label>{t('scale')}</label>
-          <div className="u-d-grid-cols-repeat-9-1fr-r-radius-lg-of-hidden-b-1px-solid-color-border">
+          <div className="tints">
             {scale.map((hex, i) => (
               <button key={hex + i} title={hex} onClick={() => setValue(hex)} style={{ background: hex, height: 56, border: 0, cursor: 'pointer', color: i < 4 ? '#000' : '#fff' /* ds-ok: text on a user color swatch */, fontFamily: 'var(--font-mono)', fontSize: '0.7rem' }}>{hex}</button>
             ))}

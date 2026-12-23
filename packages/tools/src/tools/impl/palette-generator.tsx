@@ -60,9 +60,9 @@ export default function PaletteGenerator() {
       </Row>
       {!parseColor(base) && <p className="error">{t('invalid')}</p>}
       <div className="panel result-card bleed">
-        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${colors.length}, minmax(0, 1fr))`, minHeight: 150 }}>
+        <div className="swatches">
           {colors.map((c, i) => (
-            <div key={i} style={{ background: c, color: ink(c), padding: '0.75rem', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', gap: 6 }}>
+            <div key={i} style={{ background: c, color: ink(c) }}>
               <b className="mono">{c}</b>
               <span><CopyButton text={c} className="btn ghost on-swatch" /></span>
             </div>
