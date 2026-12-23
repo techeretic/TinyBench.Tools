@@ -5,9 +5,9 @@
   "converting": "Convertendo…",
   "drop": "Solte as imagens aqui ou <u>escolha</u> os arquivos para converter em {format}",
   "unreadable": "Este navegador não consegue ler esse formato de imagem.",
-  "elsewhereOne": "{name} é uma foto HEIC de celular ou RAW de câmera, que este navegador não consegue abrir. O HEIC & RAW Converter consegue.",
+  "elsewhereOne": "{name} é uma foto HEIC de celular ou RAW de câmera, que este navegador não consegue abrir. A ferramenta “Converter fotos HEIC e RAW” consegue.",
   "elsewhereMany": {
-    "other": "{n} arquivos são fotos HEIC de celular ou RAW de câmera, que este navegador não consegue abrir. O HEIC & RAW Converter consegue."
+    "other": "{n} arquivos são fotos HEIC de celular ou RAW de câmera, que este navegador não consegue abrir. A ferramenta “Converter fotos HEIC e RAW” consegue."
   },
-  "openThere": "Abrir no HEIC & RAW Converter"
+  "openThere": "Abrir em “Converter fotos HEIC e RAW”"
 }

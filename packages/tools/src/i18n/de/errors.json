@@ -1,5 +1,10 @@
 {
   "avifFailed": "Der AVIF-Encoder ist fehlgeschlagen.",
+  "avifNotStarted": "Der AVIF-Encoder konnte nicht gestartet werden.",
+  "heicNotStarted": "Der HEIC-Decoder konnte nicht gestartet werden.",
+  "rawNotStarted": "Der RAW-Decoder konnte nicht gestartet werden.",
+  "rawFailed": "Diese RAW-Datei konnte nicht decodiert werden.",
+  "notHeicOrRaw": "Das ist keine HEIC-Datei und keine RAW-Datei einer Kamera. Nutze für JPEG, PNG und WebP „Bilder umwandeln“.",
   "heicEmpty": "In dieser Datei wurde kein Bild gefunden.",
   "heicFailed": "Diese HEIC-Datei konnte nicht decodiert werden.",
   "downloadFailed": "Das Herunterladen ist fehlgeschlagen (HTTP {status}). Prüfe deine Verbindung und versuch es noch einmal.",

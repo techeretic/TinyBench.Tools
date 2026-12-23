@@ -5,10 +5,10 @@
   "converting": "Wird umgewandelt …",
   "drop": "Bilder zum Umwandeln in {format} hier ablegen oder <u>auswählen</u>",
   "unreadable": "Dieser Browser kann das Bildformat nicht lesen.",
-  "elsewhereOne": "{name} ist ein HEIC-Foto vom Handy oder ein RAW-Foto von einer Kamera. Dieser Browser kann es selbst nicht öffnen, HEIC & RAW Converter schon.",
+  "elsewhereOne": "{name} ist ein HEIC-Foto vom Handy oder ein RAW-Foto von einer Kamera. Dieser Browser kann es selbst nicht öffnen, das Tool „HEIC und RAW umwandeln“ schon.",
   "elsewhereMany": {
-    "one": "{n} Datei ist ein HEIC-Foto vom Handy oder ein RAW-Foto von einer Kamera. Dieser Browser kann sie selbst nicht öffnen, HEIC & RAW Converter schon.",
-    "other": "{n} Dateien sind HEIC-Fotos vom Handy oder RAW-Fotos von einer Kamera. Dieser Browser kann sie selbst nicht öffnen, HEIC & RAW Converter schon."
+    "one": "{n} Datei ist ein HEIC-Foto vom Handy oder ein RAW-Foto von einer Kamera. Dieser Browser kann sie selbst nicht öffnen, das Tool „HEIC und RAW umwandeln“ schon.",
+    "other": "{n} Dateien sind HEIC-Fotos vom Handy oder RAW-Fotos von einer Kamera. Dieser Browser kann sie selbst nicht öffnen, das Tool „HEIC und RAW umwandeln“ schon."
   },
-  "openThere": "In HEIC & RAW Converter öffnen"
+  "openThere": "In „HEIC und RAW umwandeln“ öffnen"
 }

@@ -713,7 +713,7 @@
       "about": [
         "Cet outil convertit des images en PNG, JPEG ou WebP, une par une ou par lots. Il lit tous les formats que votre navigateur sait ouvrir, ce qui comprend généralement PNG, JPEG, WebP, GIF, BMP, AVIF et SVG. Choisissez le format, déposez les fichiers et téléchargez-les, séparément ou tous ensemble.",
         "Choisissez WebP pour le web : il est généralement bien plus léger que le JPEG ou le PNG à qualité égale. Choisissez JPEG pour la compatibilité la plus large, et PNG si vous avez besoin de contours nets ou de transparence. Le JPEG ne gère pas la transparence : les zones transparentes prennent la couleur d’arrière-plan que vous choisissez. La copie convertie ne conserve pas les métadonnées de la photo, comme le lieu de la prise de vue.",
-        "Les photos HEIC des téléphones et les fichiers RAW des appareils photo ont besoin de décodeurs que la plupart des navigateurs n’ont pas. Quand l’outil ne peut pas en lire un, il propose de l’ouvrir dans HEIC & RAW Converter. Dans les deux outils, les fichiers ne quittent jamais votre appareil : rien n’est envoyé, et le compteur de la page affiche 0 octet envoyé."
+        "Les photos HEIC des téléphones et les fichiers RAW des appareils photo ont besoin de décodeurs que la plupart des navigateurs n’ont pas. Quand l’outil ne peut pas en lire un, il propose de l’ouvrir dans « Convertir des photos HEIC et RAW ». Dans les deux outils, les fichiers ne quittent jamais votre appareil : rien n’est envoyé, et le compteur de la page affiche 0 octet envoyé."
       ],
       "faq": [
         "privacy",
@@ -723,7 +723,7 @@
         },
         {
           "q": "Peut-il convertir les photos HEIC d’un téléphone ?",
-          "a": "Seulement si votre navigateur sait lire le HEIC, ce qui n’est le cas que de certains. Sinon, l’outil propose d’ouvrir les photos dans HEIC & RAW Converter, qui apporte son propre décodeur, téléchargé une seule fois."
+          "a": "Seulement si votre navigateur sait lire le HEIC, ce qui n’est le cas que de certains. Sinon, l’outil propose d’ouvrir les photos dans « Convertir des photos HEIC et RAW », qui apporte son propre décodeur, téléchargé une seule fois."
         },
         "offline"
       ]
@@ -1133,6 +1133,56 @@
         {
           "q": "Quels documents sont proposés ?",
           "a": "Passeport et visa des États-Unis (2 × 2 pouces), passeport du Royaume-Uni, passeport, carte d’identité et visa de l’UE et de Schengen (35 × 45 mm), passeport de l’Inde (35 × 45 mm) et visa ou OCI (2 × 2 pouces), passeport du Canada (50 × 70 mm), et passeport et visa de la Chine (33 × 48 mm)."
+        }
+      ]
+    },
+    "heic-raw-converter": {
+      "name": "Convertir des photos HEIC et RAW",
+      "summary": "Convertissez des photos HEIC de téléphone et des fichiers RAW d’appareil photo en JPEG, PNG, WebP ou AVIF, en conservant l’EXIF, par lots.",
+      "description": "Ouvrez les photos que d’autres outils ne peuvent pas lire : HEIC et HEIF des téléphones, et fichiers RAW des appareils photo (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF et d’autres). Convertissez-les en JPEG, PNG, WebP ou AVIF, une par une ou tout un lot dans un ZIP. Les données d’appareil, de date et d’exposition (EXIF) sont conservées, et un clic suffit pour retirer la localisation. Les fichiers RAW peuvent être développés avec la balance des blancs de l’appareil, automatique ou lumière du jour, une correction d’exposition et un mode rapide en demi-taille. Les décodeurs open source se téléchargent la première fois que vous en avez besoin, puis fonctionnent hors connexion. Vos photos ne sont jamais envoyées.",
+      "keywords": [
+        "heic en jpg",
+        "convertir heic en jpg",
+        "heic en jpeg",
+        "heic en png",
+        "heif en jpg",
+        "convertisseur heic",
+        "ouvrir heic sur windows",
+        "raw en jpg",
+        "convertir raw en jpg",
+        "dng en jpg",
+        "cr2 en jpg",
+        "cr3 en jpg",
+        "nef en jpg",
+        "arw en jpg",
+        "raf en jpg",
+        "photo iphone en jpg"
+      ],
+      "howTo": [
+        "Déposez des photos HEIC d’un téléphone ou des fichiers RAW d’un appareil photo, un seul ou plusieurs.",
+        "Choisissez JPEG, PNG, WebP ou AVIF et la qualité. Conservez l’EXIF, ou retirez seulement la localisation. Pour le RAW, choisissez la balance des blancs et l’exposition.",
+        "Convertissez : une seule photo se télécharge directement, plusieurs arrivent dans un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Mes photos sont-elles envoyées quelque part ?",
+          "a": "Non. Les décodeurs s’exécutent dans votre navigateur : vos photos ne quittent jamais votre appareil. Seuls les décodeurs eux-mêmes sont téléchargés, une seule fois : environ 2 Mo pour le HEIC et 1,5 Mo pour le RAW."
+        },
+        {
+          "q": "Quels formats RAW fonctionnent ?",
+          "a": "Ceux de la plupart des appareils photo des vingt dernières années : Adobe DNG (y compris le RAW des téléphones), Canon CR2, CR3 et CRW, Nikon NEF, Sony ARW, Fujifilm RAF, Panasonic RW2, Olympus ORF, Pentax PEF, Samsung SRW, Hasselblad, Phase One, Leica et d’autres que prend en charge la bibliothèque open source LibRaw."
+        },
+        {
+          "q": "Les informations de la photo sont-elles conservées ?",
+          "a": "Oui, par défaut : appareil, objectif, date et heure, exposition, ISO et, sauf si vous la retirez, la localisation. Elles sont inscrites dans les fichiers JPEG, PNG et WebP ; les fichiers AVIF sont enregistrés sans elles. La photo est remise à l’endroit, l’indication d’orientation est donc réinitialisée."
+        },
+        {
+          "q": "Que vaut la conversion RAW ?",
+          "a": "C’est un développement simple, avec la balance des blancs de l’appareil (ou automatique, ou lumière du jour), une couleur et une luminosité standard, et une correction d’exposition facultative. Pour travailler avec soin les hautes lumières, la couleur et le bruit, utilisez un logiciel de retouche photo spécialisé. Pour un partage rapide, vous obtenez un JPEG propre."
+        },
+        {
+          "q": "Pourquoi mon navigateur n’ouvre-t-il pas le HEIC ?",
+          "a": "Le HEIC utilise le codec vidéo HEVC, que la plupart des navigateurs n’intègrent pas en dehors des appareils Apple. Cet outil apporte son propre décodeur open source et fonctionne donc dans tout navigateur moderne."
         }
       ]
     }

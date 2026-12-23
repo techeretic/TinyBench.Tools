@@ -1,0 +1,55 @@
+{
+  "drop": "Déposez des photos HEIC d’un téléphone ou des fichiers RAW d’un appareil photo, ou <u>parcourez</u> vos fichiers",
+  "dropMore": {
+    "one": "{n} photo : déposez-en d’autres, ou <u>parcourez</u> vos fichiers",
+    "other": "{n} photos : déposez-en d’autres, ou <u>parcourez</u> vos fichiers"
+  },
+  "notOurs": {
+    "one": "{names} n’est pas un fichier HEIC ou RAW. Pour JPEG, PNG et WebP, utilisez « Convertir des images ».",
+    "other": "{names} ne sont pas des fichiers HEIC ou RAW. Pour JPEG, PNG et WebP, utilisez « Convertir des images »."
+  },
+  "convertTo": "Convertir en",
+  "quality": "Qualité",
+  "keepExif": "Conserver l’EXIF (appareil, date, réglages)",
+  "dropGps": "Retirer la localisation",
+  "avifNote": "Les fichiers AVIF sont enregistrés sans EXIF.",
+  "development": "Développement RAW",
+  "whiteBalance": "Balance des blancs",
+  "asShot": "Telle quelle",
+  "auto": "Automatique",
+  "daylight": "Lumière du jour",
+  "exposure": "Exposition",
+  "half": "Demi-taille (environ 4 fois plus rapide)",
+  "decoders": "Le décodeur HEIC (2 Mo) et le décodeur RAW (1,5 Mo) se téléchargent la première fois qu’un fichier en a besoin, puis fonctionnent hors connexion. Tous deux sont open source (LGPL) et s’exécutent sur cet appareil : rien n’est envoyé.",
+  "photos": "Photos",
+  "ready": "Prête",
+  "converting": "Conversion…",
+  "result": "{name} : {w} × {h}, {size}.",
+  "resultCamera": "{name} : {w} × {h}, {size}, {camera}.",
+  "exif-kept": "EXIF conservé.",
+  "exif-kept-gps": "EXIF conservé (avec la localisation).",
+  "exif-kept-no-gps": "EXIF conservé, localisation retirée.",
+  "exif-none": "Pas d’EXIF dans l’original.",
+  "exif-unsupported": "AVIF : EXIF non conservé.",
+  "exif-removed": "EXIF retiré.",
+  "preview": "Le décodeur RAW ne prend pas encore entièrement en charge cet appareil photo. Le JPEG de l’appareil contenu dans le fichier a donc été utilisé ; les réglages de développement RAW ne s’y appliquent pas.",
+  "downloadItem": "Télécharger {name}",
+  "convertOne": "Convertir et télécharger",
+  "convertAll": {
+    "one": "Convertir {n} photo (ZIP)",
+    "other": "Convertir les {n} photos (ZIP)"
+  },
+  "zipName": "photos-converties.zip",
+  "done": {
+    "one": "Photos converties : {done} sur {n}, en {seconds} s.",
+    "other": "Photos converties : {done} sur {n}, en {seconds} s."
+  },
+  "failed": {
+    "one": "{n} fichier n’a pas pu être converti : voir la liste.",
+    "other": "{n} fichiers n’ont pas pu être convertis : voir la liste."
+  },
+  "scaled": {
+    "one": "{n} a été réduite à 16 mégapixels, le maximum que cet appareil peut dessiner.",
+    "other": "{n} ont été réduites à 16 mégapixels, le maximum que cet appareil peut dessiner."
+  }
+}

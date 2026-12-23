@@ -1,0 +1,55 @@
+{
+  "drop": "Solte fotos HEIC de um celular ou arquivos RAW de uma câmera, ou <u>escolha</u>",
+  "dropMore": {
+    "one": "{n} foto: solte mais ou <u>escolha</u>",
+    "other": "{n} fotos: solte mais ou <u>escolha</u>"
+  },
+  "notOurs": {
+    "one": "{names} não é um arquivo HEIC nem RAW. Para JPEG, PNG e WebP, use “Converter imagens”.",
+    "other": "{names} não são arquivos HEIC nem RAW. Para JPEG, PNG e WebP, use “Converter imagens”."
+  },
+  "convertTo": "Converter para",
+  "quality": "Qualidade",
+  "keepExif": "Manter EXIF (câmera, data, configurações)",
+  "dropGps": "Remover a localização",
+  "avifNote": "Arquivos AVIF são salvos sem EXIF.",
+  "development": "Revelação RAW",
+  "whiteBalance": "Balanço de branco",
+  "asShot": "Da câmera",
+  "auto": "Automático",
+  "daylight": "Luz do dia",
+  "exposure": "Exposição",
+  "half": "Metade do tamanho (cerca de 4 vezes mais rápido)",
+  "decoders": "O decodificador de HEIC (2 MB) e o de RAW (1,5 MB) são baixados na primeira vez que um arquivo precisa deles e depois funcionam sem conexão. Os dois são de código aberto (LGPL) e rodam neste dispositivo: nada é enviado.",
+  "photos": "Fotos",
+  "ready": "Pronta",
+  "converting": "Convertendo…",
+  "result": "{name}: {w} × {h}, {size}.",
+  "resultCamera": "{name}: {w} × {h}, {size}, {camera}.",
+  "exif-kept": "EXIF mantido.",
+  "exif-kept-gps": "EXIF mantido (com a localização).",
+  "exif-kept-no-gps": "EXIF mantido, localização removida.",
+  "exif-none": "O original não tem EXIF.",
+  "exif-unsupported": "AVIF: EXIF não mantido.",
+  "exif-removed": "EXIF removido.",
+  "preview": "O decodificador de RAW ainda não é totalmente compatível com esta câmera, então foi usado o JPEG da própria câmera que está dentro do arquivo; as configurações de revelação RAW não valem para ele.",
+  "downloadItem": "Baixar {name}",
+  "convertOne": "Converter e baixar",
+  "convertAll": {
+    "one": "Converter {n} (ZIP)",
+    "other": "Converter todas as {n} (ZIP)"
+  },
+  "zipName": "fotos-convertidas.zip",
+  "done": {
+    "one": "Fotos convertidas: {done} de {n}, em {seconds} s.",
+    "other": "Fotos convertidas: {done} de {n}, em {seconds} s."
+  },
+  "failed": {
+    "one": "Não foi possível converter {n} arquivo: veja a lista.",
+    "other": "Não foi possível converter {n} arquivos: veja a lista."
+  },
+  "scaled": {
+    "one": "{n} foi reduzida para 16 megapixels, o máximo que este dispositivo consegue desenhar.",
+    "other": "{n} foram reduzidas para 16 megapixels, o máximo que este dispositivo consegue desenhar."
+  }
+}

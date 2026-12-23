@@ -682,7 +682,7 @@
       "about": [
         "Dieses Tool wandelt Bilder in PNG, JPEG oder WebP um, einzeln oder viele auf einmal. Es liest jedes Format, das dein Browser öffnen kann, meist sind das PNG, JPEG, WebP, GIF, BMP, AVIF und SVG. Wähle das Format, lege die Dateien ab und lade sie herunter, einzeln oder alle zusammen.",
         "Nimm WebP fürs Web: Es ist bei gleicher Qualität meist viel kleiner als JPEG oder PNG. Nimm JPEG, wenn das Bild überall funktionieren soll, und PNG, wenn du scharfe Kanten oder Transparenz brauchst. JPEG kennt keine Transparenz, deshalb bekommen durchsichtige Bereiche die Hintergrundfarbe, die du auswählst. Beim Umwandeln fallen auch die versteckten Angaben des Fotos weg, etwa der Standort.",
-        "HEIC-Fotos vom Handy und RAW-Dateien von Kameras brauchen Decoder, die die meisten Browser nicht haben. Wenn das Tool ein solches Foto nicht lesen kann, bietet es an, es stattdessen in HEIC & RAW Converter zu öffnen. Die Dateien verlassen bei keinem der beiden Tools dein Gerät: Nichts wird hochgeladen, und der Zähler auf der Seite zeigt 0 gesendete Bytes."
+        "HEIC-Fotos vom Handy und RAW-Dateien von Kameras brauchen Decoder, die die meisten Browser nicht haben. Wenn das Tool ein solches Foto nicht lesen kann, bietet es an, es stattdessen in „HEIC und RAW umwandeln“ zu öffnen. Die Dateien verlassen bei keinem der beiden Tools dein Gerät: Nichts wird hochgeladen, und der Zähler auf der Seite zeigt 0 gesendete Bytes."
       ],
       "faq": [
         "privacy",
@@ -692,7 +692,7 @@
         },
         {
           "q": "Kann es HEIC-Fotos vom Handy umwandeln?",
-          "a": "Nur wenn dein Browser HEIC lesen kann, und das können nur manche. Sonst bietet das Tool an, die Fotos in HEIC & RAW Converter zu öffnen. Dieses Tool bringt einen eigenen Decoder mit, der einmalig heruntergeladen wird."
+          "a": "Nur wenn dein Browser HEIC lesen kann, und das können nur manche. Sonst bietet das Tool an, die Fotos in „HEIC und RAW umwandeln“ zu öffnen. Dieses Tool bringt einen eigenen Decoder mit, der einmalig heruntergeladen wird."
         },
         "offline"
       ]
@@ -1086,6 +1086,57 @@
         {
           "q": "Welche Dokumente gibt es?",
           "a": "Pass und Visum der USA (2 × 2 Zoll), Pass des Vereinigten Königreichs, Pass, Personalausweis und Visum für EU und Schengen (35 × 45 mm), Pass Indiens (35 × 45 mm) sowie Visum oder OCI (2 × 2 Zoll), Pass Kanadas (50 × 70 mm) und Pass und Visum Chinas (33 × 48 mm)."
+        }
+      ]
+    },
+    "heic-raw-converter": {
+      "name": "HEIC und RAW umwandeln",
+      "summary": "Wandle HEIC-Fotos vom Handy und RAW-Dateien von Kameras in JPEG, PNG, WebP oder AVIF um, mit EXIF und viele auf einmal.",
+      "description": "Öffne die Fotos, die andere Tools nicht öffnen können: HEIC und HEIF vom Handy und RAW-Dateien von Kameras (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF und mehr). Wandle sie in JPEG, PNG, WebP oder AVIF um, einzeln oder viele auf einmal in einem ZIP. Kamera, Datum und Belichtungsdaten (EXIF) bleiben erhalten, und mit einem Klick entfernst du den Standort. RAW-Dateien kannst du mit dem Weißabgleich der Kamera, automatisch oder für Tageslicht entwickeln, die Belichtung ändern und einen schnellen Modus mit halber Größe nutzen. Die Open-Source-Decoder werden heruntergeladen, wenn du sie zum ersten Mal brauchst, und funktionieren danach offline. Deine Fotos werden nie hochgeladen.",
+      "keywords": [
+        "heic in jpg",
+        "heic in jpg umwandeln",
+        "heic zu jpg",
+        "heic umwandeln",
+        "heic konverter",
+        "heif in jpg",
+        "heic in png",
+        "heic öffnen windows",
+        "raw in jpg",
+        "raw in jpg umwandeln",
+        "dng in jpg",
+        "cr2 in jpg",
+        "cr3 in jpg",
+        "nef in jpg",
+        "arw in jpg",
+        "raf in jpg",
+        "iphone fotos in jpg"
+      ],
+      "howTo": [
+        "Lege HEIC-Fotos vom Handy oder RAW-Dateien von einer Kamera ab, eine oder viele.",
+        "Wähle JPEG, PNG, WebP oder AVIF und die Qualität. Behalte die EXIF-Daten oder entferne nur den Standort. Bei RAW wählst du Weißabgleich und Belichtung.",
+        "Wandle um: Ein einzelnes Foto wird direkt heruntergeladen, mehrere als ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Fotos hochgeladen?",
+          "a": "Nein. Die Decoder laufen in deinem Browser, deshalb verlassen deine Fotos nie dein Gerät. Nur die Decoder selbst werden heruntergeladen, einmalig: etwa 2 MB für HEIC und 1,5 MB für RAW."
+        },
+        {
+          "q": "Welche RAW-Formate funktionieren?",
+          "a": "Die der meisten Kameras aus den letzten zwei Jahrzehnten: Adobe DNG (auch RAW vom Handy), Canon CR2, CR3 und CRW, Nikon NEF, Sony ARW, Fujifilm RAF, Panasonic RW2, Olympus ORF, Pentax PEF, Samsung SRW, Hasselblad, Phase One, Leica und andere, die die Open-Source-Bibliothek LibRaw unterstützt."
+        },
+        {
+          "q": "Bleiben die Angaben zum Foto erhalten?",
+          "a": "Ja, standardmäßig: Kamera, Objektiv, Datum und Uhrzeit, Belichtung, ISO und, wenn du ihn nicht entfernst, der Standort. Sie werden in JPEG-, PNG- und WebP-Dateien geschrieben; AVIF-Dateien werden ohne sie gespeichert. Das Foto wird richtig herum gedreht, deshalb wird die Angabe zur Ausrichtung zurückgesetzt."
+        },
+        {
+          "q": "Wie gut ist die RAW-Umwandlung?",
+          "a": "Es ist eine einfache Entwicklung mit dem Weißabgleich der Kamera (oder automatisch oder für Tageslicht), normaler Farbe und Helligkeit und auf Wunsch einer geänderten Belichtung. Wenn du Lichter, Farbe und Rauschen sorgfältig bearbeiten willst, nimm ein spezielles Fotoprogramm. Zum schnellen Teilen bekommst du ein sauberes JPEG."
+        },
+        {
+          "q": "Warum kann mein Browser HEIC nicht öffnen?",
+          "a": "HEIC verwendet den Video-Codec HEVC, den die meisten Browser außerhalb von Apple-Geräten nicht enthalten. Dieses Tool bringt einen eigenen Open-Source-Decoder mit und funktioniert deshalb in jedem modernen Browser."
         }
       ]
     }
