@@ -3107,7 +3107,7 @@
         },
         {
           "q": "Funktioniert das mit deutschen Dokumenten?",
-          "a": "Teilweise. Das Suchmodell hat mit englischen Texten gelernt. Auf Deutsch findet es vor allem Wörter, die genauso in deiner Frage stehen, und kann andere Formulierungen übersehen. Die Antwort der KI kann auf Englisch sein."
+          "a": "Teilweise. Das Suchmodell hat mit englischen Texten gelernt. Auf Deutsch kann es Textstellen übersehen, vor allem wenn deine Frage andere Wörter verwendet als das Dokument. Die Antwort der KI kann auf Englisch sein."
         },
         {
           "q": "Wie gut sind die Antworten?",

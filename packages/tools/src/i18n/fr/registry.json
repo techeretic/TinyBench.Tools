@@ -3145,7 +3145,7 @@
         },
         {
           "q": "Fonctionne-t-il avec des documents en français ?",
-          "a": "En partie. Le modèle de recherche a appris sur des textes anglais : en français, il trouve surtout les mots identiques à ceux de votre question et peut manquer d’autres façons de dire la même chose. La réponse de l’IA peut être en anglais."
+          "a": "En partie. Le modèle de recherche a appris sur des textes anglais : en français, il peut manquer des passages, surtout si votre question emploie d’autres mots que le document. La réponse de l’IA peut être en anglais."
         },
         {
           "q": "Les réponses sont-elles bonnes ?",

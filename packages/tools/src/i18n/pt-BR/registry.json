@@ -3047,7 +3047,7 @@
         },
         {
           "q": "Funciona com documentos em português?",
-          "a": "Em parte. O modelo de busca aprendeu com textos em inglês, então em português ele encontra principalmente palavras iguais às da sua pergunta e pode deixar passar outras formas de dizer a mesma coisa. A resposta da IA pode sair em inglês."
+          "a": "Em parte. O modelo de busca aprendeu com textos em inglês, então em português ele pode deixar passar trechos, principalmente se a sua pergunta usa palavras diferentes das do documento. A resposta da IA pode sair em inglês."
         },
         {
           "q": "As respostas são boas?",
