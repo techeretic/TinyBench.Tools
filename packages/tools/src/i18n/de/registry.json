@@ -1014,6 +1014,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "fit-upload": {
+      "name": "Foto für Formulare verkleinern",
+      "summary": "Bereite ein JPEG vor, das zu den Vorgaben eines Formulars für Pixel und Dateigröße passt.",
+      "description": "Passe ein Foto auf deinem Gerät an die Vorgaben eines Formulars an. Prüfe Abmessungen, Byte-Zahl und GPS-Status, bevor du es herunterlädst.",
+      "keywords": [
+        "foto verkleinern",
+        "foto für formular",
+        "foto unter 500 KB",
+        "dateigröße foto verringern",
+        "maximale dateigröße",
+        "foto zu groß",
+        "bildgröße anpassen",
+        "foto komprimieren",
+        "JPEG",
+        "GPS"
+      ],
+      "howTo": [
+        "Wähle ein Foto aus.",
+        "Gib die Vorgaben des Formulars ein und entscheide, ob die Fotodaten erhalten bleiben.",
+        "Bereite das JPEG vor, prüfe seine Eigenschaften und lade es herunter."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

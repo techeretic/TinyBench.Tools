@@ -1,0 +1,18 @@
+{
+  "requirements": "Requisitos para subir el JPEG",
+  "drop": "Suelta una foto aquí o <u>elígela</u>",
+  "dropAnother": "{name}, o <u>elige otra</u>",
+  "maxWidth": "Ancho máximo (px)",
+  "maxHeight": "Alto máximo (px, opcional)",
+  "maxSize": "Tamaño del archivo menor que (KB, 1 KB = 1000 bytes)",
+  "keepExif": "Conservar los datos EXIF del JPEG original, incluido el GPS si lo tiene",
+  "prepare": "Preparar JPEG",
+  "preparing": "Preparando…",
+  "withGps": "{w} × {h} px · {bytes} bytes · con GPS",
+  "withoutGps": "{w} × {h} px · {bytes} bytes · sin GPS",
+  "download": "Descargar JPEG",
+  "notMet": "El archivo exportado no cumplió los requisitos elegidos.",
+  "tooStrict": "Aumenta el límite de tamaño del archivo o quita los datos de la foto e inténtalo otra vez.",
+  "failed": "No se pudo preparar esta foto.",
+  "file": "{name}-para-subir.jpg"
+}

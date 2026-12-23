@@ -100,6 +100,24 @@
     "readme": "draft:494f2ec0",
     "zipName": "draft:92e2cb50"
   },
+  "fit-upload": {
+    "requirements": "draft:8de77a9c",
+    "drop": "draft:e1c43c8a",
+    "dropAnother": "draft:bc1095c1",
+    "maxWidth": "draft:489d1c60",
+    "maxHeight": "draft:14dc4f10",
+    "maxSize": "draft:9408ee08",
+    "keepExif": "draft:7157ac69",
+    "prepare": "draft:131a6905",
+    "preparing": "draft:a53b90dc",
+    "withGps": "draft:7222c060",
+    "withoutGps": "draft:5f091666",
+    "download": "draft:626f7527",
+    "notMet": "draft:9228aade",
+    "tooStrict": "draft:7e6295f4",
+    "failed": "draft:07d3916a",
+    "file": "draft:e3033c29"
+  },
   "image-color-picker": {
     "drop": "draft:fb63abf6",
     "dropAnother": "draft:4db3fdf1",
@@ -691,7 +709,13 @@
     "tools.favicon-generator.description": "draft:ac8f53c6",
     "tools.favicon-generator.keywords": "draft:3c3aee7b",
     "tools.favicon-generator.howTo": "draft:e315a37f",
-    "tools.favicon-generator.faq": "draft:c44380db"
+    "tools.favicon-generator.faq": "draft:c44380db",
+    "tools.fit-upload.name": "draft:aba715e1",
+    "tools.fit-upload.summary": "draft:69b63c15",
+    "tools.fit-upload.description": "draft:4bd31aef",
+    "tools.fit-upload.keywords": "draft:4e7eefe3",
+    "tools.fit-upload.howTo": "draft:9ceb508f",
+    "tools.fit-upload.faq": "draft:c44380db"
   },
   "remove-image-metadata": {
     "drop": "draft:6b5ddd29",

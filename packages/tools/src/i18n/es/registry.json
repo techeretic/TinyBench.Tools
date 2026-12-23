@@ -976,6 +976,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "fit-upload": {
+      "name": "Reducir foto para formularios",
+      "summary": "Prepara un JPEG que cumpla los límites de píxeles y tamaño de un formulario.",
+      "description": "Adapta una foto a los requisitos de un formulario en tu dispositivo. Comprueba las dimensiones, los bytes y si tiene GPS antes de descargarla.",
+      "keywords": [
+        "reducir foto",
+        "foto para formulario",
+        "foto de menos de 500 KB",
+        "bajar peso de foto",
+        "límite de tamaño",
+        "redimensionar foto",
+        "comprimir foto",
+        "JPEG",
+        "GPS"
+      ],
+      "howTo": [
+        "Elige una foto.",
+        "Escribe los límites del formulario y decide si quieres conservar los datos de la foto.",
+        "Prepara el JPEG, revisa sus propiedades y descárgalo."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

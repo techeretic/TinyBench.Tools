@@ -1062,6 +1062,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "fit-upload": {
+      "name": "Réduire une photo pour un formulaire",
+      "summary": "Préparez un JPEG qui respecte les limites de pixels et de poids d’un formulaire.",
+      "description": "Adaptez une photo aux critères d’un formulaire, sur votre appareil. Vérifiez les dimensions, le nombre d’octets et la présence du GPS avant de télécharger.",
+      "keywords": [
+        "réduire photo",
+        "photo pour formulaire",
+        "photo moins de 500 Ko",
+        "réduire poids photo",
+        "photo trop lourde",
+        "taille maximale fichier",
+        "redimensionner photo",
+        "compresser photo",
+        "JPEG",
+        "GPS"
+      ],
+      "howTo": [
+        "Choisissez une photo.",
+        "Indiquez les limites du formulaire et choisissez de conserver ou non les données de la photo.",
+        "Préparez le JPEG, vérifiez ses propriétés et téléchargez-le."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
