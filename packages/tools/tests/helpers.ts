@@ -121,15 +121,20 @@ export const overflow = (page: Page) => page.evaluate(() => document.documentEle
 /**
  * A short WebM recorded in the page with MediaRecorder: a canvas that is red for the first
  * half and blue for the second, with a moving white square. Like a real screen recording,
- * it has no duration in its header.
+ * it has no duration in its header. With `sound`, a tone too.
  */
-export async function makeWebm(page: Page, seconds = 2, w = 320, h = 180): Promise<Buffer> {
-  const b64 = await page.evaluate(async ({ seconds, w, h }) => {
+export async function makeWebm(page: Page, seconds = 2, w = 320, h = 180, sound = false): Promise<Buffer> {
+  const b64 = await page.evaluate(async ({ seconds, w, h, sound }) => {
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
     const ctx = c.getContext('2d')!;
     const stream = c.captureStream(30);
-    const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8' });
+    if (sound) {
+      const ac = new AudioContext(), o = ac.createOscillator(), d = ac.createMediaStreamDestination();
+      o.connect(d); o.start();
+      stream.addTrack(d.stream.getAudioTracks()[0]);
+    }
+    const rec = new MediaRecorder(stream, { mimeType: `video/webm;codecs=vp8${sound ? ',opus' : ''}` });
     const chunks: Blob[] = [];
     rec.ondataavailable = (e) => chunks.push(e.data);
     const t0 = performance.now();
@@ -148,7 +153,7 @@ export async function makeWebm(page: Page, seconds = 2, w = 320, h = 180): Promi
     let bin = '';
     for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
     return btoa(bin);
-  }, { seconds, w, h });
+  }, { seconds, w, h, sound });
   return Buffer.from(b64, 'base64');
 }
 
@@ -228,6 +233,44 @@ export async function plainEnglish(page: Page, allowed: (string | RegExp)[] = []
     for (const a of ['aria-label', 'aria-valuetext', 'placeholder', 'title', 'alt']) for (const el of root.querySelectorAll(`[${a}]`)) out.push(el.getAttribute(a)!);
     return out;
   });
-  const names = [/\S+\.(pdf|jpg|png|webp|txt|zip|dng)/g, 'JPEG', 'PNG', 'WebP', ...allowed];
+  const names = [/\S+\.(pdf|jpg|png|webp|txt|zip|dng|wav|mp3|m4a|mp4|webm|mkv|avi|gif)/g, 'JPEG', 'PNG', 'WebP', ...allowed];
   return [...new Set(texts.filter((x) => names.reduce<string>((s, n) => s.replaceAll(typeof n === 'string' ? n : new RegExp(n, n.flags.replace('g', '') + 'g'), ''), x).match(/[a-z]*[aeiouycnAEIOUYCN][a-z]*/i)))];
 }
+
+/**
+ * Fake microphones and screen: an oscillator and an animated canvas. `mic` and `screen` are the names of errors
+ * to fail with instead, which a test can change later with failDevices().
+ */
+export async function fakeDevices(page: Page, fail: { mic?: string; screen?: string } = {}) {
+  await page.addInitScript((fail) => {
+    const w = window as unknown as { __fail: { mic?: string; screen?: string }; __screen: MediaStream };
+    w.__fail = fail;
+    const tone = () => {
+      const ac = new AudioContext();
+      const o = ac.createOscillator();
+      const d = ac.createMediaStreamDestination();
+      o.connect(d); o.start();
+      return d.stream;
+    };
+    // The second one is a microphone the browser doesn't name.
+    navigator.mediaDevices.enumerateDevices = async () => ['TestMic', ''].map((label, i) => ({ kind: 'audioinput', deviceId: `mic${i}`, groupId: '', label, toJSON() {} }) as MediaDeviceInfo);
+    navigator.mediaDevices.getUserMedia = async () => {
+      if (w.__fail.mic) throw new DOMException('', w.__fail.mic);
+      return tone();
+    };
+    navigator.mediaDevices.getDisplayMedia = async (o?: DisplayMediaStreamOptions) => {
+      if (w.__fail.screen) throw new DOMException('', w.__fail.screen);
+      const c = document.createElement('canvas');
+      c.width = 320; c.height = 200;
+      const g = c.getContext('2d')!;
+      let f = 0;
+      setInterval(() => { g.fillStyle = `hsl(${f++ * 10 % 360} 80% 50%)`; g.fillRect(0, 0, 320, 200); }, 33);
+      const s = c.captureStream(30);
+      if (o?.audio) tone().getAudioTracks().forEach((t) => s.addTrack(t));
+      w.__screen = s;
+      return s;
+    };
+  }, fail);
+}
+export const failDevices = (page: Page, fail: { mic?: string; screen?: string }) =>
+  page.evaluate((f) => { (window as unknown as { __fail: object }).__fail = f; }, fail);

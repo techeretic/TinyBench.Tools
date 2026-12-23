@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
-import type { Page } from '@playwright/test';
-import { test, expect, openTool, download } from './helpers';
+import { test, expect, openTool, download, fakeDevices } from './helpers';
 
 /** 16-bit mono WAV: `silent` seconds of silence, then `tone` seconds of a 440 Hz sine at `amp`. */
 function wav(silent: number, tone: number, amp = 0.5, rate = 8000) {
@@ -16,34 +15,6 @@ function wav(silent: number, tone: number, amp = 0.5, rate = 8000) {
   return b;
 }
 const samples = (b: Buffer) => { const out: number[] = []; for (let i = 44; i < b.length; i += 2) out.push(b.readInt16LE(i)); return out; };
-
-/** Fake microphone and screen: an oscillator and an animated canvas. */
-async function fakeDevices(page: Page, opts: { denyMic?: boolean } = {}) {
-  await page.addInitScript(({ denyMic }) => {
-    const tone = () => {
-      const ac = new AudioContext();
-      const o = ac.createOscillator();
-      const d = ac.createMediaStreamDestination();
-      o.connect(d); o.start();
-      return d.stream;
-    };
-    navigator.mediaDevices.getUserMedia = async () => {
-      if (denyMic) throw new DOMException('denied', 'NotAllowedError');
-      return tone();
-    };
-    navigator.mediaDevices.getDisplayMedia = async (o?: DisplayMediaStreamOptions) => {
-      const c = document.createElement('canvas');
-      c.width = 320; c.height = 200;
-      const g = c.getContext('2d')!;
-      let f = 0;
-      setInterval(() => { g.fillStyle = `hsl(${f++ * 10 % 360} 80% 50%)`; g.fillRect(0, 0, 320, 200); }, 33);
-      const s = c.captureStream(30);
-      if (o?.audio) tone().getAudioTracks().forEach((t) => s.addTrack(t));
-      (window as unknown as { __screen: MediaStream }).__screen = s;
-      return s;
-    };
-  }, opts);
-}
 
 test('audio trimmer: select a range, normalize and fade, download WAV', async ({ page }) => {
   await openTool(page, 'audio-trimmer');
@@ -101,7 +72,7 @@ test('voice recorder: record, pause, stop, download both formats', async ({ page
 });
 
 test('voice recorder: blocked microphone is explained', async ({ page }) => {
-  await fakeDevices(page, { denyMic: true });
+  await fakeDevices(page, { mic: 'NotAllowedError' });
   await openTool(page, 'voice-recorder');
   await page.getByRole('button', { name: 'Start recording' }).click();
   await expect(page.getByRole('alert')).toContainText('Microphone access was blocked');

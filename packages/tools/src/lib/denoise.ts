@@ -28,7 +28,7 @@ export class FFT {
     this.n = n;
     let m = n;
     for (const p of [4, 2, 3, 5]) while (m % p === 0) { this.factors.push(p); m /= p; }
-    if (m !== 1) throw new Error(`FFT size ${n} must be made of 2, 3 and 5.`);
+    if (m !== 1) throw new Error(`FFT size ${n} must be made of 2, 3 and 5.`); // text-ok: a mistake in the code, never shown
     this.cos = Float64Array.from({ length: n }, (_, k) => Math.cos((-2 * Math.PI * k) / n));
     this.sin = Float64Array.from({ length: n }, (_, k) => Math.sin((-2 * Math.PI * k) / n));
     this.wr = new Float64Array(n); this.wi = new Float64Array(n);

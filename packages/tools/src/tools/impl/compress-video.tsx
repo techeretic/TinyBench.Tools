@@ -1,13 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Checkbox, Dropzone, ErrorText, Field, Fixed, Note, NumberInput, Panel, Row, Segmented, Stack } from '../../components/ds';
-import { JobRunner, VideoSummary, useVideoFile } from '../../components/VideoJob';
+import { JobRunner, VideoSummary, tv, useVideoFile } from '../../components/VideoJob';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/compress-video';
+import { fixed } from '../../lib/bytes';
 import { VIDEO_ACCEPT, bitrateFor, convert, encodableVideoCodecs, fitSize, loadMedia, minTargetMB, outName } from '../../lib/video';
 
+const t = messages('compress-video', en);
 type Mode = 'quality' | 'size';
 type Level = 'high' | 'medium' | 'low';
 const AUDIO_BPS = 96_000;
 const SIZES = [1080, 720, 480, 360];
-const CODECS: [string, string][] = [['avc', 'H.264 (plays everywhere)'], ['hevc', 'H.265 (smaller)'], ['av1', 'AV1 (smallest)'], ['vp9', 'VP9']];
+const CODECS = ['avc', 'hevc', 'av1', 'vp9'] as const;
+const size = (w: number, h: number) => `${w} × ${h}`;
 
 export default function CompressVideo() {
   const v = useVideoFile();
@@ -31,70 +37,70 @@ export default function CompressVideo() {
   const info = v.info;
   const short = info ? Math.min(info.width, info.height) : 0;
   const min = info ? minTargetMB(info.duration, mute ? 0 : AUDIO_BPS) : 0;
-  const sizeError = mode === 'size' && info && targetMB < min ? `For this video, choose at least ${min} MB.` : '';
+  const sizeError = mode === 'size' && info && targetMB < min ? t('tooSmall', { min }) : '';
 
   return (
     <Stack>
-      <Dropzone accept={VIDEO_ACCEPT} multiple={false} onFiles={v.load} sample="video">{v.file ? <>Drop another video to replace this one</> : <>Drop a video here, or <u>browse</u></>}</Dropzone>
-      {v.loading && <Note aria-live="polite">Reading the video…</Note>}
+      <Dropzone accept={VIDEO_ACCEPT} multiple={false} onFiles={v.load} sample="video">{v.file ? tv('dropAnother') : tv.rich('drop', MARKS)}</Dropzone>
+      {v.loading && <Note aria-live="polite">{tv('reading')}</Note>}
       {v.error && <ErrorText>{v.error}</ErrorText>}
       {v.file && info && (
         <>
           <VideoSummary file={v.file} info={info} />
           <Panel className="stack">
-            <Segmented<Mode> label="Compress by" value={mode} onChange={setMode} options={[{ value: 'size', label: 'Target size' }, { value: 'quality', label: 'Quality' }]} />
+            <Segmented<Mode> label={t('by')} value={mode} onChange={setMode} options={[{ value: 'size', label: t('size') }, { value: 'quality', label: t('quality') }]} />
             {mode === 'size' ? (
               <Row align="center">
                 <Fixed width={180}>
-                  <Field label="Make it under (MB)" htmlFor="cv-target"><NumberInput id="cv-target" min={0} value={targetMB} onValue={setTarget} /></Field>
+                  <Field label={t('target')} htmlFor="cv-target"><NumberInput id="cv-target" min={0} value={targetMB} onValue={setTarget} /></Field>
                 </Fixed>
                 <span className="shrink u-d-flex-gap-6">
-                  {[8, 10, 25, 50].map((mb) => <button key={mb} type="button" className="chip" onClick={() => setTarget(mb)}>{mb} MB</button>)}
+                  {[8, 10, 25, 50].map((mb) => <button key={mb} type="button" className="chip" onClick={() => setTarget(mb)}>{tu('megabytes', { size: mb })}</button>)}
                 </span>
               </Row>
             ) : (
-              <Segmented<Level> label="Quality" value={level} onChange={setLevel} options={[{ value: 'high', label: 'High' }, { value: 'medium', label: 'Medium' }, { value: 'low', label: 'Small file' }]} />
+              <Segmented<Level> label={t('quality')} value={level} onChange={setLevel} options={[{ value: 'high', label: t('high') }, { value: 'medium', label: t('medium') }, { value: 'low', label: t('low') }]} />
             )}
             {sizeError && <ErrorText>{sizeError}</ErrorText>}
             <div className="vt-grid">
-              <Field label="Resolution" htmlFor="cv-res">
+              <Field label={tu('resolution')} htmlFor="cv-res">
                 <select id="cv-res" value={maxShort} onChange={(e) => setMaxShort(Number(e.target.value))}>
-                  <option value={0}>Original ({info.width} × {info.height})</option>
-                  {SIZES.filter((s) => s < short).map((s) => { const d = fitSize(info.width, info.height, s); return <option key={s} value={s}>{s}p ({d.width} × {d.height})</option>; })}
+                  <option value={0}>{t('originalSize', { size: size(info.width, info.height) })}</option>
+                  {SIZES.filter((s) => s < short).map((s) => { const d = fitSize(info.width, info.height, s); return <option key={s} value={s}>{s}p ({size(d.width, d.height)})</option>; })}
                 </select>
               </Field>
-              <Field label="Frame rate" htmlFor="cv-fps">
+              <Field label={t('frameRate')} htmlFor="cv-fps">
                 <select id="cv-fps" value={fps} onChange={(e) => setFps(Number(e.target.value))}>
-                  <option value={0}>Original{info.fps ? ` (${Math.round(info.fps)} fps)` : ''}</option>
+                  <option value={0}>{info.fps ? t('originalRate', { fps: Math.round(info.fps) }) : t('original')}</option>
                   {[30, 24, 15].filter((f) => !info.fps || f < info.fps - 0.5).map((f) => <option key={f} value={f}>{f} fps</option>)}
                 </select>
               </Field>
-              <Field label="Video format" htmlFor="cv-codec">
+              <Field label={t('codec')} htmlFor="cv-codec">
                 <select id="cv-codec" value={codec} onChange={(e) => setCodec(e.target.value)}>
-                  {CODECS.filter(([c]) => !codecs || codecs.includes(c)).map(([c, l]) => <option key={c} value={c}>{l}</option>)}
+                  {CODECS.filter((c) => !codecs || codecs.includes(c)).map((c) => <option key={c} value={c}>{c === 'vp9' ? 'VP9' : t(c)}</option>)}
                 </select>
               </Field>
             </div>
-            {codecs && codecs.length === 0 && <ErrorText>This browser can’t encode video. Try a recent Chrome, Edge or Safari.</ErrorText>}
-            <Checkbox label="Remove the sound" checked={mute} onChange={(e) => setMute(e.target.checked)} />
+            {codecs && codecs.length === 0 && <ErrorText>{t('cantEncode')}</ErrorText>}
+            <Checkbox label={tv('removeSound')} checked={mute} onChange={(e) => setMute(e.target.checked)} />
           </Panel>
           <JobRunner
-            action="Compress video"
+            action={t('run')}
             disabled={!!sizeError || codecs?.length === 0}
             original={v.file.size}
             job={async (onProgress, signal) => {
               const m = await loadMedia();
-              const size = maxShort ? fitSize(info.width, info.height, maxShort) : null;
+              const to = maxShort ? fitSize(info.width, info.height, maxShort) : null;
               const audioBps = mute ? 0 : AUDIO_BPS;
               const run = (bitrate: number | InstanceType<typeof m.Quality>, p: (x: number) => void, use = codec) => convert(v.file!, 'mp4', {
                 video: {
                   codec: use as 'avc', bitrate, forceTranscode: true,
-                  ...(size ? { width: size.width, height: size.height, fit: 'fill' as const } : {}),
+                  ...(to ? { width: to.width, height: to.height, fit: 'fill' as const } : {}),
                   ...(fps ? { frameRate: fps } : {}),
                 },
                 audio: mute ? { discard: true } : { bitrate: AUDIO_BPS, forceTranscode: true },
               }, { onProgress: p, signal });
-              const name = outName(v.file!.name, '-compressed', 'mp4');
+              const name = outName(v.file!.name, t('suffix'), 'mp4');
               if (mode === 'quality') return { result: await run(new m.Quality(level), onProgress), name };
               // Target size: constant bitrate, then check. Encoders can overshoot on grainy or
               // fast-moving video; if so, try again at a proportionally lower bitrate.
@@ -112,15 +118,15 @@ export default function CompressVideo() {
                 const vp9 = await run(new m.Quality({ bitrate: bitrateFor(limit, info.duration, audioBps)!, bitrateMode: 'constant' }), (x) => onProgress(0.9 + x / 10), 'vp9');
                 if (vp9.blob.size < result.blob.size) {
                   result = vp9;
-                  result.notes.push('This browser’s H.264 encoder couldn’t reach the size, so the video was saved with VP9 instead. It plays in current browsers and most phones.');
+                  result.notes.push(t('usedVp9'));
                 }
               }
-              if (result.blob.size > limit) result.notes.push(`This video is hard to compress: the smallest this browser could make it is ${(result.blob.size / 1e6).toFixed(1)} MB. Try a lower resolution.`);
+              if (result.blob.size > limit) result.notes.push(t('tooBig', { size: fixed(result.blob.size / 1e6, 1) }));
               onProgress(1);
               return { result, name };
             }}
           />
-          <Note className="muted small">Compressing happens on this device, using its video hardware where the browser allows. The result is an MP4 file.</Note>
+          <Note className="muted small">{t('note')}</Note>
         </>
       )}
     </Stack>

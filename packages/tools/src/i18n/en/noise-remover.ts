@@ -1,0 +1,35 @@
+export default {
+  quality: 'Quality',
+  standard: 'Standard',
+  studio: 'Studio',
+  about: 'Standard is quick and needs no download. Studio removes more noise with fewer artifacts, with a small model downloaded once.',
+  drop: 'Drop a recording or a video, or <u>browse</u>',
+  dropAnother: '{name}: drop another, or <u>browse</u>',
+  unreadable: 'This browser couldn’t read the sound in {name}. Try MP3, M4A, WAV, WebM or MP4.',
+  reading: 'Reading the sound…',
+  strength: 'Strength',
+  normalize: 'Normalize loudness to −16 LUFS (podcasts)',
+  run: 'Remove noise',
+  needsModel: 'Download the studio model above, or choose Standard.',
+  working: 'Removing noise…',
+  workingStudio: 'Removing noise (studio)…',
+  failed: 'Couldn’t remove the noise: {message}',
+  waveCleaned: 'Waveform of the cleaned sound, over the original',
+  waveOriginal: 'Waveform of the original sound',
+  cleaned: 'Cleaned sound',
+  original: 'Original sound',
+  /** {length} and {seconds} are like "3.0". {before} and {after} are like "−16.0 LUFS", or "silent". */
+  done: 'Cleaned {length} s of sound in {seconds} s, on this device. Loudness {before} → {after}.',
+  silent: 'silent',
+  limited: 'Loudness was held lower so the peaks don’t clip.',
+  hearCleaned: 'Hear cleaned',
+  hearOriginal: 'Hear original',
+  /** A format to save in: the video, with its sound cleaned. */
+  video: 'Video',
+  /** Opens the cleaned sound in Transcribe Audio & Video. */
+  transcribe: 'Transcribe',
+  saveFailed: 'Couldn’t save: {message}',
+  /** Added to the name of the file that is saved. */
+  suffix: '-clean',
+  engines: 'Standard: an open recurrent noise suppressor (BSD-3-Clause). Studio: an open deep filtering model (MIT). Both run on this device; your audio never leaves it.',
+} as const;

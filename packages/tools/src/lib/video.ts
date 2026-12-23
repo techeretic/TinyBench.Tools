@@ -2,6 +2,10 @@
 // Reading and writing containers is done by mediabunny (MPL-2.0); encoding and decoding by the
 // browser's WebCodecs, which use the hardware where it has it. Loaded on demand (~0.7 MB).
 import type * as MB from 'mediabunny';
+import { messages } from '../i18n';
+import en from '../i18n/en/video';
+
+const tv = messages('video', en);
 
 let lib: Promise<typeof MB> | null = null;
 export const loadMedia = () => (lib ??= import('mediabunny'));
@@ -34,8 +38,8 @@ export interface Info {
 /** A readable message for files the engine can't open. */
 function unreadable(file: File | Blob) {
   const name = (file as File).name ?? '';
-  if (/\.avi$/i.test(name)) return new Error('AVI files can’t be read in the browser yet. Convert them to MP4 with a desktop app first.');
-  return new Error('This file couldn’t be read. Try MP4, MOV, WebM or MKV.');
+  if (/\.avi$/i.test(name)) return new Error(tv('avi'));
+  return new Error(tv('unreadable'));
 }
 
 export async function openInput(file: Blob) {
@@ -180,15 +184,18 @@ async function outputFor(m: typeof MB, kind: OutKind) {
 }
 
 /** Why tracks were left out, as a person would say it. */
-function discardNotes(c: MB.Conversion): string[] {
+export function discardNotes(c: Pick<MB.Conversion, 'discardedTracks'>): string[] {
   return c.discardedTracks.map((d) => {
-    const what = d.track.type === 'video' ? 'The video' : 'The sound';
+    const video = d.track.type === 'video';
     if (d.reason === 'discarded_by_user') return '';
-    if (d.reason === 'undecodable_source_codec') return `${what} uses a format this browser can’t read (${d.track.codec ?? 'unknown'}), so it was left out.`;
-    if (d.reason === 'no_encodable_target_codec') return `${what} couldn’t be saved: this browser can’t encode a format this file type allows.`;
-    return `${what} was left out (${d.reason.replace(/_/g, ' ')}).`;
+    if (d.reason === 'undecodable_source_codec') return tv(video ? 'videoUnreadable' : 'soundUnreadable', { codec: d.track.codec ?? tv('unknown') });
+    if (d.reason === 'no_encodable_target_codec') return tv(video ? 'videoNotSaved' : 'soundNotSaved');
+    return tv(video ? 'videoLeftOut' : 'soundLeftOut', { reason: tv(d.reason) });
   }).filter(Boolean);
 }
+
+/** Nothing of the file could go into the new one, or none of what was asked for. */
+export class CantConvert extends Error {}
 
 /** One conversion: the engine copies streams when it can and re-encodes when it must. */
 export async function convert(file: Blob, kind: OutKind, conv: Omit<MB.ConversionOptions, 'input' | 'output'>, o: JobOptions = {}): Promise<Result> {
@@ -205,7 +212,7 @@ export async function convert(file: Blob, kind: OutKind, conv: Omit<MB.Conversio
     const c = await m.Conversion.init({ input, output, showWarnings: false, ...conv });
     if (!c.isValid) {
       const why = discardNotes(c);
-      throw new Error(why[0] ?? 'This file can’t be converted in this browser.');
+      throw new CantConvert(why[0] ?? tv('cantConvert'));
     }
     const notes = discardNotes(c);
     c.onProgress = (p) => o.onProgress?.(p);
@@ -231,19 +238,19 @@ export async function joinSegments(file: Blob, kind: Container, segs: Segment[],
     const total = segs.reduce((t, s) => t + s.end - s.start, 0);
     let vsrc: MB.VideoSampleSource | null = null, asrc: MB.AudioSampleSource | null = null;
     if (vt) {
-      if (!(await vt.canDecode())) throw new Error(`This browser can’t read the video’s format (${vt.codec ?? 'unknown'}).`);
+      if (!(await vt.canDecode())) throw new Error(tv('cantRead', { codec: vt.codec ?? tv('unknown') }));
       const codec = await m.getFirstEncodableVideoCodec(output.format.getSupportedVideoCodecs(), { width: vt.codedWidth, height: vt.codedHeight });
-      if (!codec) throw new Error('This browser can’t encode video for this file type.');
+      if (!codec) throw new Error(tv('cantEncode'));
       vsrc = new m.VideoSampleSource({ codec, bitrate: m.QUALITY_HIGH });
       output.addVideoTrack(vsrc, { rotation: (((vt.rotation + opts.rotate) % 360) as MB.Rotation) });
     }
     if (at) {
-      if (!(await at.canDecode())) notes.push('The sound uses a format this browser can’t read, so it was left out.');
+      if (!(await at.canDecode())) notes.push(tv('joinSoundUnreadable'));
       else {
         const codecs = output.format.getSupportedAudioCodecs();
         if (codecs.includes('aac')) await ensureAac(at.numberOfChannels, at.sampleRate);
         const codec = await m.getFirstEncodableAudioCodec(codecs, { numberOfChannels: at.numberOfChannels, sampleRate: at.sampleRate });
-        if (!codec) notes.push('The sound couldn’t be saved in this file type by this browser, so it was left out.');
+        if (!codec) notes.push(tv('joinSoundNotSaved'));
         else { asrc = new m.AudioSampleSource({ codec, bitrate: m.QUALITY_HIGH }); output.addAudioTrack(asrc); }
       }
     }

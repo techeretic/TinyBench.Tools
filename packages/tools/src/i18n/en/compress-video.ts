@@ -1,0 +1,26 @@
+export default {
+  by: 'Compress by',
+  size: 'Target size',
+  quality: 'Quality',
+  target: 'Make it under (MB)',
+  tooSmall: 'For this video, choose at least {min} MB.',
+  high: 'High',
+  medium: 'Medium',
+  low: 'Small file',
+  /** {size} is like "1920 × 1080". */
+  originalSize: 'Original ({size})',
+  frameRate: 'Frame rate',
+  original: 'Original',
+  originalRate: 'Original ({fps} fps)',
+  codec: 'Video format',
+  avc: 'H.264 (plays everywhere)',
+  hevc: 'H.265 (smaller)',
+  av1: 'AV1 (smallest)',
+  cantEncode: 'This browser can’t encode video. Try a recent Chrome, Edge or Safari.',
+  run: 'Compress video',
+  usedVp9: 'This browser’s H.264 encoder couldn’t reach the size, so the video was saved with VP9 instead. It plays in current browsers and most phones.',
+  tooBig: 'This video is hard to compress: the smallest this browser could make it is {size} MB. Try a lower resolution.',
+  note: 'Compressing happens on this device, using its video hardware where the browser allows. The result is an MP4 file.',
+  /** Added to the name of the file that is saved. */
+  suffix: '-compressed',
+} as const;

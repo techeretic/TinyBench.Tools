@@ -2,7 +2,12 @@ import { openInTool } from '../../lib/handoff';
 import { toolsConfig } from '../../config';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Checkbox, ErrorText, Field, IconButton, Meter, Note, Panel, Row, Stack, downloadBlob, formatBytes } from '../../components/ds';
+import { tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/voice-recorder';
 import { captureError, encodeWav, fmtTime, pickMime, stamp } from '../../lib/media';
+
+const t = messages('voice-recorder', en);
 
 interface Take { id: number; name: string; blob: Blob; url: string; seconds: number; ext: string }
 type State = 'idle' | 'recording' | 'paused';
@@ -29,14 +34,14 @@ export default function VoiceRecorder() {
   };
   useEffect(() => {
     if (supported) listDevices();
-    return () => { release(); takesRef.current.forEach((t) => URL.revokeObjectURL(t.url)); };
+    return () => { release(); takesRef.current.forEach((x) => URL.revokeObjectURL(x.url)); };
   }, []);
   const takesRef = useRef(takes);
   takesRef.current = takes;
 
   function release() {
     cancelAnimationFrame(timer.current.raf);
-    stream.current?.getTracks().forEach((t) => t.stop());
+    stream.current?.getTracks().forEach((x) => x.stop());
     stream.current = null;
     audioCtx.current?.close().catch(() => {});
     audioCtx.current = null;
@@ -57,8 +62,9 @@ export default function VoiceRecorder() {
         const seconds = elapsedNow();
         const blob = new Blob(chunks, { type: r.mimeType || mime || 'audio/webm' });
         const id = nextId.current++;
-        setTakes((t) => [{ id, name: `Recording ${id}`, blob, url: URL.createObjectURL(blob), seconds, ext }, ...t]);
-        setStatus(`Saved Recording ${id}, ${fmtTime(seconds)}.`);
+        const name = t('take', { number: id });
+        setTakes((all) => [{ id, name, blob, url: URL.createObjectURL(blob), seconds, ext }, ...all]);
+        setStatus(t('saved', { name, time: fmtTime(seconds) }));
         release();
         setState('idle');
       };
@@ -80,62 +86,62 @@ export default function VoiceRecorder() {
       };
       r.start(250);
       rec.current = r;
-      setState('recording'); setStatus('Recording.');
+      setState('recording'); setStatus(t('recording'));
       tick();
     } catch (e) { release(); setError(captureError(e, 'microphone')); }
   };
 
   function elapsedNow() {
-    const t = timer.current;
-    return (t.banked + (t.startedAt ? performance.now() - t.startedAt : 0)) / 1000;
+    const { banked, startedAt } = timer.current;
+    return (banked + (startedAt ? performance.now() - startedAt : 0)) / 1000;
   }
 
   const pause = () => {
     rec.current?.pause();
     timer.current.banked += performance.now() - timer.current.startedAt;
     timer.current.startedAt = 0;
-    setState('paused'); setStatus('Paused.');
+    setState('paused'); setStatus(t('paused'));
   };
   const resume = () => {
     rec.current?.resume();
     timer.current.startedAt = performance.now();
-    setState('recording'); setStatus('Recording.');
+    setState('recording'); setStatus(t('recording'));
   };
   const stopRec = () => rec.current?.stop();
 
-  const toWav = async (t: Take) => {
+  const toWav = async (take: Take) => {
     const ac = new AudioContext();
-    try { downloadBlob(encodeWav(await ac.decodeAudioData(await t.blob.arrayBuffer())), `${t.name.replace(/\s+/g, '-').toLowerCase()}-${stamp()}.wav`); }
-    catch { setError('Could not convert this recording to WAV.'); }
+    try { downloadBlob(encodeWav(await ac.decodeAudioData(await take.blob.arrayBuffer())), `${take.name.replace(/\s+/g, '-').toLowerCase()}-${stamp()}.wav`); }
+    catch { setError(t('wavFailed')); }
     finally { ac.close(); }
   };
 
-  if (!supported) return <ErrorText>This browser can’t record audio. Try a recent version of Chrome, Edge, Firefox or Safari.</ErrorText>;
+  if (!supported) return <ErrorText>{t('unsupported')}</ErrorText>;
 
   return (
     <Stack>
       <Panel>
         <Stack>
           <Row align="center">
-            {state === 'idle' && <Button variant="primary" icon="mic" onClick={start}>Start recording</Button>}
-            {state === 'recording' && <Button icon="pause" onClick={pause}>Pause</Button>}
-            {state === 'paused' && <Button icon="play" onClick={resume}>Resume</Button>}
-            {state !== 'idle' && <Button variant="primary" icon="stop" onClick={stopRec}>Stop</Button>}
+            {state === 'idle' && <Button variant="primary" icon="mic" onClick={start}>{t('start')}</Button>}
+            {state === 'recording' && <Button icon="pause" onClick={pause}>{t('pause')}</Button>}
+            {state === 'paused' && <Button icon="play" onClick={resume}>{t('resume')}</Button>}
+            {state !== 'idle' && <Button variant="primary" icon="stop" onClick={stopRec}>{t('stop')}</Button>}
             <span className={`vr-time${state === 'recording' ? ' live' : ''}`} aria-hidden="true">{fmtTime(elapsed)}</span>
           </Row>
-          <div className="vr-meter" aria-hidden="true"><Meter value={state === 'recording' ? level : 0} label="Input level" /></div>
+          <div className="vr-meter" aria-hidden="true"><Meter value={state === 'recording' ? level : 0} label={t('level')} /></div>
           <p className="sr-only" role="status" aria-live="polite">{status}</p>
           {state === 'idle' && (
             <Row>
               {devices.length > 1 && (
-                <Field label="Microphone" htmlFor="vr-dev">
+                <Field label={t('microphone')} htmlFor="vr-dev">
                   <select id="vr-dev" value={deviceId} onChange={(e) => setDeviceId(e.target.value)}>
-                    <option value="">Default</option>
-                    {devices.map((d, i) => <option key={d.deviceId} value={d.deviceId}>{d.label || `Microphone ${i + 1}`}</option>)}
+                    <option value="">{t('defaultMic')}</option>
+                    {devices.map((d, i) => <option key={d.deviceId} value={d.deviceId}>{d.label || t('micNumber', { number: i + 1 })}</option>)}
                   </select>
                 </Field>
               )}
-              <Checkbox atInput label="Reduce noise and echo" checked={clean} onChange={(e) => setClean(e.target.checked)} />
+              <Checkbox atInput label={t('clean')} checked={clean} onChange={(e) => setClean(e.target.checked)} />
             </Row>
           )}
         </Stack>
@@ -143,28 +149,28 @@ export default function VoiceRecorder() {
       <ErrorText>{error}</ErrorText>
       {takes.length > 0 && (
         <Stack>
-          <Note>Recordings stay in this tab only. Download the ones you want to keep before you close it.</Note>
+          <Note>{t('keep')}</Note>
           <ul className="vr-list">
-            {takes.map((t) => (
-              <li key={t.id} className="panel vr-take">
+            {takes.map((take) => (
+              <li key={take.id} className="panel vr-take">
                 <Row align="center">
-                  <input aria-label="Recording name" className="vr-name" value={t.name} onChange={(e) => setTakes((all) => all.map((x) => (x.id === t.id ? { ...x, name: e.target.value } : x)))} />
-                  <span className="note">{fmtTime(t.seconds)} · {formatBytes(t.blob.size)}</span>
+                  <input aria-label={t('name')} className="vr-name" value={take.name} onChange={(e) => setTakes((all) => all.map((x) => (x.id === take.id ? { ...x, name: e.target.value } : x)))} />
+                  <span className="note">{fmtTime(take.seconds)} · {formatBytes(take.blob.size)}</span>
                 </Row>
-                <audio controls src={t.url} aria-label={t.name} />
+                <audio controls src={take.url} aria-label={take.name} />
                 <Row align="center">
-                  <Button compact icon="download" onClick={() => downloadBlob(t.blob, `${t.name.replace(/\s+/g, '-').toLowerCase()}-${stamp()}.${t.ext}`)}>Download .{t.ext}</Button>
-                  <Button compact onClick={() => toWav(t)}>Download .wav</Button>
-                  <Button compact icon="ai" onClick={() => openInTool('transcribe-audio', toolsConfig().href({ tool: 'transcribe-audio' }), [new File([t.blob], `${t.name.replace(/\s+/g, '-').toLowerCase()}.${t.ext}`, { type: t.blob.type })])}>Transcribe</Button>
-                  <Button compact icon="denoise" onClick={() => openInTool('noise-remover', toolsConfig().href({ tool: 'noise-remover' }), [new File([t.blob], `${t.name.replace(/\s+/g, '-').toLowerCase()}.${t.ext}`, { type: t.blob.type })])}>Remove noise</Button>
-                  <IconButton icon="trash" label={`Delete ${t.name}`} onClick={() => { URL.revokeObjectURL(t.url); setTakes((all) => all.filter((x) => x.id !== t.id)); }} />
+                  <Button compact icon="download" onClick={() => downloadBlob(take.blob, `${take.name.replace(/\s+/g, '-').toLowerCase()}-${stamp()}.${take.ext}`)}>{tu('downloadAs', { format: `.${take.ext}` })}</Button>
+                  <Button compact onClick={() => toWav(take)}>{tu('downloadAs', { format: '.wav' })}</Button>
+                  <Button compact icon="ai" onClick={() => openInTool('transcribe-audio', toolsConfig().href({ tool: 'transcribe-audio' }), [new File([take.blob], `${take.name.replace(/\s+/g, '-').toLowerCase()}.${take.ext}`, { type: take.blob.type })])}>{t('transcribe')}</Button>
+                  <Button compact icon="denoise" onClick={() => openInTool('noise-remover', toolsConfig().href({ tool: 'noise-remover' }), [new File([take.blob], `${take.name.replace(/\s+/g, '-').toLowerCase()}.${take.ext}`, { type: take.blob.type })])}>{t('removeNoise')}</Button>
+                  <IconButton icon="trash" label={t('remove', { name: take.name })} onClick={() => { URL.revokeObjectURL(take.url); setTakes((all) => all.filter((x) => x.id !== take.id)); }} />
                 </Row>
               </li>
             ))}
           </ul>
         </Stack>
       )}
-      {takes.length === 0 && state === 'idle' && <Note>Your browser asks for microphone access the first time. Audio is recorded on this device and never uploaded.</Note>}
+      {takes.length === 0 && state === 'idle' && <Note>{t('note')}</Note>}
     </Stack>
   );
 }
