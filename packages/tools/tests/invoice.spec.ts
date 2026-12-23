@@ -92,3 +92,35 @@ test('fits a phone', async ({ page }) => {
   await page.getByLabel('Item 1 description').fill('Consulting');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('says that the open invoice is kept, and New invoice removes the client from this browser', async ({ page }) => {
+  await openTool(page, 'invoice-generator');
+  await expect(page.locator('.tool-root')).toContainText('with your client’s details, until you press New invoice');
+  await page.locator('#inv-to-name').fill('Acme Widgets Ltd');
+  await page.getByLabel('Item 1 description').fill('Secret project');
+  const stored = () => page.evaluate(() => JSON.stringify({ ...localStorage }));
+  await expect.poll(stored).toContain('Acme Widgets Ltd');
+  await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Download/ }).click()]);
+  await page.getByRole('button', { name: 'New invoice' }).click();
+  await expect(page.locator('#inv-to-name')).toHaveValue('');
+  await expect.poll(stored).not.toContain('Acme');
+  expect(await stored()).not.toContain('Secret project');
+});
+
+test('a price typed with a decimal comma stays that price', async ({ page }) => {
+  await openTool(page, 'invoice-generator');
+  await page.locator('#inv-cur').selectOption('USD');
+  const price = page.getByLabel('Item 1 unit price'), total = page.getByTestId('inv-total');
+  // Key by key: that is how a browser's own number field loses the comma.
+  for (const [typed, sum, shown] of [['12,50', '$12.50', '12.5'], ['1.234,56', '$1,234.56', '1234.56'], ['1,234.56', '$1,234.56', '1234.56'], ['1,234', '$1,234.00', '1234']]) {
+    await price.fill('');
+    await price.pressSequentially(typed);
+    await expect(total).toHaveText(sum);
+    await price.blur();
+    await expect(price).toHaveValue(shown); // the number that is used
+  }
+  await price.fill('12x');
+  await expect(price).toHaveAttribute('aria-invalid', 'true');
+  await price.blur();
+  await expect(price).toHaveValue('1234');
+});

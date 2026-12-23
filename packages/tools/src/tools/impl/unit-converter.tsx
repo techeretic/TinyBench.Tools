@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Button, Panel, Row, Stack } from '../../components/ds';
-import { number } from '../../i18n';
+import { decimalSign, number, parseNumber } from '../../i18n';
 
 type Unit = { id: string; name: string; f: number } | { id: string; name: string; to: (v: number) => number; from: (v: number) => number };
 interface Cat { id: string; name: string; units: Unit[]; def: [string, string] }
@@ -51,12 +51,13 @@ const CATS: Cat[] = [
 const toBase = (x: Unit, v: number) => ('f' in x ? v * x.f : x.to(v));
 const fromBase = (x: Unit, v: number) => ('f' in x ? v / x.f : x.from(v));
 
-function fmt(n: number) {
+/** `plain`: without thousands separators, to copy. */
+function fmt(n: number, plain = false) {
   if (!isFinite(n)) return '—';
   if (n === 0) return '0';
   const a = Math.abs(n);
-  if (a >= 1e15 || a < 1e-6) return n.toExponential(6).replace(/\.?0+e/, 'e');
-  return number(Number(n.toPrecision(10)), { maximumFractionDigits: 10 });
+  if (a >= 1e15 || a < 1e-6) return n.toExponential(6).replace(/\.?0+e/, 'e').replace('.', decimalSign());
+  return number(Number(n.toPrecision(10)), { maximumFractionDigits: 10, useGrouping: !plain });
 }
 
 export default function UnitConverter() {
@@ -69,8 +70,7 @@ export default function UnitConverter() {
   const pick = (id: string) => { const c = CATS.find((x) => x.id === id)!; setCatId(id); setFrom(c.def[0]); setTo(c.def[1]); };
   const fu = cat.units.find((x) => x.id === from) ?? cat.units[0];
   const tu = cat.units.find((x) => x.id === to) ?? cat.units[1];
-  const v = Number(value.replace(/,/g, ''));
-  const base = value.trim() && isFinite(v) ? toBase(fu, v) : NaN;
+  const base = toBase(fu, parseNumber(value));
   const result = fmt(fromBase(tu, base));
   const all = useMemo(() => cat.units.map((x) => [x, fmt(fromBase(x, base))] as const), [cat, base]);
 
@@ -93,7 +93,7 @@ export default function UnitConverter() {
           <div className="u-fs-1_6rem-fw-700-font-variant-numeric-tabular-nums-wb-break-all">
             {result} <span className="muted u-fs-1rem-fw-500">{tu.name}</span>
           </div>
-          <span className="shrink"><CopyButton text={result === '—' ? '' : result.replace(/,/g, '')} /></span>
+          <span className="shrink"><CopyButton text={result === '—' ? '' : fmt(fromBase(tu, base), true)} /></span>
         </Row>
       </Panel>
       <Panel>
