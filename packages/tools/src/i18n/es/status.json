@@ -53,6 +53,8 @@
   "ai-model": {
     "note": "checked:d2b4ec0c",
     "noteFallback": "checked:1d1c6434",
+    "noteOnly": "draft:8c14d4ec",
+    "noteFallbackOnly": "draft:eafaa37c",
     "source": "checked:a4d40a01",
     "ourCopy": "checked:099c81e6",
     "checking": "checked:ec37a223",
@@ -115,7 +117,7 @@
     "local": "draft:ecabdd94",
     "provider": "draft:3fd4b841",
     "searchNote": "draft:9889b9eb",
-    "sends": "draft:1fc1e10c",
+    "sends": "draft:01f78d7e",
     "question": "draft:e1a0ff05",
     "placeholder": "draft:26720f4c",
     "search": "draft:bde99b13",
@@ -2585,10 +2587,10 @@
     "tools.summarize-rewrite.faq": "draft:5d70bb2f",
     "tools.ask-documents.name": "draft:c8665b17",
     "tools.ask-documents.summary": "draft:8ae889ba",
-    "tools.ask-documents.description": "draft:610534dd",
+    "tools.ask-documents.description": "draft:4a6f7726",
     "tools.ask-documents.keywords": "draft:e195aebb",
     "tools.ask-documents.howTo": "draft:1435c64a",
-    "tools.ask-documents.faq": "draft:79fc307c"
+    "tools.ask-documents.faq": "draft:412f3858"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

@@ -3016,7 +3016,7 @@
     "ask-documents": {
       "name": "Pergunte aos seus documentos",
       "summary": "Faça perguntas sobre seus PDFs e anotações e receba respostas com a página de origem, no seu dispositivo. Funciona melhor em inglês.",
-      "description": "Solte arquivos PDF, de texto ou Markdown e faça perguntas sobre eles. Um pequeno modelo de busca com IA lê seus documentos no navegador e encontra os trechos que respondem à sua pergunta, cada um com um link para a página. A busca funciona melhor com documentos e perguntas em inglês; em português, ela pode deixar passar trechos. Para uma resposta escrita, use um modelo de linguagem que funciona no seu dispositivo, ou o provedor de IA que você configurou no AI Chat, que recebe apenas sua pergunta e os trechos correspondentes. PDFs digitalizados podem ser lidos antes com OCR.",
+      "description": "Solte arquivos PDF, de texto ou Markdown e faça perguntas sobre eles. Um pequeno modelo de busca com IA lê seus documentos no navegador e encontra os trechos que respondem à sua pergunta, cada um com um link para a página. A busca funciona melhor com documentos e perguntas em inglês; em português, ela pode deixar passar trechos. Para uma resposta escrita, use um modelo de linguagem que funciona no seu dispositivo, ou o provedor de IA que você configurou no AI Chat, que recebe sua pergunta, os trechos correspondentes e os nomes dos arquivos deles. PDFs digitalizados podem ser lidos antes com OCR.",
       "keywords": [
         "perguntar a um pdf",
         "chat com pdf",
@@ -3039,7 +3039,7 @@
       "faq": [
         {
           "q": "Meus documentos são enviados?",
-          "a": "Não. A leitura, a indexação e a busca acontecem no seu navegador, e o índice fica apenas nesta aba. Com “IA neste dispositivo”, nada sai do seu computador. Com “Seu provedor de IA”, só a sua pergunta e os poucos trechos correspondentes são enviados, para o endereço que você configurou no AI Chat, nunca os arquivos inteiros."
+          "a": "Não. A leitura, a indexação e a busca acontecem no seu navegador, e o índice fica apenas nesta aba. Com “IA neste dispositivo”, nada sai do seu computador. Com “Seu provedor de IA”, são enviados para o endereço que você configurou no AI Chat a sua pergunta, os poucos trechos correspondentes e os nomes dos arquivos e números de página ou linha de onde eles vêm. Um documento curto pode caber inteiro nesses trechos. Nada mais dos seus arquivos é enviado."
         },
         {
           "q": "Meu provedor de IA pode ver o que eu envio?",

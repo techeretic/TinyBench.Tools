@@ -28,7 +28,7 @@
   "local": "IA en este dispositivo",
   "provider": "Tu proveedor de IA",
   "searchNote": "Muestra los fragmentos que mejor responden a tu pregunta, con la página de cada uno. No hay que descargar nada más.",
-  "sends": "tu pregunta y los pocos fragmentos que coinciden (no tus archivos)",
+  "sends": "tu pregunta, los pocos fragmentos que coinciden y los nombres de archivo y números de página o línea de donde proceden",
   "question": "Tu pregunta",
   "placeholder": "¿Qué dice sobre…?",
   "search": "Buscar",

@@ -3113,7 +3113,7 @@
     "ask-documents": {
       "name": "Interroger vos documents",
       "summary": "Posez des questions sur vos PDF et vos notes, et obtenez des réponses avec la page d’origine, sur votre appareil. Fonctionne mieux en anglais.",
-      "description": "Déposez des fichiers PDF, texte ou Markdown et posez des questions à leur sujet. Un petit modèle de recherche par IA lit vos documents dans le navigateur et trouve les passages qui répondent à votre question, chacun avec un lien vers sa page. La recherche fonctionne mieux avec des documents et des questions en anglais ; en français, elle peut manquer des passages. Pour une réponse rédigée, utilisez un modèle de langage qui fonctionne sur votre appareil, ou le fournisseur d’IA configuré dans AI Chat, qui reçoit uniquement votre question et les passages correspondants. Les PDF scannés peuvent d’abord être lus par OCR.",
+      "description": "Déposez des fichiers PDF, texte ou Markdown et posez des questions à leur sujet. Un petit modèle de recherche par IA lit vos documents dans le navigateur et trouve les passages qui répondent à votre question, chacun avec un lien vers sa page. La recherche fonctionne mieux avec des documents et des questions en anglais ; en français, elle peut manquer des passages. Pour une réponse rédigée, utilisez un modèle de langage qui fonctionne sur votre appareil, ou le fournisseur d’IA configuré dans AI Chat, qui reçoit votre question, les passages correspondants et les noms de leurs fichiers. Les PDF scannés peuvent d’abord être lus par OCR.",
       "keywords": [
         "interroger un pdf",
         "chat avec un pdf",
@@ -3137,7 +3137,7 @@
       "faq": [
         {
           "q": "Mes documents sont-ils envoyés ?",
-          "a": "Non. La lecture, l’indexation et la recherche se font dans votre navigateur, et l’index est conservé uniquement dans cet onglet. Avec « IA sur cet appareil », rien ne quitte votre ordinateur. Avec « Votre fournisseur d’IA », seuls votre question et les quelques passages correspondants sont envoyés, à l’adresse configurée dans AI Chat, jamais les fichiers entiers."
+          "a": "Non. La lecture, l’indexation et la recherche se font dans votre navigateur, et l’index est conservé uniquement dans cet onglet. Avec « IA sur cet appareil », rien ne quitte votre ordinateur. Avec « Votre fournisseur d’IA », votre question, les quelques passages correspondants, ainsi que les noms de fichiers et les numéros de page ou de ligne d’où ils viennent sont envoyés à l’adresse configurée dans AI Chat. Un document court peut tenir en entier dans ces passages. Rien d’autre de vos fichiers n’est envoyé."
         },
         {
           "q": "Mon fournisseur d’IA peut-il voir ce que j’envoie ?",

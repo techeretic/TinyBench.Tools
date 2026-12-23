@@ -3019,7 +3019,7 @@
     "ask-documents": {
       "name": "Pregunta a tus documentos",
       "summary": "Haz preguntas sobre tus PDF y notas y obtén respuestas con la página de donde salen, en tu dispositivo. Funciona mejor en inglés.",
-      "description": "Suelta archivos PDF, de texto o Markdown y haz preguntas sobre ellos. Un pequeño modelo de búsqueda con IA lee tus documentos en el navegador y encuentra los fragmentos que responden a tu pregunta, cada uno con un enlace a su página. La búsqueda funciona mejor con documentos y preguntas en inglés; en español puede pasar por alto fragmentos. Si quieres una respuesta redactada, usa un modelo de lenguaje que funciona en tu dispositivo, o el proveedor de IA que configuraste en AI Chat, al que solo se envían tu pregunta y los fragmentos que coinciden. Los PDF escaneados se pueden leer antes con OCR.",
+      "description": "Suelta archivos PDF, de texto o Markdown y haz preguntas sobre ellos. Un pequeño modelo de búsqueda con IA lee tus documentos en el navegador y encuentra los fragmentos que responden a tu pregunta, cada uno con un enlace a su página. La búsqueda funciona mejor con documentos y preguntas en inglés; en español puede pasar por alto fragmentos. Si quieres una respuesta redactada, usa un modelo de lenguaje que funciona en tu dispositivo, o el proveedor de IA que configuraste en AI Chat, al que se envían tu pregunta, los fragmentos que coinciden y los nombres de sus archivos. Los PDF escaneados se pueden leer antes con OCR.",
       "keywords": [
         "preguntar a un pdf",
         "chat con pdf",
@@ -3042,7 +3042,7 @@
       "faq": [
         {
           "q": "¿Se suben mis documentos?",
-          "a": "No. La lectura, la indexación y la búsqueda se hacen en tu navegador, y el índice se guarda solo en esta pestaña. Con «IA en este dispositivo» no sale nada de tu equipo. Con «Tu proveedor de IA» solo se envían tu pregunta y los pocos fragmentos que coinciden, a la dirección que configuraste en AI Chat, nunca los archivos completos."
+          "a": "No. La lectura, la indexación y la búsqueda se hacen en tu navegador, y el índice se guarda solo en esta pestaña. Con «IA en este dispositivo» no sale nada de tu equipo. Con «Tu proveedor de IA» se envían a la dirección que configuraste en AI Chat tu pregunta, los pocos fragmentos que coinciden y los nombres de archivo y números de página o línea de donde proceden. Un documento corto puede caber completo en esos fragmentos. No se envía nada más de tus archivos."
         },
         {
           "q": "¿Puede ver mi proveedor de IA lo que envío?",

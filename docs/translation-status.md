@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-77 tools are translated.
+83 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -21,10 +21,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ai-model | translated |
 | cities | translated |
 | crop | translated and checked by AI |
+| data-view | translated |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| llm | translated |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
@@ -61,8 +63,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| transcribe-audio | translated |
+| translate | translated |
 | object-eraser | translated |
 | portrait-blur | translated and checked by AI |
+| alt-text | translated |
+| text-to-speech | translated |
+| summarize-rewrite | translated |
+| ask-documents | translated |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -114,7 +122,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Português (Brasil) (`pt-BR`)
 
-77 tools are translated.
+83 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -128,13 +136,15 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated |
 | crop | translated and checked by AI |
+| data-view | translated |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| llm | translated |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
@@ -171,8 +181,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| transcribe-audio | translated |
+| translate | translated |
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated |
+| alt-text | translated |
+| text-to-speech | translated |
+| summarize-rewrite | translated |
+| ask-documents | translated |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -224,7 +240,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Français (`fr`)
 
-77 tools are translated.
+83 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -238,19 +254,21 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated |
 | crop | translated and checked by AI |
+| data-view | translated |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| llm | translated |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
-| ui | translated and checked by AI |
+| ui | translated |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
 | categories, shared questions and offline notes | translated |
@@ -281,8 +299,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| transcribe-audio | translated |
+| translate | translated |
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
+| alt-text | translated |
+| text-to-speech | translated |
+| summarize-rewrite | translated |
+| ask-documents | translated |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated |
@@ -334,7 +358,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Deutsch (`de`)
 
-77 tools are translated.
+83 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -348,13 +372,15 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | settings | translated |
 | shell | translated |
 | tool | translated |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated |
 | crop | translated and checked by AI |
+| data-view | translated |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated |
 | json-error | translated and checked by AI |
+| llm | translated |
 | media | translated and checked by AI |
 | metadata | translated |
 | model-names | translated and checked by AI |
@@ -391,8 +417,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| transcribe-audio | translated |
+| translate | translated |
 | object-eraser | translated |
 | portrait-blur | translated and checked by AI |
+| alt-text | translated |
+| text-to-speech | translated |
+| summarize-rewrite | translated |
+| ask-documents | translated |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated |

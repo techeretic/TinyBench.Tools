@@ -26,6 +26,13 @@ const SAMPLE_QUESTION = 'Which month had the most visitors?'; // text-ok: the co
 const EMBED = 'embed-minilm-v1';
 type Mode = 'search' | 'local' | 'provider';
 
+/**
+ * An address for opening a source in a new tab. It belongs to this site, so the type is never the
+ * file's own: an HTML file opened as HTML would run its scripts with access to everything this
+ * site keeps in the browser. Text files open as plain text.
+ */
+const sourceUrl = (f: File, pdf: boolean) => URL.createObjectURL(new Blob([f], { type: pdf ? 'application/pdf' : 'text/plain;charset=utf-8' }));
+
 interface Doc { name: string; url: string; pdf?: ArrayBuffer; pages: number; scanned: number[] }
 
 export default function AskDocuments() {
@@ -97,11 +104,11 @@ export default function AskDocuments() {
             setProgress(n / pdf.numPages);
           }
           await pdf.close();
-          newDocs.push({ name: f.name, url: URL.createObjectURL(f), pdf: data, pages: pdf.numPages, scanned });
+          newDocs.push({ name: f.name, url: sourceUrl(f, true), pdf: data, pages: pdf.numPages, scanned });
           items.push({ doc: docId, texts });
         } else {
           const text = await f.text();
-          newDocs.push({ name: f.name, url: URL.createObjectURL(f), pages: 0, scanned: [] });
+          newDocs.push({ name: f.name, url: sourceUrl(f, false), pages: 0, scanned: [] });
           items.push({ doc: docId, texts: [{ where: { doc: docId }, text, lines: lineStarts(text) }] });
         }
       }
@@ -168,7 +175,7 @@ export default function AskDocuments() {
     <Stack>
       <Panel className="stack">
         {toolsConfig().language !== 'en' && <Warning data-testid="ask-english">{t.rich('english', MARKS)}</Warning>}
-        <ModelPanel model={embedModel} />
+        <ModelPanel model={embedModel} filesStay={mode !== 'provider'} />
       </Panel>
 
       <Dropzone accept="application/pdf,.pdf,.txt,.md,.markdown,text/plain,text/markdown" onFiles={add} note={dropNote(mode === 'provider')} sample="pdf" onSample={() => setQuestion(SAMPLE_QUESTION)}>

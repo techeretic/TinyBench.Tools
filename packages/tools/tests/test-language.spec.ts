@@ -2937,7 +2937,7 @@ test('ask-documents', async ({ page }) => {
   await clean(page, ...ok);
 
   await page.getByRole('radio', { name: /Ýóúr ÁÍ próvídér/ }).click();
-  await expect(page.getByTestId('network-note')).toContainText('ýóúr qúéstíóñ áñd thé féw mátçhíñg pásságés');
+  await expect(page.getByTestId('network-note')).toContainText('ýóúr qúéstíóñ, thé féw mátçhíñg pásságés, áñd thé fílé ñámés');
   await button(page, /\[Ásk/).click();
   await expect(page.getByTestId('ask-answer')).toContainText('Áñswéréd bý Server A (model-a)');
   await expect(tool).toContainText('Sóúrçés');

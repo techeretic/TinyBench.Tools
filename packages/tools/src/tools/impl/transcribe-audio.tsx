@@ -84,26 +84,35 @@ export default function TranscribeAudio() {
   const rec = useRef<{ r: MediaRecorder; stream: MediaStream; chunks: Blob[] } | null>(null);
   const [recording, setRecording] = useState(false);
   const canRecord = typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined';
+  const starting = useRef(false); // waiting for the microphone prompt
+  const gone = useRef(false); // left the page
   const startRec = async () => {
+    // A second click during the prompt would open a second stream that nothing stops.
+    if (starting.current) return;
+    starting.current = true;
     setError('');
+    let stream: MediaStream | undefined;
+    const off = () => stream?.getTracks().forEach((t) => t.stop());
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (gone.current) { off(); return; }
       const { mime, ext } = pickMime('audio');
       const r = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
       const chunks: Blob[] = [];
       r.ondataavailable = (e) => e.data.size && chunks.push(e.data);
       r.onstop = () => {
-        stream.getTracks().forEach((track) => track.stop());
+        off();
         const type = r.mimeType || mime || 'audio/webm';
         choose([new File(chunks, `${t('recordingName', { time: stamp() })}.${ext}`, { type })]);
       };
       r.start();
       rec.current = { r, stream, chunks };
       setRecording(true);
-    } catch (e) { setError(captureError(e, 'microphone')); }
+    } catch (e) { off(); setError(captureError(e, 'microphone')); }
+    finally { starting.current = false; }
   };
   const stopRec = () => { rec.current?.r.stop(); rec.current = null; setRecording(false); };
-  useEffect(() => () => rec.current?.stream.getTracks().forEach((track) => track.stop()), []);
+  useEffect(() => { gone.current = false; return () => { gone.current = true; rec.current?.stream.getTracks().forEach((t) => t.stop()); }; }, []);
 
   const open = (id: string) => new Promise<Worker>((resolve, reject) => {
     if (worker.current?.id === id) return resolve(worker.current.w);

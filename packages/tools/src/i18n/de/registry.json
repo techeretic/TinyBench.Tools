@@ -3075,7 +3075,7 @@
     "ask-documents": {
       "name": "Fragen an deine Dokumente",
       "summary": "Stelle Fragen zu deinen PDFs und Notizen und erhalte Antworten mit der passenden Seite, auf deinem Gerät. Funktioniert auf Englisch am besten.",
-      "description": "Lege PDF-, Text- oder Markdown-Dateien ab und stelle Fragen dazu. Ein kleines KI-Suchmodell liest deine Dokumente im Browser und findet die Textstellen, die deine Frage beantworten, jede mit einem Link zur Seite. Die Suche funktioniert mit englischen Dokumenten und Fragen am besten; auf Deutsch kann sie Textstellen übersehen. Für eine ausformulierte Antwort nimm ein Sprachmodell, das auf deinem Gerät läuft, oder den KI-Anbieter, den du in AI Chat eingerichtet hast. Er erhält nur deine Frage und die passenden Textstellen. Gescannte PDFs können vorher per OCR gelesen werden.",
+      "description": "Lege PDF-, Text- oder Markdown-Dateien ab und stelle Fragen dazu. Ein kleines KI-Suchmodell liest deine Dokumente im Browser und findet die Textstellen, die deine Frage beantworten, jede mit einem Link zur Seite. Die Suche funktioniert mit englischen Dokumenten und Fragen am besten; auf Deutsch kann sie Textstellen übersehen. Für eine ausformulierte Antwort nimm ein Sprachmodell, das auf deinem Gerät läuft, oder den KI-Anbieter, den du in AI Chat eingerichtet hast. Er erhält deine Frage, die passenden Textstellen und die Namen ihrer Dateien. Gescannte PDFs können vorher per OCR gelesen werden.",
       "keywords": [
         "fragen an pdf",
         "chat mit pdf",
@@ -3099,7 +3099,7 @@
       "faq": [
         {
           "q": "Werden meine Dokumente hochgeladen?",
-          "a": "Nein. Lesen, Indexieren und Suchen passieren in deinem Browser, und der Index bleibt nur in diesem Tab. Mit „KI auf diesem Gerät“ verlässt gar nichts deinen Computer. Mit „Dein KI-Anbieter“ werden nur deine Frage und die wenigen passenden Textstellen an die Adresse gesendet, die du in AI Chat eingerichtet hast, nie die ganzen Dateien."
+          "a": "Nein. Lesen, Indexieren und Suchen passieren in deinem Browser, und der Index bleibt nur in diesem Tab. Mit „KI auf diesem Gerät“ verlässt gar nichts deinen Computer. Mit „Dein KI-Anbieter“ werden deine Frage, die wenigen passenden Textstellen sowie die Dateinamen und Seiten- oder Zeilennummern, von denen sie stammen, an die Adresse gesendet, die du in AI Chat eingerichtet hast. Ein kurzes Dokument kann vollständig in diese Textstellen passen. Sonst wird nichts aus deinen Dateien gesendet."
         },
         {
           "q": "Kann mein KI-Anbieter sehen, was ich sende?",

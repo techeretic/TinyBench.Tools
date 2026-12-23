@@ -28,7 +28,7 @@
   "local": "KI auf diesem Gerät",
   "provider": "Dein KI-Anbieter",
   "searchNote": "Zeigt die Textstellen, die am besten zu deiner Frage passen, mit der jeweiligen Seite. Sonst muss nichts heruntergeladen werden.",
-  "sends": "deine Frage und die wenigen passenden Textstellen (nicht deine Dateien)",
+  "sends": "deine Frage, die wenigen passenden Textstellen sowie die Dateinamen und Seiten- oder Zeilennummern, von denen sie stammen,",
   "question": "Deine Frage",
   "placeholder": "Was steht dort über …",
   "search": "Suchen",

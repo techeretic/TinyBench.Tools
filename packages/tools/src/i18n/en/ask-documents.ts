@@ -21,7 +21,7 @@ export default {
   provider: 'Your AI provider',
   searchNote: 'Shows the passages that best match your question, with the page each is on. Nothing else to download.',
   /** What goes to a provider: completes "Sends {what} to …" in llm. */
-  sends: 'your question and the few matching passages (not your files)',
+  sends: 'your question, the few matching passages, and the file names and page or line numbers they come from',
   question: 'Your question',
   placeholder: 'What does it say about…',
   search: 'Search',

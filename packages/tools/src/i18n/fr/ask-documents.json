@@ -28,7 +28,7 @@
   "local": "IA sur cet appareil",
   "provider": "Votre fournisseur d’IA",
   "searchNote": "Affiche les passages qui répondent le mieux à votre question, avec la page de chacun. Rien d’autre à télécharger.",
-  "sends": "votre question et les quelques passages correspondants (pas vos fichiers)",
+  "sends": "votre question, les quelques passages correspondants, ainsi que les noms de fichiers et les numéros de page ou de ligne d’où ils viennent",
   "question": "Votre question",
   "placeholder": "Que dit-il au sujet de…",
   "search": "Rechercher",

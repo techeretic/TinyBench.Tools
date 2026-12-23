@@ -28,7 +28,7 @@
   "local": "IA neste dispositivo",
   "provider": "Seu provedor de IA",
   "searchNote": "Mostra os trechos que melhor respondem à sua pergunta, com a página de cada um. Não é preciso baixar mais nada.",
-  "sends": "sua pergunta e os poucos trechos correspondentes (não os seus arquivos)",
+  "sends": "sua pergunta, os poucos trechos correspondentes e os nomes dos arquivos e números de página ou linha de onde eles vêm",
   "question": "Sua pergunta",
   "placeholder": "O que ele diz sobre…",
   "search": "Buscar",
