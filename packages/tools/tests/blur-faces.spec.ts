@@ -93,9 +93,40 @@ test('boxes: leave a face uncovered, draw one by hand, other styles, ZIP of two'
   await page.getByRole('radio', { name: 'Pixelate' }).click();
 
   await page.locator('.dropzone input[type=file]').first().setInputFiles({ name: 'second.png', mimeType: 'image/png', buffer: readFileSync(FIXTURES + 'noise.png') });
+  // The second photo was never checked: that is said before anything is saved.
+  await page.getByRole('button', { name: 'Download all (ZIP)' }).click();
+  const ask = page.getByTestId('fb-unchecked');
+  await expect(ask).toContainText('This photo wasn’t checked, so faces in it may not be covered: second.png');
+  const some = await download(page, () => ask.getByRole('button', { name: 'Save only the checked photos' }).click());
+  expect(Object.keys(unzip(some.path))).toEqual(['group-gps-blurred.jpg']);
+  await expect(ask).toHaveCount(0);
+  await page.getByRole('button', { name: 'Download all (ZIP)' }).click();
+  const all = await download(page, () => ask.getByRole('button', { name: 'Save all anyway' }).click());
+  expect(Object.keys(unzip(all.path)).sort()).toEqual(['group-gps-blurred.jpg', 'second-blurred.png']);
+
+  // Once every photo is checked, one press saves them all.
+  await page.getByRole('button', { name: /^Find faces/ }).click();
+  await expect(page.getByRole('button', { name: 'Download all (ZIP)' })).toBeEnabled({ timeout: 120_000 });
   const zip = await download(page, () => page.getByRole('button', { name: 'Download all (ZIP)' }).click());
-  const files = Object.keys(unzip(zip.path)).sort();
-  expect(files).toEqual(['group-gps-blurred.jpg', 'second-blurred.png']);
+  expect(Object.keys(unzip(zip.path)).sort()).toEqual(['group-gps-blurred.jpg', 'second-blurred.png']);
+});
+
+test('a photo whose check fails is not saved without asking', async ({ page }) => {
+  await openTool(page, 'blur-faces');
+  await getModel(page, /face detection model/);
+  await page.locator('.dropzone input[type=file]').first().setInputFiles([1, 2].map((n) => ({ name: `p${n}.png`, mimeType: 'image/png', buffer: readFileSync(FIXTURES + 'noise.png') })));
+  // The second photo can't be read by the detector.
+  await page.evaluate(() => {
+    const real = OffscreenCanvasRenderingContext2D.prototype.getImageData, real2 = CanvasRenderingContext2D.prototype.getImageData;
+    const seen = new Set<unknown>();
+    const wrap = (f: typeof real) => function (this: { canvas: unknown }, ...a: Parameters<typeof real>) { seen.add(this.canvas); if (seen.size > 1) throw new Error('Out of memory'); return f.apply(this as never, a); };
+    OffscreenCanvasRenderingContext2D.prototype.getImageData = wrap(real) as typeof real;
+    CanvasRenderingContext2D.prototype.getImageData = wrap(real2 as never) as never;
+  });
+  await page.getByRole('button', { name: /^Find faces/ }).click();
+  await expect(page.getByRole('button', { name: 'Download all (ZIP)' })).toBeEnabled({ timeout: 60_000 });
+  await page.getByRole('button', { name: 'Download all (ZIP)' }).click();
+  await expect(page.getByTestId('fb-unchecked')).toContainText('p2.png');
 });
 
 test('a 24 MP photo: faces still found, output within the canvas limit', async ({ page }) => {

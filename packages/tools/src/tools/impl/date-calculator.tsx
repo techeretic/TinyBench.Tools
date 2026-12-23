@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Segmented } from '../../components/ui';
-import { Button, Checkbox, Fixed, Panel, Row, Stack } from '../../components/ds';
+import { Button, Checkbox, Fixed, NumberInput, Panel, Row, Stack } from '../../components/ds';
 import { date, number } from '../../i18n';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -43,6 +43,9 @@ function addBusiness(d: Date, n: number) {
 }
 
 const plural = (n: number, w: string) => `${number(n)} ${w}${Math.abs(n) === 1 ? '' : 's'}`;
+
+/** About 10,000 years. More would run past the last date there is. */
+const MAX = { years: 10_000, months: 120_000, weeks: 520_000, days: 3_650_000 };
 
 export default function DateCalculator() {
   const today = toStr(new Date());
@@ -107,7 +110,7 @@ export default function DateCalculator() {
             <Fixed width={170}><label htmlFor="dc-base">Start date</label><input id="dc-base" type="date" value={base} onChange={(e) => setBase(e.target.value)} /></Fixed>
             <Segmented value={String(sign)} onChange={(v) => setSign(Number(v) as 1 | -1)} options={[{ value: '1', label: '+ Add' }, { value: '-1', label: '− Subtract' }]} />
             {(['years', 'months', 'weeks', 'days'] as const).filter((k) => !business || k === 'weeks' || k === 'days').map((k) => (
-              <Fixed key={k} width={90}><label htmlFor={`dc-${k}`}>{k[0].toUpperCase() + k.slice(1)}</label><input id={`dc-${k}`} type="number" min={0} value={amt[k]} onChange={(e) => setAmt({ ...amt, [k]: Math.max(0, Number(e.target.value) || 0) })} /></Fixed>
+              <Fixed key={k} width={90}><label htmlFor={`dc-${k}`}>{k[0].toUpperCase() + k.slice(1)}</label><NumberInput id={`dc-${k}`} whole min={0} max={MAX[k]} value={amt[k]} onValue={(n) => setAmt({ ...amt, [k]: n })} /></Fixed>
             ))}
             <Checkbox atInput label="Working days only" checked={business} onChange={(e) => setBusiness(e.target.checked)} />
           </Row>
