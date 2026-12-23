@@ -2316,6 +2316,51 @@
           "a": "Es seguro en el sentido de que nada sale de tu navegador, pero trata los secretos 2FA como si fueran contraseñas: pégalos solo en un dispositivo en el que confíes."
         }
       ]
+    },
+    "certificate-decoder": {
+      "name": "Decodificador de certificados SSL",
+      "summary": "Lee un certificado SSL/TLS, una cadena o una CSR: nombres, fechas, clave y huellas digitales.",
+      "description": "Pega o suelta un certificado PEM o DER, una cadena completa o una solicitud de firma de certificado y mira lo que dice: sujeto y emisor, fechas de validez y días que quedan, nombres alternativos, tipo y tamaño de la clave, extensiones y huellas digitales SHA-256 y SHA-1. Se decodifica por completo en tu navegador.",
+      "keywords": [
+        "decodificador de certificados",
+        "decodificar certificado ssl",
+        "leer certificado",
+        "ver certificado ssl",
+        "certificado digital",
+        "x509",
+        "x.509",
+        "ssl",
+        "tls",
+        "pem",
+        "der",
+        "csr",
+        "decodificar csr",
+        "huella digital certificado",
+        "caducidad certificado",
+        "vencimiento certificado",
+        "cadena de certificados",
+        "crt"
+      ],
+      "howTo": [
+        "Pega un certificado, una cadena o una CSR, o suelta el archivo.",
+        "Lee el sujeto, las fechas, los nombres y las extensiones de cada uno.",
+        "Copia una huella digital para compararla con otra fuente."
+      ],
+      "faq": [
+        {
+          "q": "¿Comprueba si el certificado es de confianza?",
+          "a": "No. Decodifica y muestra lo que dice el certificado, también si ha caducado, pero no verifica firmas, no construye una ruta de confianza ni comprueba si se ha revocado. En una cadena, los certificados se relacionan solo porque coinciden sus nombres, lo que muestra cómo debían encajar."
+        },
+        {
+          "q": "¿Qué formatos puedo usar?",
+          "a": "Texto PEM (uno o varios bloques -----BEGIN CERTIFICATE-----), base64 sin más, archivos DER binarios (.der, .cer, .crt) y solicitudes de certificado (-----BEGIN CERTIFICATE REQUEST-----)."
+        },
+        {
+          "q": "¿Y si pego una clave privada?",
+          "a": "La herramienta la reconoce, no la decodifica y te recuerda que la mantengas en secreto. Nada de lo que pegas sale de tu navegador, pero es buena costumbre no pegar claves privadas en sitios web."
+        },
+        "privacy"
+      ]
     }
   }
 }

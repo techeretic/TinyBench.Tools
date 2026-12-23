@@ -2411,6 +2411,50 @@
           "a": "C’est sûr en ce sens que rien ne quitte votre navigateur, mais traitez les secrets 2FA comme des mots de passe : ne les collez que sur un appareil auquel vous faites confiance."
         }
       ]
+    },
+    "certificate-decoder": {
+      "name": "Décodeur de certificat SSL",
+      "summary": "Lisez un certificat SSL/TLS, une chaîne ou une CSR : noms, dates, clé et empreintes.",
+      "description": "Collez ou déposez un certificat PEM ou DER, une chaîne complète ou une demande de signature de certificat, et voyez ce qu’il dit : sujet et émetteur, dates de validité et jours restants, noms alternatifs, type et taille de la clé, extensions et empreintes SHA-256 et SHA-1. Le décodage se fait entièrement dans votre navigateur.",
+      "keywords": [
+        "décodeur de certificat",
+        "décoder certificat ssl",
+        "lire un certificat",
+        "voir certificat ssl",
+        "certificat numérique",
+        "x509",
+        "x.509",
+        "ssl",
+        "tls",
+        "pem",
+        "der",
+        "csr",
+        "décoder csr",
+        "empreinte certificat",
+        "expiration certificat",
+        "chaîne de certificats",
+        "crt"
+      ],
+      "howTo": [
+        "Collez un certificat, une chaîne ou une CSR, ou déposez le fichier.",
+        "Lisez le sujet, les dates, les noms et les extensions de chacun.",
+        "Copiez une empreinte pour la comparer avec une autre source."
+      ],
+      "faq": [
+        {
+          "q": "Vérifie-t-il que le certificat est digne de confiance ?",
+          "a": "Non. Il décode et montre ce que dit le certificat, y compris s’il a expiré, mais il ne vérifie pas les signatures, ne construit pas de chemin de confiance et ne contrôle pas la révocation. Dans une chaîne, les certificats sont reliés uniquement parce que leurs noms correspondent, ce qui montre comment ils étaient censés s’assembler."
+        },
+        {
+          "q": "Quels formats puis-je utiliser ?",
+          "a": "Du texte PEM (un ou plusieurs blocs -----BEGIN CERTIFICATE-----), du base64 seul, des fichiers DER binaires (.der, .cer, .crt) et des demandes de certificat (-----BEGIN CERTIFICATE REQUEST-----)."
+        },
+        {
+          "q": "Et si je colle une clé privée ?",
+          "a": "L’outil la reconnaît, ne la décode pas et vous rappelle de la garder secrète. Rien de ce que vous collez ne quitte votre navigateur, mais c’est une bonne habitude de ne pas coller de clés privées sur des sites web."
+        },
+        "privacy"
+      ]
     }
   }
 }

@@ -2311,6 +2311,50 @@
           "a": "É seguro no sentido de que nada sai do seu navegador, mas trate os segredos 2FA como senhas: cole-os só em um dispositivo em que você confia."
         }
       ]
+    },
+    "certificate-decoder": {
+      "name": "Decodificador de certificado SSL",
+      "summary": "Leia um certificado SSL/TLS, uma cadeia ou uma CSR: nomes, datas, chave e impressões digitais.",
+      "description": "Cole ou solte um certificado PEM ou DER, uma cadeia inteira ou uma solicitação de assinatura de certificado e veja o que ele diz: sujeito e emissor, datas de validade e dias restantes, nomes alternativos, tipo e tamanho da chave, extensões e impressões digitais SHA-256 e SHA-1. Tudo é decodificado no seu navegador.",
+      "keywords": [
+        "decodificador de certificado",
+        "decodificar certificado ssl",
+        "ler certificado",
+        "ver certificado ssl",
+        "certificado digital",
+        "x509",
+        "x.509",
+        "ssl",
+        "tls",
+        "pem",
+        "der",
+        "csr",
+        "decodificar csr",
+        "impressão digital certificado",
+        "validade do certificado",
+        "cadeia de certificados",
+        "crt"
+      ],
+      "howTo": [
+        "Cole um certificado, uma cadeia ou uma CSR, ou solte o arquivo.",
+        "Leia o sujeito, as datas, os nomes e as extensões de cada um.",
+        "Copie uma impressão digital para comparar com outra fonte."
+      ],
+      "faq": [
+        {
+          "q": "Ele verifica se o certificado é confiável?",
+          "a": "Não. Ele decodifica e mostra o que o certificado diz, inclusive se já expirou, mas não verifica assinaturas, não monta um caminho de confiança nem confere se houve revogação. Em uma cadeia, os certificados são relacionados só porque os nomes coincidem, o que mostra como deveriam se encaixar."
+        },
+        {
+          "q": "Quais formatos posso usar?",
+          "a": "Texto PEM (um ou vários blocos -----BEGIN CERTIFICATE-----), base64 puro, arquivos DER binários (.der, .cer, .crt) e solicitações de certificado (-----BEGIN CERTIFICATE REQUEST-----)."
+        },
+        {
+          "q": "E se eu colar uma chave privada?",
+          "a": "A ferramenta a reconhece, não a decodifica e lembra você de mantê-la em segredo. Nada do que você cola sai do seu navegador, mas é uma boa prática não colar chaves privadas em sites."
+        },
+        "privacy"
+      ]
     }
   }
 }

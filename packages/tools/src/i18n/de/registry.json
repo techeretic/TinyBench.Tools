@@ -2367,6 +2367,51 @@
           "a": "Es ist insofern sicher, als nichts deinen Browser verlässt. Behandle 2FA-Geheimnisse aber wie Passwörter: Füge sie nur auf einem Gerät ein, dem du vertraust."
         }
       ]
+    },
+    "certificate-decoder": {
+      "name": "SSL-Zertifikat-Decoder",
+      "summary": "Lies ein SSL/TLS-Zertifikat, eine Kette oder eine CSR: Namen, Daten, Schlüssel und Fingerabdrücke.",
+      "description": "Füge ein PEM- oder DER-Zertifikat, eine ganze Kette oder eine Zertifikatsanforderung ein oder lege die Datei ab und sieh nach, was darin steht: Inhaber und Aussteller, Gültigkeit und verbleibende Tage, alternative Namen, Art und Länge des Schlüssels, Erweiterungen und Fingerabdrücke mit SHA-256 und SHA-1. Decodiert wird vollständig in deinem Browser.",
+      "keywords": [
+        "zertifikat decoder",
+        "ssl zertifikat decodieren",
+        "zertifikat dekodieren",
+        "zertifikat anzeigen",
+        "zertifikat auslesen",
+        "ssl zertifikat prüfen",
+        "x509",
+        "x.509",
+        "ssl",
+        "tls",
+        "pem",
+        "der",
+        "csr",
+        "csr decodieren",
+        "fingerabdruck zertifikat",
+        "ablaufdatum zertifikat",
+        "zertifikatskette",
+        "crt"
+      ],
+      "howTo": [
+        "Füge ein Zertifikat, eine Kette oder eine CSR ein oder lege die Datei ab.",
+        "Lies Inhaber, Gültigkeit, Namen und Erweiterungen jedes Zertifikats.",
+        "Kopiere einen Fingerabdruck, um ihn mit einer anderen Quelle zu vergleichen."
+      ],
+      "faq": [
+        {
+          "q": "Prüft das Tool, ob das Zertifikat vertrauenswürdig ist?",
+          "a": "Nein. Es decodiert das Zertifikat und zeigt, was darin steht, auch ob es abgelaufen ist. Es prüft aber keine Signaturen, bildet keinen Vertrauenspfad und fragt keinen Widerruf ab. In einer Kette werden Zertifikate nur über übereinstimmende Namen zugeordnet. Das zeigt, wie sie zusammengehören sollten."
+        },
+        {
+          "q": "Welche Formate kann ich verwenden?",
+          "a": "PEM-Text (ein oder mehrere Blöcke mit -----BEGIN CERTIFICATE-----), reines Base64, binäre DER-Dateien (.der, .cer, .crt) und Zertifikatsanforderungen (-----BEGIN CERTIFICATE REQUEST-----)."
+        },
+        {
+          "q": "Was passiert, wenn ich einen privaten Schlüssel einfüge?",
+          "a": "Das Tool erkennt ihn, decodiert ihn nicht und erinnert dich daran, ihn geheim zu halten. Nichts, was du einfügst, verlässt deinen Browser. Trotzdem ist es eine gute Gewohnheit, private Schlüssel nicht auf Websites einzufügen."
+        },
+        "privacy"
+      ]
     }
   }
 }
