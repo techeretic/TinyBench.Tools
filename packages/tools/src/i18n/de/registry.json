@@ -363,7 +363,7 @@
     "sign-pdf": {
       "name": "PDF unterschreiben und ausfüllen",
       "summary": "Fülle PDF-Formulare aus und füge Unterschrift, Datum oder Text ein.",
-      "description": "Fülle PDF-Formulare aus und unterschreibe Dokumente in deinem Browser: Zeichne oder tippe deine Unterschrift oder nimm ein Bild davon, setze sie auf jeder Seite an die gewünschte Stelle und füge Datum oder Text hinzu. Auf Wunsch reduzierst du das Formular, damit es nicht mehr bearbeitet werden kann.",
+      "description": "Fülle PDF-Formulare aus und unterschreibe Dokumente in deinem Browser: Zeichne oder tippe deine Unterschrift oder nimm ein Bild davon, setze sie auf jeder Seite an die gewünschte Stelle und füge Datum oder Text hinzu. Auf Wunsch fixierst du das Formular, damit es nicht mehr bearbeitet werden kann.",
       "keywords": [
         "pdf unterschreiben",
         "pdf ausfüllen",
@@ -375,7 +375,7 @@
         "elektronische unterschrift pdf",
         "datum in pdf einfügen",
         "pdf ausfüllen und unterschreiben",
-        "pdf formular reduzieren",
+        "pdf formular fixieren",
         "digital unterschreiben",
         "sign pdf"
       ],
@@ -395,7 +395,7 @@
           "a": "Nein. Sie existiert nur in diesem Tab, während du arbeitest, und ist weg, sobald du ihn schließt."
         },
         {
-          "q": "Was bedeutet „reduzieren“?",
+          "q": "Was bedeutet „fixieren“?",
           "a": "Dabei werden die Formularfelder zu normalem Seiteninhalt. Die Werte lassen sich in einem PDF-Reader dann nicht mehr bearbeiten."
         },
         "scripts"
@@ -404,7 +404,7 @@
     "redact-pdf": {
       "name": "PDF schwärzen",
       "summary": "Schwärze Text und Bilder in einem PDF, sodass sie wirklich weg sind.",
-      "description": "Verbirg Namen, Nummern und andere sensible Angaben in einem PDF. Zeichne schwarze Balken oder suche nach Text und setze Balken über alle Treffer. Dann speicherst du. Jede Seite mit einem Balken wird als Bild neu erstellt, in das die Balken fest eingearbeitet sind. Der verborgene Inhalt wird damit aus der Datei entfernt, nicht nur verdeckt.",
+      "description": "Verbirg Namen, Nummern und andere sensible Angaben in einem PDF. Zeichne schwarze Balken oder suche nach Text und setze Balken über alle Treffer. Dann speicherst du. Jede Seite mit einem Balken wird als Bild neu erstellt, in das die Balken fest eingebrannt sind. Der verborgene Inhalt wird damit aus der Datei entfernt, nicht nur verdeckt.",
       "keywords": [
         "pdf schwärzen",
         "text in pdf schwärzen",

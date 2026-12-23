@@ -2,7 +2,7 @@
   "categories": {
     "pdf": {
       "name": "PDF",
-      "blurb": "Fusionnez, divisez, pivotez, numérotez, compressez et convertissez des PDF en toute confidentialité."
+      "blurb": "Fusionnez, divisez, faites pivoter, numérotez, compressez et convertissez des PDF en toute confidentialité."
     },
     "developer": {
       "name": "Développement",
@@ -229,7 +229,7 @@
       ],
       "howTo": [
         "Ajoutez un PDF pour voir ses pages en miniature.",
-        "Faites glisser les pages pour changer leur ordre. Utilisez les boutons pour les pivoter ou les supprimer.",
+        "Faites glisser les pages pour changer leur ordre. Utilisez les boutons pour les faire pivoter ou les supprimer.",
         "Enregistrez tout le document, ou seulement les pages sélectionnées."
       ],
       "faq": [
@@ -418,7 +418,7 @@
     "redact-pdf": {
       "name": "Caviarder un PDF",
       "summary": "Noircissez du texte et des images dans un PDF pour qu’ils disparaissent vraiment.",
-      "description": "Masquez des noms, des numéros et d’autres informations sensibles dans un PDF. Dessinez des rectangles noirs, ou recherchez un texte et marquez tous les résultats, puis enregistrez. Chaque page qui contient un rectangle est recréée sous forme d’image, avec les rectangles intégrés : le contenu masqué est retiré du fichier, il n’est pas seulement recouvert.",
+      "description": "Masquez des noms, des numéros et d’autres informations sensibles dans un PDF. Dessinez des rectangles noirs, ou recherchez un texte et marquez tous les résultats, puis enregistrez. Chaque page qui contient un rectangle est recréée sous forme d’image, avec les rectangles incrustés dedans : le contenu masqué est retiré du fichier, il n’est pas seulement recouvert.",
       "keywords": [
         "caviarder pdf",
         "caviarder un pdf",
@@ -529,7 +529,7 @@
       ]
     },
     "searchable-pdf": {
-      "name": "OCR pour PDF scannés",
+      "name": "Rendre un PDF recherchable (OCR)",
       "summary": "Ajoutez une couche de texte invisible aux PDF scannés grâce à l’OCR, pour rechercher, sélectionner et copier leur texte.",
       "description": "Rendez possible la recherche dans un PDF scanné, sur votre appareil. Chaque page est lue par OCR (reconnaissance optique de caractères) et ses mots sont ajoutés de façon invisible là où ils apparaissent. Les pages gardent exactement la même apparence, mais vous pouvez y faire des recherches, sélectionner et copier du texte, et d’autres outils peuvent le lire. Les pages qui ont déjà du texte peuvent être laissées telles quelles.",
       "keywords": [

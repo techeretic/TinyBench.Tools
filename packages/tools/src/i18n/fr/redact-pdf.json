@@ -1,5 +1,5 @@
 {
-  "intro": "Dessinez des rectangles noirs sur tout ce que vous devez masquer. À l’enregistrement, chaque page qui contient un rectangle est recréée sous forme d’image, avec les rectangles intégrés : le texte et les images masqués disparaissent du fichier, ils ne sont pas seulement recouverts.",
+  "intro": "Dessinez des rectangles noirs sur tout ce que vous devez masquer. À l’enregistrement, chaque page qui contient un rectangle est recréée sous forme d’image, avec les rectangles incrustés dedans : le texte et les images masqués disparaissent du fichier, ils ne sont pas seulement recouverts.",
   "find": "Rechercher du texte à caviarder",
   "findExample": "Un nom, un numéro ou un mot",
   "boxAll": "Marquer tous les résultats",

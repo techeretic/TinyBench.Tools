@@ -1,5 +1,5 @@
 {
-  "intro": "Dibuja recuadros negros sobre todo lo que necesites ocultar. Al guardar, cada página con un recuadro se rehace como una imagen con los recuadros integrados, así que el texto y las imágenes ocultos desaparecen del archivo: no quedan solo tapados.",
+  "intro": "Dibuja recuadros negros sobre todo lo que necesites ocultar. Al guardar, cada página con un recuadro se rehace como una imagen con los recuadros incrustados en ella, así que el texto y las imágenes ocultos desaparecen del archivo: no quedan solo tapados.",
   "find": "Buscar texto para censurar",
   "findExample": "Un nombre, un número o una palabra",
   "boxAll": "Marcar todas las coincidencias",

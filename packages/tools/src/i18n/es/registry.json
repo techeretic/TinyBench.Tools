@@ -389,8 +389,8 @@
     },
     "redact-pdf": {
       "name": "Censurar PDF",
-      "summary": "Tacha texto e imágenes de un PDF para que desaparezcan de verdad.",
-      "description": "Oculta nombres, números y otros datos sensibles de un PDF. Dibuja recuadros negros, o busca un texto y marca todas las coincidencias, y guarda. Cada página con un recuadro se rehace como una imagen con los recuadros integrados, así que el contenido oculto se elimina del archivo: no queda solo tapado.",
+      "summary": "Censura texto e imágenes de un PDF con recuadros negros para que desaparezcan de verdad.",
+      "description": "Oculta nombres, números y otros datos sensibles de un PDF. Dibuja recuadros negros, o busca un texto y marca todas las coincidencias, y guarda. Cada página con un recuadro se rehace como una imagen con los recuadros incrustados en ella, así que el contenido oculto se elimina del archivo: no queda solo tapado.",
       "keywords": [
         "censurar pdf",
         "tachar texto en pdf",

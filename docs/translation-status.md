@@ -42,14 +42,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
-| sign-pdf | translated |
+| sign-pdf | translated and checked by AI |
 | redact-pdf | translated |
-| protect-pdf | translated |
-| unlock-pdf | translated |
+| protect-pdf | translated and checked by AI |
+| unlock-pdf | translated and checked by AI |
 | image-resizer | translated |
-| searchable-pdf | translated |
+| searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
-| pdf-metadata | translated |
+| pdf-metadata | translated and checked by AI |
 
 ## Português (Brasil) (`pt-BR`)
 
@@ -91,14 +91,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
-| sign-pdf | translated |
+| sign-pdf | translated and checked by AI |
 | redact-pdf | translated |
-| protect-pdf | translated |
-| unlock-pdf | translated |
+| protect-pdf | translated and checked by AI |
+| unlock-pdf | translated and checked by AI |
 | image-resizer | translated |
-| searchable-pdf | translated |
+| searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
-| pdf-metadata | translated |
+| pdf-metadata | translated and checked by AI |
 
 ## Français (`fr`)
 
@@ -123,8 +123,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
-| ui | translated |
-| categories, shared questions and offline notes | translated and checked by AI |
+| ui | translated and checked by AI |
+| categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated |
@@ -140,14 +140,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
-| sign-pdf | translated |
+| sign-pdf | translated and checked by AI |
 | redact-pdf | translated |
-| protect-pdf | translated |
-| unlock-pdf | translated |
+| protect-pdf | translated and checked by AI |
+| unlock-pdf | translated and checked by AI |
 | image-resizer | translated and checked by AI |
 | searchable-pdf | translated |
 | pdf-to-text | translated |
-| pdf-metadata | translated |
+| pdf-metadata | translated and checked by AI |
 
 ## Deutsch (`de`)
 
@@ -191,9 +191,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | watermark-pdf | translated and checked by AI |
 | sign-pdf | translated |
 | redact-pdf | translated |
-| protect-pdf | translated |
-| unlock-pdf | translated |
+| protect-pdf | translated and checked by AI |
+| unlock-pdf | translated and checked by AI |
 | image-resizer | translated and checked by AI |
-| searchable-pdf | translated |
+| searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
-| pdf-metadata | translated |
+| pdf-metadata | translated and checked by AI |

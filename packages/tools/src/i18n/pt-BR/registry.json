@@ -388,7 +388,7 @@
     },
     "redact-pdf": {
       "name": "Tarjar PDF",
-      "summary": "Cubra textos e imagens de um PDF com tarjas pretas e elimine-os de verdade.",
+      "summary": "Cubra textos e imagens de um PDF com tarjas pretas para que sumam de verdade.",
       "description": "Oculte nomes, números e outros dados sensíveis em um PDF. Desenhe tarjas pretas, ou busque um texto e tarje todos os resultados, e depois salve. Cada página com uma tarja é refeita como imagem, com as tarjas gravadas nela. Assim, o conteúdo oculto é removido do arquivo, não apenas coberto.",
       "keywords": [
         "tarjar pdf",

@@ -30,7 +30,7 @@
   "addText": "Text einfügen",
   "formFields": "Formularfelder ({count})",
   "none": "(keine Auswahl)",
-  "flatten": "Formular reduzieren (die Werte lassen sich dann nicht mehr bearbeiten)",
+  "flatten": "Formular fixieren (die Werte lassen sich dann nicht mehr bearbeiten)",
   "fieldError": "„{field}“: {reason}",
   "save": "Unterschriebenes PDF speichern",
   "fileName": "{name}-unterschrieben.pdf"
