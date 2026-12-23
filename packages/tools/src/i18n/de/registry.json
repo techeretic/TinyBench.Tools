@@ -2119,6 +2119,30 @@
           "a": "Deine Längen und Optionen bleiben im lokalen Speicher dieses Browsers. Nichts wird irgendwohin gesendet, und der Timer selbst wird nicht gespeichert: Wenn du die Seite neu lädst, beginnt er von vorn."
         }
       ]
+    },
+    "date-calculator": {
+      "name": "Datumsrechner",
+      "summary": "Tage zwischen zwei Daten, oder Zeit addieren und abziehen.",
+      "description": "Zähle die Tage, Wochen und Arbeitstage zwischen zwei Daten, oder addiere und subtrahiere Tage, Wochen, Monate und Jahre.",
+      "keywords": [
+        "datumsrechner",
+        "tage zwischen zwei daten",
+        "tagerechner",
+        "tage berechnen",
+        "datum berechnen",
+        "tage addieren",
+        "arbeitstage berechnen",
+        "arbeitstagerechner",
+        "werktage",
+        "alter berechnen"
+      ],
+      "howTo": [
+        "Wähle zwei Daten zum Vergleichen, oder ein Datum und eine Zeitspanne zum Addieren.",
+        "Lies das Ergebnis in Tagen, Wochen, Monaten und Arbeitstagen ab."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

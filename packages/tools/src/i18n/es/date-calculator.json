@@ -1,0 +1,60 @@
+{
+  "difference": "Días entre fechas",
+  "change": "Sumar o restar",
+  "startDate": "Fecha inicial",
+  "endDate": "Fecha final",
+  "swap": "Intercambiar las fechas",
+  "includeEnd": "Incluir la fecha final",
+  "apart": {
+    "one": "{n} día <m>de diferencia</m>",
+    "other": "{n} días <m>de diferencia</m>"
+  },
+  "before": {
+    "one": "{n} día <m>antes</m>",
+    "other": "{n} días <m>antes</m>"
+  },
+  "sameDay": {
+    "one": "{n} día <m>(mismo día)</m>",
+    "other": "{n} días <m>(mismo día)</m>"
+  },
+  "nYears": {
+    "one": "{n} año",
+    "other": "{n} años"
+  },
+  "nMonths": {
+    "one": "{n} mes",
+    "other": "{n} meses"
+  },
+  "nDays": {
+    "one": "{n} día",
+    "other": "{n} días"
+  },
+  "calendar": "Calendario",
+  "weeksDays": "{weeks} sem. {days} d",
+  "weeks": "Semanas",
+  "workingDays": "Días laborables (lun–vie)",
+  "hours": "Horas",
+  "range": "{from} → {to}. Los días festivos no se descuentan.",
+  "add": "+ Sumar",
+  "subtract": "− Restar",
+  "years": "Años",
+  "months": "Meses",
+  "days": "Días",
+  "workingOnly": "Solo días laborables",
+  "after": {
+    "one": "{date} · {n} día natural después de la fecha inicial.",
+    "other": "{date} · {n} días naturales después de la fecha inicial."
+  },
+  "earlier": {
+    "one": "{date} · {n} día natural antes de la fecha inicial.",
+    "other": "{date} · {n} días naturales antes de la fecha inicial."
+  },
+  "afterWorking": {
+    "one": "{date} · {n} día natural después de la fecha inicial (sin contar los fines de semana).",
+    "other": "{date} · {n} días naturales después de la fecha inicial (sin contar los fines de semana)."
+  },
+  "earlierWorking": {
+    "one": "{date} · {n} día natural antes de la fecha inicial (sin contar los fines de semana).",
+    "other": "{date} · {n} días naturales antes de la fecha inicial (sin contar los fines de semana)."
+  }
+}

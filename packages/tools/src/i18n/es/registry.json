@@ -2068,6 +2068,29 @@
           "a": "Tus duraciones y opciones se recuerdan en el almacenamiento local de este navegador. No se envía nada a ningún sitio, y el temporizador en sí no se guarda: si recargas la página, empieza de cero."
         }
       ]
+    },
+    "date-calculator": {
+      "name": "Calculadora de fechas",
+      "summary": "Días entre fechas, o suma y resta de tiempo.",
+      "description": "Cuenta los días, las semanas y los días laborables entre dos fechas, o suma y resta días, semanas, meses y años a una fecha.",
+      "keywords": [
+        "calculadora de fechas",
+        "días entre fechas",
+        "diferencia entre fechas",
+        "calculadora de días",
+        "sumar días a una fecha",
+        "días hábiles",
+        "días laborables",
+        "contar días",
+        "calcular edad"
+      ],
+      "howTo": [
+        "Elige dos fechas para comparar, o una fecha y la cantidad que quieres sumar.",
+        "Lee el resultado en días, semanas, meses y días laborables."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

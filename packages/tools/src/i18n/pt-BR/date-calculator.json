@@ -1,0 +1,60 @@
+{
+  "difference": "Dias entre datas",
+  "change": "Somar ou subtrair",
+  "startDate": "Data inicial",
+  "endDate": "Data final",
+  "swap": "Trocar as datas",
+  "includeEnd": "Incluir a data final",
+  "apart": {
+    "one": "{n} dia <m>de diferença</m>",
+    "other": "{n} dias <m>de diferença</m>"
+  },
+  "before": {
+    "one": "{n} dia <m>antes</m>",
+    "other": "{n} dias <m>antes</m>"
+  },
+  "sameDay": {
+    "one": "{n} dia <m>(mesmo dia)</m>",
+    "other": "{n} dias <m>(mesmo dia)</m>"
+  },
+  "nYears": {
+    "one": "{n} ano",
+    "other": "{n} anos"
+  },
+  "nMonths": {
+    "one": "{n} mês",
+    "other": "{n} meses"
+  },
+  "nDays": {
+    "one": "{n} dia",
+    "other": "{n} dias"
+  },
+  "calendar": "Calendário",
+  "weeksDays": "{weeks} sem. {days} d",
+  "weeks": "Semanas",
+  "workingDays": "Dias úteis (seg–sex)",
+  "hours": "Horas",
+  "range": "{from} → {to}. Os feriados não são descontados.",
+  "add": "+ Somar",
+  "subtract": "− Subtrair",
+  "years": "Anos",
+  "months": "Meses",
+  "days": "Dias",
+  "workingOnly": "Somente dias úteis",
+  "after": {
+    "one": "{date} · {n} dia corrido depois da data inicial.",
+    "other": "{date} · {n} dias corridos depois da data inicial."
+  },
+  "earlier": {
+    "one": "{date} · {n} dia corrido antes da data inicial.",
+    "other": "{date} · {n} dias corridos antes da data inicial."
+  },
+  "afterWorking": {
+    "one": "{date} · {n} dia corrido depois da data inicial (pulando os fins de semana).",
+    "other": "{date} · {n} dias corridos depois da data inicial (pulando os fins de semana)."
+  },
+  "earlierWorking": {
+    "one": "{date} · {n} dia corrido antes da data inicial (pulando os fins de semana).",
+    "other": "{date} · {n} dias corridos antes da data inicial (pulando os fins de semana)."
+  }
+}

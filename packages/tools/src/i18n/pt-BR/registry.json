@@ -2065,6 +2065,29 @@
           "a": "Suas durações e opções ficam salvas no armazenamento local deste navegador. Nada é enviado para lugar nenhum, e o temporizador em si não é salvo: se você recarregar a página, ele começa do zero."
         }
       ]
+    },
+    "date-calculator": {
+      "name": "Calculadora de datas",
+      "summary": "Dias entre datas, ou soma e subtração de tempo.",
+      "description": "Conte os dias, as semanas e os dias úteis entre duas datas, ou some e subtraia dias, semanas, meses e anos de uma data.",
+      "keywords": [
+        "calculadora de datas",
+        "dias entre datas",
+        "diferença entre datas",
+        "calculadora de dias",
+        "somar dias a uma data",
+        "dias úteis",
+        "calculadora de dias úteis",
+        "contar dias",
+        "calcular idade"
+      ],
+      "howTo": [
+        "Escolha duas datas para comparar, ou uma data e a quantidade a somar.",
+        "Leia o resultado em dias, semanas, meses e dias úteis."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

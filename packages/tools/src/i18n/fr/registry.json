@@ -2162,6 +2162,29 @@
           "a": "Vos durées et options sont conservées dans le stockage local de ce navigateur. Rien n’est envoyé nulle part, et le minuteur lui-même n’est pas enregistré : si vous rechargez la page, il repart de zéro."
         }
       ]
+    },
+    "date-calculator": {
+      "name": "Calculateur de dates",
+      "summary": "Jours entre deux dates, ou ajout et retrait de temps.",
+      "description": "Comptez les jours, les semaines et les jours ouvrés entre deux dates, ou ajoutez et retirez des jours, des semaines, des mois et des années à une date.",
+      "keywords": [
+        "calculateur de dates",
+        "calcul de dates",
+        "nombre de jours entre deux dates",
+        "différence entre deux dates",
+        "calcul de jours",
+        "ajouter des jours à une date",
+        "jours ouvrés",
+        "calcul jours ouvrés",
+        "calcul d’âge"
+      ],
+      "howTo": [
+        "Choisissez deux dates à comparer, ou une date et une durée à ajouter.",
+        "Lisez le résultat en jours, semaines, mois et jours ouvrés."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
