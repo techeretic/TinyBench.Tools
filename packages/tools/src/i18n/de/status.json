@@ -248,6 +248,12 @@
     "separator": "checked:acb8cb92",
     "capitalize": "checked:43ed9c8f"
   },
+  "pdf-to-images": {
+    "convert": "draft:c44ae508",
+    "rendering": "draft:cb4d4142",
+    "pageFile": "draft:797f18d8",
+    "zipFile": "draft:933b3050"
+  },
   "pdf-to-text": {
     "reading": "checked:50145628",
     "loadingOcr": "checked:45963f3b",
@@ -369,6 +375,12 @@
     "tools.images-to-pdf.keywords": "draft:6066f5cd",
     "tools.images-to-pdf.howTo": "draft:ea24a9da",
     "tools.images-to-pdf.faq": "draft:c44380db",
+    "tools.pdf-to-images.name": "draft:2e3a359a",
+    "tools.pdf-to-images.summary": "draft:cba4f0c6",
+    "tools.pdf-to-images.description": "draft:8da59b99",
+    "tools.pdf-to-images.keywords": "draft:e456b1f4",
+    "tools.pdf-to-images.howTo": "draft:cb10c3b8",
+    "tools.pdf-to-images.faq": "draft:c44380db",
     "tools.pdf-to-text.name": "checked:0d28d931",
     "tools.pdf-to-text.summary": "checked:988d5744",
     "tools.pdf-to-text.description": "checked:6e26556a",
@@ -482,6 +494,7 @@
     "outputFormat": "checked:01b4fce7",
     "format": "draft:cf36dd0b",
     "resolution": "draft:bc0f6e1b",
+    "dpi": "draft:e97bd302",
     "bold": "draft:7e385dc0",
     "color": "draft:fe18958c",
     "sizePt": "draft:627d68ae",

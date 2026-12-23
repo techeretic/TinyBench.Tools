@@ -46,6 +46,8 @@ export default {
   outputFormat: 'Output format',
   format: 'Format',
   resolution: 'Resolution',
+  /** A resolution to choose, like "150 DPI". */
+  dpi: '{dpi} DPI',
   bold: 'Bold',
   color: 'Color',
   /** The size of text that goes on a page, in points. */

@@ -263,6 +263,31 @@
         "privacy"
       ]
     },
+    "pdf-to-images": {
+      "name": "Convertir un PDF en images",
+      "summary": "Convertissez les pages d’un PDF en PNG ou en JPG.",
+      "description": "Transformez chaque page d’un PDF en image PNG ou JPG, à la résolution de votre choix. Téléchargez une seule page, ou toutes dans un ZIP.",
+      "keywords": [
+        "pdf en jpg",
+        "convertir pdf en jpg",
+        "pdf en image",
+        "convertir pdf en image",
+        "pdf en png",
+        "pdf en jpeg",
+        "transformer pdf en image",
+        "pdf to jpg",
+        "page pdf en image",
+        "extraire pages pdf en images"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Choisissez un format et une résolution.",
+        "Téléchargez les pages une par une, ou toutes dans un ZIP."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

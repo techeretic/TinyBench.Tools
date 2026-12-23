@@ -122,6 +122,32 @@ test('images-to-pdf', async ({ page }) => {
   await clean(page, 'JPG', 'A4', 'The source image could not be decoded.'); // the browser's own text
 });
 
+test('pdf-to-images', async ({ page }) => {
+  await openInTestLanguage(page, 'pdf-to-images');
+  await clean(page, 'JPG');
+  await add(page, file('beta.pdf'));
+  // The button says which page it is at. Keep every text it has: drawing a page takes a moment.
+  await page.locator('.tool-root .btn.primary').evaluate((b) => {
+    new MutationObserver(() => { document.body.dataset.said = (document.body.dataset.said ?? '') + b.textContent; }).observe(b, { characterData: true, childList: true, subtree: true });
+  });
+  await button(page, /Çóñvért/).click();
+  await expect(page.locator('.tool-root .panel img')).toHaveCount(3);
+  expect(await page.evaluate(() => document.body.dataset.said)).toMatch(/Réñdéríñg págé 2 óf 3/);
+  await clean(page, 'JPG');
+  const save = async (name: RegExp, file: RegExp) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
+    expect(d.suggestedFilename()).toMatch(file);
+  };
+  await save(/Dówñlóád áll/, /ímágés\.zíp/);
+  await save(/Dówñlóád ~/, /págé-001\.png/);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await button(page, /Çóñvért/).click();
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, 'JPG');
+  }
+});
+
 test('image-compressor', async ({ page }) => {
   await openInTestLanguage(page, 'image-compressor');
   await clean(page);

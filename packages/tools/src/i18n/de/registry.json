@@ -252,6 +252,31 @@
         "privacy"
       ]
     },
+    "pdf-to-images": {
+      "name": "PDF in Bilder umwandeln",
+      "summary": "Wandle PDF-Seiten in PNG- oder JPG-Bilder um.",
+      "description": "Mach aus jeder Seite eines PDFs ein PNG- oder JPG-Bild in der Auflösung, die du wählst. Lade einzelne Seiten herunter oder alle als ZIP.",
+      "keywords": [
+        "pdf in jpg umwandeln",
+        "pdf in jpg",
+        "pdf in png",
+        "pdf in bild umwandeln",
+        "pdf in bilder",
+        "pdf zu jpg",
+        "pdf to jpg",
+        "pdf als bild speichern",
+        "pdf seite als bild",
+        "pdf in jpeg"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Wähle ein Format und eine Auflösung.",
+        "Lade einzelne Seiten herunter oder alle Seiten als ZIP."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

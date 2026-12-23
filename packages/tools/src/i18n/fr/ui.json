@@ -42,6 +42,7 @@
   "outputFormat": "Format de sortie",
   "format": "Format",
   "resolution": "Résolution",
+  "dpi": "{dpi} PPP",
   "bold": "Gras",
   "color": "Couleur",
   "sizePt": "Taille : {size} pt",
