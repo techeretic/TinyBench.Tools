@@ -1622,6 +1622,45 @@
           "a": "Englisch und mehr als dreißig weitere, darunter Deutsch, Spanisch, Französisch, Portugiesisch, Italienisch, Niederländisch, Polnisch, Russisch, Ukrainisch, Arabisch, Hebräisch, Hindi, Chinesisch, Japanisch, Koreanisch, Thai und Vietnamesisch. Wähle die Sprache vor dem Auslesen. Jede ist ein kleiner Download (1–4 MB), der in diesem Browser gespeichert wird."
         }
       ]
+    },
+    "image-upscaler": {
+      "name": "Bilder mit KI vergrößern",
+      "summary": "Vergrößere Fotos und Illustrationen 2× oder 4×, mit KI, die echte Details ergänzt, auf deinem Gerät.",
+      "description": "Mach kleine oder unscharfe Bilder größer und schärfer, mit einem KI-Modell für Superauflösung, das in deinem Browser läuft. Deshalb wird das Bild nie hochgeladen. Beim gewöhnlichen Vergrößern werden die Pixel nur gestreckt. Das Modell dagegen ergänzt Kanten und Strukturen und bereinigt Rauschen und Kompressionsblöcke. Nimm das Foto-Modell für Fotos und Screenshots oder das Illustrations-Modell für Zeichnungen und Anime. Vergleiche vorher und nachher in echten Pixeln und speichere das Ergebnis als PNG, JPEG oder WebP.",
+      "keywords": [
+        "bild vergrößern",
+        "bild vergrößern ki",
+        "bild hochskalieren",
+        "foto vergrößern",
+        "bildauflösung erhöhen",
+        "bildqualität verbessern",
+        "bild schärfer machen",
+        "ki upscaler",
+        "super resolution",
+        "anime bild vergrößern",
+        "bild vergrößern ohne qualitätsverlust",
+        "bild 4x vergrößern"
+      ],
+      "howTo": [
+        "Wähle „Foto“ oder „Illustration oder Anime“ und lade das Modell dafür einmalig herunter (2–5 MB).",
+        "Lege ein Bild ab, wähle 2× oder 4× und klicke auf „2× vergrößern“ oder „4× vergrößern“.",
+        "Vergleiche mit dem Original. Lade das Ergebnis dann herunter oder gib es an „Bilder komprimieren“ weiter."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "Wie groß kann das Ergebnis sein?",
+          "a": "Bis etwa 16 Megapixel, zum Beispiel ein Bild mit 1000 × 1000 Pixeln, 4× vergrößert. Mehr können Handy-Browser nicht zuverlässig verarbeiten. Soll das Ergebnis größer werden, wird es so groß wie möglich, und das Tool sagt es dir. Bei sehr großen Fotos nimm 2× oder schneide sie vorher zu."
+        },
+        {
+          "q": "Wie lange dauert es?",
+          "a": "Das Bild wird in kleinen, überlappenden Kacheln vergrößert, und der Fortschritt wird dabei angezeigt. Mit einem Grafikchip, den der Browser nutzen kann (WebGPU), dauert ein Foto mit 1 Megapixel ein paar Sekunden, nur mit dem Prozessor auch mal ein bis zwei Minuten."
+        },
+        {
+          "q": "Lässt sich jedes Detail wiederherstellen?",
+          "a": "Das Modell erzeugt aus dem, was da ist, überzeugende Details. Das klappt gut bei Kanten, Text, Haaren und Strukturen. Details, die ganz fehlen, kann es nicht wiederherstellen, etwa ein Gesicht, das nur ein paar Pixel breit ist. Und was es ergänzt, ist eine möglichst gute Vermutung des Modells, nicht die ursprüngliche Szene."
+        }
+      ]
     }
   }
 }

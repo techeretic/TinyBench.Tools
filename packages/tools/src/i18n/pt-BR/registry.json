@@ -1579,6 +1579,45 @@
           "a": "Inglês e mais de trinta outros, incluindo português, espanhol, francês, alemão, italiano, holandês, polonês, russo, ucraniano, árabe, hebraico, hindi, chinês, japonês, coreano, tailandês e vietnamita. Escolha o idioma antes da leitura; cada um é um download pequeno (1–4 MB) salvo neste navegador."
         }
       ]
+    },
+    "image-upscaler": {
+      "name": "Ampliar imagens com IA",
+      "summary": "Amplie fotos e ilustrações 2× ou 4× com IA que acrescenta detalhes reais, no seu dispositivo.",
+      "description": "Deixe imagens pequenas ou desfocadas maiores e mais nítidas com um modelo de IA de super-resolução que roda no seu navegador, então a imagem nunca é enviada. Diferente do redimensionamento comum, que só estica os pixels, o modelo completa bordas e texturas e limpa o ruído e os blocos de compressão. Escolha o modelo de fotos para fotos e capturas de tela, ou o de ilustrações para desenhos e anime. Compare o antes e o depois em pixels reais e salve em PNG, JPEG ou WebP.",
+      "keywords": [
+        "ampliar imagem",
+        "aumentar imagem sem perder qualidade",
+        "aumentar resolução de imagem",
+        "melhorar qualidade da imagem",
+        "melhorar qualidade da foto",
+        "aumentar tamanho da imagem",
+        "aumentar imagem com ia",
+        "upscale de imagem",
+        "super resolução",
+        "ampliar anime",
+        "ampliar imagem 4x",
+        "melhorar foto desfocada"
+      ],
+      "howTo": [
+        "Escolha “Foto” ou “Ilustração ou anime” e baixe esse modelo uma única vez (2–5 MB).",
+        "Solte uma imagem, escolha 2× ou 4× e clique em “Ampliar 2×” ou “Ampliar 4×”.",
+        "Compare com a original e depois baixe o resultado ou abra-o em “Comprimir imagens”."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "Qual pode ser o tamanho do resultado?",
+          "a": "Até cerca de 16 megapixels, o máximo que os navegadores de celular conseguem processar de forma confiável; por exemplo, uma imagem de 1000 × 1000 ampliada 4×. Se você pedir mais, o resultado fica tão grande quanto possível, e a ferramenta avisa. Para fotos muito grandes, use 2× ou corte antes."
+        },
+        {
+          "q": "Quanto tempo leva?",
+          "a": "A imagem é ampliada em pequenos blocos sobrepostos, e o progresso aparece durante o processo. Com um chip gráfico que o navegador possa usar (WebGPU), uma foto de 1 megapixel leva alguns segundos; só com o processador, pode levar um ou dois minutos."
+        },
+        {
+          "q": "Ele recupera qualquer detalhe?",
+          "a": "Ele cria detalhes convincentes a partir do que existe, o que funciona bem com bordas, texto, cabelos e texturas. Não consegue recuperar detalhes que faltam por completo, como um rosto com só alguns pixels de largura, e o que ele acrescenta é o melhor palpite do modelo, não a cena original."
+        }
+      ]
     }
   }
 }

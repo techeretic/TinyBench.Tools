@@ -1583,6 +1583,45 @@
           "a": "Inglés y más de treinta idiomas más, entre ellos español, francés, alemán, portugués, italiano, neerlandés, polaco, ruso, ucraniano, árabe, hebreo, hindi, chino, japonés, coreano, tailandés y vietnamita. Elige el idioma antes de leer; cada uno es una descarga pequeña (1–4 MB) que se guarda en este navegador."
         }
       ]
+    },
+    "image-upscaler": {
+      "name": "Ampliar imágenes con IA",
+      "summary": "Amplía fotos e ilustraciones 2× o 4× con IA que añade detalle real, en tu dispositivo.",
+      "description": "Haz más grandes y nítidas las imágenes pequeñas o borrosas con un modelo de IA de superresolución que funciona en tu navegador, así que la imagen nunca se sube. A diferencia de un cambio de tamaño normal, que solo estira los píxeles, el modelo completa bordes y texturas y limpia el ruido y los bloques de compresión. Elige el modelo de fotos para fotos y capturas de pantalla, o el de ilustraciones para dibujos y anime. Compara el antes y el después en píxeles reales y guarda el resultado como PNG, JPEG o WebP.",
+      "keywords": [
+        "ampliar imagen",
+        "ampliar imagen sin perder calidad",
+        "agrandar imagen",
+        "aumentar resolución de imagen",
+        "mejorar calidad de imagen",
+        "mejorar calidad de una foto",
+        "escalar imagen con ia",
+        "aumentar tamaño de imagen",
+        "superresolución",
+        "ampliar anime",
+        "ampliar imagen 4x",
+        "mejorar foto borrosa"
+      ],
+      "howTo": [
+        "Elige «Foto» o «Ilustración o anime» y descarga ese modelo una sola vez (2–5 MB).",
+        "Suelta una imagen, elige 2× o 4× y pulsa «Ampliar 2×» o «Ampliar 4×».",
+        "Compara con la original y después descarga el resultado o envíalo a «Comprimir imágenes»."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "¿Qué tamaño puede tener el resultado?",
+          "a": "Hasta unos 16 megapíxeles, el máximo que los navegadores de los teléfonos pueden manejar de forma fiable; por ejemplo, una imagen de 1000 × 1000 ampliada 4×. Si pides más, el resultado se hace tan grande como sea posible y la herramienta te avisa. Para fotos muy grandes, usa 2× o recórtalas antes."
+        },
+        {
+          "q": "¿Cuánto tarda?",
+          "a": "La imagen se amplía en pequeños mosaicos superpuestos, y mientras tanto se muestra el progreso. Con un chip gráfico que el navegador pueda usar (WebGPU), una foto de 1 megapíxel tarda unos segundos; solo con el procesador puede tardar uno o dos minutos."
+        },
+        {
+          "q": "¿Puede recuperar cualquier detalle?",
+          "a": "Crea detalles convincentes a partir de lo que hay, y eso funciona bien con bordes, texto, pelo y texturas. No puede recuperar detalles que faltan por completo, como una cara de solo unos pocos píxeles de ancho, y lo que añade es la mejor suposición del modelo, no la escena original."
+        }
+      ]
     }
   }
 }

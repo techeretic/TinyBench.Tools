@@ -1668,6 +1668,45 @@
           "a": "L’anglais et plus de trente autres, dont le français, l’espagnol, l’allemand, le portugais, l’italien, le néerlandais, le polonais, le russe, l’ukrainien, l’arabe, l’hébreu, le hindi, le chinois, le japonais, le coréen, le thaï et le vietnamien. Choisissez la langue avant la lecture ; chacune est un petit téléchargement (1 à 4 Mo) enregistré dans ce navigateur."
         }
       ]
+    },
+    "image-upscaler": {
+      "name": "Agrandir une image avec l’IA",
+      "summary": "Agrandissez photos et illustrations 2× ou 4× avec une IA qui ajoute de vrais détails, sur votre appareil.",
+      "description": "Rendez les images petites ou floues plus grandes et plus nettes avec un modèle d’IA de super-résolution qui fonctionne dans votre navigateur : l’image n’est jamais envoyée. Contrairement à un redimensionnement ordinaire, qui ne fait qu’étirer les pixels, le modèle complète les contours et les textures, et nettoie le bruit et les blocs de compression. Choisissez le modèle photo pour les photos et les captures d’écran, ou le modèle illustration pour les dessins et l’anime. Comparez avant et après en pixels réels, puis enregistrez en PNG, JPEG ou WebP.",
+      "keywords": [
+        "agrandir une image",
+        "agrandir une image sans perte de qualité",
+        "agrandir une photo",
+        "augmenter la résolution d’une image",
+        "améliorer la qualité d’une image",
+        "améliorer une photo floue",
+        "upscaler image",
+        "upscale image ia",
+        "super résolution",
+        "agrandir anime",
+        "agrandir image 4x",
+        "agrandir image hors connexion"
+      ],
+      "howTo": [
+        "Choisissez « Photo » ou « Illustration ou anime », et téléchargez ce modèle une seule fois (2 à 5 Mo).",
+        "Déposez une image, choisissez 2× ou 4×, puis cliquez sur « Agrandir 2× » ou « Agrandir 4× ».",
+        "Comparez avec l’original, puis téléchargez le résultat ou ouvrez-le dans « Compresser des images »."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "Quelle taille le résultat peut-il atteindre ?",
+          "a": "Environ 16 mégapixels, le maximum que les navigateurs de téléphone peuvent gérer de façon fiable ; par exemple une image de 1000 × 1000 agrandie 4×. Au-delà, le résultat est aussi grand que possible, et l’outil vous le signale. Pour les très grandes photos, utilisez 2× ou recadrez d’abord."
+        },
+        {
+          "q": "Combien de temps faut-il ?",
+          "a": "L’image est agrandie par petites tuiles qui se chevauchent, et la progression s’affiche au fur et à mesure. Avec une puce graphique que le navigateur peut utiliser (WebGPU), une photo de 1 mégapixel prend quelques secondes ; sur le processeur seul, cela peut prendre une minute ou deux."
+        },
+        {
+          "q": "Peut-il retrouver n’importe quel détail ?",
+          "a": "Il crée des détails convaincants à partir de ce qui est là, ce qui fonctionne bien pour les contours, le texte, les cheveux et les textures. Il ne peut pas restituer des détails totalement absents, comme un visage de quelques pixels de large, et ce qu’il ajoute est la meilleure supposition du modèle, pas la scène d’origine."
+        }
+      ]
     }
   }
 }
