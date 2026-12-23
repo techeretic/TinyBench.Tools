@@ -376,6 +376,28 @@ test('TOTP matches an RFC 6238 reference', async ({ page }) => {
   await expect(page.locator('img[alt^="QR"]')).toHaveCount(1);
 });
 
+/** The RFC 6238 code (SHA-1, 30 s) for the secret "JBSWY3DPEHPK3PXP" at `at`, with `digits` digits. */
+function totpRef(at: number, digits: number) {
+  const key = Buffer.from([0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x21, 0xde, 0xad, 0xbe, 0xef]);
+  const ctr = Buffer.alloc(8);
+  ctr.writeBigUInt64BE(BigInt(Math.floor(at / 30000)));
+  const h = createHmac('sha1', key).update(ctr).digest();
+  const o = h[19] & 15;
+  return String((h.readUInt32BE(o) & 0x7fffffff) % 10 ** digits).padStart(digits, '0');
+}
+
+test('TOTP shows a code in two equal halves: 720 949, and 8 digits as 4 + 4', async ({ page }) => {
+  const at = Date.parse('2026-12-23T10:00:05Z');
+  await page.clock.setFixedTime(new Date(at));
+  await openTool(page, 'totp-generator');
+  await page.locator('#tp-s').fill('JBSWY3DPEHPK3PXP');
+  const shown = page.locator('.result-card .mono').first();
+  const six = totpRef(at, 6), eight = totpRef(at, 8);
+  await expect(shown).toHaveText(`${six.slice(0, 3)} ${six.slice(3)}`);
+  await page.getByRole('radio', { name: '8', exact: true }).click();
+  await expect(shown).toHaveText(`${eight.slice(0, 4)} ${eight.slice(4)}`);
+});
+
 test('number base converter (TOOL-65)', async ({ page }) => {
   await openTool(page, 'number-base-converter');
   await expect(page.locator('#nb-hex')).toHaveValue('ff');

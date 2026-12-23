@@ -61,7 +61,8 @@ export default function TotpGenerator() {
   useEffect(() => { if (key) QRCode.toDataURL(uri, { margin: 1, width: 220 }).then(setQr); else setQr(''); }, [uri, key]);
 
   const verdict = check.length >= 6 && codes ? (check === codes.cur ? 'match' : check === codes.prev || check === codes.next ? 'adjacent' : 'no') : '';
-  const grouped = (c: string) => c.replace(/(\d{3,4})(?=\d)/, '$1 ');
+  /** In two halves: 720 949, and 8 digits as 4 + 4. */
+  const grouped = (c: string) => `${c.slice(0, c.length / 2)} ${c.slice(c.length / 2)}`;
 
   return (
     <Stack>
