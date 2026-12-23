@@ -94,7 +94,7 @@ export default function SvgOptimizer() {
       <Panel>
         <Stack>
           <Row align="center">
-            <Slider id="svg-prec" label="Number precision" value={opts.precision} min={0} max={8} onValue={(v) => setOpts({ ...opts, precision: v })} unit=" decimals" />
+            <Slider id="svg-prec" label="Number precision" value={opts.precision} min={0} max={8} onValue={(v) => setOpts({ ...opts, precision: v })} unit={opts.precision === 1 ? ' decimal' : ' decimals'} />
             <Checkbox atInput label="Multipass" checked={opts.multipass} onChange={(e) => setOpts({ ...opts, multipass: e.target.checked })} />
             <Checkbox atInput label="Pretty print" checked={opts.pretty} onChange={(e) => setOpts({ ...opts, pretty: e.target.checked })} />
           </Row>
