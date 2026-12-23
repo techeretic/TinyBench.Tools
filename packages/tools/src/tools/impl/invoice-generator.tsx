@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Button, ColorInput, ErrorText, Field, Fixed, Grid2, IconButton, Note, Panel, Row, Segmented, Stack, downloadBlob } from '../../components/ds';
+import { Button, ColorInput, ErrorText, Field, Fixed, Grid2, IconButton, Note, NumberInput, Panel, Row, Segmented, Stack, downloadBlob } from '../../components/ds';
 import { CURRENCIES, addDays, buildInvoicePdf, emptyParty, money, nextNumber, today, totals, type Invoice, type LineItem, type Party } from '../../lib/invoice';
 import { openPdf, pdfBlob, renderPage } from '../../lib/pdf';
 import { toolsConfig } from '../../config';
@@ -152,8 +152,8 @@ export default function InvoiceGenerator() {
                 {inv.items.map((it, i) => (
                   <div className="inv-item" key={i}>
                     <input aria-label={`Item ${i + 1} description`} placeholder="What you did or sold" value={it.desc} onChange={(e) => setItem(i, { desc: e.target.value })} />
-                    <input aria-label={`Item ${i + 1} quantity`} type="number" min={0} step="any" inputMode="decimal" value={it.qty} onChange={(e) => setItem(i, { qty: e.target.valueAsNumber || 0 })} />
-                    <input aria-label={`Item ${i + 1} unit price`} type="number" min={0} step="any" inputMode="decimal" value={it.price} onChange={(e) => setItem(i, { price: e.target.valueAsNumber || 0 })} />
+                    <NumberInput aria-label={`Item ${i + 1} quantity`} value={it.qty} onValue={(qty) => setItem(i, { qty })} />
+                    <NumberInput aria-label={`Item ${i + 1} unit price`} value={it.price} onValue={(price) => setItem(i, { price })} />
                     <span className="num inv-amt" aria-label={`Item ${i + 1} amount`}>{fmt(t.lines[i])}</span>
                     <IconButton icon="trash" label={`Remove item ${i + 1}`} disabled={inv.items.length === 1} onClick={() => set({ items: inv.items.filter((_, k) => k !== i) })} />
                   </div>
@@ -169,10 +169,10 @@ export default function InvoiceGenerator() {
                   </select>
                 </Field>
                 <Field label="Tax name" htmlFor="inv-taxl"><input id="inv-taxl" value={inv.taxLabel} placeholder="Tax, VAT, GST…" onChange={(e) => set({ taxLabel: e.target.value })} /></Field>
-                <Field label="Tax rate (%)" htmlFor="inv-tax"><input id="inv-tax" type="number" min={0} step="any" value={inv.taxRate} onChange={(e) => set({ taxRate: e.target.valueAsNumber || 0 })} /></Field>
+                <Field label="Tax rate (%)" htmlFor="inv-tax"><NumberInput id="inv-tax" value={inv.taxRate} onValue={(taxRate) => set({ taxRate })} /></Field>
               </Row>
               <Row>
-                <Field label="Discount" htmlFor="inv-disc"><input id="inv-disc" type="number" min={0} step="any" value={inv.discount} onChange={(e) => set({ discount: e.target.valueAsNumber || 0 })} /></Field>
+                <Field label="Discount" htmlFor="inv-disc"><NumberInput id="inv-disc" value={inv.discount} onValue={(discount) => set({ discount })} /></Field>
                 <Fixed>
                   <Segmented value={inv.discountType} onChange={(v) => set({ discountType: v })} options={[{ value: 'percent', label: '%' }, { value: 'amount', label: inv.currency }]} />
                 </Fixed>
@@ -217,7 +217,7 @@ export default function InvoiceGenerator() {
             <Button onClick={newInvoice}>New invoice</Button>
           </Row>
           {saved && <p className="ok" role="status">{saved}</p>}
-          <Note>Your details, logo and the next invoice number are kept in this browser only. Clear them any time in <a href={toolsConfig().href({ page: 'settings' })}>Settings</a>.</Note>
+          <Note>Your details, logo and the next invoice number are kept in this browser only. So is the invoice you are working on, with your client’s details, until you press New invoice. Clear them any time in <a href={toolsConfig().href({ page: 'settings' })}>Settings</a>.</Note>
         </div>
       </div>
     </div>
