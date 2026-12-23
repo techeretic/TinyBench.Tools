@@ -216,6 +216,31 @@
         "privacy"
       ]
     },
+    "images-to-pdf": {
+      "name": "Convertir imágenes a PDF",
+      "summary": "Convierte imágenes JPG, PNG y WebP en un PDF.",
+      "description": "Reúne fotos o documentos escaneados en un solo PDF. Puedes elegir el tamaño de página, la orientación y el margen.",
+      "keywords": [
+        "jpg a pdf",
+        "convertir jpg a pdf",
+        "imagen a pdf",
+        "imágenes a pdf",
+        "png a pdf",
+        "foto a pdf",
+        "fotos a pdf",
+        "pasar fotos a pdf",
+        "unir imágenes en pdf",
+        "escanear"
+      ],
+      "howTo": [
+        "Añade imágenes.",
+        "Cambia su orden y elige un tamaño de página.",
+        "Crea el PDF y descárgalo."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",

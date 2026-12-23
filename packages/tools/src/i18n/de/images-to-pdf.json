@@ -1,0 +1,22 @@
+{
+  "drop": "JPG-, PNG- oder WebP-Bilder hier ablegen oder <u>auswählen</u>",
+  "pageSize": "Seitengröße",
+  "letter": "US Letter",
+  "fit": "Wie Bild",
+  "orientation": "Ausrichtung",
+  "auto": "Automatisch",
+  "portrait": "Hochformat",
+  "landscape": "Querformat",
+  "margin": "Rand",
+  "marginNone": "Keiner",
+  "marginSmall": "Klein",
+  "marginLarge": "Groß",
+  "images": {
+    "one": "{n} Bild",
+    "other": "{n} Bilder"
+  },
+  "create": "PDF erstellen",
+  "creating": "Wird erstellt …",
+  "fileName": "bilder.pdf",
+  "unreadable": "Eines der Bilder konnte nicht gelesen werden: {reason}"
+}

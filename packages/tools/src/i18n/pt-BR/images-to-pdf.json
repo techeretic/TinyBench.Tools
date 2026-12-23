@@ -1,0 +1,22 @@
+{
+  "drop": "Solte imagens JPG, PNG ou WebP aqui ou <u>escolha</u>",
+  "pageSize": "Tamanho da página",
+  "letter": "Carta",
+  "fit": "Igual à imagem",
+  "orientation": "Orientação",
+  "auto": "Automática",
+  "portrait": "Retrato",
+  "landscape": "Paisagem",
+  "margin": "Margem",
+  "marginNone": "Nenhuma",
+  "marginSmall": "Pequena",
+  "marginLarge": "Grande",
+  "images": {
+    "one": "{n} imagem",
+    "other": "{n} imagens"
+  },
+  "create": "Criar PDF",
+  "creating": "Criando…",
+  "fileName": "imagens.pdf",
+  "unreadable": "Não foi possível ler uma das imagens: {reason}"
+}

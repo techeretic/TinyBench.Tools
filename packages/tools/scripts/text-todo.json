@@ -83,7 +83,6 @@
  "src/tools/impl/image-splitter.tsx",
  "src/tools/impl/image-to-text.tsx",
  "src/tools/impl/image-upscaler.tsx",
- "src/tools/impl/images-to-pdf.tsx",
  "src/tools/impl/invoice-generator.tsx",
  "src/tools/impl/json-query.tsx",
  "src/tools/impl/json-schema-validator.tsx",

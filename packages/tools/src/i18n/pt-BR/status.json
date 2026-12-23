@@ -106,6 +106,25 @@
   "image": {
     "cannotEncode": "checked:92a0ad9b"
   },
+  "images-to-pdf": {
+    "drop": "draft:d2500ab5",
+    "pageSize": "draft:0cf5822f",
+    "letter": "draft:f166151c",
+    "fit": "draft:c82f024d",
+    "orientation": "draft:1f0d024c",
+    "auto": "draft:05b65242",
+    "portrait": "draft:2e627696",
+    "landscape": "draft:1862f69f",
+    "margin": "draft:ac333c71",
+    "marginNone": "draft:f2953d29",
+    "marginSmall": "draft:6cc317dd",
+    "marginLarge": "draft:a6a86f8a",
+    "images": "draft:8c312fca",
+    "create": "draft:b4b6d7de",
+    "creating": "draft:da317c5f",
+    "fileName": "draft:dc0bae1c",
+    "unreadable": "draft:6d84f1c7"
+  },
   "json-error": {
     "unexpectedChar": "checked:4750982e",
     "openString": "checked:374a3816",
@@ -344,6 +363,12 @@
     "tools.organize-pdf.keywords": "draft:f3673b6e",
     "tools.organize-pdf.howTo": "draft:c8d8a8d0",
     "tools.organize-pdf.faq": "draft:c44380db",
+    "tools.images-to-pdf.name": "draft:bf299a0d",
+    "tools.images-to-pdf.summary": "draft:1c59c9df",
+    "tools.images-to-pdf.description": "draft:62f2ff96",
+    "tools.images-to-pdf.keywords": "draft:6066f5cd",
+    "tools.images-to-pdf.howTo": "draft:ea24a9da",
+    "tools.images-to-pdf.faq": "draft:c44380db",
     "tools.pdf-to-text.name": "checked:0d28d931",
     "tools.pdf-to-text.summary": "checked:988d5744",
     "tools.pdf-to-text.description": "checked:6e26556a",

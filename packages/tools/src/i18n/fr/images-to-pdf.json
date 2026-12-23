@@ -1,0 +1,22 @@
+{
+  "drop": "Déposez des images JPG, PNG ou WebP ici, ou <u>parcourez</u> vos fichiers",
+  "pageSize": "Taille de page",
+  "letter": "Lettre US",
+  "fit": "Taille de l’image",
+  "orientation": "Orientation",
+  "auto": "Auto",
+  "portrait": "Portrait",
+  "landscape": "Paysage",
+  "margin": "Marge",
+  "marginNone": "Aucune",
+  "marginSmall": "Petite",
+  "marginLarge": "Grande",
+  "images": {
+    "one": "{n} image",
+    "other": "{n} images"
+  },
+  "create": "Créer le PDF",
+  "creating": "Création…",
+  "fileName": "images.pdf",
+  "unreadable": "Impossible de lire l’une des images : {reason}"
+}

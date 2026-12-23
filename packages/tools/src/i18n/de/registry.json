@@ -226,6 +226,32 @@
         "privacy"
       ]
     },
+    "images-to-pdf": {
+      "name": "Bilder in PDF umwandeln",
+      "summary": "Mach aus JPG-, PNG- und WebP-Bildern ein PDF.",
+      "description": "Fasse Fotos oder Scans in einem einzigen PDF zusammen. Seitengröße, Ausrichtung und Rand kannst du einstellen.",
+      "keywords": [
+        "jpg in pdf umwandeln",
+        "bilder in pdf umwandeln",
+        "bild in pdf",
+        "png in pdf",
+        "foto in pdf umwandeln",
+        "fotos in pdf",
+        "jpg zu pdf",
+        "jpg to pdf",
+        "bild als pdf speichern",
+        "mehrere bilder in ein pdf",
+        "scan"
+      ],
+      "howTo": [
+        "Füge Bilder hinzu.",
+        "Bring sie in die richtige Reihenfolge und wähle eine Seitengröße.",
+        "Erstelle das PDF. Es wird direkt heruntergeladen."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

@@ -107,6 +107,21 @@ test('organize-pdf', async ({ page }) => {
   await clean(page);
 });
 
+test('images-to-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'images-to-pdf');
+  await clean(page, 'JPG');
+  await add(page, [file('landscape.jpg'), file('blocks.png')]);
+  await clean(page, 'JPG', 'A4');
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Çréáté PDF/).click()]);
+  expect(d.suggestedFilename()).toMatch(/ímágés\.pdf/);
+  await page.getByRole('radio').nth(2).click(); // no orientation for pages that fit their image
+  await clean(page, 'JPG', 'A4');
+  await add(page, { name: 'broken.webp', mimeType: 'image/webp', buffer: Buffer.from('x') });
+  await button(page, /Çréáté PDF/).click();
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, 'JPG', 'A4', 'The source image could not be decoded.'); // the browser's own text
+});
+
 test('image-compressor', async ({ page }) => {
   await openInTestLanguage(page, 'image-compressor');
   await clean(page);

@@ -215,6 +215,31 @@
         "privacy"
       ]
     },
+    "images-to-pdf": {
+      "name": "Converter imagens em PDF",
+      "summary": "Transforme imagens JPG, PNG e WebP em um PDF.",
+      "description": "Reúna fotos ou digitalizações em um único PDF. Você escolhe o tamanho da página, a orientação e a margem.",
+      "keywords": [
+        "jpg para pdf",
+        "converter jpg em pdf",
+        "imagem para pdf",
+        "imagem em pdf",
+        "png para pdf",
+        "foto em pdf",
+        "fotos para pdf",
+        "transformar foto em pdf",
+        "juntar imagens em pdf",
+        "digitalizar"
+      ],
+      "howTo": [
+        "Adicione imagens.",
+        "Mude a ordem delas e escolha um tamanho de página.",
+        "Crie o PDF e baixe o arquivo."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extrair texto de PDF",
       "summary": "Extraia o texto de um PDF, página por página.",
