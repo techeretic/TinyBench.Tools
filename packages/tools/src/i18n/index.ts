@@ -123,7 +123,10 @@ export function parseNumber(text: string): number {
   const at = body.lastIndexOf(last);
   let point = signs.length > 0;
   if (signs.length > 1 && signs.every((x) => x === last)) point = false; // 1,234,567
-  else if (signs.length === 1 && last !== decimalSign() && !exponent && /^[1-9]\d{0,2}.\d{3}$/.test(body)) point = false; // 1,234
+  else if (signs.length === 1 && last !== decimalSign() && /^[1-9]\d{0,2}.\d{3}$/.test(body)) { // 1,234
+    if (exponent && last === ',') return NaN; // 1,234e3 is 1234000 where a comma groups and 1234 where it is the point: not guessed
+    if (!exponent) point = false;
+  }
   const whole = point ? body.slice(0, at) : body, fraction = point ? body.slice(at + 1) : '';
   // Thousands, or the Indian 12,34,567, all with the same separator.
   const grouped = /^\d{1,3}(?:([., '])\d{3}(?:\1\d{3})*)?$/.test(whole) || /^\d{1,2}([., '])(?:\d{2}\1)*\d{3}$/.test(whole);
