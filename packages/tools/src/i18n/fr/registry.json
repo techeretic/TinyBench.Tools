@@ -528,6 +528,45 @@
         }
       ]
     },
+    "searchable-pdf": {
+      "name": "OCR pour PDF scannés",
+      "summary": "Ajoutez une couche de texte invisible aux PDF scannés grâce à l’OCR, pour rechercher, sélectionner et copier leur texte.",
+      "description": "Rendez possible la recherche dans un PDF scanné, sur votre appareil. Chaque page est lue par OCR (reconnaissance optique de caractères) et ses mots sont ajoutés de façon invisible là où ils apparaissent. Les pages gardent exactement la même apparence, mais vous pouvez y faire des recherches, sélectionner et copier du texte, et d’autres outils peuvent le lire. Les pages qui ont déjà du texte peuvent être laissées telles quelles.",
+      "keywords": [
+        "ocr pdf",
+        "ocr pdf scanné",
+        "rendre un pdf recherchable",
+        "pdf interrogeable",
+        "pdf avec recherche de texte",
+        "pdf scanné en texte",
+        "reconnaissance de texte pdf",
+        "rechercher dans un pdf scanné",
+        "pdf texte sélectionnable",
+        "ocr hors connexion",
+        "copier texte pdf scanné",
+        "searchable pdf"
+      ],
+      "howTo": [
+        "Choisissez la langue du document et téléchargez une seule fois ses données de reconnaissance.",
+        "Déposez un PDF scanné et cliquez sur « Lancer l’OCR ». Les pages sont lues une par une.",
+        "Téléchargez le PDF, dans lequel vous pouvez maintenant faire des recherches."
+      ],
+      "faq": [
+        "aiDocuments",
+        {
+          "q": "Mon PDF aura-t-il un aspect différent ?",
+          "a": "Non. Les pages ne sont ni modifiées ni recompressées. Les mots reconnus sont ajoutés par-dessus sous forme de texte invisible. Le fichier grossit un peu, en général de quelques kilo-octets par page."
+        },
+        {
+          "q": "Combien de temps faut-il ?",
+          "a": "Quelques secondes par page sur un ordinateur ordinaire, car chaque page est lue à 300 PPP sur votre appareil. La progression s’affiche page par page, et « Arrêter » annule sans enregistrer."
+        },
+        {
+          "q": "Comment vérifier le résultat ?",
+          "a": "Ouvrez-le dans n’importe quel lecteur de PDF et recherchez un mot, ou déposez-le dans « Convertir un PDF en texte » pour voir le texte qu’il contient désormais."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

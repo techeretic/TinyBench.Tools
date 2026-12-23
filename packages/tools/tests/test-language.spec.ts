@@ -2,6 +2,7 @@
 // can get to has no plain English left, nothing is cut off on a phone, and the tool still works.
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
+import { PDFDocument, PDFName } from 'pdf-lib';
 import { allowConsole, expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
 
 const file = (name: string) => FIXTURES + name;
@@ -355,6 +356,71 @@ test('protect-pdf and unlock-pdf', async ({ page }) => {
   await button(page, /Úñlóçk PDF/).click();
   const [open] = await Promise.all([page.waitForEvent('download'), save.click()]);
   expect(open.suggestedFilename()).toMatch(/úñlóçkéd\.pdf/);
+});
+
+test('searchable-pdf', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'searchable-pdf');
+  const panel = page.getByTestId('model-panel');
+  await expect(panel).toHaveAttribute('data-status', 'needed');
+  // The languages are named by the browser. The model's own name and licence stay as they are.
+  const languages = await page.locator('#sp-lang option').allTextContents();
+  const ok = [/[\w-]+\/tessdata[\w-]*/, ...languages, 'Apache-2.0', 'localhost', /·? ?[0-9a-f]{7}\b/];
+  await clean(page, ...ok);
+  for (const f of [file('locked.pdf'), broken, file('blocks.png')]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, ...ok);
+  }
+  await add(page, file('photos.pdf')); // pages without text
+  await expect(page.locator('.dropzone')).toContainText('photos.pdf');
+  await clean(page, ...ok); // the button waits for the data
+  await panel.getByRole('button').click();
+  await expect(panel).toHaveAttribute('data-status', 'ready', { timeout: 60_000 });
+  await page.evaluate(() => {
+    new MutationObserver(() => { document.body.dataset.said = (document.body.dataset.said ?? '') + (document.querySelector('[data-testid=sp-progress]')?.textContent ?? ''); }).observe(document.querySelector('.tool-root')!, { characterData: true, childList: true, subtree: true });
+  });
+  const run = button(page, /Máké séárçháblé/);
+  await run.click();
+  await button(page, /Stóp/).click();
+  await expect(page.locator('.error')).toContainText('Ñóthíñg wás sávéd', { timeout: 60_000 });
+  await clean(page, ...ok);
+  await run.click();
+  const result = page.getByTestId('sp-result');
+  await expect(result).toBeVisible({ timeout: 60_000 });
+  await clean(page, ...ok);
+  expect(await page.evaluate(() => document.body.dataset.said)).toMatch(/Stártíñg thé téxt réádér.*Réádíñg págé 1 óf/s);
+  const [d] = await Promise.all([page.waitForEvent('download'), result.getByRole('button').click()]);
+  expect(d.suggestedFilename()).toMatch(/séárçháblé\.pdf/);
+  await add(page, file('alpha.pdf')); // every page has text already
+  await expect(page.locator('.dropzone')).toContainText('alpha.pdf');
+  await run.click();
+  await expect(result).toContainText('5 págés álréádý hád téxt');
+  await clean(page, ...ok);
+});
+
+test('pdf-metadata', async ({ page }) => {
+  await openInTestLanguage(page, 'pdf-metadata');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  // With the second copy of the metadata (XMP), which the page mentions.
+  const doc = await PDFDocument.load(readFileSync(file('text.pdf')));
+  doc.catalog.set(PDFName.of('Metadata'), doc.context.register(doc.context.stream('<x/>')));
+  await page.locator('input[type=file]').first().setInputFiles({ name: 'text.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await doc.save()) });
+  await expect(page.locator('#pm-title')).toHaveValue('Secret Plan');
+  await expect(page.locator('.tool-root')).toContainText('XMP métádátá');
+  await clean(page, 'XMP');
+  await page.locator('#pm-title').fill('123');
+  const save = async (name: RegExp, file: RegExp) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
+    expect(d.suggestedFilename()).toMatch(file);
+  };
+  await save(/Sávé édítéd PDF/, /édítéd\.pdf/);
+  await save(/Rémóvé áll métádátá/, /çléáñ\.pdf/);
 });
 
 test('image-compressor', async ({ page }) => {

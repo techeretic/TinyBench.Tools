@@ -511,6 +511,44 @@
         }
       ]
     },
+    "searchable-pdf": {
+      "name": "PDF durchsuchbar machen",
+      "summary": "Gib gescannten PDFs per OCR eine unsichtbare Textebene, um ihren Text zu durchsuchen, zu markieren und zu kopieren.",
+      "description": "Mach ein gescanntes PDF auf deinem Gerät durchsuchbar. Jede Seite wird per OCR (optische Zeichenerkennung) gelesen, und die Wörter werden unsichtbar an den Stellen eingefügt, an denen sie stehen. Die Seiten sehen genauso aus wie vorher, aber du kannst sie durchsuchen, Text markieren und kopieren, und auch andere Tools können ihn lesen. Seiten, die schon Text haben, können bleiben, wie sie sind.",
+      "keywords": [
+        "pdf durchsuchbar machen",
+        "durchsuchbares pdf",
+        "ocr pdf",
+        "pdf texterkennung",
+        "gescanntes pdf durchsuchbar machen",
+        "scan durchsuchbar machen",
+        "pdf scan in text",
+        "ocr offline",
+        "text aus gescanntem pdf kopieren",
+        "pdf mit textebene",
+        "searchable pdf"
+      ],
+      "howTo": [
+        "Wähle die Sprache des Dokuments und lade ihre Erkennungsdaten einmalig herunter.",
+        "Lege ein gescanntes PDF ab und klicke auf „Durchsuchbar machen“. Die Seiten werden nacheinander gelesen.",
+        "Lade das durchsuchbare PDF herunter."
+      ],
+      "faq": [
+        "aiDocuments",
+        {
+          "q": "Sieht mein PDF danach anders aus?",
+          "a": "Nein. Die Seiten werden nicht verändert oder neu komprimiert. Die erkannten Wörter werden als unsichtbarer Text darübergelegt. Die Datei wird etwas größer, meist um wenige Kilobyte pro Seite."
+        },
+        {
+          "q": "Wie lange dauert es?",
+          "a": "Auf einem üblichen Computer ein paar Sekunden pro Seite, denn jede Seite wird mit 300 DPI auf deinem Gerät gelesen. Der Fortschritt wird Seite für Seite angezeigt, und „Stoppen“ bricht ab, ohne zu speichern."
+        },
+        {
+          "q": "Wie prüfe ich das Ergebnis?",
+          "a": "Öffne es in einem beliebigen PDF-Reader und suche nach einem Wort, oder lege es in „PDF in Text umwandeln“ ab, um den Text zu sehen, den es jetzt enthält."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

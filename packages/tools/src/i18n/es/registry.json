@@ -497,6 +497,44 @@
         }
       ]
     },
+    "searchable-pdf": {
+      "name": "Hacer un PDF buscable",
+      "summary": "Añade con OCR una capa de texto oculta a los PDF escaneados, para poder buscar, seleccionar y copiar su texto.",
+      "description": "Convierte un PDF escaneado en uno en el que puedes buscar, en tu dispositivo. Cada página se lee con OCR (reconocimiento óptico de caracteres) y sus palabras se añaden, invisibles, en el lugar donde aparecen. Las páginas se ven exactamente igual, pero puedes buscar en ellas, seleccionar y copiar texto, y otras herramientas pueden leerlo. Las páginas que ya tienen texto se pueden dejar como están.",
+      "keywords": [
+        "pdf buscable",
+        "ocr pdf",
+        "hacer pdf buscable",
+        "convertir pdf escaneado a texto",
+        "pdf escaneado a texto",
+        "reconocimiento de texto pdf",
+        "pdf con texto seleccionable",
+        "buscar en pdf escaneado",
+        "ocr sin conexión",
+        "copiar texto de pdf escaneado",
+        "searchable pdf"
+      ],
+      "howTo": [
+        "Elige el idioma del documento y descarga una sola vez sus datos de reconocimiento.",
+        "Suelta un PDF escaneado y haz clic en Hacer buscable. Las páginas se leen una por una.",
+        "Descarga el PDF buscable."
+      ],
+      "faq": [
+        "aiDocuments",
+        {
+          "q": "¿Mi PDF se verá diferente?",
+          "a": "No. Las páginas no se modifican ni se vuelven a comprimir. Las palabras reconocidas se añaden encima como texto invisible. El archivo crece un poco, normalmente unos pocos kilobytes por página."
+        },
+        {
+          "q": "¿Cuánto tarda?",
+          "a": "Unos segundos por página en un equipo normal, porque cada página se lee a 300 DPI en tu dispositivo. El progreso se muestra página por página, y Detener cancela sin guardar."
+        },
+        {
+          "q": "¿Cómo compruebo el resultado?",
+          "a": "Ábrelo en cualquier lector de PDF y busca una palabra, o suéltalo en Extraer texto de PDF para ver el texto que ahora contiene."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",

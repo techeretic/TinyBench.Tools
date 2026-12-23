@@ -1,0 +1,29 @@
+{
+  "drop": "Solte um PDF digitalizado ou <u>escolha</u>",
+  "dropReplace": {
+    "one": "{name} ({n} página, {size}). Solte outro ou <u>escolha</u>",
+    "other": "{name} ({n} páginas, {size}). Solte outro ou <u>escolha</u>"
+  },
+  "skipText": "Pular páginas que já têm texto",
+  "run": "Tornar pesquisável",
+  "stop": "Parar",
+  "needsData": "Primeiro baixe os dados de reconhecimento acima.",
+  "progress": "Progresso",
+  "reading": "Lendo a página {page} de {total}…",
+  "stopped": "Interrompido. Nada foi salvo.",
+  "read": {
+    "one": "{n} página lida ({words}) em {seconds} s.",
+    "other": "{n} páginas lidas ({words}) em {seconds} s."
+  },
+  "words": {
+    "one": "{n} palavra",
+    "other": "{n} palavras"
+  },
+  "skipped": {
+    "one": "{n} página já tinha texto e ficou como estava.",
+    "other": "{n} páginas já tinham texto e ficaram como estavam."
+  },
+  "looksSame": "As páginas continuam com a mesma aparência. O texto é adicionado atrás delas, de forma invisível, para você poder buscar, selecionar e copiar.",
+  "download": "Baixar PDF ({size})",
+  "fileName": "{name}-pesquisavel.pdf"
+}

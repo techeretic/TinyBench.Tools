@@ -496,6 +496,44 @@
         }
       ]
     },
+    "searchable-pdf": {
+      "name": "Tornar PDF pesquisável",
+      "summary": "Adicione com OCR uma camada de texto oculta a PDFs digitalizados, para buscar, selecionar e copiar o texto.",
+      "description": "Transforme um PDF digitalizado em um PDF pesquisável, no seu dispositivo. Cada página é lida com OCR (reconhecimento óptico de caracteres) e as palavras são adicionadas, invisíveis, no lugar em que aparecem. As páginas continuam com a mesma aparência, mas você pode buscar nelas, selecionar e copiar texto, e outras ferramentas conseguem lê-lo. Páginas que já têm texto podem ficar como estão.",
+      "keywords": [
+        "pdf pesquisável",
+        "ocr pdf",
+        "tornar pdf pesquisável",
+        "pdf digitalizado para texto",
+        "pdf escaneado em texto",
+        "reconhecimento de texto pdf",
+        "pdf com texto selecionável",
+        "buscar em pdf digitalizado",
+        "ocr sem internet",
+        "copiar texto de pdf digitalizado",
+        "searchable pdf"
+      ],
+      "howTo": [
+        "Escolha o idioma do documento e baixe os dados de reconhecimento uma única vez.",
+        "Solte um PDF digitalizado e clique em Tornar pesquisável. As páginas são lidas uma a uma.",
+        "Baixe o PDF pesquisável."
+      ],
+      "faq": [
+        "aiDocuments",
+        {
+          "q": "Meu PDF vai ficar diferente?",
+          "a": "Não. As páginas não são alteradas nem comprimidas de novo. As palavras reconhecidas são adicionadas por cima como texto invisível. O arquivo cresce um pouco, em geral alguns kilobytes por página."
+        },
+        {
+          "q": "Quanto tempo demora?",
+          "a": "Alguns segundos por página em um computador comum, porque cada página é lida a 300 DPI no seu dispositivo. O progresso aparece página por página, e Parar cancela sem salvar."
+        },
+        {
+          "q": "Como confiro o resultado?",
+          "a": "Abra o arquivo em qualquer leitor de PDF e busque uma palavra, ou solte-o em Extrair texto de PDF para ver o texto que ele agora contém."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "Extrair texto de PDF",
       "summary": "Extraia o texto de um PDF, página por página.",
