@@ -1952,6 +1952,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "palette-generator": {
+      "name": "Gerador de paleta de cores",
+      "summary": "Harmonias e tons claros e escuros a partir de uma cor.",
+      "description": "Gere paletas complementares, análogas, triádicas e de outros tipos a partir de uma cor base, além de uma escala completa de tons de 50 a 950, e exporte como variáveis CSS ou configuração do Tailwind.",
+      "keywords": [
+        "gerador de paleta de cores",
+        "paleta de cores",
+        "combinar cores",
+        "combinação de cores",
+        "cores complementares",
+        "cores análogas",
+        "círculo cromático",
+        "escala de tons",
+        "tailwind",
+        "variáveis css"
+      ],
+      "howTo": [
+        "Escolha uma cor base.",
+        "Escolha uma harmonia.",
+        "Copie as cores, as variáveis CSS ou uma escala do Tailwind."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

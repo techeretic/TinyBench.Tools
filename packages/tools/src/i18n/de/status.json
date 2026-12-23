@@ -938,6 +938,22 @@
     "organizedFile": "checked:cd1e8847",
     "extractedFile": "checked:c594d2d7"
   },
+  "palette-generator": {
+    "base": "draft:de063846",
+    "type": "draft:430c7763",
+    "random": "draft:bb7ca132",
+    "complementary": "draft:038be88d",
+    "analogous": "draft:3762a73a",
+    "triadic": "draft:837c8f8a",
+    "split": "draft:e4cd64b1",
+    "tetradic": "draft:6c98fcf1",
+    "monochrome": "draft:5d8a5912",
+    "invalid": "draft:4db784d4",
+    "scales": "draft:f52af52b",
+    "copyShade": "draft:cf8b9cce",
+    "cssVariables": "draft:64b4e276",
+    "name": "draft:72f10936"
+  },
   "password-generator": {
     "password": "checked:9e10723b",
     "passphrase": "checked:301f7cec",
@@ -1631,7 +1647,13 @@
     "tools.gradient-generator.description": "draft:667252db",
     "tools.gradient-generator.keywords": "draft:2b690c04",
     "tools.gradient-generator.howTo": "draft:e80b6e3c",
-    "tools.gradient-generator.faq": "draft:c44380db"
+    "tools.gradient-generator.faq": "draft:c44380db",
+    "tools.palette-generator.name": "draft:057e8aff",
+    "tools.palette-generator.summary": "draft:b9cd1c1b",
+    "tools.palette-generator.description": "draft:142c8fa9",
+    "tools.palette-generator.keywords": "draft:d6603f25",
+    "tools.palette-generator.howTo": "draft:ffdd6cd9",
+    "tools.palette-generator.faq": "draft:c44380db"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

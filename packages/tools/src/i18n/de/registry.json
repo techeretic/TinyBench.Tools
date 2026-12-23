@@ -2004,6 +2004,32 @@
       "faq": [
         "privacy"
       ]
+    },
+    "palette-generator": {
+      "name": "Farbpaletten-Generator",
+      "summary": "Farbharmonien und hellere und dunklere Töne aus einer Farbe.",
+      "description": "Erzeuge komplementäre, analoge, triadische und andere Paletten aus einer Grundfarbe, dazu eine vollständige Skala von Abstufungen von 50 bis 950. Exportiere sie als CSS-Variablen oder Tailwind-Konfiguration.",
+      "keywords": [
+        "farbpaletten generator",
+        "farbpalette erstellen",
+        "farbpalette",
+        "farbschema",
+        "farbharmonie",
+        "farben kombinieren",
+        "komplementärfarben",
+        "farbkreis",
+        "farbabstufungen",
+        "tailwind",
+        "css variablen"
+      ],
+      "howTo": [
+        "Wähle eine Grundfarbe aus.",
+        "Wähle eine Harmonie aus.",
+        "Kopiere Farben, CSS-Variablen oder eine Tailwind-Skala."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

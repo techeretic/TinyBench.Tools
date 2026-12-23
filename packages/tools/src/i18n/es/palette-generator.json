@@ -1,0 +1,16 @@
+{
+  "base": "Color base",
+  "type": "o escribe un color CSS",
+  "random": "↻ Aleatorio",
+  "complementary": "Complementaria",
+  "analogous": "Análoga",
+  "triadic": "Triádica",
+  "split": "Complementaria dividida",
+  "tetradic": "Tetrádica",
+  "monochrome": "Monocromática",
+  "invalid": "No se puede leer ese color.",
+  "scales": "Escalas de tonos (OKLCH, pasos de luminosidad uniformes)",
+  "copyShade": "{step} · {color} (haz clic para copiar)",
+  "cssVariables": "Variables CSS",
+  "name": "Nombre de la paleta"
+}

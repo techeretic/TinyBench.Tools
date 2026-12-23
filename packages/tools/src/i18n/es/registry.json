@@ -1955,6 +1955,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "palette-generator": {
+      "name": "Generador de paletas de colores",
+      "summary": "Armonías y tonos claros y oscuros a partir de un color.",
+      "description": "Genera paletas complementarias, análogas, triádicas y de otros tipos a partir de un color base, además de una escala completa de tonos de 50 a 950, y expórtalas como variables CSS o configuración de Tailwind.",
+      "keywords": [
+        "generador de paletas de colores",
+        "paleta de colores",
+        "combinar colores",
+        "combinación de colores",
+        "colores complementarios",
+        "colores análogos",
+        "círculo cromático",
+        "escala de tonos",
+        "tailwind",
+        "variables css"
+      ],
+      "howTo": [
+        "Elige un color base.",
+        "Elige una armonía.",
+        "Copia los colores, las variables CSS o una escala de Tailwind."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

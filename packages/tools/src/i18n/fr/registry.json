@@ -2049,6 +2049,31 @@
       "faq": [
         "privacy"
       ]
+    },
+    "palette-generator": {
+      "name": "Générateur de palettes de couleurs",
+      "summary": "Harmonies et nuances claires et foncées à partir d’une couleur.",
+      "description": "Générez des palettes complémentaires, analogues, triadiques et autres à partir d’une couleur de base, avec une échelle complète de nuances de 50 à 950, à exporter en variables CSS ou en configuration Tailwind.",
+      "keywords": [
+        "générateur de palette de couleurs",
+        "palette de couleurs",
+        "associer des couleurs",
+        "harmonie des couleurs",
+        "couleurs complémentaires",
+        "couleurs analogues",
+        "cercle chromatique",
+        "nuancier",
+        "tailwind",
+        "variables css"
+      ],
+      "howTo": [
+        "Choisissez une couleur de base.",
+        "Choisissez une harmonie.",
+        "Copiez les couleurs, les variables CSS ou une échelle Tailwind."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
