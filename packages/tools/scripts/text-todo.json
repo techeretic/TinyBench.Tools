@@ -24,8 +24,6 @@
  "src/lib/metadata.ts",
  "src/lib/pdf-flow-run.ts",
  "src/lib/pdf-flow.ts",
- "src/lib/pdf-fonts.ts",
- "src/lib/pdf-steps.ts",
  "src/lib/photo-denoise-gl.ts",
  "src/lib/photo-denoise-run.ts",
  "src/lib/photo-denoise.ts",

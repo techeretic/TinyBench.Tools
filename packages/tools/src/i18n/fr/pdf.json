@@ -4,5 +4,10 @@
   "damaged": "Impossible de lire ce PDF. Il est peut-être endommagé.",
   "notARange": "« {text} » n’est ni une page ni une plage de pages.",
   "outside": "« {text} » est en dehors des pages 1 à {last}.",
-  "noPages": "Indiquez au moins une page ou une plage de pages."
+  "noPages": "Indiquez au moins une page ou une plage de pages.",
+  "nothingToMerge": "Aucun PDF à fusionner.",
+  "fontsFailed": "Impossible de charger les polices pour ce texte. Vérifiez votre connexion et réessayez.",
+  "cannotDraw": "Ces caractères ne peuvent pas être affichés dans un PDF : {chars} (les emojis et certaines écritures rares ne sont pas pris en charge). Supprimez-les et réessayez.",
+  "pageN": "Page {n}",
+  "pageNOfTotal": "Page {n} sur {total}"
 }

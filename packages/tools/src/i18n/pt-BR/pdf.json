@@ -4,5 +4,10 @@
   "damaged": "Não foi possível ler este PDF. Ele pode estar danificado.",
   "notARange": "“{text}” não é uma página nem um intervalo.",
   "outside": "“{text}” está fora das páginas 1–{last}.",
-  "noPages": "Digite pelo menos uma página ou um intervalo."
+  "noPages": "Digite pelo menos uma página ou um intervalo.",
+  "nothingToMerge": "Nenhum PDF para juntar.",
+  "fontsFailed": "Não foi possível carregar as fontes para este texto. Verifique sua conexão e tente de novo.",
+  "cannotDraw": "Estes caracteres não podem ser escritos em um PDF: {chars} (emojis e alguns sistemas de escrita raros não são aceitos). Remova-os e tente de novo.",
+  "pageN": "Página {n}",
+  "pageNOfTotal": "Página {n} de {total}"
 }

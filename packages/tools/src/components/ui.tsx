@@ -161,9 +161,9 @@ export function downloadBlob(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** A Dropzone's text: the open file, or "Drop a PDF here" (or a file). */
-export const DropText = ({ file, pdf }: { file?: File | null; pdf?: boolean }) =>
-  <>{file ? t.rich('dropReplace', MARKS, { name: file.name, size: formatBytes(file.size) }) : t.rich(pdf ? 'dropPdf' : 'dropFile', MARKS)}</>;
+/** A Dropzone's text: the open file, or "Drop a PDF here" (or a file). `about` is what follows its name, if not just the size. */
+export const DropText = ({ file, pdf, about }: { file?: File | null; pdf?: boolean; about?: string }) =>
+  <>{file ? t.rich('dropReplace', MARKS, { name: file.name, size: about ?? formatBytes(file.size) }) : t.rich(pdf ? 'dropPdf' : 'dropFile', MARKS)}</>;
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (

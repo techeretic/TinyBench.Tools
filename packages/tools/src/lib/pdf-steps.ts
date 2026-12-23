@@ -7,6 +7,10 @@ import { toolsConfig } from '../config';
 import { canvasToBlob, loadPdfLib, openPdf, renderPage } from './pdf';
 import { drawTextVisual, hexToRgb, visualSize } from './pdf-stamp';
 import { prepareText } from './pdf-fonts';
+import { messages } from '../i18n';
+import en from '../i18n/en/pdf';
+
+const t = messages('pdf', en);
 
 /** Largest canvas a render may allocate (about 25 megapixels). Above it the resolution is lowered. */
 export const MAX_RENDER_PIXELS = 25_000_000;
@@ -71,7 +75,11 @@ export async function watermarkPdf(data: ArrayBuffer, o: WatermarkOpts): Promise
 
 export type PageNumberV = 'top' | 'bottom';
 export type PageNumberH = 'left' | 'center' | 'right';
+/** Ready-made formats. PDF Flows saves these in recipes, so they are the same in every language: pageNumberFormat() has the text. */
 export const PAGE_NUMBER_FORMATS = ['{n}', 'Page {n}', 'Page {n} of {total}', '{n} / {total}', '- {n} -'];
+/** A ready-made format as the page's language writes it, `{n}` and `{total}` still in it. Any other format stays as it is. */
+export const pageNumberFormat = (format: string) =>
+  format === 'Page {n}' ? t('pageN', { n: '{n}' }) : format === 'Page {n} of {total}' ? t('pageNOfTotal', { n: '{n}', total: '{total}' }) : format;
 export interface PageNumbersOpts { v: PageNumberV; h: PageNumberH; format: string; start: number; size: number; margin: number; skipFirst: boolean; color: string; bold: boolean }
 
 export async function stampPageNumbers(doc: PDFDocument, pages: PDFPage[], o: PageNumbersOpts, firstIndex: number, total: number) {
@@ -146,7 +154,7 @@ export async function compressPdf(data: ArrayBuffer, level: CompressLevel, gray:
 
 /** Join PDFs, in order, into one. Source metadata is dropped, as with Merge PDF. */
 export async function mergePdfs(datas: ArrayBuffer[]): Promise<Uint8Array> {
-  if (!datas.length) throw new Error('No PDFs to merge.');
+  if (!datas.length) throw new Error(t('nothingToMerge'));
   const { PDFDocument } = await import('pdf-lib');
   const out = await PDFDocument.create();
   for (const data of datas) {
