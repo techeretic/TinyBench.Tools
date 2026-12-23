@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import ModelPanel from '../../components/ModelPanel';
 import { Button, Checkbox, ColorInput, Dropzone, ErrorText, Fixed, Meter, Note, Panel, Row, Segmented, Slider, Stack, downloadBlob } from '../../components/ds';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/blur-faces';
+import imageEn from '../../i18n/en/image';
 import { ModelSession, useModel, type ModelState } from '../../lib/ai-runtime';
 import { FACE_MODEL, PLATE_MODEL, cover, detect, type Box, type Cover } from '../../lib/detect';
-import { encodeCanvas, EXT, renameExt, type OutType } from '../../lib/image';
+import { encodeCanvas, EXT, type OutType } from '../../lib/image';
 import { zipFiles } from '../../lib/pdf';
+
+const t = messages('blur-faces', en);
+const ti = messages('image', imageEn);
 
 interface Mark extends Box { id: number; on: boolean }
 interface Item { id: number; file: File; bitmap: ImageBitmap; thumb: string; marks: Mark[]; scanned: boolean; error?: string }
@@ -68,9 +75,9 @@ export default function BlurFaces() {
       try {
         const bitmap = await createImageBitmap(f, { imageOrientation: 'from-image' });
         out.push({ id: nextId++, file: f, bitmap, thumb: URL.createObjectURL(f), marks: [], scanned: false });
-      } catch { setError(`Couldn’t read ${f.name}.`); }
+      } catch { setError(t('unreadable', { name: f.name })); }
     }
-    if (!out.length) { if (!files.length) setError('Choose a photo.'); return; }
+    if (!out.length) { if (!files.length) setError(t('choose')); return; }
     setItems((cur) => { if (!cur.length) setSel(0); return [...cur, ...out]; });
   };
 
@@ -82,18 +89,18 @@ export default function BlurFaces() {
   const find = async () => {
     setError(''); setProgress(0);
     try {
-      setBusy('Starting the detector…');
+      setBusy(t('starting'));
       const faces = await session(faceModel);
       const plateS = plates ? await session(plateModel) : null;
       const out: Item[] = [];
       for (const [i, it] of items.entries()) {
-        const label = items.length > 1 ? ` in photo ${i + 1} of ${items.length}` : '';
-        setBusy(`Finding faces${label}…`);
+        const where = items.length > 1 && { photo: i + 1, total: items.length };
+        setBusy(where ? t('findingFacesIn', where) : t('findingFaces'));
         const steps = plateS ? 2 : 1;
         try {
           const found = await detect(it.bitmap, faces, 'face', (p) => setProgress((i + p / steps) / items.length));
           if (plateS) {
-            setBusy(`Finding license plates${label}…`);
+            setBusy(where ? t('findingPlatesIn', where) : t('findingPlates'));
             found.push(...await detect(it.bitmap, plateS, 'plate', (p) => setProgress((i + (1 + p) / steps) / items.length)));
           }
           const manual = it.marks.filter((m) => m.kind === 'manual');
@@ -135,15 +142,15 @@ export default function BlurFaces() {
     const type = outType(it.file);
     const blob = await encodeCanvas(c, type, 0.92);
     c.width = c.height = 0;
-    return { blob, name: renameExt(it.file.name.replace(/\.[^.]+$/, '') + '-blurred.x', EXT[type]) };
+    return { blob, name: t('blurredFile', { name: it.file.name.replace(/\.[^.]+$/, ''), ext: EXT[type] }) };
   };
   const save = async () => { if (!current) return; const o = await exportItem(current); downloadBlob(o.blob, o.name); };
   const saveAll = async () => {
-    setBusy('Saving…');
+    setBusy(tu('saving'));
     try {
       const files = [];
       for (const it of items) { const o = await exportItem(it); files.push({ name: o.name, data: new Uint8Array(await o.blob.arrayBuffer()) }); }
-      downloadBlob(await zipFiles(files), 'blurred-photos.zip');
+      downloadBlob(await zipFiles(files), t('zipFile'));
     } catch (e) { setError((e as Error).message); }
     setBusy('');
   };
@@ -151,7 +158,7 @@ export default function BlurFaces() {
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
   const faces = current?.marks.filter((m) => m.kind === 'face') ?? [];
   const platesFound = current?.marks.filter((m) => m.kind === 'plate') ?? [];
-  const label = (m: Mark, n: number) => `${m.kind === 'face' ? 'Face' : m.kind === 'plate' ? 'License plate' : 'Your box'} ${n}`;
+  const name = (m: Mark, number: number) => t(m.kind === 'manual' ? 'manual-on' : `${m.kind}-${m.on ? 'on' : 'off'}`, { number });
   const counters: Record<string, number> = {};
   const big = current && current.bitmap.width * current.bitmap.height > MAX_PIXELS;
 
@@ -159,27 +166,27 @@ export default function BlurFaces() {
     <Stack>
       <Panel className="stack">
         <ModelPanel model={faceModel} />
-        <Checkbox label="Also find license plates" checked={plates} disabled={!!busy} onChange={(e) => setPlates(e.target.checked)} />
+        <Checkbox label={t('plates')} checked={plates} disabled={!!busy} onChange={(e) => setPlates(e.target.checked)} />
         {plates && (
           <>
-            <Note>Plate detection is less reliable than face detection: check every plate, and drag a box over any it misses.</Note>
+            <Note>{t('platesNote')}</Note>
             <ModelPanel model={plateModel} />
           </>
         )}
       </Panel>
 
       <Dropzone accept="image/*" onFiles={add} sample="group">
-        {items.length ? <>{items.length} photo{items.length > 1 ? 's' : ''} added: drop more, or <u>browse</u></> : <>Drop photos, or <u>browse</u></>}
+        {items.length ? t.rich('dropMore', MARKS, { n: items.length }) : t.rich('drop', MARKS)}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
 
       {current && (
         <Panel className="stack">
           {items.length > 1 && (
-            <ul className="bgr-list" aria-label="Photos">
+            <ul className="bgr-list" aria-label={ti('photos')}>
               {items.map((it, i) => (
                 <li key={it.id}>
-                  <button type="button" className={'bgr-thumb' + (i === sel ? ' active' : '')} aria-pressed={i === sel} aria-label={`Show ${it.file.name}`} onClick={() => setSel(i)}>
+                  <button type="button" className={'bgr-thumb' + (i === sel ? ' active' : '')} aria-pressed={i === sel} aria-label={ti('show', { name: it.file.name })} onClick={() => setSel(i)}>
                     <img src={it.thumb} alt="" />
                   </button>
                 </li>
@@ -188,29 +195,28 @@ export default function BlurFaces() {
           )}
           <Row spaced>
             <Button variant="primary" icon="ai" disabled={!!busy || faceModel.status !== 'ready' || (plates && plateModel.status !== 'ready')} onClick={find}>
-              {plates ? 'Find faces and plates' : 'Find faces'}{items.length > 1 ? ` (${items.length} photos)` : ''}
+              {items.length > 1 ? t(plates ? 'findBothMany' : 'findMany', { n: items.length }) : t(plates ? 'findBoth' : 'find')}
             </Button>
           </Row>
-          {faceModel.status !== 'ready' && <Note>Download the model above first, or drag boxes by hand.</Note>}
+          {faceModel.status !== 'ready' && <Note>{t('needsModel')}</Note>}
           {busy && (
             <div className="stack">
-              <Meter value={progress} label="Detection progress" />
+              <Meter value={progress} label={t('progress')} />
               <Note aria-live="polite">{busy}</Note>
             </div>
           )}
           {current.error && <ErrorText>{current.file.name}: {current.error}</ErrorText>}
           <Note aria-live="polite" data-testid="fb-summary">
-            {current.scanned
-              ? `Found ${faces.length} face${faces.length === 1 ? '' : 's'}${plates ? ` and ${platesFound.length} plate${platesFound.length === 1 ? '' : 's'}` : ''}. Select a box to leave it uncovered, or drag on the photo to cover more.`
-              : 'Drag on the photo to cover an area by hand.'}
+            {!current.scanned ? t('byHand')
+              : plates ? t('foundBoth', { n: faces.length, plates: t('platesFound', { n: platesFound.length }) })
+                : t('found', { n: faces.length })}
           </Note>
 
           <div className="fb-stage">
-            <canvas ref={preview} className="fb-canvas" role="img" aria-label={`${current.file.name}, with the selected areas covered`} data-testid="fb-preview" />
+            <canvas ref={preview} className="fb-canvas" role="img" aria-label={t('preview', { name: current.file.name })} data-testid="fb-preview" />
             <div className="fb-layer" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDraft(null)}>
               {current.marks.map((m) => {
                 counters[m.kind] = (counters[m.kind] ?? 0) + 1;
-                const name = label(m, counters[m.kind]);
                 return (
                   <button
                     key={m.id}
@@ -218,8 +224,8 @@ export default function BlurFaces() {
                     className={'fb-box' + (m.on ? '' : ' off') + (m.kind === 'manual' ? ' manual' : '')}
                     style={{ left: pct(m.x, current.bitmap.width), top: pct(m.y, current.bitmap.height), width: pct(m.w, current.bitmap.width), height: pct(m.h, current.bitmap.height) }}
                     aria-pressed={m.on}
-                    aria-label={`${name}: ${m.on ? 'covered' : 'not covered'}`}
-                    title={m.kind === 'manual' ? 'Select to remove' : m.on ? 'Covered: select to leave it' : 'Not covered: select to cover'}
+                    aria-label={name(m, counters[m.kind])}
+                    title={m.kind === 'manual' ? t('selectToRemove') : m.on ? t('selectToLeave') : t('selectToCover')}
                     onClick={() => (m.kind === 'manual' ? removeManual(m.id) : toggle(m.id))}
                   />
                 );
@@ -230,15 +236,15 @@ export default function BlurFaces() {
             </div>
           </div>
 
-          <Segmented<Cover> label="Cover with" value={style} onChange={setStyle} options={[{ value: 'blur', label: 'Blur' }, { value: 'pixelate', label: 'Pixelate' }, { value: 'fill', label: 'Solid color' }]} />
+          <Segmented<Cover> label={t('coverWith')} value={style} onChange={setStyle} options={[{ value: 'blur', label: t('blur') }, { value: 'pixelate', label: t('pixelate') }, { value: 'fill', label: t('fill') }]} />
           {style === 'fill'
-            ? <ColorInput size="md" label="Cover color" value={color} onValue={setColor} />
-            : <Fixed width={260}><Slider id="fb-strength" label="Strength" unit="%" min={0} max={100} value={strength} onValue={setStrength} /></Fixed>}
-          <Note>Saved photos have their location and camera details removed.{big ? ' Very large photos are saved at about 16 MP, the most phone browsers can reliably hold.' : ''}</Note>
+            ? <ColorInput size="md" label={t('coverColor')} value={color} onValue={setColor} />
+            : <Fixed width={260}><Slider id="fb-strength" label={t('strength')} unit="%" min={0} max={100} value={strength} onValue={setStrength} /></Fixed>}
+          <Note>{t('metadata')}{big && ` ${t('scaled')}`}</Note>
           <Row>
-            <Button variant="primary" icon="download" disabled={!!busy} onClick={save}>Download {EXT[outType(current.file)].toUpperCase()}</Button>
-            {items.length > 1 && <Button icon="download" disabled={!!busy} onClick={saveAll}>Download all (ZIP)</Button>}
-            <Button variant="ghost" disabled={!!busy} onClick={() => { items.forEach((it) => { URL.revokeObjectURL(it.thumb); it.bitmap.close(); }); setItems([]); setSel(0); }}>Clear</Button>
+            <Button variant="primary" icon="download" disabled={!!busy} onClick={save}>{tu('downloadAs', { format: EXT[outType(current.file)].toUpperCase() })}</Button>
+            {items.length > 1 && <Button icon="download" disabled={!!busy} onClick={saveAll}>{tu('downloadZip')}</Button>}
+            <Button variant="ghost" disabled={!!busy} onClick={() => { items.forEach((it) => { URL.revokeObjectURL(it.thumb); it.bitmap.close(); }); setItems([]); setSel(0); }}>{tu('clear')}</Button>
           </Row>
         </Panel>
       )}

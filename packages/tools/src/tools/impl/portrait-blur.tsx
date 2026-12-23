@@ -6,13 +6,21 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import ModelPanel from '../../components/ModelPanel';
 import { Button, Checkbox, Dropzone, ErrorText, Note, Panel, Row, Segmented, Slider, Stack, downloadBlob } from '../../components/ds';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/portrait-blur';
+import imageEn from '../../i18n/en/image';
 import { ModelSession, useModel } from '../../lib/ai-runtime';
+import { fixed } from '../../lib/bytes';
 import { CUTOUT_MODELS, fitPixels, modelPixels, toInput, toMask } from '../../lib/cutout';
-import { encodeCanvas, renameExt, type OutType } from '../../lib/image';
+import { encodeCanvas, type OutType } from '../../lib/image';
 import {
   LEVELS, autoFocus, blurAmount, blurWeight, depthAt, depthInput, depthInputSize, depthPicture, levelAlpha,
   levelRadius, levelScale, maxRadius, normalizeDepth, weightedBlur,
 } from '../../lib/portrait';
+
+const t = messages('portrait-blur', en);
+const ti = messages('image', imageEn);
 
 const DEPTH = 'depth-v1';
 const SUBJECT = CUTOUT_MODELS.quick;
@@ -102,7 +110,7 @@ export default function PortraitBlur() {
       photo?.bmp.close();
       setPhoto({ file: f, bmp, w, h, scaled });
     } catch {
-      setError(`Couldn’t read ${f.name}. Choose a JPEG, PNG or WebP photo.`);
+      setError(ti('photoUnreadable', { name: f.name }));
     }
   };
 
@@ -116,7 +124,7 @@ export default function PortraitBlur() {
       try {
         let d = depth;
         if (!d) {
-          setBusy('Estimating depth…');
+          setBusy(t('estimating'));
           const s = await session(model);
           const { w, h } = depthInputSize(photo.w, photo.h);
           const c = canvas(w, h), g = ctx2d(c);
@@ -127,7 +135,7 @@ export default function PortraitBlur() {
           d = { map: normalizeDepth(o.data as Float32Array), w: o.dims[o.dims.length - 1], h: o.dims[o.dims.length - 2] };
         }
         if (subjectReady && !d.subject) {
-          setBusy('Finding the subject…');
+          setBusy(t('finding'));
           const s = await session(subjectModel);
           const out = await s.run({ [s.inputs[0]]: { type: 'float32', dims: [1, 3, SUBJECT.size, SUBJECT.size], data: toInput(modelPixels(photo.bmp, SUBJECT.size), SUBJECT.size) } }, [s.outputs[0]]);
           const m = toMask(out[s.outputs[0]].data as Float32Array, SUBJECT.normalize);
@@ -138,9 +146,9 @@ export default function PortraitBlur() {
         if (stop) return;
         setDepth(d);
         if (!tapped) setFocus(autoFocus(d.map, d.w, d.h, d.subject));
-        setInfo(`Depth ready in ${((performance.now() - t0) / 1000).toFixed(1)} s, on this device. Tap the photo to choose what stays sharp.`);
+        setInfo(t('ready', { seconds: fixed((performance.now() - t0) / 1000, 1) }));
       } catch (e) {
-        if (!stop) setError(`Couldn’t estimate depth: ${(e as Error).message}`);
+        if (!stop) setError(t('depthFailed', { message: (e as Error).message }));
       }
       if (!stop) setBusy('');
     })();
@@ -180,15 +188,15 @@ export default function PortraitBlur() {
 
   const save = async () => {
     if (!photo || !depth || !amount) return;
-    setBusy('Rendering at full size…');
+    setBusy(t('rendering'));
     const t0 = performance.now();
     try {
       await new Promise((r) => setTimeout(r, 0));
       const c = renderBlur(photo, depth, amount, strength, photo.w, photo.h);
-      downloadBlob(await encodeCanvas(c, fmt, 0.92), renameExt(photo.file.name, fmt === 'image/png' ? 'png' : 'jpg').replace(/(\.[^.]+)$/, '-portrait$1'));
-      setInfo(`Saved ${photo.w} × ${photo.h} px, rendered in ${((performance.now() - t0) / 1000).toFixed(1)} s.`);
+      downloadBlob(await encodeCanvas(c, fmt, 0.92), t('portraitFile', { name: photo.file.name.replace(/\.[^.]+$/, ''), ext: fmt === 'image/png' ? 'png' : 'jpg' }));
+      setInfo(t('saved', { w: String(photo.w), h: String(photo.h), seconds: fixed((performance.now() - t0) / 1000, 1) }));
     } catch (e) {
-      setError(`Couldn’t save the photo: ${(e as Error).message}`);
+      setError(t('saveFailed', { message: (e as Error).message }));
     }
     setBusy('');
   };
@@ -197,39 +205,39 @@ export default function PortraitBlur() {
     <Stack>
       <Panel className="stack">
         <ModelPanel model={model} />
-        <Checkbox label="Sharper subject edges (adds the background remover’s small model)" checked={useSubject} onChange={(e) => setUseSubject(e.currentTarget.checked)} />
+        <Checkbox label={t('subject')} checked={useSubject} onChange={(e) => setUseSubject(e.currentTarget.checked)} />
         {useSubject && <ModelPanel model={subjectModel} />}
       </Panel>
       <Dropzone accept="image/*" multiple={false} onFiles={open} sample="portrait">
-        {photo ? <>{photo.file.name}: drop another, or <u>browse</u></> : <>Drop a photo, or <u>browse</u></>}
+        {photo ? ti.rich('dropAnother', MARKS, { name: photo.file.name }) : ti.rich('dropPhoto', MARKS)}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
 
       {photo && (
         <>
           <Row align="end">
-            <Slider id="pb-strength" label="Blur strength" unit="%" min={0} max={100} value={strength} onValue={setStrength} />
-            <Slider id="pb-falloff" label="Falloff" unit="%" min={0} max={100} value={falloff} onValue={setFalloff} />
+            <Slider id="pb-strength" label={t('strength')} unit="%" min={0} max={100} value={strength} onValue={setStrength} />
+            <Slider id="pb-falloff" label={t('falloff')} unit="%" min={0} max={100} value={falloff} onValue={setFalloff} />
           </Row>
           <Row>
-            <Button aria-pressed={showDepth} onClick={() => setShowDepth((s) => !s)} disabled={!depth}>{showDepth ? 'Show photo' : 'Show depth map'}</Button>
-            <Button onClick={() => { if (depth) { setFocus(autoFocus(depth.map, depth.w, depth.h, depth.subject)); setTapped(false); } }} disabled={!depth || !tapped}>Auto focus</Button>
-            <Segmented<Fmt> label="Format" value={fmt} onChange={setFmt} options={[{ value: 'image/jpeg', label: 'JPEG' }, { value: 'image/png', label: 'PNG' }]} />
-            <Button variant="primary" icon="download" onClick={save} disabled={!!busy || !amount}>Download</Button>
+            <Button aria-pressed={showDepth} onClick={() => setShowDepth((s) => !s)} disabled={!depth}>{showDepth ? t('showPhoto') : t('showDepth')}</Button>
+            <Button onClick={() => { if (depth) { setFocus(autoFocus(depth.map, depth.w, depth.h, depth.subject)); setTapped(false); } }} disabled={!depth || !tapped}>{t('autoFocus')}</Button>
+            <Segmented<Fmt> label={tu('format')} value={fmt} onChange={setFmt} options={[{ value: 'image/jpeg', label: 'JPEG' }, { value: 'image/png', label: 'PNG' }]} />
+            <Button variant="primary" icon="download" onClick={save} disabled={!!busy || !amount}>{tu('download')}</Button>
           </Row>
-          {model.status !== 'ready' && <Note>Download the depth model above to start.</Note>}
-          {photo.scaled && <Note className="muted small">This photo is larger than phones can edit, so it is saved at {photo.w} × {photo.h} px.</Note>}
+          {model.status !== 'ready' && <Note>{t('needsModel')}</Note>}
+          {photo.scaled && <Note className="muted small">{t('scaled', { w: String(photo.w), h: String(photo.h) })}</Note>}
           {(busy || info) && <Note className="muted small" aria-live="polite" data-testid="pb-info">{busy || info}</Note>}
           <canvas
             ref={view}
             className="pb-view"
             role="img"
-            aria-label={showDepth ? 'Depth map: nearer is lighter' : depth ? 'The photo with the background blurred; select a point to focus there' : 'The photo'}
+            aria-label={showDepth ? t('depthPicture') : depth ? t('blurredPicture') : t('photo')}
             onClick={tap}
           />
         </>
       )}
-      <Note className="muted small">Depth model: an open model (Apache-2.0) with 8-bit weights, run on this device. Your photo never leaves it.</Note>
+      <Note className="muted small">{t('about')}</Note>
     </Stack>
   );
 }

@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { PDFDocument, PDFName } from 'pdf-lib';
+import sharp from 'sharp';
 import { allowConsole, dng, expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
 
 const file = (name: string) => FIXTURES + name;
@@ -996,7 +997,7 @@ test('screenshot-beautifier', async ({ page }) => {
   await button(page, /Çópý ímágé/).click();
   await expect(page.locator('.error')).toContainText('çópýíñg');
   await clean(page, ...ok);
-  expect(await saved(page, /Dówñlóád PÑG/)).toMatch(/sçrééñshót.*stýléd@2x.*pñg/);
+  expect(await saved(page, /Dówñlóád PNG/)).toMatch(/sçrééñshót.*stýléd@2x.*pñg/);
   await expect(page.getByTestId('sb-status')).toContainText('Sávéd');
   await clean(page, ...ok);
   await page.getByRole('radio', { name: '3×' }).click();
@@ -1071,6 +1072,369 @@ test('qr-code-generator', async ({ page }) => {
   await page.getByRole('radio').nth(1).click();
   await expect(page.locator('img')).toHaveCount(0);
   await clean(page, 'WPA/WPA2/WPA3', 'WEP');
+});
+
+// ---------- Image tools that run an AI model ----------
+
+/** What the notice about a model says as it is: its published name, licence and version, and where it comes from. */
+const modelText = [/[\w-]+\/[\w.-]+/, 'Apache-2.0', 'BSD-3-Clause', 'MIT', 'localhost', 'huggingface.co', /·? ?[0-9a-f]{7}\b/];
+
+/** Downloads the model in every panel on the page, from the test server. */
+async function getModels(page: Page) {
+  for (const p of await page.getByTestId('model-panel').all()) {
+    await expect(p).toHaveAttribute('data-status', /ready|needed/);
+    if (await p.getAttribute('data-status') === 'needed') await p.getByRole('button').first().click();
+    await expect(p).toHaveAttribute('data-status', 'ready', { timeout: 60_000 });
+  }
+}
+
+/** Puts a small stand-in for a large model (tests/assets) in the browser's storage, and opens the tool with it. */
+async function withModel(page: Page, slug: string, id: string, name: string, asset: string) {
+  await openInTestLanguage(page, slug);
+  await page.evaluate(async ([id, name, bytes]) => {
+    const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('ai-models', { create: true });
+    const dir = await root.getDirectoryHandle(id, { create: true });
+    const put = async (n: string, b: BlobPart) => { const w = await (await dir.getFileHandle(n, { create: true })).createWritable(); await w.write(b as FileSystemWriteChunkType); await w.close(); };
+    await put(name, new Uint8Array(bytes));
+    await put('meta.json', JSON.stringify({ id, name: 'x', bytes: 1, savedAt: new Date().toISOString() }));
+  }, [id, name, Array.from(readFileSync(`tests/assets/${asset}/model.onnx`))] as const);
+  await openInTestLanguage(page, slug);
+  await expect(page.getByTestId('model-panel').first()).toHaveAttribute('data-status', 'ready');
+}
+
+/** Keeps every text the tool shows from now on. The function it returns gives them all. */
+async function listen(page: Page) {
+  await page.evaluate(() => {
+    const root = document.querySelector('.tool-root')!;
+    document.body.dataset.said = '';
+    new MutationObserver(() => { document.body.dataset.said += root.textContent!; }).observe(root, { characterData: true, childList: true, subtree: true });
+  });
+  return () => page.evaluate(() => document.body.dataset.said!);
+}
+
+const png = async (w: number, h: number, name = 'photo.png') => ({ name, mimeType: 'image/png', buffer: await sharp({ create: { width: w, height: h, channels: 3, background: '#a08060' } }).png().toBuffer() });
+
+/** Drags over an element, from and to these parts of it. */
+async function drag(page: Page, selector: string, from: number, to: number) {
+  await page.locator(selector).scrollIntoViewIfNeeded();
+  const r = (await page.locator(selector).boundingBox())!;
+  await page.mouse.move(r.x + r.width * from, r.y + r.height * from);
+  await page.mouse.down();
+  await page.mouse.move(r.x + r.width * to, r.y + r.height * to, { steps: 5 });
+  await page.mouse.up();
+}
+
+// The model is a stand-in. The real one is 88 MB.
+test('object-eraser', async ({ page }) => {
+  await openInTestLanguage(page, 'object-eraser');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  await clean(page, ...modelText);
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...modelText);
+  await add(page, file('landscape.jpg'));
+  await expect(page.locator('.tool-root')).toContainText('tó stárt érásíñg');
+  await clean(page, ...modelText);
+  await withModel(page, 'object-eraser', 'inpaint-v1', 'inpainting_lama_2025jan.onnx', 'inpaint-double');
+  await add(page, await png(5000, 4000, 'large.png'));
+  await expect(page.locator('.tool-root')).toContainText('lárgér tháñ phóñés çáñ édít');
+  await clean(page, ...modelText);
+  const said = await listen(page);
+  await drag(page, '.oe-mask', 0.4, 0.5);
+  await expect(page.getByTestId('oe-info')).toContainText('Fílléd íñ', { timeout: 30_000 });
+  expect(await said()).toMatch(/Stártíñg thé módél.*Fíllíñg íñ/s);
+  await clean(page, ...modelText);
+  expect(await saved(page, /Dówñlóád/)).toMatch(/large-édítéd.*png/);
+  await button(page, /Shów órígíñál/).click();
+  await clean(page, ...modelText);
+  // Filling fails.
+  await button(page, /Shów édítéd/).click();
+  await page.evaluate(() => { CanvasRenderingContext2D.prototype.putImageData = () => { throw new Error('X'); }; });
+  await drag(page, '.oe-mask', 0.2, 0.3);
+  await expect(page.locator('.error')).toContainText('fíll thát áréá');
+  await clean(page, ...modelText);
+});
+
+// The depth model is a stand-in. The real one is 26 MB. The subject model is small, and real.
+test('portrait-blur', async ({ page }) => {
+  await openInTestLanguage(page, 'portrait-blur');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  await clean(page, ...modelText);
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toBeVisible();
+  await add(page, file('landscape.jpg'));
+  await expect(page.locator('.tool-root')).toContainText('dépth módél ábóvé tó stárt');
+  await clean(page, ...modelText);
+  await withModel(page, 'portrait-blur', 'depth-v1', 'onnx__model_quantized.onnx', 'depth-double');
+  await page.locator('input[type=checkbox]').check();
+  await expect(page.getByTestId('model-panel')).toHaveCount(2);
+  await getModels(page);
+  const said = await listen(page);
+  await add(page, await png(5000, 4000, 'large.png'));
+  const info = page.getByTestId('pb-info');
+  await expect(info).toContainText('Dépth réádý', { timeout: 60_000 });
+  await expect(page.locator('.tool-root')).toContainText('lárgér tháñ phóñés çáñ édít');
+  await clean(page, ...modelText);
+  await page.locator('.pb-view').click({ position: { x: 20, y: 20 } });
+  await button(page, /Shów dépth máp/).click();
+  await clean(page, ...modelText);
+  expect(await saved(page, /Dówñlóád/)).toMatch(/large-pórtráít.*jpg/);
+  await expect(info).toContainText('réñdéréd íñ');
+  await clean(page, ...modelText);
+  expect(await said()).toMatch(/Éstímátíñg dépth.*Fíñdíñg thé súbjéçt.*Réñdéríñg át fúll sízé/s);
+  // The picture can't be saved.
+  await page.evaluate(() => { HTMLCanvasElement.prototype.toBlob = () => { throw new Error('X'); }; });
+  await button(page, /Dówñlóád/).click();
+  await expect(page.locator('.error')).toContainText('sávé thé phótó');
+  await clean(page, ...modelText);
+});
+
+// Not here: a result of the fine model, which is 110 MB and needs a graphics chip, and running out of memory.
+test('background-remover', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'background-remover');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  await clean(page, ...modelText);
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, ...modelText);
+  await page.getByRole('radio').nth(0).click();
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toBeVisible();
+  await add(page, 'tests/assets/portrait.jpg');
+  await expect(page.locator('.tool-root')).toContainText('módél ábóvé fírst');
+  await clean(page, ...modelText);
+  await getModels(page);
+  const said = await listen(page);
+  await button(page, /Rémóvé báçkgróúñd/).click();
+  const result = page.getByTestId('bgr-result');
+  await expect(result).toBeVisible({ timeout: 60_000 });
+  expect(await said()).toMatch(/Stártíñg thé módél.*1 óf 1/s);
+  await clean(page, ...modelText);
+  expect(await saved(page, /Dówñlóád PNG/)).toMatch(/portrait\.ñó-báçkgróúñd.*png/);
+  await add(page, await png(5000, 4000, 'large.png'));
+  await expect(page.locator('.dropzone').first()).toContainText('2 ímágés');
+  await button(page, /Rémóvé báçkgróúñds.*2 phótós/).click();
+  await page.locator('.bgr-thumb').nth(1).click();
+  await expect(result).toContainText('4472×3577', { timeout: 60_000 });
+  await clean(page, ...modelText);
+  const kinds = result.getByRole('radiogroup').first().getByRole('radio');
+  for (const k of [1, 2, 3]) { await kinds.nth(k).click(); await clean(page, ...modelText); }
+  await result.locator('input[type=file]').setInputFiles(brokenImage);
+  await expect(page.locator('.error')).toContainText('báçkgróúñd ímágé');
+  await clean(page, ...modelText);
+  await result.locator('input[type=file]').setInputFiles(file('blocks.png'));
+  await expect(result).toContainText('ímágé çhóséñ');
+  await clean(page, ...modelText);
+  expect(await saved(page, /Dówñlóád áll/)).toMatch(/ñó-báçkgróúñd.*zíp/);
+  await button(page, /Ímágé Çómpréssór/).click();
+  await page.waitForURL(/image-compressor/);
+});
+
+// The two models are small, and the test server has them. Not here: a photo that a detector fails on.
+test('blur-faces', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openInTestLanguage(page, 'blur-faces');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  await clean(page, ...modelText);
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toContainText('broken.png');
+  await clean(page, ...modelText);
+  await add(page, await png(5000, 4000, 'large.png'));
+  await expect(page.locator('.tool-root')).toContainText('dróp móré');
+  await expect(page.locator('.tool-root')).toContainText('ábóút 16 MP');
+  await expect(page.locator('.tool-root')).toContainText('drág bóxés bý háñd');
+  await clean(page, ...modelText);
+  await page.locator('.tool-root input[type=checkbox]').check();
+  await getModels(page);
+  await clean(page, ...modelText);
+  const summary = page.getByTestId('fb-summary');
+  const said = await listen(page);
+  await button(page, /Fíñd fáçés áñd plátés/).click();
+  await expect(summary).toContainText(/Fóúñd 0 fáçés áñd .*\d pláté/, { timeout: 60_000 });
+  await clean(page, ...modelText);
+  await page.locator('.tool-root input[type=checkbox]').uncheck();
+  await add(page, file('group-gps.jpg'));
+  await button(page, /Fíñd fáçés.*2 phótós/).click();
+  await page.locator('.bgr-thumb').nth(1).click();
+  await expect(summary).toContainText(/Fóúñd 1[01] fáçés/, { timeout: 120_000 });
+  expect(await said()).toMatch(/Stártíñg thé détéçtór.*Fíñdíñg fáçés….*Fíñdíñg líçéñsé plátés….*Fíñdíñg fáçés íñ phótó 2 óf 2/s);
+  await clean(page, ...modelText);
+  await page.locator('.fb-box').first().click(); // leave one uncovered
+  await expect(page.locator('.fb-box.off')).toHaveCount(1);
+  await drag(page, '.fb-layer', 0.02, 0.1); // cover more
+  await expect(page.locator('.fb-box.manual')).toHaveCount(1);
+  await clean(page, ...modelText);
+  await page.locator('.tool-root').getByRole('radio').nth(2).click(); // a solid colour
+  await clean(page, ...modelText);
+  expect(await saved(page, /Dówñlóád JPG/)).toMatch(/group-gps-blúrréd.*jpg/);
+  expect(await saved(page, /Dówñlóád áll/)).toMatch(/blúrréd-phótós.*zíp/);
+  // Both detectors on two photos: the last thing they can say.
+  await page.locator('.tool-root input[type=checkbox]').check();
+  await button(page, /Fíñd fáçés áñd plátés.*2 phótós/).click();
+  await expect.poll(said, { timeout: 60_000 }).toMatch(/Fíñdíñg líçéñsé plátés íñ phótó 1 óf 2/);
+});
+
+test('blur-faces: every box on the photo has a name', async () => {
+  const en = (await import('../src/i18n/en/blur-faces')).default;
+  for (const k of ['face-on', 'face-off', 'plate-on', 'plate-off', 'manual-on'] as const) expect(en[k]).toContain('{number}: ');
+});
+
+test('image-to-text', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'image-to-text');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  // The languages are named by the browser.
+  const ok = [...modelText, ...await page.locator('#ocr-lang option').allTextContents(), '.csv'];
+  await clean(page, ...ok);
+  await add(page, broken);
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...ok);
+  // Pasted, under a name of its own.
+  const table = await page.evaluate(() => new Promise<string>((done) => {
+    const c = document.createElement('canvas'); c.width = 1400; c.height = 600;
+    const g = c.getContext('2d')!;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, 1400, 600); g.fillStyle = '#000'; g.font = '36px sans-serif';
+    g.fillText('Monthly order summary', 80, 100);
+    [['Item', 'Quantity', 'Price'], ['Apples', '12', '4.50'], ['Oranges', '30', '9.75'], ['Lemons', '8', '2.20']].forEach((r, i) => r.forEach((x, j) => g.fillText(x, 80 + j * 420, 260 + i * 80)));
+    c.toBlob((b) => {
+      const d = new DataTransfer();
+      d.items.add(new File([b!], 'image.png', { type: 'image/png' }));
+      window.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d }));
+      done('image.png');
+    });
+  }));
+  expect(table).toBe('image.png');
+  await expect(page.locator('.dropzone')).toContainText('1 ímágé');
+  await expect(page.locator('.tool-root')).toContainText('réçógñítíóñ dátá ábóvé');
+  await clean(page, ...ok);
+  await getModels(page);
+  const said = await listen(page);
+  await button(page, /Réád téxt/).click();
+  const result = page.getByTestId('ocr-result');
+  await expect(result).toContainText(/\d líñés/, { timeout: 60_000 });
+  await expect(result).toContainText(/pástéd-1/);
+  await expect(button(page, /Çópý ás táblé.*4 róws/)).toBeVisible();
+  await clean(page, ...ok);
+  await add(page, [file('blocks.png'), 'tests/assets/portrait.jpg']);
+  await button(page, /Réád téxt.*3 ímágés/).click();
+  await expect(button(page, /Áll ímágés/)).toBeVisible({ timeout: 60_000 });
+  expect(await saved(page, /Áll ímágés/)).toMatch(/téxt-fróm-ímágés.*txt/);
+  expect(await said()).toMatch(/Stártíñg thé téxt réádér.*Réádíñg thé ímágé.*Réádíñg ímágé 2 óf 3/s);
+  await page.locator('.bgr-thumb').nth(1).click();
+  await expect(result).toContainText('Ñó téxt fóúñd');
+  await clean(page, ...ok);
+  await add(page, brokenImage);
+  await button(page, /Réád téxt.*4 ímágés/).click();
+  await page.locator('.bgr-thumb').nth(3).click();
+  await expect(page.locator('.error')).toBeVisible({ timeout: 60_000 });
+  await clean(page, ...ok, 'The source image could not be decoded.'); // the browser's own text
+});
+
+// The models are small, and the test server has them. Not here: running out of memory (its message is tested
+// below) and the line that says the graphics chip was used.
+test('image-upscaler', async ({ page }) => {
+  test.setTimeout(240_000);
+  await openInTestLanguage(page, 'image-upscaler');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  const ok = [...modelText, 'MP'];
+  await clean(page, ...ok);
+  for (const f of [broken, brokenImage]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, ...ok);
+  }
+  await page.getByRole('radio').nth(1).click();
+  await add(page, await png(3000, 2000, 'large.png'));
+  await expect(page.locator('.tool-root')).toContainText('smállér tháñ 4×');
+  await clean(page, ...ok);
+  await getModels(page);
+  await button(page, /Úpsçálé 4×/).click();
+  await expect(page.getByTestId('up-progress')).toContainText(/Éñlárgíñg: párt \d/, { timeout: 60_000 });
+  await clean(page, ...ok);
+  await button(page, /Stóp/).click();
+  await expect(page.getByTestId('up-progress')).toHaveCount(0, { timeout: 60_000 });
+  await expect(page.locator('.error')).toHaveCount(0);
+  await add(page, await png(120, 80, 'small.png'));
+  await page.locator('.tool-root').getByRole('radio').nth(2).click();
+  await button(page, /Úpsçálé 2×/).click();
+  const result = page.getByTestId('up-result');
+  await expect(result).toBeVisible({ timeout: 120_000 });
+  await clean(page, ...ok);
+  await result.getByRole('radio').nth(1).click(); // at actual pixels
+  await clean(page, ...ok);
+  expect(await saved(page, /Dówñlóád PNG/)).toBe('small-2x.png');
+  await button(page, /Çómpréss ít/).click();
+  await page.waitForURL(/image-compressor/);
+});
+
+test('photo-noise-remover and image-upscaler: running out of memory is in the message files', async () => {
+  const { configureTools } = await import('../src/config');
+  const { useTestLanguage } = await import('../src/i18n/test-language');
+  const { setDisguise } = await import('../src/i18n');
+  const upscale = await import('../src/lib/upscale'), denoise = await import('../src/lib/photo-denoise-run');
+  useTestLanguage();
+  try {
+    for (const m of [upscale.memoryMessage, denoise.memoryMessage]) {
+      expect(m(new Error('std::bad_alloc'))).toMatch(/^\[Thís dévíçé.*~\]$/);
+      expect(m(new Error('X'))).toBe('X');
+    }
+  } finally { configureTools({ language: 'en' }); setDisguise(undefined); }
+});
+
+// The model is a stand-in. The real one is 118 MB. Not here: a camera the RAW decoder doesn't know
+// yet, which needs a big file, and the lines that name another chip than this machine used.
+test('photo-noise-remover', async ({ page }) => {
+  test.setTimeout(180_000);
+  const ok = [...modelText, 'RAW', 'HEIC', 'AVIF', 'EXIF', 'TIFF', 'ISO', 'TestCam Model 1', 'TestCam', /-déñóíséd[^\s]*/];
+  await openInTestLanguage(page, 'photo-noise-remover');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  await clean(page, ...ok);
+  await add(page, file('landscape.jpg'));
+  await expect(page.locator('.tool-root')).toContainText('ór úsé Çlássíç');
+  await clean(page, ...ok);
+  await withModel(page, 'photo-noise-remover', 'photo-denoise-v1', 'nafnet_sidd_width32_fp16.onnx', 'photo-denoise-double');
+  await add(page, file('landscape.jpg'));
+  await button(page, /Rémóvé ñóísé/).click();
+  await button(page, /Stóp/).click(); // at once: later, the filter keeps the page too busy to be pressed
+  await expect(page.getByTestId('pn-progress')).toHaveCount(0, { timeout: 60_000 });
+  await expect(page.locator('.error')).toHaveCount(0);
+  await button(page, /Çléár/).click();
+  await add(page, await png(300, 280));
+  let said = await listen(page);
+  await button(page, /Rémóvé ñóísé/).click();
+  await expect(page.getByTestId('pn-result')).toBeVisible({ timeout: 60_000 });
+  expect(await said()).toMatch(/Réádíñg .*photo\.png.*Rémóvíñg ñóísé, párt \d óf \d.*só fár.*ábóút .*léft/s);
+  await expect(page.getByTestId('pn-info')).toContainText(/óñ thé (próçéssór|gráphíçs çhíp)/);
+  await clean(page, ...ok);
+  await button(page, /Çléár/).click();
+  await page.locator('.tool-root').getByRole('radio').nth(1).click();
+  await clean(page, ...ok);
+  const raw = { name: 'sensor.dng', mimeType: 'image/x-adobe-dng', buffer: dng() };
+  const result = page.getByTestId('pn-result');
+  await add(page, file('landscape.jpg')); // big enough for two parts
+  said = await listen(page);
+  await button(page, /Rémóvé ñóísé/).click();
+  await expect(result).toBeVisible({ timeout: 60_000 });
+  expect(await said()).toMatch(/Fíltéríñg, párt 2 óf 2/);
+  await button(page, /Çléár/).click();
+  await page.locator('.dropzone input[type=file]').setInputFiles(raw);
+  await button(page, /Rémóvé ñóísé/).click();
+  await expect(result).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId('pn-info')).toContainText('16-bít RÁW');
+  await clean(page, ...ok);
+  const formats = result.getByRole('radiogroup').getByRole('radio');
+  for (let i = 1; i < await formats.count(); i++) { await formats.nth(i).click(); await clean(page, ...ok); }
+  expect(await saved(page, /Dówñlóád TIFF/)).toMatch(/sensor-déñóíséd.*tif/);
+  await formats.first().click();
+  await page.locator('.dropzone input[type=file]').setInputFiles([{ name: 'landscape.jpg', mimeType: 'image/jpeg', buffer: readFileSync(file('landscape.jpg')) }, brokenImage]);
+  await expect(button(page, /Rémóvé ñóísé.*prévíéw/)).toBeVisible();
+  await clean(page, ...ok);
+  expect(await saved(page, /Áll 3 phótós/)).toMatch(/déñóíséd-phótós.*zíp/);
+  await expect(page.getByTestId('pn-summary')).toContainText('2 óf 3');
+  await expect(page.locator('.hr-err')).toContainText('réád ás á phótó');
+  await expect(page.locator('.error')).toContainText('1 phótó');
+  expect(await said()).toMatch(/Phótó 2 óf 3, párt 2 óf 2/);
+  await clean(page, ...ok);
 });
 
 test('model names match the catalog', async () => {

@@ -6,16 +6,28 @@ import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from
 import Icon from '../../components/Icon';
 import ModelPanel from '../../components/ModelPanel';
 import { Button, Checkbox, Dropzone, ErrorText, Field, Meter, Note, Panel, Row, Segmented, Slider, Stack, downloadBlob, formatBytes } from '../../components/ds';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/photo-noise-remover';
+import imageEn from '../../i18n/en/image';
 import { ModelSession, useModel } from '../../lib/ai-runtime';
 import { zipFiles } from '../../lib/pdf';
-import { blend, crop, estimateNoise, mixForIso, outName, shrink, tileCount, toRgba8, type Img16, type Mix } from '../../lib/photo-denoise';
+import { blend, crop, estimateNoise, mixForIso, shrink, tileCount, toRgba8, type Img16, type Mix } from '../../lib/photo-denoise';
+import { Stopped } from '../../lib/stopped';
 import { classicDenoise, classicOnGpu } from '../../lib/photo-denoise-gl';
 import { FORMAT_EXT, Reader, aiDenoise, memoryMessage, save, type OutFormat, type Photo } from '../../lib/photo-denoise-run';
 
+const t = messages('photo-noise-remover', en);
+const ti = messages('image', imageEn);
+
 type Mode = 'ai' | 'classic';
 interface Item { file: File; state: 'waiting' | 'working' | 'done' | 'error'; blob?: Blob; name?: string; error?: string }
-interface Done { photo: Photo; den: Img16; seconds: number; where: string; index: number }
-interface Progress { done: number; total: number; started: number; label: string }
+interface Done { photo: Photo; den: Img16; seconds: number; where: Where; index: number }
+/** What made the result, as the key of its message. */
+type Where = 'tookWebgpu' | 'tookWasm' | 'tookWebgl' | 'tookCpu';
+/** `step` says what it is doing, given the part it is at. */
+type Step = (part: number, total: number) => string;
+interface Progress { done: number; total: number; started: number; step: Step }
 
 const MODEL_ID = 'photo-denoise-v1';
 const PREVIEW = 1600, LOUPE = 240;
@@ -23,6 +35,8 @@ const ACCEPT = 'image/*,.heic,.heif,.hif,.dng,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf
 
 const FORMAT_LABEL: Record<OutFormat, string> = { 'image/jpeg': 'JPEG', 'image/png': 'PNG', 'image/webp': 'WebP', 'image/avif': 'AVIF', png16: 'PNG', tiff16: 'TIFF' };
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+/** Name of the cleaned file. */
+const outName = (name: string, ext: string) => t('cleanedFile', { name: name.replace(/\.[^.]+$/, '') || 'photo', ext });
 const pct = (v: number) => Math.round(v * 100);
 
 /** Draws a 16-bit picture into a canvas at its own size. */
@@ -43,7 +57,8 @@ export default function PhotoNoiseRemover() {
   const [quality, setQuality] = useState(92);
   const [keepExif, setKeepExif] = useState(true);
   const [dropGps, setDropGps] = useState(false);
-  const [busy, setBusy] = useState('');
+  const [task, setTask] = useState<'' | 'preview' | 'save' | 'all'>('');
+  const busy = !!task;
   const [prog, setProg] = useState<Progress | null>(null);
   const [now, setNow] = useState(0);
   const [error, setError] = useState('');
@@ -62,8 +77,8 @@ export default function PhotoNoiseRemover() {
   // A clock for the elapsed and remaining time while working.
   useEffect(() => {
     if (!prog) return;
-    const t = setInterval(() => setNow(performance.now()), 500);
-    return () => clearInterval(t);
+    const timer = setInterval(() => setNow(performance.now()), 500);
+    return () => clearInterval(timer);
   }, [prog]);
 
   const add = (files: File[]) => {
@@ -75,10 +90,10 @@ export default function PhotoNoiseRemover() {
   const mixFor = (p: Photo) => (auto ? mixForIso(p.iso) : mix);
 
   /** Reads one photo and makes its denoised copy. */
-  const process = async (file: File, onPart: (done: number, total: number) => void): Promise<{ photo: Photo; den: Img16; where: string }> => {
+  const process = async (file: File, onPart: (done: number, total: number) => void): Promise<{ photo: Photo; den: Img16; where: Where }> => {
     reader.current ??= new Reader();
     const photo = await reader.current.read(file);
-    if (stop.current) throw new Error('Stopped.');
+    if (stop.current) throw new Stopped();
     if (mode === 'ai') {
       session.current ??= await ModelSession.open(model.spec, model.backend!);
       const s = session.current;
@@ -87,32 +102,32 @@ export default function PhotoNoiseRemover() {
       // The model's luminance, with colour cleaned by the colour filter guided by it: colour
       // speckles are blotchy and large, which that filter removes best.
       const den = (await classicDenoise(photo.img, estimateNoise(photo.img), undefined, () => stop.current, ai)).img;
-      return { photo, den, where: s.backend === 'webgpu' ? 'the graphics chip (WebGPU)' : 'the processor (WebAssembly)' };
+      return { photo, den, where: s.backend === 'webgpu' ? 'tookWebgpu' : 'tookWasm' };
     }
     const r = await classicDenoise(photo.img, estimateNoise(photo.img), onPart, () => stop.current);
-    return { photo, den: r.img, where: r.gpu ? 'the graphics chip (WebGL)' : 'the processor' };
+    return { photo, den: r.img, where: r.gpu ? 'tookWebgl' : 'tookCpu' };
   };
 
-  const begin = (label: string) => { stop.current = false; setError(''); setSummary(''); const t = performance.now(); setNow(t); setProg({ done: 0, total: 0, started: t, label }); };
-  const part = (label: string) => (d: number, total: number) => setProg((p) => (p ? { ...p, done: d, total, label } : p));
+  const begin = (label: string) => { stop.current = false; setError(''); setSummary(''); const now = performance.now(); setNow(now); setProg({ done: 0, total: 0, started: now, step: () => label }); };
+  const part = (step: Step) => (d: number, total: number) => setProg((p) => (p ? { ...p, done: d, total, step } : p));
 
   const run = async () => {
     const it = items[sel];
     if (!it) return;
-    setBusy('preview'); setDone(null); small.current = null;
-    begin(`Reading ${it.file.name}…`);
+    setTask('preview'); setDone(null); small.current = null;
+    begin(t('reading', { name: it.file.name }));
     const t0 = performance.now();
     try {
-      const r = await process(it.file, part(mode === 'ai' ? 'Removing noise, part' : 'Filtering, part'));
+      const r = await process(it.file, part((n, total) => t(mode === 'ai' ? 'aiPart' : 'classicPart', { part: n, total })));
       if (auto) setMix(mixForIso(r.photo.iso));
       small.current = { orig: shrink(r.photo.img, PREVIEW), den: shrink(r.den, PREVIEW) };
       setDone({ ...r, seconds: (performance.now() - t0) / 1000, index: sel });
       setSpot({ x: 0.5, y: 0.5 });
     } catch (e) {
-      if ((e as Error).message !== 'Stopped.') setError(memoryMessage(e));
+      if (!(e instanceof Stopped)) setError(memoryMessage(e));
       if (mode === 'ai') { session.current?.close(); session.current = null; }
     }
-    setProg(null); setBusy('');
+    setProg(null); setTask('');
   };
 
   // Redraw the previews when the result or the sliders change.
@@ -148,19 +163,19 @@ export default function PhotoNoiseRemover() {
 
   const saveOne = async () => {
     if (!done) return;
-    setBusy('save');
+    setTask('save');
     try {
       const full = blend(done.photo.img, done.den, mix);
       const s = await save(full, done.photo.exif, opts());
       downloadBlob(s.blob, outName(items[done.index]?.file.name ?? 'photo', FORMAT_EXT[format]));
     } catch (e) { setError(memoryMessage(e)); }
-    setBusy('');
+    setTask('');
   };
 
   const runAll = async () => {
     if (!items.length) return;
-    setBusy('all'); setDone(null); small.current = null;
-    begin('Starting…');
+    setTask('all'); setDone(null); small.current = null;
+    begin(t('starting'));
     const t0 = performance.now();
     const list: Item[] = items.map((it) => ({ ...it, state: 'waiting', blob: undefined, error: undefined }));
     setItems(list);
@@ -169,12 +184,11 @@ export default function PhotoNoiseRemover() {
       if (stop.current) break;
       update(i, { state: 'working' });
       try {
-        const r = await process(list[i].file, part(`Photo ${i + 1} of ${list.length}, part`));
+        const r = await process(list[i].file, part((n, total) => t('photoPart', { photo: i + 1, photos: list.length, part: n, total })));
         const s = await save(blend(r.photo.img, r.den, mixFor(r.photo)), r.photo.exif, opts());
         update(i, { state: 'done', blob: s.blob, name: outName(list[i].file.name, FORMAT_EXT[format]) });
       } catch (e) {
-        const m = (e as Error).message;
-        update(i, m === 'Stopped.' ? { state: 'waiting' } : { state: 'error', error: memoryMessage(e) });
+        update(i, e instanceof Stopped ? { state: 'waiting' } : { state: 'error', error: memoryMessage(e) });
         if (mode === 'ai') { session.current?.close(); session.current = null; }
       }
     }
@@ -188,11 +202,11 @@ export default function PhotoNoiseRemover() {
         if (n > 1) name = name.replace(/(\.[^.]+)$/, ` (${n})$1`);
         return { name, data: new Uint8Array(await d.blob!.arrayBuffer()) };
       }));
-      downloadBlob(await zipFiles(files), 'denoised-photos.zip');
-      setSummary(`Removed noise from ${ok.length} of ${list.length} photos in ${clock((performance.now() - t0) / 1000)}.`);
+      downloadBlob(await zipFiles(files), t('zipFile'));
+      setSummary(t('summary', { done: ok.length, n: list.length, time: clock((performance.now() - t0) / 1000) }));
     }
-    if (ok.length < list.length && !stop.current) setError(`${list.length - ok.length} ${list.length - ok.length === 1 ? 'photo' : 'photos'} couldn’t be done: see the list.`);
-    setProg(null); setBusy('');
+    if (ok.length < list.length && !stop.current) setError(t('failed', { n: list.length - ok.length }));
+    setProg(null); setTask('');
   };
 
   const setOne = (k: keyof Mix) => (v: number) => { setAuto(false); setMix((m) => ({ ...m, [k]: v / 100 })); };
@@ -204,68 +218,67 @@ export default function PhotoNoiseRemover() {
   return (
     <Stack>
       <Panel className="stack">
-        <Segmented<Mode> label="Method" value={mode} onChange={(m) => { setMode(m); setDone(null); }} options={[{ value: 'ai', label: 'AI (best quality)' }, { value: 'classic', label: 'Classic (fast)' }]} />
+        <Segmented<Mode> label={t('method')} value={mode} onChange={(m) => { setMode(m); setDone(null); }} options={[{ value: 'ai', label: t('ai') }, { value: 'classic', label: t('classic') }]} />
         <Note>{mode === 'ai'
-          ? 'An AI model trained on real camera noise separates grain from detail. It downloads once, then works offline.'
-          : `A fast filter${classicOnGpu() ? ' on the graphics chip' : ''}, with no download. Good for a quick clean-up; AI mode keeps more fine detail.`}</Note>
+          ? t('aiNote')
+          : t(classicOnGpu() ? 'classicNoteGpu' : 'classicNote')}</Note>
         {mode === 'ai' && <ModelPanel model={model} />}
       </Panel>
 
       <Dropzone accept={ACCEPT} onFiles={add} sample="grainy-photo">
-        {items.length ? <>{items.length} {items.length === 1 ? 'photo' : 'photos'}: drop more, or <u>browse</u></> : <>Drop camera RAW files or photos (JPEG, PNG, HEIC, WebP), or <u>browse</u></>}
+        {items.length ? t.rich('dropMore', MARKS, { n: items.length }) : t.rich('drop', MARKS)}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
 
       {items.length > 0 && (
         <Panel className="stack">
-          <ul className="hr-list" aria-label="Photos" data-testid="pn-list">
+          <ul className="hr-list" aria-label={ti('photos')} data-testid="pn-list">
             {items.map((it, i) => (
               <li key={i} data-state={it.state}>
                 <span className="hr-ph" aria-hidden="true"><Icon name="photoDenoise" size={18} /></span>
                 <span className="small break">
                   <b>{it.file.name}</b> <span className="muted">({formatBytes(it.file.size)})</span><br />
-                  {it.state === 'working' && <span className="muted">Working…</span>}
+                  {it.state === 'working' && <span className="muted">{t('working')}</span>}
                   {it.state === 'error' && <span className="hr-err">{it.error}</span>}
-                  {it.state === 'done' && <span className="muted">Done: {it.name}, {formatBytes(it.blob!.size)}</span>}
-                  {it.state !== 'working' && items.length > 1 && <Button variant="ghost" compact active={sel === i} aria-pressed={sel === i} disabled={!!busy} onClick={() => { setSel(i); setDone(null); }}>{sel === i ? 'Previewing' : 'Preview this one'}</Button>}
+                  {it.state === 'done' && <span className="muted">{t('done', { name: it.name!, size: formatBytes(it.blob!.size) })}</span>}
+                  {it.state !== 'working' && items.length > 1 && <Button variant="ghost" compact active={sel === i} aria-pressed={sel === i} disabled={busy} onClick={() => { setSel(i); setDone(null); }}>{sel === i ? t('previewing') : t('preview')}</Button>}
                 </span>
                 <span>
                   {it.blob
-                    ? <Button variant="ghost" compact onClick={() => downloadBlob(it.blob!, it.name!)} aria-label={`Download ${it.name}`}><Icon name="download" size={14} /></Button>
-                    : <Button variant="ghost" compact disabled={!!busy} onClick={() => { setItems(items.filter((x) => x !== it)); setSel(0); setDone(null); }} aria-label={`Remove ${it.file.name}`}>✕</Button>}
+                    ? <Button variant="ghost" compact onClick={() => downloadBlob(it.blob!, it.name!)} aria-label={tu('downloadAs', { format: it.name! })}><Icon name="download" size={14} /></Button>
+                    : <Button variant="ghost" compact disabled={busy} onClick={() => { setItems(items.filter((x) => x !== it)); setSel(0); setDone(null); }} aria-label={tu('removeItem', { item: it.file.name })}>✕</Button>}
                 </span>
               </li>
             ))}
           </ul>
 
           <fieldset className="hr-raw">
-            <legend>Strength</legend>
+            <legend>{t('strength')}</legend>
             <Row>
-              <Slider id="pn-luma" label="Grain (luminance noise)" unit="%" min={0} max={100} value={pct(mix.luma)} onValue={setOne('luma')} />
-              <Slider id="pn-color" label="Colour speckles" unit="%" min={0} max={100} value={pct(mix.color)} onValue={setOne('color')} />
-              <Slider id="pn-detail" label="Keep detail" unit="%" min={0} max={100} value={pct(mix.detail)} onValue={setOne('detail')} />
+              <Slider id="pn-luma" label={t('grain')} unit="%" min={0} max={100} value={pct(mix.luma)} onValue={setOne('luma')} />
+              <Slider id="pn-color" label={t('speckles')} unit="%" min={0} max={100} value={pct(mix.color)} onValue={setOne('color')} />
+              <Slider id="pn-detail" label={t('detail')} unit="%" min={0} max={100} value={pct(mix.detail)} onValue={setOne('detail')} />
             </Row>
-            <Checkbox label="Set the strength from each photo’s ISO" checked={auto} onChange={(e) => { setAuto(e.target.checked); if (e.target.checked && done) setMix(mixForIso(done.photo.iso)); }} />
+            <Checkbox label={t('auto')} checked={auto} onChange={(e) => { setAuto(e.target.checked); if (e.target.checked && done) setMix(mixForIso(done.photo.iso)); }} />
           </fieldset>
 
           <Note className="small" data-testid="pn-speed">
-            <Icon name="info" size={14} /> How long this takes depends entirely on this device: on its graphics chip when the browser can use it, otherwise on its processor.
-            A 24-megapixel RAW photo can take under a minute on a fast graphics chip, and many minutes on a phone or an older computer. Progress and the time left are shown as it goes.
+            <Icon name="info" size={14} /> {t('speed')}
           </Note>
 
           <Row>
-            <Button variant="primary" icon="ai" disabled={!!busy || !ready} onClick={run}>Remove noise{items.length > 1 ? ' (preview)' : ''}</Button>
-            {items.length > 1 && <Button disabled={!!busy || !ready} onClick={runAll}><Icon name="download" size={15} />All {items.length} photos (ZIP)</Button>}
-            {prog && <Button onClick={() => { stop.current = true; }}>Stop</Button>}
-            <Button variant="ghost" disabled={!!busy} onClick={() => { setItems([]); setDone(null); setSummary(''); setError(''); }}>Clear</Button>
+            <Button variant="primary" icon="ai" disabled={busy || !ready} onClick={run}>{items.length > 1 ? t('runPreview') : t('run')}</Button>
+            {items.length > 1 && <Button disabled={busy || !ready} onClick={runAll}><Icon name="download" size={15} />{t('runAll', { n: items.length })}</Button>}
+            {prog && <Button onClick={() => { stop.current = true; }}>{t('stop')}</Button>}
+            <Button variant="ghost" disabled={busy} onClick={() => { setItems([]); setDone(null); setSummary(''); setError(''); }}>{tu('clear')}</Button>
           </Row>
-          {!ready && <Note>Download the model above first, or use Classic.</Note>}
+          {!ready && <Note>{t('needsModel')}</Note>}
           {prog && (
             <div className="stack" data-testid="pn-progress">
-              <Meter value={prog.total ? prog.done / prog.total : 0} label="Noise removal progress" />
+              <Meter value={prog.total ? prog.done / prog.total : 0} label={t('progress')} />
               <Note aria-live="polite">
-                {prog.total ? `${prog.label} ${Math.min(prog.done + 1, prog.total)} of ${prog.total}` : prog.label}
-                {` · ${clock(elapsed)} so far`}{left !== null ? ` · about ${clock(left)} left` : ''}
+                {prog.step(Math.min(prog.done + 1, prog.total), prog.total)}
+                {' · '}{t('elapsed', { time: clock(elapsed) })}{left !== null && ` · ${t('left', { time: clock(left) })}`}
               </Note>
             </div>
           )}
@@ -276,32 +289,32 @@ export default function PhotoNoiseRemover() {
       {done && (
         <Panel result className="stack" data-testid="pn-result">
           <Note className="muted small" data-testid="pn-info">
-            {done.photo.img.w} × {done.photo.img.h}{done.photo.kind === 'raw' && !done.photo.preview ? ', 16-bit RAW' : ''}{done.photo.camera ? `, ${done.photo.camera}` : ''}{iso ? `, ISO ${iso}` : ''} · {clock(done.seconds)} on {done.where}
-            {done.photo.preview && '. The RAW decoder doesn’t fully support this camera yet, so the camera’s own JPEG inside the file was used.'}
+            {[`${done.photo.img.w} × ${done.photo.img.h}`, done.photo.kind === 'raw' && !done.photo.preview && t('raw16'), done.photo.camera, iso && t('iso', { iso: String(iso) })].filter(Boolean).join(', ')} · {t(done.where, { time: clock(done.seconds) })}
+            {done.photo.preview && `. ${t('cameraJpeg')}`}
           </Note>
-          <div className="up-stage pn-stage" tabIndex={0} role="group" aria-label="Before and after. Click, or use the arrow keys, to choose where the 100% view looks." onClick={pick} onKeyDown={nudge}>
+          <div className="up-stage pn-stage" tabIndex={0} role="group" aria-label={t('stage')} onClick={pick} onKeyDown={nudge}>
             <div className="up-layers">
               <canvas ref={afterC} className="up-img" data-testid="pn-after" />
               <canvas ref={beforeC} className="up-img up-before" aria-hidden="true" style={{ clipPath: `inset(0 ${100 - compare}% 0 0)` }} />
             </div>
           </div>
-          <Slider id="pn-compare" label="Original / cleaned" unit="% original" min={0} max={100} value={compare} onValue={setCompare} />
+          <Slider id="pn-compare" label={t('compare')} shown={t('originalShare', { percent: compare })} min={0} max={100} value={compare} onValue={setCompare} />
           <div className="pn-loupe" data-testid="pn-loupe">
-            <figure><canvas ref={loupeB} aria-label="Original at 100%" role="img" /><figcaption className="small muted">Original, 100%</figcaption></figure>
-            <figure><canvas ref={loupeA} aria-label="Cleaned at 100%" role="img" /><figcaption className="small muted">Cleaned, 100%</figcaption></figure>
+            <figure><canvas ref={loupeB} aria-label={t('originalPicture')} role="img" /><figcaption className="small muted">{t('original')}</figcaption></figure>
+            <figure><canvas ref={loupeA} aria-label={t('cleanedPicture')} role="img" /><figcaption className="small muted">{t('cleaned')}</figcaption></figure>
           </div>
           <Row>
-            <Field label="Save as" className="pn-format"><Segmented<OutFormat> label="Save as" value={format} onChange={setFormat} options={[{ value: 'image/jpeg', label: 'JPEG' }, { value: 'image/png', label: 'PNG' }, { value: 'image/webp', label: 'WebP' }, { value: 'image/avif', label: 'AVIF' }, { value: 'png16', label: 'PNG 16-bit' }, { value: 'tiff16', label: 'TIFF 16-bit' }]} /></Field>
-            {(format === 'image/jpeg' || format === 'image/webp' || format === 'image/avif') && <Slider id="pn-quality" label="Quality" unit="%" min={50} max={100} value={quality} onValue={setQuality} />}
+            <Field label={t('saveAs')} className="pn-format"><Segmented<OutFormat> label={t('saveAs')} value={format} onChange={setFormat} options={[{ value: 'image/jpeg', label: 'JPEG' }, { value: 'image/png', label: 'PNG' }, { value: 'image/webp', label: 'WebP' }, { value: 'image/avif', label: 'AVIF' }, { value: 'png16', label: t('png16') }, { value: 'tiff16', label: t('tiff16') }]} /></Field>
+            {(format === 'image/jpeg' || format === 'image/webp' || format === 'image/avif') && <Slider id="pn-quality" label={t('quality')} unit="%" min={50} max={100} value={quality} onValue={setQuality} />}
           </Row>
           <Row>
-            <Checkbox label="Keep EXIF (camera, date, settings)" checked={keepExif} onChange={(e) => setKeepExif(e.target.checked)} />
-            <Checkbox label="Remove location" checked={keepExif && dropGps} disabled={!keepExif} onChange={(e) => setDropGps(e.target.checked)} />
+            <Checkbox label={t('keepExif')} checked={keepExif} onChange={(e) => setKeepExif(e.target.checked)} />
+            <Checkbox label={t('dropGps')} checked={keepExif && dropGps} disabled={!keepExif} onChange={(e) => setDropGps(e.target.checked)} />
           </Row>
-          {format === 'image/avif' && keepExif && <Note>AVIF files are saved without EXIF.</Note>}
-          {format.endsWith('16') && <Note>16-bit files keep the full tonal range for further editing; they are large{format === 'tiff16' ? ' (TIFF is uncompressed: about 6 bytes per pixel)' : ''}.</Note>}
+          {format === 'image/avif' && keepExif && <Note>{t('avifNote')}</Note>}
+          {format.endsWith('16') && <Note>{t(format === 'tiff16' ? 'tiff16Note' : 'png16Note')}</Note>}
           <Row>
-            <Button variant="primary" icon="download" disabled={!!busy} onClick={saveOne}>{busy === 'save' ? 'Saving…' : `Download ${FORMAT_LABEL[format]}`}</Button>
+            <Button variant="primary" icon="download" disabled={busy} onClick={saveOne}>{task === 'save' ? tu('saving') : tu('downloadAs', { format: FORMAT_LABEL[format] })}</Button>
           </Row>
         </Panel>
       )}

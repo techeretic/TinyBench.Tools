@@ -1,11 +1,16 @@
 // Photo Noise Remover (#12): reading photos into 16-bit pictures, running the AI model, and
 // writing the result with the photo's EXIF. The maths is in photo-denoise.ts.
+import { messages } from '../i18n';
+import en from '../i18n/en/photo-noise-remover';
+import { errorText } from '../i18n/error-text';
 import type { ModelSession } from './ai-runtime';
 import { encodeAvif } from './avif';
 import { CAST_LIMIT, CONTRAST_LIMIT, HeicPool, RawWorker, cameraInfo, encodePixels, looks, mismatch, rawSettings, type RawMeta } from './heic-raw';
 import { kindOf } from './photo-kind';
 import { fromCamera, hasGps, heifExif, jpegWithExif, pngWithExif, readTiff, webpWithExif, writeTiff, type Exif } from './photo-exif';
 import { denoiseTiles, fromLinear16, fromRgba8, imageExif, isoOf, png16, png16Rows, tiff16, toRgba8, TILE, type Img16 } from './photo-denoise';
+
+const t = messages('photo-noise-remover', en);
 
 export type OutFormat = 'image/jpeg' | 'image/png' | 'image/webp' | 'image/avif' | 'png16' | 'tiff16';
 export const FORMAT_EXT: Record<OutFormat, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif', png16: 'png', tiff16: 'tif' };
@@ -37,7 +42,7 @@ export class Reader {
       const r = await this.heic.run(bytes.slice().buffer, 'pixels', 1);
       img = fromRgba8(new Uint8Array(r.pixels!), r.w, r.h);
     } else {
-      const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => { throw new Error('This file couldn’t be read as a photo.'); });
+      const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => { throw new Error(t('notAPhoto')); });
       const c = new OffscreenCanvas(bmp.width, bmp.height), x = c.getContext('2d', { willReadFrequently: true })!;
       x.drawImage(bmp, 0, 0); bmp.close();
       img = fromRgba8(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
@@ -57,7 +62,7 @@ export class Reader {
     const exif = fromCamera(info);
     const camera = [info.make, info.model].filter(Boolean).join(' ') || undefined;
     const d = await this.raw.call<{ width: number; height: number; colors: number; bits: number; data: Uint8Array | Uint16Array }>('imageData');
-    if (!d?.data || d.bits !== 16) throw new Error('This RAW file could not be decoded.');
+    if (!d?.data || d.bits !== 16) throw new Error(errorText({ code: 'rawFailed' }));
     const u16 = d.data instanceof Uint16Array ? d.data : new Uint16Array(d.data.buffer, d.data.byteOffset, d.data.byteLength >> 1);
     const img = fromLinear16(u16, d.width, d.height, d.colors);
     // A camera newer than the decoder comes out tinted and flat: then use its own JPEG preview.
@@ -144,6 +149,6 @@ export async function save(img: Img16, exif: Exif | null, o: SaveOptions): Promi
 export function memoryMessage(e: unknown): string {
   const m = (e as Error)?.message ?? String(e);
   return /alloc|memory|out of range|OOM|buffer|Array buffer/i.test(m)
-    ? 'This device ran out of memory on a photo this big. Try a computer, or a smaller copy of the photo.'
+    ? t('noMemory')
     : m;
 }

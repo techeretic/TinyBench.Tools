@@ -6,6 +6,8 @@ export default {
   download: 'Download',
   downloadAll: 'Download all',
   downloadZip: 'Download all (ZIP)',
+  /** {format} is like "PNG", or the name of a file. */
+  downloadAs: 'Download {format}',
   remove: 'Remove',
   clear: 'Clear',
   cancel: 'Cancel',

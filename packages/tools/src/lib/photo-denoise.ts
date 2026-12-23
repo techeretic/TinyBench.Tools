@@ -8,6 +8,7 @@
 // Both modes make a fully denoised copy of the photo. The luminance, colour and detail sliders
 // then mix the original and that copy (`blend`), so moving a slider never re-runs the model.
 import type { Exif } from './photo-exif';
+import { Stopped } from './stopped';
 
 export interface Img16 { w: number; h: number; data: Uint16Array }
 export interface Mix {
@@ -326,7 +327,7 @@ export async function denoiseTiles(
   let done = 0;
   for (let r = 0; r < ys.length; r++) {
     for (let c = 0; c < xs.length; c++) {
-      if (stop?.()) throw new Error('Stopped.');
+      if (stop?.()) throw new Stopped();
       const res = await model(tileInput(img, xs[c], ys[r], tile));
       const x0 = xs[c], ov = c ? xs[c - 1] + tile - x0 : 0;
       for (let i = 0; i < tile; i++) {
@@ -471,9 +472,4 @@ export function imageExif(b: Uint8Array): Uint8Array | null {
     }
   }
   return null;
-}
-
-/** Name of the denoised file. */
-export function outName(name: string, ext: string) {
-  return `${name.replace(/\.[^.]+$/, '') || 'photo'}-denoised.${ext}`;
 }
