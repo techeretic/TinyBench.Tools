@@ -1,0 +1,15 @@
+{
+  "preview": "Aperçu",
+  "layers": "Calques :",
+  "add": "+ Ajouter",
+  "x": "Décalage X",
+  "y": "Décalage Y",
+  "blur": "Flou",
+  "spread": "Étalement",
+  "opacity": "Opacité",
+  "inset": "Intérieure",
+  "page": "Fond",
+  "box": "Boîte",
+  "radius": "Rayon des coins",
+  "px": "{n} px"
+}

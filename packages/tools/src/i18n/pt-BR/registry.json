@@ -1977,6 +1977,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "box-shadow-generator": {
+      "name": "Gerador de sombra CSS",
+      "summary": "Sombras box-shadow do CSS em camadas, com prévia ao vivo.",
+      "description": "Crie sombras CSS (box-shadow) suaves e em camadas, com controles de deslocamento, desfoque, expansão, cor e sombra interna, ou comece com uma das sombras prontas.",
+      "keywords": [
+        "gerador de sombra css",
+        "gerador de box shadow",
+        "box-shadow",
+        "sombra css",
+        "sombra em css",
+        "sombra interna css",
+        "sombra suave",
+        "elevação",
+        "drop shadow"
+      ],
+      "howTo": [
+        "Escolha uma sombra pronta ou ajuste os controles.",
+        "Adicione camadas para deixar as sombras mais suaves.",
+        "Copie o CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

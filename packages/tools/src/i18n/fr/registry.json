@@ -2074,6 +2074,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "box-shadow-generator": {
+      "name": "Générateur d’ombres CSS",
+      "summary": "Des ombres CSS box-shadow superposées, avec un aperçu en direct.",
+      "description": "Créez des ombres CSS (box-shadow) douces et superposées en réglant le décalage, le flou, l’étalement, la couleur et l’ombre intérieure, ou partez d’une ombre toute prête.",
+      "keywords": [
+        "générateur ombre css",
+        "générateur box shadow",
+        "box-shadow",
+        "ombre css",
+        "ombre portée css",
+        "ombre intérieure css",
+        "ombre douce",
+        "élévation",
+        "drop shadow"
+      ],
+      "howTo": [
+        "Choisissez une ombre toute prête ou déplacez les curseurs.",
+        "Ajoutez des calques pour des ombres plus douces.",
+        "Copiez le CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

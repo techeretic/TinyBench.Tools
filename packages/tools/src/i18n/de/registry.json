@@ -2030,6 +2030,30 @@
       "faq": [
         "privacy"
       ]
+    },
+    "box-shadow-generator": {
+      "name": "Box-Shadow-Generator",
+      "summary": "Mehrschichtige CSS-Schatten mit Live-Vorschau.",
+      "description": "Erstelle weiche, mehrschichtige CSS-Schatten (box-shadow) mit Reglern für Versatz, Unschärfe, Ausbreitung und Farbe und mit Schatten nach innen, oder starte mit einer Vorlage.",
+      "keywords": [
+        "box shadow generator",
+        "css schatten",
+        "css schatten generator",
+        "schatten generator",
+        "box-shadow",
+        "innerer schatten css",
+        "weicher schatten",
+        "schlagschatten css",
+        "drop shadow"
+      ],
+      "howTo": [
+        "Wähle eine Vorlage aus oder stelle die Regler ein.",
+        "Füge Ebenen hinzu, um weichere Schatten zu bekommen.",
+        "Kopiere das CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

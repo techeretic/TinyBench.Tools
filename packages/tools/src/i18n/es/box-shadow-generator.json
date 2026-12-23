@@ -1,0 +1,15 @@
+{
+  "preview": "Vista previa",
+  "layers": "Capas:",
+  "add": "+ Añadir",
+  "x": "Desplazamiento X",
+  "y": "Desplazamiento Y",
+  "blur": "Desenfoque",
+  "spread": "Expansión",
+  "opacity": "Opacidad",
+  "inset": "Interior",
+  "page": "Fondo",
+  "box": "Caja",
+  "radius": "Radio de las esquinas",
+  "px": "{n} px"
+}

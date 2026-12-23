@@ -1,0 +1,15 @@
+{
+  "preview": "Vorschau",
+  "layers": "Ebenen:",
+  "add": "+ Hinzufügen",
+  "x": "X-Versatz",
+  "y": "Y-Versatz",
+  "blur": "Unschärfe",
+  "spread": "Ausbreitung",
+  "opacity": "Deckkraft",
+  "inset": "Innen",
+  "page": "Hintergrund",
+  "box": "Box",
+  "radius": "Eckenradius",
+  "px": "{n} px"
+}
