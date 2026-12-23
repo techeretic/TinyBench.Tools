@@ -37,7 +37,15 @@ const city = (z: string) => (z in cities ? tCity(z as keyof typeof cities) : eng
 const zoneName = (z: string) => (city(z) === english(z) ? z : `${z} · ${city(z)}`);
 /** Without accents or capitals, to compare what someone typed. */
 const bare = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
-const findZone = (typed: string) => { const q = bare(typed); return [(z: string) => z, zoneName, city, english].reduce<string | undefined>((found, name) => found ?? ZONES.find((z) => bare(name(z)) === q), undefined); };
+/** Two names of one zone: browsers list the old one, and people type either. */
+const TWIN: Record<string, string> = { 'Europe/Kiev': 'Europe/Kyiv', 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Rangoon': 'Asia/Yangon', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'America/Buenos_Aires': 'America/Argentina/Buenos_Aires', 'America/Godthab': 'America/Nuuk' };
+/** Every name a person may type for a zone: its id, its city in the page's language and in English, the other name of the zone, and a name that used to be right. */
+const names = (z: string) => {
+  const twin = TWIN[z] ?? z;
+  const former = `former:${z}`;
+  return [z, zoneName(z), city(z), english(z), city(twin), english(twin), former in cities ? tCity(former as keyof typeof cities) : ''];
+};
+const findZone = (typed: string) => { const q = bare(typed); return q ? ZONES.find((z) => names(z).some((n) => bare(n) === q)) : undefined; };
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function TimeZoneConverter() {

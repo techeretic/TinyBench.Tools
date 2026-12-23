@@ -153,6 +153,8 @@ export default {
   'Europe/Kaliningrad': 'Kaliningrad',
   'Europe/Kiev': 'Kiev',
   'Europe/Kyiv': 'Kyiv',
+  /** Not shown. The name that people still type, and that used to be right in your language: it finds the city. */
+  'former:Europe/Kiev': 'Kiev',
   'Europe/Lisbon': 'Lisbon',
   'Europe/Ljubljana': 'Ljubljana',
   'Europe/London': 'London',

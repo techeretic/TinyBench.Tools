@@ -1795,7 +1795,9 @@ test('time-zone-converter', async ({ page }) => {
 });
 
 test('time-zone-converter: a city is found by its name in the page\'s language', async ({ page }) => {
-  for (const [language, typed, zone, shown] of [['es', 'nueva york', 'America/New_York', 'Nueva York'], ['fr', 'Pékin', '', ''], ['de', 'Warschau', 'Europe/Warsaw', 'Warschau'], ['pt-BR', 'xangai', 'Asia/Shanghai', 'Xangai'], ['de', 'Lisbon', 'Europe/Lisbon', 'Lissabon']]) {
+  for (const [language, typed, zone, shown] of [['es', 'nueva york', 'America/New_York', 'Nueva York'], ['fr', 'Pékin', '', ''], ['de', 'Warschau', 'Europe/Warsaw', 'Warschau'], ['pt-BR', 'xangai', 'Asia/Shanghai', 'Xangai'], ['de', 'Lisbon', 'Europe/Lisbon', 'Lissabon'],
+    // Kyjiw today in German; the old "Kiew", the English "Kiev" and "Kyiv" find it too.
+    ['de', 'kyjiw', 'Europe/Kiev', 'Kyjiw'], ['de', 'Kiew', 'Europe/Kiev', 'Kyjiw'], ['de', 'Kyiv', 'Europe/Kiev', 'Kyjiw'], ['es', 'Kyiv', 'Europe/Kiev', 'Kiev'], ['fr', 'calcutta', 'Asia/Calcutta', 'Calcutta'], ['en', 'Kolkata', 'Asia/Calcutta', 'Calcutta']]) {
     await page.goto('/tools/slug-generator/');
     await page.evaluate(() => localStorage.setItem('pa:tz-list', '["Asia/Tokyo"]'));
     await page.goto(`/tools/time-zone-converter/?lang=${language}`, { waitUntil: 'networkidle' });
@@ -1808,8 +1810,9 @@ test('time-zone-converter: a city is found by its name in the page\'s language',
 
 test('time-zone-converter: the English cities are the ones in the zones', async () => {
   const cities = (await import('../src/i18n/en/cities')).default;
-  for (const [zone, city] of Object.entries(cities)) {
-    expect(city).toBe(zone.split('/').pop()!.replace(/_/g, ' '));
+  for (const [key, city] of Object.entries(cities)) {
+    const zone = key.replace(/^former:/, ''); // a name that used to be right: it finds the zone, and is never shown
+    if (zone === key) expect(city).toBe(zone.split('/').pop()!.replace(/_/g, ' '));
     expect(() => new Intl.DateTimeFormat('en', { timeZone: zone }), zone).not.toThrow();
   }
 });
