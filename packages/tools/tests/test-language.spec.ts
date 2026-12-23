@@ -2813,9 +2813,9 @@ async function aiServer(page: Page, answer: (asked: string) => string | Promise<
 }
 const aiNames = ['Server A', 'Server B', 'model-a', 'model-b', 'localhost:9999', 'ai.example.com', 'AI Chat'];
 
-// The answers come from a made-up server and a stand-in model: the real ones are 250 MB and more. Not here: a model that
-// can't start, and a provider's own errors, which are AI Chat's.
-test('summarize-rewrite', async ({ page }) => {
+// The answers come from a made-up server and a stand-in model: the real ones are 250 MB and more. Not here: a
+// provider's own errors, which are AI Chat's.
+test('summarize-rewrite', async ({ page, errors }) => {
   test.setTimeout(120_000);
   const tool = page.locator('.tool-root');
   const provider = page.getByRole('radio', { name: /Ýóúr ÁÍ próvídér/ });
@@ -2893,6 +2893,23 @@ test('summarize-rewrite', async ({ page }) => {
   await button(page, /Shórtér/).click();
   await expect(page.getByTestId('sr-info')).toContainText(/2 párts, [\d.]+ s íñ áll, óñ thís dévíçé/, { timeout: 60_000 });
   expect(await heard()).toContain('Stártíñg thé módél…');
+
+  // A model that can't start, and one that was deleted in another tab.
+  await page.route(/llm\.worker/, (r) => r.abort());
+  for (const says of ['Thé módél çóúld ñót stárt', 'Thís módél ís ñót dówñlóádéd ýét']) {
+    await openInTestLanguage(page, 'summarize-rewrite');
+    await page.getByRole('radio', { name: /Smáll/ }).click();
+    await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+    if (says.includes('dówñ')) {
+      await page.unroute(/llm\.worker/);
+      await page.evaluate(async () => (await (await navigator.storage.getDirectory()).getDirectoryHandle('ai-models')).removeEntry('ask-small-v1', { recursive: true }));
+    }
+    await page.locator('#sr-text').fill('Un deux trois.');
+    await button(page, /Shórtér/).click();
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...ok);
+  }
+  allowConsole(errors, /llm\.worker/);
 });
 
 // The search model is the real one, from the test server. The answers come from a made-up server and a stand-in model.

@@ -24,5 +24,6 @@
   "stopped": "Le téléchargement s’est arrêté.",
   "notStarted": "Le modèle n’a pas pu démarrer.",
   "needed": "Téléchargez d’abord le modèle ci-dessus.",
-  "starting": "Démarrage du modèle…"
+  "starting": "Démarrage du modèle…",
+  "notSaved": "Ce modèle n’est pas encore téléchargé."
 }

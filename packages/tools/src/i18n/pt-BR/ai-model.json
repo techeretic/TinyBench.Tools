@@ -24,5 +24,6 @@
   "stopped": "O download parou.",
   "notStarted": "Não foi possível iniciar o modelo.",
   "needed": "Primeiro baixe o modelo acima.",
-  "starting": "Iniciando o modelo…"
+  "starting": "Iniciando o modelo…",
+  "notSaved": "Este modelo ainda não foi baixado."
 }

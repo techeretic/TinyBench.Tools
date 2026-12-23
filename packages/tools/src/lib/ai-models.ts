@@ -11,6 +11,10 @@
 // without meta.json is a partial download that can resume.
 import { assetUrl, toolsConfig } from '../config';
 import { models as builtIn } from './ai-catalog.js';
+import { messages } from '../i18n';
+import en from '../i18n/en/ai-model';
+
+const t = messages('ai-model', en);
 
 export interface ModelFile {
   /** Path in the model's folder (or the hosted repo), e.g. "onnx/model_fp16.onnx". */
@@ -194,7 +198,7 @@ export async function clearModels(): Promise<void> {
 /** A saved model file, for the runtime to open. */
 export async function modelFile(m: ModelSpec, path = m.files[0].path): Promise<File> {
   const dir = await modelDir(m.id);
-  if (!dir) throw new Error('This model is not downloaded yet.');
+  if (!dir) throw new Error(t('notSaved'));
   return (await dir.getFileHandle(storedName(path))).getFile();
 }
 

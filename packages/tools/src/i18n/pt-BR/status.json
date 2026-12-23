@@ -76,7 +76,8 @@
     "stopped": "checked:02e429b5",
     "notStarted": "checked:a4621a36",
     "needed": "checked:7c98af3a",
-    "starting": "checked:6ff96f92"
+    "starting": "checked:6ff96f92",
+    "notSaved": "draft:0e73ac50"
   },
   "alt-text": {
     "english": "checked:8a64c9dd",

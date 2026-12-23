@@ -24,5 +24,6 @@
   "stopped": "Der Download wurde abgebrochen.",
   "notStarted": "Das Modell konnte nicht gestartet werden.",
   "needed": "Lade zuerst oben das Modell herunter.",
-  "starting": "Modell wird gestartet …"
+  "starting": "Modell wird gestartet …",
+  "notSaved": "Dieses Modell ist noch nicht heruntergeladen."
 }
