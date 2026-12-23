@@ -1,7 +1,7 @@
 // The tools whose text is all in message files (#64), in the test language: every screen a person
 // can get to has no plain English left, nothing is cut off on a phone, and the tool still works.
 import type { Page } from '@playwright/test';
-import { expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
+import { allowConsole, expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
 
 const file = (name: string) => FIXTURES + name;
 const broken = { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') };
@@ -163,6 +163,34 @@ test('rotate-pdf', async ({ page }) => {
     await expect(page.locator('.error')).toBeVisible();
     await clean(page);
   }
+});
+
+test('pdf-page-numbers', async ({ page, errors }) => {
+  await openInTestLanguage(page, 'pdf-page-numbers');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await add(page, file('mixed.pdf'));
+  const preview = page.locator('.panel img');
+  await expect(preview).toBeVisible();
+  await clean(page);
+  // The numbers on the pages are in the page's language too.
+  expect(await page.locator('#pn-format').inputValue()).toMatch(/Págé \{n\} óf \{total\}/);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Ñúmbér 3 págés/).click()]);
+  expect(d.suggestedFilename()).toMatch(/ñúmbéréd\.pdf/);
+  await page.locator('#pn-format').selectOption('custom');
+  await clean(page, '{n}', '{total}');
+  await page.locator('#pn-custom').fill('{n} 🚀');
+  await expect(page.locator('.error')).toContainText('🚀');
+  await clean(page, '{n}', '{total}');
+  await page.route('**/vendor/fonts/manifest-*.json', (r) => r.fulfill({ status: 500 }));
+  await page.locator('input[type=checkbox]').nth(1).check(); // bold has fonts of its own
+  await expect(page.locator('.error')).toContainText('fóñts');
+  await clean(page, '{n}', '{total}');
+  allowConsole(errors, /500 \(Internal Server Error\)/);
 });
 
 test('image-compressor', async ({ page }) => {

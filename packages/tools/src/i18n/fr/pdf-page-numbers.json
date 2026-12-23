@@ -1,0 +1,20 @@
+{
+  "position": "Position",
+  "top": "Haut",
+  "bottom": "Bas",
+  "left": "Gauche",
+  "center": "Centre",
+  "right": "Droite",
+  "custom": "Personnalisé…",
+  "customLabel": "Format personnalisé : {n} est le numéro de la page, {total} le dernier numéro",
+  "start": "Commencer à",
+  "margin": "Marge : {size} pt",
+  "skipFirst": "Ignorer la première page (couverture)",
+  "save": {
+    "one": "Numéroter {n} page",
+    "other": "Numéroter {n} pages"
+  },
+  "saving": "Numérotation…",
+  "preview": "Aperçu de la page numérotée",
+  "fileName": "{name}-numerote.pdf"
+}

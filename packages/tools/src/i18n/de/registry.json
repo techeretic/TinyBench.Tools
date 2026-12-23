@@ -306,6 +306,31 @@
         }
       ]
     },
+    "pdf-page-numbers": {
+      "name": "Seitenzahlen in PDF einfügen",
+      "summary": "Schreib Seitenzahlen auf die Seiten eines PDFs.",
+      "description": "Füge einem PDF Seitenzahlen wie „3“ oder „Seite 3 von 12“ hinzu. Du bestimmst Position, Größe, Startzahl und welche Seiten nummeriert werden.",
+      "keywords": [
+        "seitenzahlen in pdf einfügen",
+        "pdf seitenzahlen",
+        "pdf nummerieren",
+        "pdf seiten nummerieren",
+        "seitennummern pdf",
+        "pdf paginieren",
+        "pdf seitenzahlen hinzufügen",
+        "fußzeile",
+        "paginierung"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Wähle Position, Format und Startzahl.",
+        "Speichere das nummerierte PDF."
+      ],
+      "faq": [
+        "privacy",
+        "scripts"
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

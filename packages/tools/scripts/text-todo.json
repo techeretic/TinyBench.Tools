@@ -96,7 +96,6 @@
  "src/tools/impl/object-eraser.tsx",
  "src/tools/impl/palette-generator.tsx",
  "src/tools/impl/pdf-metadata.tsx",
- "src/tools/impl/pdf-page-numbers.tsx",
  "src/tools/impl/photo-editor.tsx",
  "src/tools/impl/photo-noise-remover.tsx",
  "src/tools/impl/portrait-blur.tsx",

@@ -293,6 +293,31 @@
         }
       ]
     },
+    "pdf-page-numbers": {
+      "name": "Numerar páginas de PDF",
+      "summary": "Pon números de página en un PDF.",
+      "description": "Añade a un PDF números de página como «3» o «Página 3 de 12». Elige la posición, el tamaño, el número inicial y qué páginas numerar.",
+      "keywords": [
+        "numerar pdf",
+        "numerar páginas pdf",
+        "poner número de página a un pdf",
+        "agregar números de página pdf",
+        "insertar número de página",
+        "enumerar pdf",
+        "foliar pdf",
+        "paginar pdf",
+        "pie de página"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Elige la posición, el formato y el número inicial.",
+        "Guarda el PDF numerado."
+      ],
+      "faq": [
+        "privacy",
+        "scripts"
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",

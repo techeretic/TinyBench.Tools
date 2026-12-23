@@ -318,6 +318,32 @@
         }
       ]
     },
+    "pdf-page-numbers": {
+      "name": "Numéroter les pages d’un PDF",
+      "summary": "Ajoutez des numéros de page à un PDF.",
+      "description": "Ajoutez à un PDF des numéros de page comme « 3 » ou « Page 3 sur 12 ». Choisissez la position, la taille, le premier numéro et les pages à numéroter.",
+      "keywords": [
+        "numéroter pages pdf",
+        "numéroter un pdf",
+        "numéroter pdf",
+        "numéro de page pdf",
+        "ajouter numéro de page pdf",
+        "insérer numéro de page pdf",
+        "numérotation pdf",
+        "pagination pdf",
+        "paginer pdf",
+        "pied de page pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Choisissez une position, un format et le premier numéro.",
+        "Enregistrez le PDF numéroté."
+      ],
+      "faq": [
+        "privacy",
+        "scripts"
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

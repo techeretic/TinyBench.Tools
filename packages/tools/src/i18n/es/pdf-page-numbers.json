@@ -1,0 +1,20 @@
+{
+  "position": "Posición",
+  "top": "Arriba",
+  "bottom": "Abajo",
+  "left": "Izquierda",
+  "center": "Centro",
+  "right": "Derecha",
+  "custom": "Personalizado…",
+  "customLabel": "Formato personalizado: {n} es el número de página y {total}, el último",
+  "start": "Empezar en",
+  "margin": "Margen: {size} pt",
+  "skipFirst": "Omitir la primera página (portada)",
+  "save": {
+    "one": "Numerar {n} página",
+    "other": "Numerar {n} páginas"
+  },
+  "saving": "Numerando…",
+  "preview": "Vista previa de la página numerada",
+  "fileName": "{name}-numerado.pdf"
+}
