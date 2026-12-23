@@ -4,19 +4,18 @@
 import { Template } from '@huggingface/jinja';
 
 export interface Family {
-  id: string;
-  /** Generic name shown in the tool (the exact published tokenizer is named by the model notice). */
-  label: string;
+  /** Its generic name is a message of the tool (the exact published tokenizer is named by the model notice). */
+  id: 'tok-200k-v1' | 'tok-100k-v1' | 'tok-152k-v1' | 'tok-131k-v1' | 'tok-128k-v1';
   /** How chat messages are wrapped: by the tokenizer's own chat template, or estimated. */
   chat: 'template' | 'estimate';
 }
 
 export const FAMILIES: Family[] = [
-  { id: 'tok-200k-v1', label: 'Large chat models, 200k vocabulary', chat: 'estimate' },
-  { id: 'tok-100k-v1', label: 'Earlier large chat models, 100k vocabulary', chat: 'estimate' },
-  { id: 'tok-152k-v1', label: 'Open-weight models, 152k vocabulary', chat: 'template' },
-  { id: 'tok-131k-v1', label: 'Open-weight models, 131k vocabulary', chat: 'template' },
-  { id: 'tok-128k-v1', label: 'Open-weight models, 128k vocabulary', chat: 'template' },
+  { id: 'tok-200k-v1', chat: 'estimate' },
+  { id: 'tok-100k-v1', chat: 'estimate' },
+  { id: 'tok-152k-v1', chat: 'template' },
+  { id: 'tok-131k-v1', chat: 'template' },
+  { id: 'tok-128k-v1', chat: 'template' },
 ];
 
 export const WINDOWS = [8_000, 32_000, 128_000, 200_000, 1_000_000];
@@ -26,6 +25,11 @@ export const windowLabel = (n: number) => (n >= 1_000_000 ? `${n / 1_000_000}M` 
 
 export interface Message { role: string; content: string; name?: string }
 
+/** What is wrong with the messages: a message of the tool. `number` is the place in the list. */
+export class BadMessages extends Error {
+  constructor(readonly key: 'notJson' | 'notList' | 'noRole' | 'badContent', readonly number = 0) { super(key); }
+}
+
 /**
  * Messages from JSON: an array of { role, content }, or an object with a `messages` array.
  * Content may be a string or a list of parts; text parts are joined, other parts are skipped
@@ -33,12 +37,12 @@ export interface Message { role: string; content: string; name?: string }
  */
 export function parseMessages(json: string): { messages: Message[]; skipped: number } {
   let data: unknown;
-  try { data = JSON.parse(json); } catch (e) { throw new Error(`Not valid JSON: ${(e as Error).message}`); }
+  try { data = JSON.parse(json); } catch { throw new BadMessages('notJson'); }
   const list = Array.isArray(data) ? data : (data as { messages?: unknown })?.messages;
-  if (!Array.isArray(list)) throw new Error('Expected an array of messages, or an object with a "messages" array.');
+  if (!Array.isArray(list)) throw new BadMessages('notList');
   let skipped = 0;
   const messages = list.map((m, i) => {
-    if (!m || typeof m !== 'object' || typeof (m as Message).role !== 'string') throw new Error(`Message ${i + 1} has no "role".`);
+    if (!m || typeof m !== 'object' || typeof (m as Message).role !== 'string') throw new BadMessages('noRole', i + 1);
     const raw = (m as { content?: unknown }).content;
     let content = '';
     if (typeof raw === 'string') content = raw;
@@ -50,7 +54,7 @@ export function parseMessages(json: string): { messages: Message[]; skipped: num
         skipped++;
         return '';
       }).join('');
-    } else if (raw != null) throw new Error(`Message ${i + 1} has content that is neither text nor a list of parts.`);
+    } else if (raw != null) throw new BadMessages('badContent', i + 1);
     const name = (m as Message).name;
     return { role: (m as Message).role, content, ...(typeof name === 'string' ? { name } : {}) };
   });
@@ -106,6 +110,7 @@ export interface Price { label: string; perMillion: number }
 /** Cost of `tokens` at a price per million tokens. */
 export const cost = (tokens: number, perMillion: number) => (tokens * perMillion) / 1_000_000;
 
+/** With a point as the decimal sign: the page puts its own there. */
 export function formatMoney(v: number): string {
   if (!Number.isFinite(v)) return '';
   if (v === 0) return '0';

@@ -3156,6 +3156,54 @@
           "a": "Les PDF contenant du texte, le texte brut et les fichiers Markdown. Les pages PDF scannées peuvent d’abord être lues par OCR, directement dans l’outil."
         }
       ]
+    },
+    "token-counter": {
+      "name": "Compteur de tokens",
+      "summary": "Comptez les tokens d’un prompt ou de messages de chat avec les tokenizers de plusieurs modèles d’IA, avec contexte et coût.",
+      "description": "Collez un prompt, un document ou des messages de chat et voyez exactement combien de tokens cela représente pour les tokenizers des grands modèles de chat courants et des modèles à poids ouverts. Voyez quelle part d’une fenêtre de contexte de 8k à 1M il occupe, estimez le coût avec les prix que vous saisissez et affichez les tokens eux-mêmes, colorés un par un. Le compte correspond exactement aux tokenizers publiés. Les fichiers du tokenizer se téléchargent une seule fois et votre texte ne quitte jamais votre appareil.",
+      "keywords": [
+        "compteur de tokens",
+        "compter les tokens",
+        "token counter",
+        "calculateur de tokens",
+        "tokens d’un prompt",
+        "combien de tokens",
+        "tokenizer en ligne",
+        "tokeniseur",
+        "jetons ia",
+        "calculer le coût d’un prompt",
+        "fenêtre de contexte",
+        "tokens par mot",
+        "compter les tokens de messages de chat",
+        "tokenizer bpe"
+      ],
+      "howTo": [
+        "Choisissez un tokenizer et téléchargez-le une seule fois (4 à 10 Mo). Les autres que vous téléchargez sont comptés en parallèle.",
+        "Collez du texte ou déposez un fichier, ou passez à « Messages de chat » et collez une liste de messages en JSON.",
+        "Lisez le compte, les barres de fenêtre de contexte et le coût selon les prix que vous saisissez, et cochez « Afficher les tokens » pour voir comment le texte a été découpé."
+      ],
+      "faq": [
+        {
+          "q": "Les comptes sont-ils exacts ?",
+          "a": "Oui, pour chaque tokenizer publié : ils correspondent, token par token, aux implémentations de référence sur notre jeu de tests (prose, code, nombreuses langues et emojis). Un service peut ajouter quelques tokens à lui, pour des définitions d’outils, des images ou des instructions cachées."
+        },
+        {
+          "q": "Comment les messages de chat sont-ils comptés ?",
+          "a": "Pour les tokenizers à poids ouverts, les messages sont entourés par le modèle de chat (template) publié avec le modèle, exactement comme celui-ci les voit. Quand aucun template n’est publié, on estime 3 tokens de plus par message et 3 autres pour la réponse, et le résultat est signalé comme une estimation."
+        },
+        {
+          "q": "Pourquoi n’y a-t-il pas de prix ?",
+          "a": "Les prix changent souvent et dépendent de la formule : aucun n’est donc fourni. Saisissez les prix par million de tokens que vous payez ; ils sont enregistrés uniquement dans ce navigateur."
+        },
+        {
+          "q": "Mon texte est-il envoyé ?",
+          "a": "Non. Le comptage se fait dans votre navigateur. Seuls les fichiers du tokenizer sont téléchargés, une seule fois, depuis l’adresse affichée sur la page."
+        },
+        {
+          "q": "Pourquoi le même texte donne-t-il des comptes différents ?",
+          "a": "Chaque tokenizer a son propre vocabulaire. Les vocabulaires plus grands demandent en général moins de tokens, et ce sont les langues autres que l’anglais, le code et les emojis qui varient le plus."
+        }
+      ]
     }
   }
 }

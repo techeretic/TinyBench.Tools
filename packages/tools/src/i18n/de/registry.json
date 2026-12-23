@@ -3118,6 +3118,54 @@
           "a": "PDFs mit Text, reinen Text und Markdown-Dateien. Gescannte PDF-Seiten können vorher per OCR gelesen werden, direkt im Tool."
         }
       ]
+    },
+    "token-counter": {
+      "name": "Token-Zähler",
+      "summary": "Zähle die Token in einem Prompt oder in Chatnachrichten mit den Tokenizern mehrerer KI-Modelle, mit Kontext und Kosten.",
+      "description": "Füge einen Prompt, ein Dokument oder Chatnachrichten ein und sieh genau, wie viele Token das für die Tokenizer verbreiteter großer Chatmodelle und Open-Weight-Modelle sind. Sieh, wie viel davon ein Kontextfenster von 8k bis 1M füllt, schätze die Kosten mit den Preisen, die du eingibst, und lass dir die Token selbst anzeigen, einzeln eingefärbt. Die Zählung stimmt genau mit den veröffentlichten Tokenizern überein. Die Tokenizer-Dateien werden einmalig heruntergeladen, und dein Text verlässt dein Gerät nie.",
+      "keywords": [
+        "token zähler",
+        "token zählen",
+        "tokens zählen",
+        "token counter",
+        "token rechner",
+        "tokenizer online",
+        "prompt token zählen",
+        "wie viele token",
+        "prompt kosten berechnen",
+        "kontextfenster rechner",
+        "token pro wort",
+        "chatnachrichten token zählen",
+        "bpe tokenizer",
+        "ki token"
+      ],
+      "howTo": [
+        "Wähle einen Tokenizer und lade ihn einmalig herunter (4 bis 10 MB). Weitere, die du herunterlädst, zählen nebeneinander mit.",
+        "Füge Text ein oder lege eine Datei ab, oder wechsle zu „Chatnachrichten“ und füge eine JSON-Liste mit Nachrichten ein.",
+        "Lies die Anzahl, die Balken der Kontextfenster und die Kosten zu deinen Preisen ab, und setze das Häkchen bei „Token anzeigen“, um zu sehen, wie der Text zerlegt wurde."
+      ],
+      "faq": [
+        {
+          "q": "Sind die Zahlen exakt?",
+          "a": "Ja, für jeden veröffentlichten Tokenizer: Sie stimmen bei unseren Testtexten aus Prosa, Code, vielen Sprachen und Emojis Token für Token mit den Referenzimplementierungen überein. Ein Dienst kann einige eigene Token hinzufügen, für Tool-Definitionen, Bilder oder verborgene Anweisungen."
+        },
+        {
+          "q": "Wie werden Chatnachrichten gezählt?",
+          "a": "Bei den Open-Weight-Tokenizern werden die Nachrichten mit der veröffentlichten Chatvorlage des jeweiligen Modells verpackt, genau so, wie das Modell sie sieht. Wo keine Vorlage veröffentlicht ist, kommen pro Nachricht geschätzte 3 Token und für die Antwort 3 weitere hinzu, und das Ergebnis ist als geschätzt gekennzeichnet."
+        },
+        {
+          "q": "Warum gibt es keine Preise?",
+          "a": "Preise ändern sich oft und hängen vom Tarif ab, deshalb sind keine eingebaut. Gib die Preise pro Million Token ein, die du zahlst; sie werden nur in diesem Browser gespeichert."
+        },
+        {
+          "q": "Wird mein Text hochgeladen?",
+          "a": "Nein. Gezählt wird in deinem Browser. Nur die Tokenizer-Dateien werden heruntergeladen, einmalig, von der auf der Seite angezeigten Adresse."
+        },
+        {
+          "q": "Warum ergibt derselbe Text unterschiedliche Zahlen?",
+          "a": "Jeder Tokenizer hat seinen eigenen Wortschatz. Größere Wortschätze brauchen meist weniger Token, und am stärksten schwanken andere Sprachen als Englisch, Code und Emojis."
+        }
+      ]
     }
   }
 }

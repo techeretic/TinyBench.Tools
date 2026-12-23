@@ -67,6 +67,10 @@ test('chat messages: exact by template, estimated without one', async ({ page })
   await expect(page.getByText(/published chat template/)).toBeVisible();
   await page.getByLabel('Messages as JSON').fill('[{"content": "no role"}]');
   await expect(page.getByText('Message 1 has no "role".')).toBeVisible();
+  await page.getByLabel('Messages as JSON').fill('{"x": 1}');
+  await expect(page.getByText('Expected an array of messages, or an object with a "messages" array.')).toBeVisible();
+  await page.getByLabel('Messages as JSON').fill('[{]');
+  await expect(page.getByText('Not valid JSON: Expected a quoted name (line 1, column 3)')).toBeVisible();
 });
 
 test('cost from your own prices, kept on this device', async ({ page }) => {
@@ -139,8 +143,8 @@ test('tokenizer features: chained splits, gaps kept, whole words first, byte pie
 
 test('messages, estimates and money', () => {
   expect(parseMessages('[{"role":"user","content":"hi","name":"ann"}]').messages).toEqual([{ role: 'user', content: 'hi', name: 'ann' }]);
-  expect(() => parseMessages('{"x":1}')).toThrow(/array of messages/);
-  expect(() => parseMessages('{')).toThrow(/Not valid JSON/);
+  expect(() => parseMessages('{"x":1}')).toThrow(expect.objectContaining({ key: 'notList' }));
+  expect(() => parseMessages('{')).toThrow(expect.objectContaining({ key: 'notJson' }));
   const count = (s: string) => s.length;
   expect(estimateChat([{ role: 'user', content: 'abcd' }, { role: 'assistant', content: 'xy', name: 'b' }], count)).toBe(3 + (3 + 4 + 4) + (3 + 9 + 2 + 2));
   expect(formatMoney(cost(1500, 2.5))).toBe('0.0037');

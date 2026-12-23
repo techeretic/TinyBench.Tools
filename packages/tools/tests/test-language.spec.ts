@@ -2963,6 +2963,58 @@ test('ask-documents', async ({ page }) => {
   await clean(page, ...ok, 'Found it.');
 });
 
+const tokenizer = { 'tokenizer.json': 'tok-double/tokenizer.json', 'tokenizer_config.json': 'tok-double/tokenizer_config.json' };
+
+// The tokenizers are 3 KB stand-ins: the real ones are 4 to 10 MB. Not here: a tokenizer file that can't be read.
+test('token-counter', async ({ page }) => {
+  await openInTestLanguage(page, 'token-counter');
+  const tool = page.locator('.tool-root'), text = page.locator('#tc-text');
+  const ok = [...modelText, /^(8|32|128|200)k$/, '1M'];
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  await expect(page.locator('#tc-family option').first()).toContainText('(ñót dówñlóádéd');
+  await clean(page, ...ok);
+  await seedModels(page, { 'tok-200k-v1': { 'tokenizer.json': tokenizer['tokenizer.json'] }, 'tok-152k-v1': tokenizer });
+  await openInTestLanguage(page, 'token-counter');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+  const heard = await listen(page);
+  await text.fill('hello the world 😀 '.repeat(400));
+  await expect(page.getByTestId('tc-tokens')).toHaveText(/^\d,\d{3}$/);
+  await expect(page.getByTestId('tc-compare')).toBeVisible();
+  await text.fill('hello the world 😀 '.repeat(1200));
+  await expect(tool).toContainText(/óvér bý [\d,]+/);
+  expect(await heard()).toContain('Çóúñtíñg…');
+  await tool.locator('input[type=checkbox]').first().check();
+  await expect(tool).toContainText('Shówíñg thé fírst 5,000 tókéñs');
+  await page.getByTestId('tc-pieces').locator('span').first().waitFor();
+  await page.getByTestId('tc-pieces').evaluate((e) => e.setAttribute('data-no-i18n', '')); // the text itself
+  await tool.locator('input[type=checkbox]').last().check();
+  await button(page, /Ádd á príçé/).click();
+  await clean(page, ...ok);
+  await expect(page.getByTestId('tc-pieces').locator('span').first()).toHaveAttribute('title', /^\[tókéñ \d+/);
+
+  // Chat messages: an example, then what is skipped and what is wrong.
+  await page.getByRole('radio', { name: /Çhát mésságés/ }).click();
+  await text.fill('');
+  await clean(page, ...ok, /"\w+"/);
+  await button(page, /Úsé áñ éxámplé/).click();
+  expect(await text.inputValue()).toContain('Hów máñý tókéñs');
+  await expect(tool).toContainText('Mésságé wráppérs áré éstímátéd');
+  await clean(page, ...ok, /"\w+"/);
+  await page.locator('#tc-family').selectOption('tok-152k-v1');
+  await expect(tool).toContainText('Çóúñtéd éxáçtlý');
+  await text.fill('[{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": "hi"}]}]');
+  await expect(tool).toContainText('1 ñóñ-téxt párt wás skíppéd');
+  await clean(page, ...ok, /"\w+"/);
+  for (const [wrong, says] of [['[{]', 'Ñót válíd JSÓÑ: [[Éxpéçtéd á qúótéd ñámé'], ['{}', 'Éxpéçtéd áñ árráý óf mésságés'], ['[{}]', 'Mésságé 1 hás ñó "role"'], ['[{"role": "user", "content": 5}]', 'Mésságé 1 hás çóñtéñt']]) {
+    await text.fill(wrong);
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...ok, /"\w+"/);
+  }
+  await add(page, { name: 'big.txt', mimeType: 'text/plain', buffer: Buffer.alloc(20_000_001, 'a') });
+  await expect(tool).toContainText('big.txt ís óvér 20 MB');
+  await clean(page, ...ok, /"\w+"/);
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;
