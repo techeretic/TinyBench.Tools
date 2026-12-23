@@ -113,9 +113,9 @@ test('SSIM and PSNR match scikit-image', () => {
   expect(frame({ width: 400, height: 300 }, { width: 300, height: 500 }, 'topleft')).toEqual({ w: 400, h: 500 });
   expect(frame({ width: 400, height: 300 }, { width: 300, height: 500 }, 'fit')).toEqual({ w: 400, h: 300 });
   const base = { width: 1, height: 1, mismatchPct: 0, psnr: 50, ms: 0 };
-  expect(verdict({ ...base, maxDelta: 0, mismatched: 0, ssim: 1 })).toMatch(/identical/);
-  expect(verdict({ ...base, maxDelta: 3, mismatched: 0, ssim: 0.999 })).toMatch(/below the threshold/);
-  expect(verdict({ ...base, maxDelta: 90, mismatched: 10, ssim: 0.5 })).toBe('Clearly different.');
+  expect(verdict({ ...base, maxDelta: 0, mismatched: 0, ssim: 1 })).toBe('identical');
+  expect(verdict({ ...base, maxDelta: 3, mismatched: 0, ssim: 0.999 })).toBe('belowThreshold');
+  expect(verdict({ ...base, maxDelta: 90, mismatched: 10, ssim: 0.5 })).toBe('different');
 });
 
 for (const scheme of ['light', 'dark'] as const) {

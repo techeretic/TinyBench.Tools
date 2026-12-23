@@ -3,18 +3,23 @@
 // Tiles are copied from the decoded image without scaling, so PNG tiles are pixel-exact.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '../../components/Icon';
-import { downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
+import { downloadBlob, Dropzone, formatBytes, MARKS, Segmented, tu } from '../../components/ui';
 import { Button, Checkbox, Chip, Chips, ColorInput, ErrorText, Field, Fixed, Note, Panel, Row, Stack } from '../../components/ds';
 import { zipFiles } from '../../lib/pdf';
 import { grid, isEmpty, joinLayout, MAX_CANVAS, spriteFrames, tileName, type Direction, type Fit, type Naming, type Sprite, type Tile } from '../../lib/split';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/image-splitter';
+import imageEn from '../../i18n/en/image';
+
+const t = messages('image-splitter', en);
+const ti = messages('image', imageEn);
 
 type Mode = 'split' | 'join';
 type Kind = 'grid' | 'sprite';
 type Fmt = 'image/png' | 'image/jpeg' | 'image/webp';
 const EXT: Record<Fmt, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
-const PRESETS: { label: string; rows: number; cols: number }[] = [
-  { label: '2 × 2', rows: 2, cols: 2 }, { label: '3 × 3', rows: 3, cols: 3 }, { label: '1 × 3 (carousel)', rows: 1, cols: 3 },
-  { label: '1 × 2', rows: 1, cols: 2 }, { label: '3 × 1 (slices)', rows: 3, cols: 1 }, { label: '2 × 3', rows: 2, cols: 3 },
+const PRESETS: { rows: number; cols: number; use?: 'carousel' | 'slices' }[] = [
+  { rows: 2, cols: 2 }, { rows: 3, cols: 3 }, { rows: 1, cols: 3, use: 'carousel' }, { rows: 1, cols: 2 }, { rows: 3, cols: 1, use: 'slices' }, { rows: 2, cols: 3 },
 ];
 
 interface Pic { file: File; bmp: ImageBitmap; url: string }
@@ -34,7 +39,7 @@ async function encode(c: OffscreenCanvas, type: Fmt) {
 }
 
 function sizeRange(tiles: Tile[]) {
-  const ws = tiles.map((t) => t.w), hs = tiles.map((t) => t.h);
+  const ws = tiles.map((x) => x.w), hs = tiles.map((x) => x.h);
   const r = (a: number[]) => (Math.min(...a) === Math.max(...a) ? `${a[0]}` : `${Math.min(...a)}–${Math.max(...a)}`);
   return `${r(ws)} × ${r(hs)} px`;
 }
@@ -43,7 +48,7 @@ export default function ImageSplitter() {
   const [mode, setMode] = useState<Mode>('split');
   return (
     <Stack>
-      <Segmented<Mode> label="Mode" value={mode} onChange={setMode} options={[{ value: 'split', label: 'Split one image' }, { value: 'join', label: 'Join images' }]} />
+      <Segmented<Mode> label={t('mode')} value={mode} onChange={setMode} options={[{ value: 'split', label: t('split') }, { value: 'join', label: t('join') }]} />
       {mode === 'split' ? <Split /> : <Join />}
     </Stack>
   );
@@ -65,7 +70,7 @@ function Split() {
 
   const load = async (files: File[]) => {
     setError(''); setDone('');
-    try { setPic(await open(files[0])); } catch { setError('Couldn’t read that image. This browser may not support its format.'); }
+    try { setPic(await open(files[0])); } catch { setError(ti('unreadable')); }
   };
 
   const W = pic?.bmp.width ?? 0, H = pic?.bmp.height ?? 0;
@@ -79,86 +84,86 @@ function Split() {
     try {
       const out: { name: string; data: Uint8Array }[] = [];
       let skipped = 0;
-      const rowsN = Math.max(...tiles.map((t) => t.row)) + 1, colsN = Math.max(...tiles.map((t) => t.col)) + 1;
+      const rowsN = Math.max(...tiles.map((x) => x.row)) + 1, colsN = Math.max(...tiles.map((x) => x.col)) + 1;
       let n = 0;
-      for (const t of tiles) {
-        const c = new OffscreenCanvas(t.w, t.h);
+      for (const tile of tiles) {
+        const c = new OffscreenCanvas(tile.w, tile.h);
         const ctx = c.getContext('2d', { willReadFrequently: kind === 'sprite' && sprite.skipEmpty })!;
-        if (fmt === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, t.w, t.h); }
-        ctx.drawImage(pic.bmp, t.x, t.y, t.w, t.h, 0, 0, t.w, t.h);
-        if (kind === 'sprite' && sprite.skipEmpty && isEmpty(ctx.getImageData(0, 0, t.w, t.h).data)) { skipped++; continue; }
+        if (fmt === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, tile.w, tile.h); }
+        ctx.drawImage(pic.bmp, tile.x, tile.y, tile.w, tile.h, 0, 0, tile.w, tile.h);
+        if (kind === 'sprite' && sprite.skipEmpty && isEmpty(ctx.getImageData(0, 0, tile.w, tile.h).data)) { skipped++; continue; }
         const blob = await encode(c, fmt);
-        out.push({ name: tileName(pic.file.name, { ...t, index: n++ }, tiles.length, rowsN, colsN, naming, EXT[fmt]), data: new Uint8Array(await blob.arrayBuffer()) });
+        out.push({ name: tileName(pic.file.name, { ...tile, index: n++ }, tiles.length, rowsN, colsN, naming, EXT[fmt]), data: new Uint8Array(await blob.arrayBuffer()) });
       }
-      if (!out.length) { setError('Every frame is empty. Check the frame size and offset.'); return; }
+      if (!out.length) { setError(t('allEmpty')); return; }
       const zip = await zipFiles(out);
       const stem = pic.file.name.replace(/\.[^.]+$/, '') || 'image';
-      downloadBlob(zip, `${stem}-${kind === 'grid' ? `${rows}x${cols}` : 'frames'}.zip`);
-      setDone(`Saved ${out.length} ${kind === 'grid' ? 'tiles' : 'frames'} in a ZIP (${formatBytes(zip.size)})${skipped ? `, leaving out ${skipped} empty ${skipped === 1 ? 'frame' : 'frames'}` : ''}.`);
-    } catch (e) { setError(`Something went wrong: ${(e as Error).message}`); } finally { setBusy(false); }
+      downloadBlob(zip, kind === 'grid' ? t('tilesFile', { name: stem, grid: `${rows}x${cols}` }) : t('framesFile', { name: stem }));
+      setDone(t(kind === 'grid' ? 'savedTiles' : 'savedFrames', { n: out.length, size: formatBytes(zip.size) }) + (skipped ? ` ${t('leftOut', { n: skipped })}` : ''));
+    } catch (e) { setError(ti('failed', { message: (e as Error).message })); } finally { setBusy(false); }
   };
 
   return (
     <>
-      <Dropzone sample="photo" accept="image/*" multiple={false} onFiles={load}>{pic ? <>{pic.file.name} ({W} × {H}): drop another, or <u>browse</u></> : <>Drop an image to split, or <u>browse</u></>}</Dropzone>
+      <Dropzone sample="photo" accept="image/*" multiple={false} onFiles={load}>{pic ? t.rich('dropAnother', MARKS, { name: pic.file.name, size: `${W} × ${H}` }) : t.rich('drop', MARKS)}</Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
       <Panel className="stack">
-        <Segmented<Kind> label="Split into" value={kind} onChange={(v) => { setKind(v); setDone(''); }} options={[{ value: 'grid', label: 'Grid' }, { value: 'sprite', label: 'Sprite sheet frames' }]} />
+        <Segmented<Kind> label={t('splitInto')} value={kind} onChange={(v) => { setKind(v); setDone(''); }} options={[{ value: 'grid', label: t('grid') }, { value: 'sprite', label: t('sprite') }]} />
         {kind === 'grid' ? (
           <>
-            <div role="group" aria-label="Common grids">
+            <div role="group" aria-label={t('commonGrids')}>
               <Chips>
                 {PRESETS.map((p) => (
-                  <Chip key={p.label} className={rows === p.rows && cols === p.cols ? 'on' : undefined} aria-pressed={rows === p.rows && cols === p.cols} onClick={() => { setRows(p.rows); setCols(p.cols); setDone(''); }}>{p.label}</Chip>
+                  <Chip key={`${p.rows}x${p.cols}`} className={rows === p.rows && cols === p.cols ? 'on' : undefined} aria-pressed={rows === p.rows && cols === p.cols} onClick={() => { setRows(p.rows); setCols(p.cols); setDone(''); }}>{p.use ? t(p.use, { grid: `${p.rows} × ${p.cols}` }) : `${p.rows} × ${p.cols}`}</Chip>
                 ))}
               </Chips>
             </div>
             <Row>
-              <Fixed width={110}><Field label="Rows" htmlFor="sp-rows"><input id="sp-rows" type="number" min={1} max={20} value={rows} onChange={(e) => { setRows(num(e.target.value, 1, 20)); setDone(''); }} /></Field></Fixed>
-              <Fixed width={110}><Field label="Columns" htmlFor="sp-cols"><input id="sp-cols" type="number" min={1} max={20} value={cols} onChange={(e) => { setCols(num(e.target.value, 1, 20)); setDone(''); }} /></Field></Fixed>
-              <Fixed width={170}><Field label="Gutter (px left out)" htmlFor="sp-gutter"><input id="sp-gutter" type="number" min={0} max={2000} value={gutter} onChange={(e) => { setGutter(num(e.target.value, 0, 2000)); setDone(''); }} /></Field></Fixed>
+              <Fixed width={110}><Field label={t('rows')} htmlFor="sp-rows"><input id="sp-rows" type="number" min={1} max={20} value={rows} onChange={(e) => { setRows(num(e.target.value, 1, 20)); setDone(''); }} /></Field></Fixed>
+              <Fixed width={110}><Field label={t('columns')} htmlFor="sp-cols"><input id="sp-cols" type="number" min={1} max={20} value={cols} onChange={(e) => { setCols(num(e.target.value, 1, 20)); setDone(''); }} /></Field></Fixed>
+              <Fixed width={170}><Field label={t('gutter')} htmlFor="sp-gutter"><input id="sp-gutter" type="number" min={0} max={2000} value={gutter} onChange={(e) => { setGutter(num(e.target.value, 0, 2000)); setDone(''); }} /></Field></Fixed>
             </Row>
-            <Note>A gutter leaves out a strip between tiles: use it when the tiles are shown with gaps between them (a profile grid) or printed with a margin, so the picture still lines up across the gaps.</Note>
+            <Note>{t('gutterHelp')}</Note>
           </>
         ) : (
           <>
             <Row>
-              {([['frameW', 'Frame width'], ['frameH', 'Frame height'], ['offsetX', 'Offset left'], ['offsetY', 'Offset top'], ['spacingX', 'Spacing across'], ['spacingY', 'Spacing down']] as const).map(([k, label]) => (
-                <Fixed key={k} width={120}><Field label={`${label} (px)`} htmlFor={`sp-${k}`}><input id={`sp-${k}`} type="number" min={k.startsWith('frame') ? 1 : 0} max={10000} value={sprite[k]} onChange={(e) => setS(k, num(e.target.value, k.startsWith('frame') ? 1 : 0, 10000))} /></Field></Fixed>
+              {(['frameW', 'frameH', 'offsetX', 'offsetY', 'spacingX', 'spacingY'] as const).map((k) => (
+                <Fixed key={k} width={120}><Field label={t(k)} htmlFor={`sp-${k}`}><input id={`sp-${k}`} type="number" min={k.startsWith('frame') ? 1 : 0} max={10000} value={sprite[k]} onChange={(e) => setS(k, num(e.target.value, k.startsWith('frame') ? 1 : 0, 10000))} /></Field></Fixed>
               ))}
             </Row>
-            <Checkbox label="Leave out empty (fully transparent) frames" checked={sprite.skipEmpty} onChange={(e) => setS('skipEmpty', e.target.checked)} />
+            <Checkbox label={t('skipEmpty')} checked={sprite.skipEmpty} onChange={(e) => setS('skipEmpty', e.target.checked)} />
           </>
         )}
         <Row>
-          <Fixed><Field label="Format"><Segmented<Fmt> label="Format" value={fmt} onChange={(v) => { setFmt(v); setDone(''); }} options={[{ value: 'image/png', label: 'PNG (exact)' }, { value: 'image/jpeg', label: 'JPEG' }, { value: 'image/webp', label: 'WebP' }]} /></Field></Fixed>
-          <Fixed><Field label="File names"><Segmented<Naming> label="File names" value={naming} onChange={setNaming} options={[{ value: 'number', label: 'image-01, 02, …' }, { value: 'rowcol', label: 'image-r1-c1, …' }]} /></Field></Fixed>
+          <Fixed><Field label={tu('format')}><Segmented<Fmt> label={tu('format')} value={fmt} onChange={(v) => { setFmt(v); setDone(''); }} options={[{ value: 'image/png', label: t('pngExact') }, { value: 'image/jpeg', label: 'JPEG' }, { value: 'image/webp', label: 'WebP' }]} /></Field></Fixed>
+          <Fixed><Field label={t('fileNames')}><Segmented<Naming> label={t('fileNames')} value={naming} onChange={setNaming} options={[{ value: 'number', label: t('byNumber') }, { value: 'rowcol', label: t('byRowCol') }]} /></Field></Fixed>
         </Row>
       </Panel>
       {pic && (
         <Panel className="stack">
           <figure className="sp-figure">
             <div className="sp-stage">
-              <img src={pic.url} alt={`${pic.file.name}, with the cut lines drawn over it`} className="sp-img" />
+              <img src={pic.url} alt={t('preview', { name: pic.file.name })} className="sp-img" />
               <svg className="sp-cuts" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" data-testid="sp-cuts">
                 {kind === 'grid' && gutter > 0 && (
                   <>
-                    <mask id="sp-mask"><rect x={0} y={0} width={W} height={H} fill="white" />{tiles.map((t) => <rect key={t.index} x={t.x} y={t.y} width={t.w} height={t.h} fill="black" />)}</mask>
+                    <mask id="sp-mask"><rect x={0} y={0} width={W} height={H} fill="white" />{tiles.map((c) => <rect key={c.index} x={c.x} y={c.y} width={c.w} height={c.h} fill="black" />)}</mask>
                     <rect x={0} y={0} width={W} height={H} className="sp-gutter" mask="url(#sp-mask)" />
                   </>
                 )}
-                {tiles.map((t) => <rect key={t.index} x={t.x} y={t.y} width={t.w} height={t.h} className="sp-tile" />)}
-                {tiles.length <= 100 && tiles.map((t) => (
-                  <text key={`n${t.index}`} x={t.x + t.w / 2} y={t.y + t.h / 2} className="sp-num" fontSize={Math.max(8, Math.min(t.w, t.h) / 4)}>{t.index + 1}</text>
+                {tiles.map((c) => <rect key={c.index} x={c.x} y={c.y} width={c.w} height={c.h} className="sp-tile" />)}
+                {tiles.length <= 100 && tiles.map((c) => (
+                  <text key={`n${c.index}`} x={c.x + c.w / 2} y={c.y + c.h / 2} className="sp-num" fontSize={Math.max(8, Math.min(c.w, c.h) / 4)}>{c.index + 1}</text>
                 ))}
               </svg>
             </div>
           </figure>
           {tooBigGutter
-            ? <ErrorText>The gutter is too wide for this many tiles.</ErrorText>
-            : <p data-testid="sp-summary">{tiles.length} {kind === 'grid' ? 'tiles' : 'frames'}{tiles.length ? `, ${sizeRange(tiles)} each` : ''}.{kind === 'grid' && (W % cols || H % rows) && !gutter ? ' The size doesn’t divide evenly, so some tiles are 1 pixel larger; together they still make up the whole image.' : ''}</p>}
+            ? <ErrorText>{t('gutterTooWide')}</ErrorText>
+            : <p data-testid="sp-summary">{tiles.length ? t(kind === 'grid' ? 'tiles' : 'frames', { n: tiles.length, size: sizeRange(tiles) }) : t('noFrames')}{kind === 'grid' && (W % cols || H % rows) && !gutter ? ` ${t('uneven')}` : ''}</p>}
           <Row>
-            <Button variant="primary" disabled={busy || !tiles.length} onClick={run}><Icon name="download" size={15} />{busy ? 'Cutting…' : 'Download tiles (ZIP)'}</Button>
+            <Button variant="primary" disabled={busy || !tiles.length} onClick={run}><Icon name="download" size={15} />{t(busy ? 'cutting' : 'downloadTiles')}</Button>
           </Row>
           {done && <p className="ok" role="status" data-testid="sp-done">{done}</p>}
         </Panel>
@@ -184,7 +189,7 @@ function Join() {
     setError(''); setDone('');
     const next: Pic[] = [];
     for (const f of files) {
-      try { const p = await open(f); all.current.push(p); next.push(p); } catch { setError(`Couldn’t read ${f.name}. This browser may not support its format.`); }
+      try { const p = await open(f); all.current.push(p); next.push(p); } catch { setError(ti('unreadableNamed', { name: f.name })); }
     }
     setPics((cur) => [...cur, ...next]);
   };
@@ -215,43 +220,44 @@ function Join() {
       const c = new OffscreenCanvas(outW, outH);
       draw(c.getContext('2d')!, k, false);
       const blob = await encode(c, fmt);
-      downloadBlob(blob, `joined-${dir}.${EXT[fmt]}`);
-      setDone(`Saved joined-${dir}.${EXT[fmt]}, ${outW} × ${outH} px (${formatBytes(blob.size)}).`);
-    } catch (e) { setError(`Something went wrong: ${(e as Error).message}`); }
+      const file = t(dir === 'vertical' ? 'verticalFile' : 'horizontalFile', { ext: EXT[fmt] });
+      downloadBlob(blob, file);
+      setDone(t('savedJoined', { file, w: String(outW), h: String(outH), bytes: formatBytes(blob.size) }));
+    } catch (e) { setError(ti('failed', { message: (e as Error).message })); }
   };
 
   return (
     <>
-      <Dropzone accept="image/*" onFiles={add}>{pics.length ? <>{pics.length} {pics.length === 1 ? 'image' : 'images'}: drop more, or <u>browse</u></> : <>Drop the images to join, or <u>browse</u></>}</Dropzone>
+      <Dropzone accept="image/*" onFiles={add}>{pics.length ? t.rich('dropMore', MARKS, { n: pics.length }) : t.rich('dropJoin', MARKS)}</Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
       <Panel className="stack">
         <Row>
-          <Fixed><Field label="Direction"><Segmented<Direction> label="Direction" value={dir} onChange={(v) => { setDir(v); setDone(''); }} options={[{ value: 'vertical', label: 'Top to bottom' }, { value: 'horizontal', label: 'Left to right' }]} /></Field></Fixed>
-          <Fixed><Field label="Sizes"><Segmented<Fit> label="Sizes" value={fit} onChange={(v) => { setFit(v); setDone(''); }} options={[{ value: 'match', label: dir === 'vertical' ? 'Same width' : 'Same height' }, { value: 'keep', label: 'Keep sizes' }]} /></Field></Fixed>
-          <Fixed width={120}><Field label="Gap (px)" htmlFor="jn-gap"><input id="jn-gap" type="number" min={0} max={1000} value={gap} onChange={(e) => { setGap(num(e.target.value, 0, 1000)); setDone(''); }} /></Field></Fixed>
-          <ColorInput label="Background" value={bg} onValue={(v) => { setBg(v); setDone(''); }} />
-          <Fixed><Field label="Format"><Segmented<Fmt> label="Format" value={fmt} onChange={setFmt} options={[{ value: 'image/png', label: 'PNG' }, { value: 'image/jpeg', label: 'JPEG' }, { value: 'image/webp', label: 'WebP' }]} /></Field></Fixed>
+          <Fixed><Field label={t('direction')}><Segmented<Direction> label={t('direction')} value={dir} onChange={(v) => { setDir(v); setDone(''); }} options={[{ value: 'vertical', label: t('vertical') }, { value: 'horizontal', label: t('horizontal') }]} /></Field></Fixed>
+          <Fixed><Field label={t('sizes')}><Segmented<Fit> label={t('sizes')} value={fit} onChange={(v) => { setFit(v); setDone(''); }} options={[{ value: 'match', label: t(dir === 'vertical' ? 'sameWidth' : 'sameHeight') }, { value: 'keep', label: t('keepSizes') }]} /></Field></Fixed>
+          <Fixed width={120}><Field label={t('gap')} htmlFor="jn-gap"><input id="jn-gap" type="number" min={0} max={1000} value={gap} onChange={(e) => { setGap(num(e.target.value, 0, 1000)); setDone(''); }} /></Field></Fixed>
+          <ColorInput label={ti('background')} value={bg} onValue={(v) => { setBg(v); setDone(''); }} />
+          <Fixed><Field label={tu('format')}><Segmented<Fmt> label={tu('format')} value={fmt} onChange={setFmt} options={[{ value: 'image/png', label: 'PNG' }, { value: 'image/jpeg', label: 'JPEG' }, { value: 'image/webp', label: 'WebP' }]} /></Field></Fixed>
         </Row>
       </Panel>
       {pics.length > 0 && (
         <Panel className="stack">
-          <ol className="jn-list" aria-label="Images in order">
+          <ol className="jn-list" aria-label={t('order')}>
             {pics.map((p, i) => (
               <li key={p.url}>
                 <img src={p.url} alt="" />
                 <span className="small break">{p.file.name}<br /><span className="muted">{p.bmp.width} × {p.bmp.height}</span></span>
                 <span className="jn-btns">
-                  <Button variant="ghost" compact disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Move ${p.file.name} earlier`}>↑</Button>
-                  <Button variant="ghost" compact disabled={i === pics.length - 1} onClick={() => move(i, 1)} aria-label={`Move ${p.file.name} later`}>↓</Button>
-                  <Button variant="ghost" compact onClick={() => { setPics(pics.filter((x) => x !== p)); setDone(''); }} aria-label={`Remove ${p.file.name}`}>✕</Button>
+                  <Button variant="ghost" compact disabled={i === 0} onClick={() => move(i, -1)} aria-label={t('moveEarlier', { name: p.file.name })}>↑</Button>
+                  <Button variant="ghost" compact disabled={i === pics.length - 1} onClick={() => move(i, 1)} aria-label={t('moveLater', { name: p.file.name })}>↓</Button>
+                  <Button variant="ghost" compact onClick={() => { setPics(pics.filter((x) => x !== p)); setDone(''); }} aria-label={tu('removeItem', { item: p.file.name })}>✕</Button>
                 </span>
               </li>
             ))}
           </ol>
-          <canvas ref={preview} className="jn-preview" role="img" aria-label="Preview of the joined image" />
-          {k < 1 && <Note>The joined image would be {layout.W} × {layout.H}, more than phone browsers can draw, so it is saved at {outW} × {outH}.</Note>}
+          <canvas ref={preview} className="jn-preview" role="img" aria-label={t('joinPreview')} />
+          {k < 1 && <Note>{t('joinScaled', { full: `${layout.W} × ${layout.H}`, size: `${outW} × ${outH}` })}</Note>}
           <Row>
-            <Button variant="primary" onClick={save}><Icon name="download" size={15} />Download joined image ({outW} × {outH} px)</Button>
+            <Button variant="primary" onClick={save}><Icon name="download" size={15} />{t('downloadJoined', { w: String(outW), h: String(outH) })}</Button>
           </Row>
           {done && <p className="ok" role="status" data-testid="jn-done">{done}</p>}
         </Panel>

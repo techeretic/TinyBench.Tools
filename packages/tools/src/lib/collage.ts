@@ -3,18 +3,23 @@
 // at every aspect. Photos fill their cell (cover), with a per-cell zoom and pan. Drawing uses
 // only plain 2D canvas calls (no canvas filters), so it looks the same in every browser.
 
+import { messages } from '../i18n';
+import en from '../i18n/en/collage-maker';
+
+const t = messages('collage-maker', en);
+
 export interface Rect { x: number; y: number; w: number; h: number }
 
+type LayoutId = `${number}-${string}` & keyof typeof en | 'grid' | 'mosaic' | 'strip-h' | 'strip-v';
 export interface Layout {
-  id: string;
-  name: string;
+  id: LayoutId;
   /** How many photos it holds, or 'any' for layouts made for any count. */
   count: number | 'any';
   cells: (n: number, aspects: number[], frame: number) => Rect[];
 }
 
 const r = (x: number, y: number, w: number, h: number): Rect => ({ x, y, w, h });
-const fixed = (id: string, name: string, cells: Rect[]): Layout => ({ id, name, count: cells.length, cells: () => cells });
+const fixed = (id: LayoutId, cells: Rect[]): Layout => ({ id, count: cells.length, cells: () => cells });
 
 /** Cells in rows: `rows` lists how many cells each row has; `heights` are the rows' shares. */
 function rows(counts: number[], heights?: number[]): Rect[] {
@@ -85,37 +90,41 @@ function grid(n: number, frame: number): Rect[] {
 }
 
 export const LAYOUTS: Layout[] = [
-  fixed('2-cols', 'Side by side', cols([1, 1])),
-  fixed('2-rows', 'Stacked', rows([1, 1])),
-  fixed('2-feature', 'Big and small', [r(0, 0, 2 / 3, 1), r(2 / 3, 0, 1 / 3, 1)]),
-  fixed('3-cols', 'Three columns', rows([3])),
-  fixed('3-rows', 'Three rows', rows([1, 1, 1])),
-  fixed('3-left', 'One big, two stacked', feature(3, 'left', 0.6)),
-  fixed('3-top', 'One wide, two below', feature(3, 'top', 0.6)),
-  fixed('4-grid', 'Grid of four', rows([2, 2])),
-  fixed('4-left', 'One big, three stacked', feature(4, 'left')),
-  fixed('4-top', 'One wide, three below', feature(4, 'top')),
-  fixed('5-rows', 'Two over three', rows([2, 3], [1.2, 1])),
-  fixed('5-left', 'One big, four in a grid', [r(0, 0, 0.5, 1), r(0.5, 0, 0.25, 0.5), r(0.75, 0, 0.25, 0.5), r(0.5, 0.5, 0.25, 0.5), r(0.75, 0.5, 0.25, 0.5)]),
-  fixed('6-grid', 'Grid of six (3 × 2)', rows([3, 3])),
-  fixed('6-feature', 'One big, five around', [r(0, 0, 2 / 3, 2 / 3), r(2 / 3, 0, 1 / 3, 1 / 3), r(2 / 3, 1 / 3, 1 / 3, 1 / 3), r(0, 2 / 3, 1 / 3, 1 / 3), r(1 / 3, 2 / 3, 1 / 3, 1 / 3), r(2 / 3, 2 / 3, 1 / 3, 1 / 3)]),
-  fixed('7-rows', 'Three, one, three', rows([3, 1, 3], [1, 1.6, 1])),
-  fixed('8-rows', 'Four over four', rows([4, 4])),
-  fixed('9-grid', 'Grid of nine', rows([3, 3, 3])),
-  { id: 'grid', name: 'Grid', count: 'any', cells: (n, _a, frame) => grid(n, frame) },
-  { id: 'mosaic', name: 'Mosaic', count: 'any', cells: (_n, aspects, frame) => mosaic(aspects, frame) },
-  { id: 'strip-h', name: 'Film strip (across)', count: 'any', cells: (n) => rows([n]) },
-  { id: 'strip-v', name: 'Film strip (down)', count: 'any', cells: (n) => rows(Array(n).fill(1)) },
+  fixed('2-cols', cols([1, 1])),
+  fixed('2-rows', rows([1, 1])),
+  fixed('2-feature', [r(0, 0, 2 / 3, 1), r(2 / 3, 0, 1 / 3, 1)]),
+  fixed('3-cols', rows([3])),
+  fixed('3-rows', rows([1, 1, 1])),
+  fixed('3-left', feature(3, 'left', 0.6)),
+  fixed('3-top', feature(3, 'top', 0.6)),
+  fixed('4-grid', rows([2, 2])),
+  fixed('4-left', feature(4, 'left')),
+  fixed('4-top', feature(4, 'top')),
+  fixed('5-rows', rows([2, 3], [1.2, 1])),
+  fixed('5-left', [r(0, 0, 0.5, 1), r(0.5, 0, 0.25, 0.5), r(0.75, 0, 0.25, 0.5), r(0.5, 0.5, 0.25, 0.5), r(0.75, 0.5, 0.25, 0.5)]),
+  fixed('6-grid', rows([3, 3])),
+  fixed('6-feature', [r(0, 0, 2 / 3, 2 / 3), r(2 / 3, 0, 1 / 3, 1 / 3), r(2 / 3, 1 / 3, 1 / 3, 1 / 3), r(0, 2 / 3, 1 / 3, 1 / 3), r(1 / 3, 2 / 3, 1 / 3, 1 / 3), r(2 / 3, 2 / 3, 1 / 3, 1 / 3)]),
+  fixed('7-rows', rows([3, 1, 3], [1, 1.6, 1])),
+  fixed('8-rows', rows([4, 4])),
+  fixed('9-grid', rows([3, 3, 3])),
+  { id: 'grid', count: 'any', cells: (n, _a, frame) => grid(n, frame) },
+  { id: 'mosaic', count: 'any', cells: (_n, aspects, frame) => mosaic(aspects, frame) },
+  { id: 'strip-h', count: 'any', cells: (n) => rows([n]) },
+  { id: 'strip-v', count: 'any', cells: (n) => rows(Array(n).fill(1)) },
 ];
+
+/** What a layout is called. */
+export const layoutName = (l: Layout) => t(l.id);
 
 /** Layouts for `n` photos: those made for exactly n, then those for any count. */
 export const layoutsFor = (n: number) => LAYOUTS.filter((l) => l.count === n || l.count === 'any');
 
+/** Shapes of the whole collage. `name` is in the message file. */
 export const ASPECTS = [
-  { id: '1:1', label: 'Square', value: 1 },
-  { id: '4:5', label: '4:5 portrait', value: 4 / 5 },
-  { id: '9:16', label: '9:16 story', value: 9 / 16 },
-  { id: '16:9', label: '16:9 wide', value: 16 / 9 },
+  { id: '1:1', name: 'square', value: 1 },
+  { id: '4:5', name: 'portrait', value: 4 / 5 },
+  { id: '9:16', name: 'story', value: 9 / 16 },
+  { id: '16:9', name: 'wide', value: 16 / 9 },
 ] as const;
 
 /** Output size: the long side, capped at 4096 px (also under phone canvas limits). */

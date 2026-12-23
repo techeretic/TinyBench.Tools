@@ -1,0 +1,58 @@
+/** The collage maker and its layouts (src/lib/collage.ts). */
+export default {
+  drop: 'Drop 2 to {max} photos, or <u>browse</u>',
+  dropMore: 'Add more photos ({n} of {max}), or <u>browse</u>',
+  chooseImages: 'Choose image files.',
+  tooMany: { one: 'A collage holds up to {max} photos; {n} was left out.', other: 'A collage holds up to {max} photos; {n} were left out.' },
+  oneMore: 'Add at least one more photo to make a collage.',
+  // Layouts: a small picture shows each one, and these are their names
+  layout: 'Layout',
+  '2-cols': 'Side by side',
+  '2-rows': 'Stacked',
+  '2-feature': 'Big and small',
+  '3-cols': 'Three columns',
+  '3-rows': 'Three rows',
+  '3-left': 'One big, two stacked',
+  '3-top': 'One wide, two below',
+  '4-grid': 'Grid of four',
+  '4-left': 'One big, three stacked',
+  '4-top': 'One wide, three below',
+  '5-rows': 'Two over three',
+  '5-left': 'One big, four in a grid',
+  '6-grid': 'Grid of six (3 × 2)',
+  '6-feature': 'One big, five around',
+  '7-rows': 'Three, one, three',
+  '8-rows': 'Four over four',
+  '9-grid': 'Grid of nine',
+  grid: 'Grid',
+  mosaic: 'Mosaic',
+  'strip-h': 'Film strip (across)',
+  'strip-v': 'Film strip (down)',
+  // The shape of the whole collage
+  shape: 'Shape',
+  square: 'Square',
+  portrait: '4:5 portrait',
+  story: '9:16 story',
+  wide: '16:9 wide',
+  // One photo in the collage: a cell
+  /** For screen readers. {name} is the photo's file name; the keys are as on the keyboard. */
+  cell: 'Cell {i} of {total}: {name}. Arrow keys move the photo, plus and minus zoom, [ and ] swap it with the previous or next cell.',
+  howTo: 'Drag a photo to move it in its cell, or drop it on another cell to swap. With the keyboard: Tab to a cell, then arrows, + and −, [ and ].',
+  selected: 'Selected cell',
+  zoom: 'Zoom, cell {i}',
+  swapPrevious: 'Swap with previous',
+  swapNext: 'Swap with next',
+  // Style and size
+  spacing: 'Spacing',
+  radius: 'Corner radius',
+  backgroundColor: 'Background color',
+  blur: 'Blur the first photo behind',
+  longSide: 'Size (long side)',
+  download: 'Download {w} × {h}',
+  /** {format} is PNG or JPEG, {size} is like "1.2 MB", {seconds} is like "0.8". */
+  saved: 'Saved a {w} × {h} {format} ({size}) in {seconds} s.',
+  failed: 'Couldn’t save the collage: {message}',
+  /** The list of files, for screen readers. */
+  photos: 'Photos',
+  collageFile: 'collage.{ext}',
+} as const;

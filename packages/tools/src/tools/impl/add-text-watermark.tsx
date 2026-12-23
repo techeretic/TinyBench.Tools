@@ -4,16 +4,18 @@
 // only the finished files (not every decoded photo) are held in memory.
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../../components/Icon';
-import { downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
+import { downloadBlob, Dropzone, formatBytes, MARKS, Segmented, tu } from '../../components/ui';
 import { Button, Checkbox, ColorInput, ErrorText, Field, Note, Panel, Row, Slider, Stack } from '../../components/ds';
 import { fitPixels } from '../../lib/cutout';
-import { DEFAULT_MARK, FONTS, drawMark, loadFont, outName, outType, uniqueNames, type FontId, type Mark, type Place } from '../../lib/watermark';
+import { DEFAULT_MARK, FONTS, drawMark, fontName, loadFont, outName, outType, uniqueNames, type FontId, type Mark, type Place } from '../../lib/watermark';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/add-text-watermark';
+import imageEn from '../../i18n/en/image';
 
-const GRID: { id: Exclude<Place, 'tile'>; label: string }[] = [
-  { id: 'tl', label: 'Top left' }, { id: 'tc', label: 'Top centre' }, { id: 'tr', label: 'Top right' },
-  { id: 'ml', label: 'Middle left' }, { id: 'mc', label: 'Centre' }, { id: 'mr', label: 'Middle right' },
-  { id: 'bl', label: 'Bottom left' }, { id: 'bc', label: 'Bottom centre' }, { id: 'br', label: 'Bottom right' },
-];
+const t = messages('add-text-watermark', en);
+const ti = messages('image', imageEn);
+
+const GRID = ['tl', 'tc', 'tr', 'ml', 'mc', 'mr', 'bl', 'bc', 'br'] as const satisfies readonly Place[];
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as const;
 const PREVIEW = 900;
 
@@ -38,7 +40,7 @@ async function process(file: File, mark: Mark, logo: ImageBitmap | null) {
 
 export default function AddTextWatermark() {
   const [items, setItems] = useState<Item[]>([]);
-  const [mark, setMark] = useState<Mark>(DEFAULT_MARK);
+  const [mark, setMark] = useState<Mark>(() => ({ ...DEFAULT_MARK, text: t('yourName') }));
   const [logo, setLogo] = useState<{ bmp: ImageBitmap; name: string } | null>(null);
   const [keepNames, setKeepNames] = useState(false);
   const [busy, setBusy] = useState('');
@@ -57,7 +59,7 @@ export default function AddTextWatermark() {
   // Make sure the font has the glyphs for the text, then redraw.
   useEffect(() => {
     let live = true;
-    loadFont(mark.font, text).then(() => live && setFontReady((n) => n + 1), () => live && setError('Could not load the font. Check your connection and try again.'));
+    loadFont(mark.font, text).then(() => live && setFontReady((n) => n + 1), () => live && setError(t('fontFailed')));
     return () => { live = false; };
   }, [mark.font, text]);
 
@@ -72,7 +74,7 @@ export default function AddTextWatermark() {
       const small = await createImageBitmap(b, { resizeWidth: Math.max(1, Math.round(b.width * k)), resizeHeight: Math.max(1, Math.round(b.height * k)), resizeQuality: 'high' });
       b.close();
       if (live) { first.current = small; setFirstReady((n) => n + 1); } else small.close();
-    }, () => live && setError(`Couldn’t read ${it.file.name}. This browser may not support that format.`));
+    }, () => live && setError(ti('unreadableNamed', { name: it.file.name })));
     return () => { live = false; };
   }, [items[0]?.file]);
 
@@ -88,7 +90,7 @@ export default function AddTextWatermark() {
   const add = (files: File[]) => {
     setError(''); setDone(null);
     const imgs = files.filter((f) => f.type.startsWith('image/') || /\.(avif|heic|bmp|gif)$/i.test(f.name));
-    if (!imgs.length) { setError('Those files aren’t images.'); return; }
+    if (!imgs.length) { setError(ti('noImages')); return; }
     setItems((cur) => [...cur, ...imgs.map((file) => { const thumb = URL.createObjectURL(file); urls.current.push(thumb); return { file, thumb }; })]);
   };
 
@@ -99,18 +101,17 @@ export default function AddTextWatermark() {
       const bmp = await createImageBitmap(f);
       logo?.bmp.close();
       setLogo({ bmp, name: f.name }); setDone(null);
-    } catch { setError(`Couldn’t read ${f.name} as an image.`); }
+    } catch { setError(t('logoUnreadable', { name: f.name })); }
   };
 
   const run = async () => {
     setError(''); setDone(null);
     const t0 = performance.now();
-    const suffix = keepNames ? '' : '-watermarked';
     try {
       await loadFont(mark.font, text);
-      const names = uniqueNames(items.map((it) => outName(it.file.name, suffix, EXT[outType(it.file.type)])));
+      const names = uniqueNames(items.map((it) => outName(it.file.name, keepNames ? '' : t('suffix'), EXT[outType(it.file.type)])));
       if (items.length === 1) {
-        setBusy('Working…');
+        setBusy(t('working'));
         const r = await process(items[0].file, mark, logo?.bmp ?? null);
         downloadBlob(r.blob, names[0]);
         setDone([{ name: names[0], size: r.blob.size, scaled: r.scaled }]);
@@ -138,18 +139,18 @@ export default function AddTextWatermark() {
             entry.push(ready.get(added)!, true);
             ready.delete(added++);
           }
-          setBusy(`Working… ${++count} of ${items.length}`);
+          setBusy(t('workingOn', { i: ++count, total: items.length }));
         }
       };
-      setBusy(`Working… 0 of ${items.length}`);
+      setBusy(t('workingOn', { i: 0, total: items.length }));
       await Promise.all([worker(), worker()]);
       zip.end();
       await ended;
-      downloadBlob(new Blob(parts, { type: 'application/zip' }), 'watermarked-images.zip');
+      downloadBlob(new Blob(parts, { type: 'application/zip' }), t('zipFile'));
       setDone(out);
       console.info(`watermarked ${items.length} images in ${Math.round(performance.now() - t0)} ms`);
     } catch (e) {
-      setError(`Something went wrong: ${(e as Error).message}`);
+      setError(ti('failed', { message: (e as Error).message }));
     } finally { setBusy(''); }
   };
 
@@ -158,86 +159,86 @@ export default function AddTextWatermark() {
 
   return (
     <Stack>
-      <Dropzone sample="photo" accept="image/*" onFiles={add}>{items.length ? <>{items.length === 1 ? items[0].file.name : `${items.length} photos`}: drop more, or <u>browse</u></> : <>Drop one photo or many, or <u>browse</u></>}</Dropzone>
+      <Dropzone sample="photo" accept="image/*" onFiles={add}>{items.length > 1 ? t.rich('dropMore', MARKS, { n: items.length }) : items.length ? t.rich('dropMoreOne', MARKS, { name: items[0].file.name }) : t.rich('drop', MARKS)}</Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
       <Panel className="stack">
-        <Segmented<Mark['kind']> label="Watermark type" value={mark.kind} onChange={(v) => { setMark((m) => ({ ...m, kind: v, opacity: v === 'caption' ? 100 : m.opacity === 100 && m.kind === 'caption' ? DEFAULT_MARK.opacity : m.opacity })); setDone(null); }} options={[{ value: 'text', label: 'Text' }, { value: 'logo', label: 'Logo' }, { value: 'caption', label: 'Top & bottom captions' }]} />
+        <Segmented<Mark['kind']> label={t('kind')} value={mark.kind} onChange={(v) => { setMark((m) => ({ ...m, kind: v, opacity: v === 'caption' ? 100 : m.opacity === 100 && m.kind === 'caption' ? DEFAULT_MARK.opacity : m.opacity })); setDone(null); }} options={[{ value: 'text', label: t('text') }, { value: 'logo', label: t('logo') }, { value: 'caption', label: t('captions') }]} />
         {mark.kind === 'text' && (
-          <Field label="Text" htmlFor="wm-text" hint="Use a new line for a second line.">
+          <Field label={t('text')} htmlFor="wm-text" hint={t('newLine')}>
             <textarea id="wm-text" className="wm-text" rows={2} value={mark.text} onChange={(e) => set('text', e.target.value)} />
           </Field>
         )}
         {mark.kind === 'caption' && (
           <Row>
-            <Field label="Top text" htmlFor="wm-top"><input id="wm-top" value={mark.top} onChange={(e) => set('top', e.target.value)} /></Field>
-            <Field label="Bottom text" htmlFor="wm-bottom"><input id="wm-bottom" value={mark.bottom} onChange={(e) => set('bottom', e.target.value)} /></Field>
+            <Field label={t('topText')} htmlFor="wm-top"><input id="wm-top" value={mark.top} onChange={(e) => set('top', e.target.value)} /></Field>
+            <Field label={t('bottomText')} htmlFor="wm-bottom"><input id="wm-bottom" value={mark.bottom} onChange={(e) => set('bottom', e.target.value)} /></Field>
           </Row>
         )}
         {mark.kind === 'logo' && (
-          <Dropzone accept="image/*" multiple={false} onFiles={pickLogo}>{logo ? <>{logo.name}: drop another, or <u>browse</u></> : <>Drop your logo (a PNG with a transparent background works best), or <u>browse</u></>}</Dropzone>
+          <Dropzone accept="image/*" multiple={false} onFiles={pickLogo}>{logo ? t.rich('dropLogoAnother', MARKS, { name: logo.name }) : t.rich('dropLogo', MARKS)}</Dropzone>
         )}
         <Row>
           {mark.kind !== 'logo' && (
-            <Field label="Font" htmlFor="wm-font">
+            <Field label={t('font')} htmlFor="wm-font">
               <select id="wm-font" value={mark.font} onChange={(e) => set('font', e.target.value as FontId)}>
-                {FONTS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
+                {FONTS.map((f) => <option key={f} value={f}>{fontName(f)}</option>)}
               </select>
             </Field>
           )}
-          {mark.kind !== 'logo' && <ColorInput label="Colour" value={mark.color} onValue={(v) => set('color', v)} />}
-          {mark.kind !== 'caption' && <Checkbox label="Shadow" checked={mark.shadow} onChange={(e) => set('shadow', e.target.checked)} />}
+          {mark.kind !== 'logo' && <ColorInput label={t('color')} value={mark.color} onValue={(v) => set('color', v)} />}
+          {mark.kind !== 'caption' && <Checkbox label={t('shadow')} checked={mark.shadow} onChange={(e) => set('shadow', e.target.checked)} />}
         </Row>
         <Row>
-          <Slider id="wm-size" label="Size" value={mark.size} unit="%" min={1} max={mark.kind === 'logo' ? 30 : 20} step={0.5} onValue={(v) => set('size', v)} />
-          <Slider id="wm-opacity" label="Opacity" value={mark.opacity} unit="%" min={5} max={100} step={5} onValue={(v) => set('opacity', v)} />
-          {mark.kind !== 'caption' && <Slider id="wm-rotation" label="Rotation" value={mark.rotation} unit="°" min={-90} max={90} step={1} onValue={(v) => set('rotation', v)} />}
+          <Slider id="wm-size" label={t('size')} value={mark.size} unit="%" min={1} max={mark.kind === 'logo' ? 30 : 20} step={0.5} onValue={(v) => set('size', v)} />
+          <Slider id="wm-opacity" label={t('opacity')} value={mark.opacity} unit="%" min={5} max={100} step={5} onValue={(v) => set('opacity', v)} />
+          {mark.kind !== 'caption' && <Slider id="wm-rotation" label={t('rotation')} value={mark.rotation} unit="°" min={-90} max={90} step={1} onValue={(v) => set('rotation', v)} />}
         </Row>
         {mark.kind !== 'caption' && (
           <Row align="start">
             <div>
-              <label id="wm-place-label">Position</label>
+              <label id="wm-place-label">{t('position')}</label>
               <div className="wm-grid" role="radiogroup" aria-labelledby="wm-place-label">
                 {GRID.map((g) => (
-                  <button key={g.id} type="button" role="radio" aria-checked={mark.place === g.id} aria-label={g.label} className={mark.place === g.id ? 'on' : ''} onClick={() => set('place', g.id)}><span /></button>
+                  <button key={g} type="button" role="radio" aria-checked={mark.place === g} aria-label={t(g)} className={mark.place === g ? 'on' : ''} onClick={() => set('place', g)}><span /></button>
                 ))}
               </div>
             </div>
             <Stack>
-              <Checkbox label="Tiled across the whole photo" checked={mark.place === 'tile'} onChange={(e) => set('place', e.target.checked ? 'tile' : 'br')} />
+              <Checkbox label={t('tiled')} checked={mark.place === 'tile'} onChange={(e) => set('place', e.target.checked ? 'tile' : 'br')} />
               {mark.place === 'tile'
-                ? <Slider id="wm-spacing" label="Spacing" value={mark.spacing} unit="×" min={0.3} max={4} step={0.1} onValue={(v) => set('spacing', v)} />
-                : <Slider id="wm-margin" label="Distance from the edge" value={mark.margin} unit="%" min={0} max={20} step={0.5} onValue={(v) => set('margin', v)} />}
+                ? <Slider id="wm-spacing" label={t('spacing')} value={mark.spacing} unit="×" min={0.3} max={4} step={0.1} onValue={(v) => set('spacing', v)} />
+                : <Slider id="wm-margin" label={t('margin')} value={mark.margin} unit="%" min={0} max={20} step={0.5} onValue={(v) => set('margin', v)} />}
             </Stack>
           </Row>
         )}
-        {mark.kind === 'caption' && <Slider id="wm-margin" label="Distance from the edge" value={mark.margin} unit="%" min={0} max={15} step={0.5} onValue={(v) => set('margin', v)} />}
-        <Note>Sizes are relative to each photo, so the watermark looks the same on large and small photos alike.</Note>
+        {mark.kind === 'caption' && <Slider id="wm-margin" label={t('margin')} value={mark.margin} unit="%" min={0} max={15} step={0.5} onValue={(v) => set('margin', v)} />}
+        <Note>{t('relative')}</Note>
       </Panel>
       {items.length > 0 && (
         <Panel className="stack">
           <figure className="wm-figure">
-            <canvas ref={preview} className="wm-preview" data-testid="wm-preview" role="img" aria-label={`Preview of ${items[0].file.name} with the watermark`} />
-            {items.length > 1 && <figcaption className="muted small">Preview of the first photo. The same settings apply to all {items.length}.</figcaption>}
+            <canvas ref={preview} className="wm-preview" data-testid="wm-preview" role="img" aria-label={t('preview', { name: items[0].file.name })} />
+            {items.length > 1 && <figcaption className="muted small">{t('previewFirst', { n: items.length })}</figcaption>}
           </figure>
-          <Checkbox label="Keep the original file names (otherwise “-watermarked” is added)" checked={keepNames} onChange={(e) => { setKeepNames(e.target.checked); setDone(null); }} />
+          <Checkbox label={t('keepNames', { suffix: t('suffix') })} checked={keepNames} onChange={(e) => { setKeepNames(e.target.checked); setDone(null); }} />
           <Row>
             <Button variant="primary" disabled={!!busy || (mark.kind === 'logo' && !logo)} onClick={run}>
-              <Icon name="download" size={15} />{busy || (items.length === 1 ? 'Download photo' : `Download all ${items.length} (ZIP)`)}
+              <Icon name="download" size={15} />{busy || (items.length === 1 ? t('downloadPhoto') : t('downloadAll', { n: items.length }))}
             </Button>
-            <Button variant="ghost" disabled={!!busy} onClick={() => { setItems([]); setDone(null); }}>Clear</Button>
+            <Button variant="ghost" disabled={!!busy} onClick={() => { setItems([]); setDone(null); }}>{tu('clear')}</Button>
           </Row>
           {busy && <p className="muted small" role="status">{busy}</p>}
           {done && (
             <p className="ok" role="status" data-testid="wm-done">
-              Saved {done.length === 1 ? done[0].name : `${done.length} photos in watermarked-images.zip`} ({formatBytes(total)}).
-              {scaled > 0 && ` ${scaled === done.length && done.length === 1 ? 'It was' : `${scaled} ${scaled === 1 ? 'was' : 'were'}`} scaled down to 16 megapixels, the most phone browsers can draw.`}
+              {done.length === 1 ? t('saved', { file: done[0].name, size: formatBytes(total) }) : t('savedZip', { n: done.length, file: t('zipFile'), size: formatBytes(total) })}
+              {scaled > 0 && ` ${done.length === 1 ? t('scaledIt') : t('scaled', { n: scaled })}`}
             </p>
           )}
           {items.length > 1 && (
-            <ul className="wm-thumbs" aria-label="Photos in this batch">
+            <ul className="wm-thumbs" aria-label={t('batch')}>
               {items.map((it, i) => (
                 <li key={i}><img src={it.thumb} alt="" /><span className="small break">{it.file.name}</span>
-                  <button type="button" className="wm-x" aria-label={`Remove ${it.file.name}`} disabled={!!busy} onClick={() => { setItems(items.filter((x) => x !== it)); setDone(null); }}>✕</button></li>
+                  <button type="button" className="wm-x" aria-label={tu('removeItem', { item: it.file.name })} disabled={!!busy} onClick={() => { setItems(items.filter((x) => x !== it)); setDone(null); }}>✕</button></li>
               ))}
             </ul>
           )}

@@ -2,6 +2,10 @@
 // One fragment shader applies every adjustment in a single pass; local contrast ("clarity")
 // reads a blurred copy from the source's mipmaps, so it costs one extra texture read.
 // The pure parts (settings, presets, .cube parsing) are unit-tested in Node.
+import { messages } from '../i18n';
+import en from '../i18n/en/photo-editor';
+
+const t = messages('photo-editor', en);
 
 export interface Adjust {
   exposure: number; brightness: number; contrast: number;
@@ -11,11 +15,11 @@ export interface Adjust {
 }
 export type AdjustKey = keyof Adjust;
 
-/** Sliders, in display order: [key, label, min]. All run to 100; 0 is "no change". */
-export const SLIDERS: { group: string; items: [AdjustKey, string, number][] }[] = [
-  { group: 'Light', items: [['exposure', 'Exposure', -100], ['brightness', 'Brightness', -100], ['contrast', 'Contrast', -100], ['highlights', 'Highlights', -100], ['shadows', 'Shadows', -100], ['whites', 'Whites', -100], ['blacks', 'Blacks', -100]] },
-  { group: 'Color', items: [['temperature', 'Temperature', -100], ['tint', 'Tint', -100], ['saturation', 'Saturation', -100], ['vibrance', 'Vibrance', -100]] },
-  { group: 'Detail and effects', items: [['sharpness', 'Sharpness', 0], ['clarity', 'Clarity', -100], ['vignette', 'Vignette', -100], ['grain', 'Grain', 0]] },
+/** Sliders, in display order: [key, min]. All run to 100; 0 is "no change". The keys and groups are named in the message file. */
+export const SLIDERS: { group: 'light' | 'color' | 'detail'; items: [AdjustKey, number][] }[] = [
+  { group: 'light', items: [['exposure', -100], ['brightness', -100], ['contrast', -100], ['highlights', -100], ['shadows', -100], ['whites', -100], ['blacks', -100]] },
+  { group: 'color', items: [['temperature', -100], ['tint', -100], ['saturation', -100], ['vibrance', -100]] },
+  { group: 'detail', items: [['sharpness', 0], ['clarity', -100], ['vignette', -100], ['grain', 0]] },
 ];
 
 export const NEUTRAL: Adjust = {
@@ -23,23 +27,24 @@ export const NEUTRAL: Adjust = {
   temperature: 0, tint: 0, saturation: 0, vibrance: 0, sharpness: 0, clarity: 0, vignette: 0, grain: 0,
 };
 
+/** A look someone saved, by the name they gave it. */
 export interface Look { name: string; adjust: Partial<Adjust> }
 
-/** Built-in looks. Each is a set of slider values, so it can be fine-tuned afterwards. */
-export const LOOKS: Look[] = [
-  { name: 'Natural', adjust: { contrast: 8, shadows: 12, highlights: -10, vibrance: 15, sharpness: 15 } },
-  { name: 'Vivid', adjust: { contrast: 20, saturation: 18, vibrance: 30, clarity: 15, sharpness: 20 } },
-  { name: 'Warm', adjust: { temperature: 30, tint: 5, vibrance: 10, shadows: 8 } },
-  { name: 'Cool', adjust: { temperature: -28, tint: -4, contrast: 6, highlights: -8 } },
-  { name: 'Matte', adjust: { contrast: -18, blacks: 30, highlights: -15, saturation: -10 } },
-  { name: 'Faded', adjust: { contrast: -25, blacks: 40, whites: -15, saturation: -25, temperature: 8 } },
-  { name: 'Film', adjust: { contrast: 12, blacks: 18, temperature: 12, saturation: -8, grain: 30, vignette: -20 } },
-  { name: 'Golden', adjust: { temperature: 45, tint: 10, exposure: 6, shadows: 15, vibrance: 20, vignette: -15 } },
-  { name: 'Dramatic', adjust: { contrast: 35, clarity: 40, highlights: -35, shadows: 25, saturation: -10, vignette: -35 } },
-  { name: 'Soft', adjust: { contrast: -15, clarity: -30, highlights: -10, brightness: 8 } },
-  { name: 'Black & white', adjust: { saturation: -100, contrast: 15, clarity: 10 } },
-  { name: 'Noir', adjust: { saturation: -100, contrast: 45, blacks: -20, clarity: 30, vignette: -40, grain: 20 } },
-];
+/** Built-in looks. Each is a set of slider values, so it can be fine-tuned afterwards. The message file has their names. */
+export const LOOKS = [
+  { name: 'natural', adjust: { contrast: 8, shadows: 12, highlights: -10, vibrance: 15, sharpness: 15 } },
+  { name: 'vivid', adjust: { contrast: 20, saturation: 18, vibrance: 30, clarity: 15, sharpness: 20 } },
+  { name: 'warm', adjust: { temperature: 30, tint: 5, vibrance: 10, shadows: 8 } },
+  { name: 'cool', adjust: { temperature: -28, tint: -4, contrast: 6, highlights: -8 } },
+  { name: 'matte', adjust: { contrast: -18, blacks: 30, highlights: -15, saturation: -10 } },
+  { name: 'faded', adjust: { contrast: -25, blacks: 40, whites: -15, saturation: -25, temperature: 8 } },
+  { name: 'film', adjust: { contrast: 12, blacks: 18, temperature: 12, saturation: -8, grain: 30, vignette: -20 } },
+  { name: 'golden', adjust: { temperature: 45, tint: 10, exposure: 6, shadows: 15, vibrance: 20, vignette: -15 } },
+  { name: 'dramatic', adjust: { contrast: 35, clarity: 40, highlights: -35, shadows: 25, saturation: -10, vignette: -35 } },
+  { name: 'soft', adjust: { contrast: -15, clarity: -30, highlights: -10, brightness: 8 } },
+  { name: 'blackWhite', adjust: { saturation: -100, contrast: 15, clarity: 10 } },
+  { name: 'noir', adjust: { saturation: -100, contrast: 45, blacks: -20, clarity: 30, vignette: -40, grain: 20 } },
+] as const satisfies readonly Look[];
 
 export const withLook = (l: Look): Adjust => ({ ...NEUTRAL, ...l.adjust });
 export const isNeutral = (a: Adjust) => (Object.keys(NEUTRAL) as AdjustKey[]).every((k) => a[k] === 0);
@@ -73,19 +78,19 @@ export function parseCube(text: string, name = 'LUT'): Lut {
     const [key, ...rest] = line.split(/\s+/);
     const up = key.toUpperCase();
     if (up === 'TITLE') continue;
-    if (up === 'LUT_1D_SIZE') throw new Error('This is a 1D LUT. Choose a 3D .cube file.');
+    if (up === 'LUT_1D_SIZE') throw new Error(t('lut1d'));
     if (up === 'LUT_3D_SIZE') { size = Number(rest[0]); continue; }
     if (up === 'DOMAIN_MIN') { min = rest.map(Number); continue; }
     if (up === 'DOMAIN_MAX') { max = rest.map(Number); continue; }
     if (up === 'LUT_3D_INPUT_RANGE') { min = [Number(rest[0]), Number(rest[0]), Number(rest[0])]; max = [Number(rest[1]), Number(rest[1]), Number(rest[1])]; continue; }
     if (/^[-+.\d]/.test(key)) {
       const v = [key, ...rest].slice(0, 3).map(Number);
-      if (v.length !== 3 || v.some((x) => !Number.isFinite(x))) throw new Error(`Couldn’t read this line of the LUT: “${raw.trim()}”`);
+      if (v.length !== 3 || v.some((x) => !Number.isFinite(x))) throw new Error(t('lutLine', { line: raw.trim() }));
       rows.push(...v);
     }
   }
-  if (!Number.isInteger(size) || size < 2 || size > 128) throw new Error('No LUT_3D_SIZE in this file (it should be between 2 and 128).');
-  if (rows.length !== size ** 3 * 3) throw new Error(`The LUT should have ${size ** 3} entries but has ${rows.length / 3}.`);
+  if (!Number.isInteger(size) || size < 2 || size > 128) throw new Error(t('lutNoSize'));
+  if (rows.length !== size ** 3 * 3) throw new Error(t('lutCount', { expected: String(size ** 3), found: String(rows.length / 3) }));
   const data = new Float32Array(size ** 3 * 4);
   for (let i = 0; i < size ** 3; i++) {
     for (let c = 0; c < 3; c++) data[i * 4 + c] = (rows[i * 3 + c] - min[c]) / ((max[c] - min[c]) || 1);
@@ -174,18 +179,18 @@ export class PhotoRenderer {
 
   constructor(readonly canvas: HTMLCanvasElement | OffscreenCanvas, preserve = false) {
     const gl = canvas.getContext('webgl2', { premultipliedAlpha: false, preserveDrawingBuffer: preserve, antialias: false }) as WebGL2RenderingContext | null;
-    if (!gl) throw new Error('This browser can’t run the photo editor: it needs WebGL 2.');
+    if (!gl) throw new Error(t('noWebgl'));
     this.gl = gl;
     const sh = (type: number, code: string) => {
       const s = gl.createShader(type)!;
       gl.shaderSource(s, code); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'Shader error');
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || t('shaderError'));
       return s;
     };
     const p = gl.createProgram()!;
     gl.attachShader(p, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FRAG));
     gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'Shader error');
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || t('shaderError'));
     this.prog = p;
     gl.useProgram(p);
     const buf = gl.createBuffer();

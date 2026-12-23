@@ -3,17 +3,17 @@
 // Fonts are the ones this site already bundles: Noto Sans (every script, in small per-script
 // pieces the browser fetches as needed) and the handwriting font from Sign PDF.
 import { assetUrl } from '../config';
+import { messages } from '../i18n';
+import en from '../i18n/en/watermark';
+
+const t = messages('watermark', en);
 
 export type Place = 'tl' | 'tc' | 'tr' | 'ml' | 'mc' | 'mr' | 'bl' | 'bc' | 'br' | 'tile';
 export type FontId = 'sans' | 'sans-bold' | 'script' | 'serif' | 'mono';
 
-export const FONTS: { id: FontId; label: string }[] = [
-  { id: 'sans', label: 'Sans' },
-  { id: 'sans-bold', label: 'Sans bold' },
-  { id: 'script', label: 'Handwriting' },
-  { id: 'serif', label: 'Serif (this device’s)' },
-  { id: 'mono', label: 'Monospace (this device’s)' },
-];
+export const FONTS: FontId[] = ['sans', 'sans-bold', 'script', 'serif', 'mono'];
+/** The font's name, for a list to choose from. */
+export const fontName = (id: FontId) => t(id);
 
 export function fontCss(id: FontId, px: number) {
   switch (id) {
@@ -31,7 +31,7 @@ function registerSans(): Promise<void> {
   registered ??= (async () => {
     for (const weight of [400, 700]) {
       const res = await fetch(assetUrl(`vendor/fonts/manifest-${weight}.json`));
-      if (!res.ok) throw new Error('Could not load the font list.');
+      if (!res.ok) throw new Error(t('noFontList'));
       const chunks = await res.json() as { f: string; r: (number | [number, number])[] }[];
       for (const c of chunks) {
         const range = c.r.map((r) => (typeof r === 'number' ? `U+${r.toString(16)}` : `U+${r[0].toString(16)}-${r[1].toString(16)}`)).join(', ');
@@ -69,8 +69,9 @@ export interface Mark {
   spacing: number;
 }
 
+/** Without text: the tool starts with a line in the page's language, and a flow has its own. */
 export const DEFAULT_MARK: Mark = {
-  kind: 'text', text: '© Your name', top: '', bottom: '', font: 'sans-bold', color: '#ffffff', size: 5, opacity: 70, rotation: 0,
+  kind: 'text', text: '', top: '', bottom: '', font: 'sans-bold', color: '#ffffff', size: 5, opacity: 70, rotation: 0,
   place: 'br', margin: 3, shadow: true, spacing: 1.2,
 };
 
@@ -183,13 +184,13 @@ function drawCaptions(ctx: Ctx, W: number, H: number, mark: Mark) {
   ctx.lineJoin = 'round';
   const margin = (short * mark.margin) / 100;
   for (const [text, where] of [[mark.top, 'top'], [mark.bottom, 'bottom']] as const) {
-    const t = text.trim().toLocaleUpperCase();
-    if (!t) continue;
+    const caps = text.trim().toLocaleUpperCase();
+    if (!caps) continue;
     // Start at the chosen size; shrink until it fits in at most 3 lines.
     let px = Math.max(8, (short * mark.size * 2) / 100), lines: string[] = [];
     for (; px > 8; px *= 0.9) {
       ctx.font = fontCss(mark.font, px);
-      lines = wrap(ctx, t, W - 2 * margin);
+      lines = wrap(ctx, caps, W - 2 * margin);
       if (lines.length <= 3 && Math.max(...lines.map((l) => ctx.measureText(l).width)) <= W - 2 * margin) break;
     }
     const lineH = px * 1.1;

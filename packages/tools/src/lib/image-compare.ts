@@ -159,10 +159,10 @@ export function frame(a: { width: number; height: number }, b: { width: number; 
 }
 
 /** A plain-words reading of the numbers. */
-export function verdict(s: Stats): string {
-  if (s.maxDelta === 0) return 'The images are identical, pixel for pixel.';
-  if (s.mismatched === 0) return 'No visible difference: the pixels differ only slightly, below the threshold.';
-  if (s.ssim > 0.98) return 'Very close: small differences, hard to see.';
-  if (s.ssim > 0.9) return 'Similar, with some visible differences.';
-  return 'Clearly different.';
+export function verdict(s: Stats) {
+  if (s.maxDelta === 0) return 'identical';
+  if (s.mismatched === 0) return 'belowThreshold';
+  if (s.ssim > 0.98) return 'veryClose';
+  if (s.ssim > 0.9) return 'similar';
+  return 'different';
 }

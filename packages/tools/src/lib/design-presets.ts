@@ -1,9 +1,18 @@
 // Presets shared by Gradient Generator, Box Shadow Generator and Screenshot Beautifier (TOOL-124).
 
+import { messages } from '../i18n';
+import en from '../i18n/en/design-presets';
+
+const t = messages('design-presets', en);
+/** The ids of gradients and shadows. */
+export type PresetName = keyof typeof en;
+/** What a gradient or shadow is called in the page's language. */
+export const presetName = (id: PresetName) => t(id);
+
 export type GradientKind = 'linear' | 'radial' | 'conic';
 export interface Gradient { name: string; kind: GradientKind; angle: number; stops: [string, number][] }
 
-export const GRADIENTS: Gradient[] = [
+export const GRADIENTS: (Gradient & { name: PresetName })[] = [
   { name: 'Dusk', kind: 'linear', angle: 135, stops: [['#4f46e5', 0], ['#db2777', 100]] },
   { name: 'Lagoon', kind: 'linear', angle: 160, stops: [['#0ea5e9', 0], ['#14b8a6', 55], ['#a3e635', 100]] },
   { name: 'Ember', kind: 'radial', angle: 0, stops: [['#fde68a', 0], ['#f97316', 45], ['#7c2d12', 100]] },
@@ -20,7 +29,7 @@ export const gradientCss = (g: Gradient) => {
 export interface ShadowLayer { x: number; y: number; blur: number; spread: number; color: string; alpha: number; inset: boolean }
 const L = (x: number, y: number, blur: number, spread: number, alpha: number, color = '#000000', inset = false): ShadowLayer => ({ x, y, blur, spread, color, alpha, inset });
 
-export const SHADOWS: [string, ShadowLayer[]][] = [
+export const SHADOWS: [PresetName, ShadowLayer[]][] = [
   ['Subtle', [L(0, 1, 2, 0, 0.06), L(0, 1, 3, 0, 0.1)]],
   ['Card', [L(0, 1, 3, 0, 0.08), L(0, 4, 12, -2, 0.1)]],
   ['Soft lift', [L(0, 2, 4, 0, 0.04), L(0, 8, 16, -4, 0.08), L(0, 24, 48, -12, 0.14)]],

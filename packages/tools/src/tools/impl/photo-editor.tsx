@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Button, Checkbox, Chip, Chips, Dropzone, ErrorText, Field, Fixed, Meter, Note, Panel, Row, Segmented, Stack, downloadBlob, formatBytes } from '../../components/ds';
 import CropStage, { drawTurned, fitRect, NO_TURN, TurnControls, turnedSize, type Rect, type Turn } from '../../components/CropStage';
-import { EXT, encodeCanvas, renameExt, sameType, type OutType } from '../../lib/image';
+import { EXT, encodeCanvas, sameType, type OutType } from '../../lib/image';
 import { copyExif } from '../../lib/metadata';
 import { encodeAvif } from '../../lib/avif';
 import { zipFiles } from '../../lib/pdf';
@@ -9,6 +9,13 @@ import {
   LOOKS, NEUTRAL, PhotoRenderer, SLIDERS, changed, histogram, isNeutral, loadPresets, parseCube, savePresets, withLook,
   type Adjust, type AdjustKey, type Look, type Lut,
 } from '../../lib/photo-edit';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/photo-editor';
+import imageEn from '../../i18n/en/image';
+
+const t = messages('photo-editor', en);
+const ti = messages('image', imageEn);
 
 /** Output is capped near the ~16.7 MP canvas limit of iPhones. */
 const MAX_PIXELS = 16_000_000;
@@ -30,7 +37,7 @@ export default function PhotoEditor() {
   const [bmp, setBmp] = useState<ImageBitmap | null>(null);
   const [mode, setMode] = useState<'adjust' | 'crop'>('adjust');
   const [adjust, setAdjust] = useState<Adjust>(NEUTRAL);
-  const [look, setLook] = useState('');
+  const [look, setLook] = useState<Look | null>(null); // one of LOOKS, or a saved one
   const [presets, setPresets] = useState<Look[]>(() => loadPresets());
   const [presetName, setPresetName] = useState('');
   const [lut, setLut] = useState<Lut | null>(null);
@@ -72,11 +79,11 @@ export default function PhotoEditor() {
     createImageBitmap(photo.file, { imageOrientation: 'from-image' }).then((b) => {
       if (!live) { b.close(); return; }
       const c = photo.crop;
-      const t = c?.turn ?? NO_TURN;
-      const s = turnedSize(b.width, b.height, t);
-      setTurn(t); setRatio(c?.ratio ?? 0); setRect(c?.rect ?? fitRect(s.W, s.H, 0));
+      const turned = c?.turn ?? NO_TURN;
+      const s = turnedSize(b.width, b.height, turned);
+      setTurn(turned); setRatio(c?.ratio ?? 0); setRect(c?.rect ?? fitRect(s.W, s.H, 0));
       setBmp(b);
-    }, () => setError(`Couldn’t read ${photo.file.name}. This browser may not support its format.`));
+    }, () => setError(ti('unreadableNamed', { name: photo.file.name })));
     return () => { live = false; };
   }, [photo]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => bmp?.close(), [bmp]);
@@ -88,9 +95,9 @@ export default function PhotoEditor() {
     setPhotos((ps) => ps.map((p, i) => (i === sel ? { ...p, crop: { turn, ratio, rect } } : p)));
   }, [turn, ratio, rect]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const changeTurn = (t: Turn) => {
-    setTurn(t);
-    if (bmp && t.rot !== turn.rot) { const s = turnedSize(bmp.width, bmp.height, t); setRect(fitRect(s.W, s.H, ratio)); }
+  const changeTurn = (to: Turn) => {
+    setTurn(to);
+    if (bmp && to.rot !== turn.rot) { const s = turnedSize(bmp.width, bmp.height, to); setRect(fitRect(s.W, s.H, ratio)); }
   };
   const changeRatio = (r: number) => { setRatio(r); setRect(fitRect(W, H, r)); };
 
@@ -151,7 +158,7 @@ export default function PhotoEditor() {
 
   const add = (files: File[]) => {
     const imgs = files.filter((f) => f.type.startsWith('image/') || /\.(avif|heic|heif|bmp)$/i.test(f.name));
-    if (!imgs.length) { setError('Choose photos (JPEG, PNG, WebP or AVIF).'); return; }
+    if (!imgs.length) { setError(t('choosePhotos')); return; }
     setError('');
     setPhotos((ps) => {
       if (!ps.length) setSel(0);
@@ -159,17 +166,18 @@ export default function PhotoEditor() {
     });
   };
 
-  const set = (k: AdjustKey, v: number) => { setAdjust((a) => ({ ...a, [k]: v })); setLook(''); };
-  const applyLook = (l: Look) => { setAdjust(withLook(l)); setLook(l.name); };
-  const reset = () => { setAdjust(NEUTRAL); setLook(''); setLut(null); setLutMix(100); };
+  const set = (k: AdjustKey, v: number) => { setAdjust((a) => ({ ...a, [k]: v })); setLook(null); };
+  const applyLook = (l: Look) => { setAdjust(withLook(l)); setLook(l); };
+  const reset = () => { setAdjust(NEUTRAL); setLook(null); setLut(null); setLutMix(100); };
 
   const savePreset = () => {
     const name = presetName.trim();
     if (!name) return;
-    const next = [...presets.filter((p) => p.name !== name), { name, adjust: changed(adjust) }];
-    setPresets(next); savePresets(next); setPresetName(''); setLook(name);
+    const saved: Look = { name, adjust: changed(adjust) };
+    const next = [...presets.filter((p) => p.name !== name), saved];
+    setPresets(next); savePresets(next); setPresetName(''); setLook(saved);
   };
-  const deletePreset = (name: string) => { const next = presets.filter((p) => p.name !== name); setPresets(next); savePresets(next); };
+  const deletePreset = (l: Look) => { const next = presets.filter((p) => p !== l); setPresets(next); savePresets(next); };
 
   const loadLut = async (files: File[]) => {
     const f = files[0];
@@ -186,17 +194,17 @@ export default function PhotoEditor() {
       exporter.current ??= new PhotoRenderer(document.createElement('canvas'), true);
       const ex = exporter.current;
       ex.setLut(lut);
-      const t = p.crop?.turn ?? NO_TURN;
-      const s = turnedSize(img.width, img.height, t);
+      const turned = p.crop?.turn ?? NO_TURN;
+      const s = turnedSize(img.width, img.height, turned);
       const r = p.crop?.rect ?? fitRect(s.W, s.H, 0);
       const o = outSize(r.w, r.h, ex.maxSize);
-      ex.setSource(drawTurned(img, t, r, o.k));
+      ex.setSource(drawTurned(img, turned, r, o.k));
       ex.render(adjust, lutMix / 100);
       const type = fmt === 'same' ? (p.file.type === 'image/avif' ? 'image/avif' : sameType(p.file)) : fmt;
       const canvas = ex.canvas as HTMLCanvasElement;
       let blob = type === 'image/avif' ? await encodeAvif(canvas, quality / 100) : await encodeCanvas(canvas, type, quality / 100);
       if (keepExif && type === 'image/jpeg') blob = new Blob([copyExif(await p.file.arrayBuffer(), new Uint8Array(await blob.arrayBuffer())) as BlobPart], { type });
-      return { name: renameExt(p.file.name, `edited.${FMT_EXT[type]}`), blob, w: canvas.width, h: canvas.height, scaled: o.k < 1 };
+      return { name: t('editedFile', { name: p.file.name.replace(/\.[^.]+$/, ''), ext: FMT_EXT[type] }), blob, w: canvas.width, h: canvas.height, scaled: o.k < 1 };
     } finally {
       if (!b) img.close();
     }
@@ -204,11 +212,11 @@ export default function PhotoEditor() {
 
   const download = async () => {
     if (!photo || !bmp) return;
-    setError(''); setBusy('Saving…'); setNote('');
+    setError(''); setBusy(tu('saving')); setNote('');
     try {
       const r = await exportOne(photo, bmp);
       downloadBlob(r.blob, r.name);
-      setNote(`${r.name}: ${r.w} × ${r.h}, ${formatBytes(r.blob.size)}${r.scaled ? '. Scaled to about 16 megapixels, the most phones can handle.' : ''}`);
+      setNote(t(r.scaled ? 'savedScaled' : 'saved', { file: r.name, w: String(r.w), h: String(r.h), size: formatBytes(r.blob.size) }));
     } catch (e) { setError((e as Error).message); }
     setBusy('');
   };
@@ -219,7 +227,7 @@ export default function PhotoEditor() {
     const used = new Set<string>();
     try {
       for (const [i, p] of photos.entries()) {
-        setBusy(`Saving photo ${i + 1} of ${photos.length}…`);
+        setBusy(t('savingPhoto', { i: i + 1, total: photos.length }));
         const r = await exportOne(p, null);
         let name = r.name;
         for (let n = 2; used.has(name); n++) name = r.name.replace(/(\.[^.]+)$/, ` (${n})$1`);
@@ -228,25 +236,24 @@ export default function PhotoEditor() {
         setProgress((i + 1) / photos.length);
       }
       const zip = await zipFiles(files);
-      downloadBlob(zip, 'edited-photos.zip');
-      setNote(`Saved ${files.length} photos with the same edits: ${formatBytes(zip.size)}.`);
+      downloadBlob(zip, t('zipFile'));
+      setNote(t('savedAll', { n: files.length, size: formatBytes(zip.size) }));
     } catch (e) { setError((e as Error).message); }
     setBusy(''); setProgress(0);
   };
 
   const holdKey = (down: boolean) => (e: KeyboardEvent) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setCompare(down); } };
   const lossy = fmt !== 'image/png' && !(fmt === 'same' && photo && sameType(photo.file) === 'image/png');
-  const looks = [...LOOKS, ...presets];
 
   return (
     <Stack>
       <Dropzone sample="photo" accept="image/*,.avif,.heic" onFiles={add}>
-        {photos.length ? <>{photos.length} photo{photos.length > 1 ? 's' : ''}: drop more, or <u>browse</u></> : <>Drop photos here, or <u>browse</u></>}
+        {photos.length ? t.rich('dropMore', MARKS, { n: photos.length }) : t.rich('drop', MARKS)}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
 
       {photos.length > 1 && (
-        <div className="pe-strip" role="group" aria-label="Photos">
+        <div className="pe-strip" role="group" aria-label={t('photos')}>
           {photos.map((p, i) => (
             <button key={p.url} type="button" className="pe-thumb" aria-pressed={i === sel} onClick={() => setSel(i)}>
               <img src={p.url} alt={p.file.name} />
@@ -258,11 +265,11 @@ export default function PhotoEditor() {
       {photo && bmp && (
         <>
           <Row align="center">
-            <Segmented label="Mode" value={mode} onChange={setMode} options={[{ value: 'adjust', label: 'Adjust' }, { value: 'crop', label: 'Crop & rotate' }]} />
+            <Segmented label={t('mode')} value={mode} onChange={setMode} options={[{ value: 'adjust', label: t('adjust') }, { value: 'crop', label: t('crop') }]} />
             {mode === 'adjust' && (
               <span className="shrink push u-d-flex-gap-6">
-                <Button onPointerDown={() => setCompare(true)} onPointerUp={() => setCompare(false)} onPointerLeave={() => setCompare(false)} onKeyDown={holdKey(true)} onKeyUp={holdKey(false)} aria-pressed={compare}>Hold to compare</Button>
-                <Button variant="ghost" onClick={reset} disabled={isNeutral(adjust) && !lut}>Reset</Button>
+                <Button onPointerDown={() => setCompare(true)} onPointerUp={() => setCompare(false)} onPointerLeave={() => setCompare(false)} onKeyDown={holdKey(true)} onKeyUp={holdKey(false)} aria-pressed={compare}>{t('hold')}</Button>
+                <Button variant="ghost" onClick={reset} disabled={isNeutral(adjust) && !lut}>{tu('reset')}</Button>
               </span>
             )}
           </Row>
@@ -272,26 +279,26 @@ export default function PhotoEditor() {
               <Row align="center"><TurnControls ratio={ratio} onRatio={changeRatio} turn={turn} onTurn={changeTurn} /></Row>
               {small && <CropStage src={small} turn={turn} W={W} H={H} ratio={ratio} rect={rect} onRect={setRect} />}
               <Row align="center">
-                <span className="mono small shrink">{rect.w} × {rect.h}px <span className="muted">of {W} × {H}</span></span>
-                <Button variant="ghost" onClick={() => setRect(fitRect(W, H, ratio))}>Reset crop</Button>
-                <Button variant="primary" className="push" onClick={() => setMode('adjust')}>Done</Button>
+                <span className="mono small shrink">{t.rich('size', { muted: (c) => <span className="muted">{c}</span> }, { w: String(rect.w), h: String(rect.h), W: String(W), H: String(H) })}</span>
+                <Button variant="ghost" onClick={() => setRect(fitRect(W, H, ratio))}>{t('resetCrop')}</Button>
+                <Button variant="primary" className="push" onClick={() => setMode('adjust')}>{t('done')}</Button>
               </Row>
             </>
           ) : (
             <div className="pe-layout">
               <div className="pe-view">
-                <canvas ref={view} className="pe-canvas" role="img" aria-label={compare ? 'The original photo' : 'The edited photo'} data-testid="pe-view" />
-                {compare && <span className="pe-badge">Original</span>}
+                <canvas ref={view} className="pe-canvas" role="img" aria-label={t(compare ? 'originalPhoto' : 'editedPhoto')} data-testid="pe-view" />
+                {compare && <span className="pe-badge">{t('original')}</span>}
               </div>
               <Panel className="stack pe-side">
-                <canvas ref={histCanvas} className="pe-hist" role="img" aria-label="Histogram of the edited photo" />
-                {fps > 0 && <Note className="muted small" data-testid="pe-speed">Live preview: about {fps} frames a second</Note>}
+                <canvas ref={histCanvas} className="pe-hist" role="img" aria-label={t('histogram')} />
+                {fps > 0 && <Note className="muted small" data-testid="pe-speed">{t('speed', { fps })}</Note>}
                 {SLIDERS.map((g) => (
                   <fieldset key={g.group} className="pe-group">
-                    <legend>{g.group}</legend>
-                    {g.items.map(([k, label, min]) => (
+                    <legend>{t(g.group)}</legend>
+                    {g.items.map(([k, min]) => (
                       <div className="pe-slider" key={k}>
-                        <label htmlFor={`pe-${k}`}>{label}</label>
+                        <label htmlFor={`pe-${k}`}>{t(k)}</label>
                         <input id={`pe-${k}`} type="range" min={min} max={100} value={adjust[k]} onChange={(e) => set(k, Number(e.target.value))} onDoubleClick={() => set(k, 0)} />
                         <output htmlFor={`pe-${k}`} className="mono small">{adjust[k] > 0 && min < 0 ? '+' : ''}{adjust[k]}</output>
                       </div>
@@ -305,60 +312,61 @@ export default function PhotoEditor() {
           {mode === 'adjust' && (
             <>
               <Panel className="stack">
-                <h3 className="pe-h">Looks</h3>
+                <h3 className="pe-h">{t('looks')}</h3>
                 <Chips>
-                  <Chip aria-pressed={isNeutral(adjust)} onClick={() => { setAdjust(NEUTRAL); setLook(''); }}>Original</Chip>
-                  {looks.map((l) => <Chip key={l.name} aria-pressed={look === l.name} onClick={() => applyLook(l)}>{l.name}</Chip>)}
+                  <Chip aria-pressed={isNeutral(adjust)} onClick={() => { setAdjust(NEUTRAL); setLook(null); }}>{t('original')}</Chip>
+                  {LOOKS.map((l) => <Chip key={l.name} aria-pressed={look === l} onClick={() => applyLook(l)}>{t(l.name)}</Chip>)}
+                  {presets.map((l) => <Chip key={`own-${l.name}`} aria-pressed={look === l} onClick={() => applyLook(l)}>{l.name}</Chip>)}
                 </Chips>
                 <Row>
                   <Fixed width={260}>
-                    <Field label="Save these settings as a look" htmlFor="pe-preset"><input id="pe-preset" type="text" value={presetName} onChange={(e) => setPresetName(e.target.value)} placeholder="My look" onKeyDown={(e) => { if (e.key === 'Enter') savePreset(); }} /></Field>
+                    <Field label={t('saveAsLook')} htmlFor="pe-preset"><input id="pe-preset" type="text" value={presetName} onChange={(e) => setPresetName(e.target.value)} placeholder={t('myLook')} onKeyDown={(e) => { if (e.key === 'Enter') savePreset(); }} /></Field>
                   </Fixed>
-                  <Button onClick={savePreset} disabled={!presetName.trim() || isNeutral(adjust)}>Save look</Button>
-                  {presets.some((p) => p.name === look) && <Button variant="ghost" onClick={() => deletePreset(look)}>Delete “{look}”</Button>}
+                  <Button onClick={savePreset} disabled={!presetName.trim() || isNeutral(adjust)}>{t('saveLook')}</Button>
+                  {look && presets.includes(look) && <Button variant="ghost" onClick={() => deletePreset(look)}>{t('deleteLook', { name: look.name })}</Button>}
                 </Row>
                 <Row align="center">
                   <label className="btn shrink pe-file">
                     <input type="file" accept=".cube" className="pe-file-input" onChange={(e) => { void loadLut([...(e.target.files ?? [])]); e.target.value = ''; }} />
-                    {lut ? 'Replace LUT…' : 'Add a color grading LUT (.cube)…'}
+                    {t(lut ? 'replaceLut' : 'addLut')}
                   </label>
-                  {lut && <span className="shrink small">Color grading: <b>{lut.name}</b> ({lut.size}³)</span>}
+                  {lut && <span className="shrink small">{t.rich('lutOpen', MARKS, { name: lut.name, size: `${lut.size}³` })}</span>}
                 </Row>
                 {lut && (
                   <Row align="center">
                     <Fixed width={260}>
-                      <label htmlFor="pe-lut">LUT strength: {lutMix}%</label>
+                      <label htmlFor="pe-lut">{tu('setting', { label: t('lutStrength'), value: tu('percent', { n: lutMix }) })}</label>
                       <input id="pe-lut" type="range" min={0} max={100} value={lutMix} onChange={(e) => setLutMix(Number(e.target.value))} />
                     </Fixed>
-                    <Button variant="ghost" onClick={() => setLut(null)}>Remove LUT</Button>
+                    <Button variant="ghost" onClick={() => setLut(null)}>{t('removeLut')}</Button>
                   </Row>
                 )}
               </Panel>
 
               <Panel className="stack">
                 <Row align="center">
-                  <Segmented<Fmt> label="Format" value={fmt} onChange={setFmt} options={[{ value: 'same', label: 'Same format' }, { value: 'image/jpeg', label: 'JPEG' }, { value: 'image/png', label: 'PNG' }, { value: 'image/webp', label: 'WebP' }, { value: 'image/avif', label: 'AVIF' }]} />
+                  <Segmented<Fmt> label={tu('format')} value={fmt} onChange={setFmt} options={[{ value: 'same', label: t('sameFormat') }, { value: 'image/jpeg', label: 'JPEG' }, { value: 'image/png', label: 'PNG' }, { value: 'image/webp', label: 'WebP' }, { value: 'image/avif', label: 'AVIF' }]} />
                   {lossy && (
                     <Fixed width={200}>
-                      <label htmlFor="pe-q">Quality: {quality}</label>
+                      <label htmlFor="pe-q">{t('quality', { quality })}</label>
                       <input id="pe-q" type="range" min={40} max={100} value={quality} onChange={(e) => setQuality(Number(e.target.value))} />
                     </Fixed>
                   )}
                 </Row>
-                <Checkbox label="Keep camera info (EXIF) in JPEG files" checked={keepExif} onChange={(e) => setKeepExif(e.target.checked)} />
-                <Note className="muted small">{keepExif ? 'Keeps the camera, date and settings, and any location in the photo. The old thumbnail is left out.' : 'Camera info and location are removed.'}{fmt === 'image/avif' ? ' AVIF is encoded on this device and can take a few seconds for a large photo.' : ''}</Note>
+                <Checkbox label={t('keepExif')} checked={keepExif} onChange={(e) => setKeepExif(e.target.checked)} />
+                <Note className="muted small">{t(keepExif ? 'exifKept' : 'exifRemoved')}{fmt === 'image/avif' && ` ${t('avifSlow')}`}</Note>
                 <Row>
-                  <Button variant="primary" icon="download" onClick={download} disabled={!!busy}>Download photo</Button>
-                  {photos.length > 1 && <Button icon="download" onClick={downloadAll} disabled={!!busy}>Apply to all {photos.length} photos (ZIP)</Button>}
+                  <Button variant="primary" icon="download" onClick={download} disabled={!!busy}>{t('downloadPhoto')}</Button>
+                  {photos.length > 1 && <Button icon="download" onClick={downloadAll} disabled={!!busy}>{t('applyAll', { n: photos.length })}</Button>}
                 </Row>
                 {busy && (
                   <div className="stack">
-                    {progress > 0 && <Meter value={progress} label="Progress" />}
+                    {progress > 0 && <Meter value={progress} label={t('progress')} />}
                     <Note aria-live="polite">{busy}</Note>
                   </div>
                 )}
                 {note && <Note data-testid="pe-saved" aria-live="polite">{note}</Note>}
-                {photos.length > 1 && <Note className="muted small">“Apply to all” uses these adjustments, look and LUT on every photo, each with its own crop.</Note>}
+                {photos.length > 1 && <Note className="muted small">{t('applyAllNote')}</Note>}
               </Panel>
             </>
           )}
