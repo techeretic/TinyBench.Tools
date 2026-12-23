@@ -1507,6 +1507,44 @@
           "a": "Ein offenes Tiefenmodell (Apache-2.0) mit 8-Bit-Gewichten, etwa 26 MB groß, das auf dem Prozessor läuft."
         }
       ]
+    },
+    "background-remover": {
+      "name": "Hintergrund entfernen",
+      "summary": "Entferne den Hintergrund aus Fotos, mit KI auf deinem Gerät. Als transparentes PNG oder mit neuem Hintergrund.",
+      "description": "Stelle das Motiv eines Fotos frei (eine Person, ein Produkt, ein Haustier), mit einem KI-Modell, das in deinem Browser läuft. Deshalb werden deine Fotos nie hochgeladen. Speichere ein transparentes PNG oder WebP oder setze das Motiv vor eine Farbe, eine unscharfe Kopie des Originals oder ein eigenes Bild. Passe die Kante an, vergleiche vorher und nachher und verarbeite mehrere Fotos auf einmal zu einer ZIP-Datei.",
+      "keywords": [
+        "hintergrund entfernen",
+        "bild freistellen",
+        "foto freistellen",
+        "hintergrund transparent machen",
+        "transparenter hintergrund",
+        "png mit transparentem hintergrund",
+        "produktfoto hintergrund",
+        "hintergrund entfernen ki",
+        "hintergrund ändern",
+        "hintergrund entfernen offline",
+        "freisteller"
+      ],
+      "howTo": [
+        "Wähle „Schnell“ (ein kleines Modell, das auf jedem Gerät läuft) oder „Feine Kanten“ (ein größeres Modell, das WebGPU braucht) und lade das Modell einmalig herunter.",
+        "Lege ein oder mehrere Fotos ab und klicke auf „Hintergrund entfernen“.",
+        "Passe die Kante an und wähle einen transparenten, farbigen oder unscharfen Hintergrund oder ein Bild. Lade dann das Ergebnis herunter, speichere alle als ZIP oder gib es an ein anderes Tool weiter."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Welches Modell soll ich nehmen?",
+          "a": "„Schnell“ ist ein kleines Modell (etwa 4 MB), das auf jedem Gerät läuft und etwa eine Sekunde pro Foto braucht. Die Kanten um Haare und Fell sind weicher. „Feine Kanten“ ist ein größeres Modell (etwa 110 MB), das einzelne Haarsträhnen und feine Details erhält. Es braucht WebGPU (den Zugriff des Browsers auf den Grafikchip), das die meisten aktuellen Desktop-Browser haben. Beide lädst du einmalig und kostenlos herunter, danach funktionieren sie offline."
+        },
+        {
+          "q": "Wie groß dürfen meine Fotos sein?",
+          "a": "So groß, wie dein Browser sie öffnen kann. Ergebnisse werden bis 16 Megapixel in voller Größe gespeichert. Größere Fotos werden auf diese Größe verkleinert, weil Handy-Browser nichts Größeres darstellen können. Die Seite sagt dir, wenn das passiert."
+        },
+        {
+          "q": "Die Kante stimmt nicht ganz. Was kann ich tun?",
+          "a": "Erhöhe die „Kantenhärte“ für einen klaren Schnitt (Produkte, Logos) oder verringere sie für weiche Haare und Fell. Mit „Kante erweitern oder verkleinern“ holst du eine abgeschnittene Kante zurück oder entfernst einen dünnen Rand des alten Hintergrunds. „Feine Kanten“ liefert bei Haaren sauberere Ergebnisse als „Schnell“."
+        }
+      ]
     }
   }
 }

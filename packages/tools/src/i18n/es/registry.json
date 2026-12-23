@@ -1466,6 +1466,45 @@
           "a": "Un modelo de profundidad abierto (Apache-2.0), con pesos de 8 bits y unos 26 MB, que funciona en el procesador."
         }
       ]
+    },
+    "background-remover": {
+      "name": "Quitar el fondo de una imagen",
+      "summary": "Quita el fondo de tus fotos en tu dispositivo, con IA. PNG transparente o un fondo nuevo.",
+      "description": "Recorta el sujeto de una foto (una persona, un producto, una mascota) con un modelo de IA que funciona en tu navegador, así que tus fotos nunca se suben. Guarda un PNG o WebP transparente, o coloca el sujeto sobre un color sólido, una copia desenfocada de la original o una imagen tuya. Ajusta el borde, compara el antes y el después y procesa varias fotos de una vez en un solo ZIP.",
+      "keywords": [
+        "quitar fondo a una imagen",
+        "eliminar fondo de una foto",
+        "borrar fondo de imagen",
+        "quitar fondo",
+        "fondo transparente",
+        "convertir imagen a png sin fondo",
+        "png transparente",
+        "recortar imagen sin fondo",
+        "cambiar fondo de foto",
+        "fondo de foto de producto",
+        "quitar fondo con ia",
+        "quitar fondo sin conexión"
+      ],
+      "howTo": [
+        "Elige «Rápido» (un modelo pequeño que funciona en cualquier dispositivo) o «Bordes finos» (un modelo más grande que necesita WebGPU) y descarga el modelo una sola vez.",
+        "Suelta una o varias fotos y pulsa «Quitar fondo».",
+        "Ajusta el borde y elige un fondo transparente, de color, desenfocado o con una imagen. Después descarga el resultado, guarda todos en un ZIP o envíalo a otra herramienta."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "¿Qué modelo me conviene?",
+          "a": "«Rápido» es un modelo pequeño (unos 4 MB) que funciona en cualquier dispositivo en más o menos un segundo por foto; los bordes del pelo quedan más suaves. «Bordes finos» es un modelo más grande (unos 110 MB) que conserva los mechones de pelo y los detalles finos, y necesita WebGPU (el acceso del navegador al chip gráfico), que tienen la mayoría de los navegadores de escritorio recientes. Los dos se descargan gratis una sola vez y después funcionan sin conexión."
+        },
+        {
+          "q": "¿De qué tamaño pueden ser mis fotos?",
+          "a": "De cualquier tamaño que tu navegador pueda abrir. Los resultados se guardan a tamaño completo hasta 16 megapíxeles; las fotos más grandes se reducen a ese tamaño, porque los navegadores de los teléfonos no pueden mostrar nada mayor. La página te avisa cuando eso ocurre."
+        },
+        {
+          "q": "El borde no queda del todo bien. ¿Qué puedo hacer?",
+          "a": "Sube «Dureza del borde» para un corte limpio (productos, logotipos) o bájala para el pelo suave. Usa «Ampliar o reducir el borde» para recuperar un borde recortado de más o quitar un halo fino del fondo anterior. «Bordes finos» da resultados más limpios en el pelo que «Rápido»."
+        }
+      ]
     }
   }
 }

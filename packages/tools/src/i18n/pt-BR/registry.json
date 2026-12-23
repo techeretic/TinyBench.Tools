@@ -1463,6 +1463,45 @@
           "a": "Um modelo de profundidade aberto (Apache-2.0), com pesos de 8 bits e cerca de 26 MB, que roda no processador."
         }
       ]
+    },
+    "background-remover": {
+      "name": "Remover fundo de imagem",
+      "summary": "Remova o fundo das suas fotos no seu dispositivo, com IA. PNG transparente ou um fundo novo.",
+      "description": "Recorte o assunto de uma foto (uma pessoa, um produto, um animal de estimação) com um modelo de IA que roda no seu navegador, então suas fotos nunca são enviadas. Salve um PNG ou WebP transparente, ou coloque o recorte sobre uma cor sólida, uma cópia desfocada da original ou uma imagem sua. Ajuste a borda, compare o antes e o depois e processe várias fotos de uma vez em um único ZIP.",
+      "keywords": [
+        "remover fundo",
+        "remover fundo de imagem",
+        "tirar fundo da imagem",
+        "tirar fundo da foto",
+        "fundo transparente",
+        "deixar imagem com fundo transparente",
+        "png sem fundo",
+        "recortar imagem",
+        "trocar fundo da foto",
+        "fundo de foto de produto",
+        "remover fundo com ia",
+        "remover fundo sem conexão"
+      ],
+      "howTo": [
+        "Escolha “Rápido” (um modelo pequeno que funciona em qualquer dispositivo) ou “Bordas finas” (um modelo maior que precisa de WebGPU) e baixe o modelo uma única vez.",
+        "Solte uma ou mais fotos e clique em “Remover fundo”.",
+        "Ajuste a borda e escolha um fundo transparente, colorido, desfocado ou com uma imagem. Depois baixe o resultado, salve todos em um ZIP ou abra-o em outra ferramenta."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Qual modelo devo usar?",
+          "a": "“Rápido” é um modelo pequeno (cerca de 4 MB) que roda em qualquer dispositivo em cerca de um segundo por foto; as bordas de cabelos e pelos ficam mais suaves. “Bordas finas” é um modelo maior (cerca de 110 MB) que mantém fios de cabelo e detalhes finos, e precisa de WebGPU (o acesso do navegador ao chip gráfico), que a maioria dos navegadores recentes de computador tem. Os dois são gratuitos, baixados uma única vez, e depois funcionam sem conexão."
+        },
+        {
+          "q": "Qual pode ser o tamanho das minhas fotos?",
+          "a": "Qualquer tamanho que o seu navegador consiga abrir. Os resultados são salvos em tamanho completo até 16 megapixels; fotos maiores são reduzidas a esse tamanho, porque os navegadores de celular não conseguem mostrar nada maior. A página avisa quando isso acontece."
+        },
+        {
+          "q": "A borda não ficou muito boa. O que posso fazer?",
+          "a": "Aumente a “Dureza da borda” para um corte preciso (produtos, logotipos) ou diminua para cabelos e pelos macios. Use “Expandir ou encolher a borda” para recuperar uma borda cortada demais ou remover um halo fino do fundo antigo. “Bordas finas” dá resultados mais limpos em cabelos do que “Rápido”."
+        }
+      ]
     }
   }
 }

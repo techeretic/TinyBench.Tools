@@ -1552,6 +1552,45 @@
           "a": "Un modèle de profondeur ouvert (Apache-2.0) avec des poids de 8 bits, d’environ 26 Mo, exécuté sur le processeur."
         }
       ]
+    },
+    "background-remover": {
+      "name": "Supprimer l’arrière-plan d’une image",
+      "summary": "Supprimez l’arrière-plan de vos photos sur votre appareil, avec l’IA. PNG transparent ou nouvel arrière-plan.",
+      "description": "Détourez le sujet d’une photo (une personne, un produit, un animal) avec un modèle d’IA qui fonctionne dans votre navigateur : vos photos ne sont jamais envoyées. Enregistrez un PNG ou un WebP transparent, ou placez le sujet sur une couleur unie, une copie floutée de l’original ou une image à vous. Ajustez le contour, comparez avant et après, et traitez plusieurs photos d’un coup dans un seul ZIP.",
+      "keywords": [
+        "supprimer arrière-plan",
+        "supprimer le fond d’une image",
+        "enlever le fond d’une photo",
+        "détourer une image",
+        "détourage photo",
+        "fond transparent",
+        "png transparent",
+        "rendre un fond transparent",
+        "changer le fond d’une photo",
+        "fond photo produit",
+        "détourage ia",
+        "détourage hors connexion"
+      ],
+      "howTo": [
+        "Choisissez « Rapide » (un petit modèle qui fonctionne sur tous les appareils) ou « Contours fins » (un modèle plus gros qui nécessite WebGPU), et téléchargez le modèle une seule fois.",
+        "Déposez une ou plusieurs photos et cliquez sur « Supprimer l’arrière-plan ».",
+        "Ajustez le contour et choisissez un arrière-plan transparent, de couleur, flouté ou une image. Téléchargez ensuite le résultat, enregistrez le tout dans un ZIP ou continuez avec un autre outil."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Quel modèle choisir ?",
+          "a": "« Rapide » est un petit modèle (environ 4 Mo) qui fonctionne sur tous les appareils en une seconde environ par photo ; ses contours sont moins nets autour des cheveux et des poils. « Contours fins » est un modèle plus gros (environ 110 Mo) qui garde les mèches de cheveux et les détails fins ; il nécessite WebGPU (l’accès du navigateur à la puce graphique), présent dans la plupart des navigateurs récents sur ordinateur. Les deux se téléchargent gratuitement, une seule fois, et fonctionnent ensuite hors connexion."
+        },
+        {
+          "q": "Quelle taille mes photos peuvent-elles avoir ?",
+          "a": "N’importe quelle taille que votre navigateur peut ouvrir. Les résultats sont enregistrés en taille réelle jusqu’à 16 mégapixels ; les photos plus grandes sont réduites à cette taille, car les navigateurs de téléphone ne peuvent rien afficher de plus grand. La page vous prévient quand cela arrive."
+        },
+        {
+          "q": "Le contour n’est pas tout à fait bon. Que faire ?",
+          "a": "Augmentez « Dureté du contour » pour une découpe franche (produits, logos), ou baissez-la pour des cheveux et des poils doux. Utilisez « Élargir ou réduire le contour » pour récupérer un bord rogné ou retirer un fin halo de l’ancien arrière-plan. « Contours fins » donne des résultats plus propres que « Rapide » sur les cheveux."
+        }
+      ]
     }
   }
 }
