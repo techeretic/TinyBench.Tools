@@ -142,6 +142,28 @@ for (const adapter of ['anthropic', 'openai'] as const) {
   });
 }
 
+test('temperature and token limit with a decimal comma, and back to the default', async ({ page }) => {
+  const { bodies } = await mockAnthropic(page);
+  await page.goto('/tools/ai-chat/?lang=de', { waitUntil: 'networkidle' });
+  await page.locator('#ai-key').fill('sk-test');
+  await page.locator('.ai-settings summary').click();
+  await page.locator('#ai-temp').pressSequentially('0,7');
+  await page.locator('#ai-max').pressSequentially('1.500');
+  await say(page, 'one');
+  await expect.poll(() => bodies.length).toBe(1);
+  expect(bodies[0]).toMatchObject({ temperature: 0.7, max_tokens: 1500 });
+  await expect(page.locator('#ai-temp')).toHaveValue('0,7');
+  await expect(page.locator('#ai-input')).toBeFocused();
+  await page.locator('#ai-temp').fill('9');
+  await expect(page.locator('#ai-temp')).toHaveAttribute('aria-invalid', 'true');
+  await page.locator('#ai-temp').fill('');
+  await page.locator('#ai-max').fill('');
+  await say(page, 'two');
+  await expect.poll(() => bodies.length).toBe(2);
+  expect(bodies[1]).not.toHaveProperty('temperature');
+  expect(bodies[1].max_tokens).toBe(64000);
+});
+
 test('models list picks the default model; edit makes a branch; retry; markdown and code copy', async ({ page }) => {
   const { bodies } = await mockAnthropic(page);
   await open(page);

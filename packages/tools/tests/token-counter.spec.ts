@@ -84,6 +84,25 @@ test('cost from your own prices, kept on this device', async ({ page }) => {
   await expect(page.getByLabel('Price per million tokens 2')).toHaveValue('1000000');
 });
 
+test('a price with a decimal comma', async ({ page }) => {
+  await ready(page);
+  await page.goto('/tools/token-counter/?lang=de', { waitUntil: 'networkidle' });
+  await page.locator('#tc-text').fill(TEXT);
+  await expect(page.getByTestId('tc-tokens')).toHaveText('33');
+  const price = page.locator('.tc-prices input').nth(1);
+  await price.pressSequentially('2,5');
+  await price.blur();
+  await expect(price).toHaveValue('2,5');
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('tb:token-counter:prices')!)[0].perMillion);
+  expect(await saved()).toBe(2.5);
+  // What isn't a price changes nothing, and an empty field is no price.
+  await price.fill('abc');
+  await expect(price).toHaveAttribute('aria-invalid', 'true');
+  expect(await saved()).toBe(2.5);
+  await price.fill('');
+  expect(await saved()).toBe(0);
+});
+
 test('the download notice names the exact tokenizer, and nothing counts before a download', async ({ page }) => {
   await openTool(page, 'token-counter');
   await expect(page.getByTestId('model-note')).toContainText(/200k-vocabulary tokenizer \(9\.3 MB\)/);

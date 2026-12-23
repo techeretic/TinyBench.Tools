@@ -4,7 +4,7 @@
 // Tokenizer files (4–10 MB each) download once from this site (or the model hub in a build without models, #57); counting runs in a worker.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
-import { Button, Checkbox, Dropzone, ErrorText, Field, IconButton, Meter, Note, Row, Segmented, Stack, Stat, StatGrid } from '../../components/ds';
+import { Button, Checkbox, Dropzone, ErrorText, Field, IconButton, Meter, Note, OptionalNumberInput, Row, Segmented, Stack, Stat, StatGrid } from '../../components/ds';
 import { useModel } from '../../lib/ai-runtime';
 import { modelFile } from '../../lib/ai-models';
 import { FAMILIES, WINDOWS, cost, formatMoney, parseMessages, windowLabel, type Message, type Price } from '../../lib/token-count';
@@ -198,7 +198,7 @@ export default function TokenCounter() {
                 {prices.map((p, i) => (
                   <tr key={i}>
                     <td><input aria-label={`Name ${i + 1}`} value={p.label} placeholder="e.g. my model" onChange={(e) => setPrice(i, { label: e.target.value })} /></td>
-                    <td><input aria-label={`Price per million tokens ${i + 1}`} type="number" min={0} step="any" inputMode="decimal" value={p.perMillion || ''} placeholder="0.00" onChange={(e) => setPrice(i, { perMillion: Number(e.target.value) || 0 })} /></td>
+                    <td><OptionalNumberInput aria-label={`Price per million tokens ${i + 1}`} min={0} value={p.perMillion || undefined} placeholder="0.00" onValue={(v) => setPrice(i, { perMillion: v ?? 0 })} /></td>
                     <td className="mono" data-testid="tc-cost">{p.perMillion ? formatMoney(cost(tokens, p.perMillion)) : '–'}</td>
                     <td><IconButton icon="trash" label={`Remove row ${i + 1}`} onClick={() => setPrices((l) => (l.length > 1 ? l.filter((_, k) => k !== i) : [{ label: '', perMillion: 0 }]))} /></td>
                   </tr>

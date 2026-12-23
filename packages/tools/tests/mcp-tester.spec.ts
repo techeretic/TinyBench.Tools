@@ -110,6 +110,15 @@ test('connect, list tools across pages, call through the generated form', async 
   const call = got.find((g) => g.msg.method === 'tools/call')!;
   expect(call.msg.params).toMatchObject({ name: 'echo', arguments: { message: 'hi ', times: 2, loud: true, mode: 'fancy', tags: ['x'], opts: { indent: 4 } } });
 
+  // A number the way it is typed: with a decimal comma too, and none at all when the field is empty.
+  const calls = () => got.filter((g) => g.msg.method === 'tools/call').map((g) => g.msg.params!.arguments);
+  await page.locator('#arg-echo-opts-indent').fill('2,5');
+  await page.locator('#arg-echo-times').fill('');
+  await page.getByRole('button', { name: 'Call echo' }).click();
+  await expect.poll(() => calls().length).toBe(2);
+  expect(calls()[1].opts).toEqual({ indent: 2.5 });
+  expect(calls()[1]).not.toHaveProperty('times');
+
   // Raw JSON mode
   await page.getByRole('radio', { name: 'Raw JSON' }).click();
   await page.locator('#mcp-raw').fill('{"message":"raw"}');

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import Icon from './Icon';
+import { OptionalNumberInput } from './ds';
 import { tu } from './ui';
 import { messages } from '../i18n';
 import en from '../i18n/en/data-view';
@@ -138,7 +139,8 @@ function Field({ name, schema, required, value, onChange, id }: { name: string; 
       </select>
     );
   } else if (t === 'number' || t === 'integer') {
-    control = <input id={id} type="number" required={required} aria-describedby={described} step={t === 'integer' ? 1 : 'any'} min={s.minimum} max={s.maximum} value={value === undefined ? '' : String(value)} onChange={(e) => onChange(e.target.value === '' ? undefined : t === 'integer' ? Math.trunc(Number(e.target.value)) : Number(e.target.value))} />;
+    // The schema's own limits are not enforced: how a server answers a number outside them is worth testing.
+    control = <OptionalNumberInput id={id} required={required} aria-describedby={described} whole={t === 'integer'} value={value === undefined || value === '' ? undefined : Number(value)} onValue={onChange} />;
   } else if (t === 'string') {
     control = <input id={id} type="text" required={required} aria-describedby={described} value={(value as string) ?? ''} onChange={(e) => onChange(e.target.value)} />;
   } else {

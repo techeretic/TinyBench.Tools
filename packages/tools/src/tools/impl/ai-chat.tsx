@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Button, Checkbox, downloadBlob, ErrorText, Field, Fixed, IconButton, Note, Panel, Row, Stack } from '../../components/ds';
+import { Button, Checkbox, downloadBlob, ErrorText, Field, Fixed, IconButton, Note, OptionalNumberInput, Panel, Row, Stack } from '../../components/ds';
 import ChatMarkdown from '../../components/ChatMarkdown';
 import NetworkNote from '../../components/NetworkNote';
 import ProviderWarning from '../../components/ProviderWarning';
@@ -329,10 +329,10 @@ export default function AiChat() {
               <Field label="System prompt" htmlFor="ai-system"><textarea id="ai-system" value={conv.system} onChange={(e) => setConvField({ system: e.target.value })} placeholder="Optional instructions for the whole chat" /></Field>
               <Row>
                 <Field label="Temperature" htmlFor="ai-temp" hint="Blank = the model’s default. Newer Claude models don’t accept it.">
-                  <input id="ai-temp" type="number" min={0} max={2} step={0.1} value={conv.params.temperature ?? ''} onChange={(e) => setConvField({ params: { ...conv.params, temperature: e.target.value === '' ? undefined : Number(e.target.value) } })} />
+                  <OptionalNumberInput id="ai-temp" min={0} max={2} value={conv.params.temperature} onValue={(temperature) => setConvField({ params: { ...conv.params, temperature } })} />
                 </Field>
                 <Field label="Max tokens" htmlFor="ai-max" hint="Blank = a sensible default.">
-                  <input id="ai-max" type="number" min={1} step={1} value={conv.params.maxTokens ?? ''} onChange={(e) => setConvField({ params: { ...conv.params, maxTokens: e.target.value === '' ? undefined : Math.max(1, Math.trunc(Number(e.target.value))) } })} />
+                  <OptionalNumberInput id="ai-max" whole min={1} value={conv.params.maxTokens} onValue={(maxTokens) => setConvField({ params: { ...conv.params, maxTokens } })} />
                 </Field>
               </Row>
               <Row align="center">
