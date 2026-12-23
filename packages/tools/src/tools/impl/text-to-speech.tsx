@@ -5,25 +5,30 @@
 // reading downloads as one WAV or MP3 file.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
-import { Button, ErrorText, Field, Meter, Note, Panel, Row, Segmented, Slider, Stack, downloadBlob } from '../../components/ds';
+import { Button, ErrorText, Field, Meter, Note, Panel, Row, Segmented, Slider, Stack, Warning, downloadBlob } from '../../components/ds';
 import { useModel } from '../../lib/ai-runtime';
 import { modelHost, servedBySite } from '../../lib/ai-models';
-import { assetUrl } from '../../config';
+import { assetUrl, toolsConfig } from '../../config';
+import { fixed } from '../../lib/bytes';
+import { MARKS, tu } from '../../components/ui';
+import en from '../../i18n/en/text-to-speech';
 import { SAMPLE_RATE, sentences, wav } from '../../lib/tts';
-import { languageName } from '../../i18n';
+import { languageName, messages } from '../../i18n';
 import { detect } from '../../lib/translate';
 import { errorText } from '../../i18n/error-text';
+
+const t = messages('text-to-speech', en);
 
 type Engine = 'natural' | 'browser';
 interface Sentence { text: string; start: number; end: number }
 
 export const VOICES = [
-  { id: 'af_heart', name: 'Heart', accent: 'American', gender: 'female' },
-  { id: 'am_michael', name: 'Michael', accent: 'American', gender: 'male' },
-  { id: 'af_bella', name: 'Bella', accent: 'American', gender: 'female' },
-  { id: 'am_fenrir', name: 'Fenrir', accent: 'American', gender: 'male' },
-  { id: 'bf_emma', name: 'Emma', accent: 'British', gender: 'female' },
-  { id: 'bm_george', name: 'George', accent: 'British', gender: 'male' },
+  { id: 'af_heart', name: 'Heart', kind: 'americanFemale' },
+  { id: 'am_michael', name: 'Michael', kind: 'americanMale' },
+  { id: 'af_bella', name: 'Bella', kind: 'americanFemale' },
+  { id: 'am_fenrir', name: 'Fenrir', kind: 'americanMale' },
+  { id: 'bf_emma', name: 'Emma', kind: 'britishFemale' },
+  { id: 'bm_george', name: 'George', kind: 'britishMale' },
 ] as const;
 const MODEL = 'tts-voice-v1';
 const LEXICON = { us: { id: 'tts-lexicon-us-v1', files: ['misaki/data/us_gold.json', 'misaki/data/us_silver.json'] }, gb: { id: 'tts-lexicon-gb-v1', files: ['misaki/data/gb_gold.json', 'misaki/data/gb_silver.json'] } };
@@ -39,7 +44,7 @@ class Speaker {
     this.key = lex.id;
     return new Promise((resolve, reject) => {
       this.worker.onmessage = (e) => { if (e.data.type === 'opened') resolve(); else if (e.data.type === 'error') reject(new Error(errorText(e.data.error))); };
-      this.worker.onerror = (e) => reject(new Error(e.message || 'The speech model could not start.'));
+      this.worker.onerror = (e) => reject(new Error(e.message || t('notStarted')));
       this.worker.postMessage({ type: 'open', model: MODEL, lexicon: lex, british, ortBase: new URL(assetUrl('vendor/ort/'), location.href).href });
     });
   }
@@ -212,16 +217,16 @@ export default function TextToSpeech() {
       if (speaker.current?.key !== key) {
         speaker.current?.close();
         speaker.current = new Speaker();
-        setInfo('Starting the speech model…');
+        setInfo(t('starting'));
         await speaker.current.open(british);
         setInfo('');
       }
       const r = await speaker.current.run(list.map((s) => s.text), voice, speed, (i, samples) => { p.add(i, samples); setMade(i + 1); });
-      if (r.cancelled) { p.total = p.buffers.length; setInfo('Stopped.'); return; } // what was made can still be played
+      if (r.cancelled) { p.total = p.buffers.length; setInfo(t('stopped')); return; } // what was made can still be played
       const all = joinAudio(p.buffers.map((b) => b ?? new Float32Array(0)));
       const seconds = all.length / SAMPLE_RATE;
       setAudio({ wav: new Blob([wav(all) as Uint8Array<ArrayBuffer>], { type: 'audio/wav' }), seconds });
-      setInfo(`${fmt(seconds)} of speech made in ${r.seconds.toFixed(1)} s (${(seconds / r.seconds).toFixed(1)}× real time), on this device.`);
+      setInfo(t('made', { time: fmt(seconds), seconds: fixed(r.seconds, 1), speed: fixed(seconds / r.seconds, 1) }));
     } catch (e) {
       setError((e as Error).message); setInfo('');
       p.stop(); setState('idle');
@@ -244,7 +249,7 @@ export default function TextToSpeech() {
       u.rate = speed;
       u.onstart = () => setCurrent(from + k);
       if (from + k === list.length - 1) u.onend = () => { setState('idle'); setCurrent(-1); };
-      u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') setError(`The browser voice stopped: ${e.error}.`); };
+      u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') setError(t('voiceStopped', { reason: e.error })); };
       speechSynthesis.speak(u);
     });
     setState('playing');
@@ -279,9 +284,9 @@ export default function TextToSpeech() {
     try {
       const { convert } = await import('../../lib/video');
       const r = await convert(new File([audio.wav], 'speech.wav', { type: 'audio/wav' }), 'mp3', { audio: { bitrate: 128000 } });
-      downloadBlob(r.blob, 'speech.mp3');
+      downloadBlob(r.blob, `${t('fileName')}.mp3`);
     } catch (e) {
-      setError(`The MP3 could not be made: ${(e as Error).message}. The WAV download still works.`);
+      setError(t('mp3Failed', { reason: (e as Error).message.replace(/\.$/, '') }));
     }
     setMp3Busy(false);
   };
@@ -290,55 +295,56 @@ export default function TextToSpeech() {
 
   return (
     <Stack>
-      <Segmented label="Voice type" value={engine} onChange={(e) => { stopAll(); setEngine(e); }} options={[{ value: 'natural', label: 'Natural voices' }, { value: 'browser', label: 'Browser voices' }]} />
+      {toolsConfig().language !== 'en' && engine === 'natural' && <Warning data-testid="tts-english">{t.rich('english', MARKS)}</Warning>}
+      <Segmented label={t('voiceType')} value={engine} onChange={(e) => { stopAll(); setEngine(e); }} options={[{ value: 'natural', label: t('natural') }, { value: 'browser', label: t('browser') }]} />
 
       <Panel className="stack">
         {engine === 'natural' ? (
           <>
             <Row align="end">
-              <Field label="Voice" htmlFor="tts-voice">
+              <Field label={t('voice')} htmlFor="tts-voice">
                 <select id="tts-voice" value={voice} onChange={(e) => setVoice(e.target.value)}>
-                  {VOICES.map((v) => <option key={v.id} value={v.id}>{v.name} ({v.accent}, {v.gender})</option>)}
+                  {VOICES.map((v) => <option key={v.id} value={v.id}>{t(v.kind, { name: v.name })}</option>)}
                 </select>
               </Field>
-              <Slider id="tts-speed" label="Speed" unit="×" min={0.5} max={2} step={0.1} value={speed} onValue={setSpeed} />
+              <Slider id="tts-speed" label={t('speed')} unit="×" min={0.5} max={2} step={0.1} value={speed} onValue={setSpeed} />
             </Row>
             <ModelPanel model={model} />
             {model.status === 'ready' && lex.status !== 'ready' && <ModelPanel model={lex} />}
-            {model.status !== 'ready' && lex.status !== 'ready' && <Note className="muted small">Also downloads a {british ? 'British' : 'American'} English pronunciation dictionary ({(lex.total / 2 ** 20).toFixed(0)} MB) from {servedBySite(lex.spec) ? 'this site' : modelHost(lex.spec)}.</Note>}
+            {model.status !== 'ready' && lex.status !== 'ready' && <Note className="muted small">{t(servedBySite(lex.spec) ? (british ? 'britishHere' : 'americanHere') : british ? 'britishFrom' : 'americanFrom', { size: tu('megabytes', { size: fixed(lex.total / 2 ** 20, 0) }), host: modelHost(lex.spec) })}</Note>}
           </>
         ) : 'speechSynthesis' in window ? (
           <Row align="end">
-            <Field label="Voice" htmlFor="tts-bvoice">
+            <Field label={t('voice')} htmlFor="tts-bvoice">
               <select id="tts-bvoice" value={chosenBrowser?.voiceURI ?? ''} onChange={(e) => setBrowserVoice(e.target.value)}>
                 {sortedVoices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>)}
               </select>
             </Field>
-            <Slider id="tts-speed" label="Speed" unit="×" min={0.5} max={2} step={0.1} value={speed} onValue={setSpeed} />
+            <Slider id="tts-speed" label={t('speed')} unit="×" min={0.5} max={2} step={0.1} value={speed} onValue={setSpeed} />
           </Row>
-        ) : <Note>This browser has no built-in voices. Use natural voices instead.</Note>}
-        {engine === 'browser' && <Note className="muted small">Browser voices start instantly and cover many languages, but they can’t be downloaded as a file, and some send the text to an online service. Natural voices run entirely on this device.</Note>}
+        ) : <Note>{t('noBrowserVoices')}</Note>}
+        {engine === 'browser' && <Note className="muted small">{t('aboutBrowser')}</Note>}
       </Panel>
 
-      <Field label="Text" htmlFor="tts-text">
-        <textarea id="tts-text" rows={9} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste text to read aloud" />
+      <Field label={t('text')} htmlFor="tts-text">
+        <textarea id="tts-text" rows={9} value={text} onChange={(e) => setText(e.target.value)} placeholder={t('typeHere')} />
       </Field>
-      {notEnglish && <Note>This looks like {languageName(lang!)}. Natural voices read English only; choose Browser voices for other languages.</Note>}
+      {notEnglish && <Note>{t('notEnglish', { language: languageName(lang!) })}</Note>}
 
       <Row>
         {state === 'playing'
-          ? <Button variant="primary" icon="pause" onClick={pause}>Pause</Button>
-          : <Button variant="primary" icon="speak" onClick={play} disabled={!canPlay || (making && state === 'idle')}>{state === 'paused' ? 'Resume' : 'Read aloud'}</Button>}
-        {(state !== 'idle' || making) && <Button icon="stop" onClick={stopAll}>Stop</Button>}
-        {words > 0 && <span className="muted small">{words} {words === 1 ? 'word' : 'words'}, about {fmt((words / 160) / speed * 60)} to read</span>}
+          ? <Button variant="primary" icon="pause" onClick={pause}>{t('pause')}</Button>
+          : <Button variant="primary" icon="speak" onClick={play} disabled={!canPlay || (making && state === 'idle')}>{t(state === 'paused' ? 'resume' : 'readAloud')}</Button>}
+        {(state !== 'idle' || making) && <Button icon="stop" onClick={stopAll}>{tu('stop')}</Button>}
+        {words > 0 && <span className="muted small">{t('words', { n: words, time: fmt((words / 160) / speed * 60) })}</span>}
       </Row>
-      {making && parts.length > 1 && <Meter value={made / parts.length} label="Making speech" />}
+      {making && parts.length > 1 && <Meter value={made / parts.length} label={t('making')} />}
       {error && <ErrorText>{error}</ErrorText>}
       {info && <Note className="muted small" aria-live="polite" data-testid="tts-info">{info}</Note>}
 
       {parts.length > 0 && (
         <Panel className="tts-reading" data-testid="tts-reading">
-          <p className="small muted">Select a sentence to read from there.</p>
+          <p className="small muted">{t('selectSentence')}</p>
           <p>
             {parts.map((s, i) => (
               <span key={i}>
@@ -352,13 +358,13 @@ export default function TextToSpeech() {
       {audio && engine === 'natural' && (
         <Panel result className="stack" data-testid="tts-result">
           <Row>
-            <Button variant="primary" icon="download" onClick={() => downloadBlob(audio.wav, 'speech.wav')}>Download WAV</Button>
-            <Button icon="download" onClick={saveMp3} disabled={mp3Busy}>{mp3Busy ? 'Making MP3…' : 'Download MP3'}</Button>
-            <span className="muted small">{fmt(audio.seconds)}, {(audio.wav.size / 2 ** 20).toFixed(1)} MB as WAV</span>
+            <Button variant="primary" icon="download" onClick={() => downloadBlob(audio.wav, `${t('fileName')}.wav`)}>{tu('downloadAs', { format: 'WAV' })}</Button>
+            <Button icon="download" onClick={saveMp3} disabled={mp3Busy}>{mp3Busy ? t('makingMp3') : tu('downloadAs', { format: 'MP3' })}</Button>
+            <span className="muted small">{t('length', { time: fmt(audio.seconds), size: tu('megabytes', { size: fixed(audio.wav.size / 2 ** 20, 1) }) })}</span>
           </Row>
         </Panel>
       )}
-      <Note className="muted small">Natural voices: an open 82-million-parameter speech model (Apache-2.0) with an open pronunciation dictionary (Apache-2.0). Unusual names and words can be mispronounced.</Note>
+      <Note className="muted small">{t('about')}</Note>
     </Stack>
   );
 }

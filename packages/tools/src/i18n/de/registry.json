@@ -2971,6 +2971,55 @@
           "a": "Ein offenes Bild-Sprach-Modell mit etwa 230 Millionen Parametern, lizenziert unter MIT, mit 8-Bit-Gewichten (etwa 260 MB). Es läuft auf dem Prozessor."
         }
       ]
+    },
+    "text-to-speech": {
+      "name": "Text vorlesen lassen",
+      "summary": "Text auf deinem Gerät in Sprache umwandeln: natürliche Stimmen auf Englisch, als WAV oder MP3 zum Herunterladen, und Browser-Stimmen für Deutsch und andere Sprachen.",
+      "description": "Gib Text ein oder füge ihn ein und lass ihn dir vorlesen. Die natürlichen Stimmen, amerikanisch und britisch, lesen nur Englisch: Ein kleines Sprachausgabemodell erzeugt sie in deinem Browser, dieser Text verlässt dein Gerät also nicht. Für Deutsch und andere Sprachen, oder um ohne Download sofort zu starten, nimm die eingebauten Stimmen deines Browsers; manche senden den Text an einen Onlinedienst. Lange Texte werden Satz für Satz vorgelesen, der aktuelle Satz ist hervorgehoben, und du kannst bei jedem Satz beginnen. Mit den natürlichen Stimmen lädst du alles als eine WAV- oder MP3-Datei herunter.",
+      "keywords": [
+        "text vorlesen",
+        "text vorlesen lassen",
+        "text in sprache umwandeln",
+        "text to speech",
+        "tts",
+        "sprachausgabe",
+        "vorlesefunktion",
+        "text in audio umwandeln",
+        "text in mp3",
+        "text in wav",
+        "englische aussprache",
+        "englische stimme",
+        "ki stimme",
+        "text vorlesen kostenlos",
+        "sprachausgabe offline"
+      ],
+      "howTo": [
+        "Wähle eine Stimme und ein Tempo. Lade für die natürlichen Stimmen (nur Englisch) einmalig das Sprachausgabemodell herunter; wähle für Deutsch „Browser-Stimmen“.",
+        "Gib deinen Text ein oder füge ihn ein und klicke auf „Vorlesen“. Es geht los, sobald der erste Satz fertig ist; der Satz, der gerade gelesen wird, ist hervorgehoben.",
+        "Wähle einen beliebigen Satz aus, um ab dort vorzulesen. Mit den natürlichen Stimmen kannst du alles als WAV oder MP3 herunterladen."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Text irgendwohin gesendet?",
+          "a": "Nicht mit den natürlichen Stimmen: Das Sprachausgabemodell läuft in deinem Browser, und der Text verlässt dein Gerät nie. Nur das Modell wird einmalig heruntergeladen. Manche Browser-Stimmen sind Onlinedienste. Verwende sie nicht für private Texte, wenn du nicht weißt, wie sie auf deinem Gerät funktionieren."
+        },
+        {
+          "q": "Welche Sprachen kann das Tool vorlesen?",
+          "a": "Die natürlichen Stimmen lesen nur Englisch, mit amerikanischem oder britischem Akzent. Browser-Stimmen decken die Sprachen ab, die dein Gerät anbietet, meistens auch Deutsch. Sie eignen sich also auch für Texte aus dem „Übersetzer“."
+        },
+        {
+          "q": "Kann ich die Aufnahme herunterladen?",
+          "a": "Ja, mit den natürlichen Stimmen: Alles wird als eine WAV-Datei oder als kleinere MP3-Datei heruntergeladen, die auf jedem Gerät läuft. Browser-Stimmen lassen sich nur anhören, nicht speichern."
+        },
+        {
+          "q": "Wie lang darf der Text sein?",
+          "a": "So lang du möchtest. Er wird Satz für Satz vorgelesen, und die Wiedergabe beginnt, sobald der erste Satz fertig ist, während der Rest erzeugt wird."
+        },
+        {
+          "q": "Welches Modell verwendet das Tool?",
+          "a": "Ein offenes Sprachausgabemodell mit 82 Millionen Parametern und ein offenes Wörterbuch der englischen Aussprache, beide lizenziert unter Apache-2.0. Sie laufen auf dem Prozessor."
+        }
+      ]
     }
   }
 }

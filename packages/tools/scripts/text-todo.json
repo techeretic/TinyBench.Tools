@@ -39,7 +39,6 @@
  "src/tools/impl/sql-formatter.tsx",
  "src/tools/impl/subnet-calculator.tsx",
  "src/tools/impl/summarize-rewrite.tsx",
- "src/tools/impl/text-to-speech.tsx",
  "src/tools/impl/timestamp-converter.tsx",
  "src/tools/impl/token-counter.tsx",
  "src/tools/impl/url-encoder.tsx",

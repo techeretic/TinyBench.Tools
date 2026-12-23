@@ -3010,6 +3010,54 @@
           "a": "Un modèle ouvert de vision et de langage d’environ 230 millions de paramètres, sous licence MIT, avec des poids sur 8 bits (environ 260 Mo), exécuté sur le processeur."
         }
       ]
+    },
+    "text-to-speech": {
+      "name": "Synthèse vocale",
+      "summary": "Transformez du texte en parole sur votre appareil : voix naturelles en anglais, à télécharger en WAV ou en MP3, et voix du navigateur pour le français et d’autres langues.",
+      "description": "Saisissez ou collez un texte et écoutez-le à voix haute. Les voix naturelles, américaines et britanniques, ne lisent que l’anglais : elles sont créées par un petit modèle vocal qui fonctionne dans votre navigateur, et ce texte ne quitte donc pas votre appareil. Pour le français et les autres langues, ou pour commencer aussitôt sans rien télécharger, utilisez les voix intégrées à votre navigateur ; certaines envoient le texte à un service en ligne. Les longs textes sont lus phrase par phrase, avec la phrase en cours mise en évidence, et vous pouvez partir de n’importe laquelle. Avec les voix naturelles, téléchargez toute la lecture en un seul fichier WAV ou MP3.",
+      "keywords": [
+        "synthèse vocale",
+        "texte en voix",
+        "convertir texte en audio",
+        "lire un texte à voix haute",
+        "lecteur de texte",
+        "tts",
+        "texte en mp3",
+        "texte en wav",
+        "voix anglaise",
+        "prononciation anglaise",
+        "voix ia",
+        "synthèse vocale gratuite",
+        "synthèse vocale hors connexion",
+        "text to speech"
+      ],
+      "howTo": [
+        "Choisissez une voix et une vitesse. Pour les voix naturelles (en anglais uniquement), téléchargez une fois le modèle vocal ; pour le français, choisissez « Voix du navigateur ».",
+        "Saisissez ou collez votre texte et cliquez sur « Lire à voix haute ». La lecture commence dès que la première phrase est prête ; la phrase en cours est mise en évidence.",
+        "Sélectionnez une phrase pour lire à partir de là. Avec les voix naturelles, vous pouvez aussi télécharger toute la lecture en WAV ou en MP3."
+      ],
+      "faq": [
+        {
+          "q": "Mon texte est-il envoyé quelque part ?",
+          "a": "Pas avec les voix naturelles : le modèle vocal fonctionne dans votre navigateur et le texte ne quitte jamais votre appareil. Seul le modèle est téléchargé, une fois. Certaines voix du navigateur sont des services en ligne : évitez-les pour un texte privé si vous ne savez pas comment elles fonctionnent sur votre appareil."
+        },
+        {
+          "q": "Quelles langues peut-il lire ?",
+          "a": "Les voix naturelles ne lisent que l’anglais, avec un accent américain ou britannique. Les voix du navigateur couvrent les langues proposées par votre appareil, en général aussi le français : elles conviennent donc aux textes de « Traducteur »."
+        },
+        {
+          "q": "Puis-je télécharger l’audio ?",
+          "a": "Oui, avec les voix naturelles : toute la lecture se télécharge en un fichier WAV ou en un MP3 plus petit, lisibles sur n’importe quel appareil. Les voix du navigateur peuvent seulement être écoutées, pas enregistrées."
+        },
+        {
+          "q": "Quelle longueur le texte peut-il avoir ?",
+          "a": "Celle que vous voulez. Il est lu phrase par phrase, et la lecture commence dès que la première phrase est prête, pendant que la suite est créée."
+        },
+        {
+          "q": "Quel modèle utilise-t-il ?",
+          "a": "Un modèle vocal ouvert de 82 millions de paramètres avec un dictionnaire ouvert de prononciation anglaise, tous deux sous licence Apache-2.0, exécutés sur le processeur."
+        }
+      ]
     }
   }
 }

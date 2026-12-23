@@ -2723,6 +2723,81 @@ test('alt-text', async ({ page }) => {
   await expect(page.getByTestId('alt-info')).toContainText('Stóppéd');
 });
 
+// The model is a stand-in that plays a tone for every sound: the real one is 92 MB. The browser's voices
+// are made up too: a test browser has none. Not here: a model that can't start, an MP3 that can't be made.
+test('text-to-speech', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('voices') === 'none') return;
+    const voices = [{ name: 'Lucia', lang: 'es-ES', voiceURI: 'lucia' }, { name: 'Emil', lang: 'de-DE', voiceURI: 'emil' }];
+    speechSynthesis.getVoices = () => voices as SpeechSynthesisVoice[];
+    Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { set() {} });
+    speechSynthesis.speak = (u) => { setTimeout(() => u.onerror?.({ error: 'network' } as SpeechSynthesisErrorEvent), 300); };
+  });
+  await openInTestLanguage(page, 'text-to-speech');
+  // Names of voices, and the browser's own code for what went wrong.
+  const ok = [...modelText, ...languageNames, 'Heart', 'Michael', 'Bella', 'Fenrir', 'Emma', 'George', 'Lucia', 'Emil', 'es-ES', 'de-DE', 'network', 'WAV', 'MP3'];
+  await expect(page.getByTestId('tts-english')).toContainText('Éñglísh óñlý');
+  await expect(page.locator('.tool-root')).toContainText('Ámérícáñ Éñglísh próñúñçíátíóñ díctíóñárý'.replace(/c/g, 'ç'));
+  await clean(page, ...ok);
+  await page.locator('#tts-voice').selectOption('bf_emma');
+  await expect(page.locator('.tool-root')).toContainText('Brítísh Éñglísh próñúñçíátíóñ');
+  await clean(page, ...ok);
+  const text = page.locator('#tts-text');
+  await text.fill('one');
+  await expect(page.locator('.tool-root')).toContainText('1 wórd');
+  await text.fill('Bonjour à tous, voici une petite mise à jour sur le déménagement.');
+  await expect(page.locator('.tool-root')).toContainText('lóóks líké French');
+  await clean(page, ...ok);
+
+  await page.getByRole('radio', { name: /Brówsér vóíçés/ }).click();
+  await expect(page.locator('#tts-bvoice')).toBeVisible();
+  await clean(page, ...ok);
+  await text.fill('Hello.');
+  await button(page, /Réád álóúd/).click();
+  await expect(page.locator('.error')).toContainText('network');
+  await expect(button(page, /Páúsé/)).toBeVisible();
+  await page.evaluate(() => document.querySelectorAll('.tts-sentence').forEach((e) => e.setAttribute('data-no-i18n', ''))); // the text itself
+  await clean(page, ...ok);
+  await button(page, /Páúsé/).click();
+  await expect(button(page, /Résúmé/)).toBeVisible();
+  await clean(page, ...ok, 'Hello.');
+
+  const double = (name: string) => `tts-double/${name}`;
+  const styles = Object.fromEntries(['af_heart', 'bf_emma'].map((v) => [`voices__${v}.bin`, 510 * 256 * 4]));
+  await seedModels(page, {
+    'tts-voice-v1': { 'onnx__model_quantized.onnx': double('model.onnx'), 'tokenizer.json': double('tokenizer.json'), ...styles },
+    'tts-lexicon-us-v1': { 'misaki__data__us_gold.json': double('gold.json'), 'misaki__data__us_silver.json': double('silver.json') },
+  });
+  await openInTestLanguage(page, 'text-to-speech');
+  await expect(page.getByTestId('model-panel').first()).toHaveAttribute('data-status', 'ready');
+  const said = await listen(page);
+  await text.fill('Hello world. This is a test!');
+  await button(page, /Réád álóúd/).click();
+  await expect(page.getByTestId('tts-info')).toContainText('óf spééçh mádé íñ');
+  expect(await said()).toContain('Stártíñg thé spééçh módél');
+  await clean(page, ...ok, 'Hello world.', 'This is a test!');
+  expect(await saved(page, /Dówñlóád WAV/)).toMatch(/spééçh.*\.wav$/);
+  expect(await saved(page, /Dówñlóád MP3/)).toMatch(/spééçh.*\.mp3$/);
+  expect(await said()).toContain('Mákíñg MP3');
+  await text.fill('Hello world. '.repeat(3000));
+  await page.evaluate(() => new MutationObserver((_, watch) => {
+    if (!document.querySelector('.tts-sentence:enabled')) return;
+    watch.disconnect();
+    [...document.querySelectorAll('button')].find((b) => /Stóp/.test(b.textContent!))!.click();
+  }).observe(document.body, { childList: true, subtree: true, attributes: true }));
+  await button(page, /Réád álóúd/).click();
+  await expect(page.getByTestId('tts-info')).toContainText('Stóppéd');
+
+  // A browser without voices of its own.
+  await page.addInitScript(() => { delete (window as { speechSynthesis?: unknown }).speechSynthesis; delete (Window.prototype as { speechSynthesis?: unknown }).speechSynthesis; });
+  await page.evaluate(() => sessionStorage.setItem('voices', 'none'));
+  await openInTestLanguage(page, 'text-to-speech');
+  await page.getByRole('radio', { name: /Brówsér vóíçés/ }).click();
+  await expect(page.locator('.tool-root')).toContainText('hás ñó búílt-íñ vóíçés');
+  await clean(page, ...ok);
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;

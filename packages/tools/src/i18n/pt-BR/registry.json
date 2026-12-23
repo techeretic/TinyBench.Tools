@@ -2912,6 +2912,55 @@
           "a": "Um modelo aberto de visão e linguagem com cerca de 230 milhões de parâmetros, licença MIT e pesos de 8 bits (cerca de 260 MB), que funciona no processador."
         }
       ]
+    },
+    "text-to-speech": {
+      "name": "Converter texto em voz",
+      "summary": "Transforme texto em voz no seu dispositivo: vozes naturais em inglês, com download em WAV ou MP3, e as vozes do navegador para português e outros idiomas.",
+      "description": "Digite ou cole um texto e ouça a leitura em voz alta. As vozes naturais, americanas e britânicas, só leem em inglês: quem as cria é um pequeno modelo de voz que funciona no seu navegador, então esse texto não sai do seu dispositivo. Para português e outros idiomas, ou para começar na hora sem baixar nada, use as vozes integradas do seu navegador; algumas enviam o texto a um serviço on-line. Textos longos são lidos frase por frase, com a frase atual destacada, e você pode começar de qualquer uma. Com as vozes naturais, dá para baixar a leitura inteira em um único arquivo WAV ou MP3.",
+      "keywords": [
+        "texto em voz",
+        "converter texto em voz",
+        "texto para fala",
+        "ler texto em voz alta",
+        "leitor de texto",
+        "tts",
+        "texto em áudio",
+        "texto para mp3",
+        "texto para wav",
+        "voz em inglês",
+        "pronúncia em inglês",
+        "voz com ia",
+        "texto em voz grátis",
+        "texto em voz offline",
+        "síntese de voz"
+      ],
+      "howTo": [
+        "Escolha uma voz e uma velocidade. Para as vozes naturais (só em inglês), baixe uma vez o modelo de voz; para português, escolha “Vozes do navegador”.",
+        "Digite ou cole o texto e clique em “Ler em voz alta”. A fala começa quando a primeira frase fica pronta; a frase que está sendo lida aparece destacada.",
+        "Selecione qualquer frase para ler a partir dela. Com as vozes naturais, você também pode baixar a leitura inteira em WAV ou MP3."
+      ],
+      "faq": [
+        {
+          "q": "Meu texto é enviado para algum lugar?",
+          "a": "Com as vozes naturais, não: o modelo de voz funciona no seu navegador e o texto nunca sai do seu dispositivo. Só o modelo é baixado, uma única vez. Algumas vozes do navegador são serviços on-line, então não as use com textos privados se não souber como elas funcionam no seu dispositivo."
+        },
+        {
+          "q": "Quais idiomas ele lê?",
+          "a": "As vozes naturais só leem em inglês, com sotaque americano ou britânico. As vozes do navegador cobrem os idiomas que o seu dispositivo oferece, em geral também o português."
+        },
+        {
+          "q": "Posso baixar o áudio?",
+          "a": "Sim, com as vozes naturais: a leitura inteira é baixada em um arquivo WAV ou em um MP3 menor, que tocam em qualquer dispositivo. As vozes do navegador só podem ser ouvidas, não salvas."
+        },
+        {
+          "q": "Que tamanho o texto pode ter?",
+          "a": "O que você quiser. Ele é lido frase por frase, e a reprodução começa assim que a primeira frase fica pronta, enquanto o resto é criado."
+        },
+        {
+          "q": "Qual modelo ele usa?",
+          "a": "Um modelo de voz aberto com 82 milhões de parâmetros e um dicionário aberto de pronúncia do inglês, os dois com licença Apache-2.0, que funcionam no processador."
+        }
+      ]
     }
   }
 }
