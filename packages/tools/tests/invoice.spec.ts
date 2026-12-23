@@ -187,3 +187,21 @@ test.describe('languages (#129)', () => {
     expect(fonts).toEqual([]);
   });
 });
+
+test('a price typed with a decimal comma stays that price', async ({ page }) => {
+  await openTool(page, 'invoice-generator');
+  await page.locator('#inv-cur').selectOption('USD');
+  const price = page.getByLabel('Item 1 unit price'), total = page.getByTestId('inv-total');
+  // Key by key: that is how a browser's own number field loses the comma.
+  for (const [typed, sum, shown] of [['12,50', '$12.50', '12.5'], ['1.234,56', '$1,234.56', '1234.56'], ['1,234.56', '$1,234.56', '1234.56'], ['1,234', '$1,234.00', '1234']]) {
+    await price.fill('');
+    await price.pressSequentially(typed);
+    await expect(total).toHaveText(sum);
+    await price.blur();
+    await expect(price).toHaveValue(shown); // the number that is used
+  }
+  await price.fill('12x');
+  await expect(price).toHaveAttribute('aria-invalid', 'true');
+  await price.blur();
+  await expect(price).toHaveValue('1234');
+});

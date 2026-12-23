@@ -80,6 +80,13 @@ test.describe('message helper', () => {
     }
   });
 
+  test('a very long text that is not a number is refused at once', () => {
+    speak('en');
+    const from = performance.now();
+    expect(parseNumber('0'.repeat(200_000) + 'x')).toBeNaN();
+    expect(performance.now() - from).toBeLessThan(1000);
+  });
+
   test('worker errors travel as codes; other errors keep their text', () => {
     // As posted: a copy, without the class.
     const sent = structuredClone(errorReply(new CodedError('downloadFailed', { status: '404' })));
