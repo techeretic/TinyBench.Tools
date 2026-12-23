@@ -1,0 +1,30 @@
+{
+  "english": "<b>Les descriptions sont uniquement en anglais.</b> Le modèle ne sait pas écrire de texte alternatif dans d’autres langues : traduisez-le avant de l’utiliser sur une page en français.",
+  "longer": "Description plus longue",
+  "tags": "Mots-clés",
+  "drop": "Déposez des images, ou <u>parcourez</u> votre appareil",
+  "skipped": "Certains fichiers n’étaient pas des images et ont été ignorés.",
+  "describe": {
+    "one": "Décrire l’image",
+    "other": "Décrire les images"
+  },
+  "starting": "Démarrage du modèle de description d’images…",
+  "notStarted": "Le modèle de description d’images n’a pas pu démarrer.",
+  "progress": "Description des images",
+  "waiting": "En attente",
+  "working": "Description en cours…",
+  "unreadable": "Impossible de lire cette image : {reason}",
+  "done": {
+    "one": "{n} image décrite en {seconds} s, sur cet appareil.",
+    "other": "{n} images décrites en {seconds} s, sur cet appareil."
+  },
+  "doneStopped": {
+    "one": "{n} image décrite en {seconds} s, sur cet appareil. Arrêté.",
+    "other": "{n} images décrites en {seconds} s, sur cet appareil. Arrêté."
+  },
+  "altText": "Texte alternatif",
+  "copyAlt": "Copier le texte alternatif",
+  "copyImg": "Copier la balise {tag}",
+  "copyTag": "Copier le mot-clé {tag}",
+  "about": "Description d’images : un modèle ouvert de vision et de langage de 230 millions de paramètres (MIT), qui fonctionne sur cet appareil. Les descriptions de l’IA peuvent oublier ou mal interpréter des détails : vérifiez le texte alternatif avant de le publier, et ajoutez ce qui compte dans le contexte, comme les noms ou le texte présent dans l’image."
+}

@@ -2959,6 +2959,57 @@
           "a": "Les modèles de traduction OPUS-MT de l’Université d’Helsinki, sous licence Apache-2.0 (de l’anglais vers l’allemand : CC-BY-4.0)."
         }
       ]
+    },
+    "alt-text": {
+      "name": "Générateur de texte alternatif",
+      "summary": "Rédigez en anglais le texte alternatif, les descriptions et les mots-clés de vos images, avec une IA sur votre appareil.",
+      "description": "Déposez des images et obtenez, en anglais, un texte alternatif pour le web, une description plus longue et des mots-clés. Ils sont écrits par un petit modèle d’IA qui fonctionne dans votre navigateur : vos images ne sont jamais envoyées. Le modèle n’écrit qu’en anglais : traduisez le résultat pour une page en français. Le texte alternatif ne dépasse pas 125 caractères, pour que les lecteurs d’écran le lisent d’une traite, et vous pouvez le modifier avant de le copier, seul ou sous forme de balise <img> prête à l’emploi. Décrivez tout un dossier en une fois et exportez les résultats en CSV ou en JSON.",
+      "keywords": [
+        "texte alternatif",
+        "générateur de texte alternatif",
+        "alt text",
+        "attribut alt",
+        "balise alt image",
+        "texte alternatif en anglais",
+        "décrire une image",
+        "description d’image par ia",
+        "mots-clés pour images",
+        "tags photo",
+        "accessibilité web",
+        "texte alternatif par lot",
+        "légende d’image hors connexion"
+      ],
+      "howTo": [
+        "Téléchargez une seule fois le modèle de description d’images (il fonctionne ensuite hors connexion).",
+        "Déposez une ou plusieurs images, choisissez si vous voulez aussi une description plus longue et des mots-clés, puis cliquez sur « Décrire l’image ».",
+        "Modifiez ou traduisez le texte alternatif si besoin. Copiez-le ensuite, copiez la balise <img>, ou exportez le tout en CSV ou en JSON."
+      ],
+      "faq": [
+        {
+          "q": "Mes images sont-elles envoyées ?",
+          "a": "Non. Le modèle fonctionne dans votre navigateur, vos images ne quittent donc jamais votre appareil. Seul le modèle est téléchargé, une fois."
+        },
+        {
+          "q": "Peut-il écrire en français ?",
+          "a": "Non. Le modèle n’écrit qu’en anglais. Vous pouvez traduire le résultat avec l’outil « Traducteur », qui fonctionne lui aussi sur votre appareil, puis le relire avant de le publier."
+        },
+        {
+          "q": "Pourquoi 125 caractères ?",
+          "a": "Les lecteurs d’écran lisent le texte alternatif d’une traite, et de nombreux guides conseillent de rester court, à environ 125 caractères. L’outil respecte toujours cette limite, coupe à une pause naturelle et vous laisse modifier le texte."
+        },
+        {
+          "q": "Le texte alternatif est-il toujours juste ?",
+          "a": "C’est un bon premier jet. Le modèle peut oublier des détails ou mal lire le texte de l’image, et il ne sait pas pourquoi elle figure sur votre page. Vérifiez-le et ajoutez ce qui compte, comme les noms ou ce que l’image veut montrer."
+        },
+        {
+          "q": "Puis-je traiter beaucoup d’images à la fois ?",
+          "a": "Oui. Déposez un lot : les images sont décrites l’une après l’autre, et vous pouvez exporter les noms de fichiers avec leur texte alternatif, leurs descriptions et leurs mots-clés en CSV ou en JSON."
+        },
+        {
+          "q": "Quel modèle utilise-t-il ?",
+          "a": "Un modèle ouvert de vision et de langage d’environ 230 millions de paramètres, sous licence MIT, avec des poids sur 8 bits (environ 260 Mo), exécuté sur le processeur."
+        }
+      ]
     }
   }
 }

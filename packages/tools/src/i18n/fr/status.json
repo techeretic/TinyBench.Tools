@@ -76,6 +76,27 @@
     "needed": "checked:7c98af3a",
     "starting": "checked:6ff96f92"
   },
+  "alt-text": {
+    "english": "draft:8a64c9dd",
+    "longer": "draft:f39fe447",
+    "tags": "draft:ff789517",
+    "drop": "draft:9e6de87a",
+    "skipped": "draft:85ff3fd8",
+    "describe": "draft:596bfeeb",
+    "starting": "draft:a4ccdda2",
+    "notStarted": "draft:0add935f",
+    "progress": "draft:072b8d34",
+    "waiting": "draft:3ec34c9e",
+    "working": "draft:805cb758",
+    "unreadable": "draft:ac53fac3",
+    "done": "draft:fea039c9",
+    "doneStopped": "draft:b4255186",
+    "altText": "draft:7f04c74e",
+    "copyAlt": "draft:b9e1ee95",
+    "copyImg": "draft:c3b88692",
+    "copyTag": "draft:21df4b5c",
+    "about": "draft:626897ae"
+  },
   "audio-trimmer": {
     "drop": "checked:5834af71",
     "loaded": "checked:b98fcc21",
@@ -2476,7 +2497,13 @@
     "tools.translate.description": "draft:290d5250",
     "tools.translate.keywords": "draft:18c54aff",
     "tools.translate.howTo": "draft:5fde3048",
-    "tools.translate.faq": "draft:7ecbf6ac"
+    "tools.translate.faq": "draft:7ecbf6ac",
+    "tools.alt-text.name": "draft:a7a227a9",
+    "tools.alt-text.summary": "draft:45eb39fc",
+    "tools.alt-text.description": "draft:f7f24a9e",
+    "tools.alt-text.keywords": "draft:8b0e1f23",
+    "tools.alt-text.howTo": "draft:d94ccd08",
+    "tools.alt-text.faq": "draft:b7828efb"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

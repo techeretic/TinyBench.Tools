@@ -14,7 +14,7 @@ export const TASKS = {
   caption: 'What does the image describe?',
   describe: 'Describe with a paragraph what is shown in the image.',
   objects: 'Locate the objects with category name in the image.',
-  text: 'What is the text in the image?',
+  text: 'What is the text in the image?', // text-ok: a question for the model, which knows only English
 } as const;
 export type Task = keyof typeof TASKS;
 

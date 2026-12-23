@@ -2920,6 +2920,57 @@
           "a": "Die Übersetzungsmodelle OPUS-MT der Universität Helsinki, lizenziert unter Apache-2.0 (Englisch nach Deutsch: CC-BY-4.0)."
         }
       ]
+    },
+    "alt-text": {
+      "name": "Alt-Text-Generator",
+      "summary": "Alt-Texte, Beschreibungen und Schlagwörter für deine Bilder auf Englisch schreiben, mit KI auf deinem Gerät.",
+      "description": "Lege Bilder ab und erhalte auf Englisch einen Alt-Text fürs Web, eine längere Beschreibung und Schlagwörter. Sie stammen von einem kleinen KI-Modell, das in deinem Browser läuft: Deine Bilder werden nie hochgeladen. Das Modell schreibt nur Englisch, für eine deutsche Seite musst du das Ergebnis also übersetzen. Der Alt-Text ist höchstens 125 Zeichen lang, damit Screenreader ihn in einem Zug vorlesen, und du kannst ihn bearbeiten, bevor du ihn kopierst: allein oder als fertiges <img>-Tag. Beschreibe einen ganzen Ordner auf einmal und exportiere die Ergebnisse als CSV oder JSON.",
+      "keywords": [
+        "alt-text generator",
+        "alternativtext",
+        "alt text erstellen",
+        "alt-attribut",
+        "bildbeschreibung",
+        "bildbeschreibung ki",
+        "alternativtext englisch",
+        "bilder beschreiben",
+        "schlagwörter für bilder",
+        "bild tags",
+        "barrierefreiheit web",
+        "alt-texte für viele bilder",
+        "bildbeschreibung offline"
+      ],
+      "howTo": [
+        "Lade das Modell für Bildbeschreibungen einmalig herunter (danach funktioniert es offline).",
+        "Lege ein oder mehrere Bilder ab, wähle, ob du auch eine längere Beschreibung und Schlagwörter möchtest, und klicke auf „Bild beschreiben“.",
+        "Bearbeite oder übersetze den Alt-Text bei Bedarf. Kopiere dann den Text oder das <img>-Tag, oder exportiere alles als CSV oder JSON."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Bilder hochgeladen?",
+          "a": "Nein. Das Modell läuft in deinem Browser, deine Bilder verlassen dein Gerät also nie. Nur das Modell wird einmalig heruntergeladen."
+        },
+        {
+          "q": "Kann das Tool Deutsch schreiben?",
+          "a": "Nein. Das Modell schreibt nur Englisch. Du kannst das Ergebnis mit dem Tool „Übersetzer“ übersetzen, das ebenfalls auf deinem Gerät läuft, und es vor dem Veröffentlichen prüfen."
+        },
+        {
+          "q": "Warum 125 Zeichen?",
+          "a": "Screenreader lesen Alt-Text in einem Zug vor, und viele Leitfäden empfehlen, ihn kurz zu halten, bei etwa 125 Zeichen. Das Tool bleibt immer darunter, kürzt an einer natürlichen Stelle, und du kannst den Text bearbeiten."
+        },
+        {
+          "q": "Stimmt der Alt-Text immer?",
+          "a": "Er ist ein guter erster Entwurf. Das Modell kann Details übersehen oder Text im Bild falsch lesen, und es weiß nicht, warum das Bild auf deiner Seite steht. Prüfe ihn und ergänze, was wichtig ist, etwa Namen oder die Aussage des Bildes."
+        },
+        {
+          "q": "Kann ich viele Bilder auf einmal bearbeiten?",
+          "a": "Ja. Lege mehrere Bilder ab: Sie werden nacheinander beschrieben, und du kannst die Dateinamen mit Alt-Text, Beschreibungen und Schlagwörtern als CSV oder JSON exportieren."
+        },
+        {
+          "q": "Welches Modell verwendet das Tool?",
+          "a": "Ein offenes Bild-Sprach-Modell mit etwa 230 Millionen Parametern, lizenziert unter MIT, mit 8-Bit-Gewichten (etwa 260 MB). Es läuft auf dem Prozessor."
+        }
+      ]
     }
   }
 }

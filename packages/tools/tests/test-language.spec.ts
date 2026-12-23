@@ -8,7 +8,7 @@ import { allowConsole, dng, expect, failDevices, fakeDevices, FIXTURES, makeWebm
 
 const file = (name: string) => FIXTURES + name;
 const broken: { name: string; mimeType: string; buffer: Buffer } = { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') };
-const add = (page: Page, files: string | string[] | typeof broken) => page.locator('input[type=file]').first().setInputFiles(files);
+const add = (page: Page, files: string | string[] | typeof broken | (typeof broken)[]) => page.locator('input[type=file]').first().setInputFiles(files);
 const button = (page: Page, name: string | RegExp) => page.locator('.tool-root').getByRole('button', { name }).first();
 
 /** No plain English, and no sideways scrolling, on the screen as it is now. */
@@ -2676,6 +2676,51 @@ test('translate', async ({ page }) => {
   await page.locator('.tr-preview').evaluate((e) => e.setAttribute('data-no-i18n', '')); // the translation
   await clean(page, 'movie.es.srt', ...ok);
   expect(await saved(page, /Dówñlóád movie/)).toBe('movie.es.srt');
+});
+
+// The model is a stand-in that knows a red and a blue square: the real one is 260 MB.
+// Not here: a model that can't start.
+test('alt-text', async ({ page }) => {
+  await openInTestLanguage(page, 'alt-text');
+  const ok = [...modelText, /\d+\/125/, '<img>', 'photo.png', 'second.png', 'broken.png', '.png', 'CSV', 'JSON', 'square', 'circle', 'bright', 'plain', 'backdrop'];
+  await expect(page.getByTestId('alt-english')).toContainText('íñ Éñglísh óñlý');
+  await clean(page, ...ok);
+  await add(page, notAnImage);
+  await expect(page.locator('.error')).toContainText('wéré ñót ímágés');
+  await clean(page, ...ok);
+  await seedModels(page, { 'describe-image-v1': {
+    'onnx__vision_encoder_quantized.onnx': 'caption-double/vision.onnx', 'onnx__embed_tokens_quantized.onnx': 'caption-double/embed.onnx',
+    'onnx__encoder_model_quantized.onnx': 'caption-double/encoder.onnx', 'onnx__decoder_model_merged_quantized.onnx': 'caption-double/decoder.onnx',
+    'tokenizer.json': 'caption-double/tokenizer.json', 'config.json': 'caption-double/config.json',
+  } });
+  await openInTestLanguage(page, 'alt-text');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+  const image = await png(40, 30);
+  await add(page, image);
+  await expect(page.getByTestId('alt-item')).toHaveCount(1);
+  await clean(page, ...ok);
+  await button(page, /Désçríbé ímágé /).click();
+  await expect(page.getByTestId('alt-info')).toContainText(/1 ímágé désçríbéd íñ [\d.]+ s/);
+  await page.evaluate(() => document.querySelectorAll('[lang="en"]').forEach((e) => e.setAttribute('data-no-i18n', ''))); // the model's words
+  await clean(page, /[Aa] \w+ \w+ on white\./, ...ok);
+  // One that can't be read. The reason is the browser's own text.
+  const said = await listen(page);
+  await add(page, [{ ...image, name: 'second.png' }, { ...image, name: 'broken.png', buffer: brokenImage.buffer }]);
+  await button(page, /Désçríbé ímágés /).click();
+  await expect(page.getByTestId('alt-info')).toContainText('1 ímágé');
+  await expect(page.locator('.error')).toContainText('Çóúldñ’t réád thís ímágé');
+  await page.locator('.error').evaluate((e) => e.setAttribute('data-no-i18n', ''));
+  await page.evaluate(() => document.querySelectorAll('[lang="en"]').forEach((e) => e.setAttribute('data-no-i18n', '')));
+  await clean(page, /[Aa] \w+ \w+ on white\./, ...ok);
+  expect(await said()).toContain('Désçríbíñg…');
+  expect(await saved(page, /\[?CSV/)).toBe('alt-text.csv');
+  expect(await saved(page, /\[?JSON/)).toBe('alt-text.json');
+  // Stopped after the first of many.
+  await button(page, /Çléár/).click();
+  await add(page, Array.from({ length: 12 }, () => image));
+  await button(page, /Désçríbé ímágés /).click();
+  await button(page, /\[Stóp/).click();
+  await expect(page.getByTestId('alt-info')).toContainText('Stóppéd');
 });
 
 test('model names match the catalog', async () => {

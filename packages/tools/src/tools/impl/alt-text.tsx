@@ -4,11 +4,17 @@
 // JSON, and each image's alt text copies as an <img> tag.
 import { useEffect, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
-import { Button, Checkbox, Chip, Chips, CopyButton, Dropzone, ErrorText, Meter, Note, Panel, Row, Stack, downloadBlob } from '../../components/ds';
+import { Button, Checkbox, Chip, Chips, CopyButton, Dropzone, ErrorText, Meter, Note, Panel, Row, Stack, Warning, downloadBlob } from '../../components/ds';
 import { useModel } from '../../lib/ai-runtime';
-import { assetUrl } from '../../config';
+import { assetUrl, toolsConfig } from '../../config';
+import { fixed } from '../../lib/bytes';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/alt-text';
 import { ALT_LIMIT, SIZE, altText, imgTag, tags as makeTags, toCsv } from '../../lib/caption';
 import { errorText } from '../../i18n/error-text';
+
+const t = messages('alt-text', en);
 
 const MODEL = 'describe-image-v1';
 
@@ -52,7 +58,7 @@ class Describer {
           else { this.pending.get(d.index)?.reject(new Error(errorText(d.error))); this.pending.delete(d.index); }
         }
       };
-      this.worker.onerror = (e) => reject(new Error(e.message || 'The image description model could not start.'));
+      this.worker.onerror = (e) => reject(new Error(e.message || t('notStarted')));
       this.worker.postMessage({ type: 'open', id: MODEL, ortBase: new URL(assetUrl('vendor/ort/'), location.href).href });
     });
   }
@@ -84,7 +90,7 @@ export default function AltText() {
 
   const add = (files: File[]) => {
     const imgs = files.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name));
-    if (imgs.length < files.length) setError('Some files were not images and were skipped.'); else setError('');
+    if (imgs.length < files.length) setError(t('skipped')); else setError('');
     const fresh = imgs.map((file) => {
       const url = URL.createObjectURL(file);
       urls.current.push(url);
@@ -102,7 +108,7 @@ export default function AltText() {
     try {
       if (!worker.current) {
         worker.current = new Describer();
-        setInfo('Starting the image description model…');
+        setInfo(t('starting'));
         await worker.current.ready();
         setInfo('');
       }
@@ -114,11 +120,11 @@ export default function AltText() {
           update(it.id, { status: 'done', alt: altText(r.caption), description: r.description, tags: withTags ? makeTags(r.objects, r.caption, r.description) : [] });
           done++;
         } catch (e) {
-          update(it.id, { status: 'error', error: `Couldn’t read this image: ${(e as Error).message}` });
+          update(it.id, { status: 'error', error: t('unreadable', { reason: (e as Error).message }) });
         }
       }
       const s = (performance.now() - t0) / 1000;
-      setInfo(`${done} ${done === 1 ? 'image' : 'images'} described in ${s.toFixed(1)} s, on this device.${stop.current ? ' Stopped.' : ''}`);
+      setInfo(t(stop.current ? 'doneStopped' : 'done', { n: done, seconds: fixed(s, 1) }));
     } catch (e) {
       setError((e as Error).message);
       worker.current?.close(); worker.current = null;
@@ -128,6 +134,7 @@ export default function AltText() {
   };
 
   const remove = (id: number) => setItems((list) => list.filter((x) => x.id !== id));
+  const waiting = items.filter((x) => x.status === 'waiting' || x.status === 'error').length;
   const finished = items.filter((x) => x.status === 'done');
   const rows = finished.map((x) => ({ file: x.file.name, alt: x.alt, description: x.description, tags: x.tags }));
   const progress = items.length ? items.filter((x) => x.status === 'done' || x.status === 'error').length / items.length : 0;
@@ -135,29 +142,30 @@ export default function AltText() {
   return (
     <Stack>
       <Panel className="stack">
+        {toolsConfig().language !== 'en' && <Warning data-testid="alt-english">{t.rich('english', MARKS)}</Warning>}
         <ModelPanel model={model} />
         <Row>
-          <Checkbox label="Longer description" checked={long} onChange={(e) => setLong(e.target.checked)} />
-          <Checkbox label="Keyword tags" checked={withTags} onChange={(e) => setWithTags(e.target.checked)} />
+          <Checkbox label={t('longer')} checked={long} onChange={(e) => setLong(e.target.checked)} />
+          <Checkbox label={t('tags')} checked={withTags} onChange={(e) => setWithTags(e.target.checked)} />
         </Row>
       </Panel>
 
       <Dropzone accept="image/*" onFiles={add} sample="cabin-photo">
-        Drop images, or <u>browse</u>
+        {t.rich('drop', MARKS)}
       </Dropzone>
 
       <Row>
-        <Button variant="primary" icon="altText" onClick={run} disabled={busy || model.status !== 'ready' || !items.some((x) => x.status === 'waiting' || x.status === 'error')}>Describe {items.filter((x) => x.status === 'waiting' || x.status === 'error').length > 1 ? 'images' : 'image'}</Button>
-        {busy && <Button onClick={() => { stop.current = true; }}>Stop</Button>}
+        <Button variant="primary" icon="altText" onClick={run} disabled={busy || model.status !== 'ready' || !waiting}>{t('describe', { n: Math.max(1, waiting) })}</Button>
+        {busy && <Button onClick={() => { stop.current = true; }}>{tu('stop')}</Button>}
         {finished.length > 0 && !busy && (
           <>
             <Button icon="download" onClick={() => downloadBlob(new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' }), 'alt-text.csv')}>CSV</Button>
             <Button icon="download" onClick={() => downloadBlob(new Blob([JSON.stringify(rows, null, 2) + '\n'], { type: 'application/json' }), 'alt-text.json')}>JSON</Button>
           </>
         )}
-        {items.length > 0 && !busy && <Button onClick={() => setItems([])}>Clear</Button>}
+        {items.length > 0 && !busy && <Button onClick={() => setItems([])}>{tu('clear')}</Button>}
       </Row>
-      {busy && items.length > 1 && <Meter value={progress} label="Describing images" />}
+      {busy && items.length > 1 && <Meter value={progress} label={t('progress')} />}
       {error && <ErrorText>{error}</ErrorText>}
       {info && <Note className="muted small" aria-live="polite" data-testid="alt-info">{info}</Note>}
 
@@ -167,24 +175,24 @@ export default function AltText() {
           <div className="stack">
             <Row>
               <strong className="alt-name">{it.file.name}</strong>
-              <span className="muted small">{it.status === 'waiting' ? 'Waiting' : it.status === 'working' ? 'Describing…' : ''}</span>
-              {!busy && <Button compact icon="trash" aria-label={`Remove ${it.file.name}`} onClick={() => remove(it.id)} />}
+              <span className="muted small">{it.status === 'waiting' ? t('waiting') : it.status === 'working' ? t('working') : ''}</span>
+              {!busy && <Button compact icon="trash" aria-label={tu('removeItem', { item: it.file.name })} onClick={() => remove(it.id)} />}
             </Row>
             {it.error && <ErrorText>{it.error}</ErrorText>}
             {it.status === 'done' && (
               <>
                 <div>
-                  <label htmlFor={`alt-${it.id}`}>Alt text <span className="muted small">({it.alt.length}/{ALT_LIMIT})</span></label>
-                  <textarea id={`alt-${it.id}`} rows={2} maxLength={ALT_LIMIT} value={it.alt} onChange={(e) => update(it.id, { alt: e.target.value })} />
+                  <label htmlFor={`alt-${it.id}`}>{t('altText')} <span className="muted small">({it.alt.length}/{ALT_LIMIT})</span></label>
+                  <textarea id={`alt-${it.id}`} rows={2} maxLength={ALT_LIMIT} lang="en" value={it.alt} onChange={(e) => update(it.id, { alt: e.target.value })} />
                 </div>
                 <Row>
-                  <CopyButton text={it.alt} label="Copy alt text" />
-                  <CopyButton text={imgTag(it.file.name, it.alt)} label="Copy <img> tag" />
+                  <CopyButton className="btn wraps" text={it.alt} label={t('copyAlt')} />
+                  <CopyButton className="btn wraps" text={imgTag(it.file.name, it.alt)} label={t('copyImg', { tag: '<img>' })} />
                 </Row>
-                {it.description && <p className="small" data-testid="alt-description">{it.description}</p>}
+                {it.description && <p className="small" lang="en" data-testid="alt-description">{it.description}</p>}
                 {it.tags.length > 0 && (
                   <Chips>
-                    {it.tags.map((t) => <Chip key={t} aria-label={`Copy tag ${t}`} onClick={() => void navigator.clipboard?.writeText(t)}>{t}</Chip>)}
+                    {it.tags.map((tag) => <Chip key={tag} aria-label={t('copyTag', { tag })} onClick={() => void navigator.clipboard?.writeText(tag)}><span lang="en">{tag}</span></Chip>)}
                   </Chips>
                 )}
               </>
@@ -192,7 +200,7 @@ export default function AltText() {
           </div>
         </Panel>
       ))}
-      <Note className="muted small">Image description: an open 230-million-parameter vision-language model (MIT), run on this device. AI descriptions can miss or misread details: check alt text before you publish it, and add what matters in context, such as names or text in the image.</Note>
+      <Note className="muted small">{t('about')}</Note>
     </Stack>
   );
 }

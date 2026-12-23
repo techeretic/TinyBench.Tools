@@ -2865,6 +2865,57 @@
           "a": "Los modelos de traducción OPUS-MT de la Universidad de Helsinki, con licencia Apache-2.0 (de inglés a alemán: CC-BY-4.0)."
         }
       ]
+    },
+    "alt-text": {
+      "name": "Generador de texto alternativo",
+      "summary": "Escribe en inglés el texto alternativo, las descripciones y las etiquetas de tus imágenes con IA en tu dispositivo.",
+      "description": "Suelta tus imágenes y obtén, en inglés, un texto alternativo para la web, una descripción más larga y etiquetas de palabras clave. Los escribe un pequeño modelo de IA que funciona en tu navegador: tus imágenes nunca se suben. El modelo solo escribe en inglés, así que tendrás que traducir el resultado para una página en español. El texto alternativo no pasa de 125 caracteres, para que los lectores de pantalla lo lean de una vez, y puedes editarlo antes de copiarlo, solo o como una etiqueta <img> lista para usar. Describe una carpeta entera de una vez y exporta los resultados en CSV o JSON.",
+      "keywords": [
+        "texto alternativo",
+        "generador de texto alternativo",
+        "alt text",
+        "atributo alt",
+        "texto alt imágenes",
+        "texto alternativo en inglés",
+        "describir imágenes",
+        "descripción de imágenes con ia",
+        "etiquetas para imágenes",
+        "palabras clave para fotos",
+        "accesibilidad web",
+        "texto alternativo en lote",
+        "describir imagen sin conexión"
+      ],
+      "howTo": [
+        "Descarga una sola vez el modelo de descripción de imágenes (después funciona sin conexión).",
+        "Suelta una o varias imágenes, elige si también quieres una descripción más larga y etiquetas, y pulsa «Describir la imagen».",
+        "Edita o traduce el texto alternativo si hace falta. Después cópialo, copia la etiqueta <img> o exporta todo en CSV o JSON."
+      ],
+      "faq": [
+        {
+          "q": "¿Se suben mis imágenes?",
+          "a": "No. El modelo funciona en tu navegador, así que tus imágenes nunca salen de tu dispositivo. Solo se descarga el modelo, una vez."
+        },
+        {
+          "q": "¿Puede escribir en español?",
+          "a": "No. El modelo solo escribe en inglés. Puedes traducir el resultado con la herramienta «Traductor», que también funciona en tu dispositivo, y revisarlo antes de publicarlo."
+        },
+        {
+          "q": "¿Por qué 125 caracteres?",
+          "a": "Los lectores de pantalla leen el texto alternativo de una vez, y muchas guías recomiendan que sea corto, de unos 125 caracteres. La herramienta siempre respeta ese límite, corta en una pausa natural y te deja editar el texto."
+        },
+        {
+          "q": "¿El texto alternativo siempre es correcto?",
+          "a": "Es un buen primer borrador. El modelo puede omitir detalles o leer mal el texto de la imagen, y no sabe por qué la imagen está en tu página. Revísalo y añade lo que importa, como nombres o lo que la imagen quiere mostrar."
+        },
+        {
+          "q": "¿Puedo procesar muchas imágenes a la vez?",
+          "a": "Sí. Suelta un lote: se describen una tras otra, y puedes exportar los nombres de archivo con su texto alternativo, descripciones y etiquetas en CSV o JSON."
+        },
+        {
+          "q": "¿Qué modelo usa?",
+          "a": "Un modelo abierto de visión y lenguaje de unos 230 millones de parámetros, con licencia MIT y pesos de 8 bits (unos 260 MB), que funciona en el procesador."
+        }
+      ]
     }
   }
 }

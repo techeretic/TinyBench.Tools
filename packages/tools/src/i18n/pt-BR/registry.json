@@ -2861,6 +2861,57 @@
           "a": "Os modelos de tradução OPUS-MT da Universidade de Helsinque, com licença Apache-2.0 (do inglês para o alemão: CC-BY-4.0)."
         }
       ]
+    },
+    "alt-text": {
+      "name": "Gerador de texto alternativo",
+      "summary": "Escreva em inglês o texto alternativo, as descrições e as palavras-chave das suas imagens, com IA no seu dispositivo.",
+      "description": "Solte suas imagens e receba, em inglês, um texto alternativo para a web, uma descrição mais longa e palavras-chave. Quem escreve é um pequeno modelo de IA que funciona no seu navegador: suas imagens nunca são enviadas. O modelo só escreve em inglês, então você precisa traduzir o resultado para uma página em português. O texto alternativo tem no máximo 125 caracteres, para que os leitores de tela o leiam de uma vez, e você pode editá-lo antes de copiar, sozinho ou como uma tag <img> pronta. Descreva uma pasta inteira de uma vez e exporte os resultados em CSV ou JSON.",
+      "keywords": [
+        "texto alternativo",
+        "gerador de texto alternativo",
+        "alt text",
+        "atributo alt",
+        "texto alt para imagens",
+        "texto alternativo em inglês",
+        "descrever imagem",
+        "descrição de imagens com ia",
+        "palavras-chave para imagens",
+        "tags para fotos",
+        "acessibilidade web",
+        "texto alternativo em lote",
+        "descrever imagem offline"
+      ],
+      "howTo": [
+        "Baixe uma única vez o modelo de descrição de imagens (depois ele funciona sem conexão).",
+        "Solte uma ou várias imagens, escolha se também quer uma descrição mais longa e palavras-chave e clique em “Descrever a imagem”.",
+        "Edite ou traduza o texto alternativo, se precisar. Depois copie o texto ou a tag <img>, ou exporte tudo em CSV ou JSON."
+      ],
+      "faq": [
+        {
+          "q": "Minhas imagens são enviadas?",
+          "a": "Não. O modelo funciona no seu navegador, então suas imagens nunca saem do seu dispositivo. Só o modelo é baixado, uma única vez."
+        },
+        {
+          "q": "Ele escreve em português?",
+          "a": "Não. O modelo só escreve em inglês. Traduza o resultado antes de usá-lo em uma página em português. A ferramenta “Tradutor” do TinyBench ainda não traduz para o português."
+        },
+        {
+          "q": "Por que 125 caracteres?",
+          "a": "Os leitores de tela leem o texto alternativo de uma vez, e muitos guias recomendam que ele seja curto, com cerca de 125 caracteres. A ferramenta sempre respeita esse limite, corta em uma pausa natural e deixa você editar o texto."
+        },
+        {
+          "q": "O texto alternativo está sempre certo?",
+          "a": "É um bom primeiro rascunho. O modelo pode deixar passar detalhes ou ler errado o texto da imagem, e não sabe por que ela está na sua página. Confira e acrescente o que importa, como nomes ou o que a imagem quer mostrar."
+        },
+        {
+          "q": "Posso processar muitas imagens de uma vez?",
+          "a": "Sim. Solte um lote: elas são descritas uma depois da outra, e você pode exportar os nomes dos arquivos com o texto alternativo, as descrições e as palavras-chave em CSV ou JSON."
+        },
+        {
+          "q": "Qual modelo ele usa?",
+          "a": "Um modelo aberto de visão e linguagem com cerca de 230 milhões de parâmetros, licença MIT e pesos de 8 bits (cerca de 260 MB), que funciona no processador."
+        }
+      ]
     }
   }
 }
