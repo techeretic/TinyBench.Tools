@@ -106,13 +106,15 @@ export default function Translate() {
 
   const source = mode === 'text' ? input : doc?.text ?? '';
   const detected = useMemo(() => (from === 'auto' ? detect(source) : null), [from, source]);
-  const src: Lang | null = from === 'auto' ? detected : from;
-  const pairs = src ? route(src, to) : null;
+  /** Portuguese is recognized, but there is no model for it. */
+  const src = from === 'auto' ? detected : from;
+  const known = LANGS.find((l) => l === src) ?? null;
+  const pairs = known ? route(known, to) : null;
   const same = src === to;
 
   const swap = () => {
-    if (!src) return;
-    setFrom(to); setTo(src);
+    if (!known) return;
+    setFrom(to); setTo(known);
     if (mode === 'text' && output) { setInput(output); setOutput(''); }
   };
 
@@ -187,7 +189,7 @@ export default function Translate() {
               {langOptions}
             </select>
           </Field>
-          <Button compact onClick={swap} disabled={!src} aria-label={t('swap')}>⇄</Button>
+          <Button compact onClick={swap} disabled={!known} aria-label={t('swap')}>⇄</Button>
           <Field label={t('to')} htmlFor="tr-to">
             <select id="tr-to" value={to} onChange={(e) => setTo(e.target.value as Lang)}>{langOptions}</select>
           </Field>

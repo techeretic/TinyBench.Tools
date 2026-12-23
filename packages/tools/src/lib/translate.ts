@@ -29,15 +29,17 @@ export function route(from: Lang, to: Lang): Pair[] | null {
 
 /* ---------- Language detection ---------- */
 
-const STOP: Record<'en' | 'es' | 'fr' | 'de', string[]> = {
-  en: ['the', 'and', 'is', 'are', 'of', 'to', 'in', 'that', 'it', 'you', 'with', 'for', 'this', 'was', 'have', 'on', 'not', 'be', 'we', 'they'],
+/** Portuguese has no model, but it has to be known, or it is taken for Spanish. */
+const STOP: Record<'en' | 'es' | 'fr' | 'de' | 'pt', string[]> = {
+  en: ['the', 'and', 'is', 'are', 'of', 'to', 'in', 'that', 'it', 'you', 'with', 'for', 'this', 'was', 'have', 'on', 'not', 'be', 'we', 'they', 'as', 'do'],
   es: ['el', 'la', 'los', 'las', 'de', 'que', 'y', 'en', 'un', 'una', 'es', 'por', 'con', 'para', 'del', 'se', 'no', 'lo', 'como', 'pero', 'está'],
   fr: ['le', 'la', 'les', 'de', 'des', 'et', 'est', 'un', 'une', 'que', 'qui', 'dans', 'pour', 'pas', 'sur', 'avec', 'ce', 'il', 'nous', 'vous', 'du', 'au'],
   de: ['der', 'die', 'das', 'und', 'ist', 'nicht', 'ein', 'eine', 'zu', 'mit', 'den', 'von', 'sie', 'wir', 'ich', 'auf', 'für', 'dem', 'auch', 'es', 'sind'],
+  pt: ['o', 'os', 'as', 'de', 'que', 'e', 'em', 'um', 'uma', 'é', 'por', 'com', 'para', 'do', 'da', 'dos', 'das', 'na', 'não', 'se', 'ao', 'mais', 'como', 'mas', 'está', 'são', 'você'],
 };
 
 /** The language of a text, from its script, then its most common little words. */
-export function detect(text: string): Lang | null {
+export function detect(text: string): Lang | 'pt' | null {
   const sample = text.slice(0, 4000);
   const count = (re: RegExp) => (sample.match(re) ?? []).length;
   const letters = count(/\p{L}/gu);
@@ -50,7 +52,7 @@ export function detect(text: string): Lang | null {
     return [l, words.filter((w) => set.has(w)).length] as const;
   });
   // Letters that only some of these languages use tip close calls.
-  const bonus: Record<string, number> = { es: count(/[ñ¿¡]/g) * 3, fr: count(/[çœèêëàâîôû]/g), de: count(/[äöüß]/g) * 2, en: 0 };
+  const bonus: Record<string, number> = { es: count(/[ñ¿¡]/g) * 3, fr: count(/[çœèêëàâîôû]/g), de: count(/[äöüß]/g) * 2, pt: count(/[ãõ]/g) * 3 + count(/[çâêô]/g), en: 0 };
   score.sort((a, b) => b[1] + bonus[b[0]] - (a[1] + bonus[a[0]]));
   return score[0][1] + bonus[score[0][0]] > 0 ? score[0][0] : 'en';
 }
