@@ -1661,6 +1661,50 @@
           "a": "Das Modell erzeugt aus dem, was da ist, überzeugende Details. Das klappt gut bei Kanten, Text, Haaren und Strukturen. Details, die ganz fehlen, kann es nicht wiederherstellen, etwa ein Gesicht, das nur ein paar Pixel breit ist. Und was es ergänzt, ist eine möglichst gute Vermutung des Modells, nicht die ursprüngliche Szene."
         }
       ]
+    },
+    "photo-noise-remover": {
+      "name": "Bildrauschen entfernen",
+      "summary": "Entferne Körnung und Farbflecken aus Nacht-, Innen- und High-ISO-Fotos, auch aus RAW-Dateien von Kameras.",
+      "description": "Entferne das Rauschen aus Fotos, die bei wenig Licht oder mit hohem ISO-Wert aufgenommen wurden, auf deinem eigenen Gerät. RAW-Dateien von Kameras (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF und weitere) werden mit den 16-Bit-Daten des Decoders bereinigt, bevor etwas auf 8 Bit gerundet wird. Dort lässt sich Körnung am leichtesten von Details unterscheiden. Nimm das KI-Modell für die beste Qualität oder den klassischen Filter, wenn es schnell gehen soll. Stelle ein, wie viel Körnung und wie viele Farbflecken entfernt werden, und prüfe das Ergebnis bei 100 %. Speichere als JPEG, PNG, WebP, AVIF oder für die weitere Bearbeitung als PNG oder TIFF mit 16 Bit, mit den EXIF-Daten. Mehrere Fotos auf einmal bekommst du als ZIP. Nichts wird hochgeladen.",
+      "keywords": [
+        "bildrauschen entfernen",
+        "rauschen aus foto entfernen",
+        "foto entrauschen",
+        "bild entrauschen",
+        "raw entrauschen",
+        "rauschreduzierung",
+        "rauschunterdrückung foto",
+        "ki entrauschen",
+        "körnung entfernen",
+        "nachtfoto rauschen",
+        "farbrauschen entfernen",
+        "iso rauschen",
+        "dng entrauschen"
+      ],
+      "howTo": [
+        "Wähle „KI“ (dafür lädst du einmalig das Modell herunter, 118 MB) oder „Klassisch“.",
+        "Lege eine oder mehrere RAW-Dateien oder Fotos ab und klicke auf „Rauschen entfernen“.",
+        "Vergleiche bei 100 %, passe Körnung, Farbflecken und Details an und lade das Foto herunter oder speichere alle Fotos als ZIP."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Wie lange dauert es?",
+          "a": "Das hängt ganz von deinem Gerät ab. Das KI-Modell läuft auf dem Grafikchip, wenn der Browser ihn nutzen kann (WebGPU), und sonst auf dem Prozessor, was um ein Vielfaches langsamer ist. Als grober Anhaltspunkt: Eine RAW-Datei mit 24 Megapixeln dauert auf einem schnellen Grafikchip deutlich weniger als eine Minute und kann auf einem Handy oder älteren Computer viele Minuten dauern. Das Tool zeigt dabei den Fortschritt und die verbleibende Zeit, und du kannst es stoppen. Der klassische Modus ist viel schneller."
+        },
+        {
+          "q": "Warum liefert RAW bessere Ergebnisse?",
+          "a": "Eine RAW-Datei enthält die vollen Daten des Sensors. Das Tool bereinigt sie mit 16 Bit, bevor sie auf die 8 Bit eines JPEG gerundet werden. So bleiben schwache Details in den Schatten erhalten, und die Kamera hat das Rauschen noch nicht geschärft und zu Flecken komprimiert."
+        },
+        {
+          "q": "Woher kommt die Stärke?",
+          "a": "Aus dem ISO-Wert der Aufnahme, der aus den EXIF-Daten gelesen wird: mehr bei hohem ISO, weniger bei niedrigem. Mit den Reglern änderst du sie. Die Vorschau wird aktualisiert, ohne dass das Modell noch einmal läuft. „Details erhalten“ bringt feine Strukturen an Kanten, in Haaren und in Stoffen zurück."
+        },
+        {
+          "q": "Bleiben die EXIF-Daten erhalten?",
+          "a": "Ja, in JPEG, PNG, WebP und den 16-Bit-Dateien: Kamera, Objektiv, Datum und Belichtungseinstellungen. Den Standort kannst du auf Wunsch entfernen. AVIF-Dateien werden ohne EXIF gespeichert."
+        }
+      ]
     }
   }
 }

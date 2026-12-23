@@ -1707,6 +1707,49 @@
           "a": "Il crée des détails convaincants à partir de ce qui est là, ce qui fonctionne bien pour les contours, le texte, les cheveux et les textures. Il ne peut pas restituer des détails totalement absents, comme un visage de quelques pixels de large, et ce qu’il ajoute est la meilleure supposition du modèle, pas la scène d’origine."
         }
       ]
+    },
+    "photo-noise-remover": {
+      "name": "Réduire le bruit d’une photo",
+      "summary": "Nettoyez le grain et les taches de couleur des photos de nuit, d’intérieur et à ISO élevé, fichiers RAW compris.",
+      "description": "Réduisez le bruit des photos prises en basse lumière ou à ISO élevé, sur votre propre appareil. Les fichiers RAW des appareils photo (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF et d’autres) sont nettoyés à partir des données 16 bits du décodeur, avant tout arrondi à 8 bits, là où le grain se distingue le mieux des détails. Choisissez le modèle d’IA pour la meilleure qualité ou le filtre classique pour la rapidité, réglez la quantité de grain et de taches de couleur à retirer, et vérifiez le résultat à 100 %. Enregistrez en JPEG, PNG, WebP ou AVIF, ou en PNG ou TIFF 16 bits pour continuer les retouches, avec l’EXIF. Plusieurs photos à la fois arrivent dans un ZIP. Rien n’est envoyé.",
+      "keywords": [
+        "réduire le bruit d’une photo",
+        "supprimer le bruit d’une photo",
+        "réduction de bruit photo",
+        "enlever le grain d’une photo",
+        "débruiter une photo",
+        "débruitage photo",
+        "débruitage raw",
+        "débruitage ia",
+        "bruit iso élevé",
+        "photo de nuit bruit",
+        "bruit de couleur",
+        "améliorer une photo sombre"
+      ],
+      "howTo": [
+        "Choisissez « IA » (modèle à télécharger une seule fois, 118 Mo) ou « Classique ».",
+        "Déposez un ou plusieurs fichiers RAW ou photos et cliquez sur « Réduire le bruit ».",
+        "Comparez à 100 %, réglez le grain, la couleur et les détails, puis téléchargez la photo ou enregistrez-les toutes dans un ZIP."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Combien de temps faut-il ?",
+          "a": "Cela dépend entièrement de votre appareil. Le modèle d’IA fonctionne sur la puce graphique quand le navigateur peut l’utiliser (WebGPU), et sinon sur le processeur, qui est bien des fois plus lent. À titre indicatif, un fichier RAW de 24 mégapixels prend nettement moins d’une minute sur une puce graphique rapide et peut prendre de nombreuses minutes sur un téléphone ou un ordinateur ancien. L’outil affiche la progression et le temps restant pendant le traitement, et vous pouvez l’arrêter. Le mode classique est bien plus rapide."
+        },
+        {
+          "q": "Pourquoi le RAW donne-t-il de meilleurs résultats ?",
+          "a": "Un fichier RAW garde toutes les données du capteur. L’outil le nettoie en 16 bits, avant l’arrondi aux 8 bits d’un JPEG : les détails ténus des ombres sont préservés, et le bruit n’a pas encore été accentué, puis transformé en taches par la compression de l’appareil."
+        },
+        {
+          "q": "D’où vient l’intensité ?",
+          "a": "De l’ISO de la prise de vue, lu dans l’EXIF de la photo : plus forte à ISO élevé, plus faible à ISO bas. Déplacez les curseurs pour la modifier ; l’aperçu se met à jour sans relancer le modèle. « Garder les détails » redonne la texture fine des contours, des cheveux et des tissus."
+        },
+        {
+          "q": "L’EXIF est-il conservé ?",
+          "a": "Oui, en JPEG, PNG, WebP et dans les fichiers 16 bits : appareil, objectif, date et réglages d’exposition, avec la possibilité de retirer la localisation. Les fichiers AVIF sont enregistrés sans EXIF."
+        }
+      ]
     }
   }
 }
