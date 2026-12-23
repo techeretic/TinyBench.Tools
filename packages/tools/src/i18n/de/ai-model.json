@@ -1,6 +1,8 @@
 {
   "note": "Dieses Tool führt ein KI-Modell auf deinem Gerät aus. Beim ersten Mal lädst du „{model}“ ({size}) von {host} herunter, nur einmal. Dein Browser speichert den Download, damit das Tool danach offline funktioniert. Deine Dateien verlassen nie dein Gerät.",
   "noteFallback": "Dieses Tool führt ein KI-Modell auf deinem Gerät aus. Beim ersten Mal lädst du „{model}“ ({size}) von {host} herunter (oder von {other}, falls das nicht erreichbar ist), nur einmal. Dein Browser speichert den Download, damit das Tool danach offline funktioniert. Deine Dateien verlassen nie dein Gerät.",
+  "noteOnly": "Dieses Tool führt ein KI-Modell auf deinem Gerät aus. Beim ersten Mal lädst du „{model}“ ({size}) von {host} herunter, nur einmal. Dein Browser speichert den Download, damit das Tool danach offline funktioniert.",
+  "noteFallbackOnly": "Dieses Tool führt ein KI-Modell auf deinem Gerät aus. Beim ersten Mal lädst du „{model}“ ({size}) von {host} herunter (oder von {other}, falls das nicht erreichbar ist), nur einmal. Dein Browser speichert den Download, damit das Tool danach offline funktioniert.",
   "source": "Modell: <link>{name}</link> · Lizenz: {license} · Version {version}",
   "ourCopy": "Kopie von TinyBench",
   "checking": "Dieses Gerät wird geprüft …",
