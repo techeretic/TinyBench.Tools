@@ -1,8 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Panel, Stack } from '../../components/ds';
-import { number } from '../../i18n';
+import { messages, number } from '../../i18n';
+import en from '../../i18n/en/word-counter';
 
-const fmtMin = (m: number) => (m < 1 ? `${Math.max(1, Math.round(m * 60))} sec` : `${Math.round(m)} min`);
+const t = messages('word-counter', en);
+
+const fmtMin = (m: number) => (m < 1 ? t('seconds', { n: Math.max(1, Math.round(m * 60)) }) : t('minutes', { n: Math.round(m) }));
 
 export default function WordCounter() {
   const [text, setText] = useState('');
@@ -30,19 +33,19 @@ export default function WordCounter() {
   return (
     <Stack>
       <div className="stat-grid">
-        <div className="stat"><b>{number(s.words)}</b><span>Words</span></div>
-        <div className="stat"><b>{number(s.chars)}</b><span>Characters</span></div>
-        <div className="stat"><b>{number(s.charsNoSpace)}</b><span>Without spaces</span></div>
-        <div className="stat"><b>{s.sentences}</b><span>Sentences</span></div>
-        <div className="stat"><b>{s.paragraphs}</b><span>Paragraphs</span></div>
-        <div className="stat"><b>{s.words ? fmtMin(s.reading) : '—'}</b><span>Reading time</span></div>
-        <div className="stat"><b>{s.words ? fmtMin(s.speaking) : '—'}</b><span>Speaking time</span></div>
+        <div className="stat"><b>{number(s.words)}</b><span>{t('words')}</span></div>
+        <div className="stat"><b>{number(s.chars)}</b><span>{t('characters')}</span></div>
+        <div className="stat"><b>{number(s.charsNoSpace)}</b><span>{t('noSpaces')}</span></div>
+        <div className="stat"><b>{number(s.sentences)}</b><span>{t('sentences')}</span></div>
+        <div className="stat"><b>{number(s.paragraphs)}</b><span>{t('paragraphs')}</span></div>
+        <div className="stat"><b>{s.words ? fmtMin(s.reading) : '—'}</b><span>{t('reading')}</span></div>
+        <div className="stat"><b>{s.words ? fmtMin(s.speaking) : '—'}</b><span>{t('speaking')}</span></div>
       </div>
-      <textarea className="u-minh-320-ff-font-sans-fs-1rem" value={text} onChange={(e) => setText(e.target.value)} placeholder="Start typing or paste your text…" />
+      <textarea className="u-minh-320-ff-font-sans-fs-1rem" value={text} onChange={(e) => setText(e.target.value)} placeholder={t('placeholder')} />
       {s.top.length > 0 && (
         <Panel>
-          <label>Most used words (4+ letters)</label>
-          <div className="chips flush">{s.top.map(([w, n]) => <span key={w} className="chip u-p-4px-10px">{w} · {n}</span>)}</div>
+          <label>{t('top')}</label>
+          <div className="chips flush">{s.top.map(([w, n]) => <span key={w} className="chip u-p-4px-10px">{w} · {number(n)}</span>)}</div>
         </Panel>
       )}
     </Stack>
