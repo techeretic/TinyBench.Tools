@@ -1,0 +1,18 @@
+{
+  "howMany": "Nombre",
+  "paragraphs": "Paragraphes",
+  "sentences": "Phrases",
+  "words": "Mots",
+  "classic": "Commencer par « Lorem ipsum… »",
+  "wrap": "Entourer de <p>",
+  "wordCount": {
+    "one": "{n} mot",
+    "other": "{n} mots"
+  },
+  "characterCount": {
+    "one": "{n} caractère",
+    "other": "{n} caractères"
+  },
+  "regenerate": "Régénérer",
+  "text": "Texte généré"
+}

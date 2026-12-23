@@ -1890,6 +1890,27 @@
           "a": "Oui, dans le stockage local de ce navigateur : il est donc encore là quand vous revenez. Il ne quitte jamais votre appareil."
         }
       ]
+    },
+    "lorem-ipsum": {
+      "name": "Générateur de Lorem Ipsum",
+      "summary": "Des paragraphes, des phrases ou des mots de remplissage.",
+      "description": "Générez du faux texte lorem ipsum par paragraphes, phrases ou mots, en texte brut ou en HTML.",
+      "keywords": [
+        "lorem ipsum",
+        "générateur lorem ipsum",
+        "faux texte",
+        "générateur de faux texte",
+        "texte de remplissage",
+        "texte factice",
+        "faux latin"
+      ],
+      "howTo": [
+        "Choisissez la quantité et l’unité.",
+        "Copiez le texte."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

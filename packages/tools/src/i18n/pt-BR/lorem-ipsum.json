@@ -1,0 +1,18 @@
+{
+  "howMany": "Quantidade",
+  "paragraphs": "Parágrafos",
+  "sentences": "Frases",
+  "words": "Palavras",
+  "classic": "Começar com “Lorem ipsum…”",
+  "wrap": "Envolver em <p>",
+  "wordCount": {
+    "one": "{n} palavra",
+    "other": "{n} palavras"
+  },
+  "characterCount": {
+    "one": "{n} caractere",
+    "other": "{n} caracteres"
+  },
+  "regenerate": "Gerar outro",
+  "text": "Texto gerado"
+}

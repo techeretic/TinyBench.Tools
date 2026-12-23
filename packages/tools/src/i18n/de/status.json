@@ -748,6 +748,18 @@
     "output": "checked:0cd3518a",
     "outputValid": "checked:b3443500"
   },
+  "lorem-ipsum": {
+    "howMany": "draft:f025dbba",
+    "paragraphs": "draft:b80a3c87",
+    "sentences": "draft:ae74e111",
+    "words": "draft:1a6dc159",
+    "classic": "draft:3c314b1a",
+    "wrap": "draft:0aed65f4",
+    "wordCount": "draft:4fafb843",
+    "characterCount": "draft:cec24d61",
+    "regenerate": "draft:bb94033a",
+    "text": "draft:f12262aa"
+  },
   "markdown-editor": {
     "sample": "draft:b43910bb",
     "split": "draft:e4cd64b1",
@@ -1538,7 +1550,13 @@
     "tools.markdown-editor.description": "draft:861fe2a7",
     "tools.markdown-editor.keywords": "draft:114a478a",
     "tools.markdown-editor.howTo": "draft:6e2fbe33",
-    "tools.markdown-editor.faq": "draft:f67176ff"
+    "tools.markdown-editor.faq": "draft:f67176ff",
+    "tools.lorem-ipsum.name": "draft:2ffc0720",
+    "tools.lorem-ipsum.summary": "draft:84fd6899",
+    "tools.lorem-ipsum.description": "draft:e985c2f0",
+    "tools.lorem-ipsum.keywords": "draft:4e6fc10d",
+    "tools.lorem-ipsum.howTo": "draft:4e461fc8",
+    "tools.lorem-ipsum.faq": "draft:c44380db"
   },
   "remove-image-metadata": {
     "drop": "checked:6b5ddd29",

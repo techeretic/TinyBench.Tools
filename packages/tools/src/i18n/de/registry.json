@@ -1845,6 +1845,27 @@
           "a": "Ja, im lokalen Speicher dieses Browsers. Er ist also noch da, wenn du wiederkommst. Er verlässt nie dein Gerät."
         }
       ]
+    },
+    "lorem-ipsum": {
+      "name": "Lorem-Ipsum-Generator",
+      "summary": "Platzhaltertext als Absätze, Sätze oder Wörter.",
+      "description": "Erzeuge Lorem-ipsum-Platzhaltertext in Absätzen, Sätzen oder Wörtern, als reinen Text oder HTML.",
+      "keywords": [
+        "lorem ipsum",
+        "lorem ipsum generator",
+        "blindtext",
+        "blindtext generator",
+        "platzhaltertext",
+        "fülltext",
+        "dummy text"
+      ],
+      "howTo": [
+        "Wähle Anzahl und Einheit.",
+        "Kopiere den Text."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

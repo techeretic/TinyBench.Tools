@@ -1799,6 +1799,26 @@
           "a": "Sí, en el almacenamiento local de este navegador, así que sigue aquí cuando vuelves. Nunca sale de tu dispositivo."
         }
       ]
+    },
+    "lorem-ipsum": {
+      "name": "Generador de Lorem Ipsum",
+      "summary": "Párrafos, oraciones o palabras de relleno.",
+      "description": "Genera texto de relleno lorem ipsum por párrafos, oraciones o palabras, como texto sin formato o HTML.",
+      "keywords": [
+        "lorem ipsum",
+        "generador lorem ipsum",
+        "texto de relleno",
+        "texto de prueba",
+        "texto falso",
+        "texto simulado"
+      ],
+      "howTo": [
+        "Elige la cantidad y la unidad.",
+        "Copia el texto."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
