@@ -15,11 +15,14 @@ const DOW = ['*', '*', '0', '7', '1-5', '1,3', '1,3,5', '1-3,5', '*/2', '2/2'];
 
 test('English is cronstrue’s, for thousands of expressions', () => {
   const r = rng('cron'), pick = (a: string[]) => a[Math.floor(r() * a.length)];
+  const wrong: string[] = [];
   for (let i = 0; i < 4000; i++) {
     const e = [MIN, HOUR, DOM, MONTH, DOW].map(pick);
     const both = e[2].startsWith('*') || e[4].startsWith('*');
-    expect(cronText(e, both), e.join(' ')).toBe(cronstrue.toString(e.join(' '), { use24HourTimeFormat: true, verbose: true, logicalAndDayFields: both }));
+    const ours = cronText(e, both), theirs = cronstrue.toString(e.join(' '), { use24HourTimeFormat: true, verbose: true, logicalAndDayFields: both });
+    if (ours !== theirs) wrong.push(`${e.join(' ')}: ${ours} | ${theirs}`);
   }
+  expect(wrong).toEqual([]);
 });
 
 for (const [language, said] of Object.entries(SAID())) {
@@ -31,10 +34,12 @@ for (const [language, said] of Object.entries(SAID())) {
         const parts = e.split(' ');
         expect(cronText(parts, parts[2].startsWith('*') || parts[4].startsWith('*')), e).toBe(text);
       }
+      const wrong: string[] = [];
       for (const m of MIN) for (const h of HOUR) for (const d of DOM) for (const w of DOW) {
         const text = cronText([m, h, d, '*', w], d.startsWith('*') || w.startsWith('*'));
-        expect(text, `${m} ${h} ${d} * ${w}`).not.toMatch(/%s|\u0001|undefined|\b(every|at|on|day|and|past|hour|only)\b/);
+        if (/%s|\u0001|undefined|\b(every|at|on|day|and|past|hour|only)\b/.test(text)) wrong.push(`${m} ${h} ${d} * ${w}: ${text}`);
       }
+      expect(wrong).toEqual([]);
     } finally { configureTools({ language: 'en' }); }
   });
 }
