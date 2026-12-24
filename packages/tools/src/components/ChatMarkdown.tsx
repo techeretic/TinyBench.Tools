@@ -48,8 +48,11 @@ const md = new Marked({
   },
 });
 
-/** Images from other sites become links: a model can be talked into putting private text in an image's address. */
-export const renderMarkdown = (text: string) => blockRemote(DOMPurify.sanitize(md.parse(text, { async: false }) as string, { ADD_ATTR: ['target'] })).html;
+/**
+ * Images from other sites become links: a model can be talked into putting private text in an
+ * image's address. Forms, fields and styles are taken out, so a reply can't pass for part of the page.
+ */
+export const renderMarkdown = (text: string) => blockRemote(DOMPurify.sanitize(md.parse(text, { async: false }) as string, { ADD_ATTR: ['target'] }), new Set(), true).html;
 
 /** Markdown from a model: sanitized, code highlighted, each block with a copy button. */
 export default function ChatMarkdown({ text }: { text: string }) {

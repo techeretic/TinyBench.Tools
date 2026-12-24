@@ -66,14 +66,14 @@
 | 🧮 | **Utilities** (7) | QR Code · Unit Converter · Focus Timer · Date Calculator · Time Zone Converter · Invoice Generator · Barcode Generator |
 
 > [!NOTE]
-> Only three tools use the network, because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen, and its byte counter shows what it sent.
+> Three tools send what you enter to a server you choose, because that is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. **Summarize & Rewrite** and **Ask Your Documents** run on your device, but can use your own AI provider if you choose one. Each one says so on screen, and its byte counter shows what it sent. AI tools and a few others download what they need once.
 
 ### 🔗 Flows
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/categories-dark.png">
-    <img src="docs/readme/categories-light.png" alt="The categories on the home page, with a full-width orange Flows box under them: Image Flows with its steps, and PDF Flows and Make your own flow marked soon." width="100%">
+    <img src="docs/readme/categories-light.png" alt="The categories on the home page, with a full-width orange Flows box under them: Image Flows and PDF Flows with their steps, and Make your own flow marked soon." width="100%">
   </picture>
 </p>
 
@@ -103,7 +103,7 @@ TinyBench.Tools is in the TrueNAS **community** app catalog. Go to **Apps → Di
 Search for **TinyBench** in the **Apps** tab (Community Applications). The template is in [techeretic/tinybench-unraid](https://github.com/techeretic/tinybench-unraid).
 
 
-**From other devices, use HTTPS.** Browsers allow the AI tools (they save models on the device) and offline use only on `https://` or `localhost`. At a plain `http://` network address, like `http://192.168.1.20:8080`, the other tools work but the AI tools won't run. Put the container behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
+**From other devices, use HTTPS.** Browsers allow offline use, saving AI models on the device, and some other features only on `https://` or `localhost`. At a plain `http://` network address, like `http://192.168.1.20:8080`, most tools work, but the AI tools won't run, and neither will voice and screen recording, video compression, text and file encryption, hashes and a few others. Put the container behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
 
 <details>
 <summary><b>Details: offline use, server, updates</b></summary>
@@ -150,6 +150,8 @@ npm run typecheck:tools && npm run check:ds && npm run build:tools && npm run te
 | `design-system/` | Tokens, component styles and React shell pieces (side panel, search palette, category blocks, tool band), plus a preview app |
 | `public/` | Icons, manifest, `CNAME`. `tools-assets` copies the PDF engine, AI runtime and fonts into `public/vendor/` (gitignored) |
 | `scripts/` | Build steps: social cards, offline service worker, sitemap dates, third-party notices, icons |
+| `docker/` | Server settings for the self-host image; the `Dockerfile` is at the top level |
+| `docs/` | How translations and flows work, and the images in this README |
 | `tests/` | Browser tests against the production build |
 
 </details>
@@ -170,6 +172,7 @@ Work is tracked in [GitHub Issues](https://github.com/techeretic/TinyBench.Tools
 
 **Next**
 - Flows: text and table steps such as receipts → OCR → CSV ([#50](https://github.com/techeretic/TinyBench.Tools/issues/50)), then making your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53))
+- Languages: more of them, one at a time ([#71](https://github.com/techeretic/TinyBench.Tools/issues/71)). [You can help with translations](docs/translating.md)
 - Getting more pages into Google search ([#25](https://github.com/techeretic/TinyBench.Tools/issues/25))
 - Checking the ID Photo Maker presets for India, the UK and Canada against official sources ([#1](https://github.com/techeretic/TinyBench.Tools/issues/1))
 - New tools: [Hex Viewer](https://github.com/techeretic/TinyBench.Tools/issues/6), [Color Blindness Simulator](https://github.com/techeretic/TinyBench.Tools/issues/7), [Unicode Inspector](https://github.com/techeretic/TinyBench.Tools/issues/8), [Table Maker](https://github.com/techeretic/TinyBench.Tools/issues/9), [Loan Calculator](https://github.com/techeretic/TinyBench.Tools/issues/10)
@@ -177,7 +180,7 @@ Work is tracked in [GitHub Issues](https://github.com/techeretic/TinyBench.Tools
 
 **Considering, if people ask for it**
 - A place to share flow recipes with others ([#51](https://github.com/techeretic/TinyBench.Tools/issues/51))
-- Tools for homelabs: Docker Compose checker, certificate viewer, CIDR calculator, cron explainer
+- More tools for homelabs, such as a Docker Compose checker
 - Renaming tools to match what people search for ([#2](https://github.com/techeretic/TinyBench.Tools/issues/2), after January 2027)
 
 **Won't do**
