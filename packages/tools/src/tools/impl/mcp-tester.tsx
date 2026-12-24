@@ -28,6 +28,7 @@ interface Template { uriTemplate: string; name?: string; title?: string; descrip
 interface Prompt { name: string; title?: string; description?: string; arguments?: { name: string; description?: string; required?: boolean }[] }
 interface Content { type: string; text?: string; data?: string; mimeType?: string; resource?: { uri: string; text?: string; blob?: string; mimeType?: string }; uri?: string; name?: string }
 type Tab = 'tools' | 'resources' | 'prompts' | 'activity' | 'log';
+type Listed = 'tools' | 'resources' | 'prompts';
 interface Outcome { busy?: boolean; progress?: { progress: number; total?: number; message?: string }; result?: unknown; error?: string; ms?: number }
 
 const read = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -42,6 +43,10 @@ export default function McpTester() {
   const [state, setState] = useState<'idle' | 'connecting' | 'connected'>('idle');
   const [info, setInfo] = useState<InitResult | null>(null);
   const [connectErr, setConnectErr] = useState<string[]>([]);
+  /** The connection was there and ended by itself. */
+  const [lost, setLost] = useState(false);
+  /** Why a list could not be read. */
+  const [listErr, setListErr] = useState<Partial<Record<Listed, string>>>({});
   const [tab, setTab] = useState<Tab>('tools');
   const [tools, setTools] = useState<Tool[]>([]);
   const [resources, setResources] = useState<Resource[]>([]);
@@ -64,21 +69,23 @@ export default function McpTester() {
 
   const caps = (info?.capabilities ?? {}) as Record<string, Record<string, unknown> | undefined>;
 
-  const refresh = async (c: McpClient, which: ('tools' | 'resources' | 'prompts')[] = ['tools', 'resources', 'prompts']) => {
+  const refresh = async (c: McpClient, which: Listed[] = ['tools', 'resources', 'prompts']) => {
     const cap = (c.init?.capabilities ?? {}) as Record<string, unknown>;
     const jobs: Promise<unknown>[] = [];
-    if (which.includes('tools') && cap.tools) jobs.push(c.listAll<Tool>('tools/list', 'tools').then(setTools));
+    const failed = (list: Listed) => (e: Error) => setListErr((l) => ({ ...l, [list]: e.message }));
+    setListErr((l) => ({ ...l, ...Object.fromEntries(which.map((w) => [w, undefined])) }));
+    if (which.includes('tools') && cap.tools) jobs.push(c.listAll<Tool>('tools/list', 'tools').then(setTools).catch(failed('tools')));
     if (which.includes('resources') && cap.resources) {
-      jobs.push(c.listAll<Resource>('resources/list', 'resources').then(setResources));
+      jobs.push(c.listAll<Resource>('resources/list', 'resources').then(setResources).catch(failed('resources')));
       jobs.push(c.listAll<Template>('resources/templates/list', 'resourceTemplates').then(setTemplates).catch(() => setTemplates([])));
     }
-    if (which.includes('prompts') && cap.prompts) jobs.push(c.listAll<Prompt>('prompts/list', 'prompts').then(setPrompts));
+    if (which.includes('prompts') && cap.prompts) jobs.push(c.listAll<Prompt>('prompts/list', 'prompts').then(setPrompts).catch(failed('prompts')));
     await Promise.allSettled(jobs);
   };
 
   const connect = async () => {
     client.current?.close();
-    setState('connecting'); setConnectErr([]); setInfo(null); setTools([]); setResources([]); setTemplates([]); setPrompts([]); setLog([]); setActivity([]);
+    setState('connecting'); setConnectErr([]); setLost(false); setInfo(null); setTools([]); setResources([]); setTemplates([]); setPrompts([]); setLog([]); setActivity([]);
     const hs: [string, string][] = headers.filter((h) => h.on && h.k.trim()).map((h) => [h.k.trim(), h.v]);
     if (token.trim()) hs.push(['Authorization', `Bearer ${token.trim()}`]);
     const c = new McpClient({
@@ -89,7 +96,7 @@ export default function McpTester() {
         const kind = m.method?.match(/^notifications\/(tools|resources|prompts)\/list_changed$/)?.[1] as 'tools' | 'resources' | 'prompts' | undefined;
         if (kind && client.current) refresh(client.current, [kind]);
       },
-      onClose: (reason) => { setState('idle'); setConnectErr([reason]); },
+      onClose: (reason) => { setState('idle'); setInfo(null); setLost(true); setConnectErr([reason]); setAnnounce(t('disconnected')); },
     });
     client.current = c;
     try {
@@ -164,7 +171,7 @@ export default function McpTester() {
 
       {connectErr.length > 0 && (
         <Panel result className="api-fail">
-          <p className="error">{t('couldNotConnect')}</p>
+          <p className="error">{lost ? t('disconnected') : t('couldNotConnect')}</p>
           <ul>{connectErr.map((p) => <li key={p}>{p}</li>)}</ul>
         </Panel>
       )}
@@ -186,9 +193,10 @@ export default function McpTester() {
       {state === 'connected' && client.current && (
         <Stack>
           <div className="api-tabs"><Segmented value={tab} onChange={setTab} options={tabs} /></div>
-          {tab === 'tools' && <ToolsPane tools={tools} client={client.current} />}
-          {tab === 'resources' && <ResourcesPane resources={resources} templates={templates} client={client.current} />}
-          {tab === 'prompts' && <PromptsPane prompts={prompts} client={client.current} />}
+          <ErrorText>{listErr[tab as Listed]}</ErrorText>
+          {tab === 'tools' && !listErr.tools && <ToolsPane tools={tools} client={client.current} />}
+          {tab === 'resources' && !listErr.resources && <ResourcesPane resources={resources} templates={templates} client={client.current} />}
+          {tab === 'prompts' && !listErr.prompts && <PromptsPane prompts={prompts} client={client.current} />}
           {tab === 'activity' && (
             <Panel>
               <Stack>

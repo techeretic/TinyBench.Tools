@@ -3283,7 +3283,7 @@ test('mcp-tester', async ({ page, errors }) => {
   await wrong('Thé sérvér çlóséd thé évéñt stréám');
   answer = { body: ': \n\n' };
   await connect();
-  await expect(failed).toContainText('dídñ’t séñd íts “éñdpóíñt” évéñt', { timeout: 15_000 });
+  await expect(failed).toContainText('dídñ’t séñd íts “éñdpóíñt” évéñt');
   await check();
   await page.getByRole('radio').first().click();
   await page.route('https://down.test/**', (r) => r.abort('failed'));

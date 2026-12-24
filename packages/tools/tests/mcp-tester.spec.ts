@@ -255,10 +255,48 @@ test('legacy HTTP + SSE transport against a real local server', async ({ page })
     await expect(page.getByText('protocol 2024-11-05')).toBeVisible();
     await page.getByRole('button', { name: 'Call ping' }).click();
     await expect(page.locator('.mcp-result')).toContainText('pong');
+    live.stream?.end();
+    await expect(page.locator('.api-fail')).toHaveText('Disconnected.The server closed the event stream.');
+    await expect(page.locator('.mcp-server')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Connect' }).click();
+    await expect(page.locator('.mcp-server')).toHaveText('legacy-server');
     await page.getByRole('button', { name: 'Disconnect' }).click();
   } finally {
     live.stream?.end();
     server.closeAllConnections();
     server.close();
   }
+});
+
+test('a list the server refuses is an error, not an empty list; a stream that ends is a lost connection', async ({ page }) => {
+  let end = false;
+  await page.route('https://sse.test/**', async (route) => {
+    const r = route.request();
+    if (r.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+    if (r.method() === 'GET') return route.fulfill({ headers: { ...CORS, 'content-type': 'text/event-stream' }, body: end ? 'event: endpoint\ndata: /post\n\n' : ': nothing\n\n' });
+    return route.fulfill({ status: 202, headers: CORS });
+  });
+  await page.route('https://mcp.test/mcp', async (route) => {
+    const r = route.request();
+    if (r.method() !== 'POST') return route.fulfill({ status: 204, headers: CORS });
+    const { id, method } = r.postDataJSON();
+    if (id === undefined) return route.fulfill({ status: 202, headers: CORS });
+    return route.fulfill({ headers: CORS, json: { jsonrpc: '2.0', id, ...(method === 'initialize' ? { result: { protocolVersion: '2025-06-18', capabilities: { tools: {} } } } : { error: { code: -32000, message: 'Database is down' } }) } });
+  });
+  await openTool(page, 'mcp-tester');
+  await page.locator('#mcp-url').fill('https://mcp.test/mcp');
+  await page.getByRole('button', { name: 'Connect' }).click();
+  await expect(page.locator('.error')).toHaveText('Database is down');
+  await expect(page.getByText('The server lists no tools.')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Disconnect' }).click();
+  // A stream that ends before it says where to post is reported at once, not after ten seconds.
+  await page.getByRole('radio', { name: 'HTTP + SSE (legacy)' }).click();
+  await page.locator('#mcp-url').fill('https://sse.test/sse');
+  await page.getByRole('button', { name: 'Connect' }).click();
+  await expect(page.locator('.api-fail')).toContainText('didn’t send its “endpoint” event', { timeout: 5000 });
+  // One that ends while a question is open: the question ends too.
+  end = true;
+  await page.getByRole('button', { name: 'Connect' }).click();
+  await expect(page.locator('.api-fail')).toContainText('The server closed the event stream.');
+  await expect(page.getByRole('button', { name: 'Connect' })).toBeEnabled();
 });

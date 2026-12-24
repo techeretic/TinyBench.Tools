@@ -115,10 +115,18 @@ export class McpClient {
     } catch (e) { throw new McpError((e as Error).message, undefined, undefined, 'network'); }
     if (!res.ok) throw new McpError(t('noStream', { status: `${res.status} ${res.statusText}`.trim() }), res.status, undefined, 'http');
     await new Promise<void>((resolve, reject) => {
-      const late = setTimeout(() => reject(new McpError(t('noEndpoint'), undefined, undefined, 'http')), 10000);
+      const none = () => reject(new McpError(t('noEndpoint'), undefined, undefined, 'http'));
+      const late = setTimeout(none, 10000);
       this.readSse(res, (event, data) => {
         if (event === 'endpoint') { clearTimeout(late); this.postUrl = new URL(data.trim(), this.o.url).href; resolve(); }
-      }).then(() => { if (!this.closed) this.o.onClose?.(t('streamClosed')); }).catch(() => {});
+      }).then(() => {
+        if (this.closed) return;
+        if (!this.postUrl) { clearTimeout(late); return none(); }
+        // No answer can arrive any more.
+        for (const p of this.pending.values()) p.reject(new McpError(t('streamClosed'), undefined, undefined, 'http'));
+        this.pending.clear();
+        if (this.init) this.o.onClose?.(t('streamClosed'));
+      }).catch(() => {});
     });
   }
 
