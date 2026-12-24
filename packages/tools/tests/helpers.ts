@@ -215,7 +215,7 @@ export function selected<T extends { slug: string }>(list: readonly T[]): T[] {
 
 /** Opens a tool in the test language (src/i18n/test-language.ts). */
 export async function openInTestLanguage(page: Page, slug: string) {
-  await page.goto(`/tools/${slug}/?lang=en-XA`, { waitUntil: 'networkidle' });
+  await page.goto(`/${slug.endsWith('-flows') ? 'flows' : 'tools'}/${slug}/?lang=en-XA`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => !document.querySelector('.tool-loading'));
 }
 

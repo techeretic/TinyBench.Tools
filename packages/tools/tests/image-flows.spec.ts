@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect, openFlow, FIXTURES, download, imageSize, jpegMarkers, unzip } from './helpers';
 import { imageExif } from '../src/lib/photo-denoise';
 import { hasGps, readTiff } from '../src/lib/photo-exif';
-import { decodeShare, encodeShare, outputName, parseRecipe, STARTERS } from '../src/lib/flow';
+import { decodeShare, encodeShare, outputName, parseRecipe, starters } from '../src/lib/flow';
 
 const hasExif = (b: Uint8Array) => Buffer.from(b).includes('Exif\0\0', 0, 'latin1');
 const gpsIn = (b: Uint8Array) => { const t = imageExif(b); return hasGps(t ? readTiff(t) : null); };
@@ -19,9 +19,9 @@ test('recipes: checking, share links and names', () => {
   expect(() => parseRecipe({ v: 2, steps: [] })).toThrow(/newer version/);
   expect(() => parseRecipe('nope')).toThrow(/not an Image Flows recipe/);
 
-  const back = decodeShare('#' + encodeShare(STARTERS[0]))!;
+  const back = decodeShare('#' + encodeShare(starters()[0]))!;
   expect(back.name).toBe('Web-ready photos');
-  expect(back.steps.map((s) => s.kind)).toEqual(STARTERS[0].steps.map((s) => s.kind));
+  expect(back.steps.map((s) => s.kind)).toEqual(starters()[0].steps.map((s) => s.kind));
   expect(decodeShare('#other=1')).toBeNull();
   expect(() => decodeShare('#r=%%%')).not.toThrow(); // not base64url: no recipe in it
   expect(() => decodeShare('#r=bm90IGpzb24')).toThrow(/damaged/);

@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { test, expect, openFlow, download, pdfPages, imageSize, unzip, FIXTURES as F } from './helpers';
-import { canAdd, chainError, decodeShare, encodeShare, fits, makeStep, outputName, parseRecipe, STARTERS } from '../src/lib/pdf-flow';
+import { canAdd, chainError, decodeShare, encodeShare, fits, makeStep, outputName, parseRecipe, starters } from '../src/lib/pdf-flow';
 
 const viaLink = async (page: import('@playwright/test').Page, recipe: Record<string, unknown>) => {
   await page.goto('/flows/pdf-flows/#' + encodeShare(parseRecipe(recipe)), { waitUntil: 'networkidle' });
@@ -33,7 +33,7 @@ test('recipes: checking, terminals, share links and names', () => {
   expect(fits('protect', 'rotate')).toBe(false);
   expect(fits('merge', 'page-numbers')).toBe(true);
 
-  const back = decodeShare('#' + encodeShare(STARTERS[0]))!;
+  const back = decodeShare('#' + encodeShare(starters()[0]))!;
   expect(back.name).toBe('Numbered and watermarked');
   expect(decodeShare('#other=1')).toBeNull();
   expect(() => decodeShare('#r=bm90IGpzb24')).toThrow(/damaged/);
