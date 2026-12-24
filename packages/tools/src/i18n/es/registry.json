@@ -168,6 +168,184 @@
         "offline"
       ]
     },
+    "split-pdf": {
+      "name": "Dividir PDF",
+      "summary": "Divide un PDF en páginas sueltas o en los intervalos que quieras.",
+      "description": "Divide un PDF en páginas sueltas, en bloques de N páginas o en intervalos de páginas como 1-3, 4-8. Si salen varios archivos, se descargan en un ZIP.",
+      "keywords": [
+        "dividir pdf",
+        "separar pdf",
+        "cortar pdf",
+        "partir pdf",
+        "separar páginas de pdf",
+        "extraer páginas de pdf",
+        "sacar una hoja de un pdf",
+        "dividir pdf por páginas"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Elige cada página, cada N páginas o los intervalos que quieras.",
+        "Descarga el resultado (un ZIP si son varios archivos)."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "organize-pdf": {
+      "name": "Organizar páginas de PDF",
+      "summary": "Reordena, gira, elimina y extrae páginas con vista previa.",
+      "description": "Mira cada página en miniatura y arrástrala para cambiar el orden, gírala, elimínala o selecciona varias para extraerlas a un PDF nuevo.",
+      "keywords": [
+        "organizar pdf",
+        "ordenar páginas pdf",
+        "reordenar pdf",
+        "cambiar orden de páginas pdf",
+        "eliminar páginas de pdf",
+        "borrar hojas de un pdf",
+        "quitar páginas de pdf",
+        "girar páginas pdf",
+        "extraer páginas pdf",
+        "mover páginas pdf"
+      ],
+      "howTo": [
+        "Añade un PDF para ver sus páginas en miniatura.",
+        "Arrastra las páginas para cambiar el orden. Usa los botones para girarlas o eliminarlas.",
+        "Guarda el documento completo o solo las páginas seleccionadas."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "images-to-pdf": {
+      "name": "Convertir imágenes a PDF",
+      "summary": "Convierte imágenes JPG, PNG y WebP en un PDF.",
+      "description": "Reúne fotos o documentos escaneados en un solo PDF. Puedes elegir el tamaño de página, la orientación y el margen.",
+      "keywords": [
+        "jpg a pdf",
+        "convertir jpg a pdf",
+        "imagen a pdf",
+        "imágenes a pdf",
+        "png a pdf",
+        "foto a pdf",
+        "fotos a pdf",
+        "pasar fotos a pdf",
+        "unir imágenes en pdf",
+        "escanear"
+      ],
+      "howTo": [
+        "Añade imágenes.",
+        "Cambia su orden y elige un tamaño de página.",
+        "Crea el PDF y descárgalo."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "pdf-to-images": {
+      "name": "Convertir PDF a imágenes",
+      "summary": "Convierte las páginas de un PDF a PNG o JPG.",
+      "description": "Convierte cada página de un PDF en una imagen PNG o JPG con la resolución que elijas. Descarga una sola página o todas en un ZIP.",
+      "keywords": [
+        "pdf a jpg",
+        "convertir pdf a jpg",
+        "pdf a imagen",
+        "convertir pdf a imagen",
+        "pdf a png",
+        "pdf a jpeg",
+        "pasar pdf a imagen",
+        "pasar pdf a jpg",
+        "guardar pdf como imagen"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Elige un formato y una resolución.",
+        "Descarga páginas sueltas o todas en un ZIP."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "rotate-pdf": {
+      "name": "Girar PDF",
+      "summary": "Gira todas las páginas o solo las que están de lado.",
+      "description": "Gira todas las páginas de un PDF o haz clic en las miniaturas para corregir solo las que se escanearon de lado o al revés.",
+      "keywords": [
+        "girar pdf",
+        "rotar pdf",
+        "voltear pdf",
+        "girar una página de pdf",
+        "rotar páginas pdf",
+        "girar pdf y guardar",
+        "pdf al revés",
+        "pdf horizontal",
+        "pdf vertical"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Gira todas las páginas a la vez o haz clic en una página para girarla 90°.",
+        "Guarda el PDF girado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Se pierde calidad al girar?",
+          "a": "No. Al girar solo cambia un dato en cada página. El contenido no se vuelve a procesar."
+        }
+      ]
+    },
+    "pdf-page-numbers": {
+      "name": "Numerar páginas de PDF",
+      "summary": "Pon números de página en un PDF.",
+      "description": "Añade a un PDF números de página como «3» o «Página 3 de 12». Elige la posición, el tamaño, el número inicial y qué páginas numerar.",
+      "keywords": [
+        "numerar pdf",
+        "numerar páginas pdf",
+        "poner número de página a un pdf",
+        "agregar números de página pdf",
+        "insertar número de página",
+        "enumerar pdf",
+        "foliar pdf",
+        "paginar pdf",
+        "pie de página"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Elige la posición, el formato y el número inicial.",
+        "Guarda el PDF numerado."
+      ],
+      "faq": [
+        "privacy",
+        "scripts"
+      ]
+    },
+    "watermark-pdf": {
+      "name": "Poner marca de agua en PDF",
+      "summary": "Pon un texto como BORRADOR o CONFIDENCIAL sobre las páginas.",
+      "description": "Añade una marca de agua de texto a cada página de un PDF. Puedes ajustar el tamaño, el color, la opacidad, el ángulo y la posición.",
+      "keywords": [
+        "marca de agua pdf",
+        "poner marca de agua a un pdf",
+        "agregar marca de agua pdf",
+        "insertar marca de agua pdf",
+        "sello pdf",
+        "borrador",
+        "confidencial",
+        "watermark pdf"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Escribe el texto de la marca de agua y ajusta su aspecto en la vista previa.",
+        "Guarda el PDF con la marca de agua."
+      ],
+      "faq": [
+        "privacy",
+        "scripts",
+        {
+          "q": "¿Se puede quitar la marca de agua?",
+          "a": "Se escribe como contenido normal de la página, así que alguien decidido podría quitarla con un editor de PDF. Es un aviso visible, no una protección."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "Extraer texto de PDF",
       "summary": "Pasa un PDF a texto, página por página.",

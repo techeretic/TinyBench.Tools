@@ -1,0 +1,6 @@
+{
+  "convert": "Umwandeln",
+  "rendering": "Seite {page} von {total} wird umgewandelt …",
+  "pageFile": "{name}-seite-{page}.{format}",
+  "zipFile": "{name}-bilder.zip"
+}

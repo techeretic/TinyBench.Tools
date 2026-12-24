@@ -175,6 +175,191 @@
         "offline"
       ]
     },
+    "split-pdf": {
+      "name": "PDF teilen",
+      "summary": "Teile ein PDF in einzelne Seiten oder eigene Bereiche.",
+      "description": "Teile ein PDF in einzelne Seiten, in Blöcke mit fester Seitenzahl oder in eigene Seitenbereiche wie 1-3, 4-8. Mehrere Ergebnisse lädst du als ZIP herunter.",
+      "keywords": [
+        "pdf teilen",
+        "pdf trennen",
+        "pdf aufteilen",
+        "pdf splitten",
+        "pdf seiten trennen",
+        "pdf seiten extrahieren",
+        "einzelne seiten aus pdf",
+        "pdf auseinandernehmen",
+        "pdf in einzelne seiten",
+        "pdf split"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Wähle jede Seite, je N Seiten oder eigene Bereiche.",
+        "Lade das Ergebnis herunter (als ZIP, wenn es mehrere Dateien sind)."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "organize-pdf": {
+      "name": "PDF-Seiten sortieren",
+      "summary": "Seiten in der Vorschau sortieren, drehen, löschen und extrahieren.",
+      "description": "Sieh jede Seite als kleines Vorschaubild. Ziehe Seiten an eine andere Stelle, drehe oder lösche sie, oder wähle Seiten aus und extrahiere sie in ein neues PDF.",
+      "keywords": [
+        "pdf seiten sortieren",
+        "pdf seiten verschieben",
+        "pdf seiten löschen",
+        "seiten aus pdf entfernen",
+        "pdf seiten drehen",
+        "pdf seiten extrahieren",
+        "pdf seiten neu anordnen",
+        "pdf reihenfolge ändern",
+        "pdf organisieren",
+        "pdf ordnen",
+        "pdf bearbeiten"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu, um die Vorschau der Seiten zu sehen.",
+        "Ziehe Seiten in die gewünschte Reihenfolge. Mit den Schaltflächen drehst oder löschst du sie.",
+        "Speichere das ganze Dokument oder nur die ausgewählten Seiten."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "images-to-pdf": {
+      "name": "Bilder in PDF umwandeln",
+      "summary": "Mach aus JPG-, PNG- und WebP-Bildern ein PDF.",
+      "description": "Fasse Fotos oder Scans in einem einzigen PDF zusammen. Seitengröße, Ausrichtung und Rand kannst du einstellen.",
+      "keywords": [
+        "jpg in pdf umwandeln",
+        "bilder in pdf umwandeln",
+        "bild in pdf",
+        "png in pdf",
+        "foto in pdf umwandeln",
+        "fotos in pdf",
+        "jpg zu pdf",
+        "jpg to pdf",
+        "bild als pdf speichern",
+        "mehrere bilder in ein pdf",
+        "scan"
+      ],
+      "howTo": [
+        "Füge Bilder hinzu.",
+        "Bring sie in die richtige Reihenfolge und wähle eine Seitengröße.",
+        "Erstelle das PDF. Es wird direkt heruntergeladen."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "pdf-to-images": {
+      "name": "PDF in Bilder umwandeln",
+      "summary": "Wandle PDF-Seiten in PNG- oder JPG-Bilder um.",
+      "description": "Mach aus jeder Seite eines PDFs ein PNG- oder JPG-Bild in der Auflösung, die du wählst. Lade einzelne Seiten herunter oder alle als ZIP.",
+      "keywords": [
+        "pdf in jpg umwandeln",
+        "pdf in jpg",
+        "pdf in png",
+        "pdf in bild umwandeln",
+        "pdf in bilder",
+        "pdf zu jpg",
+        "pdf to jpg",
+        "pdf als bild speichern",
+        "pdf seite als bild",
+        "pdf in jpeg"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Wähle ein Format und eine Auflösung.",
+        "Lade einzelne Seiten herunter oder alle Seiten als ZIP."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "rotate-pdf": {
+      "name": "PDF drehen",
+      "summary": "Drehe alle Seiten oder nur die, die falsch herum liegen.",
+      "description": "Drehe alle Seiten eines PDFs. Oder klicke auf die Vorschaubilder einzelner Seiten und richte nur die aus, die quer oder auf dem Kopf gescannt wurden.",
+      "keywords": [
+        "pdf drehen",
+        "pdf seite drehen",
+        "pdf seiten drehen",
+        "pdf drehen und speichern",
+        "einzelne seite in pdf drehen",
+        "pdf rotieren",
+        "pdf auf dem kopf",
+        "pdf querformat",
+        "pdf hochformat",
+        "pdf 90 grad drehen"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Drehe alle Seiten auf einmal oder klicke auf eine Seite, um sie um 90° zu drehen.",
+        "Speichere das gedrehte PDF."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Leidet die Qualität beim Drehen?",
+          "a": "Nein. Beim Drehen ändert sich nur eine Angabe auf jeder Seite. Der Inhalt wird nicht neu gerendert."
+        }
+      ]
+    },
+    "pdf-page-numbers": {
+      "name": "Seitenzahlen in PDF einfügen",
+      "summary": "Schreib Seitenzahlen auf die Seiten eines PDFs.",
+      "description": "Füge einem PDF Seitenzahlen wie „3“ oder „Seite 3 von 12“ hinzu. Du bestimmst Position, Größe, Startzahl und welche Seiten nummeriert werden.",
+      "keywords": [
+        "seitenzahlen in pdf einfügen",
+        "pdf seitenzahlen",
+        "pdf nummerieren",
+        "pdf seiten nummerieren",
+        "seitennummern pdf",
+        "pdf paginieren",
+        "pdf seitenzahlen hinzufügen",
+        "fußzeile",
+        "paginierung"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Wähle Position, Format und Startzahl.",
+        "Speichere das nummerierte PDF."
+      ],
+      "faq": [
+        "privacy",
+        "scripts"
+      ]
+    },
+    "watermark-pdf": {
+      "name": "Wasserzeichen in PDF einfügen",
+      "summary": "Schreib Text wie ENTWURF oder VERTRAULICH quer über die Seiten.",
+      "description": "Füge auf jeder Seite eines PDFs ein Wasserzeichen aus Text ein. Größe, Farbe, Deckkraft, Winkel und Position bestimmst du.",
+      "keywords": [
+        "wasserzeichen pdf",
+        "pdf wasserzeichen einfügen",
+        "wasserzeichen in pdf einfügen",
+        "pdf wasserzeichen erstellen",
+        "pdf wasserzeichen hinzufügen",
+        "pdf stempel",
+        "entwurf",
+        "vertraulich",
+        "pdf watermark"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Gib den Text des Wasserzeichens ein und passe das Aussehen in der Vorschau an.",
+        "Speichere das PDF mit Wasserzeichen."
+      ],
+      "faq": [
+        "privacy",
+        "scripts",
+        {
+          "q": "Kann man das Wasserzeichen entfernen?",
+          "a": "Es wird als normaler Inhalt auf die Seite geschrieben. Wer es darauf anlegt, kann es deshalb mit einem PDF-Editor entfernen. Es ist ein sichtbarer Hinweis, kein Schutz."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "PDF in Text umwandeln",
       "summary": "Hol den Text aus einem PDF, Seite für Seite.",

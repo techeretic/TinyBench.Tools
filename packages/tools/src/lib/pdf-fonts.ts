@@ -7,6 +7,10 @@
 // the service worker keeps them for offline use), and only the glyphs used are embedded.
 import type { PDFDocument, PDFFont, PDFRef, PDFTextField } from 'pdf-lib';
 import { assetUrl } from '../config';
+import { messages } from '../i18n';
+import en from '../i18n/en/pdf';
+
+const t = messages('pdf', en);
 
 export interface Run { text: string; font: PDFFont; rtl: boolean }
 /** Text split into runs that each use one font, in visual (left-to-right drawing) order. */
@@ -45,7 +49,7 @@ let fontkit: Promise<unknown> | undefined;
 function getLookup(w: Weight) {
   if (!lookups.has(w)) {
     const p = fetch(`${base()}manifest-${w}.json`).then((r) => {
-      if (!r.ok) throw new Error('Could not load the fonts for this text. Check your connection and try again.');
+      if (!r.ok) throw new Error(t('fontsFailed'));
       return r.json();
     }).then(Lookup.from);
     p.catch(() => lookups.delete(w));
@@ -57,7 +61,7 @@ function getLookup(w: Weight) {
 function getBytes(file: string) {
   if (!bytes.has(file)) {
     const p = fetch(base() + file).then((r) => {
-      if (!r.ok) throw new Error('Could not load the fonts for this text. Check your connection and try again.');
+      if (!r.ok) throw new Error(t('fontsFailed'));
       return r.arrayBuffer();
     });
     p.catch(() => bytes.delete(file));
@@ -104,7 +108,7 @@ const isRtlChunk = (f: string) => /arabic|hebrew/.test(f);
 /** Characters no font here can draw (emoji, rare scripts). */
 export class UnsupportedCharsError extends Error {
   constructor(readonly chars: string[]) {
-    super(`These characters can't be drawn in a PDF: ${chars.join(' ')} (emoji and some rare scripts aren't supported). Remove them and try again.`);
+    super(t('cannotDraw', { chars: chars.join(' ') }));
   }
 }
 

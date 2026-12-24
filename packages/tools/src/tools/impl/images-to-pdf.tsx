@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import SortableList from '../../components/SortableList';
-import { downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
+import { downloadBlob, Dropzone, formatBytes, MARKS, Segmented, tu } from '../../components/ui';
 import { canvasToBlob, pdfBlob } from '../../lib/pdf';
 import { Button, Fixed, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/images-to-pdf';
+
+const t = messages('images-to-pdf', en);
 
 interface Item { id: number; file: File; url: string }
 type Size = 'fit' | 'a4' | 'letter';
@@ -53,16 +57,16 @@ export default function ImagesToPdf() {
         const w = img.width * k, h = img.height * k;
         doc.addPage([pw, ph]).drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
       }
-      downloadBlob(pdfBlob(await doc.save()), 'images.pdf');
+      downloadBlob(pdfBlob(await doc.save()), t('fileName'));
     } catch (e) {
-      setError('Could not read one of the images: ' + (e as Error).message);
+      setError(t('unreadable', { reason: (e as Error).message }));
     }
     setBusy(false);
   };
 
   return (
     <Stack>
-      <Dropzone sample="photos" accept="image/*" onFiles={add}>Drop JPG, PNG, or WebP images here, or <u>browse</u></Dropzone>
+      <Dropzone sample="photos" accept="image/*" onFiles={add}>{t.rich('drop', MARKS)}</Dropzone>
       {items.length > 0 && (
         <>
           <SortableList items={items} onChange={setItems} getKey={(i) => i.id} render={(it, i) => (
@@ -75,15 +79,15 @@ export default function ImagesToPdf() {
             </div>
           )} />
           <Row>
-            <Fixed><label>Page size</label><Segmented value={size} onChange={setSize} options={[{ value: 'a4', label: 'A4' }, { value: 'letter', label: 'Letter' }, { value: 'fit', label: 'Fit image' }]} /></Fixed>
-            {size !== 'fit' && <Fixed><label>Orientation</label><Segmented value={orient} onChange={setOrient} options={[{ value: 'auto', label: 'Auto' }, { value: 'portrait', label: 'Portrait' }, { value: 'landscape', label: 'Landscape' }]} /></Fixed>}
-            <Fixed><label>Margin</label><Segmented value={String(margin)} onChange={(v) => setMargin(Number(v))} options={[{ value: '0', label: 'None' }, { value: '24', label: 'Small' }, { value: '56', label: 'Large' }]} /></Fixed>
+            <Fixed><label>{t('pageSize')}</label><Segmented value={size} onChange={setSize} options={[{ value: 'a4', label: 'A4' }, { value: 'letter', label: t('letter') }, { value: 'fit', label: t('fit') }]} /></Fixed>
+            {size !== 'fit' && <Fixed><label>{t('orientation')}</label><Segmented value={orient} onChange={setOrient} options={[{ value: 'auto', label: t('auto') }, { value: 'portrait', label: t('portrait') }, { value: 'landscape', label: t('landscape') }]} /></Fixed>}
+            <Fixed><label>{t('margin')}</label><Segmented value={String(margin)} onChange={(v) => setMargin(Number(v))} options={[{ value: '0', label: t('marginNone') }, { value: '24', label: t('marginSmall') }, { value: '56', label: t('marginLarge') }]} /></Fixed>
           </Row>
           {error && <p className="error">{error}</p>}
           <Row>
-            <span className="muted">{items.length} image{items.length > 1 ? 's' : ''} → {items.length} page{items.length > 1 ? 's' : ''}</span>
-            <Button variant="primary" disabled={busy} onClick={create}>{busy ? 'Creating…' : 'Create PDF'}</Button>
-            <Button onClick={() => setItems([])}>Clear</Button>
+            <span className="muted">{t('images', { n: items.length })} → {tu('pages', { n: items.length })}</span>
+            <Button variant="primary" disabled={busy} onClick={create}>{busy ? t('creating') : t('create')}</Button>
+            <Button onClick={() => setItems([])}>{tu('clear')}</Button>
           </Row>
         </>
       )}

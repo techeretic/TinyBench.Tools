@@ -1,0 +1,20 @@
+{
+  "text": "Texte du filigrane",
+  "confidential": "CONFIDENTIEL",
+  "draft": "BROUILLON",
+  "copy": "COPIE",
+  "sample": "SPÉCIMEN",
+  "doNotCopy": "NE PAS COPIER",
+  "layout": "Disposition",
+  "centered": "Centré",
+  "tiled": "En mosaïque",
+  "angle": "Angle",
+  "opacity": "Opacité : {percent} %",
+  "save": {
+    "one": "Ajouter le filigrane à {n} page",
+    "other": "Ajouter le filigrane à {n} pages"
+  },
+  "saving": "Ajout du filigrane…",
+  "preview": "Aperçu de la page avec le filigrane",
+  "fileName": "{name}-filigrane.pdf"
+}

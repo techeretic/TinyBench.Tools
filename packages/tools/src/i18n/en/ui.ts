@@ -5,14 +5,17 @@ export default {
   copiedAnnounce: 'Copied to clipboard',
   download: 'Download',
   downloadAll: 'Download all',
+  downloadZip: 'Download all (ZIP)',
   remove: 'Remove',
   clear: 'Clear',
   cancel: 'Cancel',
+  reset: 'Reset',
+  saving: 'Saving…',
   // Drop area
   dropFiles: 'Drop files here, or <u>browse</u>',
   dropFile: 'Drop a file here, or <u>browse</u>',
   dropPdf: 'Drop a PDF here, or <u>browse</u>',
-  /** The file that is open. {size} is like "1.2 MB". */
+  /** The file that is open. {size} is like "1.2 MB", or "3 pages · 1.2 MB". */
   dropReplace: '<b>{name}</b> · {size} — drop another to replace',
   dropPrivate: 'Nothing is uploaded. It stays on this device.',
   dropMany: 'Let go to add them',
@@ -32,9 +35,23 @@ export default {
   // Counts
   pages: { one: '{n} page', other: '{n} pages' },
   files: { one: '{n} file', other: '{n} files' },
+  // Pages and previews
+  /** One page, by its number. */
+  page: 'Page {page}',
+  previewPage: 'Preview · page {page}',
+  /** A page or its preview is being drawn. */
+  rendering: 'Rendering…',
   // Image and PDF settings
   quality: 'Quality: {percent}%',
   outputFormat: 'Output format',
+  format: 'Format',
+  resolution: 'Resolution',
+  /** A resolution to choose, like "150 DPI". */
+  dpi: '{dpi} DPI',
+  bold: 'Bold',
+  color: 'Color',
+  /** The size of text that goes on a page, in points. */
+  sizePt: 'Size: {size}pt',
   same: 'Same',
   // A list that can be put in order
   moveUp: 'Move up',

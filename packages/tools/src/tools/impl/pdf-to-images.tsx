@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
+import { downloadBlob, DropText, Dropzone, formatBytes, Segmented, tu } from '../../components/ui';
 import { baseName, zipFiles } from '../../lib/pdf';
 import { pdfToImages, type ImageFormat } from '../../lib/pdf-steps';
 import { Button, Fixed, Panel, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/pdf-to-images';
+
+const t = messages('pdf-to-images', en);
 
 type Fmt = ImageFormat;
 interface Out { page: number; blob: Blob; url: string; w: number; h: number }
@@ -25,40 +29,40 @@ export default function PdfToImages() {
 
   const convert = async () => {
     if (!file) return;
-    const t = ++token.current;
+    const run = ++token.current;
     setError(''); setOuts([]);
     try {
-      const rendered = await pdfToImages(await file.arrayBuffer(), fmt, Number(dpi), (page, total) => setProgress(`Rendering page ${page} of ${total}…`), () => t !== token.current);
+      const rendered = await pdfToImages(await file.arrayBuffer(), fmt, Number(dpi), (page, total) => setProgress(t('rendering', { page, total })), () => run !== token.current);
       setOuts(rendered.map((r) => ({ page: r.page, blob: r.blob, url: URL.createObjectURL(r.blob), w: r.width, h: r.height })));
     } catch (e) { setError((e as Error).message); }
     setProgress('');
   };
 
-  const name = (o: Out) => `${baseName(file!.name)}-page-${String(o.page).padStart(3, '0')}.${fmt}`;
+  const name = (o: Out) => t('pageFile', { name: baseName(file!.name), page: String(o.page).padStart(3, '0'), format: fmt });
   const downloadAll = async () => {
     const files = await Promise.all(outs.map(async (o) => ({ name: name(o), data: new Uint8Array(await o.blob.arrayBuffer()) })));
-    downloadBlob(await zipFiles(files), `${baseName(file!.name)}-images.zip`);
+    downloadBlob(await zipFiles(files), t('zipFile', { name: baseName(file!.name) }));
   };
 
   return (
     <Stack>
       <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={pick}>
-        {file ? <><b>{file.name}</b> · {formatBytes(file.size)} — drop another to replace</> : <>Drop a PDF here, or <u>browse</u></>}
+        <DropText file={file} pdf />
       </Dropzone>
       <Row>
-        <Fixed><label>Format</label><Segmented value={fmt} onChange={(v) => { setFmt(v); setOuts([]); }} options={[{ value: 'png', label: 'PNG' }, { value: 'jpg', label: 'JPG' }]} /></Fixed>
-        <Fixed><label>Resolution</label><Segmented value={dpi} onChange={(v) => { setDpi(v); setOuts([]); }} options={[{ value: '72', label: '72 DPI' }, { value: '150', label: '150 DPI' }, { value: '300', label: '300 DPI' }]} /></Fixed>
-        <Button variant="primary" disabled={!file || !!progress} onClick={convert}>{progress || 'Convert'}</Button>
-        {outs.length > 1 && !progress && <Button onClick={downloadAll}>Download all (ZIP)</Button>}
+        <Fixed><label>{tu('format')}</label><Segmented value={fmt} onChange={(v) => { setFmt(v); setOuts([]); }} options={[{ value: 'png', label: 'PNG' }, { value: 'jpg', label: 'JPG' }]} /></Fixed>
+        <Fixed><label>{tu('resolution')}</label><Segmented value={dpi} onChange={(v) => { setDpi(v); setOuts([]); }} options={['72', '150', '300'].map((v) => ({ value: v, label: tu('dpi', { dpi: v }) }))} /></Fixed>
+        <Button variant="primary" disabled={!file || !!progress} onClick={convert}>{progress || t('convert')}</Button>
+        {outs.length > 1 && !progress && <Button onClick={downloadAll}>{tu('downloadZip')}</Button>}
       </Row>
       {error && <p className="error">{error}</p>}
       {outs.length > 0 && (
         <div className="u-d-grid-cols-repeat-auto-fill-minmax-160px-1fr-gap-0_75rem">
           {outs.map((o) => (
             <Panel className="u-p-8-ta-center" key={o.page}>
-              <img className="u-w-100pc-h-180-fit-contain-bg-color-paper-r-4" src={o.url} alt={`Page ${o.page}`} />
-              <div className="small muted">Page {o.page} · {o.w}×{o.h} · {formatBytes(o.blob.size)}</div>
-              <Button className="u-mt-6" onClick={() => downloadBlob(o.blob, name(o))}>Download</Button>
+              <img className="u-w-100pc-h-180-fit-contain-bg-color-paper-r-4" src={o.url} alt={tu('page', { page: o.page })} />
+              <div className="small muted">{tu('page', { page: o.page })} · {o.w}×{o.h} · {formatBytes(o.blob.size)}</div>
+              <Button className="u-mt-6" onClick={() => downloadBlob(o.blob, name(o))}>{tu('download')}</Button>
             </Panel>
           ))}
         </div>

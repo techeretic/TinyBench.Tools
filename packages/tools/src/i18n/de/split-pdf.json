@@ -1,0 +1,26 @@
+{
+  "ranges": "Eigene Bereiche",
+  "each": "Jede Seite",
+  "chunks": "Je N Seiten",
+  "rangesLabel": "Seitenbereiche (z. B. 1-3, 5, 8-)",
+  "extract": "Alle ausgewählten Seiten in ein einziges PDF übernehmen (extrahieren)",
+  "chunk": "Seiten pro Datei",
+  "result": {
+    "one": "Ergebnis: {n} PDF",
+    "other": "Ergebnis: {n} PDFs"
+  },
+  "resultExtract": {
+    "one": "Ergebnis: 1 PDF mit {n} Seite",
+    "other": "Ergebnis: 1 PDF mit {n} Seiten"
+  },
+  "split": "PDF teilen",
+  "splitting": "Wird geteilt …",
+  "downloaded": "{file} heruntergeladen ({size})",
+  "downloadedZip": {
+    "other": "{n} PDFs als ZIP heruntergeladen ({size})"
+  },
+  "pageFile": "{name}-s{page}.pdf",
+  "rangeFile": "{name}-s{first}-{last}.pdf",
+  "extractFile": "{name}-auszug.pdf",
+  "zipFile": "{name}-geteilt.zip"
+}

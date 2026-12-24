@@ -1,7 +1,11 @@
 import { useState } from 'react';
-import { downloadBlob, Dropzone, formatBytes, Segmented } from '../../components/ui';
+import { downloadBlob, DropText, Dropzone, formatBytes, Segmented, tu } from '../../components/ui';
 import { baseName, loadPdfLib, parseRanges, pdfBlob, zipFiles } from '../../lib/pdf';
 import { Button, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/split-pdf';
+
+const t = messages('split-pdf', en);
 
 type Mode = 'each' | 'chunks' | 'ranges';
 
@@ -40,7 +44,7 @@ export default function SplitPdf() {
   if (file) {
     try {
       const g = groups();
-      preview = mode === 'ranges' && merged ? `1 PDF with ${g.flat().length} pages` : `${g.length} PDF${g.length > 1 ? 's' : ''}`;
+      preview = mode === 'ranges' && merged ? t('resultExtract', { n: g.flat().length }) : t('result', { n: g.length });
     } catch (e) { previewErr = (e as Error).message; }
   }
 
@@ -52,20 +56,22 @@ export default function SplitPdf() {
       const src = await loadPdfLib(await file.arrayBuffer());
       const g = groups();
       const sets = mode === 'ranges' && merged ? [g.flat()] : g;
-      const label = (idx: number[]) => (idx.length === 1 ? `p${idx[0] + 1}` : `p${idx[0] + 1}-${idx[idx.length - 1] + 1}`);
+      const name = baseName(file.name);
+      // Page numbers as text: a file's name has no "1,000".
+      const partName = (idx: number[]) => (idx.length === 1 ? t('pageFile', { name, page: String(idx[0] + 1) }) : t('rangeFile', { name, first: String(idx[0] + 1), last: String(idx[idx.length - 1] + 1) }));
       const outputs: { name: string; data: Uint8Array }[] = [];
       for (const idx of sets) {
         const out = await PDFDocument.create();
         (await out.copyPages(src, idx)).forEach((p) => out.addPage(p));
-        outputs.push({ name: `${baseName(file.name)}-${sets.length === 1 && merged ? 'extract' : label(idx)}.pdf`, data: await out.save() });
+        outputs.push({ name: sets.length === 1 && merged ? t('extractFile', { name }) : partName(idx), data: await out.save() });
       }
       if (outputs.length === 1) {
         downloadBlob(pdfBlob(outputs[0].data), outputs[0].name);
-        setDone(`Downloaded ${outputs[0].name} (${formatBytes(outputs[0].data.length)})`);
+        setDone(t('downloaded', { file: outputs[0].name, size: formatBytes(outputs[0].data.length) }));
       } else {
         const zip = await zipFiles(outputs);
-        downloadBlob(zip, `${baseName(file.name)}-split.zip`);
-        setDone(`Downloaded ${outputs.length} PDFs as a ZIP (${formatBytes(zip.size)})`);
+        downloadBlob(zip, t('zipFile', { name }));
+        setDone(t('downloadedZip', { n: outputs.length, size: formatBytes(zip.size) }));
       }
     } catch (e) { setError((e as Error).message); }
     setBusy(false);
@@ -74,21 +80,21 @@ export default function SplitPdf() {
   return (
     <Stack>
       <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={load}>
-        {file ? <><b>{file.name}</b> · {pages} pages · {formatBytes(file.size)} — drop another to replace</> : <>Drop a PDF here, or <u>browse</u></>}
+        <DropText file={file} pdf about={file ? `${tu('pages', { n: pages })} · ${formatBytes(file.size)}` : undefined} />
       </Dropzone>
       {file && (
         <>
-          <Segmented value={mode} onChange={setMode} options={[{ value: 'ranges', label: 'Custom ranges' }, { value: 'each', label: 'Every page' }, { value: 'chunks', label: 'Every N pages' }]} />
+          <Segmented value={mode} onChange={setMode} options={[{ value: 'ranges', label: t('ranges') }, { value: 'each', label: t('each') }, { value: 'chunks', label: t('chunks') }]} />
           {mode === 'ranges' && (
             <Stack className="u-gap-0_5rem">
-              <div><label>Page ranges (e.g. 1-3, 5, 8-)</label><input type="text" value={ranges} onChange={(e) => setRanges(e.target.value)} /></div>
-              <label className="check"><input type="checkbox" checked={merged} onChange={(e) => setMerged(e.target.checked)} /> Put all selected pages in one PDF (extract)</label>
+              <div><label>{t('rangesLabel')}</label><input type="text" value={ranges} onChange={(e) => setRanges(e.target.value)} /></div>
+              <label className="check"><input type="checkbox" checked={merged} onChange={(e) => setMerged(e.target.checked)} /> {t('extract')}</label>
             </Stack>
           )}
-          {mode === 'chunks' && <div className="u-maxw-200"><label>Pages per file</label><input type="number" min={1} max={pages} value={chunk} onChange={(e) => setChunk(Number(e.target.value))} /></div>}
+          {mode === 'chunks' && <div className="u-maxw-200"><label>{t('chunk')}</label><input type="number" min={1} max={pages} value={chunk} onChange={(e) => setChunk(Number(e.target.value))} /></div>}
           <Row>
-            <span className={previewErr ? 'error' : 'muted'}>{previewErr || `Result: ${preview}`}</span>
-            <Button variant="primary" disabled={busy || !!previewErr} onClick={split}>{busy ? 'Splitting…' : 'Split PDF'}</Button>
+            <span className={previewErr ? 'error' : 'muted'}>{previewErr || preview}</span>
+            <Button variant="primary" disabled={busy || !!previewErr} onClick={split}>{busy ? t('splitting') : t('split')}</Button>
           </Row>
         </>
       )}

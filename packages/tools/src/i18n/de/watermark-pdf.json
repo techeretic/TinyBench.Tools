@@ -1,0 +1,20 @@
+{
+  "text": "Text des Wasserzeichens",
+  "confidential": "VERTRAULICH",
+  "draft": "ENTWURF",
+  "copy": "KOPIE",
+  "sample": "MUSTER",
+  "doNotCopy": "NICHT KOPIEREN",
+  "layout": "Anordnung",
+  "centered": "Mittig",
+  "tiled": "Gekachelt",
+  "angle": "Winkel",
+  "opacity": "Deckkraft: {percent} %",
+  "save": {
+    "one": "Auf {n} Seite einfügen",
+    "other": "Auf {n} Seiten einfügen"
+  },
+  "saving": "Wasserzeichen wird eingefügt …",
+  "preview": "Vorschau der Seite mit Wasserzeichen",
+  "fileName": "{name}-wasserzeichen.pdf"
+}

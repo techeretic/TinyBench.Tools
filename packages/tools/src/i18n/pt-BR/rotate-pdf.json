@@ -1,0 +1,10 @@
+{
+  "allLeft": "Todas à esquerda",
+  "allRight": "Todas à direita",
+  "flipAll": "Girar todas 180°",
+  "hint": "Clique em uma página para girá-la 90°.",
+  "rotated": "Páginas giradas: {changed} de {total}.",
+  "save": "Salvar PDF girado",
+  "pageLabel": "Página {page}, girada {degrees}°. Clique para girar.",
+  "fileName": "{name}-girado.pdf"
+}

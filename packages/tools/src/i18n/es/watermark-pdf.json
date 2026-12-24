@@ -1,0 +1,20 @@
+{
+  "text": "Texto de la marca de agua",
+  "confidential": "CONFIDENCIAL",
+  "draft": "BORRADOR",
+  "copy": "COPIA",
+  "sample": "MUESTRA",
+  "doNotCopy": "NO COPIAR",
+  "layout": "Disposición",
+  "centered": "Centrada",
+  "tiled": "En mosaico",
+  "angle": "Ángulo",
+  "opacity": "Opacidad: {percent} %",
+  "save": {
+    "one": "Poner la marca en {n} página",
+    "other": "Poner la marca en {n} páginas"
+  },
+  "saving": "Poniendo la marca…",
+  "preview": "Vista previa de la página con la marca de agua",
+  "fileName": "{name}-marca-de-agua.pdf"
+}

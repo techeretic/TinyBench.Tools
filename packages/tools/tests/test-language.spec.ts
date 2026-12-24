@@ -1,7 +1,7 @@
 // The tools whose text is all in message files (#64), in the test language: every screen a person
 // can get to has no plain English left, nothing is cut off on a phone, and the tool still works.
 import type { Page } from '@playwright/test';
-import { expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
+import { allowConsole, expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
 
 const file = (name: string) => FIXTURES + name;
 const broken = { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') };
@@ -52,6 +52,169 @@ test('compress-pdf', async ({ page }) => {
     await expect(page.locator('.savings')).toBeVisible();
     await clean(page);
   }
+});
+
+test('split-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'split-pdf');
+  await clean(page);
+  await add(page, file('alpha.pdf'));
+  const split = button(page, /Splít PDF/);
+  const save = async (name: RegExp) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), split.click()]);
+    expect(d.suggestedFilename()).toMatch(name);
+    await expect(page.locator('.ok')).toBeVisible();
+    await clean(page);
+  };
+  await save(/splít\.zíp/); // several files
+  await page.locator('input[type=checkbox]').check();
+  await save(/éxtráçt\.pdf/); // one file
+  for (const bad of ['4-x', '9-12', '']) {
+    await page.locator('input[type=text]').fill(bad);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await page.getByRole('radio').nth(1).click();
+  await clean(page);
+  await page.getByRole('radio').nth(2).click();
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+});
+
+test('organize-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'organize-pdf');
+  await clean(page);
+  await add(page, file('alpha.pdf'));
+  await expect(page.locator('.tool-root .panel')).toHaveCount(5);
+  await clean(page); // some pages may still be on their way
+  await expect(page.locator('.tool-root .panel img')).toHaveCount(5);
+  await page.locator('.panel input[type=checkbox]').first().check();
+  await page.locator('.panel').first().getByRole('button', { name: /Móvé ríght/ }).click();
+  await clean(page);
+  const save = async (name: RegExp, file: RegExp) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
+    expect(d.suggestedFilename()).toMatch(file);
+  };
+  await save(/Sávé PDF/, /órgáñízéd\.pdf/);
+  await save(/Éxtráçt/, /éxtráçtéd\.pdf/);
+  await button(page, /Séléçt áll/).click();
+  await clean(page);
+  await add(page, file('locked.pdf'));
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page);
+});
+
+test('images-to-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'images-to-pdf');
+  await clean(page, 'JPG');
+  await add(page, [file('landscape.jpg'), file('blocks.png')]);
+  await clean(page, 'JPG', 'A4');
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Çréáté PDF/).click()]);
+  expect(d.suggestedFilename()).toMatch(/ímágés\.pdf/);
+  await page.getByRole('radio').nth(2).click(); // no orientation for pages that fit their image
+  await clean(page, 'JPG', 'A4');
+  await add(page, { name: 'broken.webp', mimeType: 'image/webp', buffer: Buffer.from('x') });
+  await button(page, /Çréáté PDF/).click();
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, 'JPG', 'A4', 'The source image could not be decoded.'); // the browser's own text
+});
+
+test('pdf-to-images', async ({ page }) => {
+  await openInTestLanguage(page, 'pdf-to-images');
+  await clean(page, 'JPG');
+  await add(page, file('beta.pdf'));
+  // The button says which page it is at. Keep every text it has: drawing a page takes a moment.
+  await page.locator('.tool-root .btn.primary').evaluate((b) => {
+    new MutationObserver(() => { document.body.dataset.said = (document.body.dataset.said ?? '') + b.textContent; }).observe(b, { characterData: true, childList: true, subtree: true });
+  });
+  await button(page, /Çóñvért/).click();
+  await expect(page.locator('.tool-root .panel img')).toHaveCount(3);
+  expect(await page.evaluate(() => document.body.dataset.said)).toMatch(/Réñdéríñg págé 2 óf 3/);
+  await clean(page, 'JPG');
+  const save = async (name: RegExp, file: RegExp) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
+    expect(d.suggestedFilename()).toMatch(file);
+  };
+  await save(/Dówñlóád áll/, /ímágés\.zíp/);
+  await save(/Dówñlóád ~/, /págé-001\.png/);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await button(page, /Çóñvért/).click();
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, 'JPG');
+  }
+});
+
+test('rotate-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'rotate-pdf');
+  await clean(page);
+  await add(page, file('mixed.pdf'));
+  await expect(page.locator('.page-thumb img')).toHaveCount(3);
+  await clean(page);
+  await page.locator('.page-thumb').first().click();
+  await clean(page);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Sávé rótátéd/).click()]);
+  expect(d.suggestedFilename()).toMatch(/rótátéd\.pdf/);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+});
+
+test('pdf-page-numbers', async ({ page, errors }) => {
+  await openInTestLanguage(page, 'pdf-page-numbers');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await add(page, file('mixed.pdf'));
+  const preview = page.locator('.panel img');
+  await expect(preview).toBeVisible();
+  await clean(page);
+  // The numbers on the pages are in the page's language too.
+  expect(await page.locator('#pn-format').inputValue()).toMatch(/Págé \{n\} óf \{total\}/);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Ñúmbér 3 págés/).click()]);
+  expect(d.suggestedFilename()).toMatch(/ñúmbéréd\.pdf/);
+  await page.locator('#pn-format').selectOption('custom');
+  await clean(page, '{n}', '{total}');
+  await page.locator('#pn-custom').fill('{n} 🚀');
+  await expect(page.locator('.error')).toContainText('🚀');
+  await clean(page, '{n}', '{total}');
+  await page.route('**/vendor/fonts/manifest-*.json', (r) => r.fulfill({ status: 500 }));
+  await page.locator('input[type=checkbox]').nth(1).check(); // bold has fonts of its own
+  await expect(page.locator('.error')).toContainText('fóñts');
+  await clean(page, '{n}', '{total}');
+  allowConsole(errors, /500 \(Internal Server Error\)/);
+});
+
+test('watermark-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'watermark-pdf');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await add(page, file('mixed.pdf'));
+  await expect(page.locator('.panel img')).toBeVisible();
+  await clean(page);
+  const text = page.locator('input[type=text]');
+  expect(await text.inputValue()).toMatch(/ÇÓÑFÍDÉÑTÍÁL/); // written on the pages in the page's language
+  await page.locator('.chip').nth(1).click();
+  await expect(text).toHaveValue(/DRÁFT/);
+  await page.getByRole('radio').nth(1).click();
+  await clean(page);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Wátérmárk 3 págés/).click()]);
+  expect(d.suggestedFilename()).toMatch(/wátérmárkéd\.pdf/);
+  await text.fill('🚀');
+  await expect(page.locator('.error')).toContainText('🚀');
+  await clean(page);
 });
 
 test('image-compressor', async ({ page }) => {

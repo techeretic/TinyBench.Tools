@@ -184,6 +184,195 @@
         "offline"
       ]
     },
+    "split-pdf": {
+      "name": "Diviser un PDF",
+      "summary": "Divisez un PDF en pages séparées ou selon les plages de votre choix.",
+      "description": "Divisez un PDF en pages séparées, en blocs de N pages ou selon des plages de pages comme 1-3, 4-8. S’il y a plusieurs fichiers, ils se téléchargent dans un ZIP.",
+      "keywords": [
+        "diviser pdf",
+        "diviser un pdf",
+        "séparer pdf",
+        "séparer pages pdf",
+        "découper pdf",
+        "couper un pdf",
+        "extraire pages pdf",
+        "extraire une page d’un pdf",
+        "fractionner pdf",
+        "scinder pdf",
+        "pdf split"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Choisissez chaque page, toutes les N pages ou des plages au choix.",
+        "Téléchargez le résultat (un ZIP s’il y a plusieurs fichiers)."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "organize-pdf": {
+      "name": "Organiser les pages d’un PDF",
+      "summary": "Réorganisez, pivotez, supprimez et extrayez des pages à partir de leurs miniatures.",
+      "description": "Voyez chaque page en miniature, puis faites glisser les pages pour changer leur ordre, pivotez-les, supprimez-les ou sélectionnez celles à extraire dans un nouveau PDF.",
+      "keywords": [
+        "organiser pdf",
+        "réorganiser pages pdf",
+        "changer l'ordre des pages pdf",
+        "supprimer page pdf",
+        "supprimer des pages d'un pdf",
+        "enlever page pdf",
+        "pivoter page pdf",
+        "extraire pages pdf",
+        "déplacer pages pdf",
+        "trier pages pdf",
+        "modifier pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF pour voir ses pages en miniature.",
+        "Faites glisser les pages pour changer leur ordre. Utilisez les boutons pour les pivoter ou les supprimer.",
+        "Enregistrez tout le document, ou seulement les pages sélectionnées."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "images-to-pdf": {
+      "name": "Convertir des images en PDF",
+      "summary": "Transformez des images JPG, PNG et WebP en PDF.",
+      "description": "Réunissez des photos ou des scans dans un seul PDF, avec le choix de la taille de page, de l’orientation et des marges.",
+      "keywords": [
+        "jpg en pdf",
+        "convertir jpg en pdf",
+        "image en pdf",
+        "convertir image en pdf",
+        "png en pdf",
+        "photo en pdf",
+        "photos en pdf",
+        "transformer photo en pdf",
+        "jpeg en pdf",
+        "plusieurs images en un pdf",
+        "scan en pdf",
+        "jpg to pdf"
+      ],
+      "howTo": [
+        "Ajoutez des images.",
+        "Changez leur ordre et choisissez une taille de page.",
+        "Créez le PDF et téléchargez-le."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "pdf-to-images": {
+      "name": "Convertir un PDF en images",
+      "summary": "Convertissez les pages d’un PDF en PNG ou en JPG.",
+      "description": "Transformez chaque page d’un PDF en image PNG ou JPG, à la résolution de votre choix. Téléchargez une seule page, ou toutes dans un ZIP.",
+      "keywords": [
+        "pdf en jpg",
+        "convertir pdf en jpg",
+        "pdf en image",
+        "convertir pdf en image",
+        "pdf en png",
+        "pdf en jpeg",
+        "transformer pdf en image",
+        "pdf to jpg",
+        "page pdf en image",
+        "extraire pages pdf en images"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Choisissez un format et une résolution.",
+        "Téléchargez les pages une par une, ou toutes dans un ZIP."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "rotate-pdf": {
+      "name": "Faire pivoter un PDF",
+      "summary": "Faites pivoter toutes les pages, ou seulement celles qui sont de côté.",
+      "description": "Faites pivoter toutes les pages d’un PDF, ou cliquez sur la miniature d’une page pour redresser seulement celles qui ont été scannées de côté ou à l’envers.",
+      "keywords": [
+        "pivoter pdf",
+        "faire pivoter pdf",
+        "tourner pdf",
+        "rotation pdf",
+        "retourner pdf",
+        "tourner une page pdf",
+        "pivoter une page pdf",
+        "faire pivoter un pdf et enregistrer",
+        "pdf à l'envers",
+        "pdf paysage",
+        "pdf portrait"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Faites pivoter toutes les pages d’un coup, ou cliquez sur une page pour la tourner de 90°.",
+        "Enregistrez le PDF pivoté."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "La rotation réduit-elle la qualité ?",
+          "a": "Non. La rotation change seulement une indication sur chaque page : le contenu n’est pas recalculé."
+        }
+      ]
+    },
+    "pdf-page-numbers": {
+      "name": "Numéroter les pages d’un PDF",
+      "summary": "Ajoutez des numéros de page à un PDF.",
+      "description": "Ajoutez à un PDF des numéros de page comme « 3 » ou « Page 3 sur 12 ». Choisissez la position, la taille, le premier numéro et les pages à numéroter.",
+      "keywords": [
+        "numéroter pages pdf",
+        "numéroter un pdf",
+        "numéroter pdf",
+        "numéro de page pdf",
+        "ajouter numéro de page pdf",
+        "insérer numéro de page pdf",
+        "numérotation pdf",
+        "pagination pdf",
+        "paginer pdf",
+        "pied de page pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Choisissez une position, un format et le premier numéro.",
+        "Enregistrez le PDF numéroté."
+      ],
+      "faq": [
+        "privacy",
+        "scripts"
+      ]
+    },
+    "watermark-pdf": {
+      "name": "Ajouter un filigrane à un PDF",
+      "summary": "Inscrivez un texte comme BROUILLON ou CONFIDENTIEL en travers des pages.",
+      "description": "Ajoutez un filigrane en texte à chaque page d’un PDF. Réglez sa taille, sa couleur, son opacité, son angle et sa position.",
+      "keywords": [
+        "filigrane pdf",
+        "ajouter filigrane pdf",
+        "mettre un filigrane sur un pdf",
+        "insérer filigrane pdf",
+        "filigraner pdf",
+        "tampon pdf",
+        "brouillon",
+        "confidentiel",
+        "watermark pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Saisissez le texte du filigrane et réglez son apparence dans l’aperçu.",
+        "Enregistrez le PDF avec son filigrane."
+      ],
+      "faq": [
+        "privacy",
+        "scripts",
+        {
+          "q": "Peut-on retirer le filigrane ?",
+          "a": "Le filigrane est inscrit comme un contenu ordinaire de la page : une personne déterminée pourrait donc le retirer avec un éditeur de PDF. C’est une mention visible, pas une protection."
+        }
+      ]
+    },
     "pdf-to-text": {
       "name": "Convertir un PDF en texte",
       "summary": "Récupérez le texte d’un PDF, page par page.",

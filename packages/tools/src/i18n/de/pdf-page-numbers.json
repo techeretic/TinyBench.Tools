@@ -1,0 +1,20 @@
+{
+  "position": "Position",
+  "top": "Oben",
+  "bottom": "Unten",
+  "left": "Links",
+  "center": "Mitte",
+  "right": "Rechts",
+  "custom": "Eigenes Format …",
+  "customLabel": "Eigenes Format: {n} ist die Seitenzahl, {total} die letzte",
+  "start": "Beginnen bei",
+  "margin": "Abstand: {size} pt",
+  "skipFirst": "Erste Seite (Deckblatt) auslassen",
+  "save": {
+    "one": "{n} Seite nummerieren",
+    "other": "{n} Seiten nummerieren"
+  },
+  "saving": "Wird nummeriert …",
+  "preview": "Vorschau der nummerierten Seite",
+  "fileName": "{name}-nummeriert.pdf"
+}
