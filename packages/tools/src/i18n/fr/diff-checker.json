@@ -1,0 +1,9 @@
+{
+  "sampleBefore": "Le vif renard brun\nsaute par-dessus\nle chien paresseux.\nFin.",
+  "sampleAfter": "Le vif renard brun\nbondit par-dessus\nle chien paresseux.\nFin.\nP.-S. : bonjour",
+  "original": "Original",
+  "changed": "Modifié",
+  "whitespace": "Ignorer les espaces",
+  "case": "Ignorer la casse",
+  "tooLong": "Ces textes sont trop longs pour être comparés dans le navigateur. Essayez par parties de quelques milliers de lignes."
+}

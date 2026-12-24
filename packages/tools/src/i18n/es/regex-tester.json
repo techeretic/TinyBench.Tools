@@ -1,0 +1,34 @@
+{
+  "sample": "Escribe a {first} o a {second} para más información.",
+  "pattern": "Patrón",
+  "flags": "Flags",
+  "g": "global",
+  "i": "ignorar mayúsculas y minúsculas",
+  "m": "multilínea",
+  "s": "dotAll",
+  "u": "unicode",
+  "y": "sticky",
+  "bad": "No es una expresión regular válida. El navegador dice:",
+  "text": "Texto de prueba",
+  "matches": {
+    "one": "{n} coincidencia",
+    "other": "{n} coincidencias"
+  },
+  "moreThan": {
+    "one": "Más de {n} coincidencia",
+    "other": "Más de {n} coincidencias"
+  },
+  "index": "Índice",
+  "match": "Coincidencia",
+  "groups": "Grupos",
+  "firstRows": {
+    "one": "La tabla tiene la primera coincidencia.",
+    "other": "La tabla tiene las primeras {n} coincidencias."
+  },
+  "firstMarked": {
+    "one": "En el texto está marcada la primera coincidencia.",
+    "other": "En el texto están marcadas las primeras {n} coincidencias."
+  },
+  "replace": "Reemplazar por (admite {codes})",
+  "result": "Resultado"
+}

@@ -1,0 +1,79 @@
+{
+  "open": "Abrir um arquivo",
+  "paste": "Colar dados",
+  "drop": "Solte aqui um arquivo CSV, TSV ou JSON, ou <u>escolha um</u>",
+  "dropReplace": "<b>{name}</b> · {size} · solte outro para substituir",
+  "pasteLabel": "CSV, TSV ou JSON",
+  "delimiter": "Separador",
+  "auto": "Automático",
+  "comma": "Vírgula",
+  "semicolon": "Ponto e vírgula",
+  "tab": "Tabulação",
+  "pipe": "Barra vertical",
+  "header": "A primeira linha é o cabeçalho",
+  "sample": "Experimentar com um exemplo",
+  "parsing": "Lendo…",
+  "rows": "linhas",
+  "columns": "colunas",
+  "isDelimiter": "separador",
+  "source": "origem",
+  "matching": "encontradas",
+  "isComma": "vírgula",
+  "isSemicolon": "ponto e vírgula",
+  "isTab": "tabulação",
+  "isPipe": "barra vertical",
+  "unclean": {
+    "one": "{n} linha não pôde ser lida corretamente (mostrada da melhor forma possível): {problems}",
+    "other": "{n} linhas não puderam ser lidas corretamente (mostradas da melhor forma possível): {problems}"
+  },
+  "inRow": "Linha {row}: {problem}",
+  "openQuote": "Campo entre aspas não fechado",
+  "strayQuote": "Há texto depois das aspas de fechamento de um campo",
+  "filter": "Filtrar linhas",
+  "contains": "Contém…",
+  "inColumn": "Na coluna",
+  "allColumns": "Todas as colunas",
+  "table": "Tabela de dados",
+  "sortBy": "Ordenar por {column}",
+  "noRows": "Nenhuma linha corresponde ao filtro.",
+  "sortNote": "Clique no nome de uma coluna para ordenar (de novo para inverter a ordem e uma terceira vez para voltar ao original). Números são ordenados como números.",
+  "column": "Coluna {number}",
+  "stats": "Estatísticas da coluna",
+  "type": "Tipo",
+  "number": "número",
+  "date": "data",
+  "boolean": "booleano",
+  "text": "texto",
+  "empty": "vazia",
+  "values": "Valores",
+  "filled": {
+    "one": "{n} com dados",
+    "other": "{n} com dados"
+  },
+  "blank": {
+    "one": "{n} vazio",
+    "other": "{n} vazios"
+  },
+  "unique": {
+    "one": "{n} distinto",
+    "other": "{n} distintos"
+  },
+  "minMax": "Mín. / máx.",
+  "meanMedian": "Média / mediana",
+  "sum": "Soma",
+  "earliestLatest": "Primeira / última",
+  "common": "Mais comuns",
+  "notNumbers": {
+    "one": "{n} célula com dados não é um número e não entra nestes valores.",
+    "other": "{n} células com dados não são números e não entram nestes valores."
+  },
+  "cover": {
+    "one": "As estatísticas são da {n} linha encontrada.",
+    "other": "As estatísticas são das {n} linhas encontradas."
+  },
+  "exportView": "Exportar esta visualização como",
+  "exportAll": "Exportar todas as linhas como",
+  "guard": "Deixar seguro para abrir em planilhas (células que começam com {signs} não serão executadas como fórmulas)",
+  "arrays": "Sem uma linha de cabeçalho, o JSON é exportado como um array de arrays.",
+  "fileName": "dados"
+}

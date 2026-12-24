@@ -1,0 +1,14 @@
+{
+  "emptySchema": "Le schéma est vide.",
+  "emptyData": "Les données JSON sont vides.",
+  "emptySamples": "Le JSON d’exemple est vide.",
+  "badSchema": "Le schéma n’est pas du JSON valide : {reason} (ligne {line}, colonne {column}).",
+  "badData": "Les données ne sont pas du JSON valide : {reason} (ligne {line}, colonne {column}).",
+  "badSamples": "L’exemple n’est pas du JSON valide : {reason} (ligne {line}, colonne {column}).",
+  "unknownDraft": "Le schéma dit suivre {uri}, que cet outil ne connaît pas. Choisissez une version ci-dessus pour le vérifier avec celle-ci.",
+  "invalid": "Le schéma n’est pas valide : {reason}",
+  "notIncluded": "Le schéma fait référence à un autre schéma qui n’est pas inclus. Les schémas ne sont jamais téléchargés : copiez la partie dont vous avez besoin dans ce schéma, sous $defs.",
+  "notIncludedUri": "Le schéma fait référence à un autre schéma qui n’est pas inclus ({uri}). Les schémas ne sont jamais téléchargés : copiez la partie dont vous avez besoin dans ce schéma, sous $defs.",
+  "rules": "Le schéma ne respecte pas les règles de sa version. Vérifiez les mots-clés et leurs valeurs.",
+  "unusable": "Impossible d’utiliser le schéma : {reason}"
+}

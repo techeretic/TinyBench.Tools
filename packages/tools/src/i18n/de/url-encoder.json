@@ -1,0 +1,14 @@
+{
+  "encode": "Codieren",
+  "decode": "Decodieren",
+  "whole": "Ganze URL ({signs} beibehalten)",
+  "plus": "+ als Leerzeichen lesen",
+  "input": "Eingabe",
+  "output": "Ausgabe",
+  "malformed": "Die Prozentcodierung ist fehlerhaft.",
+  "parts": "Teile der URL",
+  "protocol": "Protokoll",
+  "host": "Host",
+  "path": "Pfad",
+  "hash": "Fragment"
+}

@@ -1,0 +1,34 @@
+{
+  "sample": "Schreib an {first} oder {second}, wenn du mehr wissen willst.",
+  "pattern": "Muster",
+  "flags": "Flags",
+  "g": "global",
+  "i": "Groß-/Kleinschreibung ignorieren",
+  "m": "mehrzeilig",
+  "s": "dotAll",
+  "u": "Unicode",
+  "y": "sticky",
+  "bad": "Das ist kein gültiger regulärer Ausdruck. Der Browser meldet:",
+  "text": "Testtext",
+  "matches": {
+    "one": "{n} Treffer",
+    "other": "{n} Treffer"
+  },
+  "moreThan": {
+    "one": "Mehr als {n} Treffer",
+    "other": "Mehr als {n} Treffer"
+  },
+  "index": "Index",
+  "match": "Treffer",
+  "groups": "Gruppen",
+  "firstRows": {
+    "one": "Die Tabelle enthält den ersten Treffer.",
+    "other": "Die Tabelle enthält die ersten {n} Treffer."
+  },
+  "firstMarked": {
+    "one": "Der erste Treffer ist im Text markiert.",
+    "other": "Die ersten {n} Treffer sind im Text markiert."
+  },
+  "replace": "Ersetzen durch ({codes} möglich)",
+  "result": "Ergebnis"
+}

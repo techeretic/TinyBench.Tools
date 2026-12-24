@@ -322,7 +322,7 @@ export const tools = [
     icon: 'regex',
     category: 'developer',
     summary: 'Test JavaScript regular expressions with live highlighting.',
-    description: 'Write a regular expression and see matches and capture groups highlighted live against your test text.',
+    description: 'Write a regular expression and see its matches highlighted live in your test text, with the capture groups in a table.',
     keywords: ['regex', 'regexp', 'regular expression', 'test', 'match', 'capture group'],
     howTo: ['Enter a pattern and flags.', 'Paste test text.', 'Matches highlight live; groups are listed below.'],
     faq: [privacyFaq],

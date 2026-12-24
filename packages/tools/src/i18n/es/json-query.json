@@ -1,0 +1,21 @@
+{
+  "query": "Consulta JSONPath",
+  "authors": "Todos los autores",
+  "prices": "Todos los precios",
+  "cheap": "Títulos baratos",
+  "isbn": "Libros con ISBN",
+  "last": "Último libro",
+  "firstTwo": "Los dos primeros",
+  "regex": "Filtro con regex",
+  "everything": "Todo lo de la tienda",
+  "paste": "Pega JSON aquí o suelta un archivo .json",
+  "badJsonAt": "Esto no es JSON válido. {reason} (línea {line}, columna {column}).",
+  "badJson": "Esto no es JSON válido.",
+  "noMatches": "Sin coincidencias",
+  "values": "Valores",
+  "paths": "Rutas",
+  "copyJson": "Copiar JSON",
+  "copyPath": "Copiar esta ruta",
+  "pathCopied": "Ruta copiada",
+  "first": "En la lista se muestran las primeras {shown} coincidencias; el JSON de abajo tiene las {total}."
+}

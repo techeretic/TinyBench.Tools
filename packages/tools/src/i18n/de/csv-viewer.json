@@ -1,0 +1,79 @@
+{
+  "open": "Datei öffnen",
+  "paste": "Daten einfügen",
+  "drop": "CSV-, TSV- oder JSON-Datei hier ablegen oder <u>auswählen</u>",
+  "dropReplace": "<b>{name}</b> · {size} · andere Datei ablegen, um sie zu ersetzen",
+  "pasteLabel": "CSV, TSV oder JSON",
+  "delimiter": "Trennzeichen",
+  "auto": "Automatisch",
+  "comma": "Komma",
+  "semicolon": "Semikolon",
+  "tab": "Tab",
+  "pipe": "Senkrechter Strich",
+  "header": "Erste Zeile enthält die Überschriften",
+  "sample": "Beispiel ausprobieren",
+  "parsing": "Wird gelesen …",
+  "rows": "Zeilen",
+  "columns": "Spalten",
+  "isDelimiter": "Trennzeichen",
+  "source": "Quelle",
+  "matching": "Treffer",
+  "isComma": "Komma",
+  "isSemicolon": "Semikolon",
+  "isTab": "Tab",
+  "isPipe": "senkrechter Strich",
+  "unclean": {
+    "one": "{n} Zeile ließ sich nicht sauber lesen (so gut wie möglich angezeigt): {problems}",
+    "other": "{n} Zeilen ließen sich nicht sauber lesen (so gut wie möglich angezeigt): {problems}"
+  },
+  "inRow": "Zeile {row}: {problem}",
+  "openQuote": "Feld in Anführungszeichen nicht abgeschlossen",
+  "strayQuote": "Text nach dem schließenden Anführungszeichen eines Feldes",
+  "filter": "Zeilen filtern",
+  "contains": "Enthält …",
+  "inColumn": "In Spalte",
+  "allColumns": "Alle Spalten",
+  "table": "Datentabelle",
+  "sortBy": "Nach {column} sortieren",
+  "noRows": "Keine passenden Zeilen.",
+  "sortNote": "Klicke auf einen Spaltennamen, um zu sortieren (noch einmal zum Umkehren, ein drittes Mal für die ursprüngliche Reihenfolge). Zahlen werden als Zahlen sortiert.",
+  "column": "Spalte {number}",
+  "stats": "Statistik zur Spalte",
+  "type": "Typ",
+  "number": "Zahl",
+  "date": "Datum",
+  "boolean": "Wahrheitswert",
+  "text": "Text",
+  "empty": "leer",
+  "values": "Werte",
+  "filled": {
+    "one": "{n} ausgefüllt",
+    "other": "{n} ausgefüllt"
+  },
+  "blank": {
+    "one": "{n} leer",
+    "other": "{n} leer"
+  },
+  "unique": {
+    "one": "{n} verschiedener",
+    "other": "{n} verschiedene"
+  },
+  "minMax": "Min. / Max.",
+  "meanMedian": "Mittelwert / Median",
+  "sum": "Summe",
+  "earliestLatest": "Frühestes / spätestes",
+  "common": "Am häufigsten",
+  "notNumbers": {
+    "one": "{n} ausgefüllte Zelle ist keine Zahl und zählt hier nicht mit.",
+    "other": "{n} ausgefüllte Zellen sind keine Zahlen und zählen hier nicht mit."
+  },
+  "cover": {
+    "one": "Die Statistik gilt für die {n} passende Zeile.",
+    "other": "Die Statistik gilt für die {n} passenden Zeilen."
+  },
+  "exportView": "Diese Ansicht exportieren als",
+  "exportAll": "Alle Zeilen exportieren als",
+  "guard": "Für Tabellenprogramme sicher machen (Zellen, die mit {signs} beginnen, werden nicht als Formeln ausgeführt)",
+  "arrays": "Ohne Überschriftenzeile wird JSON als Array aus Arrays exportiert.",
+  "fileName": "daten"
+}

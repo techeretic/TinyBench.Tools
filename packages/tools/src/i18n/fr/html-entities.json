@@ -1,0 +1,13 @@
+{
+  "encode": "Encoder",
+  "decode": "Décoder",
+  "minimal": "{signs} seulement",
+  "nonAscii": "+ non-ASCII",
+  "all": "Tous les symboles",
+  "named": "Utiliser des noms comme {example}",
+  "text": "Texte",
+  "html": "HTML avec entités",
+  "encoded": "Encodé",
+  "decoded": "Décodé",
+  "note": "Quand vous passez d’« Encoder » à « Décoder » ou inversement, la sortie devient l’entrée. Échapper seulement <code>{signs}</code> suffit pour placer un texte sans risque dans du HTML ; les autres niveaux servent aux systèmes qui ne gèrent pas l’UTF-8."
+}

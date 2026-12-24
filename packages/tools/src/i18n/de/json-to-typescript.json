@@ -1,0 +1,6 @@
+{
+  "rootName": "Name des obersten Typs",
+  "nullOptional": "null als optional behandeln",
+  "makeSchema": "JSON Schema erstellen",
+  "note": "Felder, die in manchen Array-Elementen fehlen, werden optional; Felder mit verschiedenen Typen werden zu Unions. Gleiche Strukturen teilen sich einen Typ."
+}

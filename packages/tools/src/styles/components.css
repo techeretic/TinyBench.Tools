@@ -62,7 +62,7 @@ input, select, textarea { max-width: 100%; }
 @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
 .stack { display: flex; flex-direction: column; gap: 0.75rem; }
 .panel { background: var(--color-surface); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-lg); padding: 0.75rem; }
-.error { color: var(--color-danger); font-size: 0.875rem; }
+.error { color: var(--color-danger); font-size: 0.875rem; overflow-wrap: anywhere; }
 .ok { color: var(--color-ok); }
 .output { white-space: pre-wrap; word-break: break-all; background: var(--color-surface-sunken); border-radius: var(--radius-md); padding: 0.65rem; margin: 0; }
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; font-size: 0.875rem; }

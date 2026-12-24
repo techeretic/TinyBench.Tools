@@ -1,0 +1,34 @@
+{
+  "sample": "Fale com {first} ou {second} para mais detalhes.",
+  "pattern": "Padrão",
+  "flags": "Flags",
+  "g": "global",
+  "i": "ignorar maiúsculas e minúsculas",
+  "m": "várias linhas",
+  "s": "dotAll",
+  "u": "unicode",
+  "y": "sticky",
+  "bad": "Esta não é uma expressão regular válida. O navegador diz:",
+  "text": "Texto de teste",
+  "matches": {
+    "one": "{n} correspondência",
+    "other": "{n} correspondências"
+  },
+  "moreThan": {
+    "one": "Mais de {n} correspondência",
+    "other": "Mais de {n} correspondências"
+  },
+  "index": "Índice",
+  "match": "Correspondência",
+  "groups": "Grupos",
+  "firstRows": {
+    "one": "A tabela tem a primeira correspondência.",
+    "other": "A tabela tem as primeiras {n} correspondências."
+  },
+  "firstMarked": {
+    "one": "A primeira correspondência está marcada no texto.",
+    "other": "As primeiras {n} correspondências estão marcadas no texto."
+  },
+  "replace": "Substituir por (aceita {codes})",
+  "result": "Resultado"
+}

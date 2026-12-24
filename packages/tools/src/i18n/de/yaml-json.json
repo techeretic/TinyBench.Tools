@@ -1,0 +1,5 @@
+{
+  "valid": "{format} <ok>· gültig</ok>",
+  "badYaml": "Dieses YAML ist ungültig. Der Parser meldet (auf Englisch):",
+  "note": "Wenn du die Richtung wechselst, wird die aktuelle Ausgabe zur neuen Eingabe. YAML mit mehreren Dokumenten (getrennt durch <code>---</code>) wird zu einem JSON-Array."
+}

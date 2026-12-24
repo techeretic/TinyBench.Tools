@@ -1100,7 +1100,7 @@ test('json-schema-validator', async ({ page }) => {
   }
 
   // What can't be checked at all
-  for (const s of ['', '{', '{"$schema":"x:zz"}', '{"type":1}', '{"type":"zz"}', '{"$ref":"x:zz"}', '{"$ref":"#/zz"}', '{"pattern":"("}']) {
+  for (const s of ['', '{', '{"$schema":"x:zz"}', '{"type":1}', '{"type":"zz"}', '{"$ref":"x:zz"}', `{"$ref":"x:${'z'.repeat(80)}"}`, '{"$ref":"#/zz"}', '{"pattern":"("}']) {
     await schema.fill(s);
     await expect(result.locator('.error'), s).toBeVisible();
     // A pattern's error is the browser's own text.

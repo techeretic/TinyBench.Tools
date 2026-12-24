@@ -767,7 +767,7 @@
       ],
       "about": [
         "Dieses Tool macht JSON lesbar. Füge es ein, und es wird mit 2 Leerzeichen, 4 Leerzeichen oder Tabs eingerückt oder auf eine Zeile minimiert. Das JSON wird schon beim Tippen geprüft: Wenn etwas nicht stimmt, sagt dir das Tool, was und wo, mit Zeile und Spalte. So findest du das fehlende Komma oder Anführungszeichen.",
-        "„Schlüssel sortieren“ bringt die Schlüssel jedes Objekts in alphabetische Reihenfolge. Das macht es leichter, zwei Versionen zu vergleichen. Wenn das JSON gültig ist, kannst du das Ergebnis kopieren oder das eingefügte JSON in JSON Schema Validator & Generator öffnen, um es mit einem Schema zu prüfen. Die Eingabe folgt dem JSON-Standard: Kommentare und Kommas am Ende sind Fehler, wie in den meisten Programmen, die JSON lesen.",
+        "„Schlüssel sortieren“ bringt die Schlüssel jedes Objekts in alphabetische Reihenfolge. Das macht es leichter, zwei Versionen zu vergleichen. Wenn das JSON gültig ist, kannst du das Ergebnis kopieren oder das eingefügte JSON in „JSON Schema prüfen und erzeugen“ öffnen, um es mit einem Schema zu prüfen. Die Eingabe folgt dem JSON-Standard: Kommentare und Kommas am Ende sind Fehler, wie in den meisten Programmen, die JSON lesen.",
         "API-Antworten und Konfigurationsdateien enthalten oft Tokens, Schlüssel und persönliche Daten. Viele Online-Formatierer senden das, was du einfügst, an ihren Server. Dieser hier formatiert es in deinem Browser. Nichts, was du einfügst, verlässt dein Gerät, und der Zähler auf der Seite zeigt 0 gesendete Bytes."
       ],
       "faq": [
@@ -3254,6 +3254,352 @@
           "q": "Wird mein Token gespeichert?",
           "a": "Nur, wenn du „Token für diesen Server merken“ ankreuzt, und dann wird es nur für diesen Server ausgefüllt. Zuletzt verwendete Server-URLs bleiben in diesem Browser, damit du dich schnell wieder verbinden kannst, aber ohne alles, was nach einem „?“ steht, denn das kann ein Token enthalten."
         }
+      ]
+    },
+    "json-query": {
+      "name": "JSON abfragen",
+      "summary": "Werte mit JSONPath-Abfragen und Filtern aus JSON heraussuchen.",
+      "description": "Frage JSON mit JSONPath (RFC 9535) ab: Namen, Platzhalter, rekursiver Abstieg, Indizes, Slices, Vereinigungen und Filter wie [?@.price < 10], dazu length, count, match, search und value. Sieh jeden Treffer mit seinem Pfad, kopiere den Pfad mit einem Klick und kopiere die Ergebnisse als JSON.",
+      "keywords": [
+        "jsonpath",
+        "json path",
+        "json abfragen",
+        "json abfrage",
+        "json durchsuchen",
+        "json filtern",
+        "daten aus json extrahieren",
+        "jsonpath tester",
+        "jsonpath online",
+        "rfc 9535",
+        "json query",
+        "jq"
+      ],
+      "howTo": [
+        "Füge dein JSON ein oder lege eine .json-Datei ab.",
+        "Gib eine Abfrage wie $.store.book[?@.price < 10].title ein oder beginne mit einem Beispiel.",
+        "Klicke auf einen Treffer, um seinen Pfad zu kopieren, oder kopiere alle Ergebnisse als JSON."
+      ],
+      "faq": [
+        {
+          "q": "Welcher JSONPath-Syntax folgt das Tool?",
+          "a": "Dem IETF-Standard RFC 9535. Es besteht alle 738 Tests der Konformitätssuite des Standards, auch die, bei denen ungültige Abfragen abgelehnt werden müssen. Ältere Dialekte weichen stellenweise ab: Filter verwenden zum Beispiel @ für das aktuelle Element und == für Gleichheit, und Skriptausdrücke wie (@.length-1) gehören nicht zum Standard."
+        },
+        {
+          "q": "Was kann ein Filter?",
+          "a": "Mit ==, !=, <, <=, > und >= vergleichen, mit &&, || und ! verknüpfen, prüfen, ob etwas vorhanden ist ([?@.isbn]), und length(), count(), value(), match() (Regex für die ganze Zeichenkette) und search() (Regex an beliebiger Stelle) aufrufen. Diese Seite liest Filter nur aus und führt sie nie als Code aus."
+        },
+        {
+          "q": "Was ist der Pfad bei jedem Ergebnis?",
+          "a": "Sein normalisierter Pfad, also die eindeutige Adresse, die der Standard diesem Wert gibt, zum Beispiel $['store']['book'][0]. Klicke auf eine Zeile, um ihn zu kopieren."
+        },
+        "privacy"
+      ]
+    },
+    "json-schema-validator": {
+      "name": "JSON Schema prüfen und erzeugen",
+      "summary": "JSON mit einem Schema prüfen (2020-12, 2019-09, Draft 7), mit der genauen Zeile jedes Fehlers, oder ein Schema aus Beispiel-JSON erzeugen.",
+      "description": "Prüfe JSON mit einem JSON Schema und sieh jedes Problem in einfachen Worten, mit Zeile und Spalte des betroffenen Werts: Ein Klick bringt dich hin. Unterstützt werden die Versionen 2020-12, 2019-09 und 7, einschließlich $ref, $defs, $dynamicRef, unevaluatedProperties und Formaten wie email, date-time und URI. Oder füge Beispieldokumente ein, um ein Schema zu erzeugen: Typen, Pflichtfelder, Formate und Enums werden aus den Beispielen abgeleitet. Alles läuft in deinem Browser, und kein Schema wird je heruntergeladen.",
+      "keywords": [
+        "json schema",
+        "json schema validator",
+        "json schema prüfen",
+        "json validieren",
+        "json mit schema prüfen",
+        "json schema erzeugen",
+        "json schema generator",
+        "json in json schema",
+        "draft 2020-12",
+        "draft-07",
+        "openapi schema",
+        "ajv alternative"
+      ],
+      "howTo": [
+        "Füge ein JSON Schema und das zu prüfende JSON ein. Die Version ergibt sich aus $schema im Schema, oder du wählst sie aus.",
+        "Lies die Probleme: Jedes sagt, was nicht stimmt und wo; mit einem Klick springst du zum Wert.",
+        "Für ein neues Schema wechsle zu „Schema erzeugen“, füge ein oder mehrere Beispieldokumente ein, wähle die Optionen und kopiere das Schema."
+      ],
+      "faq": [
+        {
+          "q": "Welche Versionen werden unterstützt, und wie vollständig?",
+          "a": "Die Versionen (Drafts) 2020-12, 2019-09 und 7. Das Tool besteht die offizielle JSON-Schema-Testsuite für diese Versionen, abgesehen von wenigen Fällen, die in seinen Tests aufgeführt sind: Schemas, die eine file:-Adresse angeben (aus Sicherheitsgründen abgelehnt), und zwei Grenzfälle von $ref neben $id in Draft 7."
+        },
+        {
+          "q": "Kann mein Schema mit $ref auf andere Schemas verweisen?",
+          "a": "Ja, innerhalb des eingefügten Schemas: #/$defs/…, Anker und eingebettete Schemas mit $id funktionieren. Ein $ref auf ein Schema im Web wird nicht heruntergeladen, also verlässt nichts dein Gerät; das Tool sagt dir, welcher Verweis fehlt, damit du das Schema unter $defs einfügen kannst."
+        },
+        {
+          "q": "Werden Formate wie E-Mail und Datum geprüft?",
+          "a": "Ja, standardmäßig: email, date, date-time, time, duration, URI, UUID, IPv4, IPv6, hostname, JSON pointer und regex. In 2020-12 sind Formate nur Anmerkungen, sofern das prüfende Programm sie nicht prüfen will; schalte „Formate prüfen“ aus, um dieses Verhalten zu bekommen."
+        },
+        {
+          "q": "Wie entsteht ein Schema aus Beispielen?",
+          "a": "Alle Beispiele werden zusammen gelesen: Ein Feld bekommt die Typen, die es darin hat (zum Beispiel string oder null), es ist ein Pflichtfeld, wenn es in jedem Beispiel steht, Zeichenketten, die alle wie Datumsangaben, E-Mail-Adressen, URIs oder UUIDs aussehen, bekommen ein Format, und auf Wunsch werden Felder mit wenigen wiederholten Werten zu Enums. Sieh es dir vor der Verwendung an: Beispiele können nicht jede Regel zeigen."
+        },
+        "privacy"
+      ]
+    },
+    "xml-formatter": {
+      "name": "XML formatieren und XPath testen",
+      "summary": "XML formatieren, minimieren und prüfen, XPath-Abfragen mit markierten Treffern testen und XML ⇄ JSON umwandeln.",
+      "description": "Formatiere oder minimiere XML und prüfe, ob es wohlgeformt ist: Zu jedem Fehler siehst du Zeile und Spalte, und ein Klick zeigt dir die Stelle. Teste XPath-1.0-Ausdrücke und sieh jeden Treffer mit seinem Pfad in einer Liste und markiert im Dokument, auch Attribute, Text und Elemente mit Namensraum. Wandle XML in JSON um (Attribute, Text und Namensräume so, wie du willst) und JSON zurück in XML. Das Tool verwendet den XML-Parser und die XPath-Engine deines Browsers. So stimmen die Ergebnisse mit denen überein, die der Browser deinem Code liefert, und nichts wird hochgeladen.",
+      "keywords": [
+        "xml formatieren",
+        "xml formatter",
+        "xml beautifier",
+        "xml lesbar machen",
+        "xml minimieren",
+        "xml prüfen",
+        "xml validieren",
+        "wohlgeformtes xml",
+        "xpath testen",
+        "xpath tester",
+        "xpath online",
+        "xml in json",
+        "json in xml",
+        "xml viewer"
+      ],
+      "howTo": [
+        "Füge XML ein oder lege eine .xml-Datei ab. Die Statuszeile sagt, ob es wohlgeformt ist, bei einem Fehler mit Zeile und Spalte.",
+        "Wähle „Formatieren“, um es zu formatieren oder zu minimieren, oder XPath, um eine Abfrage auszuführen und die Treffer markiert zu sehen.",
+        "Wähle XML → JSON oder JSON → XML zum Umwandeln, lege fest, wie Attribute und Text heißen, und kopiere das Ergebnis oder lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Welches XPath wird unterstützt?",
+          "a": "XPath 1.0, ausgeführt von der eingebauten Engine deines Browsers: Achsen, Prädikate, Funktionen wie count(), contains() und normalize-space() sowie Ausdrücke, die eine Zahl, Text oder true/false liefern. Im Dokument deklarierte Präfixe kannst du direkt verwenden; ein Element im Standard-Namensraum erreichst du mit dem Präfix d:, zum Beispiel //d:item."
+        },
+        {
+          "q": "Verändert das Formatieren meine Daten?",
+          "a": "Am Text ändert sich nichts. Elemente, die Text und Kindelemente mischen (etwa ein Absatz mit <em> darin), bleiben genau so, wie sie geschrieben sind, und Elemente, die nur Text enthalten, bleiben auf einer Zeile. Leerraum zwischen Elementen wird durch die gewählte Einrückung ersetzt, und „Minimieren“ entfernt ihn."
+        },
+        {
+          "q": "Wie werden Attribute und wiederholte Elemente zu JSON?",
+          "a": "Attribute werden zu Schlüsseln mit einem Präfix (standardmäßig @), Text neben Attributen oder Kindelementen kommt unter #text, und Elemente mit gleichem Namen werden zu einem Array. Ein Element, das nur Text enthält, wird zu einer einfachen Zeichenkette. Du kannst Namensraum-Präfixe weglassen und Zahlen und true/false in JSON-Werte umwandeln."
+        },
+        {
+          "q": "Ist es bei nicht vertrauenswürdigem XML sicher?",
+          "a": "Ja. Nichts wird hochgeladen, und der Parser des Browsers lädt nie externe Entitäten, DTDs oder andere Dateien. XML-Bomben, die darauf angewiesen sind, funktionieren hier also nicht."
+        },
+        "privacy"
+      ]
+    },
+    "csv-viewer": {
+      "name": "CSV anzeigen und umwandeln",
+      "summary": "CSV-Dateien öffnen, sortieren und filtern; CSV ⇄ JSON oder Markdown umwandeln.",
+      "description": "Öffne große CSV- und TSV-Dateien in einer schnellen Tabelle zum Sortieren und Filtern, mit einer Statistik zu jeder Spalte. Das Trennzeichen wird automatisch erkannt. Wandle zwischen CSV, TSV, JSON und Markdown-Tabellen um. Die Dateien verlassen dein Gerät nie.",
+      "keywords": [
+        "csv",
+        "tsv",
+        "csv viewer",
+        "csv öffnen",
+        "csv anzeigen",
+        "csv online",
+        "csv umwandeln",
+        "csv in json",
+        "json in csv",
+        "csv in markdown",
+        "markdown tabelle",
+        "csv sortieren",
+        "csv filtern",
+        "tabelle",
+        "excel"
+      ],
+      "howTo": [
+        "Lege eine CSV-, TSV- oder JSON-Datei ab oder füge Daten ein.",
+        "Klicke auf eine Spalte zum Sortieren, filtere Zeilen und sieh dir die Statistik zu jeder Spalte an.",
+        "Exportiere die aktuelle Ansicht als CSV, TSV, JSON oder Markdown-Tabelle."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Wie groß darf eine Datei sein?",
+          "a": "Dateien mit Hunderttausenden Zeilen funktionieren: Sie werden im Hintergrund gelesen, und die Tabelle zeichnet nur die Zeilen, die auf dem Bildschirm zu sehen sind. Die Grenze ist der Arbeitsspeicher deines Geräts."
+        },
+        {
+          "q": "Wie wird JSON zu einer Tabelle?",
+          "a": "Aus einem Array von Objekten wird eine Zeile pro Objekt, mit einer Spalte für jeden Schlüssel. Verschachtelte Objekte werden zu Spalten mit Punkt, zum Beispiel address.city; Arrays bleiben als JSON-Text erhalten."
+        },
+        {
+          "q": "Was macht „Für Tabellenprogramme sicher machen“?",
+          "a": "Zellen, die mit = + - oder @ beginnen, können in Excel oder Google Tabellen als Formeln ausgeführt werden. Diese Option setzt einen Apostroph davor, damit sie als reiner Text erscheinen."
+        }
+      ]
+    },
+    "yaml-json": {
+      "name": "YAML ⇄ JSON",
+      "summary": "YAML in JSON umwandeln und zurück, mit Prüfung.",
+      "description": "Wandle YAML in JSON oder JSON in YAML um, mit klaren Fehlermeldungen. YAML mit mehreren Dokumenten, Ankern und Kommentaren wird verstanden.",
+      "keywords": [
+        "yaml",
+        "json",
+        "yaml in json",
+        "json in yaml",
+        "yaml umwandeln",
+        "yaml prüfen",
+        "yaml konverter",
+        "yaml validator",
+        "yml",
+        "kubernetes",
+        "konfiguration"
+      ],
+      "howTo": [
+        "Wähle eine Richtung.",
+        "Füge YAML oder JSON ein.",
+        "Kopiere die umgewandelte Ausgabe."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "json-to-typescript": {
+      "name": "JSON in TypeScript umwandeln",
+      "summary": "TypeScript-Typen aus Beispiel-JSON erzeugen.",
+      "description": "Füge JSON ein und erhalte TypeScript-Interfaces oder Typaliasse, mit abgeleiteten verschachtelten Objekten, Arrays, optionalen Feldern und Union-Typen.",
+      "keywords": [
+        "json in typescript",
+        "json to typescript",
+        "json zu typescript",
+        "typescript typen erzeugen",
+        "typescript interface generator",
+        "ts",
+        "interface",
+        "typen",
+        "schema"
+      ],
+      "howTo": [
+        "Füge Beispiel-JSON ein.",
+        "Benenne den obersten Typ und wähle interface oder type.",
+        "Kopiere die erzeugten Typen."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "sql-formatter": {
+      "name": "SQL formatieren",
+      "summary": "SQL für viele Dialekte formatieren oder minimieren.",
+      "description": "Formatiere SQL-Abfragen für PostgreSQL, MySQL, SQLite, BigQuery, SQL Server und weitere, oder fasse sie auf einer Zeile zusammen.",
+      "keywords": [
+        "sql",
+        "sql formatieren",
+        "sql formatter",
+        "sql beautifier",
+        "sql lesbar machen",
+        "sql einrücken",
+        "sql minimieren",
+        "sql abfrage",
+        "postgres",
+        "mysql"
+      ],
+      "howTo": [
+        "Füge eine Abfrage ein.",
+        "Wähle den Dialekt, die Schreibweise der Schlüsselwörter und die Einrückung.",
+        "Kopiere das formatierte SQL."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "url-encoder": {
+      "name": "URL codieren und decodieren",
+      "summary": "URLs und Query-Strings mit Prozentcodierung codieren und decodieren.",
+      "description": "Codiere oder decodiere URL-Bestandteile und ganze URLs, und zerlege eine URL in ihre Teile und Abfrageparameter.",
+      "keywords": [
+        "url",
+        "url codieren",
+        "url decodieren",
+        "url kodieren",
+        "url dekodieren",
+        "url encode",
+        "url decode",
+        "url encoder",
+        "url decoder",
+        "prozentcodierung",
+        "uri",
+        "query string",
+        "url zerlegen"
+      ],
+      "howTo": [
+        "Füge eine URL oder einen Text ein.",
+        "Wähle „Codieren“ oder „Decodieren“.",
+        "Sieh dir darunter die Teile der URL an."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "html-entities": {
+      "name": "HTML-Entitäten",
+      "summary": "HTML-Entitäten codieren und decodieren.",
+      "description": "Codiere Text, damit er sicher in HTML stehen kann, oder decodiere Entitäten wie &amp; und &#x1F600; zurück in Zeichen.",
+      "keywords": [
+        "html entitäten",
+        "html entities",
+        "html maskieren",
+        "html escapen",
+        "html codieren",
+        "html decodieren",
+        "html sonderzeichen",
+        "html encode",
+        "html decode",
+        "amp",
+        "nbsp"
+      ],
+      "howTo": [
+        "Wähle „Codieren“ oder „Decodieren“.",
+        "Füge deinen Text ein.",
+        "Kopiere das Ergebnis."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "diff-checker": {
+      "name": "Texte vergleichen",
+      "summary": "Zwei Texte Zeile für Zeile vergleichen.",
+      "description": "Füge zwei Fassungen eines Textes ein und sieh, welche Zeilen hinzugekommen und welche entfallen sind, mit ihren Zeilennummern.",
+      "keywords": [
+        "texte vergleichen",
+        "textvergleich",
+        "zwei texte vergleichen",
+        "diff",
+        "unterschiede finden",
+        "diff checker",
+        "änderungen",
+        "code vergleichen"
+      ],
+      "howTo": [
+        "Füge den ursprünglichen Text bei „Original“ ein.",
+        "Füge den geänderten Text bei „Geändert“ ein.",
+        "Sieh dir die markierten Unterschiede an."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "regex-tester": {
+      "name": "Reguläre Ausdrücke testen",
+      "summary": "Reguläre Ausdrücke für JavaScript testen, mit sofortiger Markierung.",
+      "description": "Schreib einen regulären Ausdruck und sieh sofort, was er in deinem Testtext trifft, mit den Erfassungsgruppen in einer Tabelle.",
+      "keywords": [
+        "regex",
+        "regexp",
+        "regulärer ausdruck",
+        "reguläre ausdrücke",
+        "regex testen",
+        "regex tester",
+        "regex online",
+        "treffer",
+        "erfassungsgruppe",
+        "capture group"
+      ],
+      "howTo": [
+        "Gib ein Muster ein und wähle die Flags.",
+        "Füge einen Testtext ein.",
+        "Treffer werden sofort markiert; die Gruppen stehen darunter."
+      ],
+      "faq": [
+        "privacy"
       ]
     }
   }

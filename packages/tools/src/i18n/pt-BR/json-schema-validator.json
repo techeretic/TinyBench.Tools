@@ -1,0 +1,32 @@
+{
+  "mode": "Modo",
+  "validate": "Validar JSON",
+  "generate": "Gerar um esquema",
+  "draft": "Versão",
+  "draft7": "Draft 7",
+  "auto": "Automática ({draft})",
+  "formats": "Verificar formatos (e-mail, data, URI…)",
+  "schema": "Esquema",
+  "data": "Dados JSON",
+  "valid": "Válido: o JSON está de acordo com o esquema (draft {version}).",
+  "invalid": {
+    "one": "<b>Inválido:</b> {n} problema (draft {version}).",
+    "other": "<b>Inválido:</b> {n} problemas (draft {version})."
+  },
+  "show": "Mostrar nos dados",
+  "at": "Linha {line}:{column}",
+  "document": "Documento",
+  "inSchema": "(esquema {path})",
+  "note": "O validador é testado com o conjunto de testes oficial do JSON Schema. Um $ref para outro esquema funciona quando aponta para dentro do esquema colado; nada é baixado.",
+  "samples": "JSON de exemplo",
+  "samplesHint": "Um documento ou um array de documentos de exemplo.",
+  "each": "Cada item do array principal é um exemplo",
+  "required": "Obrigatórios: campos presentes em todos os exemplos",
+  "detectFormats": "Detectar formatos",
+  "enums": "Usar enum para valores repetidos",
+  "closed": "Sem propriedades extras",
+  "title": "Título (opcional)",
+  "output": "Esquema (2020-12)",
+  "noSamples": "O array está vazio: não há exemplos para analisar.",
+  "tryIt": "Validar um exemplo com ele"
+}

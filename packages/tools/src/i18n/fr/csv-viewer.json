@@ -1,0 +1,79 @@
+{
+  "open": "Ouvrir un fichier",
+  "paste": "Coller des données",
+  "drop": "Déposez un fichier CSV, TSV ou JSON ici, ou <u>parcourez vos fichiers</u>",
+  "dropReplace": "<b>{name}</b> · {size} · déposez un autre fichier pour le remplacer",
+  "pasteLabel": "CSV, TSV ou JSON",
+  "delimiter": "Séparateur",
+  "auto": "Auto",
+  "comma": "Virgule",
+  "semicolon": "Point-virgule",
+  "tab": "Tabulation",
+  "pipe": "Barre verticale",
+  "header": "La première ligne contient les en-têtes",
+  "sample": "Essayer un exemple",
+  "parsing": "Lecture…",
+  "rows": "lignes",
+  "columns": "colonnes",
+  "isDelimiter": "séparateur",
+  "source": "source",
+  "matching": "trouvées",
+  "isComma": "virgule",
+  "isSemicolon": "point-virgule",
+  "isTab": "tabulation",
+  "isPipe": "barre verticale",
+  "unclean": {
+    "one": "{n} ligne n’a pas pu être lue correctement (affichée au mieux) : {problems}",
+    "other": "{n} lignes n’ont pas pu être lues correctement (affichées au mieux) : {problems}"
+  },
+  "inRow": "Ligne {row} : {problem}",
+  "openQuote": "Champ entre guillemets non fermé",
+  "strayQuote": "Texte après le guillemet fermant d’un champ",
+  "filter": "Filtrer les lignes",
+  "contains": "Contient…",
+  "inColumn": "Dans la colonne",
+  "allColumns": "Toutes les colonnes",
+  "table": "Tableau de données",
+  "sortBy": "Trier par {column}",
+  "noRows": "Aucune ligne ne correspond.",
+  "sortNote": "Cliquez sur le nom d’une colonne pour trier (une deuxième fois pour inverser l’ordre, une troisième pour revenir à l’ordre d’origine). Les nombres sont triés comme des nombres.",
+  "column": "Colonne {number}",
+  "stats": "Statistiques de la colonne",
+  "type": "Type",
+  "number": "nombre",
+  "date": "date",
+  "boolean": "booléen",
+  "text": "texte",
+  "empty": "vide",
+  "values": "Valeurs",
+  "filled": {
+    "one": "{n} remplie",
+    "other": "{n} remplies"
+  },
+  "blank": {
+    "one": "{n} vide",
+    "other": "{n} vides"
+  },
+  "unique": {
+    "one": "{n} distincte",
+    "other": "{n} distinctes"
+  },
+  "minMax": "Min. / max.",
+  "meanMedian": "Moyenne / médiane",
+  "sum": "Somme",
+  "earliestLatest": "Première / dernière",
+  "common": "Les plus fréquentes",
+  "notNumbers": {
+    "one": "{n} cellule remplie n’est pas un nombre et n’est pas prise en compte dans ces chiffres.",
+    "other": "{n} cellules remplies ne sont pas des nombres et ne sont pas prises en compte dans ces chiffres."
+  },
+  "cover": {
+    "one": "Les statistiques portent sur la {n} ligne trouvée.",
+    "other": "Les statistiques portent sur les {n} lignes trouvées."
+  },
+  "exportView": "Exporter cette vue en",
+  "exportAll": "Exporter toutes les lignes en",
+  "guard": "Sécuriser l’ouverture dans un tableur (les cellules qui commencent par {signs} ne seront pas exécutées comme des formules)",
+  "arrays": "Sans ligne d’en-têtes, le JSON est exporté sous forme de tableau de tableaux.",
+  "fileName": "donnees"
+}

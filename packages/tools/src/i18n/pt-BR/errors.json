@@ -13,5 +13,9 @@
   "downloadChecksum": "O arquivo baixado não correspondia à soma de verificação publicada, então foi descartado. Tente de novo.",
   "modelNotOpen": "O modelo não está aberto.",
   "speechNotOpen": "O modelo de voz não está aberto.",
-  "captionNotOpen": "O modelo que descreve imagens não está aberto."
+  "captionNotOpen": "O modelo que descreve imagens não está aberto.",
+  "tableNotStarted": "Não foi possível ler o arquivo.",
+  "jsonNotList": "Era esperado um array JSON de objetos (ou de arrays).",
+  "jsonMixedList": "Todos os itens deveriam ser objetos (ou todos deveriam ser arrays).",
+  "jsonBroken": "Este arquivo não é um JSON válido. “Formatar JSON” mostra onde está o erro."
 }

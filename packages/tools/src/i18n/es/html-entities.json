@@ -1,0 +1,13 @@
+{
+  "encode": "Codificar",
+  "decode": "Decodificar",
+  "minimal": "Solo {signs}",
+  "nonAscii": "+ no ASCII",
+  "all": "Todos los símbolos",
+  "named": "Usar nombres como {example}",
+  "text": "Texto",
+  "html": "HTML con entidades",
+  "encoded": "Codificado",
+  "decoded": "Decodificado",
+  "note": "Al cambiar entre Codificar y Decodificar, el resultado pasa a ser la entrada. Escapar solo <code>{signs}</code> basta para que un texto sea seguro dentro de HTML; los otros niveles son para sistemas que no admiten UTF-8."
+}

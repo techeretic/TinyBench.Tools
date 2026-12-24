@@ -1,0 +1,32 @@
+{
+  "mode": "Modus",
+  "validate": "JSON prüfen",
+  "generate": "Schema erzeugen",
+  "draft": "Version",
+  "draft7": "Draft 7",
+  "auto": "Automatisch ({draft})",
+  "formats": "Formate prüfen (E-Mail, Datum, URI …)",
+  "schema": "Schema",
+  "data": "JSON-Daten",
+  "valid": "Gültig: Das JSON entspricht dem Schema (Draft {version}).",
+  "invalid": {
+    "one": "<b>Ungültig:</b> {n} Problem (Draft {version}).",
+    "other": "<b>Ungültig:</b> {n} Probleme (Draft {version})."
+  },
+  "show": "In den Daten zeigen",
+  "at": "Zeile {line}:{column}",
+  "document": "Dokument",
+  "inSchema": "(Schema {path})",
+  "note": "Die Prüfung wird mit der offiziellen JSON-Schema-Testsuite getestet. Ein $ref auf ein anderes Schema funktioniert, wenn es innerhalb des eingefügten Schemas liegt; heruntergeladen wird nichts.",
+  "samples": "Beispiel-JSON",
+  "samplesHint": "Ein Dokument oder ein Array mit Beispieldokumenten.",
+  "each": "Jedes Element des obersten Arrays ist ein Beispiel",
+  "required": "Pflichtfelder: Felder, die in jedem Beispiel stehen",
+  "detectFormats": "Formate erkennen",
+  "enums": "enum für wiederholte Werte",
+  "closed": "Keine weiteren Eigenschaften",
+  "title": "Titel (optional)",
+  "output": "Schema (2020-12)",
+  "noSamples": "Das Array ist leer: Es gibt keine Beispiele zum Auswerten.",
+  "tryIt": "Ein Beispiel damit prüfen"
+}

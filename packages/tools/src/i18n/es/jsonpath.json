@@ -1,0 +1,33 @@
+{
+  "expected": "Falta «{what}».",
+  "expectedEither": "Falta «{a}» o «{b}».",
+  "spaceBefore": "No puede haber espacios antes de $.",
+  "start": "Una consulta JSONPath empieza por $.",
+  "spaceAfter": "No puede haber espacios al final.",
+  "unexpected": "«{what}» no va aquí.",
+  "afterDots": "Después de «..» debe ir un nombre, * o [.",
+  "afterDot": "Después de «.» debe ir un nombre o *.",
+  "selector": "Falta un nombre, un índice, un segmento, * o un filtro con ?.",
+  "indexZeros": "Los índices no pueden empezar por cero ni ser -0.",
+  "indexRange": "El índice está fuera de rango.",
+  "openString": "Cadena sin cerrar.",
+  "badEscape": "Secuencia de escape {escape} incorrecta.",
+  "surrogate": "La secuencia de escape {escape} contiene un sustituto sin pareja.",
+  "unknownEscape": "Secuencia de escape desconocida: {escape}.",
+  "controlChar": "Los caracteres de control deben ir con una secuencia de escape dentro de las cadenas.",
+  "notWhat": "Después de «!» debe ir una consulta, una función o (…).",
+  "notCompare": "«!» no puede negar una comparación; ponla entre paréntesis: {example}.",
+  "returnsValue": "{call} devuelve un valor; compáralo, por ejemplo: {example}.",
+  "literalAlone": "Un literal solo no es una condición; compáralo con algo.",
+  "notSingular": "Solo se puede comparar una consulta singular (un único nombre o índice en cada paso).",
+  "isTest": "{call} es una condición, no un valor, así que no se puede comparar.",
+  "numberZeros": "Los números no pueden empezar por cero.",
+  "unknownFunction": "Función desconocida: {call}. Disponibles: {names}.",
+  "takesQuery": "{call} necesita una consulta.",
+  "arguments": {
+    "one": "{call} necesita {n} argumento.",
+    "other": "{call} necesita {n} argumentos."
+  },
+  "inFilter": "«{what}» no va aquí, dentro del filtro.",
+  "filterEnd": "El filtro termina antes de tiempo."
+}

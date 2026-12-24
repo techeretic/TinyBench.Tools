@@ -1,0 +1,9 @@
+{
+  "sampleBefore": "El veloz zorro marrón\nsalta por encima\ndel perro perezoso.\nFin.",
+  "sampleAfter": "El veloz zorro marrón\nbrinca por encima\ndel perro perezoso.\nFin.\nP. D.: hola",
+  "original": "Original",
+  "changed": "Modificado",
+  "whitespace": "Ignorar los espacios",
+  "case": "Ignorar mayúsculas y minúsculas",
+  "tooLong": "Estos textos son demasiado largos para compararlos en el navegador. Prueba por partes de unos pocos miles de líneas."
+}

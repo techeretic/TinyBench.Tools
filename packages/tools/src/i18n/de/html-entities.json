@@ -1,0 +1,13 @@
+{
+  "encode": "Codieren",
+  "decode": "Decodieren",
+  "minimal": "Nur {signs}",
+  "nonAscii": "+ Nicht-ASCII",
+  "all": "Alle Symbole",
+  "named": "Namen wie {example} verwenden",
+  "text": "Text",
+  "html": "HTML mit Entitäten",
+  "encoded": "Codiert",
+  "decoded": "Decodiert",
+  "note": "Beim Wechsel zwischen „Codieren“ und „Decodieren“ wird die Ausgabe zur Eingabe. Es reicht, nur <code>{signs}</code> zu maskieren, damit Text in HTML sicher ist; die anderen Stufen sind für Systeme, die kein UTF-8 verarbeiten können."
+}
