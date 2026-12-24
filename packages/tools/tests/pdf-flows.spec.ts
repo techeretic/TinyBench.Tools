@@ -201,3 +201,17 @@ test('results keep their own names next to a file that is called “(2)” alrea
   const zip = await download(page, () => page.getByRole('button', { name: 'Download all (ZIP)' }).click());
   expect(Object.keys(unzip(zip.path)).sort()).toEqual(['scan (2).pdf', 'scan (3).pdf', 'scan.pdf']);
 });
+
+test('compressing keeps text only in stamps that come after it, as the page says', async ({ page }) => {
+  const number = { kind: 'page-numbers', options: { format: '{n}' } }, small = { kind: 'compress', options: { level: 'strong' } };
+  for (const [steps, fonts] of [[[small, number], true], [[number, small], false]] as const) {
+    await viaLink(page, { v: 1, name: 'Order', steps: [...steps] });
+    await expect(page.getByText('Put this step before stamps if you want them crisp.')).toBeVisible();
+    await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', F + 'beta.pdf');
+    await page.getByRole('button', { name: 'Run on 1 PDF' }).click();
+    const { path } = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).first().click());
+    const doc = await PDFDocument.load(readFileSync(path));
+    expect(!!doc.getPages()[0].node.normalizedEntries().Font?.keys().length).toBe(fonts);
+    await page.goto('about:blank');
+  }
+});

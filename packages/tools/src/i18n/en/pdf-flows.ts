@@ -50,7 +50,8 @@ export default {
   strong: 'Strong',
   extreme: 'Extreme',
   grayscale: 'Grayscale',
-  lossyNote: 'Lossy levels flatten each page to an image, so text, forms and metadata are lost. Put this step after stamps if you want them crisp.',
+  /** Stamps are the watermark and the page numbers: what comes before this step becomes part of the image. */
+  lossyNote: 'Lossy levels flatten each page to an image, so text, forms and metadata are lost. Put this step before stamps if you want them crisp.',
   mergeNote: 'Combines all the files, in the order dropped, into one PDF. Steps before this run on each file; steps after it run on the merged file.',
   imagesNote: 'Every page becomes an image, so this must be the last step. Very large pages are rendered at a lower resolution to fit memory.',
   // Protect: what it promises, and what it doesn't
