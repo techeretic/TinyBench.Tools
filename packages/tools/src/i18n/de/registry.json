@@ -3024,7 +3024,7 @@
     "summarize-rewrite": {
       "name": "Texte zusammenfassen und umschreiben",
       "summary": "Texte zusammenfassen, umschreiben, Grammatik korrigieren oder in eine E-Mail umwandeln, mit KI auf deinem Gerät.",
-      "description": "Füge Text ein oder lege ein Dokument ab und wähle eine Aktion: eine kurze Zusammenfassung, die Kernpunkte oder alles in einem Satz; kürzer, freundlicher oder förmlicher umschreiben; die Grammatik korrigieren; in eine E-Mail oder einen kurzen Beitrag umwandeln; oder die Aufgaben herausziehen. Ein Sprachmodell läuft auf deinem Gerät, dein Text verlässt es also nicht. Oder du nutzt den KI-Anbieter, den du in AI Chat eingerichtet hast. Die Anweisungen an die KI sind auf Englisch: Bei deutschen Texten kann das Ergebnis englisch oder ungenauer sein, vor allem mit dem kleinen Modell. Umgeschriebene Texte zeigen Wort für Wort, was sich geändert hat. Lange Dokumente werden in Teilen bearbeitet.",
+      "description": "Füge Text ein oder lege ein Dokument ab und wähle eine Aktion: eine kurze Zusammenfassung, die Kernpunkte oder alles in einem Satz; kürzer, freundlicher oder förmlicher umschreiben; die Grammatik korrigieren; in eine E-Mail oder einen kurzen Beitrag umwandeln; oder die Aufgaben herausziehen. Ein Sprachmodell läuft auf deinem Gerät, dein Text verlässt es also nicht. Oder du nutzt den KI-Anbieter, den du im KI-Chat eingerichtet hast. Die Anweisungen an die KI sind auf Englisch: Bei deutschen Texten kann das Ergebnis englisch oder ungenauer sein, vor allem mit dem kleinen Modell. Umgeschriebene Texte zeigen Wort für Wort, was sich geändert hat. Lange Dokumente werden in Teilen bearbeitet.",
       "keywords": [
         "text zusammenfassen",
         "zusammenfassung erstellen",
@@ -3075,7 +3075,7 @@
     "ask-documents": {
       "name": "Fragen an deine Dokumente",
       "summary": "Stelle Fragen zu deinen PDFs und Notizen und erhalte Antworten mit der passenden Seite, auf deinem Gerät. Funktioniert auf Englisch am besten.",
-      "description": "Lege PDF-, Text- oder Markdown-Dateien ab und stelle Fragen dazu. Ein kleines KI-Suchmodell liest deine Dokumente im Browser und findet die Textstellen, die deine Frage beantworten, jede mit einem Link zur Seite. Die Suche funktioniert mit englischen Dokumenten und Fragen am besten; auf Deutsch kann sie Textstellen übersehen. Für eine ausformulierte Antwort nimm ein Sprachmodell, das auf deinem Gerät läuft, oder den KI-Anbieter, den du in AI Chat eingerichtet hast. Er erhält deine Frage, die passenden Textstellen und die Namen ihrer Dateien. Gescannte PDFs können vorher per OCR gelesen werden.",
+      "description": "Lege PDF-, Text- oder Markdown-Dateien ab und stelle Fragen dazu. Ein kleines KI-Suchmodell liest deine Dokumente im Browser und findet die Textstellen, die deine Frage beantworten, jede mit einem Link zur Seite. Die Suche funktioniert mit englischen Dokumenten und Fragen am besten; auf Deutsch kann sie Textstellen übersehen. Für eine ausformulierte Antwort nimm ein Sprachmodell, das auf deinem Gerät läuft, oder den KI-Anbieter, den du im KI-Chat eingerichtet hast. Er erhält deine Frage, die passenden Textstellen und die Namen ihrer Dateien. Gescannte PDFs können vorher per OCR gelesen werden.",
       "keywords": [
         "fragen an pdf",
         "chat mit pdf",
@@ -3099,7 +3099,7 @@
       "faq": [
         {
           "q": "Werden meine Dokumente hochgeladen?",
-          "a": "Nein. Lesen, Indexieren und Suchen passieren in deinem Browser, und der Index bleibt nur in diesem Tab. Mit „KI auf diesem Gerät“ verlässt gar nichts deinen Computer. Mit „Dein KI-Anbieter“ werden deine Frage, die wenigen passenden Textstellen sowie die Dateinamen und Seiten- oder Zeilennummern, von denen sie stammen, an die Adresse gesendet, die du in AI Chat eingerichtet hast. Ein kurzes Dokument kann vollständig in diese Textstellen passen. Sonst wird nichts aus deinen Dateien gesendet."
+          "a": "Nein. Lesen, Indexieren und Suchen passieren in deinem Browser, und der Index bleibt nur in diesem Tab. Mit „KI auf diesem Gerät“ verlässt gar nichts deinen Computer. Mit „Dein KI-Anbieter“ werden deine Frage, die wenigen passenden Textstellen sowie die Dateinamen und Seiten- oder Zeilennummern, von denen sie stammen, an die Adresse gesendet, die du im KI-Chat eingerichtet hast. Ein kurzes Dokument kann vollständig in diese Textstellen passen. Sonst wird nichts aus deinen Dateien gesendet."
         },
         {
           "q": "Kann mein KI-Anbieter sehen, was ich sende?",
@@ -3116,6 +3116,143 @@
         {
           "q": "Was kann das Tool lesen?",
           "a": "PDFs mit Text, reinen Text und Markdown-Dateien. Gescannte PDF-Seiten können vorher per OCR gelesen werden, direkt im Tool."
+        }
+      ]
+    },
+    "token-counter": {
+      "name": "Token-Zähler",
+      "summary": "Zähle die Token in einem Prompt oder in Chatnachrichten mit den Tokenizern mehrerer KI-Modelle, mit Kontext und Kosten.",
+      "description": "Füge einen Prompt, ein Dokument oder Chatnachrichten ein und sieh genau, wie viele Token das für die Tokenizer verbreiteter großer Chatmodelle und Open-Weight-Modelle sind. Sieh, wie viel davon ein Kontextfenster von 8k bis 1M füllt, schätze die Kosten mit den Preisen, die du eingibst, und lass dir die Token selbst anzeigen, einzeln eingefärbt. Die Zählung stimmt genau mit den veröffentlichten Tokenizern überein. Die Tokenizer-Dateien werden einmalig heruntergeladen, und dein Text verlässt dein Gerät nie.",
+      "keywords": [
+        "token zähler",
+        "token zählen",
+        "tokens zählen",
+        "token counter",
+        "token rechner",
+        "tokenizer online",
+        "prompt token zählen",
+        "wie viele token",
+        "prompt kosten berechnen",
+        "kontextfenster rechner",
+        "token pro wort",
+        "chatnachrichten token zählen",
+        "bpe tokenizer",
+        "ki token"
+      ],
+      "howTo": [
+        "Wähle einen Tokenizer und lade ihn einmalig herunter (4 bis 10 MB). Weitere, die du herunterlädst, zählen nebeneinander mit.",
+        "Füge Text ein oder lege eine Datei ab, oder wechsle zu „Chatnachrichten“ und füge eine JSON-Liste mit Nachrichten ein.",
+        "Lies die Anzahl, die Balken der Kontextfenster und die Kosten zu deinen Preisen ab, und setze das Häkchen bei „Token anzeigen“, um zu sehen, wie der Text zerlegt wurde."
+      ],
+      "faq": [
+        {
+          "q": "Sind die Zahlen exakt?",
+          "a": "Ja, für jeden veröffentlichten Tokenizer: Sie stimmen bei unseren Testtexten aus Prosa, Code, vielen Sprachen und Emojis Token für Token mit den Referenzimplementierungen überein. Ein Dienst kann einige eigene Token hinzufügen, für Tool-Definitionen, Bilder oder verborgene Anweisungen."
+        },
+        {
+          "q": "Wie werden Chatnachrichten gezählt?",
+          "a": "Bei den Open-Weight-Tokenizern werden die Nachrichten mit der veröffentlichten Chatvorlage des jeweiligen Modells verpackt, genau so, wie das Modell sie sieht. Wo keine Vorlage veröffentlicht ist, kommen pro Nachricht geschätzte 3 Token und für die Antwort 3 weitere hinzu, und das Ergebnis ist als geschätzt gekennzeichnet."
+        },
+        {
+          "q": "Warum gibt es keine Preise?",
+          "a": "Preise ändern sich oft und hängen vom Tarif ab, deshalb sind keine eingebaut. Gib die Preise pro Million Token ein, die du zahlst; sie werden nur in diesem Browser gespeichert."
+        },
+        {
+          "q": "Wird mein Text hochgeladen?",
+          "a": "Nein. Gezählt wird in deinem Browser. Nur die Tokenizer-Dateien werden heruntergeladen, einmalig, von der auf der Seite angezeigten Adresse."
+        },
+        {
+          "q": "Warum ergibt derselbe Text unterschiedliche Zahlen?",
+          "a": "Jeder Tokenizer hat sein eigenes Vokabular. Größere Vokabulare brauchen meist weniger Token, und am stärksten schwanken andere Sprachen als Englisch, Code und Emojis."
+        }
+      ]
+    },
+    "ai-chat": {
+      "name": "KI-Chat",
+      "summary": "Chatte mit jedem Modell, mit deinem eigenen Schlüssel oder einem lokalen Server. Mit Live-Antworten, Verzweigungen und Anhängen.",
+      "description": "Eine Chat-App, die vollständig in deinem Browser läuft: Verbinde dich mit der Anthropic Messages API, einem beliebigen OpenAI-kompatiblen Endpunkt oder einem lokalen Modellserver wie Ollama oder LM Studio, mit deinem eigenen Schlüssel. Antworten erscheinen, während sie geschrieben werden, mit Markdown und hervorgehobenem Code. Bearbeite eine frühere Nachricht, um eine Verzweigung anzulegen, wiederhole Antworten, hänge Bilder und Textdateien an und behalte deine Chats in diesem Browser, mit Suche, Export und Import.",
+      "keywords": [
+        "ki chat",
+        "chat mit ki",
+        "ai chat",
+        "chat künstliche intelligenz",
+        "chat mit eigenem api schlüssel",
+        "lokales llm chat",
+        "llm chat",
+        "chat client für llm",
+        "ollama web oberfläche",
+        "openai kompatibler chat",
+        "ki chat im browser",
+        "eigener api key"
+      ],
+      "howTo": [
+        "Wähle eine Verbindung (oder füge unter „Verbindungen“ eine hinzu), füge deinen API-Schlüssel ein und lade die Modelle.",
+        "Schreib eine Nachricht: Enter sendet, Umschalt+Enter fügt eine Zeile hinzu, Esc stoppt eine Antwort.",
+        "Bearbeite eine frühere Nachricht, um den Chat zu verzweigen, wechsle mit den Pfeilen zwischen den Versionen und exportiere Chats als Markdown oder JSON."
+      ],
+      "faq": [
+        "network",
+        {
+          "q": "Kann mein KI-Anbieter sehen, was ich sende?",
+          "a": "Ja. Wenn du deinen eigenen KI-Anbieter nutzt, kann er alles lesen, was du ihm sendest, und es möglicherweise speichern oder zum Trainieren von KI verwenden. Das hängt von seinen Datenschutzbestimmungen ab, lies sie also vorher. TinyBench erhält davon nie etwas. Mit einem Modell auf deinem eigenen Gerät vermeidest du das."
+        },
+        {
+          "q": "Wo wird mein API-Schlüssel aufbewahrt?",
+          "a": "Nur in diesem Browser. Standardmäßig bleibt er nur für den geöffneten Tab erhalten; setze das Häkchen bei „Schlüssel in diesem Browser speichern“, um ihn zu behalten. Ein Browser, der deine Tabs wieder öffnet, kann einen nicht gespeicherten Schlüssel zurückbringen. Jeder, der dieses Browserprofil benutzen kann, könnte einen gespeicherten Schlüssel lesen. Nimm deshalb lieber Schlüssel mit einem Ausgabenlimit. „Alle Schlüssel vergessen“ entfernt alle auf einmal, in jedem Tab."
+        },
+        {
+          "q": "Warum scheitert ein Anbieter mit einem CORS-Fehler?",
+          "a": "Manche Anbieter akzeptieren keine Aufrufe von Webseiten. Die Anthropic Messages API schon. Bei lokalen Servern musst du diese Website zulassen: Setze OLLAMA_ORIGINS für Ollama, oder schalte in den Servereinstellungen von LM Studio „Enable CORS“ ein."
+        },
+        {
+          "q": "Funktioniert es offline?",
+          "a": "Ja, mit einem Modell, das auf deinem eigenen Computer läuft (zum Beispiel mit Ollama oder LM Studio). Die Seite selbst funktioniert offline, und nichts verlässt deinen Rechner."
+        },
+        {
+          "q": "Wo werden meine Chats gespeichert?",
+          "a": "In der IndexedDB dieses Browsers. Exportiere sie als JSON, um sie zu sichern oder umzuziehen, und importiere diese Datei anderswo."
+        }
+      ]
+    },
+    "mcp-tester": {
+      "name": "MCP-Server testen",
+      "summary": "Verbinde dich mit einem Model-Context-Protocol-Server, sieh dir seine Tools, Ressourcen und Prompts an und rufe sie auf.",
+      "description": "Teste einen Server für das Model Context Protocol (MCP) in deinem Browser. Verbinde dich über Streamable HTTP oder den älteren Transport HTTP + SSE, sieh dir seine Fähigkeiten an, rufe Tools über Formulare auf, die aus ihren Eingabeschemas entstehen, lies Ressourcen und Vorlagen, rufe Prompts ab und untersuche jede JSON-RPC-Nachricht in einem Protokoll, das du exportieren kannst.",
+      "keywords": [
+        "mcp-server testen",
+        "mcp tester",
+        "mcp inspector",
+        "mcp server test",
+        "model context protocol",
+        "mcp-client",
+        "mcp client online",
+        "mcp-tools",
+        "json-rpc",
+        "streamable http",
+        "mcp-server debuggen"
+      ],
+      "howTo": [
+        "Gib die Server-URL ein (sie endet oft auf /mcp), füge ein Token oder Header hinzu, falls der Server sie braucht, und verbinde dich.",
+        "Wähle ein Tool, fülle das Formular aus, das aus seinem Schema entsteht (oder wechsle zu rohem JSON), und rufe es auf. Ressourcen liest du und Prompts rufst du genauso ab.",
+        "Verfolge im Nachrichtenprotokoll jede Nachricht mit ihren Zeiten und exportiere es als JSON."
+      ],
+      "faq": [
+        "network",
+        {
+          "q": "Kann es sich mit stdio-Servern verbinden?",
+          "a": "Nein. Eine Webseite kann keine Programme auf deinem Computer starten. Betreibe den stdio-Server hinter einer lokalen HTTP-Brücke, die Streamable HTTP spricht, und verbinde dich mit ihr."
+        },
+        {
+          "q": "Kann ich damit Sandy testen?",
+          "a": "Ja, ohne Brücke. Sandy (sandy.prathamesh.dev), ein Assistent in einer Sandbox, der nur mit angegebenen MCP-Servern spricht, kann MCP über HTTP auf deinem eigenen Rechner anbieten: Führe in deiner Sandbox sandy-mcp sandy.json --http 127.0.0.1:7801 --allow-origin gefolgt von der Adresse dieser Website aus, verbinde dich dann hier mit http://127.0.0.1:7801/mcp und rufe zuerst sandy.status auf. Die Schritte stehen auf der Seite unter „Sandy oder einen anderen stdio-Server testen“."
+        },
+        {
+          "q": "Warum schlägt die Verbindung mit einem CORS-Fehler fehl?",
+          "a": "Der Server muss diese Website zulassen: Access-Control-Allow-Origin senden, die Anfrage-Header Mcp-Session-Id, MCP-Protocol-Version, Content-Type und Authorization annehmen und Mcp-Session-Id in Access-Control-Expose-Headers aufführen, damit die Sitzung weiterlaufen kann. Bei einem Server auf deinem eigenen Rechner (localhost oder 127.0.0.1) fragt dein Browser vielleicht auch, ob diese Website auf Geräte in deinem lokalen Netzwerk zugreifen darf; erlaube es, sonst wird die Anfrage blockiert, bevor sie gesendet wird."
+        },
+        {
+          "q": "Wird mein Token gespeichert?",
+          "a": "Nur, wenn du „Token für diesen Server merken“ ankreuzt, und dann wird es nur für diesen Server ausgefüllt. Zuletzt verwendete Server-URLs bleiben in diesem Browser, damit du dich schnell wieder verbinden kannst, aber ohne alles, was nach einem „?“ steht, denn das kann ein Token enthalten."
         }
       ]
     }

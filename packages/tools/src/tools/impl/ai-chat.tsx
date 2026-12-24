@@ -1,16 +1,23 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Button, Checkbox, downloadBlob, ErrorText, Field, Fixed, IconButton, Note, Panel, Row, Stack } from '../../components/ds';
+import { Button, Checkbox, downloadBlob, ErrorText, Field, Fixed, IconButton, Note, OptionalNumberInput, Panel, Row, Stack } from '../../components/ds';
 import ChatMarkdown from '../../components/ChatMarkdown';
 import NetworkNote from '../../components/NetworkNote';
 import ProviderWarning from '../../components/ProviderWarning';
 import {
-  DEFAULT_MODEL, PRESETS, addNode, allConversations, deepest, deleteConversation, explainError, exportJson, forgetAllKeys, getKey, isLocal, keyFor,
+  DEFAULT_MODEL, PRESETS, addNode, allConversations, chatTitle, deepest, deleteConversation, explainError, exportJson, faultOf, faultText, forgetAllKeys, getKey, isLocal, keyFor,
   listModels, loadProfiles, newConversation, onKeysChange, parseImport, path, putConversation, saveProfiles, setKey, siblings, streamChat,
   titleFrom, toMarkdown, uid, type Attachment, type ChatNode, type Conversation, type Profile,
 } from '../../lib/ai-chat';
+import { tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/ai-chat';
+
+const t = messages('ai-chat', en);
 
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
 const MAX_TEXT = 400_000;
+/** Names of APIs, the same in every language. */
+const ADAPTERS = { anthropic: 'Anthropic Messages API', openai: 'OpenAI-compatible Chat Completions' };
 
 const fileToAttachment = (f: File): Promise<Attachment> => new Promise((res, rej) => {
   const r = new FileReader();
@@ -20,9 +27,9 @@ const fileToAttachment = (f: File): Promise<Attachment> => new Promise((res, rej
     r.readAsDataURL(f);
   } else {
     r.onload = () => {
-      const t = String(r.result);
-      if (t.includes('\u0000') || t.length > MAX_TEXT) rej(new Error(`${f.name}: only images (PNG, JPEG, GIF, WebP) and text files up to 400 KB can be attached.`));
-      else res({ kind: 'text', name: f.name, mime: f.type || 'text/plain', data: t });
+      const text = String(r.result);
+      if (text.includes('\u0000') || text.length > MAX_TEXT) rej(new Error(t('wrongFile', { name: f.name })));
+      else res({ kind: 'text', name: f.name, mime: f.type || 'text/plain', data: text });
     };
     r.readAsText(f);
   }
@@ -99,7 +106,7 @@ export default function AiChat() {
     const history = path(c);
     const node = addNode(c, { parent: c.leaf, role: 'assistant', text: '', model: c.model });
     setConv(c);
-    setBusy(true); setFailure([]); setAnnounce('Waiting for the reply…');
+    setBusy(true); setFailure([]); setAnnounce(t('waiting'));
     const ctrl = new AbortController();
     abort.current = ctrl;
     let text = '', thinking = '', frame = 0;
@@ -109,19 +116,19 @@ export default function AiChat() {
     try {
       const r = await streamChat({
         profile, key, model: c.model, system: c.system, params: c.params, messages: history, signal: ctrl.signal,
-        onText: (t) => { text += t; schedule(); }, onThinking: (t) => { thinking += t; schedule(); },
+        onText: (s) => { text += s; schedule(); }, onThinking: (s) => { thinking += s; schedule(); },
       });
       Object.assign(node, { text, thinking: thinking || undefined, usage: r.usage, stop: r.stop, model: r.model ?? c.model });
-      setAnnounce(r.stop === 'refusal' ? 'The model declined to answer.' : `Reply finished. ${text.slice(0, 400)}`);
+      setAnnounce(r.stop === 'refusal' ? t('declined') : t('finished', { text: text.slice(0, 400) }));
     } catch (e) {
       if (ctrl.signal.aborted) {
         Object.assign(node, { text, thinking: thinking || undefined, stop: 'stopped' });
-        setAnnounce('Stopped.');
+        setAnnounce(t('stopped'));
       } else {
         const why = explainError(e, profile);
-        Object.assign(node, { text, error: why[0] });
+        Object.assign(node, { text, error: faultOf(e, profile) });
         setFailure(why);
-        setAnnounce(`Error: ${why[0]}`);
+        setAnnounce(t('error', { reason: why[0] }));
       }
     } finally {
       cancelAnimationFrame(frame);
@@ -185,7 +192,7 @@ export default function AiChat() {
         setConvField({ model: pick });
         updateProfile({ ...profile, model: pick });
       }
-      setAnnounce(`${ms.length} models loaded.`);
+      setAnnounce(t('modelsLoaded', { n: ms.length }));
     } catch (e) {
       setModelErr(explainError(e, profile));
     } finally { setLoadingModels(false); }
@@ -208,7 +215,7 @@ export default function AiChat() {
     moveTo(p);
   };
   const removeProfile = () => {
-    if (!profile || profiles.length < 2 || !confirm(`Delete the connection “${profile.name}”?`)) return;
+    if (!profile || profiles.length < 2 || !confirm(t('confirmConnection', { name: profile.name }))) return;
     setKey(profile, '');
     const ps = profiles.filter((p) => p.id !== profile.id);
     setProfiles(ps); saveProfiles(ps);
@@ -222,7 +229,7 @@ export default function AiChat() {
   const newChat = () => { if (busy) return; setConv(newConversation(profile ?? profiles[0])); setFailure([]); composer.current?.focus(); };
   const openChat = (c: Conversation) => { if (busy) return; setConv(c); setFailure([]); setEditing(null); };
   const removeChat = async (c: Conversation) => {
-    if (!confirm(`Delete “${c.title}”?`)) return;
+    if (!confirm(t('confirmDelete', { name: chatTitle(c) }))) return;
     deleted.current.add(c.id);
     if (conv?.id === c.id) abort.current?.abort();
     await deleteConversation(c.id);
@@ -232,8 +239,9 @@ export default function AiChat() {
   };
   const rename = async (c: Conversation, title: string) => {
     setRenaming(null);
-    const t = title.trim() || c.title;
-    const next = { ...c, title: t };
+    // Leaving the name as it is keeps the saved one, which can be an id of ours ("New chat").
+    const name = title.trim();
+    const next = { ...c, title: !name || name === chatTitle(c) ? c.title : name };
     await putConversation(next);
     setConvs((cs) => cs.map((x) => (x.id === c.id ? next : x)));
     if (conv?.id === c.id) setConv(next);
@@ -244,15 +252,15 @@ export default function AiChat() {
       for (const c of list) await putConversation(c);
       const cs = await allConversations();
       setConvs(cs); setConv(list[0]);
-      setAnnounce(`Imported ${list.length} conversation${list.length === 1 ? '' : 's'}.`);
+      setAnnounce(t('imported', { n: list.length }));
     } catch (e) { setFailure([(e as Error).message]); }
   };
-  const fileBase = (c: Conversation) => c.title.replace(/[^\w-]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'chat';
+  const fileBase = (c: Conversation) => chatTitle(c).normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\w-]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || t('oneFile');
 
-  const shown = convs.filter((c) => !query.trim() || c.title.toLowerCase().includes(query.toLowerCase())
+  const shown = convs.filter((c) => !query.trim() || chatTitle(c).toLowerCase().includes(query.toLowerCase())
     || Object.values(c.nodes).some((n) => n.text.toLowerCase().includes(query.toLowerCase())));
 
-  if (!conv || !profile) return <Note>Loading…</Note>;
+  if (!conv || !profile) return <Note>{t('loading')}</Note>;
 
   const lastAssistant = [...msgs].reverse().find((m) => m.role === 'assistant');
 
@@ -261,60 +269,60 @@ export default function AiChat() {
       <Panel>
         <Stack>
           <Row align="end">
-            <Field label="Connection" htmlFor="ai-profile">
+            <Field label={t('connection')} htmlFor="ai-profile">
               <select id="ai-profile" value={adrift ? '' : profile.id} disabled={busy} onChange={(e) => pickProfile(e.target.value)}>
-                {adrift && <option value="" disabled>Choose a connection</option>}
+                {adrift && <option value="" disabled>{t('chooseConnection')}</option>}
                 {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
             </Field>
-            <Field label="Model" htmlFor="ai-model">
+            <Field label={t('model')} htmlFor="ai-model">
               <input id="ai-model" list="ai-models" spellCheck={false} autoComplete="off" value={conv.model} disabled={busy || adrift}
-                placeholder={profile.adapter === 'anthropic' ? 'claude-opus-5-5' : 'Load models, or type a name'}
+                placeholder={profile.adapter === 'anthropic' ? DEFAULT_MODEL : t('modelPlaceholder')}
                 onChange={(e) => { setConvField({ model: e.target.value }); updateProfile({ ...profile, model: e.target.value }); }} />
               <datalist id="ai-models">{models.map((m) => <option key={m} value={m} />)}</datalist>
             </Field>
-            <Fixed><Button onClick={loadModelList} disabled={loadingModels || busy || adrift}>{loadingModels ? 'Loading…' : 'Load models'}</Button></Fixed>
-            <Fixed><Button variant={manage ? 'primary' : 'default'} aria-expanded={manage} onClick={() => setManage(!manage)}>Connections</Button></Fixed>
+            <Fixed><Button onClick={loadModelList} disabled={loadingModels || busy || adrift}>{loadingModels ? t('loading') : t('loadModels')}</Button></Fixed>
+            <Fixed><Button variant={manage ? 'primary' : 'default'} aria-expanded={manage} onClick={() => setManage(!manage)}>{t('connections')}</Button></Fixed>
           </Row>
           {!profile.keyless && (
             <Row align="end">
-              <Field label={`API key for ${profile.name}`} htmlFor="ai-key">
-                <input id="ai-key" type="password" autoComplete="off" spellCheck={false} value={keyText} onChange={(e) => changeKey(e.target.value)} placeholder="Kept for this tab only" />
+              <Field label={t('apiKey', { name: profile.name })} htmlFor="ai-key">
+                <input id="ai-key" type="password" autoComplete="off" spellCheck={false} value={keyText} onChange={(e) => changeKey(e.target.value)} placeholder={t('keyPlaceholder')} />
               </Field>
-              <Checkbox atInput label="Save the key in this browser" checked={!!profile.saveKey} onChange={(e) => toggleSaveKey(e.target.checked)} />
+              <Checkbox atInput label={t('saveKey')} checked={!!profile.saveKey} onChange={(e) => toggleSaveKey(e.target.checked)} />
             </Row>
           )}
-          {adrift && <Note role="status" data-testid="ai-moved">This chat’s connection isn’t in this browser. Choose one above to go on. Your next message sends it the whole chat.</Note>}
-          {!adrift && moved?.chat === conv.id && <Note role="status" data-testid="ai-moved">This chat was started with another connection. Your next message sends the whole chat to {profile.name}.</Note>}
-          <NetworkNote what="the whole chat up to that point, with its attachments, their file names and the system prompt," />
+          {adrift && <Note role="status" data-testid="ai-moved">{t('connectionGone')}</Note>}
+          {!adrift && moved?.chat === conv.id && <Note role="status" data-testid="ai-moved">{t('connectionChanged', { name: profile.name })}</Note>}
+          <NetworkNote what={t('wholeChat')} />
           <ProviderWarning baseUrl={profile.baseUrl} />
           {modelErr.length > 0 && <div className="api-fail" role="alert"><ErrorText>{modelErr[0]}</ErrorText><ul>{modelErr.slice(1).map((m) => <li key={m}>{m}</li>)}</ul></div>}
           {manage && (
             <fieldset className="sf-object ai-manage">
-              <legend>Connection settings</legend>
+              <legend>{t('settings')}</legend>
               <Row>
-                <Field label="Name" htmlFor="ai-p-name"><input id="ai-p-name" value={profile.name} onChange={(e) => updateProfile({ ...profile, name: e.target.value })} /></Field>
-                <Field label="API type" htmlFor="ai-p-adapter">
+                <Field label={t('name')} htmlFor="ai-p-name"><input id="ai-p-name" value={profile.name} onChange={(e) => updateProfile({ ...profile, name: e.target.value })} /></Field>
+                <Field label={t('apiType')} htmlFor="ai-p-adapter">
                   <select id="ai-p-adapter" value={profile.adapter} onChange={(e) => updateProfile({ ...profile, adapter: e.target.value as Profile['adapter'] })}>
-                    <option value="anthropic">Anthropic Messages API</option>
-                    <option value="openai">OpenAI-compatible Chat Completions</option>
+                    <option value="anthropic">{ADAPTERS.anthropic}</option>
+                    <option value="openai">{ADAPTERS.openai}</option>
                   </select>
                 </Field>
               </Row>
-              <Field label="Base URL" htmlFor="ai-p-url" hint={profile.adapter === 'openai' ? 'Up to and including /v1, e.g. http://localhost:11434/v1' : 'Leave as is unless you use a gateway.'}>
+              <Field label={t('baseUrl')} htmlFor="ai-p-url" hint={profile.adapter === 'openai' ? t('baseUrlOpenai', { path: '/v1', example: 'http://localhost:11434/v1' }) : t('baseUrlAnthropic')}>
                 <input id="ai-p-url" type="url" spellCheck={false} value={profile.baseUrl} onChange={(e) => updateProfile({ ...profile, baseUrl: e.target.value })} />
               </Field>
-              <Checkbox label="No key needed (local server)" checked={!!profile.keyless} onChange={(e) => updateProfile({ ...profile, keyless: e.target.checked })} />
+              <Checkbox label={t('keyless')} checked={!!profile.keyless} onChange={(e) => updateProfile({ ...profile, keyless: e.target.checked })} />
               <Row align="center">
-                <span className="note">Add:</span>
-                {PRESETS.map((p, i) => <Button key={p.label} compact onClick={() => addPreset(i)}>{p.label}</Button>)}
+                <span className="note">{t('add')}</span>
+                {PRESETS.map((p, i) => <Button key={i} compact onClick={() => addPreset(i)}>{p.label()}</Button>)}
               </Row>
               <Row align="center">
-                <Button compact disabled={profiles.length < 2} onClick={removeProfile}>Delete this connection</Button>
-                <Button compact onClick={() => { forgetAllKeys(); setKeyText(''); updateProfile({ ...profile, saveKey: false }); setAnnounce('All keys forgotten.'); }}>Forget all keys</Button>
+                <Button compact disabled={profiles.length < 2} onClick={removeProfile}>{t('deleteConnection')}</Button>
+                <Button compact onClick={() => { forgetAllKeys(); setKeyText(''); updateProfile({ ...profile, saveKey: false }); setAnnounce(t('keysForgotten')); }}>{t('forgetKeys')}</Button>
               </Row>
-              <Note>Keys stay in this browser. Unless you choose to save one, it is kept for this tab only. A browser that reopens your tabs can bring it back, so on a shared computer use “Forget all keys”. A saved key can be read by anyone who can use this browser profile, so prefer keys with a spending limit.</Note>
-              {isLocal(profile.baseUrl) && <Note>Local servers must allow this site (CORS). Ollama: set OLLAMA_ORIGINS={typeof location !== 'undefined' ? location.origin : ''} and restart it. LM Studio: turn on “Enable CORS” in the server settings.</Note>}
+              <Note>{t('keyNote')}</Note>
+              {isLocal(profile.baseUrl) && <Note>{t('localNote', { setting: `OLLAMA_ORIGINS=${location.origin}` })}</Note>}
             </fieldset>
           )}
         </Stack>
@@ -322,51 +330,51 @@ export default function AiChat() {
       <p className="sr-only" role="status" aria-live="polite">{announce}</p>
 
       <div className="ai-layout">
-        <nav className="ai-side" aria-label="Conversations">
-          <Button variant="primary" icon="plus" onClick={newChat} disabled={busy}>New chat</Button>
-          <input type="search" aria-label="Search conversations" placeholder="Search chats" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <nav className="ai-side" aria-label={t('conversations')}>
+          <Button variant="primary" icon="plus" onClick={newChat} disabled={busy}>{t('newChat')}</Button>
+          <input type="search" aria-label={t('searchLabel')} placeholder={t('searchPlaceholder')} value={query} onChange={(e) => setQuery(e.target.value)} />
           <ul className="ai-convs">
             {shown.map((c) => (
               <li key={c.id} className={c.id === conv.id ? 'on' : ''}>
                 {renaming === c.id ? (
-                  <input aria-label="Chat name" autoFocus defaultValue={c.title} onBlur={(e) => rename(c, e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') rename(c, e.currentTarget.value); if (e.key === 'Escape') setRenaming(null); }} />
+                  <input aria-label={t('chatName')} autoFocus defaultValue={chatTitle(c)} onBlur={(e) => rename(c, e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') rename(c, e.currentTarget.value); if (e.key === 'Escape') setRenaming(null); }} />
                 ) : (
-                  <button type="button" className="ai-conv" aria-current={c.id === conv.id} onClick={() => openChat(c)}>{c.title}</button>
+                  <button type="button" className="ai-conv" aria-current={c.id === conv.id} onClick={() => openChat(c)}>{chatTitle(c)}</button>
                 )}
-                <IconButton icon="edit" label={`Rename ${c.title}`} className="ghost compact" onClick={() => setRenaming(c.id)} />
-                <IconButton icon="trash" label={`Delete ${c.title}`} className="ghost compact" onClick={() => removeChat(c)} />
+                <IconButton icon="edit" label={t('rename', { name: chatTitle(c) })} className="ghost compact" onClick={() => setRenaming(c.id)} />
+                <IconButton icon="trash" label={t('delete', { name: chatTitle(c) })} className="ghost compact" onClick={() => removeChat(c)} />
               </li>
             ))}
-            {!shown.length && <li className="note">{convs.length ? 'No matches.' : 'Your chats are kept in this browser.'}</li>}
+            {!shown.length && <li className="note">{convs.length ? t('noMatches') : t('noChats')}</li>}
           </ul>
           <div className="ai-io">
-            <Button compact icon="download" disabled={!convs.length} onClick={() => downloadBlob(new Blob([exportJson(convs)], { type: 'application/json' }), 'chats.json')}>Export all</Button>
-            <label className="btn compact">Import<input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} /></label>
+            <Button compact icon="download" disabled={!convs.length} onClick={() => downloadBlob(new Blob([exportJson(convs)], { type: 'application/json' }), `${t('allFile')}.json`)}>{t('exportAll')}</Button>
+            <label className="btn compact">{t('import')}<input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} /></label>
           </div>
         </nav>
 
-        <section className="ai-main" aria-label="Chat">
+        <section className="ai-main" aria-label={t('chat')}>
           <details className="ai-settings">
-            <summary>Chat settings{conv.system.trim() ? ' · system prompt set' : ''}</summary>
+            <summary>{conv.system.trim() ? t('chatSettingsSystem') : t('chatSettings')}</summary>
             <Stack>
-              <Field label="System prompt" htmlFor="ai-system"><textarea id="ai-system" value={conv.system} onChange={(e) => setConvField({ system: e.target.value })} placeholder="Optional instructions for the whole chat" /></Field>
+              <Field label={t('system')} htmlFor="ai-system"><textarea id="ai-system" value={conv.system} onChange={(e) => setConvField({ system: e.target.value })} placeholder={t('systemPlaceholder')} /></Field>
               <Row>
-                <Field label="Temperature" htmlFor="ai-temp" hint="Blank = the model’s default. Newer Claude models don’t accept it.">
-                  <input id="ai-temp" type="number" min={0} max={2} step={0.1} value={conv.params.temperature ?? ''} onChange={(e) => setConvField({ params: { ...conv.params, temperature: e.target.value === '' ? undefined : Number(e.target.value) } })} />
+                <Field label={t('temperature')} htmlFor="ai-temp" hint={t('temperatureHint')}>
+                  <OptionalNumberInput id="ai-temp" min={0} max={2} value={conv.params.temperature} onValue={(temperature) => setConvField({ params: { ...conv.params, temperature } })} />
                 </Field>
-                <Field label="Max tokens" htmlFor="ai-max" hint="Blank = a sensible default.">
-                  <input id="ai-max" type="number" min={1} step={1} value={conv.params.maxTokens ?? ''} onChange={(e) => setConvField({ params: { ...conv.params, maxTokens: e.target.value === '' ? undefined : Math.max(1, Math.trunc(Number(e.target.value))) } })} />
+                <Field label={t('maxTokens')} htmlFor="ai-max" hint={t('maxTokensHint')}>
+                  <OptionalNumberInput id="ai-max" whole min={1} value={conv.params.maxTokens} onValue={(maxTokens) => setConvField({ params: { ...conv.params, maxTokens } })} />
                 </Field>
               </Row>
               <Row align="center">
-                <Button compact icon="download" disabled={!msgs.length} onClick={() => downloadBlob(new Blob([toMarkdown(conv)], { type: 'text/markdown' }), `${fileBase(conv)}.md`)}>Export Markdown</Button>
-                <Button compact icon="download" disabled={!msgs.length} onClick={() => downloadBlob(new Blob([exportJson([conv])], { type: 'application/json' }), `${fileBase(conv)}.json`)}>Export JSON</Button>
+                <Button compact icon="download" disabled={!msgs.length} onClick={() => downloadBlob(new Blob([toMarkdown(conv)], { type: 'text/markdown' }), `${fileBase(conv)}.md`)}>{t('exportMarkdown')}</Button>
+                <Button compact icon="download" disabled={!msgs.length} onClick={() => downloadBlob(new Blob([exportJson([conv])], { type: 'application/json' }), `${fileBase(conv)}.json`)}>{t('exportJson')}</Button>
               </Row>
             </Stack>
           </details>
 
-          <ol className="ai-thread" aria-label="Messages">
-            {msgs.length === 0 && <li className="ai-empty note">Ask anything. Enter sends, Shift+Enter adds a line, Esc stops a reply.</li>}
+          <ol className="ai-thread" aria-label={t('messages')}>
+            {msgs.length === 0 && <li className="ai-empty note">{t('empty')}</li>}
             {msgs.map((m) => {
               const sibs = siblings(conv, m);
               const idx = sibs.findIndex((s) => s.id === m.id);
@@ -375,40 +383,40 @@ export default function AiChat() {
               const thinking = isLive ? live.thinking : m.thinking;
               return (
                 <li key={m.id} className={`ai-msg ${m.role}`} data-testid={`msg-${m.role}`}>
-                  <div className="ai-who">{m.role === 'user' ? 'You' : (m.model || 'Assistant')}</div>
+                  <div className="ai-who">{m.role === 'user' ? t('you') : (m.model || t('assistant'))}</div>
                   {editing?.id === m.id ? (
                     <Stack>
-                      <textarea aria-label="Edit message" value={editing.text} autoFocus onChange={(e) => setEditing({ ...editing, text: e.target.value })}
+                      <textarea aria-label={t('editMessage')} value={editing.text} autoFocus onChange={(e) => setEditing({ ...editing, text: e.target.value })}
                         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saveEdit(); } if (e.key === 'Escape') { e.stopPropagation(); setEditing(null); } }} />
-                      <Row align="center"><Button variant="primary" compact onClick={saveEdit}>Save and send</Button><Button compact onClick={() => setEditing(null)}>Cancel</Button></Row>
+                      <Row align="center"><Button variant="primary" compact onClick={saveEdit}>{t('saveAndSend')}</Button><Button compact onClick={() => setEditing(null)}>{tu('cancel')}</Button></Row>
                     </Stack>
                   ) : (
                     <>
                       {m.attachments?.map((a) => a.kind === 'image'
                         ? <img key={a.name} className="ai-img" src={`data:${a.mime};base64,${a.data}`} alt={a.name} />
                         : <span key={a.name} className="chip static">{a.name}</span>)}
-                      {thinking && <details className="ai-thinking"><summary>Reasoning</summary><p>{thinking}</p></details>}
+                      {thinking && <details className="ai-thinking"><summary>{t('reasoning')}</summary><p>{thinking}</p></details>}
                       {m.role === 'user' ? <p className="ai-user-text">{m.text}</p> : text ? <ChatMarkdown text={text} /> : isLive ? <Note>…</Note> : null}
-                      {m.error && <p className="error">{m.error}</p>}
-                      {m.stop === 'stopped' && <Note>Stopped.</Note>}
-                      {m.stop === 'refusal' && <Note>The model declined to answer this.</Note>}
-                      {(m.stop === 'max_tokens' || m.stop === 'length') && <Note>Cut off at the token limit.</Note>}
+                      {m.error && <p className="error">{faultText(m.error)}</p>}
+                      {m.stop === 'stopped' && <Note>{t('stopped')}</Note>}
+                      {m.stop === 'refusal' && <Note>{t('refused')}</Note>}
+                      {(m.stop === 'max_tokens' || m.stop === 'length') && <Note>{t('cutOff')}</Note>}
                     </>
                   )}
                   {!isLive && editing?.id !== m.id && (
                     <div className="ai-tools">
                       {sibs.length > 1 && (
                         <span className="ai-branch">
-                          <IconButton icon="chevronLeft" label="Previous version" className="ghost compact" disabled={idx === 0 || busy} onClick={() => showSibling(m, -1)} />
-                          <span aria-label={`Version ${idx + 1} of ${sibs.length}`}>{idx + 1}/{sibs.length}</span>
-                          <IconButton icon="chevronRight" label="Next version" className="ghost compact" disabled={idx === sibs.length - 1 || busy} onClick={() => showSibling(m, 1)} />
+                          <IconButton icon="chevronLeft" label={t('previousVersion')} className="ghost compact" disabled={idx === 0 || busy} onClick={() => showSibling(m, -1)} />
+                          <span aria-label={t('versionOf', { number: idx + 1, total: sibs.length })}>{idx + 1}/{sibs.length}</span>
+                          <IconButton icon="chevronRight" label={t('nextVersion')} className="ghost compact" disabled={idx === sibs.length - 1 || busy} onClick={() => showSibling(m, 1)} />
                         </span>
                       )}
-                      {m.role === 'user' && <Button compact className="ghost" disabled={busy || adrift} onClick={() => setEditing({ id: m.id, text: m.text })}>Edit</Button>}
-                      {m.role === 'assistant' && m.id === lastAssistant?.id && <Button compact className="ghost" disabled={busy || adrift} onClick={() => retry(m)}>Retry</Button>}
+                      {m.role === 'user' && <Button compact className="ghost" disabled={busy || adrift} onClick={() => setEditing({ id: m.id, text: m.text })}>{t('edit')}</Button>}
+                      {m.role === 'assistant' && m.id === lastAssistant?.id && <Button compact className="ghost" disabled={busy || adrift} onClick={() => retry(m)}>{t('retry')}</Button>}
                       {m.role === 'assistant' && m.text && <CopyText text={m.text} />}
                       {m.usage && (m.usage.input !== undefined || m.usage.output !== undefined) && (
-                        <span className="note ai-usage">{m.usage.input ?? '?'} in · {m.usage.output ?? '?'} out tokens</span>
+                        <span className="note ai-usage">{t('usage', { input: m.usage.input ?? '?', output: m.usage.output ?? '?' })}</span>
                       )}
                     </div>
                   )}
@@ -428,19 +436,19 @@ export default function AiChat() {
           <div className="ai-composer">
             {files.length > 0 && (
               <div className="chips flush">
-                {files.map((f, i) => <button key={i} type="button" className="chip" aria-label={`Remove ${f.name}`} onClick={() => setFiles(files.filter((_, j) => j !== i))}>{f.name} ×</button>)}
+                {files.map((f, i) => <button key={i} type="button" className="chip" aria-label={tu('removeItem', { item: f.name })} onClick={() => setFiles(files.filter((_, j) => j !== i))}>{f.name} ×</button>)}
               </div>
             )}
             <ErrorText>{fileErr}</ErrorText>
-            <label htmlFor="ai-input" className="sr-only">Message</label>
-            <textarea id="ai-input" ref={composer} rows={3} value={input} placeholder={profile.keyless || keyText ? 'Message' : 'Add an API key above, then type a message'}
+            <label htmlFor="ai-input" className="sr-only">{t('message')}</label>
+            <textarea id="ai-input" ref={composer} rows={3} value={input} placeholder={profile.keyless || keyText ? t('message') : t('needKey')}
               onChange={(e) => setInput(e.target.value)} onKeyDown={onComposerKey}
               onPaste={async (e) => {
                 const imgs = [...e.clipboardData.files].filter((f) => IMAGE_TYPES.includes(f.type));
                 if (imgs.length) { e.preventDefault(); setFiles([...files, ...(await Promise.all(imgs.map(fileToAttachment)))]); }
               }} />
             <Row align="center">
-              <label className="btn compact">Attach<input type="file" multiple className="sr-only" onChange={async (e) => {
+              <label className="btn compact">{t('attach')}<input type="file" multiple className="sr-only" onChange={async (e) => {
                 const list = [...(e.target.files ?? [])];
                 e.target.value = '';
                 setFileErr('');
@@ -449,8 +457,8 @@ export default function AiChat() {
                 setFiles((fs) => [...fs, ...ok]);
               }} /></label>
               <Fixed push>
-                {busy ? <Button onClick={stop} icon="stop">Stop</Button>
-                  : <Button variant="primary" icon="send" disabled={adrift || (!input.trim() && !files.length)} onClick={send}>Send</Button>}
+                {busy ? <Button onClick={stop} icon="stop">{tu('stop')}</Button>
+                  : <Button variant="primary" icon="send" disabled={adrift || (!input.trim() && !files.length)} onClick={send}>{t('send')}</Button>}
               </Fixed>
             </Row>
           </div>
@@ -462,5 +470,5 @@ export default function AiChat() {
 
 function CopyText({ text }: { text: string }) {
   const [done, setDone] = useState(false);
-  return <Button compact className="ghost" onClick={() => navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); })}>{done ? 'Copied' : 'Copy'}</Button>;
+  return <Button compact className="ghost" onClick={() => navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); })}>{done ? tu('copied') : tu('copy')}</Button>;
 }

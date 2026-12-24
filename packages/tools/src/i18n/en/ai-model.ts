@@ -27,6 +27,8 @@ export default {
   noSpace: 'Not enough free storage for this model: it needs {need} and the browser allows {have} more.',
   stopped: 'The download stopped.',
   notStarted: 'The model could not start.',
+  /** It was deleted while the tool was open. */
+  notSaved: 'This model is not downloaded yet.',
   // In the tools: before the download, and while the model loads
   needed: 'Download the model above first.',
   starting: 'Starting the model…',

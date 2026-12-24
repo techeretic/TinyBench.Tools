@@ -8,7 +8,7 @@ import ProviderWarning from './ProviderWarning';
 import { Field, Fixed, Note, Row, Segmented } from './ds';
 import { checkModel, deviceInfo, useModel, type ModelState } from '../lib/ai-runtime';
 import { isModelSaved, modelSpec } from '../lib/ai-models';
-import { getKey, keyFor, loadProfiles, streamChat, uid, type Profile } from '../lib/ai-chat';
+import { explainError, getKey, keyFor, loadProfiles, streamChat, uid, type Profile } from '../lib/ai-chat';
 import { chatPrompt } from '../lib/llm';
 import { LocalModel } from '../lib/local-llm';
 import { toolsConfig } from '../config';
@@ -105,7 +105,8 @@ export function useLlm(initial: Engine = 'local'): Llm {
         signal: abort.current.signal, onText: (d) => { text += d; onText(text); },
       });
     } catch (e) {
-      if ((e as Error).name !== 'AbortError') throw e;
+      // The browser's own words for a server that can't be reached say little, in the browser's language.
+      if ((e as Error).name !== 'AbortError') throw (e as { status?: number }).status ? e : new Error(explainError(e, profile).slice(0, 2).join(' '));
     }
     const by = profile.name + (profile.model ? ` (${profile.model})` : '');
     return { text, info: t('doneBy', { provider: by }), by, cancelled: stopped.current };

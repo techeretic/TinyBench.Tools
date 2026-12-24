@@ -67,6 +67,36 @@ test('chat messages: exact by template, estimated without one', async ({ page })
   await expect(page.getByText(/published chat template/)).toBeVisible();
   await page.getByLabel('Messages as JSON').fill('[{"content": "no role"}]');
   await expect(page.getByText('Message 1 has no "role".')).toBeVisible();
+  await page.getByLabel('Messages as JSON').fill('{"x": 1}');
+  await expect(page.getByText('Expected an array of messages, or an object with a "messages" array.')).toBeVisible();
+  await page.getByLabel('Messages as JSON').fill('[{]');
+  await expect(page.getByText('Not valid JSON: Expected a quoted name (line 1, column 3)')).toBeVisible();
+});
+
+test('a count that no longer fits the messages goes away, and so does an error', async ({ page }) => {
+  await openTool(page, 'token-counter');
+  await seed(page, ['tok-152k-v1']);
+  await page.evaluate(async () => {
+    const dir = await (await (await navigator.storage.getDirectory()).getDirectoryHandle('ai-models')).getDirectoryHandle('tok-152k-v1');
+    const w = await (await dir.getFileHandle('tokenizer_config.json')).createWritable();
+    await w.write(JSON.stringify({ chat_template: "{% if messages[0]['role'] == 'odd' %}{{ raise_exception('No odd roles') }}{% endif %}{{ messages[0]['content'] }}" }));
+    await w.close();
+  });
+  await page.reload();
+  await page.getByLabel('Tokenizer', { exact: true }).selectOption('tok-152k-v1');
+  await page.getByRole('radio', { name: 'Chat messages (JSON)' }).click();
+  const input = page.getByLabel('Messages as JSON');
+  await input.fill('[{"role": "user", "content": "hello"}]');
+  await expect(page.getByTestId('tc-tokens')).toBeVisible();
+  await input.fill('[{"content": "no role"}]');
+  await expect(page.locator('.error')).toBeVisible();
+  await expect(page.getByTestId('tc-tokens')).toHaveCount(0);
+  await input.fill('[{"role": "odd", "content": "hello"}]');
+  await expect(page.locator('.error')).toContainText('No odd roles');
+  await expect(page.getByTestId('tc-tokens')).toHaveCount(0);
+  await input.fill('[{"role": "user", "content": "hello"}]');
+  await expect(page.getByTestId('tc-tokens')).toBeVisible();
+  await expect(page.locator('.error')).toHaveCount(0);
 });
 
 test('cost from your own prices, kept on this device', async ({ page }) => {
@@ -82,6 +112,25 @@ test('cost from your own prices, kept on this device', async ({ page }) => {
   await page.reload();
   await expect(page.getByLabel('Name 1')).toHaveValue('mine');
   await expect(page.getByLabel('Price per million tokens 2')).toHaveValue('1000000');
+});
+
+test('a price with a decimal comma', async ({ page }) => {
+  await ready(page);
+  await page.goto('/tools/token-counter/?lang=de', { waitUntil: 'networkidle' });
+  await page.locator('#tc-text').fill(TEXT);
+  await expect(page.getByTestId('tc-tokens')).toHaveText('33');
+  const price = page.locator('.tc-prices input').nth(1);
+  await price.pressSequentially('2,5');
+  await price.blur();
+  await expect(price).toHaveValue('2,5');
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('tb:token-counter:prices')!)[0].perMillion);
+  expect(await saved()).toBe(2.5);
+  // What isn't a price changes nothing, and an empty field is no price.
+  await price.fill('abc');
+  await expect(price).toHaveAttribute('aria-invalid', 'true');
+  expect(await saved()).toBe(2.5);
+  await price.fill('');
+  expect(await saved()).toBe(0);
 });
 
 test('the download notice names the exact tokenizer, and nothing counts before a download', async ({ page }) => {
@@ -120,8 +169,8 @@ test('tokenizer features: chained splits, gaps kept, whole words first, byte pie
 
 test('messages, estimates and money', () => {
   expect(parseMessages('[{"role":"user","content":"hi","name":"ann"}]').messages).toEqual([{ role: 'user', content: 'hi', name: 'ann' }]);
-  expect(() => parseMessages('{"x":1}')).toThrow(/array of messages/);
-  expect(() => parseMessages('{')).toThrow(/Not valid JSON/);
+  expect(() => parseMessages('{"x":1}')).toThrow(expect.objectContaining({ key: 'notList' }));
+  expect(() => parseMessages('{')).toThrow(expect.objectContaining({ key: 'notJson' }));
   const count = (s: string) => s.length;
   expect(estimateChat([{ role: 'user', content: 'abcd' }, { role: 'assistant', content: 'xy', name: 'b' }], count)).toBe(3 + (3 + 4 + 4) + (3 + 9 + 2 + 2));
   expect(formatMoney(cost(1500, 2.5))).toBe('0.0037');

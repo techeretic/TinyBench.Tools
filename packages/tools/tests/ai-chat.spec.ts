@@ -142,6 +142,28 @@ for (const adapter of ['anthropic', 'openai'] as const) {
   });
 }
 
+test('temperature and token limit with a decimal comma, and back to the default', async ({ page }) => {
+  const { bodies } = await mockAnthropic(page);
+  await page.goto('/tools/ai-chat/?lang=de', { waitUntil: 'networkidle' });
+  await page.locator('#ai-key').fill('sk-test');
+  await page.locator('.ai-settings summary').click();
+  await page.locator('#ai-temp').pressSequentially('0,7');
+  await page.locator('#ai-max').pressSequentially('1.500');
+  await say(page, 'one');
+  await expect.poll(() => bodies.length).toBe(1);
+  expect(bodies[0]).toMatchObject({ temperature: 0.7, max_tokens: 1500 });
+  await expect(page.locator('#ai-temp')).toHaveValue('0,7');
+  await expect(page.locator('#ai-input')).toBeFocused();
+  await page.locator('#ai-temp').fill('9');
+  await expect(page.locator('#ai-temp')).toHaveAttribute('aria-invalid', 'true');
+  await page.locator('#ai-temp').fill('');
+  await page.locator('#ai-max').fill('');
+  await say(page, 'two');
+  await expect.poll(() => bodies.length).toBe(2);
+  expect(bodies[1]).not.toHaveProperty('temperature');
+  expect(bodies[1].max_tokens).toBe(64000);
+});
+
 test('models list picks the default model; edit makes a branch; retry; markdown and code copy', async ({ page }) => {
   const { bodies } = await mockAnthropic(page);
   await open(page);
@@ -259,6 +281,23 @@ test('CORS-style failures are explained, with local-server settings', async ({ p
   allowConsole(errors, /ERR_FAILED|Failed to fetch/);
 });
 
+test('an error in the middle of a reply is the server’s own, not a CORS problem', async ({ page }) => {
+  const h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'content-type': 'text/event-stream' };
+  const answer = (body: string) => (r: Route) => (r.request().method() === 'OPTIONS' ? r.fulfill({ status: 204, headers: h }) : r.fulfill({ status: 200, headers: h, body }));
+  await page.route('https://llm.example.test/**', answer('data: {"choices":[{"delta":{"content":"Half of"}}]}\n\ndata: {"error":{"message":"Out of memory on the server"}}\n\n'));
+  await page.route('https://api.anthropic.com/**', answer(`${anthropicSse(['Half of']).split('event: content_block_stop')[0]}event: error\ndata: {"type":"error","error":{"type":"overloaded_error","message":"Overloaded now"}}\n\n`));
+  await open(page);
+  await say(page, 'hi');
+  await expect(page.locator('.api-fail')).toContainText('Overloaded now');
+  await expect(page.locator('.api-fail')).not.toContainText('CORS');
+  await expect(page.getByTestId('msg-assistant')).toContainText('Half of');
+  await expect(page.getByTestId('msg-assistant')).toContainText('The server stopped with an error.');
+  await setConnection(page, 'openai', 'https://llm.example.test/v1');
+  await say(page, 'again');
+  await expect(page.locator('.api-fail')).toContainText('Out of memory on the server');
+  await expect(page.locator('.api-fail')).not.toContainText('CORS');
+});
+
 test('attachments: text inlined, images as image blocks; phone fit', async ({ page }) => {
   const { bodies } = await mockAnthropic(page);
   await page.setViewportSize({ width: 390, height: 800 });
@@ -291,6 +330,13 @@ test('an image in a reply is a link, not a request to the site it is on', async 
   await expect(reply.locator('img[src]')).toHaveCount(0);
   await page.waitForTimeout(300);
   expect(asked).toEqual([]);
+});
+
+test('a file with a chat that has no messages is refused, and the page stays', async ({ page }) => {
+  await openTool(page, 'ai-chat');
+  await page.locator('.ai-io input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('[{"id":"a","title":"T","leaf":"1","nodes":null}]') });
+  await expect(page.locator('.api-fail')).toContainText('export');
+  await expect(page.locator('#ai-input')).toBeVisible();
 });
 
 /** Opens AI Chat with these connections, and answers for every address with "ok" (OpenAI style). */

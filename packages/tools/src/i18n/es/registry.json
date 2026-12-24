@@ -2968,7 +2968,7 @@
     "summarize-rewrite": {
       "name": "Resumir y reescribir textos",
       "summary": "Resume, reescribe, corrige la gramática o convierte un texto en un correo, con IA en tu dispositivo.",
-      "description": "Pega un texto o suelta un documento y elige una acción: un resumen corto, los puntos clave o una sola frase; reescribirlo más corto, más amable o más formal; corregir la gramática; convertirlo en un correo o una publicación corta; o sacar la lista de tareas. Un modelo de lenguaje funciona en tu dispositivo, así que tu texto no sale de él; o usa el proveedor de IA que configuraste en AI Chat. Las instrucciones para la IA están en inglés, así que con textos en español el resultado puede salir en inglés o ser menos preciso, sobre todo con el modelo pequeño. Las reescrituras muestran exactamente qué cambió, palabra por palabra. Los documentos largos se procesan por partes.",
+      "description": "Pega un texto o suelta un documento y elige una acción: un resumen corto, los puntos clave o una sola frase; reescribirlo más corto, más amable o más formal; corregir la gramática; convertirlo en un correo o una publicación corta; o sacar la lista de tareas. Un modelo de lenguaje funciona en tu dispositivo, así que tu texto no sale de él; o usa el proveedor de IA que configuraste en Chat con IA. Las instrucciones para la IA están en inglés, así que con textos en español el resultado puede salir en inglés o ser menos preciso, sobre todo con el modelo pequeño. Las reescrituras muestran exactamente qué cambió, palabra por palabra. Los documentos largos se procesan por partes.",
       "keywords": [
         "resumir texto",
         "resumidor de textos",
@@ -3019,7 +3019,7 @@
     "ask-documents": {
       "name": "Pregunta a tus documentos",
       "summary": "Haz preguntas sobre tus PDF y notas y obtén respuestas con la página de donde salen, en tu dispositivo. Funciona mejor en inglés.",
-      "description": "Suelta archivos PDF, de texto o Markdown y haz preguntas sobre ellos. Un pequeño modelo de búsqueda con IA lee tus documentos en el navegador y encuentra los fragmentos que responden a tu pregunta, cada uno con un enlace a su página. La búsqueda funciona mejor con documentos y preguntas en inglés; en español puede pasar por alto fragmentos. Si quieres una respuesta redactada, usa un modelo de lenguaje que funciona en tu dispositivo, o el proveedor de IA que configuraste en AI Chat, al que se envían tu pregunta, los fragmentos que coinciden y los nombres de sus archivos. Los PDF escaneados se pueden leer antes con OCR.",
+      "description": "Suelta archivos PDF, de texto o Markdown y haz preguntas sobre ellos. Un pequeño modelo de búsqueda con IA lee tus documentos en el navegador y encuentra los fragmentos que responden a tu pregunta, cada uno con un enlace a su página. La búsqueda funciona mejor con documentos y preguntas en inglés; en español puede pasar por alto fragmentos. Si quieres una respuesta redactada, usa un modelo de lenguaje que funciona en tu dispositivo, o el proveedor de IA que configuraste en Chat con IA, al que se envían tu pregunta, los fragmentos que coinciden y los nombres de sus archivos. Los PDF escaneados se pueden leer antes con OCR.",
       "keywords": [
         "preguntar a un pdf",
         "chat con pdf",
@@ -3042,7 +3042,7 @@
       "faq": [
         {
           "q": "¿Se suben mis documentos?",
-          "a": "No. La lectura, la indexación y la búsqueda se hacen en tu navegador, y el índice se guarda solo en esta pestaña. Con «IA en este dispositivo» no sale nada de tu equipo. Con «Tu proveedor de IA» se envían a la dirección que configuraste en AI Chat tu pregunta, los pocos fragmentos que coinciden y los nombres de archivo y números de página o línea de donde proceden. Un documento corto puede caber completo en esos fragmentos. No se envía nada más de tus archivos."
+          "a": "No. La lectura, la indexación y la búsqueda se hacen en tu navegador, y el índice se guarda solo en esta pestaña. Con «IA en este dispositivo» no sale nada de tu equipo. Con «Tu proveedor de IA» se envían a la dirección que configuraste en Chat con IA tu pregunta, los pocos fragmentos que coinciden y los nombres de archivo y números de página o línea de donde proceden. Un documento corto puede caber completo en esos fragmentos. No se envía nada más de tus archivos."
         },
         {
           "q": "¿Puede ver mi proveedor de IA lo que envío?",
@@ -3059,6 +3059,142 @@
         {
           "q": "¿Qué puede leer?",
           "a": "PDF con texto, texto sin formato y archivos Markdown. Las páginas de PDF escaneadas se pueden leer antes con OCR, en la misma herramienta."
+        }
+      ]
+    },
+    "token-counter": {
+      "name": "Contador de tokens",
+      "summary": "Cuenta los tokens de un prompt o de mensajes de chat con los tokenizadores de varios modelos de IA, con contexto y costo.",
+      "description": "Pega un prompt, un documento o mensajes de chat y mira exactamente cuántos tokens son para los tokenizadores que usan los modelos de chat grandes más comunes y los modelos de pesos abiertos. Comprueba cuánto ocupa de una ventana de contexto de 8k a 1M, calcula el costo con los precios que escribas y mira los propios tokens, coloreados uno a uno. El recuento coincide exactamente con los tokenizadores publicados. Los archivos del tokenizador se descargan una sola vez y tu texto nunca sale de tu dispositivo.",
+      "keywords": [
+        "contador de tokens",
+        "contar tokens",
+        "token counter",
+        "calculadora de tokens",
+        "tokens de un prompt",
+        "cuántos tokens tiene un texto",
+        "tokenizador online",
+        "tokenizador",
+        "calcular costo de prompt",
+        "ventana de contexto",
+        "tokens por palabra",
+        "contar tokens de mensajes de chat",
+        "tokenizador bpe"
+      ],
+      "howTo": [
+        "Elige un tokenizador y descárgalo una sola vez (de 4 a 10 MB). Los demás que descargues se cuentan a la vez.",
+        "Pega texto o suelta un archivo, o cambia a «Mensajes de chat» y pega una lista de mensajes en JSON.",
+        "Mira el recuento, las barras de la ventana de contexto y el costo según los precios que escribas, y marca «Mostrar los tokens» para ver cómo se dividió el texto."
+      ],
+      "faq": [
+        {
+          "q": "¿Los recuentos son exactos?",
+          "a": "Sí, para cada tokenizador publicado: coinciden token por token con las implementaciones de referencia en nuestro conjunto de pruebas, con prosa, código, muchos idiomas y emojis. Un servicio puede añadir algunos tokens propios, para definiciones de herramientas, imágenes o instrucciones ocultas."
+        },
+        {
+          "q": "¿Cómo se cuentan los mensajes de chat?",
+          "a": "En los tokenizadores de pesos abiertos, los mensajes se envuelven con la plantilla de chat publicada del propio modelo, exactamente como los ve el modelo. Cuando no hay una plantilla publicada, se estiman 3 tokens más por cada mensaje y otros 3 por la respuesta, y el resultado se marca como estimación."
+        },
+        {
+          "q": "¿Por qué no hay precios?",
+          "a": "Los precios cambian a menudo y dependen del plan, así que no se incluye ninguno. Escribe los precios por millón de tokens que pagas; se guardan solo en este navegador."
+        },
+        {
+          "q": "¿Se sube mi texto?",
+          "a": "No. El recuento se hace en tu navegador. Solo se descargan los archivos del tokenizador, una sola vez, desde la dirección que se muestra en la página."
+        },
+        {
+          "q": "¿Por qué el mismo texto da recuentos distintos?",
+          "a": "Cada tokenizador tiene su propio vocabulario. Los vocabularios más grandes suelen necesitar menos tokens, y lo que más varía son los idiomas distintos del inglés, el código y los emojis."
+        }
+      ]
+    },
+    "ai-chat": {
+      "name": "Chat con IA",
+      "summary": "Chatea con cualquier modelo usando tu propia clave o un servidor local. Con respuestas en tiempo real, ramas y archivos adjuntos.",
+      "description": "Una app de chat que funciona por completo en tu navegador: conéctate a la Anthropic Messages API, a cualquier punto de acceso compatible con OpenAI o a un servidor de modelos local como Ollama o LM Studio, con tu propia clave. Las respuestas aparecen a medida que se escriben, con Markdown y código resaltado. Edita un mensaje anterior para crear una rama, reintenta respuestas, adjunta imágenes y archivos de texto, y conserva tus chats en este navegador, con búsqueda, exportación e importación.",
+      "keywords": [
+        "chat con ia",
+        "chat ia",
+        "chat de inteligencia artificial",
+        "chat con tu propia clave de api",
+        "chat con modelo local",
+        "cliente de chat para llm",
+        "chat llm",
+        "interfaz web para ollama",
+        "chat compatible con openai",
+        "chat ia en el navegador",
+        "usar mi clave de api"
+      ],
+      "howTo": [
+        "Elige una conexión (o añade una en «Conexiones»), pega tu clave de API y carga los modelos.",
+        "Escribe un mensaje: Intro envía, Mayús+Intro añade una línea y Esc detiene una respuesta.",
+        "Edita un mensaje anterior para crear una rama del chat, usa las flechas para cambiar de versión y exporta los chats como Markdown o JSON."
+      ],
+      "faq": [
+        "network",
+        {
+          "q": "¿Puede ver mi proveedor de IA lo que envío?",
+          "a": "Sí. Si usas tu propio proveedor de IA, puede leer todo lo que le envías, y puede conservarlo o usarlo para entrenar IA. Depende de sus condiciones de privacidad, así que consúltalas antes. TinyBench nunca recibe nada de eso. Un modelo en tu propio dispositivo lo evita."
+        },
+        {
+          "q": "¿Dónde se guarda mi clave de API?",
+          "a": "Solo en este navegador. De forma predeterminada se conserva solo en la pestaña abierta; marca «Guardar la clave en este navegador» para conservarla. Un navegador que vuelve a abrir tus pestañas puede recuperar una clave que no guardaste. Cualquiera que pueda usar este perfil del navegador podría leer una clave guardada, así que es mejor usar claves con un límite de gasto. «Olvidar todas las claves» las elimina todas a la vez, en todas las pestañas."
+        },
+        {
+          "q": "¿Por qué un proveedor falla con un error de CORS?",
+          "a": "Algunos proveedores no aceptan llamadas desde páginas web. La Anthropic Messages API sí. En los servidores locales, permite este sitio: define OLLAMA_ORIGINS en Ollama, o activa «Enable CORS» en los ajustes del servidor de LM Studio."
+        },
+        {
+          "q": "¿Funciona sin conexión?",
+          "a": "Sí, con un modelo que se ejecute en tu propio equipo (por ejemplo, con Ollama o LM Studio). La página en sí funciona sin conexión, y nada sale de tu equipo."
+        },
+        {
+          "q": "¿Dónde se guardan mis chats?",
+          "a": "En la base de datos IndexedDB de este navegador. Expórtalos como JSON para tener una copia o llevarlos a otro sitio, e importa ese archivo allí."
+        }
+      ]
+    },
+    "mcp-tester": {
+      "name": "Probar servidores MCP",
+      "summary": "Conéctate a un servidor Model Context Protocol; consulta y llama a sus herramientas, recursos y prompts.",
+      "description": "Prueba un servidor Model Context Protocol (MCP) desde tu navegador. Conéctate por Streamable HTTP o por el transporte anterior, HTTP + SSE, mira sus capacidades, llama a las herramientas con formularios creados a partir de sus esquemas de entrada, lee recursos y plantillas, obtén prompts y examina cada mensaje JSON-RPC en un registro del protocolo que puedes exportar.",
+      "keywords": [
+        "probar servidor mcp",
+        "mcp tester",
+        "mcp inspector",
+        "inspector mcp",
+        "model context protocol",
+        "cliente mcp",
+        "cliente mcp online",
+        "servidor mcp",
+        "herramientas mcp",
+        "json-rpc",
+        "streamable http",
+        "depurar servidor mcp"
+      ],
+      "howTo": [
+        "Escribe la URL del servidor (a menudo termina en /mcp), añade un token o encabezados si los necesita y conéctate.",
+        "Elige una herramienta, rellena el formulario creado a partir de su esquema (o cambia a JSON sin formato) y llámala; lee recursos y obtén prompts de la misma forma.",
+        "Mira cada mensaje en el registro del protocolo, con sus tiempos, y expórtalo como JSON."
+      ],
+      "faq": [
+        "network",
+        {
+          "q": "¿Puede conectarse a servidores stdio?",
+          "a": "No. Una página web no puede iniciar programas en tu equipo. Ejecuta el servidor stdio detrás de un puente HTTP local que hable Streamable HTTP y conéctate a ese puente."
+        },
+        {
+          "q": "¿Puedo probar Sandy con ella?",
+          "a": "Sí, sin puente. Sandy (sandy.prathamesh.dev), un asistente aislado que solo habla con los servidores MCP declarados, puede ofrecer MCP por HTTP en tu propio equipo: dentro de tu entorno aislado ejecuta sandy-mcp sandy.json --http 127.0.0.1:7801 --allow-origin seguido de la dirección de este sitio, luego conéctate aquí a http://127.0.0.1:7801/mcp y llama primero a sandy.status. Los pasos están en «Probar Sandy» en la página."
+        },
+        {
+          "q": "¿Por qué falla la conexión con un error de CORS?",
+          "a": "El servidor debe permitir este sitio: enviar Access-Control-Allow-Origin, aceptar los encabezados de solicitud Mcp-Session-Id, MCP-Protocol-Version, Content-Type y Authorization, e incluir Mcp-Session-Id en Access-Control-Expose-Headers para que la sesión pueda continuar. Si el servidor está en tu propio equipo (localhost o 127.0.0.1), puede que tu navegador también pregunte si este sitio puede acceder a dispositivos de tu red local; permítelo o la solicitud se bloqueará antes de enviarse."
+        },
+        {
+          "q": "¿Se guarda mi token?",
+          "a": "Solo si marcas «Recordar el token para este servidor», y entonces solo se rellena para ese servidor. Las URL de servidores recientes se guardan en este navegador para que puedas volver a conectarte rápidamente, sin nada de lo que va después de un «?», porque puede contener un token."
         }
       ]
     }

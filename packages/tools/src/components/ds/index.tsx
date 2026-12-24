@@ -124,16 +124,28 @@ export function Checkbox({ label, atInput, className, ...rest }: Omit<InputHTMLA
  * number field drops the comma it doesn't expect, so "12,50" became 1250. What isn't a number (or is
  * outside `min` and `max`) changes nothing, and leaving the field shows the number that is used.
  */
-export function NumberInput({ value, onValue, min = -Infinity, max = Infinity, whole, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange' | 'onBlur' | 'min' | 'max' | 'inputMode'> & { value: number; onValue: (v: number) => void; min?: number; max?: number; whole?: boolean }) {
+export function NumberInput({ value, onValue, ...rest }: NumberProps & { value: number; onValue: (v: number) => void }) {
+  return <NumberField {...rest} value={value} empty={0} onValue={(v) => onValue(v ?? 0)} />;
+}
+
+/** A NumberInput that can also be left empty: `undefined`, for "the default". */
+export function OptionalNumberInput({ value, onValue, ...rest }: NumberProps & { value: number | undefined; onValue: (v: number | undefined) => void }) {
+  return <NumberField {...rest} value={value} empty={undefined} onValue={onValue} />;
+}
+
+type NumberProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange' | 'onBlur' | 'min' | 'max' | 'inputMode'> & { min?: number; max?: number; whole?: boolean };
+/** `empty` is what a field with nothing in it means. */
+function NumberField({ value, onValue, empty, min = -Infinity, max = Infinity, whole, ...rest }: NumberProps & { value: number | undefined; empty: number | undefined; onValue: (v: number | undefined) => void }) {
   const [typed, setTyped] = useState<string | null>(null);
-  const read = (s: string) => {
-    const n = s.trim() ? parseNumber(s) : 0;
-    return n >= min && n <= max && (whole ? Number.isInteger(n) : Number.isFinite(n)) ? n : NaN;
+  const read = (s: string): number | undefined => {
+    const n = s.trim() ? parseNumber(s) : empty;
+    return n === undefined || (n >= min && n <= max && (whole ? Number.isInteger(n) : Number.isFinite(n))) ? n : NaN;
   };
+  const wrong = (n: number | undefined) => n !== undefined && isNaN(n);
   return (
-    <input {...rest} type="text" inputMode={whole ? 'numeric' : 'decimal'} autoComplete="off" value={typed ?? plainNumber(value)}
-      aria-invalid={typed !== null && isNaN(read(typed)) ? true : undefined}
-      onChange={(e) => { setTyped(e.target.value); const n = read(e.target.value); if (!isNaN(n)) onValue(n); }}
+    <input {...rest} type="text" inputMode={whole ? 'numeric' : 'decimal'} autoComplete="off" value={typed ?? (value === undefined ? '' : plainNumber(value))}
+      aria-invalid={typed !== null && wrong(read(typed)) ? true : undefined}
+      onChange={(e) => { setTyped(e.target.value); const n = read(e.target.value); if (!wrong(n)) onValue(n); }}
       onBlur={() => setTyped(null)} />
   );
 }

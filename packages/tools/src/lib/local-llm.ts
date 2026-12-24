@@ -4,6 +4,10 @@ import { modelFile } from './ai-models';
 import { assetUrl } from '../config';
 import type { ModelState } from './ai-runtime';
 import { errorText } from '../i18n/error-text';
+import { messages } from '../i18n';
+import en from '../i18n/en/ai-model';
+
+const t = messages('ai-model', en);
 
 export interface RunResult { text: string; tokens: number; seconds: number; cancelled?: boolean }
 
@@ -17,7 +21,7 @@ export class LocalModel {
         if (e.data.type === 'opened') resolve(Object.assign(lm, { backend: e.data.backend }));
         else if (e.data.type === 'error') { lm.worker.terminate(); reject(new Error(errorText(e.data.error))); }
       };
-      lm.worker.onerror = (e) => { lm.worker.terminate(); reject(new Error(e.message || 'The model could not start.')); };
+      lm.worker.onerror = (e) => { lm.worker.terminate(); reject(new Error(e.message || t('notStarted'))); };
       (async () => {
         const gen = JSON.parse(await (await modelFile(m.spec, 'generation_config.json')).text());
         const eos = ([] as number[]).concat(gen.eos_token_id ?? []);

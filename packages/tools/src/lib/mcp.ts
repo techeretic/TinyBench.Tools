@@ -8,13 +8,20 @@
 //   - HTTP + SSE (legacy, 2024-11-05): GET opens an event stream whose first "endpoint" event
 //     names the URL to POST to; replies arrive on the stream.
 import { toolsConfig } from '../config';
+import { messages } from '../i18n';
+import en from '../i18n/en/mcp-tester';
+
+const t = messages('mcp-tester', en);
 
 export const PROTOCOL_VERSION = '2025-06-18';
 export const clientInfo = () => ({ name: `${toolsConfig().siteName} MCP Tester`, version: '1.0.0' });
 
 export type Transport = 'http' | 'sse';
 export interface RpcMessage { jsonrpc: '2.0'; id?: number | string; method?: string; params?: Record<string, unknown>; result?: unknown; error?: { code: number; message: string; data?: unknown } }
-export interface LogEntry { n: number; dir: 'out' | 'in'; at: number; msg: RpcMessage; /** ms from the request, for responses. */ ms?: number; note?: string }
+/** What the tester adds to the log itself; shown with noteText(). */
+export type LogNote = 'sessionExpired' | 'unknownResponse';
+export const noteText = (note: LogNote) => t(note);
+export interface LogEntry { n: number; dir: 'out' | 'in'; at: number; msg: RpcMessage; /** ms from the request, for responses. */ ms?: number; note?: LogNote }
 
 export interface InitResult {
   protocolVersion: string;
@@ -106,29 +113,37 @@ export class McpClient {
     try {
       res = await fetch(this.o.url, { method: 'GET', headers: { ...Object.fromEntries(this.o.headers), Accept: 'text/event-stream' }, signal: ctrl.signal, credentials: 'omit', cache: 'no-store' });
     } catch (e) { throw new McpError((e as Error).message, undefined, undefined, 'network'); }
-    if (!res.ok) throw new McpError(`The server answered ${res.status} ${res.statusText} to the event-stream request.`, res.status, undefined, 'http');
+    if (!res.ok) throw new McpError(t('noStream', { status: `${res.status} ${res.statusText}`.trim() }), res.status, undefined, 'http');
     await new Promise<void>((resolve, reject) => {
-      const t = setTimeout(() => reject(new McpError('The server didn’t send its “endpoint” event. Is this an HTTP + SSE server?', undefined, undefined, 'http')), 10000);
+      const none = () => reject(new McpError(t('noEndpoint'), undefined, undefined, 'http'));
+      const late = setTimeout(none, 10000);
       this.readSse(res, (event, data) => {
         if (event !== 'endpoint') return;
-        clearTimeout(t);
+        clearTimeout(late);
         const to = new URL(data.trim(), this.o.url);
         // Every message goes there with the token and headers, so it must be the server the user named.
         if (to.origin !== new URL(this.o.url).origin) {
-          reject(new McpError(`The server asked for messages to go to another address (${to.origin}). Your token and headers are only sent to the address you entered, so the connection was stopped.`, undefined, undefined, 'http'));
+          reject(new McpError(t('otherSite', { site: to.origin }), undefined, undefined, 'http'));
           ctrl.abort();
           return;
         }
         this.postUrl = to.href;
         resolve();
-      }).then(() => { if (!this.closed) this.o.onClose?.('The server closed the event stream.'); }).catch(() => {});
+      }).then(() => {
+        if (this.closed) return;
+        if (!this.postUrl) { clearTimeout(late); return none(); }
+        // No answer can arrive any more.
+        for (const p of this.pending.values()) p.reject(new McpError(t('streamClosed'), undefined, undefined, 'http'));
+        this.pending.clear();
+        if (this.init) this.o.onClose?.(t('streamClosed'));
+      }).catch(() => {});
     });
   }
 
   close() {
     this.closed = true;
     this.stream?.abort();
-    for (const p of this.pending.values()) p.reject(new McpError('Disconnected.', undefined, undefined, 'cancelled'));
+    for (const p of this.pending.values()) p.reject(new McpError(t('disconnected'), undefined, undefined, 'cancelled'));
     this.pending.clear();
     if (this.session && this.o.transport === 'http') {
       fetch(this.o.url, { method: 'DELETE', headers: this.headers(false), credentials: 'omit' }).catch(() => {});
@@ -153,8 +168,8 @@ export class McpClient {
       opts.signal?.addEventListener('abort', () => {
         if (!this.pending.has(id)) return;
         this.pending.delete(id);
-        this.notify('notifications/cancelled', { requestId: id, reason: 'Cancelled by the user' }).catch(() => {});
-        reject(new McpError('Cancelled.', undefined, undefined, 'cancelled'));
+        this.notify('notifications/cancelled', { requestId: id, reason: 'Cancelled by the user' }).catch(() => {}); // text-ok: goes to the server
+        reject(new McpError(t('cancelled'), undefined, undefined, 'cancelled'));
       });
       this.log('out', msg);
       this.post(msg, true).catch((e) => { if (this.pending.delete(id)) reject(e); });
@@ -166,14 +181,14 @@ export class McpClient {
     let res: Response;
     try {
       res = await fetch(url, { method: 'POST', headers: this.headers(), body: JSON.stringify(msg), credentials: 'omit', cache: 'no-store' });
-    } catch (e) { throw new McpError((e as Error).message || 'Network error', undefined, undefined, 'network'); }
+    } catch (e) { throw new McpError((e as Error).message, undefined, undefined, 'network'); }
 
     if (this.o.transport === 'http') {
       const sid = res.headers.get('mcp-session-id');
       if (sid && msg.method === 'initialize') this.session = sid;
       // The server forgot our session: start a new one, then resend this message once.
       if (res.status === 404 && this.session && msg.method !== 'initialize' && retry) {
-        this.log('in', { jsonrpc: '2.0' }, { note: 'Session expired (404). Re-initializing…' });
+        this.log('in', { jsonrpc: '2.0' }, { note: 'sessionExpired' }); // text-ok: an id
         this.session = '';
         await this.initialize();
         return this.post(msg, false);
@@ -192,7 +207,7 @@ export class McpClient {
     const text = await res.text();
     if (!text.trim()) return;
     let body: unknown;
-    try { body = JSON.parse(text); } catch { throw new McpError(`The server sent something that isn’t JSON: ${text.slice(0, 200)}`, undefined, undefined, 'http'); }
+    try { body = JSON.parse(text); } catch { throw new McpError(t('notJson', { text: text.slice(0, 200) }), undefined, undefined, 'http'); }
     for (const m of Array.isArray(body) ? body : [body]) this.receive(m as RpcMessage);
   }
 
@@ -237,10 +252,10 @@ export class McpClient {
     // A response to one of ours
     if (m.id !== undefined && m.method === undefined) {
       const p = this.pending.get(m.id);
-      this.log('in', m, p ? { ms: Math.round(performance.now() - p.sent) } : { note: 'Response to an unknown or cancelled request' });
+      this.log('in', m, p ? { ms: Math.round(performance.now() - p.sent) } : { note: 'unknownResponse' }); // text-ok: an id
       if (!p) return;
       this.pending.delete(m.id);
-      if (m.error) p.reject(new McpError(m.error.message || 'Error', m.error.code, m.error.data));
+      if (m.error) p.reject(new McpError(m.error.message || t('error'), m.error.code, m.error.data));
       else p.resolve(m.result);
       return;
     }
@@ -250,7 +265,7 @@ export class McpClient {
       const reply = (body: Partial<RpcMessage>) => { const r = { jsonrpc: '2.0' as const, id: m.id, ...body }; this.log('out', r); this.post(r).catch(() => {}); };
       if (m.method === 'ping') reply({ result: {} });
       else if (m.method === 'roots/list') reply({ result: { roots: [] } });
-      else reply({ error: { code: -32601, message: `This client doesn’t support ${m.method}` } });
+      else reply({ error: { code: -32601, message: `This client doesn’t support ${m.method}` } }); // text-ok: goes to the server
       return;
     }
     // A notification
@@ -298,10 +313,10 @@ export function explainConnect(e: unknown, url: string): string[] {
   let local = false;
   try { local = /^(localhost|127\.|\[::1\])/.test(new URL(url).hostname); } catch { /* ignore */ }
   return [
-    'The browser couldn’t reach the server, or the server doesn’t allow this site (CORS).',
-    'The server must send Access-Control-Allow-Origin, accept the Content-Type, Accept, Authorization, Mcp-Session-Id and MCP-Protocol-Version request headers, and list Mcp-Session-Id in Access-Control-Expose-Headers.',
-    local ? 'Check the server is running and listening on that port and path (often /mcp).' : 'Check the URL (often ends in /mcp or /sse) and that the server is up.',
-    ...(local ? ['Your browser may ask whether this site can reach devices on your local network. Allow it, or the browser blocks the request before it reaches the server. If you dismissed the prompt, allow it in the site settings (the icon next to the address) and reload.'] : []),
-    'Servers that use stdio can’t be reached from a browser: run them behind a local HTTP bridge that speaks Streamable HTTP.',
+    t('unreachable'),
+    t('cors', { allowOrigin: 'Access-Control-Allow-Origin', request: 'Content-Type, Accept, Authorization, Mcp-Session-Id', lastRequest: 'MCP-Protocol-Version', session: 'Mcp-Session-Id', expose: 'Access-Control-Expose-Headers' }),
+    local ? t('checkLocal', { path: '/mcp' }) : t('checkRemote', { path: '/mcp', ssePath: '/sse' }),
+    ...(local ? [t('localNetwork')] : []),
+    t('stdioBridge'),
   ];
 }

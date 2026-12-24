@@ -35,7 +35,7 @@
   "deleteModel": "Excluir: {model}",
   "noModels": "Nenhum. Na primeira vez que você usa uma ferramenta de IA, o modelo é baixado quando você clica no botão de download. Ele fica guardado aqui para a ferramenta funcionar sem conexão.",
   "backup": "Backup e mudança de navegador",
-  "backupText": "Baixe seus favoritos, seu histórico, suas configurações e os dados das ferramentas em um arquivo e restaure em outro navegador. Se você deixar uma ferramenta salvar senhas ou chaves, elas também estarão no arquivo, então guarde-o em um lugar seguro. As conversas do AI Chat não estão incluídas: exporte-as no AI Chat.",
+  "backupText": "Baixe seus favoritos, seu histórico, suas configurações e os dados das ferramentas em um arquivo e restaure em outro navegador. Se você deixar uma ferramenta salvar senhas ou chaves, elas também estarão no arquivo, então guarde-o em um lugar seguro. As conversas do Chat com IA não estão incluídas: exporte-as no Chat com IA.",
   "download": "Baixar o backup",
   "restore": "Restaurar de um arquivo",
   "restored": {
@@ -44,7 +44,7 @@
   },
   "notJson": "Esse arquivo não é um JSON válido.",
   "erase": "Apagar tudo",
-  "eraseText": "Remove deste navegador os favoritos, o histórico, os dados das ferramentas, as conversas do AI Chat, as cópias dos arquivos que você soltou, os modelos de IA baixados, seu idioma, sua escolha de modo claro ou escuro e a cópia para uso sem conexão. Nada mais é afetado: este site nunca guarda nada em outro lugar.",
+  "eraseText": "Remove deste navegador os favoritos, o histórico, os dados das ferramentas, as conversas do Chat com IA, as cópias dos arquivos que você soltou, os modelos de IA baixados, seu idioma, sua escolha de modo claro ou escuro e a cópia para uso sem conexão. Nada mais é afetado: este site nunca guarda nada em outro lugar.",
   "eraseAll": "Apagar todos os dados",
   "eraseYes": "Sim, apagar tudo",
   "cancel": "Cancelar",

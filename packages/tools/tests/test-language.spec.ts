@@ -2813,9 +2813,9 @@ async function aiServer(page: Page, answer: (asked: string) => string | Promise<
 }
 const aiNames = ['Server A', 'Server B', 'model-a', 'model-b', 'localhost:9999', 'ai.example.com', 'AI Chat'];
 
-// The answers come from a made-up server and a stand-in model: the real ones are 250 MB and more. Not here: a model that
-// can't start, and a provider's own errors, which are AI Chat's.
-test('summarize-rewrite', async ({ page }) => {
+// The answers come from a made-up server and a stand-in model: the real ones are 250 MB and more. Not
+// here: what a provider answers with an error, which stays as the server wrote it.
+test('summarize-rewrite', async ({ page, errors }) => {
   test.setTimeout(120_000);
   const tool = page.locator('.tool-root');
   const provider = page.getByRole('radio', { name: /Ýóúr ÁÍ próvídér/ });
@@ -2880,6 +2880,14 @@ test('summarize-rewrite', async ({ page }) => {
   await button(page, /\[Stóp/).click();
   release();
   await expect(button(page, /Shórt súmmárý/)).toBeEnabled();
+  // A provider that can't be reached, and one that breaks off.
+  for (const [says, answer] of [['dídñ’t gét á réádáblé réplý', null], [/stóppéd wíth áñ érrór\. ~+\] XX/, 'data: {"error":{"message":"XX"}}\n\n']] as const) {
+    await page.route(/localhost:9999\/v1\/chat/, (r) => answer ? r.fulfill({ headers: { 'access-control-allow-origin': '*' }, contentType: 'text/event-stream', body: answer }) : r.abort('failed'));
+    await page.locator('#sr-text').fill('Un deux trois.');
+    await button(page, /Shórt súmmárý/).click();
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...ok, 'XX', 'OLLAMA_ORIGINS', /https?:\/\/[\w.:/]+/, 'Ollama');
+  }
 
   // On this device.
   const double = (name: string) => `llm-double/${name}`;
@@ -2893,10 +2901,27 @@ test('summarize-rewrite', async ({ page }) => {
   await button(page, /Shórtér/).click();
   await expect(page.getByTestId('sr-info')).toContainText(/2 párts, [\d.]+ s íñ áll, óñ thís dévíçé/, { timeout: 60_000 });
   expect(await heard()).toContain('Stártíñg thé módél…');
+
+  // A model that can't start, and one that was deleted in another tab.
+  await page.route(/llm\.worker/, (r) => r.abort());
+  for (const says of ['Thé módél çóúld ñót stárt', 'Thís módél ís ñót dówñlóádéd ýét']) {
+    await openInTestLanguage(page, 'summarize-rewrite');
+    await page.getByRole('radio', { name: /Smáll/ }).click();
+    await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+    if (says.includes('dówñ')) {
+      await page.unroute(/llm\.worker/);
+      await page.evaluate(async () => (await (await navigator.storage.getDirectory()).getDirectoryHandle('ai-models')).removeEntry('ask-small-v1', { recursive: true }));
+    }
+    await page.locator('#sr-text').fill('Un deux trois.');
+    await button(page, /Shórtér/).click();
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...ok);
+  }
+  allowConsole(errors, /llm\.worker|localhost:9999|ERR_FAILED/);
 });
 
 // The search model is the real one, from the test server. The answers come from a made-up server and a stand-in model.
-// Not here: reading a scanned page (pdf-to-text has it), and a provider's own errors, which are AI Chat's.
+// Not here: reading a scanned page (pdf-to-text has it), and a provider's errors (summarize-rewrite has them).
 test('ask-documents', async ({ page }) => {
   test.setTimeout(180_000);
   const tool = page.locator('.tool-root');
@@ -2961,6 +2986,408 @@ test('ask-documents', async ({ page }) => {
   expect(await local()).toContain('Stártíñg thé láñgúágé módél…');
   await passages();
   await clean(page, ...ok, 'Found it.');
+});
+
+// The provider is made up; both kinds of request go to it. Not here: a copy that fails, and storage the browser blocks.
+test('ai-chat', async ({ page, errors }) => {
+  test.setTimeout(120_000);
+  let reply: { status?: number; body: string } | null = null;
+  let release = () => {};
+  const chunk = (delta: object, finish_reason?: string) => `data: ${JSON.stringify({ choices: [{ delta, finish_reason }], usage: { prompt_tokens: 1200, completion_tokens: 7 } })}\n\n`;
+  const serve = () => page.route(/localhost:9999|ai\.example\.com|api\.anthropic\.com/, async (route) => {
+    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+    const r = route.request();
+    if (r.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    if (!reply) return route.abort('failed');
+    if (r.url().includes('/models') && reply.status === undefined) return route.fulfill({ headers, json: { data: [{ id: 'model-a' }, { id: 'model-b' }] } });
+    if (reply.body === 'wait') { await new Promise<void>((done) => { release = done; }); return route.abort('failed').catch(() => {}); }
+    await route.fulfill({ status: reply.status ?? 200, headers: { ...headers, 'content-type': reply.status ? 'application/json' : 'text/event-stream' }, body: reply.body });
+  });
+  await serve();
+  await openInTestLanguage(page, 'ai-chat');
+  const tool = page.locator('.tool-root'), input = page.locator('#ai-input');
+  const ok = [...aiNames, 'Anthropic Messages API', 'Anthropic', 'claude-opus-5-5', 'OpenAI-compatible Chat Completions', 'OpenAI-compatible', 'Ollama', 'LM Studio', '/v1', /https?:\/\/[\w.:/]+/, /OLLAMA_ORIGINS(=\S+)?/, 'Bonjour', /Salut\.\s*```\s*x\s*```/, 'XX'];
+  const answers = page.locator('.md-body, .ai-user-text, .ai-conv, .ai-thinking p');
+  const check = async (...more: (string | RegExp)[]) => {
+    await answers.evaluateAll((l) => l.forEach((e) => e.setAttribute('data-no-i18n', ''))); // what people and models wrote
+    await clean(page, ...ok, ...more);
+  };
+  await expect(input).toHaveAttribute('placeholder', /Ádd áñ ÁPÍ kéý ábóvé/);
+  await expect(page.getByTestId('network-note')).toContainText('thé whólé çhát úp tó thát póíñt');
+  await expect(tool).toContainText('Ýóúr çháts áré képt íñ thís brówsér');
+  await check();
+  await page.locator('.ai-settings summary').click();
+  await button(page, /^\[Çóññéçtíóñs/).click();
+  await expect(tool).toContainText('Kéýs stáý íñ thís brówsér');
+  await check();
+  await page.locator('#ai-p-adapter').selectOption('openai');
+  await expect(tool).toContainText('Úp tó áñd íñçlúdíñg /v1');
+  await check();
+  await button(page, /Ollama/).click();
+  await expect(tool).toContainText('Lóçál sérvérs múst állów');
+  await check();
+  await button(page, /Fórgét áll kéýs/).click();
+  await expect(page.getByRole('status')).toContainText('Áll kéýs fórgóttéñ');
+  await check();
+  const asked: string[] = [];
+  page.on('dialog', (d) => { asked.push(d.message()); return d.accept(); });
+  await button(page, /Délété thís çóññéçtíóñ/).click();
+  await expect.poll(() => asked[0]).toContain('Délété thé çóññéçtíóñ “Ollama”?');
+
+  // A reply with everything a reply can have.
+  await aiServer(page, () => ''); // for its connections
+  await serve();
+  await openInTestLanguage(page, 'ai-chat');
+  reply = { body: '' };
+  await button(page, /Lóád módéls/).click();
+  await expect(page.getByRole('status')).toContainText('2 módéls lóádéd');
+  await check();
+  const say = async (text = 'Bonjour') => { await input.fill(text); await input.press('Enter'); };
+  reply = { body: chunk({ reasoning: 'Hm.' }) + chunk({ content: 'Salut.\n\n```\nx\n```' }, 'length') };
+  await say();
+  await expect(tool).toContainText('Çút óff át thé tókéñ límít');
+  await expect(tool).toContainText('1,200 íñ · 7 óút tókéñs');
+  await expect(tool.locator('.md-copy')).toHaveText(/Çópý/);
+  await check();
+  await button(page, /^\[Rétrý/).click();
+  await expect(tool.getByLabel(/Vérsíóñ 2 óf 2/)).toBeVisible();
+  await button(page, /^\[Édít/).click();
+  await check();
+  await button(page, /Çáñçél/).click();
+  reply = { body: chunk({ content: '' }, 'refusal') };
+  await say();
+  await expect(tool).toContainText('Thé módél déçlíñéd tó áñswér thís');
+  await check();
+  reply = { body: 'wait' };
+  await say();
+  await expect(page.getByRole('status')).toContainText('Wáítíñg fór thé réplý');
+  await check();
+  await button(page, /^\[Stóp/).click();
+  await expect(tool.locator('.ai-thread')).toContainText('Stóppéd');
+  release();
+  await check();
+
+  // Everything that can go wrong. The server's own words stay as they are.
+  const failed = page.locator('.api-fail');
+  for (const [status, says] of [[401, 'réfúséd thé kéý (401)'], [404, 'úsúállý éñds íñ /v1'], [429, 'óút óf çrédít'], [500, 'rétúrñéd 500'], [0, 'stóppéd wíth áñ érrór']] as const) {
+    reply = status ? { status, body: '{"error":{"message":"XX"}}' } : { body: 'data: {"error":{"message":"XX"}}\n\n' };
+    await say();
+    await expect(failed).toContainText(says);
+    await expect(failed).toContainText('XX');
+    await expect(tool.locator('.ai-thread .error').last()).toContainText(says);
+    await check();
+  }
+  reply = null;
+  await say();
+  await expect(failed).toContainText('Dévélópér táb');
+  await check('Enable CORS');
+  await page.locator('#ai-profile').selectOption('p2');
+  await button(page, /Lóád módéls/).click();
+  await expect(failed.first()).toContainText('Máñý hóstéd próvídérs');
+  await page.locator('#ai-key').fill('k');
+  await check('Enable CORS');
+
+  // Files, and the list of chats.
+  await page.locator('.ai-composer input[type=file]').setInputFiles([{ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('n') }, await png(20, 20), { name: 'x.zip', mimeType: 'application/zip', buffer: Buffer.from([0, 1, 0]) }]);
+  await expect(tool).toContainText('x.zip: óñlý ímágés');
+  await check();
+  await page.locator('.ai-io input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('no') });
+  await expect(failed.last()).toContainText('ísñ’t á çhát éxpórt');
+  await check('Enable CORS');
+  expect(await saved(page, /Éxpórt áll/)).toBe('[çháts ~~].json');
+  await page.locator('.ai-settings summary').click();
+  await page.locator('#ai-system').fill('Kurz.');
+  await expect(tool).toContainText('sýstém prómpt sét');
+  const [md] = await Promise.all([page.waitForEvent('download'), button(page, /Éxpórt Márkdówñ/).click()]);
+  expect(readFileSync(await md.path(), 'utf8')).toMatch(/Módél: model-b[^]*## \[Sýstém[^]*## \[Ýóú[^]*## \[Ássístáñt[^]*\*\[Érrór: \[Thé sérvér réfúséd/);
+  await page.locator('.ai-side input[type=search]').fill('zzz');
+  await expect(tool).toContainText('Ñó mátçhés');
+  await page.locator('.ai-side input[type=search]').fill('');
+  await button(page, /^\[Réñámé/).click();
+  await check('Enable CORS');
+  await page.locator('.ai-convs input').press('Escape');
+  await button(page, /^\[Délété Bonjour/).click();
+  await expect.poll(() => asked[1]).toContain('Délété “Bonjour”?');
+  await expect(tool).toContainText('Ýóúr çháts áré képt íñ thís brówsér');
+  await openInTestLanguage(page, 'ai-chat');
+  await expect(tool).toContainText('Ýóúr çháts áré képt íñ thís brówsér'); // it stays deleted
+  // An API with keys of its own: the help for it.
+  reply = { body: chunk({ content: 'Salut.' }, 'stop') };
+  await say();
+  await expect(page.locator('.ai-conv')).toHaveText('Bonjour');
+  reply = null;
+  await page.evaluate(() => localStorage.removeItem('pa:ai:profiles'));
+  await page.addInitScript(() => localStorage.removeItem('pa:ai:profiles'));
+  await openInTestLanguage(page, 'ai-chat');
+  // The open chat's connection is gone with them: it says so, and the next message needs a choice and a key again.
+  await expect(page.getByTestId('ai-moved')).toContainText('Çhóósé óñé ábóvé');
+  await check();
+  await page.locator('#ai-profile').selectOption({ label: 'Anthropic' });
+  await page.locator('#ai-key').fill('k');
+  await expect(page.getByTestId('ai-moved')).toContainText('Thís çhát wás stártéd wíth áñóthér çóññéçtíóñ');
+  await check();
+  await say();
+  await expect(failed).toContainText('áççépts brówsér çálls');
+  await check();
+  reply = { status: 404, body: '{}' };
+  await say();
+  await expect(failed).toContainText('Çhéçk thé básé ÚRL áñd thé módél ñámé');
+  await check(/\(path: \S+\)/); // added by the maker’s library
+  allowConsole(errors, /status of (401|404|429|500)|ERR_FAILED|Failed to fetch/);
+});
+
+// Titles this tool gave and errors are saved without words of the page's language.
+test('ai-chat: a chat saved in one language, or before there were any, opens in every other', async ({ page }) => {
+  const node = (id: string, parent: string | null, role: string, extra: object) => ({ id, parent, role, text: '', at: Number(id), ...extra });
+  const conv = (id: string, title: string, error: string) => ({ id, title, profileId: 'p1', model: 'model-a', system: '', params: { temperature: 0.7 }, leaf: '2', created: 1, updated: 1, nodes: { 1: node('1', null, 'user', { text: 'Bonjour' }), 2: node('2', '1', 'assistant', { error }) } });
+  await aiServer(page, () => '');
+  await page.route('http://localhost:9999/**', (r) => r.abort('failed'));
+  await page.goto('/tools/ai-chat/?lang=de', { waitUntil: 'networkidle' });
+  // What an export from before looks like: English sentences.
+  await page.locator('.ai-io input[type=file]').setInputFiles({ name: 'old.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify([
+    conv('a', 'New chat', 'The server refused the key (401). Check that it is correct and has access to this model.'),
+    conv('b', '', 'The server returned 503.'), conv('c', 'Tides', 'Something of its own.')])) });
+  await expect(page.locator('.ai-conv')).toHaveCount(3);
+  // A new one, made in German, and one renamed there without a change.
+  await page.locator('.ai-side .btn.primary').click();
+  await page.locator('#ai-input').fill('Hallo');
+  await page.locator('#ai-input').press('Enter');
+  await expect(page.locator('.api-fail')).toContainText('OLLAMA_ORIGINS=');
+  const stored = () => page.evaluate(() => new Promise<{ title: string; nodes: Record<string, { error?: string }> }[]>((res) => {
+    const r = indexedDB.open('pa-ai-chat', 1);
+    r.onsuccess = () => { const q = r.result.transaction('conversations').objectStore('conversations').getAll(); q.onsuccess = () => { res(q.result); r.result.close(); }; };
+  }));
+  await expect.poll(async () => (await stored()).flatMap((c) => Object.values(c.nodes)).map((n) => n.error)).toContain('noReply');
+  const german = await page.locator('.ai-conv').allTextContents();
+  const row = page.locator('.ai-convs li', { hasText: german.find((x) => x !== 'Tides' && x !== 'Hallo')! }).first();
+  await row.locator('.btn').first().click();
+  await page.locator('.ai-convs input').press('Enter');
+  await expect(page.locator('.ai-conv')).toHaveCount(4);
+  expect((await stored()).map((c) => c.title).sort()).toEqual(['Hallo', 'Imported chat', 'New chat', 'Tides']);
+  const { default: en } = await import('../src/i18n/en/ai-chat');
+  for (const language of ['en', 'es', 'pt-BR', 'fr', 'de']) {
+    const t = language === 'en' ? en : JSON.parse(readFileSync(`src/i18n/${language}/ai-chat.json`, 'utf8')) as typeof en;
+    await page.goto(`/tools/ai-chat/?lang=${language}`, { waitUntil: 'networkidle' });
+    for (const [title, error] of [['Hallo', t.noReply], ['Tides', 'Something of its own.'], [t.newChat, t.key.replace('{status}', '401')], [t.importedChat, t.status.replace('{status}', '503')]]) {
+      await page.locator('.ai-conv').getByText(title, { exact: true }).click();
+      await expect(page.getByTestId('msg-assistant').locator('.error')).toHaveText(error);
+    }
+    await page.locator('.ai-settings summary').click();
+    await expect(page.locator('#ai-temp')).toHaveValue(['en'].includes(language) ? '0.7' : '0,7');
+  }
+});
+
+const tokenizer = { 'tokenizer.json': 'tok-double/tokenizer.json', 'tokenizer_config.json': 'tok-double/tokenizer_config.json' };
+
+// The tokenizers are 3 KB stand-ins: the real ones are 4 to 10 MB. Not here: a tokenizer file that can't be read.
+test('token-counter', async ({ page }) => {
+  await openInTestLanguage(page, 'token-counter');
+  const tool = page.locator('.tool-root'), text = page.locator('#tc-text');
+  const ok = [...modelText, /^(8|32|128|200)k$/, '1M'];
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  await expect(page.locator('#tc-family option').first()).toContainText('(ñót dówñlóádéd');
+  await clean(page, ...ok);
+  await seedModels(page, { 'tok-200k-v1': { 'tokenizer.json': tokenizer['tokenizer.json'] }, 'tok-152k-v1': tokenizer });
+  await openInTestLanguage(page, 'token-counter');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+  const heard = await listen(page);
+  await text.fill('hello the world 😀 '.repeat(400));
+  await expect(page.getByTestId('tc-tokens')).toHaveText(/^\d,\d{3}$/);
+  await expect(page.getByTestId('tc-compare')).toBeVisible();
+  await text.fill('hello the world 😀 '.repeat(1200));
+  await expect(tool).toContainText(/óvér bý [\d,]+/);
+  expect(await heard()).toContain('Çóúñtíñg…');
+  await tool.locator('input[type=checkbox]').first().check();
+  await expect(tool).toContainText('Shówíñg thé fírst 5,000 tókéñs');
+  await page.getByTestId('tc-pieces').locator('span').first().waitFor();
+  await page.getByTestId('tc-pieces').evaluate((e) => e.setAttribute('data-no-i18n', '')); // the text itself
+  await tool.locator('input[type=checkbox]').last().check();
+  await button(page, /Ádd á príçé/).click();
+  await clean(page, ...ok);
+  await expect(page.getByTestId('tc-pieces').locator('span').first()).toHaveAttribute('title', /^\[tókéñ \d+/);
+
+  // Chat messages: an example, then what is skipped and what is wrong.
+  await page.getByRole('radio', { name: /Çhát mésságés/ }).click();
+  await text.fill('');
+  await clean(page, ...ok, /"\w+"/);
+  await button(page, /Úsé áñ éxámplé/).click();
+  expect(await text.inputValue()).toContain('Hów máñý tókéñs');
+  await expect(tool).toContainText('Mésságé wráppérs áré éstímátéd');
+  await clean(page, ...ok, /"\w+"/);
+  await page.locator('#tc-family').selectOption('tok-152k-v1');
+  await expect(tool).toContainText('Çóúñtéd éxáçtlý');
+  await text.fill('[{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": "hi"}]}]');
+  await expect(tool).toContainText('1 ñóñ-téxt párt wás skíppéd');
+  await clean(page, ...ok, /"\w+"/);
+  for (const [wrong, says] of [['[{]', 'Ñót válíd JSÓÑ: [[Éxpéçtéd á qúótéd ñámé'], ['{}', 'Éxpéçtéd áñ árráý óf mésságés'], ['[{}]', 'Mésságé 1 hás ñó "role"'], ['[{"role": "user", "content": 5}]', 'Mésságé 1 hás çóñtéñt']]) {
+    await text.fill(wrong);
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...ok, /"\w+"/);
+  }
+  await add(page, { name: 'big.txt', mimeType: 'text/plain', buffer: Buffer.alloc(20_000_001, 'a') });
+  await expect(tool).toContainText('big.txt ís óvér 20 MB');
+  await clean(page, ...ok, /"\w+"/);
+});
+
+// The server is made up, and everything it says is X's and Z's, so any other plain English is ours. Its names of
+// messages, capabilities, log levels and content types belong to the protocol. Not here: the
+// progress of a slow tool, because a made-up answer arrives all at once.
+test('mcp-tester', async ({ page, errors }) => {
+  test.setTimeout(90_000);
+  const PNG = (await png(2, 2)).buffer.toString('base64');
+  const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-expose-headers': '*' };
+  let caps: object = { tools: {}, resources: {}, prompts: {}, logging: {} }, info: object = {};
+  let lists: Record<string, object> = {}, expire = false, answer: { status?: number; type?: string; body: string } | null = null;
+  let release = () => {};
+  const sse = (...l: object[]) => l.map((m) => `data: ${JSON.stringify({ jsonrpc: '2.0', ...m })}\n\n`).join('');
+  await page.route('https://mcp.test/**', async (route) => {
+    const r = route.request();
+    if (r.method() === 'OPTIONS' || r.method() === 'DELETE') return route.fulfill({ status: 204, headers });
+    if (answer) return route.fulfill({ status: answer.status ?? 200, headers: { ...headers, 'content-type': answer.type ?? 'text/event-stream' }, body: answer.body });
+    if (r.method() === 'GET') return route.fulfill({ status: 405, headers });
+    const { id, method, params } = r.postDataJSON() as { id?: number; method: string; params?: { name: string; uri: string; _meta?: { progressToken: string } } };
+    if (id === undefined) return route.fulfill({ status: 202, headers });
+    const send = (body: object, extra = {}) => route.fulfill({ headers: { ...headers, ...extra }, json: { jsonrpc: '2.0', id, ...body } });
+    if (method === 'initialize') return send({ result: { protocolVersion: '2025-06-18', capabilities: caps, serverInfo: info, instructions: 'XX' } }, { 'mcp-session-id': 'S' });
+    if (expire) { expire = false; return route.fulfill({ status: 404, headers }); }
+    if (method in lists) return send({ result: lists[method] });
+    if (method === 'resources/read') return send({ result: { contents: params!.uri.includes('zz') ? [{ uri: 'x:zz', blob: 'WFhY' }, { uri: 'x:z' }] : [{ uri: 'x:x', mimeType: 'image/png', blob: PNG }] } });
+    if (method === 'prompts/get') return send({ result: { messages: [{ role: 'user', content: { type: 'text', text: 'XX' } }] } });
+    if (method !== 'tools/call') return send({ result: {} });
+    const token = params!._meta!.progressToken;
+    if (params!.name === 'xx') return send({ result: { content: [{ type: 'text', text: 'XX' }, { type: 'image', data: PNG, mimeType: 'image/png' }], structuredContent: { x: 1 } } });
+    if (params!.name === 'zz') return send({ result: { isError: true, content: [{ type: 'text', text: 'XX' }] } });
+    if (params!.name === 'xz') return send({ error: { code: -32602, message: 'XX' } });
+    // The last one keeps the caller waiting: a real server's stream stays open, this one's answer comes late.
+    await new Promise<void>((done) => { release = done; });
+    return route.fulfill({ headers: { ...headers, 'content-type': 'text/event-stream' }, body: sse({ method: 'notifications/message', params: { level: 'info', data: 'XX' } }, { method: 'notifications/progress', params: { progressToken: token, progress: 1, total: 2 } }, { id: 999, result: {} }, { id, result: { content: [] } }) }).catch(() => {});
+  });
+  const tool = page.locator('.tool-root'), failed = page.locator('.api-fail');
+  const ok = [/(notifications|tools|resources|prompts|logging)\/[\w/]+/, 'Streamable HTTP', 'HTTP + SSE', 'JSON-RPC', 'JSON', /https?:\/\/[\w.:/]+/, 'image/png', /\b(text|image|user|tools|resources|prompts|logging|info)\b/, /\b(initialize|(result|error) #\d+)/];
+  const headersOfHttp = [/Access-Control-[\w-]+/, /Content-Type, Accept, Authorization, Mcp-Session-Id/, 'MCP-Protocol-Version', 'Mcp-Session-Id', '/mcp', '/sse', 'stdio'];
+  const check = async (...more: (string | RegExp)[]) => {
+    // The messages themselves, in the log and in raw results.
+    await page.locator('.jk, .js, .jnum, .jb').evaluateAll((l) => l.forEach((e) => e.setAttribute('data-no-i18n', '')));
+    await clean(page, ...ok, ...more);
+  };
+  const connect = async () => { await button(page, /^\[Çóññéçt ~*\]$/).click(); };
+  await openInTestLanguage(page, 'mcp-tester');
+  await expect(page.getByTestId('network-note')).toContainText('mésságés');
+  await check();
+  await tool.getByText(/Çústóm héádérs/).click();
+  await expect(tool.getByLabel(/Héádér/).first()).toBeVisible();
+  await tool.getByText(/Téstíñg Sáñdý/).click();
+  await expect(tool).toContainText('Íñstáll Sáñdý');
+  await check();
+
+  // What can go wrong while connecting.
+  await page.locator('#mcp-url').fill('https://mcp.test/mcp');
+  const wrong = async (says: string, ...more: (string | RegExp)[]) => {
+    await connect();
+    await expect(failed).toContainText(says);
+    await check(...more);
+  };
+  answer = { body: 'XX', type: 'text/html' };
+  await wrong('sóméthíñg thát ísñ’t JSÓÑ: XX');
+  answer = { status: 500, body: 'XX', type: 'text/html' };
+  await wrong('HTTP 500', /HTTP 500 [\w ]+: XX/);
+  await page.getByRole('radio', { name: /HTTP \+ SSE \(légáçý\)|HTTP/ }).nth(1).click();
+  await wrong('áñswéréd 500', 'Internal Server Error');
+  answer = { body: 'event: endpoint\ndata: /mcp\n\n' };
+  await wrong('Thé sérvér çlóséd thé évéñt stréám');
+  answer = { body: ': \n\n' };
+  await connect();
+  await expect(failed).toContainText('dídñ’t séñd íts “éñdpóíñt” évéñt');
+  await check();
+  await page.getByRole('radio').first().click();
+  await page.route('https://down.test/**', (r) => r.abort('failed'));
+  await page.route('http://127.0.0.1:7899/**', (r) => r.abort('failed'));
+  for (const [url, says] of [['https://down.test/mcp', 'Çhéçk thé ÚRL'], ['http://127.0.0.1:7899/mcp', 'lóçál ñétwórk']]) {
+    await page.locator('#mcp-url').fill(url);
+    await wrong(says, ...headersOfHttp);
+  }
+  answer = null;
+
+  // A server with nothing in it, and no name.
+  await page.locator('#mcp-url').fill('https://mcp.test/mcp');
+  lists = { 'tools/list': { tools: [] }, 'resources/list': { resources: [] }, 'resources/templates/list': {}, 'prompts/list': { prompts: [] } };
+  await connect();
+  await expect(page.getByRole('status').first()).toContainText('Çóññéçtéd tó thé sérvér');
+  for (const [tab, says] of [[/^\[Tóóls/, 'lísts ñó tóóls'], [/^\[Résóúrçés/, 'lísts ñó résóúrçés'], [/^\[Prómpts/, 'lísts ñó prómpts'], [/^\[Áçtívítý/, 'shów úp héré']] as const) {
+    await page.getByRole('radio', { name: tab }).click();
+    await expect(tool).toContainText(says);
+    await check(...(says.includes('héré') ? [/^(debug|notice|warning|error|critical|alert|emergency)$/] : []));
+  }
+  await button(page, /Dísçóññéçt/).click();
+  await expect(page.getByRole('status').first()).toContainText('Dísçóññéçtéd');
+
+  // One with everything.
+  info = { name: 'XZ', version: '1' };
+  const schema = { type: 'object', properties: { x: { type: 'string' } } };
+  lists = {
+    'tools/list': { tools: [{ name: 'xx', description: 'XX', inputSchema: { ...schema, required: ['x'] } }, { name: 'zz' }, { name: 'xz' }, { name: 'zx' }] },
+    'resources/list': { resources: [{ uri: 'x:x' }, { uri: 'x:zz' }] }, 'resources/templates/list': { resourceTemplates: [{ uriTemplate: 'x:{z}' }] },
+    'prompts/list': { prompts: [{ name: 'xx', arguments: [{ name: 'z', required: true }] }] },
+  };
+  await connect();
+  await expect(page.getByRole('status').first()).toContainText('Çóññéçtéd tó XZ');
+  await expect(tool).toContainText('Réqúíréd: x');
+  await check();
+  await page.locator('#arg-xx-x').fill('XX');
+  await button(page, /^\[Çáll xx/).click();
+  await expect(page.locator('.mcp-result')).toContainText(/2 çóñtéñt blóçks/);
+  await check();
+  await page.getByRole('radio', { name: /Ráw JSÓÑ/ }).click();
+  await page.locator('#mcp-raw').fill('{x');
+  await button(page, /^\[Çáll xx/).click();
+  await expect(tool.locator('.error')).toContainText('Éxpéçtéd');
+  await check();
+  for (const [name, says] of [['zz', 'Thé tóól répórtéd áñ érrór'], ['xz', 'XX (çódé -32602)']]) {
+    await page.locator('.mcp-list button', { hasText: name }).click();
+    await button(page, new RegExp(`^\\[Çáll ${name}`)).click();
+    await expect(page.locator('.mcp-result')).toContainText(says);
+    await check();
+  }
+  await page.locator('.mcp-list button', { hasText: 'zx' }).click();
+  await button(page, /^\[Çáll zx/).click();
+  await expect(tool).toContainText('Wáítíñg fór thé sérvér…');
+  await check();
+  await button(page, /^\[Çáñçél/).click();
+  await expect(page.locator('.mcp-result')).toContainText('Çáñçélléd.');
+  release();
+  await button(page, /^\[Çáll zx/).click();
+  await expect(tool).toContainText('Wáítíñg fór thé sérvér…');
+  release();
+  await expect(page.locator('.mcp-result')).toContainText('0 çóñtéñt blóçks');
+
+  await page.getByRole('radio', { name: /^\[Résóúrçés/ }).click();
+  await check('x:zz');
+  await button(page, /^\[Réád x:x/).click();
+  await expect(page.getByAltText(/^\[Résóúrçé x:x/)).toBeVisible();
+  await page.getByLabel('z', { exact: true }).fill('zz');
+  await page.locator('fieldset .btn').click();
+  await expect(tool).toContainText('Dówñlóád (3 býtés');
+  await expect(tool).toContainText('Émptý.');
+  await check();
+  await page.getByRole('radio', { name: /^\[Prómpts/ }).click();
+  await page.getByLabel('z').fill('X');
+  await button(page, /Gét prómpt/).click();
+  await expect(page.locator('.mcp-msgs')).toContainText('XX');
+  await check();
+  await page.getByRole('radio', { name: /^\[Áçtívítý \(\d/ }).click();
+  await expect(page.locator('.mcp-activity')).toContainText('XX');
+
+  // The log: the messages are the protocol's, the notes are ours.
+  expire = true;
+  await page.locator('#mcp-level').selectOption('debug');
+  await page.getByRole('radio', { name: /^\[Prótóçól lóg/ }).click();
+  await expect(page.locator('.mcp-log')).toContainText('Séssíóñ éxpíréd (404)');
+  await expect(page.locator('.mcp-log')).toContainText('Réspóñsé tó áñ úñkñówñ');
+  await check();
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Éxpórt JSÓÑ/).click()]);
+  const notes = (JSON.parse(readFileSync(await d.path(), 'utf8')) as { note?: string }[]).flatMap((e) => e.note ?? []);
+  expect(notes[0]).toContain('úñkñówñ');
+  allowConsole(errors, /status of (404|405|500)|ERR_FAILED/);
 });
 
 test('model names match the catalog', async () => {

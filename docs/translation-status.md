@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-83 tools are translated.
+86 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -13,7 +13,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
-| privacy | translated |
+| privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
@@ -68,9 +68,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
 | alt-text | translated and checked by AI |
+| token-counter | translated and checked by AI |
 | text-to-speech | translated and checked by AI |
 | summarize-rewrite | translated and checked by AI |
 | ask-documents | translated and checked by AI |
+| ai-chat | translated and checked by AI |
+| mcp-tester | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -122,7 +125,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Português (Brasil) (`pt-BR`)
 
-83 tools are translated.
+86 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -131,7 +134,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
-| privacy | translated |
+| privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
@@ -186,9 +189,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
 | alt-text | translated and checked by AI |
+| token-counter | translated and checked by AI |
 | text-to-speech | translated and checked by AI |
 | summarize-rewrite | translated and checked by AI |
 | ask-documents | translated and checked by AI |
+| ai-chat | translated and checked by AI |
+| mcp-tester | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -240,7 +246,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Français (`fr`)
 
-83 tools are translated.
+86 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -249,7 +255,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
-| privacy | translated |
+| privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
@@ -304,9 +310,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
 | alt-text | translated and checked by AI |
+| token-counter | translated and checked by AI |
 | text-to-speech | translated and checked by AI |
 | summarize-rewrite | translated and checked by AI |
 | ask-documents | translated and checked by AI |
+| ai-chat | translated and checked by AI |
+| mcp-tester | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -358,7 +367,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Deutsch (`de`)
 
-83 tools are translated.
+86 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -367,7 +376,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
-| privacy | translated |
+| privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
@@ -422,9 +431,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
 | alt-text | translated and checked by AI |
+| token-counter | translated and checked by AI |
 | text-to-speech | translated and checked by AI |
 | summarize-rewrite | translated and checked by AI |
 | ask-documents | translated and checked by AI |
+| ai-chat | translated and checked by AI |
+| mcp-tester | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
