@@ -2813,8 +2813,8 @@ async function aiServer(page: Page, answer: (asked: string) => string | Promise<
 }
 const aiNames = ['Server A', 'Server B', 'model-a', 'model-b', 'localhost:9999', 'ai.example.com', 'AI Chat'];
 
-// The answers come from a made-up server and a stand-in model: the real ones are 250 MB and more. Not here: a
-// provider's own errors, which are AI Chat's.
+// The answers come from a made-up server and a stand-in model: the real ones are 250 MB and more. Not
+// here: what a provider answers with an error, which stays as the server wrote it.
 test('summarize-rewrite', async ({ page, errors }) => {
   test.setTimeout(120_000);
   const tool = page.locator('.tool-root');
@@ -2880,6 +2880,14 @@ test('summarize-rewrite', async ({ page, errors }) => {
   await button(page, /\[Stóp/).click();
   release();
   await expect(button(page, /Shórt súmmárý/)).toBeEnabled();
+  // A provider that can't be reached, and one that breaks off.
+  for (const [says, answer] of [['dídñ’t gét á réádáblé réplý', null], [/stóppéd wíth áñ érrór\. ~+\] XX/, 'data: {"error":{"message":"XX"}}\n\n']] as const) {
+    await page.route(/localhost:9999\/v1\/chat/, (r) => answer ? r.fulfill({ headers: { 'access-control-allow-origin': '*' }, contentType: 'text/event-stream', body: answer }) : r.abort('failed'));
+    await page.locator('#sr-text').fill('Un deux trois.');
+    await button(page, /Shórt súmmárý/).click();
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...ok, 'XX', 'OLLAMA_ORIGINS', /https?:\/\/[\w.:/]+/, 'Ollama');
+  }
 
   // On this device.
   const double = (name: string) => `llm-double/${name}`;
@@ -2909,11 +2917,11 @@ test('summarize-rewrite', async ({ page, errors }) => {
     await expect(page.locator('.error')).toContainText(says);
     await clean(page, ...ok);
   }
-  allowConsole(errors, /llm\.worker/);
+  allowConsole(errors, /llm\.worker|localhost:9999|ERR_FAILED/);
 });
 
 // The search model is the real one, from the test server. The answers come from a made-up server and a stand-in model.
-// Not here: reading a scanned page (pdf-to-text has it), and a provider's own errors, which are AI Chat's.
+// Not here: reading a scanned page (pdf-to-text has it), and a provider's errors (summarize-rewrite has them).
 test('ask-documents', async ({ page }) => {
   test.setTimeout(180_000);
   const tool = page.locator('.tool-root');
