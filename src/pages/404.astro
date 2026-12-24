@@ -1,6 +1,7 @@
 ---
 // The host serves this one file for every missing address, so the address picks the language: the
-// script shows that language's text, and a link to the English page if there is one.
+// scripts show that language's text, also in the header and footer, and a link to the English page
+// if there is one.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -8,21 +9,70 @@ import { SearchButton } from '../../design-system/components/CommandPalette';
 import { t as shell } from '../../design-system/components/text';
 import { messages } from '@pshetye/tools/i18n';
 import { prefixOf } from '@pshetye/tools/i18n/languages.js';
-import { englishPages, inLanguage, translations } from '../lib/languages';
+import { tools } from '@pshetye/tools/registry';
+import { allTools, categories } from '../../design-system/components/catalog';
+import { POPULAR } from '../../design-system/components/links';
+import { englishPages, inLanguage, pageData, translations } from '../lib/languages';
+import { counts } from '../lib/offline';
 import en from '../i18n/en/not-found';
 const t = messages('not-found', en);
 const others = translations.map(({ code }) => inLanguage(code, () => ({
   code, home: `${prefixOf(code)}/`, title: t('title'), heading: t('heading'), text: t('text'), all: t('allTools'), notYet: t('notYet'), inEnglish: t('inEnglish'), search: shell('findTool'),
 })));
+// Everything the header, footer, search and install steps say, in the same order in every language.
+const KEYS = [
+  'skip', 'homeLabel', 'main', 'allTools', 'flows', 'settings', 'privacy', 'about', 'findTool', 'languageIs', 'dark', 'light', 'toDark', 'toLight',
+  'star', 'starTitle', 'starCount', 'starRest', 'install', 'installTitle', 'close',
+  'searchTools', 'find', 'searchHint', 'keyMove', 'keyOpen', 'keyClose', 'keySearch',
+  'categories', 'site', 'credits', 'selfHost', 'sourceCode', 'requestTool', 'requestNote', 'whatsNew', 'feed', 'games', 'madeBy',
+] as const;
+const words = (code: string) => inLanguage(code, () => [
+  ...KEYS.map((k) => shell(k)), shell('footer', { n: tools.length }), shell('installText', { ready: counts.ready, total: counts.total }),
+  ...categories().map((c) => c.name), ...POPULAR.map((slug) => allTools().find((x) => x.slug === slug)!.name),
+]);
+const english = words('en');
+/** For the scripts: each language's #tb-page and its words by the English ones. */
+const own = translations.map(({ code, name }) => ({ home: `${prefixOf(code)}/`, code, name, data: pageData(code, ['shell', 'scripts'])!, words: Object.fromEntries(words(code).map((w, i) => [english[i], w])) }));
 ---
 <Base title={t('title')} description={t('description')} noindex>
+  {own.length > 0 && <script is:inline define:vars={{ own }}>
+    // Before the header, whose search button reads #tb-page as soon as its code is there.
+    const page = own.find((o) => location.pathname.startsWith(o.home));
+    if (page) {
+      document.documentElement.lang = page.code;
+      document.head.append(Object.assign(document.createElement('script'), { type: 'application/json', id: 'tb-page', textContent: page.data }));
+      const { pages } = JSON.parse(page.data);
+      const has = (path) => pages.some((p) => (p.endsWith('*') ? path.startsWith(p.slice(0, -1)) : p === path));
+      window.tbWord = (s) => page.words[s] ?? s;
+      window.tbTranslate = (root) => {
+        if (!root) return;
+        const text = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        while (text.nextNode()) {
+          const node = text.currentNode, word = page.words[node.data.trim()];
+          if (word && !node.parentElement.closest('[data-lang-choice], .tb-wordmark, script')) node.data = node.data.replace(node.data.trim(), () => word);
+        }
+        for (const el of [root, ...root.querySelectorAll('*')]) for (const a of ['aria-label', 'title', 'placeholder', 'data-dark', 'data-light', 'data-to-dark', 'data-to-light']) {
+          if (page.words[el.getAttribute(a)]) el.setAttribute(a, page.words[el.getAttribute(a)]);
+        }
+        for (const a of root.querySelectorAll('a[href^="/"]:not([data-lang-choice])')) {
+          const href = a.getAttribute('href');
+          if (has(href.split(/[?#]/)[0])) a.setAttribute('href', page.home + href.slice(1));
+          else a.hreflang = 'en';
+        }
+        for (const a of root.querySelectorAll('[data-lang-choice]')) a.dataset.langChoice === page.code ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+        for (const label of root.querySelectorAll('.tb-lang-label')) label.textContent = page.name;
+      };
+      window.tbTranslate(document.querySelector('.skip-link'));
+    }
+  </script>}
   <Header />
+  <script is:inline>window.tbTranslate?.(document.querySelector('.tb-header'));</script>
   <main id="content" class="tb-container tb-notfound">
     <p class="tb-display xl">404</p>
     <div data-missing="/">
       <h1 class="tb-display sm">{t('heading')}</h1>
       <p>{t('text')}</p>
-      <div class="tb-hero-search"><SearchButton client:load /></div>
+      <div class="tb-hero-search"><SearchButton client:load label={shell('findTool')} /></div>
       <a class="tb-arrow-link" href="/">{t('allTools')}</a>
     </div>
     {others.map((o) => (
@@ -40,7 +90,6 @@ const others = translations.map(({ code }) => inLanguage(code, () => ({
       if (own) {
         blocks[0].hidden = true;
         own.hidden = false;
-        document.documentElement.lang = own.lang;
         document.title = own.dataset.title;
         const path = location.pathname.slice(own.dataset.missing.length - 1).replace(/\/?$/, '/');
         if (englishPages.includes(path)) {
@@ -52,4 +101,15 @@ const others = translations.map(({ code }) => inLanguage(code, () => ({
     </script>}
   </main>
   <Footer />
+  <script is:inline>window.tbTranslate?.(document.querySelector('.tb-footer'));</script>
+  <script is:inline slot="end">
+    // The search's code draws these same words, and finds the note it shows later in its properties.
+    if (window.tbTranslate) {
+      const search = document.querySelector('.tb-palette');
+      window.tbTranslate(search);
+      window.tbTranslate(document.getElementById('tb-install'));
+      const island = search.closest('astro-island'), props = JSON.parse(island.getAttribute('props'));
+      if (props.request) { props.request[1].note[1] = window.tbWord(props.request[1].note[1]); island.setAttribute('props', JSON.stringify(props)); }
+    }
+  </script>
 </Base>

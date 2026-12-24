@@ -88,6 +88,7 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
     <slot />
     <CommandPalette client:idle request={SHOW_REQUEST ? { url: REQUEST_URL, note: t('requestNote') } : undefined} />
     <InstallDialog />
+    <slot name="end" />
     <LanguageOffer />
     <script>
       // A file dropped on the home page is kept 10 minutes (TOOL-103); delete it once it's older.
