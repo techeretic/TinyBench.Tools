@@ -1,6 +1,6 @@
 {
   "encodeFailed": "Impossible d’encoder l’image",
-  "locked": "Ce PDF est protégé par un mot de passe. Retirez d’abord le mot de passe avec Unlock PDF.",
+  "locked": "Ce PDF est protégé par un mot de passe. Retirez d’abord le mot de passe avec l’outil « Déverrouiller un PDF ».",
   "damaged": "Impossible de lire ce PDF. Il est peut-être endommagé.",
   "notARange": "« {text} » n’est ni une page ni une plage de pages.",
   "outside": "« {text} » est en dehors des pages 1 à {last}.",
@@ -9,5 +9,10 @@
   "fontsFailed": "Impossible de charger les polices pour ce texte. Vérifiez votre connexion et réessayez.",
   "cannotDraw": "Ces caractères ne peuvent pas être affichés dans un PDF : {chars} (les emojis et certaines écritures rares ne sont pas pris en charge). Supprimez-les et réessayez.",
   "pageN": "Page {n}",
-  "pageNOfTotal": "Page {n} sur {total}"
+  "pageNOfTotal": "Page {n} sur {total}",
+  "engineFailed": "Impossible de charger le moteur PDF.",
+  "wrongPassword": "Ce mot de passe est incorrect.",
+  "alreadyLocked": "Ce PDF est déjà protégé par un mot de passe. Retirez d’abord le mot de passe avec l’outil « Déverrouiller un PDF ».",
+  "unlockFailed": "Impossible de déverrouiller ce PDF. {detail}",
+  "protectFailed": "Impossible de protéger ce PDF. {detail}"
 }

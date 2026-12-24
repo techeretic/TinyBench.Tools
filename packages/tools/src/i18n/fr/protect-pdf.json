@@ -1,0 +1,18 @@
+{
+  "loading": "Chargement du moteur PDF…",
+  "already": "Ce PDF est déjà protégé par un mot de passe. Retirez d’abord le mot de passe avec l’outil « <link>Déverrouiller un PDF</link> ».",
+  "password": "Mot de passe",
+  "repeat": "Répétez le mot de passe",
+  "show": "Afficher le mot de passe",
+  "mismatch": "Les mots de passe ne correspondent pas.",
+  "forgotten": "Il n’existe aucun moyen de récupérer un mot de passe oublié : conservez-le en lieu sûr. Une longue phrase de passe est plus robuste qu’un mot de passe court et complexe.",
+  "allow": "Après l’ouverture, autoriser",
+  "print": "L’impression",
+  "copy": "La copie du texte et des images",
+  "edit": "La modification, les commentaires, le remplissage des formulaires et la réorganisation des pages",
+  "limits": "La plupart des lecteurs de PDF respectent ces limites, mais il s’agit d’une demande, pas d’un verrou : toute personne qui peut ouvrir le fichier pourrait les retirer avec le bon logiciel.",
+  "protect": "Protéger un PDF",
+  "encrypting": "Chiffrement…",
+  "protected": "Protégé avec AES-256 · {size}",
+  "fileName": "{name}-protege.pdf"
+}

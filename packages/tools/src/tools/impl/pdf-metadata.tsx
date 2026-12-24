@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import type { PDFDocument } from 'pdf-lib';
 import Icon from '../../components/Icon';
-import { downloadBlob, Dropzone, formatBytes } from '../../components/ui';
+import { downloadBlob, DropText, Dropzone, formatBytes, tu } from '../../components/ui';
 import { baseName, loadPdfLib, pdfBlob } from '../../lib/pdf';
 import { Button, Grid2, Note, Panel, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/pdf-metadata';
+
+const t = messages('pdf-metadata', en);
 
 interface Meta { title: string; author: string; subject: string; keywords: string; creator: string; producer: string; created: string; modified: string }
-const FIELDS: [keyof Meta, string][] = [['title', 'Title'], ['author', 'Author'], ['subject', 'Subject'], ['keywords', 'Keywords (comma-separated)'], ['creator', 'Creator (app that made it)'], ['producer', 'Producer (PDF library)']];
+const FIELDS = ['title', 'author', 'subject', 'keywords', 'creator', 'producer'] as const;
 
 // datetime-local wants "YYYY-MM-DDTHH:mm" in local time.
 const toLocal = (d?: Date) => (d ? new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '');
@@ -55,7 +59,7 @@ export default function PdfMetadata() {
         if (meta.created) doc.setCreationDate(new Date(meta.created));
         if (meta.modified) doc.setModificationDate(new Date(meta.modified));
       }
-      downloadBlob(pdfBlob(await doc.save()), `${baseName(file.name)}-${wipe ? 'clean' : 'edited'}.pdf`);
+      downloadBlob(pdfBlob(await doc.save()), t(wipe ? 'cleanFile' : 'editedFile', { name: baseName(file.name) }));
     } catch (e) { setError((e as Error).message); }
     setBusy(false);
   };
@@ -66,23 +70,23 @@ export default function PdfMetadata() {
   return (
     <Stack>
       <Dropzone sample="pdf" accept="application/pdf,.pdf" multiple={false} onFiles={load}>
-        {file ? <><b>{file.name}</b> · {formatBytes(file.size)} · {info.pages} pages — drop another to replace</> : <>Drop a PDF here, or <u>browse</u></>}
+        <DropText file={file} pdf about={file ? `${formatBytes(file.size)} · ${tu('pages', { n: info.pages })}` : undefined} />
       </Dropzone>
       {error && <p className="error">{error}</p>}
       {meta && (
         <Panel className="stack">
           <Grid2>
-            {FIELDS.map(([k, label]) => (
-              <div key={k}><label htmlFor={`pm-${k}`}>{label}</label><input id={`pm-${k}`} type="text" value={meta[k]} onChange={(e) => set(k, e.target.value)} placeholder="(empty)" /></div>
+            {FIELDS.map((k) => (
+              <div key={k}><label htmlFor={`pm-${k}`}>{t(k)}</label><input id={`pm-${k}`} type="text" value={meta[k]} onChange={(e) => set(k, e.target.value)} placeholder={t('empty')} /></div>
             ))}
-            <div><label htmlFor="pm-created">Created</label><input id="pm-created" type="datetime-local" value={meta.created} onChange={(e) => set('created', e.target.value)} /></div>
-            <div><label htmlFor="pm-modified">Modified</label><input id="pm-modified" type="datetime-local" value={meta.modified} onChange={(e) => set('modified', e.target.value)} /></div>
+            <div><label htmlFor="pm-created">{t('created')}</label><input id="pm-created" type="datetime-local" value={meta.created} onChange={(e) => set('created', e.target.value)} /></div>
+            <div><label htmlFor="pm-modified">{t('modified')}</label><input id="pm-modified" type="datetime-local" value={meta.modified} onChange={(e) => set('modified', e.target.value)} /></div>
           </Grid2>
-          {info.xmp && <Note>This PDF also has an XMP metadata block. It is removed on save so it can’t contradict your edits.</Note>}
+          {info.xmp && <Note>{t('xmp')}</Note>}
           <Row>
-            <Button variant="primary" disabled={busy || !changed} onClick={() => save(false)}><Icon name="download" size={15} />Save edited PDF</Button>
-            <Button disabled={busy} onClick={() => save(true)}>Remove all metadata</Button>
-            <Button variant="ghost" disabled={!changed} onClick={() => setMeta(orig)}>Reset</Button>
+            <Button variant="primary" disabled={busy || !changed} onClick={() => save(false)}><Icon name="download" size={15} />{t('save')}</Button>
+            <Button disabled={busy} onClick={() => save(true)}>{t('removeAll')}</Button>
+            <Button variant="ghost" disabled={!changed} onClick={() => setMeta(orig)}>{tu('reset')}</Button>
           </Row>
         </Panel>
       )}

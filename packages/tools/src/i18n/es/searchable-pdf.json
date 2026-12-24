@@ -1,0 +1,29 @@
+{
+  "drop": "Suelta un PDF escaneado o <u>elígelo</u>",
+  "dropReplace": {
+    "one": "{name} ({n} página, {size}). Suelta otro o <u>elígelo</u>",
+    "other": "{name} ({n} páginas, {size}). Suelta otro o <u>elígelo</u>"
+  },
+  "skipText": "Omitir las páginas que ya tienen texto",
+  "run": "Hacer buscable",
+  "stop": "Detener",
+  "needsData": "Primero descarga arriba los datos de reconocimiento.",
+  "progress": "Progreso",
+  "reading": "Leyendo la página {page} de {total}…",
+  "stopped": "Detenido. No se guardó nada.",
+  "read": {
+    "one": "Se leyó {n} página ({words}) en {seconds} s.",
+    "other": "Se leyeron {n} páginas ({words}) en {seconds} s."
+  },
+  "words": {
+    "one": "{n} palabra",
+    "other": "{n} palabras"
+  },
+  "skipped": {
+    "one": "{n} página ya tenía texto y se dejó como estaba.",
+    "other": "{n} páginas ya tenían texto y se dejaron como estaban."
+  },
+  "looksSame": "Las páginas se ven exactamente igual. El texto se añade detrás, de forma invisible, para que puedas buscarlo, seleccionarlo y copiarlo.",
+  "download": "Descargar PDF ({size})",
+  "fileName": "{name}-buscable.pdf"
+}

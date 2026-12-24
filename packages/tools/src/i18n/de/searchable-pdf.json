@@ -1,0 +1,29 @@
+{
+  "drop": "Gescanntes PDF ablegen oder <u>auswählen</u>",
+  "dropReplace": {
+    "one": "{name} ({n} Seite, {size}). Andere Datei ablegen oder <u>auswählen</u>",
+    "other": "{name} ({n} Seiten, {size}). Andere Datei ablegen oder <u>auswählen</u>"
+  },
+  "skipText": "Seiten überspringen, die schon Text haben",
+  "run": "Durchsuchbar machen",
+  "stop": "Stoppen",
+  "needsData": "Lade zuerst oben die Erkennungsdaten herunter.",
+  "progress": "Fortschritt",
+  "reading": "Seite {page} von {total} wird gelesen …",
+  "stopped": "Gestoppt. Es wurde nichts gespeichert.",
+  "read": {
+    "one": "{n} Seite ({words}) in {seconds} s gelesen.",
+    "other": "{n} Seiten ({words}) in {seconds} s gelesen."
+  },
+  "words": {
+    "one": "{n} Wort",
+    "other": "{n} Wörter"
+  },
+  "skipped": {
+    "one": "{n} Seite hatte schon Text und blieb, wie sie war.",
+    "other": "{n} Seiten hatten schon Text und blieben, wie sie waren."
+  },
+  "looksSame": "Die Seiten sehen genauso aus wie vorher. Der Text liegt unsichtbar dahinter, damit du ihn durchsuchen, markieren und kopieren kannst.",
+  "download": "PDF herunterladen ({size})",
+  "fileName": "{name}-durchsuchbar.pdf"
+}

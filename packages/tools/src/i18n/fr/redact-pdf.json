@@ -1,0 +1,43 @@
+{
+  "intro": "Dessinez des rectangles noirs sur tout ce que vous devez masquer. À l’enregistrement, chaque page qui contient un rectangle est recréée sous forme d’image, avec les rectangles incrustés dedans : le texte et les images masqués disparaissent du fichier, ils ne sont pas seulement recouverts.",
+  "find": "Rechercher du texte à caviarder",
+  "findExample": "Un nom, un numéro ou un mot",
+  "boxAll": "Marquer tous les résultats",
+  "searching": "Recherche…",
+  "boxedOnPage": {
+    "one": "Rectangle placé sur {n} résultat à la page {page}. Vérifiez-le avant d’enregistrer.",
+    "other": "Rectangles placés sur {n} résultats à la page {page}. Vérifiez-les un par un avant d’enregistrer."
+  },
+  "boxedOnPages": {
+    "other": "Rectangles placés sur {n} résultats aux pages {pages}. Vérifiez-les un par un avant d’enregistrer."
+  },
+  "noMatches": "Aucun résultat dans la couche de texte. Les pages scannées n’ont pas de texte où chercher : dessinez plutôt des rectangles.",
+  "fromFindPersonalInfo": {
+    "one": "{n} rectangle a été placé sur des informations personnelles trouvées par Find Personal Info. Vérifiez-le, et ajoutez ou retirez des rectangles avant d’enregistrer.",
+    "other": "{n} rectangles ont été placés sur des informations personnelles trouvées par Find Personal Info. Vérifiez-les un par un, et ajoutez ou retirez des rectangles avant d’enregistrer."
+  },
+  "boxes": {
+    "one": "{n} rectangle ici, {total} au total",
+    "other": "{n} rectangles ici, {total} au total"
+  },
+  "clearPage": "Vider la page",
+  "pageLabel": "Page {page}. Faites glisser pour dessiner un rectangle de caviardage.",
+  "boxLabel": "Rectangle de caviardage. Les flèches du clavier le déplacent, Alt avec les flèches change sa taille, Suppr le retire.",
+  "removeBox": "Retirer le rectangle",
+  "pagesWithBoxes": "Pages avec des rectangles :",
+  "quality": "Qualité des pages caviardées",
+  "standard": "Standard ({dpi} PPP)",
+  "high": "Élevée ({dpi} PPP)",
+  "print": "Impression ({dpi} PPP)",
+  "save": "Enregistrer le PDF caviardé",
+  "preparing": "Préparation…",
+  "savingPage": "Page {page} sur {total}…",
+  "another": "Ouvrir un autre PDF",
+  "note": "Les pages qui contiennent un rectangle deviennent des images : leur texte ne peut plus être sélectionné ni recherché. Les pages sans rectangle restent exactement telles quelles. Le titre, l’auteur et les autres informations du fichier ne sont pas copiés.",
+  "saved": {
+    "one": "Enregistré. {n} page a été caviardée ; {size}.",
+    "other": "Enregistré. {n} pages ont été caviardées ; {size}."
+  },
+  "saveFailed": "Impossible d’enregistrer le PDF caviardé.",
+  "fileName": "{name}-caviarde.pdf"
+}

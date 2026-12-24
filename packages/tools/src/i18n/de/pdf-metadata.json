@@ -1,0 +1,16 @@
+{
+  "title": "Titel",
+  "author": "Autor",
+  "subject": "Thema",
+  "keywords": "Stichwörter (mit Kommas getrennt)",
+  "creator": "Erstellt mit (App)",
+  "producer": "Erzeugt von (PDF-Bibliothek)",
+  "created": "Erstellt am",
+  "modified": "Geändert am",
+  "empty": "(leer)",
+  "xmp": "Dieses PDF hat auch einen XMP-Metadatenblock. Er wird beim Speichern entfernt, damit er deinen Änderungen nicht widerspricht.",
+  "save": "Bearbeitetes PDF speichern",
+  "removeAll": "Alle Metadaten entfernen",
+  "editedFile": "{name}-bearbeitet.pdf",
+  "cleanFile": "{name}-ohne-metadaten.pdf"
+}

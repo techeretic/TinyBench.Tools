@@ -1,6 +1,6 @@
 {
   "encodeFailed": "No se pudo codificar la imagen",
-  "locked": "Este PDF está protegido con contraseña. Quita antes la contraseña con Unlock PDF.",
+  "locked": "Este PDF está protegido con contraseña. Quita antes la contraseña con la herramienta Desbloquear PDF.",
   "damaged": "No se pudo leer este PDF. Puede que esté dañado.",
   "notARange": "«{text}» no es una página ni un intervalo.",
   "outside": "«{text}» está fuera de las páginas 1–{last}.",
@@ -9,5 +9,10 @@
   "fontsFailed": "No se pudieron cargar las fuentes para este texto. Comprueba tu conexión e inténtalo otra vez.",
   "cannotDraw": "Estos caracteres no se pueden escribir en un PDF: {chars} (no se admiten los emojis ni algunos sistemas de escritura poco comunes). Quítalos e inténtalo otra vez.",
   "pageN": "Página {n}",
-  "pageNOfTotal": "Página {n} de {total}"
+  "pageNOfTotal": "Página {n} de {total}",
+  "engineFailed": "No se pudo cargar el motor de PDF.",
+  "wrongPassword": "Esa contraseña no es correcta.",
+  "alreadyLocked": "Este PDF ya está protegido con contraseña. Quita antes la contraseña con la herramienta Desbloquear PDF.",
+  "unlockFailed": "No se pudo desbloquear este PDF. {detail}",
+  "protectFailed": "No se pudo proteger este PDF. {detail}"
 }

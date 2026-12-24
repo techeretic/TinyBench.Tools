@@ -14,6 +14,7 @@
   "dropFile": "Solte um arquivo aqui ou <u>escolha</u>",
   "dropPdf": "Solte um PDF aqui ou <u>escolha</u>",
   "dropReplace": "<b>{name}</b> · {size}. Solte outro para substituir",
+  "choosePdf": "Escolha um arquivo PDF.",
   "dropPrivate": "Nada é enviado. Fica neste dispositivo.",
   "dropMany": "Solte para adicionar os arquivos",
   "dropOne": "Solte para adicionar o arquivo",
@@ -36,6 +37,9 @@
     "other": "{n} arquivos"
   },
   "page": "Página {page}",
+  "pageOf": "Página {page} de {total}",
+  "previousPage": "Página anterior",
+  "nextPage": "Próxima página",
   "previewPage": "Prévia · página {page}",
   "rendering": "Preparando…",
   "quality": "Qualidade: {percent}%",

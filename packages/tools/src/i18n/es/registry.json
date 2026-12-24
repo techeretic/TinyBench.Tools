@@ -109,7 +109,7 @@
       "about": [
         "Esta herramienta une dos o más archivos PDF en un solo documento, en el orden que elijas. Añade todos los archivos que quieras, arrástralos a su sitio o usa las flechas, y haz clic en Unir PDF. Las páginas se copian tal como están, así que el texto se puede seguir seleccionando y nada se vuelve a comprimir ni pierde nitidez.",
         "La mayoría de los sitios que permiten unir PDF gratis te piden que primero subas los archivos a su servidor. Eso exige confiar mucho en el sitio cuando se trata de un contrato, un estado de cuenta bancario o un formulario médico. Aquí los archivos se unen dentro de tu navegador, en tu propio dispositivo. Nunca se suben, y el contador de esta página muestra 0 bytes enviados mientras la usas, así que puedes comprobarlo tú.",
-        "Cada archivo muestra su número de páginas en cuanto lo añades, para que veas lo que vas a unir. Si un archivo no se puede leer, aparece marcado para que lo quites antes. A los PDF protegidos hay que quitarles primero la contraseña, con Unlock PDF. Los marcadores de los archivos originales no pasan al archivo unido."
+        "Cada archivo muestra su número de páginas en cuanto lo añades, para que veas lo que vas a unir. Si un archivo no se puede leer, aparece marcado para que lo quites antes. A los PDF protegidos hay que quitarles primero la contraseña, con la herramienta Desbloquear PDF. Los marcadores de los archivos originales no pasan al archivo unido."
       ],
       "faq": [
         "privacy",
@@ -344,6 +344,221 @@
           "q": "¿Se puede quitar la marca de agua?",
           "a": "Se escribe como contenido normal de la página, así que alguien decidido podría quitarla con un editor de PDF. Es un aviso visible, no una protección."
         }
+      ]
+    },
+    "sign-pdf": {
+      "name": "Firmar y rellenar PDF",
+      "summary": "Rellena formularios PDF y añade tu firma, la fecha o texto.",
+      "description": "Rellena los campos de un formulario PDF y firma documentos en tu navegador: dibuja tu firma, escríbela o usa una imagen, colócala donde quieras en cualquier página y añade fechas o texto. Si quieres, aplana el formulario para que ya no se pueda editar.",
+      "keywords": [
+        "firmar pdf",
+        "firmar documento pdf",
+        "rellenar pdf",
+        "rellenar formulario pdf",
+        "llenar pdf",
+        "completar formulario pdf",
+        "poner firma en pdf",
+        "insertar firma en pdf",
+        "firma pdf",
+        "firma electrónica pdf",
+        "añadir fecha a pdf",
+        "aplanar pdf",
+        "sign pdf"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Dibuja tu firma, escríbela o usa una imagen. Después, colócala en la página y arrástrala a su sitio.",
+        "Rellena los campos del formulario, añade una fecha o texto si hace falta y guarda el PDF firmado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Es una firma digital con validez legal?",
+          "a": "Es una firma visual: una imagen de tu firma puesta sobre la página, como si firmaras una copia impresa y la escanearas. No es una firma digital criptográfica con certificado, así que no puede demostrar que el documento no se modificó después. Es suficiente para muchos formularios del día a día. Si un documento exige una firma digital certificada, usa un servicio de firma especializado."
+        },
+        {
+          "q": "¿Se guarda mi firma en algún sitio?",
+          "a": "No. Solo existe en esta pestaña mientras trabajas y desaparece cuando la cierras."
+        },
+        {
+          "q": "¿Qué significa «aplanar»?",
+          "a": "Convierte los campos del formulario en contenido normal de la página, así que los valores ya no se pueden editar en un lector de PDF."
+        },
+        "scripts"
+      ]
+    },
+    "redact-pdf": {
+      "name": "Censurar PDF",
+      "summary": "Censura texto e imágenes de un PDF con recuadros negros para que desaparezcan de verdad.",
+      "description": "Oculta nombres, números y otros datos sensibles de un PDF. Dibuja recuadros negros, o busca un texto y marca todas las coincidencias, y guarda. Cada página con un recuadro se rehace como una imagen con los recuadros incrustados en ella, así que el contenido oculto se elimina del archivo: no queda solo tapado.",
+      "keywords": [
+        "censurar pdf",
+        "tachar texto en pdf",
+        "ocultar texto en pdf",
+        "tachar datos pdf",
+        "borrar datos personales pdf",
+        "anonimizar pdf",
+        "ocultar datos pdf",
+        "tapar texto pdf",
+        "testar pdf",
+        "redactar pdf",
+        "redact pdf",
+        "privacidad"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Arrastra sobre una página para dibujar recuadros, o busca un texto y marca todas las coincidencias.",
+        "Revisa cada página y guarda el PDF censurado."
+      ],
+      "faq": [
+        {
+          "q": "¿El texto oculto se elimina de verdad?",
+          "a": "Sí. En la mayoría de los editores, un rectángulo negro solo tapa el texto, que se puede seguir copiando. Aquí cada página con un recuadro se convierte en una imagen, los recuadros se pintan sobre ella y esa imagen sustituye a la página. Por eso, el texto, los dibujos y las imágenes que había debajo no están en el archivo guardado."
+        },
+        {
+          "q": "¿Qué pasa con el resto del documento?",
+          "a": "Las páginas sin recuadros se copian sin cambios y conservan su texto seleccionable. Las páginas censuradas se convierten en imágenes, así que el texto que queda en ellas no se puede seleccionar ni buscar. Tampoco se copian el título, el autor ni los demás datos del archivo."
+        },
+        {
+          "q": "¿Por qué la búsqueda no encuentra algo que yo veo?",
+          "a": "La búsqueda lee la capa de texto del PDF. Las páginas escaneadas son imágenes sin capa de texto, y un texto repartido en varias líneas puede no coincidir. Dibuja a mano recuadros sobre esas partes."
+        },
+        "privacy"
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Desbloquear PDF",
+      "summary": "Quita la contraseña de un PDF que puedes abrir.",
+      "description": "Quita la contraseña de un PDF cuando la conoces, para que se abra sin pedirla. También quita las restricciones de impresión, copia y edición. Todo ocurre en tu dispositivo.",
+      "keywords": [
+        "desbloquear pdf",
+        "quitar contraseña pdf",
+        "quitar contraseña a un pdf",
+        "eliminar contraseña pdf",
+        "desproteger pdf",
+        "abrir pdf protegido",
+        "pdf con contraseña",
+        "quitar restricciones pdf",
+        "descifrar pdf",
+        "unlock pdf"
+      ],
+      "howTo": [
+        "Añade un PDF protegido con contraseña.",
+        "Escribe su contraseña (no hace falta si solo restringe la impresión o la copia).",
+        "Descarga el PDF desbloqueado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Puede desbloquear un PDF si no sé la contraseña?",
+          "a": "No. Si el PDF pide una contraseña para abrirse, necesitas esa contraseña. Esta herramienta no adivina ni descifra contraseñas."
+        },
+        {
+          "q": "¿Y los PDF que se abren pero no me dejan imprimir o copiar?",
+          "a": "Esos solo tienen restricciones de permisos, y para quitarlas no hace falta ninguna contraseña. Hazlo solo con documentos que tengas derecho a usar de esa forma."
+        }
+      ]
+    },
+    "protect-pdf": {
+      "name": "Proteger PDF",
+      "summary": "Pon una contraseña a un PDF con cifrado AES-256.",
+      "description": "Protege un PDF con contraseña y cifrado AES-256 y, si quieres, impide que se imprima, se copie o se edite. El cifrado se hace en tu dispositivo; el archivo y la contraseña nunca salen de él.",
+      "keywords": [
+        "proteger pdf",
+        "poner contraseña a pdf",
+        "pdf con contraseña",
+        "cifrar pdf",
+        "encriptar pdf",
+        "bloquear pdf",
+        "añadir contraseña a pdf",
+        "proteger pdf con contraseña",
+        "restringir impresión pdf",
+        "aes",
+        "protect pdf"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Escribe una contraseña dos veces y elige qué se puede hacer después de abrirlo.",
+        "Descarga el PDF protegido."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Qué tan fuerte es la protección?",
+          "a": "El archivo se cifra con AES-256, el cifrado estándar de PDF más fuerte. Su fortaleza real depende de tu contraseña: una frase de contraseña larga es muy difícil de adivinar; una palabra corta, no."
+        },
+        {
+          "q": "¿Pueden recuperar una contraseña olvidada?",
+          "a": "No. Nadie puede, y de eso se trata. Guarda la contraseña en un lugar seguro."
+        },
+        {
+          "q": "¿Las restricciones de impresión y copia detienen de verdad a la gente?",
+          "a": "La mayoría de los lectores de PDF las respetan, pero son una petición más que un candado: cualquiera que pueda abrir el archivo podría quitarlas con el programa adecuado. Solo la contraseña protege el contenido."
+        }
+      ]
+    },
+    "searchable-pdf": {
+      "name": "Hacer un PDF buscable",
+      "summary": "Añade con OCR una capa de texto oculta a los PDF escaneados, para poder buscar, seleccionar y copiar su texto.",
+      "description": "Convierte un PDF escaneado en uno en el que puedes buscar, en tu dispositivo. Cada página se lee con OCR (reconocimiento óptico de caracteres) y sus palabras se añaden, invisibles, en el lugar donde aparecen. Las páginas se ven exactamente igual, pero puedes buscar en ellas, seleccionar y copiar texto, y otras herramientas pueden leerlo. Las páginas que ya tienen texto se pueden dejar como están.",
+      "keywords": [
+        "pdf buscable",
+        "ocr pdf",
+        "hacer pdf buscable",
+        "convertir pdf escaneado a texto",
+        "pdf escaneado a texto",
+        "reconocimiento de texto pdf",
+        "pdf con texto seleccionable",
+        "buscar en pdf escaneado",
+        "ocr sin conexión",
+        "copiar texto de pdf escaneado",
+        "searchable pdf"
+      ],
+      "howTo": [
+        "Elige el idioma del documento y descarga una sola vez sus datos de reconocimiento.",
+        "Suelta un PDF escaneado y haz clic en Hacer buscable. Las páginas se leen una por una.",
+        "Descarga el PDF buscable."
+      ],
+      "faq": [
+        "aiDocuments",
+        {
+          "q": "¿Mi PDF se verá diferente?",
+          "a": "No. Las páginas no se modifican ni se vuelven a comprimir. Las palabras reconocidas se añaden encima como texto invisible. El archivo crece un poco, normalmente unos pocos kilobytes por página."
+        },
+        {
+          "q": "¿Cuánto tarda?",
+          "a": "Unos segundos por página en un equipo normal, porque cada página se lee a 300 DPI en tu dispositivo. El progreso se muestra página por página, y Detener cancela sin guardar."
+        },
+        {
+          "q": "¿Cómo compruebo el resultado?",
+          "a": "Ábrelo en cualquier lector de PDF y busca una palabra, o suéltalo en Extraer texto de PDF para ver el texto que ahora contiene."
+        }
+      ]
+    },
+    "pdf-metadata": {
+      "name": "Editar metadatos de PDF",
+      "summary": "Mira, edita o elimina el título, el autor y otros datos de un PDF.",
+      "description": "Mira y cambia las propiedades guardadas dentro de un PDF: título, autor, asunto, palabras clave, creador y fechas. O elimínalas todas.",
+      "keywords": [
+        "metadatos pdf",
+        "editar metadatos pdf",
+        "eliminar metadatos pdf",
+        "borrar metadatos pdf",
+        "propiedades pdf",
+        "cambiar título pdf",
+        "cambiar autor pdf",
+        "quitar autor de pdf",
+        "ver metadatos pdf",
+        "xmp",
+        "pdf metadata"
+      ],
+      "howTo": [
+        "Añade un PDF.",
+        "Edita los campos que quieras y guarda el PDF.",
+        "O haz clic en Eliminar todos los metadatos para descargar una copia sin ellos."
+      ],
+      "faq": [
+        "privacy"
       ]
     },
     "pdf-to-text": {

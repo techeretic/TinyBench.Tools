@@ -1,6 +1,8 @@
 // The tools whose text is all in message files (#64), in the test language: every screen a person
 // can get to has no plain English left, nothing is cut off on a phone, and the tool still works.
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
+import { PDFDocument, PDFName } from 'pdf-lib';
 import { allowConsole, expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
 
 const file = (name: string) => FIXTURES + name;
@@ -215,6 +217,210 @@ test('watermark-pdf', async ({ page }) => {
   await text.fill('🚀');
   await expect(page.locator('.error')).toContainText('🚀');
   await clean(page);
+});
+
+test('sign-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'sign-pdf');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await add(page, file('form.pdf'));
+  await expect(page.locator('.sign-stage > img')).toBeVisible();
+  // The names of the form's fields and choices come from the PDF.
+  const fields = ['Full name', 'Notes', 'Agree', 'Country', 'Plan', /^(India|USA|UK|Basic|Pro)$/, ...await page.locator('.sign-grid option').allTextContents().then((all) => all.filter((o) => !o.includes('~')))];
+  await clean(page, ...fields);
+  const place = button(page, /Pláçé sígñátúré/);
+  await place.click(); // nothing drawn yet
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...fields);
+  const pad = page.locator('.sign-pad');
+  await pad.scrollIntoViewIfNeeded();
+  const box = (await pad.boundingBox())!;
+  await page.mouse.move(box.x + 30, box.y + 60);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 150, box.y + 100, { steps: 5 });
+  await page.mouse.up();
+  await place.click();
+  await expect(page.locator('.sign-item[data-kind=image]')).toHaveCount(1);
+  await page.getByRole('radio', { name: /Týpé/ }).click();
+  await place.click();
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...fields);
+  await page.getByRole('radio', { name: /Úplóád/ }).click();
+  await place.click();
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...fields);
+  await page.locator('input[type=file]').nth(1).setInputFiles(file('blocks.png'));
+  await clean(page, ...fields);
+  await page.locator('#sp-text').fill('123');
+  await button(page, /Ádd téxt/).click();
+  await expect(page.locator('.sign-item')).toHaveCount(2);
+  await clean(page, ...fields);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Sávé sígñéd PDF/).click()]);
+  expect(d.suggestedFilename()).toMatch(/sígñéd\.pdf/);
+  await page.getByLabel('Full name').fill('🚀');
+  await button(page, /Sávé sígñéd PDF/).click();
+  await expect(page.locator('.error').last()).toContainText('Full name');
+  await clean(page, ...fields);
+});
+
+test('redact-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'redact-pdf');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken, file('blocks.png')]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  // Boxes from Find Personal Info, which comes with a list of them.
+  const placed = (pages: object) => ({ name: 'alpha.redact.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ pages })) });
+  const box = { x: 0.1, y: 0.1, w: 0.2, h: 0.1 };
+  const pdf = { name: 'alpha.pdf', mimeType: 'application/pdf', buffer: readFileSync(file('alpha.pdf')) };
+  await page.locator('input[type=file]').first().setInputFiles([pdf, placed({ 2: [box, { ...box, y: 0.5 }] })]);
+  await expect(page.getByRole('status')).toContainText('2 bóxés wéré pláçéd');
+  await expect(page.locator('.rd-stage img')).toBeVisible();
+  await expect(page.locator('.rd-box')).toHaveCount(2);
+  await clean(page, 'Find Personal Info');
+  const search = async (q: string, says: RegExp) => {
+    await page.locator('#rd-q').fill(q);
+    await button(page, /Bóx áll mátçhés/).click();
+    await expect(page.getByRole('status')).toContainText(says);
+    await clean(page);
+  };
+  await search('page 3', /1 mátçh óñ págé 3/);
+  await search('alpha', /5 mátçhés óñ págés 1, 2, 3, 4, 5/);
+  await search('nothing', /Ñó mátçhés/);
+  // Every text of the button while it saves: a page takes a moment.
+  await page.locator('.btn.primary').evaluate((b) => {
+    new MutationObserver(() => { document.body.dataset.said = (document.body.dataset.said ?? '') + b.textContent; }).observe(b, { characterData: true, childList: true, subtree: true });
+  });
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Sávé rédáçtéd PDF/).click()]);
+  expect(d.suggestedFilename()).toMatch(/rédáçtéd\.pdf/);
+  await expect(page.locator('.ok')).toContainText('5 págés');
+  expect(await page.evaluate(() => document.body.dataset.said)).toMatch(/Págé 2 óf 5/);
+  await clean(page);
+});
+
+// Not here: the engine failing to load or to write a file, which a page can't be made to show.
+test('protect-pdf and unlock-pdf', async ({ page }) => {
+  await openInTestLanguage(page, 'protect-pdf');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await openInTestLanguage(page, 'protect-pdf');
+  // Loading the engine takes a moment: hold it back to see what the page says.
+  let go = () => {};
+  const held = new Promise<void>((r) => { go = r; });
+  await page.route('**/qpdf.wasm', async (r) => { await held; await r.continue(); });
+  await add(page, file('alpha.pdf'));
+  await expect(page.locator('.tool-root')).toContainText('Lóádíñg thé PDF éñgíñé');
+  await clean(page);
+  go();
+  await page.locator('#pp-pw').fill('123');
+  await page.locator('#pp-pw2').fill('12');
+  await expect(page.locator('.error')).toBeVisible();
+  await page.locator('input[type=checkbox]').nth(1).uncheck();
+  await clean(page);
+  await page.locator('#pp-pw2').fill('123');
+  await button(page, /Prótéçt PDF/).click();
+  const save = page.locator('.result-card').getByRole('button');
+  const [locked] = await Promise.all([page.waitForEvent('download'), save.click()]);
+  expect(locked.suggestedFilename()).toMatch(/prótéçtéd\.pdf/);
+  await clean(page);
+
+  await openInTestLanguage(page, 'unlock-pdf');
+  await clean(page);
+  for (const f of [broken, file('alpha.pdf'), file('restricted.pdf')]) {
+    await add(page, f);
+    await expect(page.locator(f === broken ? '.error' : f === file('alpha.pdf') ? '.ok' : '.btn.primary')).toBeVisible();
+    await clean(page);
+  }
+  await button(page, /Rémóvé réstríçtíóñs/).click();
+  await expect(page.locator('.result-card')).toBeVisible();
+  await clean(page);
+  await openInTestLanguage(page, 'unlock-pdf');
+  await page.locator('.dz-sample').click();
+  await expect(page.locator('#up-pw')).toBeVisible();
+  await clean(page, /\bsample\b/); // the sample's real password
+  await page.locator('#up-pw').fill('wrong');
+  await button(page, /Úñlóçk PDF/).click();
+  await expect(page.locator('.error')).toContainText('ñót çórréçt');
+  await clean(page, /\bsample\b/);
+  await page.locator('#up-pw').fill('sample');
+  await button(page, /Úñlóçk PDF/).click();
+  const [open] = await Promise.all([page.waitForEvent('download'), save.click()]);
+  expect(open.suggestedFilename()).toMatch(/úñlóçkéd\.pdf/);
+});
+
+test('searchable-pdf', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'searchable-pdf');
+  const panel = page.getByTestId('model-panel');
+  await expect(panel).toHaveAttribute('data-status', 'needed');
+  // The languages are named by the browser. The model's own name and licence stay as they are.
+  const languages = await page.locator('#sp-lang option').allTextContents();
+  const ok = [/[\w-]+\/tessdata[\w-]*/, ...languages, 'Apache-2.0', 'localhost', /·? ?[0-9a-f]{7}\b/];
+  await clean(page, ...ok);
+  for (const f of [file('locked.pdf'), broken, file('blocks.png')]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, ...ok);
+  }
+  await add(page, file('photos.pdf')); // pages without text
+  await expect(page.locator('.dropzone')).toContainText('photos.pdf');
+  await clean(page, ...ok); // the button waits for the data
+  await panel.getByRole('button').click();
+  await expect(panel).toHaveAttribute('data-status', 'ready', { timeout: 60_000 });
+  await page.evaluate(() => {
+    new MutationObserver(() => { document.body.dataset.said = (document.body.dataset.said ?? '') + (document.querySelector('[data-testid=sp-progress]')?.textContent ?? ''); }).observe(document.querySelector('.tool-root')!, { characterData: true, childList: true, subtree: true });
+  });
+  const run = button(page, /Máké séárçháblé/);
+  await run.click();
+  await button(page, /Stóp/).click();
+  await expect(page.locator('.error')).toContainText('Ñóthíñg wás sávéd', { timeout: 60_000 });
+  await clean(page, ...ok);
+  await run.click();
+  const result = page.getByTestId('sp-result');
+  await expect(result).toBeVisible({ timeout: 60_000 });
+  await clean(page, ...ok);
+  expect(await page.evaluate(() => document.body.dataset.said)).toMatch(/Stártíñg thé téxt réádér.*Réádíñg págé 1 óf/s);
+  const [d] = await Promise.all([page.waitForEvent('download'), result.getByRole('button').click()]);
+  expect(d.suggestedFilename()).toMatch(/séárçháblé\.pdf/);
+  await add(page, file('alpha.pdf')); // every page has text already
+  await expect(page.locator('.dropzone')).toContainText('alpha.pdf');
+  await run.click();
+  await expect(result).toContainText('5 págés álréádý hád téxt');
+  await clean(page, ...ok);
+});
+
+test('pdf-metadata', async ({ page }) => {
+  await openInTestLanguage(page, 'pdf-metadata');
+  await clean(page);
+  for (const f of [file('locked.pdf'), broken]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  // With the second copy of the metadata (XMP), which the page mentions.
+  const doc = await PDFDocument.load(readFileSync(file('text.pdf')));
+  doc.catalog.set(PDFName.of('Metadata'), doc.context.register(doc.context.stream('<x/>')));
+  await page.locator('input[type=file]').first().setInputFiles({ name: 'text.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await doc.save()) });
+  await expect(page.locator('#pm-title')).toHaveValue('Secret Plan');
+  await expect(page.locator('.tool-root')).toContainText('XMP métádátá');
+  await clean(page, 'XMP');
+  await page.locator('#pm-title').fill('123');
+  const save = async (name: RegExp, file: RegExp) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);
+    expect(d.suggestedFilename()).toMatch(file);
+  };
+  await save(/Sávé édítéd PDF/, /édítéd\.pdf/);
+  await save(/Rémóvé áll métádátá/, /çléáñ\.pdf/);
 });
 
 test('image-compressor', async ({ page }) => {

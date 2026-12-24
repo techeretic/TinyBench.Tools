@@ -1,0 +1,43 @@
+{
+  "intro": "Zeichne schwarze Balken über alles, was du verbergen musst. Beim Speichern wird jede Seite mit einem Balken als Bild neu erstellt, in das die Balken fest eingebrannt sind. Der verborgene Text und die verborgenen Bilder sind damit aus der Datei verschwunden, nicht nur verdeckt.",
+  "find": "Text zum Schwärzen suchen",
+  "findExample": "Ein Name, eine Nummer oder ein Wort",
+  "boxAll": "Balken über alle Treffer",
+  "searching": "Suche läuft …",
+  "boxedOnPage": {
+    "one": "Balken über {n} Treffer auf Seite {page} gesetzt. Prüfe ihn vor dem Speichern.",
+    "other": "Balken über {n} Treffer auf Seite {page} gesetzt. Prüfe jeden einzelnen vor dem Speichern."
+  },
+  "boxedOnPages": {
+    "other": "Balken über {n} Treffer auf den Seiten {pages} gesetzt. Prüfe jeden einzelnen vor dem Speichern."
+  },
+  "noMatches": "Keine Treffer in der Textebene. Gescannte Seiten haben keinen durchsuchbaren Text: Zeichne dort stattdessen Balken.",
+  "fromFindPersonalInfo": {
+    "one": "{n} Balken wurde über persönliche Daten gesetzt, die Find Personal Info gefunden hat. Prüfe ihn und ergänze oder entferne Balken, bevor du speicherst.",
+    "other": "{n} Balken wurden über persönliche Daten gesetzt, die Find Personal Info gefunden hat. Prüfe jeden einzelnen und ergänze oder entferne Balken, bevor du speicherst."
+  },
+  "boxes": {
+    "one": "{n} Balken hier, {total} insgesamt",
+    "other": "{n} Balken hier, {total} insgesamt"
+  },
+  "clearPage": "Seite leeren",
+  "pageLabel": "Seite {page}. Ziehen, um einen Balken zum Schwärzen zu zeichnen.",
+  "boxLabel": "Balken zum Schwärzen. Pfeiltasten verschieben ihn, Alt mit Pfeiltasten ändert die Größe, Entf entfernt ihn.",
+  "removeBox": "Balken entfernen",
+  "pagesWithBoxes": "Seiten mit Balken:",
+  "quality": "Qualität der geschwärzten Seiten",
+  "standard": "Standard ({dpi} DPI)",
+  "high": "Hoch ({dpi} DPI)",
+  "print": "Druck ({dpi} DPI)",
+  "save": "Geschwärztes PDF speichern",
+  "preparing": "Wird vorbereitet …",
+  "savingPage": "Seite {page} von {total} …",
+  "another": "Anderes PDF öffnen",
+  "note": "Seiten mit einem Balken werden zu Bildern. Ihr Text lässt sich dann nicht mehr markieren oder durchsuchen. Seiten ohne Balken bleiben genau so, wie sie waren. Titel, Autor und andere Angaben der Datei werden nicht übernommen.",
+  "saved": {
+    "one": "Gespeichert. {n} Seite wurde geschwärzt; {size}.",
+    "other": "Gespeichert. {n} Seiten wurden geschwärzt; {size}."
+  },
+  "saveFailed": "Das geschwärzte PDF konnte nicht gespeichert werden.",
+  "fileName": "{name}-geschwaerzt.pdf"
+}

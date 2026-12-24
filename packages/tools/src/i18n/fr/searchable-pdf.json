@@ -1,0 +1,29 @@
+{
+  "drop": "Déposez un PDF scanné, ou <u>parcourez</u> vos fichiers",
+  "dropReplace": {
+    "one": "{name} ({n} page, {size}). Déposez un autre fichier, ou <u>parcourez</u> votre appareil",
+    "other": "{name} ({n} pages, {size}). Déposez un autre fichier, ou <u>parcourez</u> votre appareil"
+  },
+  "skipText": "Ignorer les pages qui ont déjà du texte",
+  "run": "Lancer l’OCR",
+  "stop": "Arrêter",
+  "needsData": "Téléchargez d’abord les données de reconnaissance ci-dessus.",
+  "progress": "Progression",
+  "reading": "Lecture de la page {page} sur {total}…",
+  "stopped": "Arrêté. Rien n’a été enregistré.",
+  "read": {
+    "one": "{n} page lue ({words}) en {seconds} s.",
+    "other": "{n} pages lues ({words}) en {seconds} s."
+  },
+  "words": {
+    "one": "{n} mot",
+    "other": "{n} mots"
+  },
+  "skipped": {
+    "one": "{n} page avait déjà du texte et a été laissée telle quelle.",
+    "other": "{n} pages avaient déjà du texte et ont été laissées telles quelles."
+  },
+  "looksSame": "Les pages gardent exactement la même apparence. Le texte est ajouté derrière, de façon invisible, pour que vous puissiez le rechercher, le sélectionner et le copier.",
+  "download": "Télécharger le PDF ({size})",
+  "fileName": "{name}-ocr.pdf"
+}

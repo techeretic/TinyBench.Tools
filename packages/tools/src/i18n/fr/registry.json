@@ -2,7 +2,7 @@
   "categories": {
     "pdf": {
       "name": "PDF",
-      "blurb": "Fusionnez, divisez, pivotez, numérotez, compressez et convertissez des PDF en toute confidentialité."
+      "blurb": "Fusionnez, divisez, faites pivoter, numérotez, compressez et convertissez des PDF en toute confidentialité."
     },
     "developer": {
       "name": "Développement",
@@ -118,7 +118,7 @@
       "about": [
         "Cet outil réunit deux fichiers PDF ou plus en un seul document, dans l’ordre que vous choisissez. Ajoutez autant de fichiers que vous voulez, faites-les glisser à leur place ou utilisez les flèches, puis cliquez sur « Fusionner des PDF ». Les pages sont copiées telles quelles : le texte reste sélectionnable, et rien n’est recompressé ni rendu flou.",
         "La plupart des sites gratuits de fusion de PDF vous demandent d’abord d’envoyer vos fichiers sur leur serveur. Il faut vraiment faire confiance à ces sites pour leur envoyer un contrat, un relevé bancaire ou un formulaire médical. Ici, la fusion se fait dans votre navigateur, sur votre propre appareil. Les fichiers ne sont jamais envoyés, et vous pouvez le vérifier vous-même : le compteur de cette page affiche 0 octet envoyé pendant que vous l’utilisez.",
-        "Le nombre de pages de chaque fichier s’affiche dès que vous l’ajoutez, pour que vous voyiez ce que vous allez réunir. Un fichier illisible est signalé, et vous pouvez le retirer avant la fusion. Pour les PDF protégés, retirez d’abord le mot de passe avec Unlock PDF. Les signets des fichiers d’origine ne sont pas repris dans le nouveau fichier."
+        "Le nombre de pages de chaque fichier s’affiche dès que vous l’ajoutez, pour que vous voyiez ce que vous allez réunir. Un fichier illisible est signalé, et vous pouvez le retirer avant la fusion. Pour les PDF protégés, retirez d’abord le mot de passe avec l’outil « Déverrouiller un PDF ». Les signets des fichiers d’origine ne sont pas repris dans le nouveau fichier."
       ],
       "faq": [
         "privacy",
@@ -212,8 +212,8 @@
     },
     "organize-pdf": {
       "name": "Organiser les pages d’un PDF",
-      "summary": "Réorganisez, pivotez, supprimez et extrayez des pages à partir de leurs miniatures.",
-      "description": "Voyez chaque page en miniature, puis faites glisser les pages pour changer leur ordre, pivotez-les, supprimez-les ou sélectionnez celles à extraire dans un nouveau PDF.",
+      "summary": "Réorganisez, faites pivoter, supprimez et extrayez des pages à partir de leurs miniatures.",
+      "description": "Voyez chaque page en miniature, puis faites glisser les pages pour changer leur ordre, faites-les pivoter, supprimez-les ou sélectionnez celles à extraire dans un nouveau PDF.",
       "keywords": [
         "organiser pdf",
         "réorganiser pages pdf",
@@ -229,7 +229,7 @@
       ],
       "howTo": [
         "Ajoutez un PDF pour voir ses pages en miniature.",
-        "Faites glisser les pages pour changer leur ordre. Utilisez les boutons pour les pivoter ou les supprimer.",
+        "Faites glisser les pages pour changer leur ordre. Utilisez les boutons pour les faire pivoter ou les supprimer.",
         "Enregistrez tout le document, ou seulement les pages sélectionnées."
       ],
       "faq": [
@@ -371,6 +371,226 @@
           "q": "Peut-on retirer le filigrane ?",
           "a": "Le filigrane est inscrit comme un contenu ordinaire de la page : une personne déterminée pourrait donc le retirer avec un éditeur de PDF. C’est une mention visible, pas une protection."
         }
+      ]
+    },
+    "sign-pdf": {
+      "name": "Signer et remplir un PDF",
+      "summary": "Remplissez des formulaires PDF et ajoutez votre signature, la date ou du texte.",
+      "description": "Remplissez les champs d’un formulaire PDF et signez des documents dans votre navigateur : dessinez ou saisissez votre signature, ou utilisez une image, placez-la où vous voulez sur n’importe quelle page, et ajoutez des dates ou du texte. Si vous le souhaitez, aplatissez le formulaire pour qu’il ne soit plus modifiable.",
+      "keywords": [
+        "signer pdf",
+        "signer un pdf",
+        "signer un document pdf",
+        "remplir pdf",
+        "remplir un formulaire pdf",
+        "remplir un pdf",
+        "ajouter signature pdf",
+        "insérer une signature dans un pdf",
+        "signature pdf",
+        "signature électronique pdf",
+        "écrire sur un pdf",
+        "ajouter date pdf",
+        "aplatir pdf",
+        "sign pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Dessinez ou saisissez votre signature, ou utilisez une image, puis placez-la sur la page et faites-la glisser au bon endroit.",
+        "Remplissez les champs du formulaire, ajoutez une date ou du texte si besoin, puis enregistrez le PDF signé."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Est-ce une signature numérique juridiquement valable ?",
+          "a": "C’est une signature visuelle : une image de votre signature placée sur la page, comme si vous signiez une version imprimée avant de la scanner. Ce n’est pas une signature numérique cryptographique avec certificat ; elle ne peut donc pas prouver que le document n’a pas été modifié par la suite. Cela suffit pour beaucoup de formulaires du quotidien. Si un document exige une signature numérique certifiée, utilisez un service de signature spécialisé."
+        },
+        {
+          "q": "Ma signature est-elle enregistrée quelque part ?",
+          "a": "Non. Elle n’existe que dans cet onglet pendant que vous travaillez, et elle disparaît quand vous le fermez."
+        },
+        {
+          "q": "Que veut dire « aplatir » ?",
+          "a": "Cela transforme les champs du formulaire en contenu ordinaire de la page : les valeurs ne sont plus modifiables dans un lecteur de PDF."
+        },
+        "scripts"
+      ]
+    },
+    "redact-pdf": {
+      "name": "Caviarder un PDF",
+      "summary": "Noircissez du texte et des images dans un PDF pour qu’ils disparaissent vraiment.",
+      "description": "Masquez des noms, des numéros et d’autres informations sensibles dans un PDF. Dessinez des rectangles noirs, ou recherchez un texte et marquez tous les résultats, puis enregistrez. Chaque page qui contient un rectangle est recréée sous forme d’image, avec les rectangles incrustés dedans : le contenu masqué est retiré du fichier, il n’est pas seulement recouvert.",
+      "keywords": [
+        "caviarder pdf",
+        "caviarder un pdf",
+        "censurer pdf",
+        "masquer texte pdf",
+        "noircir texte pdf",
+        "cacher texte pdf",
+        "biffer pdf",
+        "anonymiser pdf",
+        "masquer données personnelles pdf",
+        "supprimer informations sensibles pdf",
+        "rgpd",
+        "redact pdf",
+        "confidentialité"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Faites glisser sur une page pour dessiner des rectangles, ou recherchez un texte et marquez tous les résultats.",
+        "Vérifiez chaque page, puis enregistrez le PDF caviardé."
+      ],
+      "faq": [
+        {
+          "q": "Le texte masqué est-il vraiment supprimé ?",
+          "a": "Oui. Dans la plupart des éditeurs, un rectangle noir ne fait que recouvrir le texte, que l’on peut toujours copier. Ici, chaque page qui contient un rectangle est convertie en image, les rectangles sont peints dessus, et cette image remplace la page. Le texte, les dessins et les images qui se trouvaient dessous ne sont donc pas dans le fichier enregistré."
+        },
+        {
+          "q": "Que devient le reste du document ?",
+          "a": "Les pages sans rectangle sont copiées sans modification et gardent leur texte sélectionnable. Les pages caviardées deviennent des images : le texte qui y reste ne peut plus être sélectionné ni recherché. Le titre, l’auteur et les autres informations du fichier ne sont pas copiés non plus."
+        },
+        {
+          "q": "Pourquoi la recherche ne trouve-t-elle pas ce que je vois ?",
+          "a": "La recherche lit la couche de texte du PDF. Les pages scannées sont des images sans couche de texte, et un texte réparti sur plusieurs lignes peut ne pas être trouvé. Dessinez des rectangles à la main sur ces parties."
+        },
+        "privacy"
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Déverrouiller un PDF",
+      "summary": "Retirez le mot de passe d’un PDF que vous pouvez ouvrir.",
+      "description": "Retirez le mot de passe d’un PDF quand vous le connaissez, pour qu’il s’ouvre sans le demander. Retire aussi les restrictions d’impression, de copie et de modification. Tout se passe sur votre appareil.",
+      "keywords": [
+        "déverrouiller pdf",
+        "débloquer pdf",
+        "enlever mot de passe pdf",
+        "supprimer mot de passe pdf",
+        "retirer mot de passe pdf",
+        "déprotéger pdf",
+        "ouvrir pdf protégé",
+        "pdf protégé par mot de passe",
+        "supprimer restrictions pdf",
+        "déchiffrer pdf",
+        "unlock pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF protégé par un mot de passe.",
+        "Saisissez son mot de passe (inutile si le PDF limite seulement l’impression ou la copie).",
+        "Téléchargez le PDF déverrouillé."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Peut-il déverrouiller un PDF si je ne connais pas le mot de passe ?",
+          "a": "Non. Si le PDF demande un mot de passe pour s’ouvrir, il vous faut ce mot de passe. Cet outil ne devine pas et ne casse pas les mots de passe."
+        },
+        {
+          "q": "Et les PDF qui s’ouvrent, mais que je ne peux ni imprimer ni copier ?",
+          "a": "Ils n’ont que des restrictions d’autorisation, et aucun mot de passe n’est nécessaire pour les retirer. Ne le faites que pour des documents que vous avez le droit d’utiliser ainsi."
+        }
+      ]
+    },
+    "protect-pdf": {
+      "name": "Protéger un PDF",
+      "summary": "Ajoutez un mot de passe à un PDF avec le chiffrement AES-256.",
+      "description": "Protégez un PDF par un mot de passe avec le chiffrement AES-256 et, si vous le souhaitez, empêchez son impression, sa copie ou sa modification. Le chiffrement se fait sur votre appareil ; le fichier et le mot de passe ne le quittent jamais.",
+      "keywords": [
+        "protéger pdf",
+        "protéger un pdf par mot de passe",
+        "mettre un mot de passe sur un pdf",
+        "ajouter mot de passe pdf",
+        "verrouiller pdf",
+        "chiffrer pdf",
+        "crypter pdf",
+        "sécuriser pdf",
+        "pdf avec mot de passe",
+        "empêcher impression pdf",
+        "aes",
+        "protect pdf"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Saisissez deux fois un mot de passe et choisissez ce qui sera autorisé après l’ouverture.",
+        "Téléchargez le PDF protégé."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "La protection est-elle solide ?",
+          "a": "Le fichier est chiffré avec AES-256, le chiffrement PDF standard le plus robuste. Sa solidité réelle dépend de votre mot de passe : une longue phrase de passe est très difficile à deviner, un mot court ne l’est pas."
+        },
+        {
+          "q": "Pouvez-vous récupérer un mot de passe oublié ?",
+          "a": "Non. Personne ne le peut, et c’est bien le but. Conservez le mot de passe en lieu sûr."
+        },
+        {
+          "q": "Les restrictions d’impression et de copie arrêtent-elles vraiment les gens ?",
+          "a": "La plupart des lecteurs de PDF les respectent, mais il s’agit d’une demande plutôt que d’un verrou : toute personne qui peut ouvrir le fichier pourrait les retirer avec le bon logiciel. Seul le mot de passe protège le contenu."
+        }
+      ]
+    },
+    "searchable-pdf": {
+      "name": "Rendre un PDF recherchable (OCR)",
+      "summary": "Ajoutez une couche de texte invisible aux PDF scannés grâce à l’OCR, pour rechercher, sélectionner et copier leur texte.",
+      "description": "Rendez possible la recherche dans un PDF scanné, sur votre appareil. Chaque page est lue par OCR (reconnaissance optique de caractères) et ses mots sont ajoutés de façon invisible là où ils apparaissent. Les pages gardent exactement la même apparence, mais vous pouvez y faire des recherches, sélectionner et copier du texte, et d’autres outils peuvent le lire. Les pages qui ont déjà du texte peuvent être laissées telles quelles.",
+      "keywords": [
+        "ocr pdf",
+        "ocr pdf scanné",
+        "rendre un pdf recherchable",
+        "pdf interrogeable",
+        "pdf avec recherche de texte",
+        "pdf scanné en texte",
+        "reconnaissance de texte pdf",
+        "rechercher dans un pdf scanné",
+        "pdf texte sélectionnable",
+        "ocr hors connexion",
+        "copier texte pdf scanné",
+        "searchable pdf"
+      ],
+      "howTo": [
+        "Choisissez la langue du document et téléchargez une seule fois ses données de reconnaissance.",
+        "Déposez un PDF scanné et cliquez sur « Lancer l’OCR ». Les pages sont lues une par une.",
+        "Téléchargez le PDF, dans lequel vous pouvez maintenant faire des recherches."
+      ],
+      "faq": [
+        "aiDocuments",
+        {
+          "q": "Mon PDF aura-t-il un aspect différent ?",
+          "a": "Non. Les pages ne sont ni modifiées ni recompressées. Les mots reconnus sont ajoutés par-dessus sous forme de texte invisible. Le fichier grossit un peu, en général de quelques kilo-octets par page."
+        },
+        {
+          "q": "Combien de temps faut-il ?",
+          "a": "Quelques secondes par page sur un ordinateur ordinaire, car chaque page est lue à 300 PPP sur votre appareil. La progression s’affiche page par page, et « Arrêter » annule sans enregistrer."
+        },
+        {
+          "q": "Comment vérifier le résultat ?",
+          "a": "Ouvrez-le dans n’importe quel lecteur de PDF et recherchez un mot, ou déposez-le dans « Convertir un PDF en texte » pour voir le texte qu’il contient désormais."
+        }
+      ]
+    },
+    "pdf-metadata": {
+      "name": "Modifier les métadonnées d’un PDF",
+      "summary": "Consultez, modifiez ou effacez le titre, l’auteur et d’autres informations d’un PDF.",
+      "description": "Consultez et modifiez les propriétés enregistrées dans un PDF : titre, auteur, sujet, mots-clés, créateur et dates. Ou supprimez-les toutes.",
+      "keywords": [
+        "métadonnées pdf",
+        "modifier métadonnées pdf",
+        "supprimer métadonnées pdf",
+        "effacer métadonnées pdf",
+        "propriétés pdf",
+        "changer titre pdf",
+        "changer auteur pdf",
+        "supprimer auteur pdf",
+        "voir métadonnées pdf",
+        "xmp",
+        "pdf metadata"
+      ],
+      "howTo": [
+        "Ajoutez un PDF.",
+        "Modifiez les champs de votre choix, puis enregistrez le PDF.",
+        "Ou cliquez sur « Supprimer toutes les métadonnées » pour télécharger une copie sans métadonnées."
+      ],
+      "faq": [
+        "privacy"
       ]
     },
     "pdf-to-text": {

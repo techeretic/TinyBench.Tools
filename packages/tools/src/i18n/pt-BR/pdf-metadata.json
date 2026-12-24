@@ -1,0 +1,16 @@
+{
+  "title": "Título",
+  "author": "Autor",
+  "subject": "Assunto",
+  "keywords": "Palavras-chave (separadas por vírgulas)",
+  "creator": "Criador (app que fez o arquivo)",
+  "producer": "Produtor (biblioteca de PDF)",
+  "created": "Data de criação",
+  "modified": "Data de modificação",
+  "empty": "(vazio)",
+  "xmp": "Este PDF também tem um bloco de metadados XMP. Ele é removido ao salvar, para não contradizer suas alterações.",
+  "save": "Salvar PDF editado",
+  "removeAll": "Remover todos os metadados",
+  "editedFile": "{name}-editado.pdf",
+  "cleanFile": "{name}-limpo.pdf"
+}

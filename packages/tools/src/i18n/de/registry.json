@@ -113,7 +113,7 @@
       "about": [
         "Dieses Tool fügt zwei oder mehr PDF-Dateien in der gewünschten Reihenfolge zu einem Dokument zusammen. Füge so viele Dateien hinzu, wie du möchtest, ziehe sie an ihren Platz oder nutze die Pfeile, und klicke auf „PDF zusammenfügen“. Die Seiten werden unverändert kopiert: Text bleibt markierbar, und nichts wird neu komprimiert oder unscharf.",
         "Auf den meisten kostenlosen Websites zum Zusammenfügen von PDFs wirst du gebeten, deine Dateien zuerst auf den jeweiligen Server hochzuladen. Bei Verträgen, Kontoauszügen oder medizinischen Formularen erfordert das viel Vertrauen. Hier fügt dein Browser die Dateien auf deinem Gerät zusammen. Sie werden nie hochgeladen. Das kannst du selbst überprüfen. Der Zähler auf dieser Seite zeigt währenddessen 0 gesendete Bytes.",
-        "Bei jeder Datei siehst du gleich nach dem Hinzufügen die Seitenzahl und weißt so, was du zusammenfügst. Eine Datei, die nicht gelesen werden kann, wird markiert, damit du sie vorher entfernen kannst. Entferne bei geschützten PDFs zuerst das Passwort mit Unlock PDF. Lesezeichen aus den ursprünglichen Dateien werden nicht in die neue Datei übernommen."
+        "Bei jeder Datei siehst du gleich nach dem Hinzufügen die Seitenzahl und weißt so, was du zusammenfügst. Eine Datei, die nicht gelesen werden kann, wird markiert, damit du sie vorher entfernen kannst. Entferne bei geschützten PDFs zuerst das Passwort mit „PDF entsperren“. Lesezeichen aus den ursprünglichen Dateien werden nicht in die neue Datei übernommen."
       ],
       "faq": [
         "privacy",
@@ -358,6 +358,221 @@
           "q": "Kann man das Wasserzeichen entfernen?",
           "a": "Es wird als normaler Inhalt auf die Seite geschrieben. Wer es darauf anlegt, kann es deshalb mit einem PDF-Editor entfernen. Es ist ein sichtbarer Hinweis, kein Schutz."
         }
+      ]
+    },
+    "sign-pdf": {
+      "name": "PDF unterschreiben und ausfüllen",
+      "summary": "Fülle PDF-Formulare aus und füge Unterschrift, Datum oder Text ein.",
+      "description": "Fülle PDF-Formulare aus und unterschreibe Dokumente in deinem Browser: Zeichne oder tippe deine Unterschrift oder nimm ein Bild davon, setze sie auf jeder Seite an die gewünschte Stelle und füge Datum oder Text hinzu. Auf Wunsch fixierst du das Formular, damit es nicht mehr bearbeitet werden kann.",
+      "keywords": [
+        "pdf unterschreiben",
+        "pdf ausfüllen",
+        "pdf formular ausfüllen",
+        "pdf signieren",
+        "unterschrift in pdf einfügen",
+        "dokument unterschreiben",
+        "pdf beschriften",
+        "elektronische unterschrift pdf",
+        "datum in pdf einfügen",
+        "pdf ausfüllen und unterschreiben",
+        "pdf formular fixieren",
+        "digital unterschreiben",
+        "sign pdf"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Zeichne oder tippe deine Unterschrift oder nimm ein Bild davon. Füge sie dann auf der Seite ein und ziehe sie an die richtige Stelle.",
+        "Fülle die Formularfelder aus, ergänze bei Bedarf Datum oder Text und speichere das unterschriebene PDF."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Ist das eine rechtsverbindliche digitale Signatur?",
+          "a": "Es ist eine sichtbare Unterschrift: ein Bild deiner Unterschrift auf der Seite, so als würdest du einen Ausdruck unterschreiben und einscannen. Es ist keine kryptografische digitale Signatur mit Zertifikat und kann deshalb nicht beweisen, dass das Dokument danach nicht verändert wurde. Für viele alltägliche Formulare reicht das. Wenn ein Dokument eine zertifizierte digitale Signatur verlangt, nutze einen speziellen Signaturdienst."
+        },
+        {
+          "q": "Wird meine Unterschrift irgendwo gespeichert?",
+          "a": "Nein. Sie existiert nur in diesem Tab, während du arbeitest, und ist weg, sobald du ihn schließt."
+        },
+        {
+          "q": "Was bedeutet „fixieren“?",
+          "a": "Dabei werden die Formularfelder zu normalem Seiteninhalt. Die Werte lassen sich in einem PDF-Reader dann nicht mehr bearbeiten."
+        },
+        "scripts"
+      ]
+    },
+    "redact-pdf": {
+      "name": "PDF schwärzen",
+      "summary": "Schwärze Text und Bilder in einem PDF, sodass sie wirklich weg sind.",
+      "description": "Verbirg Namen, Nummern und andere sensible Angaben in einem PDF. Zeichne schwarze Balken oder suche nach Text und setze Balken über alle Treffer. Dann speicherst du. Jede Seite mit einem Balken wird als Bild neu erstellt, in das die Balken fest eingebrannt sind. Der verborgene Inhalt wird damit aus der Datei entfernt, nicht nur verdeckt.",
+      "keywords": [
+        "pdf schwärzen",
+        "text in pdf schwärzen",
+        "pdf schwaerzen",
+        "stellen im pdf schwärzen",
+        "daten im pdf unkenntlich machen",
+        "pdf anonymisieren",
+        "pdf zensieren",
+        "text im pdf verbergen",
+        "persönliche daten entfernen pdf",
+        "dsgvo",
+        "redact pdf",
+        "datenschutz"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Zeichne Balken, indem du auf einer Seite ziehst, oder suche nach Text und setze Balken über alle Treffer.",
+        "Prüfe jede Seite und speichere das geschwärzte PDF."
+      ],
+      "faq": [
+        {
+          "q": "Wird der verborgene Text wirklich entfernt?",
+          "a": "Ja. In den meisten Editoren verdeckt ein schwarzes Rechteck den Text nur, und man kann ihn trotzdem noch herauskopieren. Hier wird jede Seite mit einem Balken in ein Bild umgewandelt, die Balken werden darauf gemalt, und dieses Bild ersetzt die Seite. Text, Zeichnungen und Bilder darunter sind deshalb nicht in der gespeicherten Datei."
+        },
+        {
+          "q": "Was passiert mit dem Rest des Dokuments?",
+          "a": "Seiten ohne Balken werden unverändert kopiert, und ihr Text bleibt markierbar. Geschwärzte Seiten werden zu Bildern. Der übrige Text darauf lässt sich deshalb nicht mehr markieren oder durchsuchen. Auch Titel, Autor und andere Angaben der Datei werden nicht übernommen."
+        },
+        {
+          "q": "Warum findet die Suche etwas nicht, das ich sehe?",
+          "a": "Die Suche liest die Textebene des PDFs. Gescannte Seiten sind Bilder ohne Textebene, und Text, der sich über mehrere Zeilen verteilt, wird möglicherweise nicht gefunden. Zeichne über diese Stellen von Hand Balken."
+        },
+        "privacy"
+      ]
+    },
+    "unlock-pdf": {
+      "name": "PDF entsperren",
+      "summary": "Entferne das Passwort von einem PDF, das du öffnen kannst.",
+      "description": "Entferne das Passwort von einem PDF, wenn du es kennst, damit es sich ohne Abfrage öffnet. Auch Einschränkungen beim Drucken, Kopieren und Bearbeiten werden entfernt. Alles passiert auf deinem Gerät.",
+      "keywords": [
+        "pdf entsperren",
+        "pdf passwort entfernen",
+        "passwort aus pdf entfernen",
+        "pdf schutz aufheben",
+        "pdf schreibschutz aufheben",
+        "pdf freischalten",
+        "geschütztes pdf öffnen",
+        "pdf entschlüsseln",
+        "pdf kopierschutz entfernen",
+        "unlock pdf"
+      ],
+      "howTo": [
+        "Füge ein passwortgeschütztes PDF hinzu.",
+        "Gib sein Passwort ein. Das ist nicht nötig, wenn das PDF nur das Drucken oder Kopieren einschränkt.",
+        "Lade das entsperrte PDF herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Kann das Tool ein PDF entsperren, wenn ich das Passwort nicht kenne?",
+          "a": "Nein. Wenn das PDF zum Öffnen ein Passwort verlangt, brauchst du genau dieses Passwort. Dieses Tool errät oder knackt keine Passwörter."
+        },
+        {
+          "q": "Was ist mit PDFs, die sich öffnen, aber nicht drucken oder kopieren lassen?",
+          "a": "Bei ihnen sind nur die Berechtigungen eingeschränkt. Um das zu entfernen, ist kein Passwort nötig. Mach das nur bei Dokumenten, die du so nutzen darfst."
+        }
+      ]
+    },
+    "protect-pdf": {
+      "name": "PDF schützen",
+      "summary": "Versieh ein PDF mit einem Passwort und AES-256-Verschlüsselung.",
+      "description": "Schütze ein PDF mit einem Passwort und AES-256-Verschlüsselung. Auf Wunsch verhinderst du auch, dass es gedruckt, kopiert oder bearbeitet wird. Verschlüsselt wird auf deinem Gerät. Datei und Passwort verlassen es nie.",
+      "keywords": [
+        "pdf schützen",
+        "pdf mit passwort schützen",
+        "pdf passwort",
+        "pdf verschlüsseln",
+        "pdf passwortschutz",
+        "pdf mit passwort versehen",
+        "pdf sperren",
+        "pdf sichern",
+        "pdf kopierschutz",
+        "aes",
+        "protect pdf"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Gib zweimal ein Passwort ein und wähle, was nach dem Öffnen erlaubt ist.",
+        "Lade das geschützte PDF herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Wie stark ist der Schutz?",
+          "a": "Die Datei wird mit AES-256 verschlüsselt, der stärksten Standardverschlüsselung für PDFs. Wie stark der Schutz wirklich ist, hängt von deinem Passwort ab: Eine lange Passphrase ist sehr schwer zu erraten, ein kurzes Wort nicht."
+        },
+        {
+          "q": "Könnt ihr ein vergessenes Passwort wiederherstellen?",
+          "a": "Nein. Das kann niemand, und genau das ist der Sinn. Bewahre das Passwort an einem sicheren Ort auf."
+        },
+        {
+          "q": "Halten die Einschränkungen für Drucken und Kopieren wirklich jemanden auf?",
+          "a": "Die meisten PDF-Reader halten sich daran. Die Einschränkungen sind aber eher eine Bitte als ein Schloss: Wer die Datei öffnen kann, könnte sie mit der richtigen Software entfernen. Nur das Passwort selbst schützt den Inhalt."
+        }
+      ]
+    },
+    "searchable-pdf": {
+      "name": "PDF durchsuchbar machen",
+      "summary": "Gib gescannten PDFs per OCR eine unsichtbare Textebene, um ihren Text zu durchsuchen, zu markieren und zu kopieren.",
+      "description": "Mach ein gescanntes PDF auf deinem Gerät durchsuchbar. Jede Seite wird per OCR (optische Zeichenerkennung) gelesen, und die Wörter werden unsichtbar an den Stellen eingefügt, an denen sie stehen. Die Seiten sehen genauso aus wie vorher, aber du kannst sie durchsuchen, Text markieren und kopieren, und auch andere Tools können ihn lesen. Seiten, die schon Text haben, können bleiben, wie sie sind.",
+      "keywords": [
+        "pdf durchsuchbar machen",
+        "durchsuchbares pdf",
+        "ocr pdf",
+        "pdf texterkennung",
+        "gescanntes pdf durchsuchbar machen",
+        "scan durchsuchbar machen",
+        "pdf scan in text",
+        "ocr offline",
+        "text aus gescanntem pdf kopieren",
+        "pdf mit textebene",
+        "searchable pdf"
+      ],
+      "howTo": [
+        "Wähle die Sprache des Dokuments und lade ihre Erkennungsdaten einmalig herunter.",
+        "Lege ein gescanntes PDF ab und klicke auf „Durchsuchbar machen“. Die Seiten werden nacheinander gelesen.",
+        "Lade das durchsuchbare PDF herunter."
+      ],
+      "faq": [
+        "aiDocuments",
+        {
+          "q": "Sieht mein PDF danach anders aus?",
+          "a": "Nein. Die Seiten werden nicht verändert oder neu komprimiert. Die erkannten Wörter werden als unsichtbarer Text darübergelegt. Die Datei wird etwas größer, meist um wenige Kilobyte pro Seite."
+        },
+        {
+          "q": "Wie lange dauert es?",
+          "a": "Auf einem üblichen Computer ein paar Sekunden pro Seite, denn jede Seite wird mit 300 DPI auf deinem Gerät gelesen. Der Fortschritt wird Seite für Seite angezeigt, und „Stoppen“ bricht ab, ohne zu speichern."
+        },
+        {
+          "q": "Wie prüfe ich das Ergebnis?",
+          "a": "Öffne es in einem beliebigen PDF-Reader und suche nach einem Wort, oder lege es in „PDF in Text umwandeln“ ab, um den Text zu sehen, den es jetzt enthält."
+        }
+      ]
+    },
+    "pdf-metadata": {
+      "name": "PDF-Metadaten bearbeiten",
+      "summary": "Titel, Autor und andere Angaben eines PDFs ansehen, ändern oder löschen.",
+      "description": "Sieh dir die Eigenschaften an, die in einem PDF gespeichert sind, und ändere sie: Titel, Autor, Thema, Stichwörter, Erstellungsprogramm sowie Erstellungs- und Änderungsdatum. Oder entferne sie alle.",
+      "keywords": [
+        "pdf metadaten",
+        "pdf metadaten bearbeiten",
+        "pdf metadaten entfernen",
+        "pdf metadaten löschen",
+        "pdf eigenschaften ändern",
+        "pdf titel ändern",
+        "pdf autor ändern",
+        "pdf autor entfernen",
+        "pdf metadaten anzeigen",
+        "xmp",
+        "pdf metadata"
+      ],
+      "howTo": [
+        "Füge ein PDF hinzu.",
+        "Bearbeite die gewünschten Felder und speichere das PDF.",
+        "Oder klicke auf „Alle Metadaten entfernen“, um eine Kopie ohne Metadaten herunterzuladen."
+      ],
+      "faq": [
+        "privacy"
       ]
     },
     "pdf-to-text": {

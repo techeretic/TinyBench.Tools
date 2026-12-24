@@ -109,7 +109,7 @@
       "about": [
         "Esta ferramenta junta dois ou mais arquivos PDF em um único documento, na ordem que você escolher. Adicione quantos arquivos quiser, arraste cada um para o lugar certo ou use as setas e clique em Juntar PDF. As páginas são copiadas como estão, então o texto continua selecionável e nada é comprimido de novo nem perde nitidez.",
         "A maioria dos sites grátis para juntar PDFs pede que você primeiro envie os arquivos para um servidor deles. É preciso confiar muito no site quando se trata de um contrato, um extrato bancário ou um formulário médico. Aqui, seu navegador junta os arquivos no seu dispositivo. Eles nunca são enviados, e o contador desta página mostra 0 bytes enviados enquanto você a usa, então você mesmo pode conferir.",
-        "Cada arquivo mostra o número de páginas assim que é adicionado, para você ver o que vai juntar. Um arquivo que não pode ser lido aparece marcado, para você removê-lo antes. Se o PDF estiver protegido por senha, use primeiro o Unlock PDF para removê-la. Os marcadores dos arquivos originais não passam para o arquivo final."
+        "Cada arquivo mostra o número de páginas assim que é adicionado, para você ver o que vai juntar. Um arquivo que não pode ser lido aparece marcado, para você removê-lo antes. Se o PDF estiver protegido por senha, use primeiro a ferramenta Desbloquear PDF para removê-la. Os marcadores dos arquivos originais não passam para o arquivo final."
       ],
       "faq": [
         "privacy",
@@ -344,6 +344,220 @@
           "q": "Dá para remover a marca d’água?",
           "a": "Ela é escrita como conteúdo normal da página, então uma pessoa decidida poderia removê-la com um editor de PDF. É um aviso visível, não uma proteção."
         }
+      ]
+    },
+    "sign-pdf": {
+      "name": "Assinar e preencher PDF",
+      "summary": "Preencha formulários PDF e adicione sua assinatura, data ou texto.",
+      "description": "Preencha os campos de um formulário PDF e assine documentos no seu navegador: desenhe ou digite sua assinatura, ou use uma imagem dela, coloque onde quiser em qualquer página e adicione datas ou textos. Se quiser, achate o formulário para que ele não possa mais ser editado.",
+      "keywords": [
+        "assinar pdf",
+        "assinar documento pdf",
+        "preencher pdf",
+        "preencher formulário pdf",
+        "colocar assinatura em pdf",
+        "inserir assinatura em pdf",
+        "assinatura em pdf",
+        "assinatura eletrônica pdf",
+        "escrever em pdf",
+        "adicionar data em pdf",
+        "achatar pdf",
+        "sign pdf"
+      ],
+      "howTo": [
+        "Adicione um PDF.",
+        "Desenhe ou digite sua assinatura, ou use uma imagem dela. Depois, coloque-a na página e arraste para o lugar certo.",
+        "Preencha os campos do formulário, adicione uma data ou um texto se precisar e salve o PDF assinado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "É uma assinatura digital com validade jurídica?",
+          "a": "É uma assinatura visual: uma imagem da sua assinatura colocada na página, como assinar uma cópia impressa e digitalizá-la. Não é uma assinatura digital criptográfica com certificado, então ela não prova que o documento não foi alterado depois. Isso basta para muitos formulários do dia a dia. Se um documento exigir uma assinatura digital certificada, use um serviço especializado em assinaturas."
+        },
+        {
+          "q": "Minha assinatura fica salva em algum lugar?",
+          "a": "Não. Ela só existe nesta aba enquanto você trabalha e some quando você a fecha."
+        },
+        {
+          "q": "O que significa “achatar”?",
+          "a": "Transforma os campos do formulário em conteúdo normal da página, então os valores não podem mais ser editados em um leitor de PDF."
+        },
+        "scripts"
+      ]
+    },
+    "redact-pdf": {
+      "name": "Tarjar PDF",
+      "summary": "Cubra textos e imagens de um PDF com tarjas pretas para que sumam de verdade.",
+      "description": "Oculte nomes, números e outros dados sensíveis em um PDF. Desenhe tarjas pretas, ou busque um texto e tarje todos os resultados, e depois salve. Cada página com uma tarja é refeita como imagem, com as tarjas gravadas nela. Assim, o conteúdo oculto é removido do arquivo, não apenas coberto.",
+      "keywords": [
+        "tarjar pdf",
+        "censurar pdf",
+        "ocultar texto em pdf",
+        "esconder texto pdf",
+        "riscar texto pdf",
+        "tarja preta pdf",
+        "anonimizar pdf",
+        "ocultar dados pdf",
+        "remover dados pessoais pdf",
+        "lgpd",
+        "redact pdf",
+        "privacidade"
+      ],
+      "howTo": [
+        "Adicione um PDF.",
+        "Arraste em uma página para desenhar tarjas, ou busque um texto e tarje todos os resultados.",
+        "Confira cada página e salve o PDF tarjado."
+      ],
+      "faq": [
+        {
+          "q": "O texto oculto é removido de verdade?",
+          "a": "Sim. Na maioria dos editores, um retângulo preto só cobre o texto, que ainda pode ser copiado. Aqui, cada página com uma tarja é transformada em imagem, as tarjas são pintadas nela e essa imagem substitui a página. Por isso, o texto, os desenhos e as imagens que estavam embaixo não ficam no arquivo salvo."
+        },
+        {
+          "q": "O que acontece com o resto do documento?",
+          "a": "Páginas sem tarjas são copiadas sem alterações e continuam com o texto selecionável. Páginas tarjadas viram imagens, então o texto que sobra nelas não pode ser selecionado nem buscado. O título, o autor e os outros dados do arquivo também não são copiados."
+        },
+        {
+          "q": "Por que a busca não encontrou algo que eu vejo?",
+          "a": "A busca lê a camada de texto do PDF. Páginas digitalizadas são imagens sem camada de texto, e um texto dividido em várias linhas pode não ser encontrado. Desenhe tarjas à mão sobre essas partes."
+        },
+        "privacy"
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Desbloquear PDF",
+      "summary": "Remova a senha de um PDF que você consegue abrir.",
+      "description": "Remova a senha de um PDF quando você a conhece, para que ele abra sem pedi-la. Também remove as restrições de impressão, cópia e edição. Tudo acontece no seu dispositivo.",
+      "keywords": [
+        "desbloquear pdf",
+        "remover senha pdf",
+        "tirar senha de pdf",
+        "retirar senha pdf",
+        "desproteger pdf",
+        "abrir pdf protegido",
+        "pdf com senha",
+        "remover restrições pdf",
+        "descriptografar pdf",
+        "unlock pdf"
+      ],
+      "howTo": [
+        "Adicione um PDF protegido por senha.",
+        "Digite a senha dele (não é necessária se ele só restringe a impressão ou a cópia).",
+        "Baixe o PDF desbloqueado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Dá para desbloquear um PDF sem saber a senha?",
+          "a": "Não. Se o PDF pede uma senha para abrir, você precisa dessa senha. Esta ferramenta não adivinha nem quebra senhas."
+        },
+        {
+          "q": "E os PDFs que abrem, mas não me deixam imprimir ou copiar?",
+          "a": "Eles só têm restrições de permissão, e para removê-las não é preciso ter senha. Faça isso apenas com documentos que você tem o direito de usar dessa forma."
+        }
+      ]
+    },
+    "protect-pdf": {
+      "name": "Proteger PDF",
+      "summary": "Coloque uma senha em um PDF com criptografia AES-256.",
+      "description": "Proteja um PDF com senha e criptografia AES-256 e, se quiser, impeça que ele seja impresso, copiado ou editado. A criptografia é feita no seu dispositivo; o arquivo e a senha nunca saem dele.",
+      "keywords": [
+        "proteger pdf",
+        "colocar senha em pdf",
+        "pdf com senha",
+        "proteger pdf com senha",
+        "criptografar pdf",
+        "bloquear pdf",
+        "adicionar senha pdf",
+        "travar pdf",
+        "impedir cópia de pdf",
+        "aes",
+        "protect pdf"
+      ],
+      "howTo": [
+        "Adicione um PDF.",
+        "Digite uma senha duas vezes e escolha o que pode ser feito depois de abrir o arquivo.",
+        "Baixe o PDF protegido."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "A proteção é forte?",
+          "a": "O arquivo é criptografado com AES-256, a criptografia padrão de PDF mais forte. A força real depende da sua senha: uma frase-senha longa é muito difícil de adivinhar; uma palavra curta, não."
+        },
+        {
+          "q": "Vocês conseguem recuperar uma senha esquecida?",
+          "a": "Não. Ninguém consegue, e essa é a ideia. Guarde a senha em um lugar seguro."
+        },
+        {
+          "q": "As restrições de impressão e cópia realmente impedem as pessoas?",
+          "a": "A maioria dos leitores de PDF as respeita, mas elas são mais um pedido do que uma trava: qualquer pessoa que consiga abrir o arquivo poderia removê-las com o programa certo. Só a senha protege o conteúdo."
+        }
+      ]
+    },
+    "searchable-pdf": {
+      "name": "Tornar PDF pesquisável",
+      "summary": "Adicione com OCR uma camada de texto oculta a PDFs digitalizados, para buscar, selecionar e copiar o texto.",
+      "description": "Transforme um PDF digitalizado em um PDF pesquisável, no seu dispositivo. Cada página é lida com OCR (reconhecimento óptico de caracteres) e as palavras são adicionadas, invisíveis, no lugar em que aparecem. As páginas continuam com a mesma aparência, mas você pode buscar nelas, selecionar e copiar texto, e outras ferramentas conseguem lê-lo. Páginas que já têm texto podem ficar como estão.",
+      "keywords": [
+        "pdf pesquisável",
+        "ocr pdf",
+        "tornar pdf pesquisável",
+        "pdf digitalizado para texto",
+        "pdf escaneado em texto",
+        "reconhecimento de texto pdf",
+        "pdf com texto selecionável",
+        "buscar em pdf digitalizado",
+        "ocr sem internet",
+        "copiar texto de pdf digitalizado",
+        "searchable pdf"
+      ],
+      "howTo": [
+        "Escolha o idioma do documento e baixe os dados de reconhecimento uma única vez.",
+        "Solte um PDF digitalizado e clique em Tornar pesquisável. As páginas são lidas uma a uma.",
+        "Baixe o PDF pesquisável."
+      ],
+      "faq": [
+        "aiDocuments",
+        {
+          "q": "Meu PDF vai ficar diferente?",
+          "a": "Não. As páginas não são alteradas nem comprimidas de novo. As palavras reconhecidas são adicionadas por cima como texto invisível. O arquivo cresce um pouco, em geral alguns kilobytes por página."
+        },
+        {
+          "q": "Quanto tempo demora?",
+          "a": "Alguns segundos por página em um computador comum, porque cada página é lida a 300 DPI no seu dispositivo. O progresso aparece página por página, e Parar cancela sem salvar."
+        },
+        {
+          "q": "Como confiro o resultado?",
+          "a": "Abra o arquivo em qualquer leitor de PDF e busque uma palavra, ou solte-o em Extrair texto de PDF para ver o texto que ele agora contém."
+        }
+      ]
+    },
+    "pdf-metadata": {
+      "name": "Editar metadados de PDF",
+      "summary": "Veja, edite ou apague o título, o autor e outros dados de um PDF.",
+      "description": "Veja e altere as propriedades guardadas dentro de um PDF: título, autor, assunto, palavras-chave, criador e datas. Ou remova todas.",
+      "keywords": [
+        "metadados pdf",
+        "editar metadados pdf",
+        "remover metadados pdf",
+        "apagar metadados pdf",
+        "propriedades pdf",
+        "mudar título pdf",
+        "alterar autor pdf",
+        "remover autor de pdf",
+        "ver metadados pdf",
+        "xmp",
+        "pdf metadata"
+      ],
+      "howTo": [
+        "Adicione um PDF.",
+        "Edite os campos que quiser e salve o PDF.",
+        "Ou clique em Remover todos os metadados para baixar uma cópia sem eles."
+      ],
+      "faq": [
+        "privacy"
       ]
     },
     "pdf-to-text": {

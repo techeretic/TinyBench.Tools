@@ -1,0 +1,14 @@
+{
+  "drop": "Passwortgeschütztes PDF hier ablegen oder <u>auswählen</u>",
+  "loading": "PDF-Modul wird geladen …",
+  "notLocked": "Dieses PDF ist nicht mit einem Passwort geschützt. Es gibt also nichts zu entsperren.",
+  "password": "Passwort",
+  "unlock": "PDF entsperren",
+  "unlocking": "Wird entsperrt …",
+  "samplePassword": "Das Passwort des Beispiels ist <b>{password}</b>.",
+  "restricted": "Dieses PDF lässt sich ohne Passwort öffnen, schränkt aber das Drucken, Kopieren oder Bearbeiten ein. Um diese Einschränkungen zu entfernen, ist kein Passwort nötig.",
+  "rights": "Entferne Einschränkungen nur bei Dokumenten, die du so nutzen darfst.",
+  "removeRestrictions": "Einschränkungen entfernen",
+  "unlocked": "Entsperrt · {size}",
+  "fileName": "{name}-entsperrt.pdf"
+}

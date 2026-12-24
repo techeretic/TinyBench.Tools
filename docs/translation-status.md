@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-17 tools are translated.
+23 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -24,7 +24,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated and checked by AI |
+| pdf | translated |
 | ui | translated |
 | categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
@@ -42,12 +42,18 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
+| sign-pdf | translated and checked by AI |
+| redact-pdf | translated |
+| protect-pdf | translated and checked by AI |
+| unlock-pdf | translated and checked by AI |
 | image-resizer | translated |
+| searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
+| pdf-metadata | translated and checked by AI |
 
 ## Português (Brasil) (`pt-BR`)
 
-17 tools are translated.
+23 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -67,7 +73,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated and checked by AI |
+| pdf | translated |
 | ui | translated |
 | categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
@@ -85,12 +91,18 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
+| sign-pdf | translated and checked by AI |
+| redact-pdf | translated |
+| protect-pdf | translated and checked by AI |
+| unlock-pdf | translated and checked by AI |
 | image-resizer | translated |
+| searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
+| pdf-metadata | translated and checked by AI |
 
 ## Français (`fr`)
 
-17 tools are translated.
+23 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -110,12 +122,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated and checked by AI |
+| pdf | translated |
 | ui | translated and checked by AI |
 | categories, shared questions and offline notes | partly translated |
-| merge-pdf | translated and checked by AI |
+| merge-pdf | translated |
 | split-pdf | translated and checked by AI |
-| organize-pdf | translated and checked by AI |
+| organize-pdf | translated |
 | compress-pdf | translated |
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
@@ -128,12 +140,18 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
+| sign-pdf | translated and checked by AI |
+| redact-pdf | translated |
+| protect-pdf | translated and checked by AI |
+| unlock-pdf | translated and checked by AI |
 | image-resizer | translated and checked by AI |
+| searchable-pdf | translated |
 | pdf-to-text | translated |
+| pdf-metadata | translated and checked by AI |
 
 ## Deutsch (`de`)
 
-17 tools are translated.
+23 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -153,7 +171,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | json-error | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
-| pdf | translated and checked by AI |
+| pdf | translated |
 | ui | translated |
 | categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
@@ -171,5 +189,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | rotate-pdf | translated and checked by AI |
 | pdf-page-numbers | translated and checked by AI |
 | watermark-pdf | translated and checked by AI |
+| sign-pdf | translated |
+| redact-pdf | translated |
+| protect-pdf | translated and checked by AI |
+| unlock-pdf | translated and checked by AI |
 | image-resizer | translated and checked by AI |
+| searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
+| pdf-metadata | translated and checked by AI |
