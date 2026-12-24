@@ -3,6 +3,11 @@ import { CopyButton, Segmented } from '../../components/ui';
 import { Button, Checkbox, Fixed, Grid2, Note, Row, Stack } from '../../components/ds';
 import { openInTool } from '../../lib/handoff';
 import { toolsConfig } from '../../config';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/json-to-typescript';
+import { jsonProblem } from '../../lib/json-error';
+
+const t = messages('json-to-typescript', en);
 
 type T =
   | { k: 'prim'; n: 'string' | 'number' | 'boolean' | 'null' }
@@ -98,23 +103,23 @@ export default function JsonToTypescript() {
   const { out, error } = useMemo(() => {
     if (!input.trim()) return { out: '', error: '' };
     try { return { out: generate(infer(JSON.parse(input)), name || 'Root', style, readonly, nullOpt), error: '' }; }
-    catch (e) { return { out: '', error: (e as Error).message }; }
+    catch (e) { return { out: '', error: jsonProblem(input, (e as Error).message) }; }
   }, [input, name, style, readonly, nullOpt]);
 
   return (
     <Stack>
       <Row align="center">
-        <Fixed width={160}><input type="text" value={name} onChange={(e) => setName(e.target.value)} aria-label="Root type name" placeholder="Root type name" /></Fixed>
-        <Segmented value={style} onChange={setStyle} options={[{ value: 'interface', label: 'interface' }, { value: 'type', label: 'type' }]} />
-        <Checkbox label="readonly" checked={readonly} onChange={(e) => setReadonly(e.target.checked)} />
-        <Checkbox label="Treat null as optional" checked={nullOpt} onChange={(e) => setNullOpt(e.target.checked)} />
-        <span className="shrink push"><Row><Button compact disabled={!!error || !input.trim()} onClick={() => openInTool('json-schema-validator', toolsConfig().href({ tool: 'json-schema-validator' }), [new File([input], 'samples.json', { type: 'application/json' })])}>Make a JSON Schema</Button><CopyButton text={out} /></Row></span>
+        <Fixed width={160}><input type="text" value={name} onChange={(e) => setName(e.target.value)} aria-label={t('rootName')} placeholder={t('rootName')} /></Fixed>
+        <Segmented value={style} onChange={setStyle} options={[{ value: 'interface', label: 'interface' }, { value: 'type', label: 'type' }]} /> {/* text-ok: keywords */}
+        <Checkbox label="readonly" checked={readonly} onChange={(e) => setReadonly(e.target.checked)} /> {/* text-ok: a keyword */}
+        <Checkbox label={t('nullOptional')} checked={nullOpt} onChange={(e) => setNullOpt(e.target.checked)} />
+        <span className="shrink push"><Row><Button compact disabled={!!error || !input.trim()} onClick={() => openInTool('json-schema-validator', toolsConfig().href({ tool: 'json-schema-validator' }), [new File([input], 'samples.json', { type: 'application/json' })])}>{t('makeSchema')}</Button><CopyButton text={out} /></Row></span>
       </Row>
       <Grid2>
         <div><label htmlFor="j2t-in">JSON</label><textarea className="u-minh-400" id="j2t-in" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} /></div>
-        <div><label htmlFor="j2t-out">TypeScript</label>{error ? <p className="error output">{error}</p> : <textarea className="u-minh-400" id="j2t-out" readOnly value={out} spellCheck={false} />}</div>
+        <div><label htmlFor="j2t-out">{'TypeScript' /* text-ok: a name */}</label>{error ? <p className="error output">{error}</p> : <textarea className="u-minh-400" id="j2t-out" readOnly value={out} spellCheck={false} />}</div>
       </Grid2>
-      <Note>Fields missing from some array items become optional; fields with different types become unions. Identical shapes share one type.</Note>
+      <Note>{t('note')}</Note>
     </Stack>
   );
 }

@@ -144,7 +144,7 @@ test('generated schemas: types, required, formats, nullable and enums', () => {
 
 test('positions: a JSON pointer finds its value, even with escapes', () => {
   const text = '{\n  "a/b": [10, {"~k": true}]\n}';
-  const p = parseJson(text, 'x');
+  const p = parseJson(text, 'data');
   if (!p.ok) throw new Error('parse');
   const n = nodeAt(p.tree, '#/a~1b/1/~0k')!;
   expect(text.slice(n.offset, n.offset + n.length)).toBe('true');

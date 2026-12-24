@@ -1,9 +1,13 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { MARKS, tu } from '../../components/ui';
 import { Button, Checkbox, Dropzone, ErrorText, Field, KV, Note, Panel, Row, Segmented, Stack, Stat, StatGrid, downloadBlob, formatBytes } from '../../components/ds';
 import { columnStats, compareCells, decimalComma, exportRows, headerNames, toNumber, type ExportFormat } from '../../lib/csv';
-import { number } from '../../i18n';
+import { messages, number } from '../../i18n';
+import en from '../../i18n/en/csv-viewer';
 import type { ErrorReply } from '../../i18n/errors';
 import { errorText } from '../../i18n/error-text';
+
+const t = messages('csv-viewer', en);
 
 const ROW_H = 32;
 const VIEW_H = 520;
@@ -18,12 +22,13 @@ Tim Berners-Lee,Geneva,2021-12-01,15,1500.00,true
 Radia Perlman,Seattle,2024-04-11,9,875.25,true
 `;
 
-const DELIMS: { value: string; label: string }[] = [
-  { value: '', label: 'Auto' }, { value: ',', label: 'Comma' }, { value: ';', label: 'Semicolon' }, { value: '\t', label: 'Tab' }, { value: '|', label: 'Pipe' },
-];
-const DELIM_NAME: Record<string, string> = { ',': 'comma', ';': 'semicolon', '\t': 'tab', '|': 'pipe' };
+const DELIMS = [['', 'auto'], [',', 'comma'], [';', 'semicolon'], ['\t', 'tab'], ['|', 'pipe']] as const;
+const delimName = (d: string) => { const own = ({ ',': 'isComma', ';': 'isSemicolon', '\t': 'isTab', '|': 'isPipe' } as const)[d]; return own ? t(own) : JSON.stringify(d); };
+const SIGNS = '= + - @';
+/** What Papa Parse can find wrong with a row. */
+const PROBLEM: Record<string, 'openQuote' | 'strayQuote'> = { MissingQuotes: 'openQuote', InvalidQuotes: 'strayQuote' };
 
-interface Parsed { rows: string[][]; delimiter: string; errors: { row?: number; message: string }[]; errorCount: number; json: boolean }
+interface Parsed { rows: string[][]; delimiter: string; errors: { row?: number; code: string }[]; errorCount: number; json: boolean }
 
 function parse(source: File | string, delimiter: string): Promise<Parsed> {
   return new Promise((resolve, reject) => {
@@ -63,7 +68,7 @@ export default function CsvViewer() {
     if (!source) return;
     let live = true;
     setBusy(true); setError('');
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       parse(source, delim)
         .then((d) => {
           if (!live) return;
@@ -73,11 +78,11 @@ export default function CsvViewer() {
         .catch((e) => { if (live) { setData(null); setError(e as ErrorReply); } }) // not the last file's rows under this one's name
         .finally(() => live && setBusy(false));
     }, typeof source === 'string' ? 300 : 0);
-    return () => { live = false; clearTimeout(t); };
+    return () => { live = false; clearTimeout(timer); };
   }, [source, delim]);
 
   const width = useMemo(() => (data ? data.rows.reduce((m, r) => Math.max(m, r.length), 0) : 0), [data]);
-  const header = useMemo(() => headerNames(data?.rows[0], width, hasHeader), [data, width, hasHeader]);
+  const header = useMemo(() => headerNames(data?.rows[0], width, hasHeader, (place) => t('column', { number: String(place) })), [data, width, hasHeader]);
   const body = useMemo(() => (data ? (hasHeader ? data.rows.slice(1) : data.rows) : []), [data, hasHeader]);
 
   /* Which columns write numbers with a decimal comma */
@@ -110,55 +115,55 @@ export default function CsvViewer() {
   const toggleSort = (c: number) => setSort((s) => (!s || s.col !== c ? { col: c, dir: 1 } : s.dir === 1 ? { col: c, dir: -1 } : null));
 
   const exportText = () => exportRows(header, view.map((i) => body[i]), fmt, { hasHeader, guardFormulas: guard });
-  const base = source instanceof File ? source.name.replace(/\.[^.]+$/, '') : 'data';
+  const base = source instanceof File ? source.name.replace(/\.[^.]+$/, '') : t('fileName');
   const ext = { csv: 'csv', tsv: 'tsv', json: 'json', markdown: 'md' }[fmt];
   const mime = { csv: 'text/csv', tsv: 'text/tab-separated-values', json: 'application/json', markdown: 'text/markdown' }[fmt];
   const doDownload = async () => downloadBlob(new Blob([await exportText()], { type: `${mime};charset=utf-8` }), `${base}.${ext}`);
   const doCopy = async () => {
-    await navigator.clipboard.writeText(await exportText());
+    try { await navigator.clipboard.writeText(await exportText()); } catch { return; /* clipboard blocked */ }
     setCopied(true); setTimeout(() => setCopied(false), 1500);
   };
 
   return (
     <Stack>
-      <Segmented value={mode} onChange={setMode} options={[{ value: 'file', label: 'Open a file' }, { value: 'paste', label: 'Paste data' }]} />
+      <Segmented value={mode} onChange={setMode} options={[{ value: 'file', label: t('open') }, { value: 'paste', label: t('paste') }]} />
       {mode === 'file' ? (
         <Dropzone accept=".csv,.tsv,.txt,.json,text/csv,text/tab-separated-values,application/json,text/plain" multiple={false} onFiles={(fs) => fs[0] && setSource(fs[0])}>
-          {source instanceof File ? <><b>{source.name}</b> · {formatBytes(source.size)} · drop another to replace</> : <>Drop a CSV, TSV or JSON file here, or <u>browse</u></>}
+          {source instanceof File ? t.rich('dropReplace', MARKS, { name: source.name, size: formatBytes(source.size) }) : t.rich('drop', MARKS)}
         </Dropzone>
       ) : (
-        <Field label="CSV, TSV or JSON" htmlFor="csv-paste">
-          <textarea id="csv-paste" rows={8} className="mono" value={paste} spellCheck={false} onChange={(e) => { setPaste(e.target.value); setSource(e.target.value); }} placeholder={'name,age\nAda,36'} />
+        <Field label={t('pasteLabel')} htmlFor="csv-paste">
+          <textarea id="csv-paste" rows={8} className="mono" value={paste} spellCheck={false} onChange={(e) => { setPaste(e.target.value); setSource(e.target.value); }} placeholder={'name,age\nAda,36'} />{/* text-ok: data */}
         </Field>
       )}
       <Row align="center">
         <div>
-          <label>Delimiter</label>
-          <Segmented value={delim} onChange={setDelim} options={DELIMS} />
+          <label>{t('delimiter')}</label>
+          <Segmented<string> value={delim} onChange={setDelim} options={DELIMS.map(([value, name]) => ({ value, label: t(name) }))} />
         </div>
-        <Checkbox atInput label="First row is the header" checked={hasHeader} onChange={(e) => { setHasHeader(e.target.checked); setSort(null); }} />
-        {!data && <Button compact variant="ghost" onClick={() => { setMode('paste'); setPaste(SAMPLE); setSource(SAMPLE); }}>Try a sample</Button>}
+        <Checkbox atInput label={t('header')} checked={hasHeader} onChange={(e) => { setHasHeader(e.target.checked); setSort(null); }} />
+        {!data && <Button compact variant="ghost" onClick={() => { setMode('paste'); setPaste(SAMPLE); setSource(SAMPLE); }}>{t('sample')}</Button>}
       </Row>
-      {busy && <Note>Parsing…</Note>}
+      {busy && <Note>{t('parsing')}</Note>}
       <ErrorText>{errorText(error)}</ErrorText>
 
       {data && (
         <>
           <StatGrid>
-            <Stat value={number(body.length)} label="rows" />
-            <Stat value={header.length} label="columns" />
-            <Stat value={data.json ? 'JSON' : DELIM_NAME[data.delimiter] ?? JSON.stringify(data.delimiter)} label={data.json ? 'source' : 'delimiter'} />
-            {q && <Stat value={number(view.length)} label="matching" />}
+            <Stat value={number(body.length)} label={t('rows')} />
+            <Stat value={header.length} label={t('columns')} />
+            <Stat value={data.json ? 'JSON' : delimName(data.delimiter)} label={data.json ? t('source') : t('isDelimiter')} />
+            {q && <Stat value={number(view.length)} label={t('matching')} />}
           </StatGrid>
           {data.errorCount > 0 && (
-            <Note>{number(data.errorCount)} row{data.errorCount === 1 ? '' : 's'} didn’t parse cleanly (shown as best effort): {data.errors.slice(0, 3).map((e) => (e.row === undefined ? e.message : `Row ${e.row}: ${e.message}`)).join(' · ')}</Note>
+            <Note>{t('unclean', { n: data.errorCount, problems: data.errors.slice(0, 3).map((e) => { const problem = PROBLEM[e.code] ? t(PROBLEM[e.code]) : e.code; return e.row === undefined ? problem : t('inRow', { row: String(e.row), problem }); }).join(' · ') })}</Note>
           )}
 
           <Row>
-            <Field label="Filter rows" htmlFor="csv-q"><input id="csv-q" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Contains…" /></Field>
-            <Field label="In column" htmlFor="csv-qc">
+            <Field label={t('filter')} htmlFor="csv-q"><input id="csv-q" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('contains')} /></Field>
+            <Field label={t('inColumn')} htmlFor="csv-qc">
               <select id="csv-qc" value={filterCol} onChange={(e) => setFilterCol(Number(e.target.value))}>
-                <option value={-1}>All columns</option>
+                <option value={-1}>{t('allColumns')}</option>
                 {header.map((h, i) => <option key={i} value={i}>{h}</option>)}
               </select>
             </Field>
@@ -170,7 +175,7 @@ export default function CsvViewer() {
             style={{ maxHeight: VIEW_H }}
             onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
             tabIndex={0}
-            aria-label="Data table"
+            aria-label={t('table')}
           >
             <table className="csv-table" style={{ width: tableW }} aria-rowcount={view.length + 1}>
               <colgroup><col className="u-w-56" />{cols.map((c, i) => <col key={i} style={{ width: c.w }} />)}</colgroup>
@@ -179,7 +184,7 @@ export default function CsvViewer() {
                   <th className="csv-rownum" scope="col">#</th>
                   {header.map((h, c) => (
                     <th key={c} scope="col" aria-sort={sort?.col === c ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'} className={cols[c]?.num ? 'num' : ''}>
-                      <button type="button" onClick={() => toggleSort(c)} title={`Sort by ${h}`} aria-label={`Sort by ${h}`}>
+                      <button type="button" onClick={() => toggleSort(c)} title={t('sortBy', { column: h })} aria-label={t('sortBy', { column: h })}>
                         <span className="csv-h">{h}</span>
                         <span className="csv-sort" aria-hidden>{sort?.col === c ? (sort.dir === 1 ? '▲' : '▼') : ''}</span>
                       </button>
@@ -201,32 +206,32 @@ export default function CsvViewer() {
                 {end < view.length && <tr aria-hidden className="csv-spacer"><td colSpan={header.length + 1} style={{ height: (view.length - end) * ROW_H }} /></tr>}
               </tbody>
             </table>
-            {view.length === 0 && <p className="note csv-empty">No rows match.</p>}
+            {view.length === 0 && <p className="note csv-empty">{t('noRows')}</p>}
           </div>
-          <Note>Click a column name to sort (again to reverse, a third time to reset). Numbers sort as numbers.</Note>
+          <Note>{t('sortNote')}</Note>
 
           <Panel>
             <Stack>
-              <Field label="Column stats" htmlFor="csv-sc">
+              <Field label={t('stats')} htmlFor="csv-sc">
                 <select id="csv-sc" value={statsCol} onChange={(e) => setStatsCol(Number(e.target.value))}>
                   {header.map((h, i) => <option key={i} value={i}>{h}</option>)}
                 </select>
               </Field>
               {stats && (
                 <KV items={[
-                  ['Type', stats.type],
-                  ['Values', `${number(stats.count - stats.empty)} filled · ${number(stats.empty)} empty · ${number(stats.unique)} unique`],
+                  [t('type'), t(stats.type)],
+                  [t('values'), [t('filled', { n: stats.count - stats.empty }), t('blank', { n: stats.empty }), t('unique', { n: stats.unique })].join(' · ')],
                   ...(stats.type === 'number' ? [
-                    ['Min / max', `${fmtCell(Number(stats.min))} / ${fmtCell(Number(stats.max))}`],
-                    ['Mean / median', `${fmtNum(stats.mean!)} / ${fmtNum(stats.median!)}`],
-                    ['Sum', fmtNum(stats.sum!)],
+                    [t('minMax'), `${fmtCell(Number(stats.min))} / ${fmtCell(Number(stats.max))}`],
+                    [t('meanMedian'), `${fmtNum(stats.mean!)} / ${fmtNum(stats.median!)}`],
+                    [t('sum'), fmtNum(stats.sum!)],
                   ] as [string, string][] : []),
-                  ...(stats.type === 'date' ? [['Earliest / latest', `${stats.min} / ${stats.max}`]] as [string, string][] : []),
-                  ['Most common', stats.top.length ? stats.top.map(([v, n]) => `${v} (${n})`).join(', ') : '—'],
+                  ...(stats.type === 'date' ? [[t('earliestLatest'), `${stats.min} / ${stats.max}`]] as [string, string][] : []),
+                  [t('common'), stats.top.length ? stats.top.map(([v, n]) => `${v} (${number(n)})`).join(', ') : '—'],
                 ]} />
               )}
-              {!!stats?.notNumbers && <Note>{number(stats.notNumbers)} filled {stats.notNumbers === 1 ? 'cell isn’t a number and is' : 'cells aren’t numbers and are'} left out of these figures.</Note>}
-              {q && <Note>Stats cover the {number(view.length)} matching rows.</Note>}
+              {!!stats?.notNumbers && <Note>{t('notNumbers', { n: stats.notNumbers })}</Note>}
+              {q && <Note>{t('cover', { n: view.length })}</Note>}
             </Stack>
           </Panel>
 
@@ -234,17 +239,17 @@ export default function CsvViewer() {
             <Stack>
               <Row align="center">
                 <div>
-                  <label>Export {q || sort ? 'this view' : 'all rows'} as</label>
-                  <Segmented<ExportFormat> value={fmt} onChange={setFmt} options={[{ value: 'csv', label: 'CSV' }, { value: 'tsv', label: 'TSV' }, { value: 'json', label: 'JSON' }, { value: 'markdown', label: 'Markdown' }]} />
+                  <label>{q || sort ? t('exportView') : t('exportAll')}</label>
+                  <Segmented<ExportFormat> value={fmt} onChange={setFmt} options={[{ value: 'csv', label: 'CSV' }, { value: 'tsv', label: 'TSV' }, { value: 'json', label: 'JSON' }, { value: 'markdown', label: 'Markdown' }]} />{/* text-ok: names of formats */}
                 </div>
               </Row>
               {(fmt === 'csv' || fmt === 'tsv') && (
-                <Checkbox label="Make it safe to open in spreadsheets (cells starting with = + - @ won’t run as formulas)" checked={guard} onChange={(e) => setGuard(e.target.checked)} />
+                <Checkbox label={t('guard', { signs: SIGNS })} checked={guard} onChange={(e) => setGuard(e.target.checked)} />
               )}
-              {fmt === 'json' && !hasHeader && <Note>Without a header row, JSON is exported as an array of arrays.</Note>}
+              {fmt === 'json' && !hasHeader && <Note>{t('arrays')}</Note>}
               <Row align="center">
-                <Button variant="primary" icon="download" onClick={doDownload}>Download .{ext}</Button>
-                <Button icon={copied ? 'check' : 'copy'} onClick={doCopy}>{copied ? 'Copied' : 'Copy'}</Button>
+                <Button variant="primary" icon="download" onClick={doDownload}>{tu('downloadAs', { format: `.${ext}` })}</Button>
+                <Button icon={copied ? 'check' : 'copy'} onClick={doCopy}>{copied ? tu('copied') : tu('copy')}</Button>
               </Row>
             </Stack>
           </Panel>

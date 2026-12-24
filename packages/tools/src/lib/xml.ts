@@ -1,12 +1,16 @@
 // XML Formatter & XPath (TOOL-133): parse with the browser's DOMParser, format, minify, query with
 // its XPath engine (document.evaluate), and convert XML ⇄ JSON. No dependencies.
+import { messages } from '../i18n';
+import en from '../i18n/en/xml';
 import { asText, isRaw, parseExact } from './json-exact';
+
+const t = messages('xml', en);
 
 export type ParseResult = { ok: true; doc: XMLDocument } | { ok: false; error: string; line?: number; col?: number };
 
 /** Parses XML; a well-formedness error comes back with its line and column (every engine words it differently). */
 export function parseXml(text: string): ParseResult {
-  if (!text.trim()) return { ok: false, error: 'There’s no XML to read.' };
+  if (!text.trim()) return { ok: false, error: t('empty') };
   const doc = new DOMParser().parseFromString(text, 'application/xml');
   const err = doc.getElementsByTagName('parsererror')[0] ?? (doc.documentElement?.localName === 'parsererror' ? doc.documentElement : undefined);
   if (!err) return { ok: true, doc };
@@ -18,7 +22,7 @@ export function parseXml(text: string): ParseResult {
   m = /Line Number (\d+), Column (\d+)/.exec(msg);
   const first = msg.replace(/^XML Parsing Error:\s*/, '').split('\n')[0].trim();
   if (m) return { ok: false, line: +m[1], col: +m[2], error: first };
-  return { ok: false, error: first || 'The XML isn’t well-formed.' };
+  return { ok: false, error: first || t('notWellFormed') };
 }
 
 const escText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r/g, '&#13;');
@@ -151,7 +155,10 @@ export function xpath(doc: Document, expr: string): XPathOut {
   const resolver = (p: string | null) => (p ? ns[p] ?? null : null);
   let r: XPathResult;
   try { r = doc.evaluate(expr, doc, resolver, XPathResult.ANY_TYPE, null); }
-  catch (e) { throw new Error(/namespace/i.test((e as Error).message) ? `Unknown namespace prefix in “${expr}”. Prefixes in this document: ${Object.keys(ns).join(', ') || 'none'}.` : `That isn’t a valid XPath expression: ${(e as Error).message.replace(/^.*?:\s*/, '')}`); }
+  catch (e) {
+    const prefixes = Object.keys(ns).join(', ');
+    throw new Error(!/namespace/i.test((e as Error).message) ? t('badXPath') : prefixes ? t('unknownPrefix', { expression: expr, prefixes }) : t('unknownPrefixNone', { expression: expr }));
+  }
   switch (r.resultType) {
     case XPathResult.NUMBER_TYPE: return { kind: 'number', value: r.numberValue };
     case XPathResult.STRING_TYPE: return { kind: 'string', value: r.stringValue };
@@ -224,9 +231,9 @@ export function elementToJson(el: Element, o: ToJsonOptions = TO_JSON_DEFAULTS):
   }
   // A repeated child name becomes an array; an attribute with the same key is kept apart by its prefix.
   for (const [k, list] of groups) obj[k in obj ? `${k}_` : k] = list.length > 1 ? list : list[0];
-  const t = text.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '');
-  if (!Object.keys(obj).length) return t ? typedValue(t, o.typed) : null;
-  if (t) obj[o.textKey] = typedValue(t, o.typed);
+  const own = text.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '');
+  if (!Object.keys(obj).length) return own ? typedValue(own, o.typed) : null;
+  if (own) obj[o.textKey] = typedValue(own, o.typed);
   return obj;
 }
 

@@ -1,6 +1,7 @@
 // Where does this JSON break? Browsers' JSON.parse messages don't always say,
 // so scan for the first error ourselves (only called after JSON.parse failed).
 
+import { toolsConfig } from '../config';
 import { messages } from '../i18n';
 import en from '../i18n/en/json-error';
 
@@ -85,3 +86,9 @@ export function jsonErrorAt(s: string): JsonErrorAt | null {
 
 /** The same as a sentence: "Trailing comma (line 3, column 9)". */
 export const jsonErrorText = (at: JsonErrorAt) => t('at', { reason: at.reason, line: String(at.line), column: String(at.col) });
+
+/** What to say about JSON that JSON.parse refused. Its own message is in English, so other pages get ours. */
+export function jsonProblem(text: string, message: string): string {
+  const at = toolsConfig().language === 'en' ? null : jsonErrorAt(text);
+  return at ? jsonErrorText(at) : message;
+}

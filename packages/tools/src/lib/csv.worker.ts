@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 // Parses CSV/TSV (Papa Parse) or JSON off the main thread, so big files don't freeze the page.
 // In:  { source: File | string, delimiter: string ('' = detect) }
-// Out: { ok: true, rows: string[][], delimiter, errors: { row?, message }[], errorCount, json } | { ok: false, error: ErrorReply }
+// Out: { ok: true, rows: string[][], delimiter, errors: { row?, code }[], errorCount, json } | { ok: false, error: ErrorReply }
 import Papa from 'papaparse';
 import { CodedError, errorReply } from '../i18n/errors';
 import { readText } from './decode-text';
@@ -58,7 +58,7 @@ self.onmessage = async (e: MessageEvent<Req>) => {
     });
     // A file with one column has no delimiter to find: nothing is wrong with it.
     const wrong = res.errors.filter((x) => x.code !== 'UndetectableDelimiter');
-    const errors = wrong.slice(0, 20).map((x) => ({ row: x.row === undefined ? undefined : x.row + 1, message: x.message }));
+    const errors = wrong.slice(0, 20).map((x) => ({ row: x.row === undefined ? undefined : x.row + 1, code: x.code }));
     self.postMessage({ ok: true, rows: res.data, delimiter: res.meta.delimiter, errors, errorCount: wrong.length, json: false });
   } catch (err) {
     self.postMessage({ ok: false, error: errorReply(err) });

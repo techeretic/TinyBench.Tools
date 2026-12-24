@@ -2,9 +2,9 @@
 // Rows are string[][]; the header (if any) is kept separately.
 import { locale } from '../i18n';
 
-/** Header names: blank or repeated names get "Column N" / "name (2)" so every column is addressable. */
-export function headerNames(first: string[] | undefined, width: number, useFirst: boolean): string[] {
-  const own = Array.from({ length: width }, (_, i) => (useFirst && first?.[i]?.trim()) || `Column ${i + 1}`);
+/** Header names: a blank one gets `unnamed(3)` ("Column 3"), a repeated one "name (2)", so every column is addressable. */
+export function headerNames(first: string[] | undefined, width: number, useFirst: boolean, unnamed: (place: number) => string): string[] {
+  const own = Array.from({ length: width }, (_, i) => (useFirst && first?.[i]?.trim()) || unnamed(i + 1));
   const taken = new Set(own), seen = new Set<string>();
   return own.map((base) => {
     let name = base;

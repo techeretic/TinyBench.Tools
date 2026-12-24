@@ -104,7 +104,7 @@ test('diff checker says when texts are too long, and regex tester when there is 
   const text = page.locator('textarea');
   await page.locator('input.mono').first().fill('a');
   await text.fill('a'.repeat(1000));
-  await expect(page.locator('.tool-root')).toContainText('1000 matches');
+  await expect(page.locator('.tool-root')).toContainText('1,000 matches');
   await expect(page.locator('.tool-root')).toContainText('The table has the first 100 matches.');
   await text.fill('a'.repeat(1001));
   await expect(page.locator('.tool-root')).toContainText('More than 1,000 matches');

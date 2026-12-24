@@ -1,6 +1,11 @@
 import { useMemo, useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
 import { Checkbox, Grid2, Note, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/html-entities';
+
+const t = messages('html-entities', en);
+const SIGNS = '& < > " \'';
 
 type Mode = 'encode' | 'decode';
 type Scope = 'minimal' | 'nonascii' | 'all';
@@ -42,20 +47,20 @@ export default function HtmlEntities() {
   return (
     <Stack>
       <Row align="center">
-        <Segmented<Mode> value={mode} onChange={(m) => { if (m !== mode) { setInput(output); setMode(m); } }} options={[{ value: 'encode', label: 'Encode' }, { value: 'decode', label: 'Decode' }]} />
+        <Segmented<Mode> value={mode} onChange={(m) => { if (m !== mode) { setInput(output); setMode(m); } }} options={[{ value: 'encode', label: t('encode') }, { value: 'decode', label: t('decode') }]} />
         {mode === 'encode' && (
           <>
-            <Segmented<Scope> value={scope} onChange={setScope} options={[{ value: 'minimal', label: '& < > " \' only' }, { value: 'nonascii', label: '+ non-ASCII' }, { value: 'all', label: 'All symbols' }]} />
-            <Checkbox label="Use names like &amp;copy;" checked={named} onChange={(e) => setNamed(e.target.checked)} />
+            <Segmented<Scope> value={scope} onChange={setScope} options={[{ value: 'minimal', label: t('minimal', { signs: SIGNS }) }, { value: 'nonascii', label: t('nonAscii') }, { value: 'all', label: t('all') }]} />
+            <Checkbox label={t('named', { example: '&copy;' })} checked={named} onChange={(e) => setNamed(e.target.checked)} />
           </>
         )}
         <span className="shrink push"><CopyButton text={output} /></span>
       </Row>
       <Grid2>
-        <div><label htmlFor="he-in">{mode === 'encode' ? 'Text' : 'HTML with entities'}</label><textarea className="u-minh-260" id="he-in" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} /></div>
-        <div><label htmlFor="he-out">{mode === 'encode' ? 'Encoded' : 'Decoded'}</label><textarea className="u-minh-260" id="he-out" readOnly value={output} spellCheck={false} /></div>
+        <div><label htmlFor="he-in">{mode === 'encode' ? t('text') : t('html')}</label><textarea className="u-minh-260" id="he-in" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} /></div>
+        <div><label htmlFor="he-out">{mode === 'encode' ? t('encoded') : t('decoded')}</label><textarea className="u-minh-260" id="he-out" readOnly value={output} spellCheck={false} /></div>
       </Grid2>
-      <Note>Switching between Encode and Decode carries the output over. Escaping just <code>&amp; &lt; &gt; " '</code> is enough to make text safe inside HTML; the other levels are for systems that can’t handle UTF-8.</Note>
+      <Note>{t.rich('note', { code: (c) => <code>{c}</code> }, { signs: SIGNS })}</Note>
     </Stack>
   );
 }

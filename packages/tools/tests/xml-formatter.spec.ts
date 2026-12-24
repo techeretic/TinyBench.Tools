@@ -10,7 +10,7 @@ const out = (page: Page) => page.getByTestId('xf-out');
 const setXml = (page: Page, xml: string) => page.getByLabel('XML', { exact: true }).fill(xml);
 
 /** lib/xml.ts as a browser module, together with the one file it imports, so tests can time it on big inputs. */
-const LIB = ts.transpileModule(['json-exact', 'xml'].map((f) => readFileSync(fileURLToPath(new URL(`../src/lib/${f}.ts`, import.meta.url)), 'utf8').replace(/^import .*$/gm, '')).join('\n'), {
+const LIB = ts.transpileModule(['json-exact', 'xml'].map((f) => readFileSync(fileURLToPath(new URL(`../src/lib/${f}.ts`, import.meta.url)), 'utf8').replace(/^import .*$/gm, '')).join('\n').replace(/^/, 'const en = {}; const messages = () => (key) => key;\n'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
 }).outputText;
 

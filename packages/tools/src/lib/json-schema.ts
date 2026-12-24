@@ -15,15 +15,19 @@ import '@hyperjump/json-schema/formats';
 import { JSE, type ErrorObject } from '@hyperjump/json-schema-errors';
 import { findNodeAtLocation, parseTree, type Node } from 'jsonc-parser';
 import { jsonErrorAt } from './json-error';
+import { messages } from '../i18n';
+import en from '../i18n/en/json-schema';
 import { errorLocale, textOf } from './json-schema-errors';
+
+const t = messages('json-schema', en);
 
 for (const scheme of ['http', 'https', 'file']) removeUriSchemePlugin(scheme);
 
 export type Draft = '2020-12' | '2019-09' | '07';
-export const DRAFTS: { id: Draft; label: string; uri: string }[] = [
-  { id: '2020-12', label: '2020-12', uri: 'https://json-schema.org/draft/2020-12/schema' },
-  { id: '2019-09', label: '2019-09', uri: 'https://json-schema.org/draft/2019-09/schema' },
-  { id: '07', label: 'Draft 7', uri: 'http://json-schema.org/draft-07/schema' },
+export const DRAFTS: { id: Draft; uri: string }[] = [
+  { id: '2020-12', uri: 'https://json-schema.org/draft/2020-12/schema' },
+  { id: '2019-09', uri: 'https://json-schema.org/draft/2019-09/schema' },
+  { id: '07', uri: 'http://json-schema.org/draft-07/schema' },
 ];
 export const dialectOf = (d: Draft) => DRAFTS.find((x) => x.id === d)!.uri;
 
@@ -53,14 +57,14 @@ export interface Problem extends Partial<Located>, Reason {
 export type ParseResult = { ok: true; value: unknown; tree: Node | undefined } | { ok: false; error: string };
 
 /** Parses JSON, keeping a tree with positions; a syntax error says where it is. */
-export function parseJson(text: string, what: string): ParseResult {
-  if (!text.trim()) return { ok: false, error: `The ${what} is empty.` };
+export function parseJson(text: string, what: 'schema' | 'data' | 'samples'): ParseResult {
+  if (!text.trim()) return { ok: false, error: t(({ schema: 'emptySchema', data: 'emptyData', samples: 'emptySamples' } as const)[what]) };
   try {
     const value = JSON.parse(text);
     return { ok: true, value, tree: parseTree(text) };
   } catch (e) {
     const at = jsonErrorAt(text);
-    return { ok: false, error: at ? `The ${what} isn’t valid JSON: ${at.reason} (line ${at.line}, column ${at.col}).` : `The ${what} isn’t valid JSON: ${(e as Error).message}` };
+    return { ok: false, error: at ? t(({ schema: 'badSchema', data: 'badData', samples: 'badSamples' } as const)[what], { reason: at.reason, line: String(at.line), column: String(at.col) }) : (e as Error).message };
   }
 }
 
@@ -109,7 +113,10 @@ export async function validate(schema: unknown, data: unknown, draft: Draft, opt
     // The library goes by $schema and not by the draft it is given, and doesn't know draft 6.
     const named = schema && typeof schema === 'object' && '$schema' in schema && (opts.asDraft || declaredDraft(schema));
     try { registerSchema((named ? { ...schema, $schema: dialectOf(draft) } : schema) as never, id, dialectOf(draft)); }
-    catch (e) { throw new Error(`The schema isn’t valid: ${(e as Error).message}`); }
+    catch (e) {
+      const dialect = /unknown dialect '([^']+)'/.exec((e as Error).message)?.[1];
+      throw new Error(dialect ? t('unknownDraft', { uri: dialect }) : t('invalid', { reason: (e as Error).message }));
+    }
     let out: { valid: boolean; errors?: ErrorObject[] };
     try { out = await hjValidate(id, data as never, { outputFormat: JSE, locale: errorLocale() } as never) as typeof out; }
     catch (e) { throw new Error(explain(e as Error)); }
@@ -129,10 +136,10 @@ function explain(e: Error): string {
   const m = e.message || String(e);
   if (/URI scheme is not supported|Failed to retrieve|Unable to load resource|is not a schema/.test(m)) {
     const uri = /'([a-z]+:[^']*)'/i.exec(m)?.[1] ?? /(https?:\/\/\S+)/.exec(m)?.[1] ?? '';
-    return `The schema refers to another schema that isn’t included${uri ? ` (${uri})` : ''}. Schemas are never downloaded: copy the part you need into this schema under $defs.`;
+    return uri ? t('notIncludedUri', { uri }) : t('notIncluded');
   }
-  if (/InvalidSchemaError|Invalid Schema/i.test(e.name + m)) return 'The schema doesn’t follow the rules of its draft. Check the keywords and their values.';
-  return `The schema couldn’t be used: ${m}`;
+  if (/InvalidSchemaError|Invalid Schema/i.test(e.name + m)) return t('rules');
+  return t('unusable', { reason: m });
 }
 
 /* ---------------- Generating a schema from samples ---------------- */

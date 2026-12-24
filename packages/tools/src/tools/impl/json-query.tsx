@@ -1,9 +1,16 @@
 import { useMemo, useState, type DragEvent } from 'react';
+import { toolsConfig } from '../../config';
+import { messages } from '../../i18n';
+import shared from '../../i18n/en/data-view';
+import en from '../../i18n/en/json-query';
 import { Chip, Chips, CopyButton, ErrorText, Output, Panel, Row, Segmented, Stack } from '../../components/ds';
 import { readText } from '../../lib/decode-text';
 import { jsonErrorAt } from '../../lib/json-error';
 import { parseExact } from '../../lib/json-exact';
 import { JsonPathError, normalizedPath, query, type Match } from '../../lib/jsonpath';
+
+const t = messages('json-query', en);
+const td = messages('data-view', shared);
 
 // The example document from RFC 9535, section 1.5.
 const SAMPLE = `{
@@ -18,22 +25,25 @@ const SAMPLE = `{
   }
 }`;
 
-const EXAMPLES: [string, string][] = [
-  ['$.store.book[*].author', 'All authors'],
-  ['$..price', 'Every price'],
-  ['$.store.book[?@.price < 10].title', 'Cheap titles'],
-  ['$..book[?@.isbn]', 'Books with an ISBN'],
-  ['$..book[-1]', 'Last book'],
-  ['$..book[:2]', 'First two'],
-  ['$..book[?match(@.author, ".*R.*")].author', 'Regex filter'],
-  ['$.store.*', 'Everything in store'],
+const EXAMPLES: [string, 'authors' | 'prices' | 'cheap' | 'isbn' | 'last' | 'firstTwo' | 'regex' | 'everything'][] = [
+  ['$.store.book[*].author', 'authors'],
+  ['$..price', 'prices'],
+  ['$.store.book[?@.price < 10].title', 'cheap'],
+  ['$..book[?@.isbn]', 'isbn'],
+  ['$..book[-1]', 'last'],
+  ['$..book[:2]', 'firstTwo'],
+  ['$..book[?match(@.author, ".*R.*")].author', 'regex'],
+  ['$.store.*', 'everything'],
 ];
 
 const MAX_ROWS = 500;
 
 function jsonError(text: string): string {
   const at = jsonErrorAt(text);
-  return at ? `This isn’t valid JSON: ${at.reason.toLowerCase()} at line ${at.line}, column ${at.col}.` : 'This isn’t valid JSON.';
+  if (!at) return t('badJson');
+  // In the middle of the English sentence. Other languages may start a new one, or have nouns with a capital.
+  const reason = toolsConfig().language === 'en' ? at.reason[0].toLowerCase() + at.reason.slice(1) : at.reason;
+  return t('badJsonAt', { reason, line: String(at.line), column: String(at.col) });
 }
 
 const preview = (v: unknown) => { const s = JSON.stringify(v); return s.length > 160 ? s.slice(0, 157) + '…' : s; };
@@ -69,16 +79,16 @@ export default function JsonQuery() {
   return (
     <Stack>
       <div>
-        <label htmlFor="jq-q">JSONPath query</label>
-        <input id="jq-q" className="mono" type="text" value={path} onChange={(e) => setPath(e.target.value)} spellCheck={false} autoComplete="off" placeholder="$.store.book[*].author" aria-describedby="jq-status" />
+        <label htmlFor="jq-q">{t('query')}</label>
+        <input id="jq-q" className="mono" type="text" value={path} onChange={(e) => setPath(e.target.value)} spellCheck={false} autoComplete="off" placeholder="$.store.book[*].author" aria-describedby="jq-status" />{/* text-ok: a query */}
         <div className="u-mt-6">
-          <Chips>{EXAMPLES.map(([q, label]) => <Chip key={q} aria-pressed={q === path} title={q} onClick={() => setPath(q)}>{label}</Chip>)}</Chips>
+          <Chips>{EXAMPLES.map(([q, name]) => <Chip key={q} aria-pressed={q === path} title={q} onClick={() => setPath(q)}>{t(name)}</Chip>)}</Chips>
         </div>
       </div>
 
       <div>
         <label htmlFor="jq-json">JSON</label>
-        <textarea id="jq-json" className="mono jq-json" value={text} onChange={(e) => setText(e.target.value)} onDrop={onDrop} spellCheck={false} placeholder="Paste JSON here, or drop a .json file" />
+        <textarea id="jq-json" className="mono jq-json" value={text} onChange={(e) => setText(e.target.value)} onDrop={onDrop} spellCheck={false} placeholder={t('paste')} />
         {!doc.ok && text.trim() && <ErrorText>{doc.msg}</ErrorText>}
       </div>
 
@@ -92,10 +102,10 @@ export default function JsonQuery() {
       {result && 'matches' in result && (
         <Panel result>
           <Row align="center" bar>
-            <span id="jq-status" className="shrink" role="status" data-testid="jq-count">{matches.length === 0 ? 'No matches' : `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}`}</span>
+            <span id="jq-status" className="shrink" role="status" data-testid="jq-count">{matches.length === 0 ? t('noMatches') : td('matches', { n: matches.length })}</span>
             <span className="push" />
-            <Segmented value={view} options={[{ value: 'values', label: 'Values' }, { value: 'paths', label: 'Paths' }]} onChange={setView} />
-            <CopyButton text={out} label="Copy JSON" />
+            <Segmented value={view} options={[{ value: 'values', label: t('values') }, { value: 'paths', label: t('paths') }]} onChange={setView} />
+            <CopyButton text={out} label={t('copyJson')} />
           </Row>
           {matches.length > 0 && (
             <ol className="jq-list" data-testid="jq-list">
@@ -103,17 +113,17 @@ export default function JsonQuery() {
                 const p = normalizedPath(m.path);
                 return (
                   <li key={i}>
-                    <button type="button" className="jq-row" onClick={() => copyPath(p)} title="Copy this path">
+                    <button type="button" className="jq-row" onClick={() => copyPath(p)} title={t('copyPath')}>
                       <code className="jq-path">{p}</code>
                       <code className="jq-val">{preview(m.value)}</code>
-                      <span className="jq-copied" aria-live="polite">{copied === p ? 'Path copied' : ''}</span>
+                      <span className="jq-copied" aria-live="polite">{copied === p ? t('pathCopied') : ''}</span>
                     </button>
                   </li>
                 );
               })}
             </ol>
           )}
-          {matches.length > MAX_ROWS && <p className="note">Showing the first {MAX_ROWS} matches in the list; the JSON below has all {matches.length}.</p>}
+          {matches.length > MAX_ROWS && <p className="note">{t('first', { shown: MAX_ROWS, total: matches.length })}</p>}
           <Output data-testid="jq-out" className="jq-out">{out}</Output>
         </Panel>
       )}

@@ -333,7 +333,7 @@ export const tools = [
     icon: 'diff',
     category: 'developer',
     summary: 'Compare two texts line by line.',
-    description: 'Paste two versions of a text to see added and removed lines side by side.',
+    description: 'Paste two versions of a text to see the added and removed lines, with their line numbers.',
     keywords: ['diff', 'compare', 'difference', 'text compare', 'changes'],
     howTo: ['Paste the original text on the left.', 'Paste the changed text on the right.', 'Review the highlighted differences.'],
     faq: [privacyFaq],
