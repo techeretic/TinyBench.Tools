@@ -2,7 +2,7 @@
   "title": "Héberger TinyBench vous-même · TinyBench.Tools",
   "description": "Utilisez les {n} outils de TinyBench sur votre propre serveur : une petite image de conteneur pour amd64 et arm64, sans compteur de visites et qui n’envoie d’elle-même aucune requête à d’autres sites.",
   "heading": "Héberger TinyBench vous-même",
-  "lead": "Faites tourner tout le site sur votre propre machine. L’image de conteneur représente un téléchargement d’environ 50 Mo, fonctionne sur amd64 et arm64, n’a pas de compteur de visites et n’envoie d’elle-même aucune requête à d’autres sites. Elle contient tous les outils en anglais, en espagnol, en portugais du Brésil, en français et en allemand. Les versions jusqu’à la 1.7.3 ont moins d’outils dans les langues autres que l’anglais.",
+  "lead": "Faites tourner tout le site sur votre propre machine. L’image de conteneur représente un téléchargement d’environ 50 Mo, fonctionne sur amd64 et arm64, n’a pas de compteur de visites et n’envoie d’elle-même aucune requête à d’autres sites. Elle contient tous les outils en anglais, en espagnol, en portugais du Brésil, en français et en allemand. Les versions antérieures à la 1.8.0 ont moins d’outils dans les langues autres que l’anglais.",
   "start": "Pour commencer",
   "startText": "Ouvrez ensuite <code>http://localhost:8080</code>. Ou utilisez <compose>le fichier Compose</compose> du dépôt :",
   "apps": "Sur TrueNAS ou Unraid",

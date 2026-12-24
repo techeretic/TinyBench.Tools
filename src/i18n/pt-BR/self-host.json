@@ -2,7 +2,7 @@
   "title": "TinyBench no seu servidor · TinyBench.Tools",
   "description": "Use as {n} ferramentas do TinyBench no seu próprio servidor: uma imagem de contêiner pequena para amd64 e arm64, sem contador de visitas e que não faz requisições a outros sites por conta própria.",
   "heading": "TinyBench no seu servidor",
-  "lead": "Rode o site inteiro na sua própria máquina. A imagem do contêiner é um download de cerca de 50 MB, funciona em amd64 e arm64, não tem contador de visitas e não faz requisições a outros sites por conta própria. Ela traz todas as ferramentas em inglês, espanhol, português do Brasil, francês e alemão. As versões até a 1.7.3 têm menos ferramentas nos idiomas que não são o inglês.",
+  "lead": "Rode o site inteiro na sua própria máquina. A imagem do contêiner é um download de cerca de 50 MB, funciona em amd64 e arm64, não tem contador de visitas e não faz requisições a outros sites por conta própria. Ela traz todas as ferramentas em inglês, espanhol, português do Brasil, francês e alemão. As versões anteriores à 1.8.0 têm menos ferramentas nos idiomas que não são o inglês.",
   "start": "Para começar",
   "startText": "Depois, abra <code>http://localhost:8080</code>. Ou use <compose>o arquivo do Compose</compose> do repositório:",
   "apps": "No TrueNAS ou no Unraid",

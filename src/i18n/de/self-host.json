@@ -2,7 +2,7 @@
   "title": "TinyBench selbst hosten · TinyBench.Tools",
   "description": "Nutze alle {n} TinyBench-Tools auf deinem eigenen Server: ein kleines Container-Image für amd64 und arm64, ohne Besuchszähler, das von sich aus keine Anfragen an andere Websites sendet.",
   "heading": "TinyBench selbst hosten",
-  "lead": "Betreibe die ganze Website auf deinem eigenen Rechner. Das Container-Image ist ein Download von etwa 50 MB, läuft auf amd64 und arm64, hat keinen Besuchszähler und sendet von sich aus keine Anfragen an andere Websites. Es enthält alle Tools auf Englisch, Spanisch, brasilianischem Portugiesisch, Französisch und Deutsch. Versionen bis 1.7.3 haben in den anderen Sprachen als Englisch weniger Tools.",
+  "lead": "Betreibe die ganze Website auf deinem eigenen Rechner. Das Container-Image ist ein Download von etwa 50 MB, läuft auf amd64 und arm64, hat keinen Besuchszähler und sendet von sich aus keine Anfragen an andere Websites. Es enthält alle Tools auf Englisch, Spanisch, brasilianischem Portugiesisch, Französisch und Deutsch. Versionen vor 1.8.0 haben in den anderen Sprachen als Englisch weniger Tools.",
   "start": "Starten",
   "startText": "Öffne dann <code>http://localhost:8080</code>. Oder nutze <compose>die Compose-Datei</compose> aus dem Repository:",
   "apps": "Auf TrueNAS oder Unraid",

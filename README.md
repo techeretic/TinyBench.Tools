@@ -81,7 +81,7 @@
 
 ## 🏠 Self-host
 
-The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. It has every tool in English, Spanish, Brazilian Portuguese, French and German; versions up to 1.7.3 have fewer tools in the languages other than English. It comes in two versions, both for amd64 and arm64 (sizes are the download):
+The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. It has every tool in English, Spanish, Brazilian Portuguese, French and German; versions before 1.8.0 have fewer tools in the languages other than English. It comes in two versions, both for amd64 and arm64 (sizes are the download):
 
 | Image | Size | AI models |
 |---|---|---|
