@@ -23,7 +23,7 @@ const providerTools = registry().tools.filter((x) => x.provider);
 const linked = (tools: typeof netTools) => listHtml(tools.map((x) => anchor(toolPath(x.slug), x.name)));
 const links = {
   privacy: '/privacy/#network', credits: '/credits/',
-  guide: { href: 'https://prathamesh.dev/2026/12/07/idea-to-app-store-with-an-ai-agent/', 'data-testid': 'guide' },
+  guide: { href: 'https://prathamesh.dev/2026/12/07/idea-to-app-store-with-an-ai-agent/', hreflang: 'en', lang: 'en', 'data-testid': 'guide' },
   blog: { href: 'https://prathamesh.dev', rel: 'me' },
   games: GAMES_URL,
   selfhost: { href: '/self-host/', 'data-testid': 'about-selfhost' },
