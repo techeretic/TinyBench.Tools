@@ -1,6 +1,6 @@
 import type { Page, Request } from '@playwright/test';
 import { test, expect, openTool } from './helpers';
-import { emptyReq, isSecretName, maskedUrl, stripSecrets, type ApiReq } from '../src/lib/api-request';
+import { emptyReq, isSecretName, maskedUrl, redact, type ApiReq } from '../src/lib/api-request';
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': 'x-request-id' };
 
@@ -157,7 +157,7 @@ test('what counts as a secret, and what is left of a request without them', () =
   for (const n of ['Authorization', 'X-Auth', 'X-Api-Key', 'accessKey', 'pwd', 'Password', 'jwt', 'refresh_token', 'client_secret', 'key', 'sid', 'oauth_verifier']) expect(isSecretName(n), n).toBe(true);
   for (const n of ['author', 'authority', 'max_tokens', 'maxTokens', 'token_type', 'monkey', 'keyboard', 'passenger', 'country_code', 'X-Trace', 'Accept']) expect(isSecretName(n), n).toBe(false);
 
-  const left = (r: Partial<ApiReq>) => stripSecrets({ ...emptyReq(), ...r });
+  const left = (r: Partial<ApiReq>) => redact({ ...emptyReq(), ...r });
   const url = (u: string) => left({ url: u }).url;
   expect(url('https://user:hunter2@api.test/x?page=2&pwd=hunter2#access_token=hunter2&state=1')).toBe('https://api.test/x?page=2&pwd#access_token&state=1');
   expect(url('https://api.test/cb?code=hunter2')).toBe('https://api.test/cb?code');
@@ -176,7 +176,7 @@ test('what counts as a secret, and what is left of a request without them', () =
 
 test('stripping a long body stays fast', () => {
   const t = Date.now();
-  for (const b of ['a'.repeat(400_000), '"'.repeat(200_000), '\\"'.repeat(200_000), '<'.repeat(200_000), JSON.stringify({ a: '\\"'.repeat(200_000) })]) stripSecrets({ ...emptyReq(), body: b });
+  for (const b of ['a'.repeat(400_000), '"'.repeat(200_000), '\\"'.repeat(200_000), '<'.repeat(200_000), JSON.stringify({ a: '\\"'.repeat(200_000) })]) redact({ ...emptyReq(), body: b });
   expect(Date.now() - t).toBeLessThan(3000);
 });
 

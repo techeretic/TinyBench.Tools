@@ -4,7 +4,7 @@ import JsonView from '../../components/JsonView';
 import KVTable from '../../components/KVTable';
 import NetworkNote from '../../components/NetworkNote';
 import {
-  METHODS, STATUS_TEXT, build, emptyAuth, emptyReq, explainFailure, fromCurl, isForbiddenHeader, isSecret, isSecretName, joinUrl, mask, maskedUrl, splitUrl, stripEnv, stripItem, stripSecrets, toCurl, toFetchCode,
+  METHODS, STATUS_TEXT, build, emptyAuth, emptyReq, explainFailure, fromCurl, isForbiddenHeader, isSecret, isSecretName, joinUrl, mask, maskedUrl, splitUrl, redactRows, redactItem, redact, toCurl, toFetchCode,
   type ApiReq, type AuthType, type BodyType, type FetchProblem, type HistoryItem, type KV, type Method, type MultipartFile,
 } from '../../lib/api-request';
 
@@ -50,15 +50,15 @@ export default function ApiTester() {
     const draft = { ...emptyReq(), ...read<Partial<ApiReq>>(DRAFT, SAMPLE) };
     const vars = read<KV[]>(ENV, [{ on: true, k: 'baseUrl', v: 'https://httpbin.org' }]);
     const past = read<HistoryItem[]>(HISTORY, []);
-    const kept = keep ? past : past.map(stripItem);
+    const kept = keep ? past : past.map(redactItem);
     if (kept.length && !keep) localStorage.setItem(HISTORY, JSON.stringify(kept));
-    setReq(keep ? draft : stripSecrets(draft));
-    setEnv(keep ? vars : stripEnv(vars));
+    setReq(keep ? draft : redact(draft));
+    setEnv(keep ? vars : redactRows(vars));
     setHistory(kept);
     setSaveSecrets(keep);
   }, []);
-  useEffect(() => { if (req) localStorage.setItem(DRAFT, JSON.stringify(saveSecrets ? req : stripSecrets(req))); }, [req, saveSecrets]);
-  useEffect(() => { if (req) localStorage.setItem(ENV, JSON.stringify(saveSecrets ? env : stripEnv(env))); }, [env, saveSecrets, req]);
+  useEffect(() => { if (req) localStorage.setItem(DRAFT, JSON.stringify(saveSecrets ? req : redact(req))); }, [req, saveSecrets]);
+  useEffect(() => { if (req) localStorage.setItem(ENV, JSON.stringify(saveSecrets ? env : redactRows(env))); }, [env, saveSecrets, req]);
   useEffect(() => () => { abort.current?.abort(); if (imageUrl.current) URL.revokeObjectURL(imageUrl.current); }, []);
 
   const built = useMemo(() => (req ? build(req, env, files) : null), [req, env, files]);
@@ -77,7 +77,7 @@ export default function ApiTester() {
     if (imageUrl.current) { URL.revokeObjectURL(imageUrl.current); imageUrl.current = ''; }
     const t0 = performance.now();
     const sent: HistoryItem = { id: Date.now(), at: Date.now(), req: r, partial: r.bodyType === 'multipart' && attached.length > 0 };
-    const item = saveSecrets ? sent : stripItem(sent);
+    const item = saveSecrets ? sent : redactItem(sent);
     try {
       const response = await fetch(b.url, { method: b.method, headers: b.headers, body: b.body, signal: ctrl.signal, credentials: 'omit', cache: 'no-store', redirect: 'follow' });
       const buf = await response.arrayBuffer();
@@ -133,7 +133,7 @@ export default function ApiTester() {
   };
 
   const clearHistory = () => { setHistory([]); localStorage.removeItem(HISTORY); };
-  const toggleSecrets = (on: boolean) => { setSaveSecrets(on); localStorage.setItem(SAVE_SECRETS, on ? 'on' : 'off'); if (!on) { const h = history.map(stripItem); setHistory(h); localStorage.setItem(HISTORY, JSON.stringify(h)); } };
+  const toggleSecrets = (on: boolean) => { setSaveSecrets(on); localStorage.setItem(SAVE_SECRETS, on ? 'on' : 'off'); if (!on) { const h = history.map(redactItem); setHistory(h); localStorage.setItem(HISTORY, JSON.stringify(h)); } };
 
   const on = (rows: KV[]) => rows.filter((r) => r.on && r.k).length;
   const tabs: { value: Tab; label: string }[] = [
