@@ -19,6 +19,9 @@ function classify(n: number) {
   if (a === 127) return 'Loopback';
   if (a === 169 && b === 254) return 'Link-local';
   if (a === 100 && b >= 64 && b <= 127) return 'Carrier-grade NAT (RFC 6598)';
+  const net = Math.floor(n / 2 ** 8);
+  if (net === 0xc00002 || net === 0xc63364 || net === 0xcb0071) return 'Documentation (RFC 5737)'; // 192.0.2, 198.51.100, 203.0.113
+  if (a === 198 && (b === 18 || b === 19)) return 'Benchmarking (RFC 2544)';
   if (a >= 224 && a <= 239) return 'Multicast';
   if (a >= 240) return 'Reserved';
   if (a === 0) return '“This network”';
@@ -105,7 +108,7 @@ export default function SubnetCalculator() {
                     {Array.from({ length: 32 - r.prefix }, (_, i) => r.prefix + 1 + i).map((p) => <option key={p} value={p}>/{p}</option>)}
                   </select>
                 </Fixed>
-                {subnets && <span className="muted small">{number(subnets.count)} subnets of {number(2 ** (32 - split))} addresses{subnets.count > 256 ? ' (first 256 shown)' : ''}</span>}
+                {subnets && <span className="muted small">{number(subnets.count)} subnets of {number(2 ** (32 - split))} {split === 32 ? 'address' : 'addresses'}{subnets.count > 256 ? ' (first 256 shown)' : ''}</span>}
               </Row>
               {subnets ? (
                 <div className="u-maxh-320-of-auto">

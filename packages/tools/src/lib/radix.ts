@@ -1,11 +1,21 @@
+import { decimalSign } from '../i18n';
+
 // Integer base conversion with BigInt (any size), plus two's complement.
 
 export const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyz';
 const PREFIX: Record<string, number> = { '0x': 16, '0b': 2, '0o': 8 };
 
-/** Parse an integer written in `base`. Accepts a sign, a matching 0x/0b/0o prefix, and _, comma or space separators. */
+/** Parse an integer written in `base`. Accepts a sign, a matching 0x/0b/0o prefix, and separators: _ and spaces, and in a
+ *  decimal number a point or comma between thousands. 12,5 is refused, because it isn't 125. */
 export function parseInBase(input: string, base: number): bigint {
-  let s = input.trim().toLowerCase().replace(/[\s_,]/g, '');
+  let s = input.trim().toLowerCase().replace(/[\s_]/g, '');
+  const signs = s.match(/[.,]/g) ?? [];
+  if (base === 10 && signs.length) {
+    const groups = /^[+-]?\d{1,3}([.,])\d{3}(?:\1\d{3})*$/.test(s) || /^[+-]?\d{1,2}(?:,\d{2})*,\d{3}$/.test(s);
+    // A single sign is what this page writes 1.5 with, or it's the other one.
+    if (!groups || (signs.length === 1 && signs[0] === decimalSign())) throw new Error(`Only whole numbers can be converted, and “${input.trim()}” isn’t one.`);
+    s = s.replace(/[.,]/g, '');
+  } else s = s.replace(/,/g, '');
   if (!s) throw new Error('Enter a number.');
   let neg = false;
   if (s[0] === '-' || s[0] === '+') { neg = s[0] === '-'; s = s.slice(1); }

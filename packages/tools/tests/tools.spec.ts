@@ -641,3 +641,92 @@ test('image color picker (TOOL-67)', async ({ page }) => {
   expect(json.slice(1).map((c: { hex: string }) => c.hex).sort()).toEqual(['#2a9d8f', '#457b9d']);
   expect(json[0].share).toBe(0.5);
 });
+
+test('timestamp converter: dates in the page’s order, decimals, and UTC among the zones', async ({ browser, page }) => {
+  await openTool(page, 'timestamp-converter');
+  const root = page.locator('.tool-root'), input = root.locator('#ts-in');
+  await input.fill('1700000000,5');
+  await expect(root).toContainText('2023-11-14T22:13:20.500Z');
+  await input.fill('3/12/2026 14:30');
+  await expect(root).toContainText('2026-03-12 14:30:00');
+  const uk = await browser.newPage({ locale: 'en-GB', timezoneId: 'Asia/Kolkata' });
+  await openTool(uk, 'timestamp-converter');
+  await expect(uk.locator('#ts-zone option:checked')).toHaveText('UTC');
+  await uk.locator('#ts-in').fill('3/12/2026 14:30');
+  await expect(uk.locator('.tool-root')).toContainText('2026-12-03 14:30:00');
+  await uk.locator('#ts-in').fill('31.2.2026');
+  await expect(uk.locator('.error')).toBeVisible();
+  await uk.close();
+});
+
+test('cron explainer: a day field with a step has to match too, and midnight is 00:00', async ({ page }) => {
+  await openTool(page, 'cron-explainer');
+  await page.locator('#cron-in').fill('0 0 */2 * 1');
+  await expect(page.locator('.result-card div').first()).toHaveText('At 00:00, every 2 days in a month, only on Monday');
+  const runs = await page.locator('table.list td').allInnerTexts();
+  expect(runs).toHaveLength(8);
+  for (const r of runs) {
+    expect(r).toMatch(/^Mon, .*\b00:00$/);
+    expect(Number(/(\d+), \d{4}/.exec(r)![1]) % 2).toBe(1);
+  }
+  await page.locator('#cron-in').fill('0 0 1 * 1'); // without a star, either day will do
+  await expect(page.locator('.result-card div').first()).toHaveText('At 00:00, on day 1 of the month, and on Monday');
+  await page.locator('#cron-in').fill('*/5/2 * * * *');
+  await expect(page.locator('.error')).toContainText('bad step');
+});
+
+test('subnet calculator: addresses for documentation aren’t public', async ({ page }) => {
+  await openTool(page, 'subnet-calculator');
+  await page.getByRole('button', { name: '203.0.113.9/29' }).click();
+  await expect(page.locator('.tool-root')).toContainText('Documentation (RFC 5737)');
+  await page.locator('#sn-in').fill('198.19.0.1/16');
+  await expect(page.locator('.tool-root')).toContainText('Benchmarking (RFC 2544)');
+  await page.locator('#sn-in').fill('8.8.8.8/30');
+  await expect(page.locator('.tool-root')).toContainText('Public');
+  await page.locator('.tool-root select').selectOption('32');
+  await expect(page.locator('.tool-root')).toContainText('4 subnets of 1 address');
+});
+
+test('chmod calculator: the command works for names with spaces, quotes and dashes', async ({ page }) => {
+  await openTool(page, 'chmod-calculator');
+  for (const [name, cmd] of [['my file.sh', "chmod 755 'my file.sh'"], ["it's", "chmod 755 'it'\\''s'"], ['-x', 'chmod 755 ./-x'], ['~/a b', "chmod 755 ~/'a b'"], ['*.sh', 'chmod 755 *.sh'], ['$HOME', "chmod 755 '$HOME'"], ['', 'chmod 755 file']]) {
+    await page.locator('#ch-path').fill(name);
+    await expect(page.locator('code.output')).toHaveText(cmd);
+  }
+});
+
+test('number base converter: a decimal comma isn’t dropped, and the base can be typed', async ({ page }) => {
+  await openTool(page, 'number-base-converter');
+  const dec = page.locator('#nb-dec'), hex = page.locator('#nb-hex'), error = page.locator('.tool-root .error');
+  for (const bad of ['12,5', '1,23', '1.5', '1.234']) {
+    await dec.fill(bad);
+    await expect(error).toContainText(`“${bad}” isn’t one`);
+    await expect(hex).toHaveValue('');
+  }
+  for (const [ok, is] of [['1,234', '4d2'], ['1,234,567', '12d687'], ['1.234.567', '12d687'], ['12,34,567', '12d687'], ['1 234_567', '12d687']]) {
+    await dec.fill(ok);
+    await expect(hex).toHaveValue(is);
+  }
+  await page.locator('#nb-base').fill('16');
+  await expect(page.locator('#nb-base')).toHaveValue('16');
+  await expect(page.locator('#nb-custom')).toHaveValue('12d687');
+});
+
+test('UUID generator: without HTTPS too, and a count outside the limits is marked, not changed', async ({ page }) => {
+  await page.addInitScript(() => { (crypto as { randomUUID?: unknown }).randomUUID = undefined; });
+  await openTool(page, 'uuid-generator');
+  const ids = async () => (await page.locator('textarea').inputValue()).split('\n');
+  expect(await ids()).toHaveLength(5);
+  for (const id of await ids()) expect(id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  await page.getByRole('radio').nth(1).click();
+  await expect(page.locator('textarea')).toHaveValue(/^.{14}7/);
+  const now = Date.now();
+  for (const id of await ids()) {
+    expect(id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(Math.abs(parseInt(id.replace('-', '').slice(0, 12), 16) - now)).toBeLessThan(60_000);
+  }
+  await page.locator('#uuid-count').fill('5000');
+  await expect(page.locator('#uuid-count')).toHaveAttribute('aria-invalid', 'true');
+  await page.locator('#uuid-count').fill('1000');
+  await expect.poll(async () => (await ids()).length).toBe(1000);
+});

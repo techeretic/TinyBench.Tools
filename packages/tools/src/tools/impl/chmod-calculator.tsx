@@ -2,6 +2,14 @@ import { useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Checkbox, Fixed, Panel, Row, Stack } from '../../components/ds';
 
+/** A name as the shell needs it: quotes around spaces, and ./ before a dash, which would start an option. */
+function shellPath(p: string) {
+  const s = p.startsWith('-') ? `./${p}` : p;
+  if (/^[\w@%+=:,./~*?[\]{}-]+$/.test(s)) return s;
+  const home = s.startsWith('~/') ? '~/' : ''; // a quoted ~ is just a tilde
+  return `${home}'${s.slice(home.length).replace(/'/g, `'\\''`)}'`;
+}
+
 const WHO = ['Owner', 'Group', 'Others'] as const;
 const PERM = [['Read', 4, 'r'], ['Write', 2, 'w'], ['Execute', 1, 'x']] as const;
 const SPECIAL = [['setuid', 4, 'Run as the file’s owner'], ['setgid', 2, 'Run as the group / inherit group in dirs'], ['sticky', 1, 'Only owners can delete (e.g. /tmp)']] as const;
@@ -35,7 +43,7 @@ export default function ChmodCalculator() {
 
   const octal = (sp ? String(sp) : '') + bits.join('');
   const sym = symbolic(bits, sp);
-  const cmd = `chmod ${recursive ? '-R ' : ''}${octal} ${path || 'file'}`;
+  const cmd = `chmod ${recursive ? '-R ' : ''}${octal} ${shellPath(path.trim() ? path : 'file')}`;
 
   const applyText = (v: string) => {
     setText(v);

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CopyButton } from '../../components/ui';
-import { Checkbox, ErrorText, Field, Fixed, Note, Panel, Row, Stack, Stat, StatGrid } from '../../components/ds';
+import { Checkbox, ErrorText, Field, Fixed, Note, NumberInput, Panel, Row, Stack, Stat, StatGrid } from '../../components/ds';
+import { number } from '../../i18n';
 import { formatInBase, fromBits, group, parseInBase, range, toBits, type Width } from '../../lib/radix';
 
 type Key = 'bin' | 'oct' | 'dec' | 'hex' | 'custom';
@@ -52,7 +53,7 @@ export default function NumberBaseConverter() {
   };
   const shown = (k: Key, size: number) => {
     const s = show(k);
-    return grouped ? group(s, size, k === 'dec' ? ',' : ' ') : s;
+    return grouped ? group(s, size, k === 'dec' ? number(1234567).replace(/\d/g, '')[0] ?? ' ' : ' ') : s;
   };
 
   const bits = value === null ? '' : width ? show('bin') : value < 0n ? '' : formatInBase(value, 2);
@@ -86,7 +87,7 @@ export default function NumberBaseConverter() {
                   </Field>
                 </div>
                 {f.key === 'custom' && (
-                  <Fixed width={90}><label htmlFor="nb-base">Base</label><input id="nb-base" type="number" min={2} max={36} value={custom} onChange={(e) => setCustom(Math.min(36, Math.max(2, Number(e.target.value) || 2)))} /></Fixed>
+                  <Fixed width={90}><label htmlFor="nb-base">Base</label><NumberInput id="nb-base" whole min={2} max={36} value={custom} onValue={setCustom} /></Fixed>
                 )}
                 <span className="shrink"><CopyButton text={show(f.key)} /></span>
               </Row>
@@ -106,7 +107,7 @@ export default function NumberBaseConverter() {
           {!bits && value < 0n && <Note>Pick a width to see the two’s complement bits of a negative number.</Note>}
         </Panel>
       )}
-      <Note>Type in any box. Prefixes like 0x, 0b and 0o work, and spaces, commas and underscores are ignored. Numbers can be any size.</Note>
+      <Note>Type in any box. Prefixes like 0x, 0b and 0o work, and so do spaces, underscores and separators between thousands. Numbers can be any size.</Note>
     </Stack>
   );
 }

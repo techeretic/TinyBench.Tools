@@ -22,7 +22,8 @@ const FIELDS = [
   { name: 'Day of week', min: 0, max: 7, names: DAYS },
 ];
 
-interface Parsed { sets: Set<number>[]; domStar: boolean; dowStar: boolean }
+// As in cron: a day field that starts with * (also * with a step) means a day has to match both, otherwise either.
+interface Parsed { sets: Set<number>[]; bothDays: boolean }
 
 function parseField(src: string, f: (typeof FIELDS)[number]): Set<number> {
   const out = new Set<number>();
@@ -33,9 +34,9 @@ function parseField(src: string, f: (typeof FIELDS)[number]): Set<number> {
     return v;
   };
   for (const part of src.split(',')) {
-    const [range, stepStr] = part.split('/');
+    const [range, stepStr, ...more] = part.split('/');
     const step = stepStr === undefined ? 1 : Number(stepStr);
-    if (!Number.isInteger(step) || step < 1) throw new Error(`${f.name}: bad step “${stepStr}”.`);
+    if (more.length || !Number.isInteger(step) || step < 1) throw new Error(`${f.name}: bad step “${[stepStr, ...more].join('/')}”.`);
     let lo: number, hi: number;
     if (range === '*') [lo, hi] = [f.min, f.max];
     else if (range.includes('-')) { const [a, b] = range.split('-'); lo = num(a); hi = num(b); if (lo > hi) throw new Error(`${f.name}: range “${range}” runs backwards.`); }
@@ -49,7 +50,7 @@ function parse(expr: string): Parsed {
   const e = SHORTCUTS[expr.trim().toLowerCase()] ?? expr.trim();
   const parts = e.split(/\s+/);
   if (parts.length !== 5) throw new Error(`Expected 5 fields (minute hour day month weekday), got ${parts.length}.`);
-  return { sets: parts.map((p, i) => parseField(p, FIELDS[i])), domStar: parts[2] === '*', dowStar: parts[4] === '*' };
+  return { sets: parts.map((p, i) => parseField(p, FIELDS[i])), bothDays: parts[2].startsWith('*') || parts[4].startsWith('*') };
 }
 
 function nextRuns(p: Parsed, utc: boolean, count: number): Date[] {
@@ -58,7 +59,7 @@ function nextRuns(p: Parsed, utc: boolean, count: number): Date[] {
     ? { mo: d.getUTCMonth() + 1, dom: d.getUTCDate(), dow: d.getUTCDay(), h: d.getUTCHours(), m: d.getUTCMinutes() }
     : { mo: d.getMonth() + 1, dom: d.getDate(), dow: d.getDay(), h: d.getHours(), m: d.getMinutes() };
   const dayOk = (dom: number, dow: number) =>
-    p.domStar && p.dowStar ? true : p.domStar ? dows.has(dow) : p.dowStar ? doms.has(dom) : doms.has(dom) || dows.has(dow);
+    p.bothDays ? doms.has(dom) && dows.has(dow) : doms.has(dom) || dows.has(dow);
   const d = new Date(Math.floor(Date.now() / 60000) * 60000 + 60000);
   const out: Date[] = [];
   for (let guard = 0; out.length < count && guard < 200000; guard++) {
@@ -82,20 +83,20 @@ export default function CronExplainer() {
       const p = parse(expr);
       const e = SHORTCUTS[expr.trim().toLowerCase()] ?? expr.trim();
       let text = '';
-      try { text = cronstrue.toString(e, { use24HourTimeFormat: true, verbose: true }); } catch { /* our parser already validated it */ }
+      try { text = cronstrue.toString(e, { use24HourTimeFormat: true, verbose: true, logicalAndDayFields: p.bothDays }); } catch { /* our parser already validated it */ }
       return { text, runs: nextRuns(p, utc === 'utc', 8), parts: e.split(/\s+/), error: '' };
     } catch (err) {
       return { text: '', runs: [], parts: [], error: (err as Error).message };
     }
   }, [expr, utc]);
 
-  const fmt = (d: Date) => date(d, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: utc === 'utc' ? 'UTC' : undefined });
+  const fmt = (d: Date) => date(d, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: utc === 'utc' ? 'UTC' : undefined });
 
   return (
     <Stack>
       <div>
-        <label>Cron expression</label>
-        <input type="text" value={expr} onChange={(e) => setExpr(e.target.value)} spellCheck={false} className="mono u-fs-1_15rem" />
+        <label htmlFor="cron-in">Cron expression</label>
+        <input id="cron-in" type="text" value={expr} onChange={(e) => setExpr(e.target.value)} spellCheck={false} className="mono u-fs-1_15rem" />
       </div>
       <div className="chips flush">
         {PRESETS.map(([v, l]) => <button key={v} type="button" className="chip" onClick={() => setExpr(v)}>{l}</button>)}
@@ -119,7 +120,7 @@ export default function CronExplainer() {
           </Panel>
         </>
       )}
-      <p className="muted small">When both day-of-month and day-of-week are set, cron runs when <em>either</em> matches. Shortcuts like <code>@daily</code> and <code>@hourly</code> work too.</p>
+      <p className="muted small">When both day-of-month and day-of-week are set, cron runs when <em>either</em> matches, or only when both do if one of them starts with <code>*</code>, like <code>*/2</code>. Shortcuts like <code>@daily</code> and <code>@hourly</code> work too.</p>
     </Stack>
   );
 }

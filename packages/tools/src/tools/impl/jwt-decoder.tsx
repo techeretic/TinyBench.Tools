@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Grid2, Output, Panel, Row, Stack, Warning } from '../../components/ds';
+import { isRaw, parseExact } from '../../lib/json-exact';
 import { dateTime, relativeTime } from '../../i18n';
 
 const SAMPLE =
@@ -12,7 +13,14 @@ function b64urlToBytes(s: string) {
   while (t.length % 4) t += '=';
   return Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 }
-const b64urlJson = (s: string) => JSON.parse(new TextDecoder().decode(b64urlToBytes(s)));
+/** The object in a part, its long numbers (an id, say) as they are in the token. */
+function b64urlJson(s: string): Record<string, unknown> {
+  const v = parseExact(new TextDecoder().decode(b64urlToBytes(s)));
+  if (!v || typeof v !== 'object' || Array.isArray(v) || isRaw(v)) throw new Error();
+  return v as Record<string, unknown>;
+}
+/** A time in the token, which can be 0. Anything that isn't a time is only in the payload. */
+const time = (v: unknown) => (typeof v === 'number' && Math.abs(v) <= 8.64e12 ? v : null);
 const fmtTime = (sec: number) => `${dateTime(new Date(sec * 1000))} (${relative(sec)})`;
 function relative(sec: number) {
   const d = Math.round(sec - Date.now() / 1000);
@@ -26,7 +34,7 @@ export default function JwtDecoder() {
   const [secret, setSecret] = useState('');
   const [verified, setVerified] = useState<null | boolean>(null);
 
-  const decoded = useMemo(() => {
+  const decoded = useMemo((): { error: string } | { header: Record<string, unknown>; payload: Record<string, unknown>; parts: string[] } => {
     const parts = token.trim().split('.');
     if (parts.length < 2) return { error: 'A JWT has three parts separated by dots.' };
     try {
@@ -38,24 +46,26 @@ export default function JwtDecoder() {
 
   useEffect(() => {
     setVerified(null);
-    if (!secret || !('header' in decoded) || !decoded.parts) return;
+    if (!secret || 'error' in decoded) return;
     const alg = String(decoded.header.alg || '');
     const hash = { HS256: 'SHA-256', HS384: 'SHA-384', HS512: 'SHA-512' }[alg];
     if (!hash || !decoded.parts[2]) return;
     let cancelled = false;
     (async () => {
       const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash }, false, ['verify']);
-      const ok = await crypto.subtle.verify('HMAC', key, b64urlToBytes(decoded.parts![2]), new TextEncoder().encode(`${decoded.parts![0]}.${decoded.parts![1]}`));
+      const ok = await crypto.subtle.verify('HMAC', key, b64urlToBytes(decoded.parts[2]), new TextEncoder().encode(`${decoded.parts[0]}.${decoded.parts[1]}`));
       if (!cancelled) setVerified(ok);
     })().catch(() => !cancelled && setVerified(false));
     return () => { cancelled = true; };
   }, [secret, decoded]);
 
   const p = 'payload' in decoded ? decoded.payload : null;
+  const iat = time(p?.iat), nbf = time(p?.nbf), exp = time(p?.exp);
+  const expired = exp !== null && exp * 1000 < Date.now();
   const isHmac = 'header' in decoded && /^HS(256|384|512)$/.test(String(decoded.header.alg));
 
   const alg = 'header' in decoded ? String(decoded.header.alg ?? 'none') : '';
-  const signed = 'header' in decoded && !!decoded.parts?.[2] && !/^none$/i.test(alg);
+  const signed = 'header' in decoded && !!decoded.parts[2] && !/^none$/i.test(alg);
 
   return (
     <Stack>
@@ -79,12 +89,12 @@ export default function JwtDecoder() {
               </Warning>
             )}
           </div>
-          {p && (p.exp || p.iat || p.nbf) && (
+          {(iat ?? nbf ?? exp) !== null && (
             <Panel>
               <dl className="kv">
-                {p.iat && (<><dt>Issued</dt><dd>{fmtTime(p.iat)}</dd></>)}
-                {p.nbf && (<><dt>Not before</dt><dd>{fmtTime(p.nbf)}</dd></>)}
-                {p.exp && (<><dt>Expires</dt><dd className={p.exp * 1000 < Date.now() ? 'error' : verified ? 'ok' : undefined}>{fmtTime(p.exp)}{p.exp * 1000 < Date.now() ? ' — expired' : ''}</dd></>)}
+                {iat !== null && (<><dt>Issued</dt><dd>{fmtTime(iat)}</dd></>)}
+                {nbf !== null && (<><dt>Not before</dt><dd>{fmtTime(nbf)}</dd></>)}
+                {exp !== null && (<><dt>Expires</dt><dd className={expired ? 'error' : verified ? 'ok' : undefined}>{fmtTime(exp)}{expired ? ' — expired' : ''}</dd></>)}
               </dl>
             </Panel>
           )}
