@@ -1,19 +1,26 @@
 // Read and strip photo metadata (EXIF, XMP, IPTC, text chunks) without re-encoding pixels.
 // Supports JPEG, PNG and WebP. Everything is byte-level, so image quality is untouched.
 
+import { messages, number } from '../i18n';
+import en from '../i18n/en/metadata';
+import { fixed } from './bytes';
+
+const t = messages('metadata', en);
+
 export interface MetaReport {
   format: 'JPEG' | 'PNG' | 'WebP';
+  /** Names, in the page's language, and values. */
   fields: [string, string][];
   gps?: { lat: number; lon: number };
-  blocks: string[]; // metadata blocks found, e.g. "EXIF", "XMP"
+  blocks: string[]; // metadata blocks found that strip() removes, e.g. "EXIF", "XMP", in the page's language
   orientation: number;
 }
 
-const TAGS: Record<number, string> = {
-  0x010f: 'Camera make', 0x0110: 'Camera model', 0x0131: 'Software', 0x0132: 'Modified',
-  0x013b: 'Artist', 0x8298: 'Copyright', 0x9003: 'Taken', 0xa434: 'Lens', 0x829d: 'Aperture',
-  0x829a: 'Exposure', 0x8827: 'ISO', 0x920a: 'Focal length', 0xa431: 'Camera serial number',
-  0xa430: 'Owner name', 0x010e: 'Description', 0x9010: 'Time zone offset',
+const TAGS: Record<number, keyof typeof en> = {
+  0x010f: 'make', 0x0110: 'model', 0x0131: 'software', 0x0132: 'modified',
+  0x013b: 'artist', 0x8298: 'copyright', 0x9003: 'taken', 0xa434: 'lens', 0x829d: 'aperture',
+  0x829a: 'exposure', 0x8827: 'iso', 0x920a: 'focal', 0xa431: 'serial',
+  0xa430: 'owner', 0x010e: 'description', 0x9010: 'timeZone',
 };
 
 type Val = string | number | number[];
@@ -71,10 +78,10 @@ function describe(tiff: Map<string, Val>, fields: [string, string][]): { gps?: {
     if (v === undefined || v === '') continue;
     const n = Number(k);
     let s = String(v);
-    if (n === 0x829d && typeof v === 'number') s = `f/${v.toFixed(1)}`;
-    if (n === 0x829a && typeof v === 'number') s = v < 1 ? `1/${Math.round(1 / v)} s` : `${v} s`;
+    if (n === 0x829d && typeof v === 'number') s = `f/${fixed(v, 1)}`;
+    if (n === 0x829a && typeof v === 'number') s = v < 1 ? `1/${Math.round(1 / v)} s` : `${number(v, { maximumFractionDigits: 20, useGrouping: false })} s`;
     if (n === 0x920a && typeof v === 'number') s = `${Math.round(v)} mm`;
-    fields.push([label, s]);
+    fields.push([t(label), s]);
   }
   const dms = (v: Val | undefined) => (Array.isArray(v) && v.length >= 3 ? v[0] + v[1] / 60 + v[2] / 3600 : undefined);
   const lat = dms(tiff.get('gps:2'));
@@ -82,9 +89,9 @@ function describe(tiff: Map<string, Val>, fields: [string, string][]): { gps?: {
   let gps: { lat: number; lon: number } | undefined;
   if (lat !== undefined && lon !== undefined && (lat || lon)) {
     gps = { lat: tiff.get('gps:1') === 'S' ? -lat : lat, lon: tiff.get('gps:3') === 'W' ? -lon : lon };
-    fields.unshift(['GPS location', `${gps.lat.toFixed(6)}, ${gps.lon.toFixed(6)}`]);
+    fields.unshift([t('gps'), `${gps.lat.toFixed(6)}, ${gps.lon.toFixed(6)}`]);
     const alt = tiff.get('gps:6');
-    if (typeof alt === 'number') fields.push(['Altitude', `${Math.round(alt)} m`]);
+    if (typeof alt === 'number') fields.push([t('altitude'), `${Math.round(alt)} m`]);
   }
   const o = tiff.get(String(0x0112));
   return { gps, orientation: typeof o === 'number' && o >= 1 && o <= 8 ? o : 1 };
@@ -116,7 +123,7 @@ export function inspect(buf: ArrayBuffer): MetaReport {
   const u = new Uint8Array(buf);
   const dv = new DataView(buf);
   const format = detect(u);
-  if (!format) throw new Error('Only JPEG, PNG and WebP are supported.');
+  if (!format) throw new Error(t('unsupported'));
   const fields: [string, string][] = [];
   const blocks = new Set<string>();
   let info: ReturnType<typeof describe> = { orientation: 1 };
@@ -129,8 +136,8 @@ export function inspect(buf: ArrayBuffer): MetaReport {
       if (m === 0xe1 && ascii(u, i + 4, 6) === 'Exif\0\0') { blocks.add('EXIF'); info = describe(parseTiff(dv, i + 10), fields); }
       else if (m === 0xe1) blocks.add('XMP');
       else if (m === 0xed) blocks.add('IPTC / Photoshop');
-      else if (m === 0xfe) { blocks.add('Comment'); fields.push(['Comment', new TextDecoder().decode(u.subarray(i + 4, i + 2 + len)).slice(0, 200)]); }
-      else if (m === 0xe2 && ascii(u, i + 4, 11) === 'ICC_PROFILE') blocks.add('Color profile (kept)');
+      else if (m === 0xfe) { blocks.add(t('comment')); fields.push([t('comment'), new TextDecoder().decode(u.subarray(i + 4, i + 2 + len)).slice(0, 200)]); }
+      // Not APP2: that is the color profile, which stays.
       else if (m >= 0xe3 && m <= 0xef && m !== 0xee) blocks.add(`APP${m - 0xe0}`);
       i += 2 + len;
     }
@@ -143,10 +150,10 @@ export function inspect(buf: ArrayBuffer): MetaReport {
         const data = u.subarray(i + 8, i + 8 + len);
         const z = data.indexOf(0);
         const key = new TextDecoder('latin1').decode(data.subarray(0, z));
-        blocks.add(key === 'XML:com.adobe.xmp' ? 'XMP' : 'Text');
+        blocks.add(key === 'XML:com.adobe.xmp' ? 'XMP' : t('text'));
         if (type === 'tEXt' && key !== 'XML:com.adobe.xmp') fields.push([key, new TextDecoder('latin1').decode(data.subarray(z + 1)).slice(0, 200)]);
       }
-      if (type === 'tIME') blocks.add('Timestamp');
+      if (type === 'tIME') blocks.add(t('timestamp'));
       if (type === 'IEND') break;
       i += 12 + len;
     }
@@ -212,7 +219,7 @@ export function strip(buf: ArrayBuffer): Uint8Array {
       } else if (type !== 'EXIF' && type !== 'XMP ') parts.push(u.subarray(i, end));
       i = end;
     }
-  } else throw new Error('Only JPEG, PNG and WebP are supported.');
+  } else throw new Error(t('unsupported'));
   const total = parts.reduce((n, p) => n + p.length, 0);
   const out = new Uint8Array(total);
   let o = 0;

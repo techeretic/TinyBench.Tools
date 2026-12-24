@@ -129,6 +129,33 @@ test('a batch downloads as one ZIP, with clashing names kept apart; other files 
   await expect(page.getByTestId('hr-summary')).toContainText('Converted 3 of 3 photos');
 });
 
+test('a batch to AVIF: every photo is converted, and each keeps its own picture', async ({ page }) => {
+  await openTool(page, 'heic-raw-converter');
+  const heic = await readFile(HEIC);
+  await drop(page, [
+    { name: 'a.heic', mimeType: 'image/heic', buffer: heic },
+    { name: 'b.dng', mimeType: 'image/x-adobe-dng', buffer: dng() },
+    { name: 'c.heic', mimeType: 'image/heic', buffer: heic },
+  ]);
+  await page.getByRole('radio', { name: 'AVIF', exact: true }).click();
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Convert all 3 (ZIP)' }).click()]);
+  const files = unzipSync(new Uint8Array(await readFile((await dl.path())!)));
+  const sizes = await Promise.all(['a.avif', 'b.avif', 'c.avif'].map(async (n) => { const l = await look(page, files[n], 'image/avif', []); return [l.w, l.h]; }));
+  expect(sizes).toEqual([[300, 400], [64, 48], [300, 400]]);
+});
+
+test('AVIF: an encoder that fails to start is reported, and the next encode starts a new one', async ({ page }) => {
+  await openTool(page, 'heic-raw-converter');
+  await page.route('**/avif.worker*', (r) => r.abort());
+  await drop(page, [{ name: 'a.heic', mimeType: 'image/heic', buffer: await readFile(HEIC) }]);
+  await page.getByRole('radio', { name: 'AVIF', exact: true }).click();
+  await page.getByRole('button', { name: 'Convert and download' }).click();
+  await expect(page.getByText('The AVIF encoder could not start.')).toBeVisible();
+  await page.unroute('**/avif.worker*');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Convert and download' }).click()]);
+  expect(dl.suggestedFilename()).toBe('a.avif');
+});
+
 test('Image Converter hands HEIC files it can’t read to this tool', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'Chromium can’t decode HEIC itself');
   await openTool(page, 'image-converter');

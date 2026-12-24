@@ -1,0 +1,12 @@
+{
+  "drop": "Fotos zum Prüfen und Bereinigen ablegen oder <u>auswählen</u>",
+  "downloadAll": "Alle bereinigten Kopien herunterladen (ZIP)",
+  "cleanCopy": "Bereinigte Kopie",
+  "gps": "⚠ Dieses Foto enthält seinen GPS-Standort. <link>Auf einer Karte ansehen ↗</link>",
+  "noFields": "Es gibt Metadatenblöcke, aber keine lesbaren Angaben zu Kamera oder Standort.",
+  "none": "Keine Metadaten gefunden. Diese Datei ist schon sauber.",
+  "removed": "<ok>✓ In der bereinigten Kopie entfernt:</ok> {blocks}",
+  "mapNote": "Der Link zur Karte öffnet sich nur, wenn du ihn anklickst, und sendet nur die Koordinaten an OpenStreetMap. Sonst verlässt nichts dein Gerät.",
+  "cleanFile": "{name}-bereinigt{ext}",
+  "zipName": "bereinigte-fotos.zip"
+}

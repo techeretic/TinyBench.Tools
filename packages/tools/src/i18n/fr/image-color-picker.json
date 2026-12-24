@@ -1,0 +1,21 @@
+{
+  "drop": "Déposez une image, collez-la, ou <u>parcourez</u> vos fichiers",
+  "dropAnother": "{name} : déposez ou collez une autre image, ou <u>parcourez</u> vos fichiers",
+  "image": "Image. Déplacez le pointeur ou utilisez les touches fléchées (avec Maj, 10 pixels à la fois), puis cliquez ou appuyez sur Entrée pour prélever la couleur.",
+  "at": "en {x}, {y}",
+  "pick": "Prélever cette couleur",
+  "copyHex": "Copier le code HEX",
+  "scaled": "Cette image est grande : elle a été réduite à {w}×{h} pour lire les couleurs.",
+  "picked": "Prélevées",
+  "copyAll": "Tout copier",
+  "pickedColors": "Couleurs prélevées",
+  "mainColors": "Couleurs principales",
+  "count": "Nombre de couleurs",
+  "colors": {
+    "one": "{n} couleur",
+    "other": "{n} couleurs"
+  },
+  "add": "Ajouter {color} aux couleurs prélevées",
+  "cssVariables": "Variables CSS",
+  "file": "palette.{ext}"
+}

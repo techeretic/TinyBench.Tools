@@ -1,0 +1,12 @@
+{
+  "drop": "Solte fotos para analisar e limpar ou <u>escolha</u>",
+  "downloadAll": "Baixar todas as cópias limpas (ZIP)",
+  "cleanCopy": "Cópia limpa",
+  "gps": "⚠ Esta foto contém a localização GPS. <link>Ver no mapa ↗</link>",
+  "noFields": "Há blocos de metadados, mas nenhum dado legível de câmera ou localização.",
+  "none": "Nenhum metadado encontrado. Este arquivo já está limpo.",
+  "removed": "<ok>✓ Removido na cópia limpa:</ok> {blocks}",
+  "mapNote": "O link do mapa só abre se você clicar nele e envia apenas as coordenadas ao OpenStreetMap. Nada mais sai do seu dispositivo.",
+  "cleanFile": "{name}-limpa{ext}",
+  "zipName": "fotos-limpas.zip"
+}

@@ -1,0 +1,7 @@
+{
+  "size": "{w} × {h} px <muted>de {W} × {H}</muted>",
+  "sameFormat": "Mismo formato",
+  "crop": "Recortar",
+  "result": "Imagen recortada",
+  "croppedFile": "{name}.recortada.{ext}"
+}

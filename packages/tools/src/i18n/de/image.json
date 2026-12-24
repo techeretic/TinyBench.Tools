@@ -1,3 +1,8 @@
 {
-  "cannotEncode": "Dieser Browser kann kein {type} erzeugen"
+  "cannotEncode": "Dieser Browser kann kein {type} erzeugen",
+  "drop": "Bild hier ablegen oder <u>auswählen</u>",
+  "dropAnother": "{name}: anderes Bild ablegen oder <u>auswählen</u>",
+  "unreadable": "Dieses Bild konnte nicht gelesen werden. Vielleicht unterstützt dieser Browser das Format nicht.",
+  "notAnImage": "Diese Datei konnte nicht als Bild geöffnet werden.",
+  "notAnImageNamed": "{name} konnte nicht als Bild geöffnet werden."
 }

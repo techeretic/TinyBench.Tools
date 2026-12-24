@@ -1,0 +1,55 @@
+{
+  "drop": "HEIC-Fotos vom Handy oder RAW-Dateien von einer Kamera ablegen oder <u>auswählen</u>",
+  "dropMore": {
+    "one": "{n} Foto: weitere ablegen oder <u>auswählen</u>",
+    "other": "{n} Fotos: weitere ablegen oder <u>auswählen</u>"
+  },
+  "notOurs": {
+    "one": "{names} ist keine HEIC- oder RAW-Datei. Nutze für JPEG, PNG und WebP „Bilder umwandeln“.",
+    "other": "{names} sind keine HEIC- oder RAW-Dateien. Nutze für JPEG, PNG und WebP „Bilder umwandeln“."
+  },
+  "convertTo": "Umwandeln in",
+  "quality": "Qualität",
+  "keepExif": "EXIF behalten (Kamera, Datum, Einstellungen)",
+  "dropGps": "Standort entfernen",
+  "avifNote": "AVIF-Dateien werden ohne EXIF gespeichert.",
+  "development": "RAW-Entwicklung",
+  "whiteBalance": "Weißabgleich",
+  "asShot": "Wie Aufnahme",
+  "auto": "Automatisch",
+  "daylight": "Tageslicht",
+  "exposure": "Belichtung",
+  "half": "Halbe Größe (etwa 4-mal so schnell)",
+  "decoders": "Der HEIC-Decoder (2 MB) und der RAW-Decoder (1,5 MB) werden heruntergeladen, wenn eine Datei sie zum ersten Mal braucht. Danach funktionieren sie offline. Beide sind Open Source (LGPL) und laufen auf diesem Gerät: Nichts wird hochgeladen.",
+  "photos": "Fotos",
+  "ready": "Bereit",
+  "converting": "Wird umgewandelt …",
+  "result": "{name}: {w} × {h}, {size}.",
+  "resultCamera": "{name}: {w} × {h}, {size}, {camera}.",
+  "exif-kept": "EXIF behalten.",
+  "exif-kept-gps": "EXIF behalten (mit Standort).",
+  "exif-kept-no-gps": "EXIF behalten, Standort entfernt.",
+  "exif-none": "Kein EXIF im Original.",
+  "exif-unsupported": "AVIF: EXIF nicht behalten.",
+  "exif-removed": "EXIF entfernt.",
+  "preview": "Der RAW-Decoder unterstützt diese Kamera noch nicht vollständig. Deshalb wurde das JPEG verwendet, das die Kamera selbst in der Datei gespeichert hat. Die Einstellungen der RAW-Entwicklung gelten dafür nicht.",
+  "downloadItem": "{name} herunterladen",
+  "convertOne": "Umwandeln und herunterladen",
+  "convertAll": {
+    "one": "{n} umwandeln (ZIP)",
+    "other": "Alle {n} umwandeln (ZIP)"
+  },
+  "zipName": "umgewandelte-fotos.zip",
+  "done": {
+    "one": "{done} von {n} Foto in {seconds} s umgewandelt.",
+    "other": "{done} von {n} Fotos in {seconds} s umgewandelt."
+  },
+  "failed": {
+    "one": "{n} Datei konnte nicht umgewandelt werden: siehe Liste.",
+    "other": "{n} Dateien konnten nicht umgewandelt werden: siehe Liste."
+  },
+  "scaled": {
+    "one": "{n} wurde auf 16 Megapixel verkleinert. Mehr kann dieses Gerät nicht darstellen.",
+    "other": "{n} wurden auf 16 Megapixel verkleinert. Mehr kann dieses Gerät nicht darstellen."
+  }
+}

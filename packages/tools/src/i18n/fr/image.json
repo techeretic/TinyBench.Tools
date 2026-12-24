@@ -1,3 +1,8 @@
 {
-  "cannotEncode": "Ce navigateur ne peut pas encoder en {type}"
+  "cannotEncode": "Ce navigateur ne peut pas encoder en {type}",
+  "drop": "Déposez une image ici, ou <u>parcourez</u> vos fichiers",
+  "dropAnother": "{name} : déposez-en une autre, ou <u>parcourez</u> vos fichiers",
+  "unreadable": "Impossible de lire cette image. Ce navigateur ne prend peut-être pas son format en charge.",
+  "notAnImage": "Impossible d’ouvrir ce fichier comme image.",
+  "notAnImageNamed": "Impossible d’ouvrir {name} comme image."
 }

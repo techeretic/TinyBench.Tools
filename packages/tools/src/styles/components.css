@@ -8,6 +8,8 @@
   font: inherit; font-size: 0.875rem; cursor: pointer; white-space: nowrap;
   transition: border-color 0.15s, background-color 0.15s, transform 0.1s;
 }
+/* A long label may take two lines, where one doesn't fit a phone in every language. */
+.btn.wraps { height: auto; min-height: var(--control-h); padding-block: 0.3rem; white-space: normal; text-align: start; }
 .btn:hover { border-color: var(--cat); text-decoration: none; }
 .btn:active { transform: scale(0.97); }
 .btn.primary { background: var(--cat); color: var(--cat-ink); border-color: var(--cat); font-weight: 600; }
@@ -87,13 +89,14 @@ input, select, textarea { max-width: 100%; }
 .row.bar { margin-bottom: 6px; }
 .push { margin-left: auto; }
 .inline-group { display: flex; gap: 6px; }
+.inline-group.wrap { flex-wrap: wrap; }
 .grid-2.top { align-items: start; }
 .note { color: var(--color-text-muted); font-size: 0.85rem; margin: 0; }
 .warn-note { display: flex; gap: 0.6rem; align-items: flex-start; background: var(--color-warn-soft); color: var(--color-text); border: var(--border-w) solid var(--color-warn); border-radius: var(--radius-md); padding: 0.65rem 0.75rem; font-size: 0.9rem; }
 .warn-note > svg { flex: none; margin-top: 0.1rem; color: var(--color-warn); }
 .warn-note .btn { margin-top: 0.5rem; }
 .flush { margin: 0; }
-.break { word-break: break-all; }
+.break { overflow-wrap: anywhere; }
 .center-text { text-align: center; }
 .check.at-input { padding-bottom: 8px; }
 .chips.flush { margin: 0; }

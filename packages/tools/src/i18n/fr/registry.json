@@ -713,7 +713,7 @@
       "about": [
         "Cet outil convertit des images en PNG, JPEG ou WebP, une par une ou par lots. Il lit tous les formats que votre navigateur sait ouvrir, ce qui comprend généralement PNG, JPEG, WebP, GIF, BMP, AVIF et SVG. Choisissez le format, déposez les fichiers et téléchargez-les, séparément ou tous ensemble.",
         "Choisissez WebP pour le web : il est généralement bien plus léger que le JPEG ou le PNG à qualité égale. Choisissez JPEG pour la compatibilité la plus large, et PNG si vous avez besoin de contours nets ou de transparence. Le JPEG ne gère pas la transparence : les zones transparentes prennent la couleur d’arrière-plan que vous choisissez. La copie convertie ne conserve pas les métadonnées de la photo, comme le lieu de la prise de vue.",
-        "Les photos HEIC des téléphones et les fichiers RAW des appareils photo ont besoin de décodeurs que la plupart des navigateurs n’ont pas. Quand l’outil ne peut pas en lire un, il propose de l’ouvrir dans HEIC & RAW Converter. Dans les deux outils, les fichiers ne quittent jamais votre appareil : rien n’est envoyé, et le compteur de la page affiche 0 octet envoyé."
+        "Les photos HEIC des téléphones et les fichiers RAW des appareils photo ont besoin de décodeurs que la plupart des navigateurs n’ont pas. Quand l’outil ne peut pas en lire un, il propose de l’ouvrir dans « Convertir des photos HEIC et RAW ». Dans les deux outils, les fichiers ne quittent jamais votre appareil : rien n’est envoyé, et le compteur de la page affiche 0 octet envoyé."
       ],
       "faq": [
         "privacy",
@@ -723,7 +723,7 @@
         },
         {
           "q": "Peut-il convertir les photos HEIC d’un téléphone ?",
-          "a": "Seulement si votre navigateur sait lire le HEIC, ce qui n’est le cas que de certains. Sinon, l’outil propose d’ouvrir les photos dans HEIC & RAW Converter, qui apporte son propre décodeur, téléchargé une seule fois."
+          "a": "Seulement si votre navigateur sait lire le HEIC, ce qui n’est le cas que de certains. Sinon, l’outil propose d’ouvrir les photos dans « Convertir des photos HEIC et RAW », qui apporte son propre décodeur, téléchargé une seule fois."
         },
         "offline"
       ]
@@ -948,6 +948,242 @@
           "a": "Le code est créé dans votre navigateur, et le mot de passe n’est jamais envoyé où que ce soit. Mais toute personne qui scanne le code peut lire le mot de passe : ne le montrez donc qu’aux personnes à qui vous donneriez le mot de passe."
         },
         "offline"
+      ]
+    },
+    "image-cropper": {
+      "name": "Recadrer et pivoter une image",
+      "summary": "Recadrez dans toutes les proportions, faites pivoter et retournez vos images.",
+      "description": "Recadrez une image librement ou dans des proportions fixes, comme 1:1 ou 16:9, faites-la pivoter ou retournez-la, puis exportez-la en PNG, JPEG ou WebP.",
+      "keywords": [
+        "recadrer image",
+        "recadrer une photo",
+        "rogner image",
+        "rogner photo",
+        "couper une image",
+        "pivoter image",
+        "tourner une photo",
+        "retourner image",
+        "effet miroir",
+        "image carrée",
+        "format 16:9"
+      ],
+      "howTo": [
+        "Déposez une image.",
+        "Faites glisser le cadre et choisissez des proportions. Faites pivoter ou retournez l’image si besoin.",
+        "Téléchargez le résultat."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "image-color-picker": {
+      "name": "Pipette de couleurs pour images",
+      "summary": "Prélevez des couleurs dans une image et obtenez sa palette principale.",
+      "description": "Ouvrez ou collez une image et cliquez sur n’importe quel pixel pour obtenir ses valeurs HEX, RGB et HSL, avec une loupe pour viser juste. Découvrez les couleurs principales de l’image et la place que chacune occupe, puis exportez la palette en variables CSS ou en JSON.",
+      "keywords": [
+        "pipette couleur",
+        "pipette couleur image",
+        "trouver couleur image",
+        "identifier couleur photo",
+        "sélecteur de couleur",
+        "extraire palette de couleurs",
+        "palette de couleurs image",
+        "couleurs dominantes",
+        "code couleur image",
+        "code hexadécimal image"
+      ],
+      "howTo": [
+        "Déposez, collez ou choisissez une image.",
+        "Pointez un pixel et cliquez (ou utilisez les touches fléchées et Entrée) pour prélever sa couleur.",
+        "Copiez les couleurs, ou exportez les couleurs principales en variables CSS ou en JSON."
+      ],
+      "faq": [
+        {
+          "q": "Comment les couleurs principales sont-elles choisies ?",
+          "a": "L’image est réduite à environ 160 pixels de côté et ses couleurs sont réparties en groupes par la méthode de la coupe médiane. Ensuite, chaque pixel est rattaché plusieurs fois de suite au groupe le plus proche. Chaque échantillon est la couleur moyenne d’un groupe, et son pourcentage indique la part de l’image que ces pixels occupent. Les pixels entièrement transparents sont ignorés."
+        },
+        {
+          "q": "La valeur prélevée est-elle exacte ?",
+          "a": "Oui, pour les images dont le plus grand côté ne dépasse pas 4096 pixels : le pixel est lu directement dans l’image. Les images plus grandes sont d’abord réduites, ce qui peut mélanger légèrement les pixels voisins."
+        },
+        "privacy"
+      ]
+    },
+    "remove-image-metadata": {
+      "name": "Voir et supprimer les données EXIF",
+      "summary": "Affichez et supprimez la localisation et les données d’appareil de vos photos.",
+      "description": "Découvrez quelles métadonnées une photo contient (position GPS, appareil, date) et supprimez-les sans recompresser l’image.",
+      "keywords": [
+        "exif",
+        "métadonnées photo",
+        "supprimer métadonnées photo",
+        "effacer exif",
+        "lire exif",
+        "voir exif",
+        "supprimer localisation photo",
+        "lieu d’une photo",
+        "gps",
+        "confidentialité",
+        "appareil photo"
+      ],
+      "howTo": [
+        "Déposez des photos (JPEG, PNG ou WebP).",
+        "Vérifiez ce que chacune révèle.",
+        "Téléchargez les copies nettoyées."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Supprimer les métadonnées réduit-il la qualité ?",
+          "a": "Non. Les données de l’image sont copiées octet par octet ; seuls les blocs de métadonnées sont supprimés. L’orientation de la photo est conservée pour qu’elle ne se retrouve pas couchée."
+        }
+      ]
+    },
+    "favicon-generator": {
+      "name": "Générateur de favicon",
+      "summary": "Créez des favicons et des icônes d’application à partir d’une image ou d’une lettre.",
+      "description": "Créez un jeu complet de favicons (ICO, plusieurs tailles de PNG, apple-touch-icon) à partir d’une image, ou d’une lettre ou d’un emoji sur un fond de couleur, avec le code HTML à coller.",
+      "keywords": [
+        "favicon",
+        "créer favicon",
+        "générateur de favicon",
+        "convertir png en ico",
+        "icône de site web",
+        "ico",
+        "icône application",
+        "apple touch icon",
+        "pwa"
+      ],
+      "howTo": [
+        "Choisissez une image, ou tapez une lettre ou un emoji.",
+        "Réglez l’arrière-plan, la forme et la marge intérieure.",
+        "Téléchargez le ZIP et collez les balises HTML."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "fit-upload": {
+      "name": "Réduire une photo pour un formulaire",
+      "summary": "Préparez un JPEG qui respecte les limites de pixels et de poids d’un formulaire.",
+      "description": "Adaptez une photo aux critères d’un formulaire, sur votre appareil. Vérifiez les dimensions, le nombre d’octets et la présence du GPS avant de télécharger.",
+      "keywords": [
+        "réduire photo",
+        "photo pour formulaire",
+        "photo moins de 500 Ko",
+        "réduire poids photo",
+        "photo trop lourde",
+        "taille maximale fichier",
+        "redimensionner photo",
+        "compresser photo",
+        "JPEG",
+        "GPS"
+      ],
+      "howTo": [
+        "Choisissez une photo.",
+        "Indiquez les limites du formulaire et choisissez de conserver ou non les données de la photo.",
+        "Préparez le JPEG, vérifiez ses propriétés et téléchargez-le."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "id-photo": {
+      "name": "Photo d’identité et de passeport",
+      "summary": "Transformez une photo de votre visage en photo de passeport, de visa ou d’identité à la bonne taille, avec une planche à imprimer.",
+      "description": "Créez une photo de passeport, de visa ou d’identité à partir de n’importe quelle photo de votre visage. Choisissez le document : l’outil trouve vos yeux et le sommet de votre tête, redresse la tête, règle sa taille et sa position selon les règles du document, et remplace l’arrière-plan par du blanc ou du gris clair. Une liste compare la hauteur de la tête et la ligne des yeux aux limites autorisées, et signale une tête penchée, une lumière inégale ou un manque de détails. Téléchargez la photo à 300 PPP, ou une planche de 4 × 6 pouces ou de 10 × 15 cm avec plusieurs exemplaires et des repères de coupe. Documents proposés : États-Unis, Royaume-Uni, UE et Schengen, Inde, Canada et Chine. Votre photo ne quitte jamais votre appareil.",
+      "keywords": [
+        "photo d’identité",
+        "photo identité en ligne",
+        "photo passeport",
+        "photo visa",
+        "faire photo identité soi-même",
+        "photo 35x45",
+        "photo 5x5",
+        "photo visa américain",
+        "photo visa schengen",
+        "photo passeport canada",
+        "taille photo identité",
+        "planche photo identité",
+        "photo identité fond blanc",
+        "imprimer photo identité"
+      ],
+      "howTo": [
+        "Choisissez le document et téléchargez une seule fois les deux petits modèles (celui qui trouve le visage et celui qui supprime l’arrière-plan, moins de 5 Mo à eux deux).",
+        "Déposez une photo de votre visage : bien de face, les yeux ouverts, avec une lumière uniforme, la tête et les épaules dans l’image.",
+        "Vérifiez l’aperçu et la liste, réglez la taille ou la position de la tête si besoin, puis téléchargez la photo ou une planche de 4 × 6 pouces / 10 × 15 cm et imprimez-la en taille réelle."
+      ],
+      "faq": [
+        {
+          "q": "Ma photo est-elle envoyée quelque part ?",
+          "a": "Non. La recherche du visage, la suppression de l’arrière-plan et la mise en page se font dans votre navigateur. Seuls les deux petits modèles sont téléchargés, une seule fois."
+        },
+        {
+          "q": "Sera-t-elle acceptée ?",
+          "a": "La taille, la hauteur de la tête et la ligne des yeux suivent les règles publiées par chaque organisme émetteur, et la liste affiche les valeurs mesurées. L’acceptation dépend aussi de points que vous seul pouvez vérifier, comme l’expression, les reflets sur les lunettes et l’éclairage, et certaines administrations sont strictes. Comparez donc avec les règles en vigueur de l’organisme émetteur."
+        },
+        {
+          "q": "Comment l’imprimer ?",
+          "a": "Téléchargez la planche et imprimez-la à 100 % (taille réelle) sur du papier photo de 4 × 6 pouces ou de 10 × 15 cm, chez vous ou chez un photographe, puis découpez le long des repères."
+        },
+        {
+          "q": "Quelle est la taille du fichier ?",
+          "a": "La taille exacte du document à 300 PPP, par exemple 600 × 600 pixels pour une photo de 2 × 2 pouces et 413 × 531 pixels pour 35 × 45 mm. La résolution de 300 PPP est inscrite dans le fichier."
+        },
+        {
+          "q": "Quels documents sont proposés ?",
+          "a": "Passeport et visa des États-Unis (2 × 2 pouces), passeport du Royaume-Uni, passeport, carte d’identité et visa de l’UE et de Schengen (35 × 45 mm), passeport de l’Inde (35 × 45 mm) et visa ou OCI (2 × 2 pouces), passeport du Canada (50 × 70 mm), et passeport et visa de la Chine (33 × 48 mm)."
+        }
+      ]
+    },
+    "heic-raw-converter": {
+      "name": "Convertir des photos HEIC et RAW",
+      "summary": "Convertissez des photos HEIC de téléphone et des fichiers RAW d’appareil photo en JPEG, PNG, WebP ou AVIF, en conservant l’EXIF, par lots.",
+      "description": "Ouvrez les photos que d’autres outils ne peuvent pas lire : HEIC et HEIF des téléphones, et fichiers RAW des appareils photo (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF et d’autres). Convertissez-les en JPEG, PNG, WebP ou AVIF, une par une ou tout un lot dans un ZIP. Les données d’appareil, de date et d’exposition (EXIF) sont conservées, et un clic suffit pour retirer la localisation. Les fichiers RAW peuvent être développés avec la balance des blancs de l’appareil, automatique ou lumière du jour, une correction d’exposition et un mode rapide en demi-taille. Les décodeurs open source se téléchargent la première fois que vous en avez besoin, puis fonctionnent hors connexion. Vos photos ne sont jamais envoyées.",
+      "keywords": [
+        "heic en jpg",
+        "convertir heic en jpg",
+        "heic en jpeg",
+        "heic en png",
+        "heif en jpg",
+        "convertisseur heic",
+        "ouvrir heic sur windows",
+        "raw en jpg",
+        "convertir raw en jpg",
+        "dng en jpg",
+        "cr2 en jpg",
+        "cr3 en jpg",
+        "nef en jpg",
+        "arw en jpg",
+        "raf en jpg",
+        "photo iphone en jpg"
+      ],
+      "howTo": [
+        "Déposez des photos HEIC d’un téléphone ou des fichiers RAW d’un appareil photo, un seul ou plusieurs.",
+        "Choisissez JPEG, PNG, WebP ou AVIF et la qualité. Conservez l’EXIF, ou retirez seulement la localisation. Pour le RAW, choisissez la balance des blancs et l’exposition.",
+        "Convertissez : une seule photo se télécharge directement, plusieurs arrivent dans un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Mes photos sont-elles envoyées quelque part ?",
+          "a": "Non. Les décodeurs s’exécutent dans votre navigateur : vos photos ne quittent jamais votre appareil. Seuls les décodeurs eux-mêmes sont téléchargés, une seule fois : environ 2 Mo pour le HEIC et 1,5 Mo pour le RAW."
+        },
+        {
+          "q": "Quels formats RAW fonctionnent ?",
+          "a": "Ceux de la plupart des appareils photo des vingt dernières années : Adobe DNG (y compris le RAW des téléphones), Canon CR2, CR3 et CRW, Nikon NEF, Sony ARW, Fujifilm RAF, Panasonic RW2, Olympus ORF, Pentax PEF, Samsung SRW, Hasselblad, Phase One, Leica et d’autres que prend en charge la bibliothèque open source LibRaw."
+        },
+        {
+          "q": "Les informations de la photo sont-elles conservées ?",
+          "a": "Oui, par défaut : appareil, objectif, date et heure, exposition, ISO et, sauf si vous la retirez, la localisation. Elles sont inscrites dans les fichiers JPEG, PNG et WebP ; les fichiers AVIF sont enregistrés sans elles. La photo est remise à l’endroit, l’indication d’orientation est donc réinitialisée."
+        },
+        {
+          "q": "Que vaut la conversion RAW ?",
+          "a": "C’est un développement simple, avec la balance des blancs de l’appareil (ou automatique, ou lumière du jour), une couleur et une luminosité standard, et une correction d’exposition facultative. Pour travailler avec soin les hautes lumières, la couleur et le bruit, utilisez un logiciel de retouche photo spécialisé. Pour un partage rapide, vous obtenez un JPEG propre."
+        },
+        {
+          "q": "Pourquoi mon navigateur n’ouvre-t-il pas le HEIC ?",
+          "a": "Le HEIC utilise le codec vidéo HEVC, que la plupart des navigateurs n’intègrent pas en dehors des appareils Apple. Cet outil apporte son propre décodeur open source et fonctionne donc dans tout navigateur moderne."
+        }
       ]
     }
   }

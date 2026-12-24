@@ -1,0 +1,18 @@
+{
+  "requirements": "Critères du formulaire pour le JPEG",
+  "drop": "Déposez une photo ici, ou <u>parcourez</u> vos fichiers",
+  "dropAnother": "{name}, ou <u>parcourez</u> vos fichiers",
+  "maxWidth": "Largeur maximale (px)",
+  "maxHeight": "Hauteur maximale (px, facultatif)",
+  "maxSize": "Taille du fichier inférieure à (Ko, 1 Ko = 1000 octets)",
+  "keepExif": "Conserver les données EXIF du JPEG d’origine, y compris le GPS s’il est présent",
+  "prepare": "Préparer le JPEG",
+  "preparing": "Préparation…",
+  "withGps": "{w} × {h} px · {bytes} octets · avec GPS",
+  "withoutGps": "{w} × {h} px · {bytes} octets · sans GPS",
+  "download": "Télécharger le JPEG",
+  "notMet": "Le fichier exporté ne respecte pas les critères choisis.",
+  "tooStrict": "Augmentez la taille maximale du fichier ou retirez les données de la photo, puis réessayez.",
+  "failed": "Impossible de préparer cette photo.",
+  "file": "{name}-formulaire.jpg"
+}

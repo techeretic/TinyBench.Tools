@@ -47,6 +47,9 @@ export default {
   previewPage: 'Preview · page {page}',
   /** A page or its preview is being drawn. */
   rendering: 'Rendering…',
+  /** A setting and its value, on a slider: "Head size: 100%", "Exposure: 0.5 EV". */
+  setting: '{label}: {value}',
+  percent: '{n}%',
   // Image and PDF settings
   quality: 'Quality: {percent}%',
   outputFormat: 'Output format',

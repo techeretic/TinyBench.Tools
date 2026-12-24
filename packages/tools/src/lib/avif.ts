@@ -15,6 +15,8 @@ export function nativeAvif(): Promise<boolean> {
 }
 
 let worker: Worker | null = null;
+/** The encode in progress. The worker does one at a time, and its replies don't say which image they are for. */
+let last: Promise<unknown> = Promise.resolve();
 
 /** Encodes a canvas as AVIF. `quality` is 0–1, as for JPEG and WebP. */
 export async function encodeAvif(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
@@ -33,12 +35,15 @@ export async function encodeAvif(canvas: HTMLCanvasElement, quality: number): Pr
     c2.drawImage(canvas, 0, 0);
     data = c2.getImageData(0, 0, c.width, c.height);
   }
-  worker ??= new Worker(new URL('./avif.worker.ts', import.meta.url), { type: 'module' });
-  const w = worker;
-  return new Promise((resolve, reject) => {
+  const encode = () => new Promise<Blob>((resolve, reject) => {
+    const w = (worker ??= new Worker(new URL('./avif.worker.ts', import.meta.url), { type: 'module' }));
     w.onmessage = (e) => (e.data.error ? reject(new Error(errorText(e.data.error))) : resolve(new Blob([e.data.bytes], { type: 'image/avif' })));
-    w.onerror = (e) => reject(new Error(e.message || 'The AVIF encoder could not start.'));
+    // A worker that failed to start never answers: drop it, so the next encode starts a new one instead of waiting for it.
+    w.onerror = (e) => { w.terminate(); if (worker === w) worker = null; reject(new Error(e.message || errorText({ code: 'avifNotStarted' }))); };
     const base = new URL(assetUrl('vendor/avif/'), location.href).href;
     w.postMessage({ base, data: data.data.buffer, width: data.width, height: data.height, quality: Math.round(quality * 100) }, [data.data.buffer]);
   });
+  const next = last.then(encode, encode);
+  last = next;
+  return next;
 }

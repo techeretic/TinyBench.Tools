@@ -12,6 +12,7 @@ import { useState, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTM
 import Icon from '../Icon';
 import { number, parseNumber, plainNumber } from '../../i18n';
 import type { IconName } from '../../lib/icons';
+import { tu } from '../ui';
 
 export { CopyButton, Segmented, Dropzone, SampleButton, SizeResult, downloadBlob, formatBytes } from '../ui';
 
@@ -138,10 +139,11 @@ export function NumberInput({ value, onValue, min = -Infinity, max = Infinity, w
 }
 
 /** Range input whose label shows the current value. */
+/** `unit` follows the number as it is (" mm", "×"); a percent sign goes where the language puts it. */
 export function Slider({ id, label, value, unit = '', onValue, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange'> & { id: string; label: string; value: number; unit?: string; onValue: (v: number) => void }) {
   return (
     <div>
-      <label htmlFor={id}>{label}: {value}{unit}</label>
+      <label htmlFor={id}>{tu('setting', { label, value: unit === '%' ? tu('percent', { n: value }) : number(value, { useGrouping: false }) + unit })}</label>
       <input id={id} type="range" value={value} onChange={(e) => onValue(Number(e.target.value))} {...rest} />
     </div>
   );

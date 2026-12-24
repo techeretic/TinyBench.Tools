@@ -1,0 +1,12 @@
+{
+  "drop": "Déposez des photos à examiner et à nettoyer, ou <u>parcourez</u> vos fichiers",
+  "downloadAll": "Télécharger toutes les copies nettoyées (ZIP)",
+  "cleanCopy": "Copie nettoyée",
+  "gps": "⚠ Cette photo contient sa position GPS. <link>La voir sur une carte ↗</link>",
+  "noFields": "Des blocs de métadonnées sont présents, mais aucun champ lisible sur l’appareil ou le lieu.",
+  "none": "Aucune métadonnée trouvée. Ce fichier est déjà propre.",
+  "removed": "<ok>✓ Supprimé dans la copie nettoyée :</ok> {blocks}",
+  "mapNote": "Le lien vers la carte ne s’ouvre que si vous cliquez dessus, et n’envoie que les coordonnées à OpenStreetMap. Rien d’autre ne quitte votre appareil.",
+  "cleanFile": "{name}-nettoyee{ext}",
+  "zipName": "photos-nettoyees.zip"
+}

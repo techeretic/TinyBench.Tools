@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-23 tools are translated.
+30 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -19,9 +19,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
+| crop | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
@@ -46,14 +48,21 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| fit-upload | translated and checked by AI |
 | image-resizer | translated |
+| id-photo | translated |
+| heic-raw-converter | translated and checked by AI |
+| image-cropper | translated and checked by AI |
+| image-color-picker | translated and checked by AI |
+| remove-image-metadata | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
+| favicon-generator | translated and checked by AI |
 
 ## Português (Brasil) (`pt-BR`)
 
-23 tools are translated.
+30 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -68,9 +77,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
+| crop | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
@@ -95,14 +106,21 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| fit-upload | translated and checked by AI |
 | image-resizer | translated |
+| id-photo | translated and checked by AI |
+| heic-raw-converter | translated and checked by AI |
+| image-cropper | translated and checked by AI |
+| image-color-picker | translated and checked by AI |
+| remove-image-metadata | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
+| favicon-generator | translated and checked by AI |
 
 ## Français (`fr`)
 
-23 tools are translated.
+30 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -117,9 +135,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
+| crop | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
@@ -144,14 +164,21 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
+| id-photo | translated and checked by AI |
+| heic-raw-converter | translated and checked by AI |
+| image-cropper | translated and checked by AI |
+| image-color-picker | translated and checked by AI |
+| remove-image-metadata | translated and checked by AI |
 | searchable-pdf | translated |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
+| favicon-generator | translated and checked by AI |
 
 ## Deutsch (`de`)
 
-23 tools are translated.
+30 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -166,9 +193,11 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
+| crop | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| metadata | translated |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
@@ -193,7 +222,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
+| id-photo | translated |
+| heic-raw-converter | translated |
+| image-cropper | translated and checked by AI |
+| image-color-picker | translated and checked by AI |
+| remove-image-metadata | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
+| favicon-generator | translated and checked by AI |

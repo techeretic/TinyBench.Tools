@@ -5,10 +5,10 @@
   "converting": "Conversion…",
   "drop": "Déposez des images à convertir en {format}, ou <u>parcourez</u> vos fichiers",
   "unreadable": "Ce navigateur ne peut pas lire ce format d’image.",
-  "elsewhereOne": "{name} est une photo HEIC de téléphone ou RAW d’appareil photo, que ce navigateur ne peut pas ouvrir lui-même. HEIC & RAW Converter le peut.",
+  "elsewhereOne": "{name} est une photo HEIC de téléphone ou RAW d’appareil photo, que ce navigateur ne peut pas ouvrir lui-même. L’outil « Convertir des photos HEIC et RAW » le peut.",
   "elsewhereMany": {
-    "one": "{n} fichier est une photo HEIC de téléphone ou RAW d’appareil photo, que ce navigateur ne peut pas ouvrir lui-même. HEIC & RAW Converter le peut.",
-    "other": "{n} fichiers sont des photos HEIC de téléphone ou RAW d’appareil photo, que ce navigateur ne peut pas ouvrir lui-même. HEIC & RAW Converter le peut."
+    "one": "{n} fichier est une photo HEIC de téléphone ou RAW d’appareil photo, que ce navigateur ne peut pas ouvrir lui-même. L’outil « Convertir des photos HEIC et RAW » le peut.",
+    "other": "{n} fichiers sont des photos HEIC de téléphone ou RAW d’appareil photo, que ce navigateur ne peut pas ouvrir lui-même. L’outil « Convertir des photos HEIC et RAW » le peut."
   },
-  "openThere": "Ouvrir dans HEIC & RAW Converter"
+  "openThere": "Ouvrir dans « Convertir des photos HEIC et RAW »"
 }

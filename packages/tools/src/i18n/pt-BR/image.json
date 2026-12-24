@@ -1,3 +1,8 @@
 {
-  "cannotEncode": "Este navegador não consegue salvar em {type}"
+  "cannotEncode": "Este navegador não consegue salvar em {type}",
+  "drop": "Solte uma imagem aqui ou <u>escolha</u>",
+  "dropAnother": "{name}: solte outra ou <u>escolha</u>",
+  "unreadable": "Não foi possível ler essa imagem. Talvez este navegador não aceite o formato dela.",
+  "notAnImage": "Não foi possível abrir esse arquivo como imagem.",
+  "notAnImageNamed": "Não foi possível abrir {name} como imagem."
 }

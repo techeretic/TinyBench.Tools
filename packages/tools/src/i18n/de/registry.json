@@ -682,7 +682,7 @@
       "about": [
         "Dieses Tool wandelt Bilder in PNG, JPEG oder WebP um, einzeln oder viele auf einmal. Es liest jedes Format, das dein Browser öffnen kann, meist sind das PNG, JPEG, WebP, GIF, BMP, AVIF und SVG. Wähle das Format, lege die Dateien ab und lade sie herunter, einzeln oder alle zusammen.",
         "Nimm WebP fürs Web: Es ist bei gleicher Qualität meist viel kleiner als JPEG oder PNG. Nimm JPEG, wenn das Bild überall funktionieren soll, und PNG, wenn du scharfe Kanten oder Transparenz brauchst. JPEG kennt keine Transparenz, deshalb bekommen durchsichtige Bereiche die Hintergrundfarbe, die du auswählst. Beim Umwandeln fallen auch die versteckten Angaben des Fotos weg, etwa der Standort.",
-        "HEIC-Fotos vom Handy und RAW-Dateien von Kameras brauchen Decoder, die die meisten Browser nicht haben. Wenn das Tool ein solches Foto nicht lesen kann, bietet es an, es stattdessen in HEIC & RAW Converter zu öffnen. Die Dateien verlassen bei keinem der beiden Tools dein Gerät: Nichts wird hochgeladen, und der Zähler auf der Seite zeigt 0 gesendete Bytes."
+        "HEIC-Fotos vom Handy und RAW-Dateien von Kameras brauchen Decoder, die die meisten Browser nicht haben. Wenn das Tool ein solches Foto nicht lesen kann, bietet es an, es stattdessen in „HEIC und RAW umwandeln“ zu öffnen. Die Dateien verlassen bei keinem der beiden Tools dein Gerät: Nichts wird hochgeladen, und der Zähler auf der Seite zeigt 0 gesendete Bytes."
       ],
       "faq": [
         "privacy",
@@ -692,7 +692,7 @@
         },
         {
           "q": "Kann es HEIC-Fotos vom Handy umwandeln?",
-          "a": "Nur wenn dein Browser HEIC lesen kann, und das können nur manche. Sonst bietet das Tool an, die Fotos in HEIC & RAW Converter zu öffnen. Dieses Tool bringt einen eigenen Decoder mit, der einmalig heruntergeladen wird."
+          "a": "Nur wenn dein Browser HEIC lesen kann, und das können nur manche. Sonst bietet das Tool an, die Fotos in „HEIC und RAW umwandeln“ zu öffnen. Dieses Tool bringt einen eigenen Decoder mit, der einmalig heruntergeladen wird."
         },
         "offline"
       ]
@@ -902,6 +902,242 @@
           "a": "Der Code entsteht in deinem Browser, und das Passwort wird nie irgendwohin gesendet. Aber jeder, der den Code scannt, kann das Passwort lesen. Zeig ihn deshalb nur Leuten, denen du auch das Passwort geben würdest."
         },
         "offline"
+      ]
+    },
+    "image-cropper": {
+      "name": "Bild zuschneiden und drehen",
+      "summary": "Bilder in jedem Seitenverhältnis zuschneiden, drehen und spiegeln.",
+      "description": "Schneide ein Bild frei oder in einem festen Seitenverhältnis wie 1:1 oder 16:9 zu, drehe oder spiegle es und exportiere es als PNG, JPEG oder WebP.",
+      "keywords": [
+        "bild zuschneiden",
+        "foto zuschneiden",
+        "bild beschneiden",
+        "bildausschnitt",
+        "bild drehen",
+        "foto drehen",
+        "bild spiegeln",
+        "seitenverhältnis",
+        "quadratisches bild",
+        "bild 16:9"
+      ],
+      "howTo": [
+        "Lege ein Bild ab.",
+        "Ziehe den Rahmen und wähle ein Seitenverhältnis. Drehe oder spiegle das Bild bei Bedarf.",
+        "Lade das Ergebnis herunter."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "image-color-picker": {
+      "name": "Farbpipette für Bilder",
+      "summary": "Nimm Farben aus einem Bild auf und sieh dir seine wichtigsten Farben an.",
+      "description": "Öffne ein Bild oder füge es ein und klicke auf einen beliebigen Pixel, um seine HEX-, RGB- und HSL-Werte zu sehen. Eine Lupe hilft beim genauen Zielen. Du siehst auch die Hauptfarben des Bildes und wie viel Fläche jede einnimmt. Die Palette kannst du als CSS-Variablen oder JSON exportieren.",
+      "keywords": [
+        "farbpipette",
+        "farbe aus bild",
+        "farbe aus bild ermitteln",
+        "farbcode aus bild",
+        "farbwähler",
+        "color picker",
+        "farbpalette aus bild",
+        "hauptfarben bild",
+        "farbe bestimmen",
+        "hex aus bild"
+      ],
+      "howTo": [
+        "Lege ein Bild ab, füge es ein oder wähle es aus.",
+        "Zeige auf einen Pixel und klicke (oder nutze die Pfeiltasten und die Eingabetaste), um die Farbe aufzunehmen.",
+        "Kopiere die Farben oder exportiere die Hauptfarben als CSS-Variablen oder JSON."
+      ],
+      "faq": [
+        {
+          "q": "Wie werden die Hauptfarben bestimmt?",
+          "a": "Das Bild wird auf etwa 160 Pixel Seitenlänge verkleinert, und seine Farben werden mit dem Median-Cut-Verfahren in Gruppen aufgeteilt. Dann wird jeder Pixel mehrmals der nächstliegenden Gruppe zugeordnet. Jedes Farbfeld zeigt die Durchschnittsfarbe einer Gruppe, und die Prozentzahl gibt an, wie viel vom Bild diese Pixel einnehmen. Vollständig transparente Pixel werden übersprungen."
+        },
+        {
+          "q": "Ist der aufgenommene Farbwert genau?",
+          "a": "Ja, bei Bildern bis 4096 Pixel an der längsten Seite: Der Pixel wird direkt aus dem Bild gelesen. Größere Bilder werden vorher verkleinert, dabei können sich benachbarte Pixel leicht vermischen."
+        },
+        "privacy"
+      ]
+    },
+    "remove-image-metadata": {
+      "name": "EXIF-Daten anzeigen und entfernen",
+      "summary": "Standort und Kameradaten in Fotos ansehen und entfernen.",
+      "description": "Sieh nach, welche Metadaten ein Foto enthält (GPS-Standort, Kamera, Datum), und entferne sie, ohne das Bild neu zu komprimieren.",
+      "keywords": [
+        "exif",
+        "exif daten auslesen",
+        "exif entfernen",
+        "metadaten foto",
+        "metadaten entfernen",
+        "standort aus foto entfernen",
+        "gps daten foto",
+        "wo wurde das foto aufgenommen",
+        "datenschutz",
+        "kamera"
+      ],
+      "howTo": [
+        "Lege Fotos ab (JPEG, PNG oder WebP).",
+        "Prüfe, was jedes Foto verrät.",
+        "Lade die bereinigten Kopien herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Leidet die Qualität, wenn die Metadaten entfernt werden?",
+          "a": "Nein. Die Bilddaten werden Byte für Byte kopiert; nur die Metadatenblöcke werden entfernt. Die Ausrichtung des Fotos bleibt erhalten, damit es nicht auf der Seite liegt."
+        }
+      ]
+    },
+    "favicon-generator": {
+      "name": "Favicon-Generator",
+      "summary": "Erstelle Favicons und App-Icons aus einem Bild oder einem Buchstaben.",
+      "description": "Erstelle einen kompletten Satz Favicons (ICO, PNG in mehreren Größen, apple-touch-icon) aus einem Bild oder aus einem Buchstaben oder Emoji auf farbigem Hintergrund, dazu das HTML zum Einfügen.",
+      "keywords": [
+        "favicon",
+        "favicon erstellen",
+        "favicon generator",
+        "png in ico umwandeln",
+        "website icon",
+        "ico",
+        "app icon",
+        "apple touch icon",
+        "pwa"
+      ],
+      "howTo": [
+        "Wähle ein Bild aus oder gib einen Buchstaben oder ein Emoji ein.",
+        "Passe Hintergrund, Form und Innenabstand an.",
+        "Lade das ZIP herunter und füge die HTML-Tags ein."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "fit-upload": {
+      "name": "Foto für Formulare verkleinern",
+      "summary": "Bereite ein JPEG vor, das zu den Vorgaben eines Formulars für Pixel und Dateigröße passt.",
+      "description": "Passe ein Foto auf deinem Gerät an die Vorgaben eines Formulars an. Prüfe Abmessungen, Byte-Zahl und GPS-Status, bevor du es herunterlädst.",
+      "keywords": [
+        "foto verkleinern",
+        "foto für formular",
+        "foto unter 500 KB",
+        "dateigröße foto verringern",
+        "maximale dateigröße",
+        "foto zu groß",
+        "bildgröße anpassen",
+        "foto komprimieren",
+        "JPEG",
+        "GPS"
+      ],
+      "howTo": [
+        "Wähle ein Foto aus.",
+        "Gib die Vorgaben des Formulars ein und entscheide, ob die Fotodaten erhalten bleiben.",
+        "Bereite das JPEG vor, prüfe seine Eigenschaften und lade es herunter."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "id-photo": {
+      "name": "Passbilder und Ausweisfotos erstellen",
+      "summary": "Mach aus einem Foto deines Gesichts ein Foto für Pass, Visum oder Ausweis in der richtigen Größe, mit Druckbogen.",
+      "description": "Erstelle aus einem beliebigen Foto deines Gesichts ein Foto für Pass, Visum oder Ausweis. Wähle das Dokument. Das Tool findet deine Augen und den Scheitel, richtet den Kopf gerade aus, bringt ihn nach den Regeln des Dokuments auf die richtige Größe und Position und ersetzt den Hintergrund durch Weiß oder Hellgrau. Eine Liste vergleicht Kopfhöhe und Augenlinie mit den erlaubten Bereichen und warnt bei schiefem Kopf, ungleichmäßigem Licht und wenig Details. Lade das Foto mit 300 DPI herunter, oder einen Druckbogen mit 4 × 6 Zoll oder 10 × 15 cm mit mehreren Kopien und Schnittmarken. Vorlagen gibt es für die USA, das Vereinigte Königreich, die EU und Schengen, Indien, Kanada und China. Dein Foto verlässt nie dein Gerät.",
+      "keywords": [
+        "passbild erstellen",
+        "passfoto erstellen",
+        "biometrisches passbild",
+        "passbild online",
+        "ausweisfoto",
+        "visum foto",
+        "passbild größe",
+        "passbild 35x45",
+        "foto 5x5",
+        "us visum foto",
+        "schengen visum foto",
+        "passbild drucken",
+        "passbilder 10x15",
+        "passbild weißer hintergrund",
+        "passbild selber machen"
+      ],
+      "howTo": [
+        "Wähle das Dokument und lade einmalig die zwei kleinen Modelle herunter (eines findet das Gesicht, das andere entfernt den Hintergrund, zusammen unter 5 MB).",
+        "Lege ein Foto von deinem Gesicht ab: gerade von vorn, Augen offen, gleichmäßiges Licht, Kopf und Schultern im Bild.",
+        "Prüfe Vorschau und Liste und passe bei Bedarf Größe oder Position des Kopfes an. Lade dann das Foto oder einen Druckbogen mit 4 × 6 Zoll / 10 × 15 cm herunter und drucke ihn in Originalgröße."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Foto hochgeladen?",
+          "a": "Nein. Das Gesicht wird in deinem Browser gesucht, und auch der Hintergrund wird dort entfernt und das Foto zusammengestellt. Nur die zwei kleinen Modelle werden heruntergeladen, einmalig."
+        },
+        {
+          "q": "Wird das Foto akzeptiert?",
+          "a": "Größe, Kopfhöhe und Augenlinie folgen den veröffentlichten Regeln der jeweiligen Behörde, und die Liste zeigt die gemessenen Werte. Ob das Foto angenommen wird, hängt auch von Dingen ab, die nur du prüfen kannst, etwa Gesichtsausdruck, Spiegelungen auf der Brille und Beleuchtung, und Ämter können streng sein. Vergleiche es deshalb mit den aktuellen Vorgaben der Behörde."
+        },
+        {
+          "q": "Wie drucke ich es?",
+          "a": "Lade den Druckbogen herunter und drucke ihn mit 100 % (Originalgröße) auf Fotopapier mit 4 × 6 Zoll oder 10 × 15 cm, zu Hause oder in einem Fotogeschäft. Schneide dann an den Marken entlang."
+        },
+        {
+          "q": "Wie groß ist die Datei?",
+          "a": "Genau so groß, wie es das Dokument bei 300 DPI verlangt, zum Beispiel 600 × 600 Pixel für ein Foto mit 2 × 2 Zoll und 413 × 531 Pixel für 35 × 45 mm. Die 300 DPI sind in der Datei vermerkt."
+        },
+        {
+          "q": "Welche Dokumente gibt es?",
+          "a": "Pass und Visum der USA (2 × 2 Zoll), Pass des Vereinigten Königreichs, Pass, Personalausweis und Visum für EU und Schengen (35 × 45 mm), Pass Indiens (35 × 45 mm) sowie Visum oder OCI (2 × 2 Zoll), Pass Kanadas (50 × 70 mm) und Pass und Visum Chinas (33 × 48 mm)."
+        }
+      ]
+    },
+    "heic-raw-converter": {
+      "name": "HEIC und RAW umwandeln",
+      "summary": "Wandle HEIC-Fotos vom Handy und RAW-Dateien von Kameras in JPEG, PNG, WebP oder AVIF um, mit EXIF-Daten und auch viele auf einmal.",
+      "description": "Öffne die Fotos, die andere Tools nicht öffnen können: HEIC und HEIF vom Handy und RAW-Dateien von Kameras (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF und mehr). Wandle sie in JPEG, PNG, WebP oder AVIF um, einzeln oder viele auf einmal in einem ZIP. Kamera, Datum und Belichtungsdaten (EXIF) bleiben erhalten, und mit einem Klick entfernst du den Standort. RAW-Dateien kannst du mit dem Weißabgleich der Kamera, automatisch oder für Tageslicht entwickeln, die Belichtung ändern und einen schnellen Modus mit halber Größe nutzen. Die Open-Source-Decoder werden heruntergeladen, wenn du sie zum ersten Mal brauchst, und funktionieren danach offline. Deine Fotos werden nie hochgeladen.",
+      "keywords": [
+        "heic in jpg",
+        "heic in jpg umwandeln",
+        "heic zu jpg",
+        "heic umwandeln",
+        "heic konverter",
+        "heif in jpg",
+        "heic in png",
+        "heic öffnen windows",
+        "raw in jpg",
+        "raw in jpg umwandeln",
+        "dng in jpg",
+        "cr2 in jpg",
+        "cr3 in jpg",
+        "nef in jpg",
+        "arw in jpg",
+        "raf in jpg",
+        "iphone fotos in jpg"
+      ],
+      "howTo": [
+        "Lege HEIC-Fotos vom Handy oder RAW-Dateien von einer Kamera ab, eine oder viele.",
+        "Wähle JPEG, PNG, WebP oder AVIF und die Qualität. Behalte die EXIF-Daten oder entferne nur den Standort. Bei RAW wählst du Weißabgleich und Belichtung.",
+        "Wandle um: Ein einzelnes Foto wird direkt heruntergeladen, mehrere als ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Fotos hochgeladen?",
+          "a": "Nein. Die Decoder laufen in deinem Browser, deshalb verlassen deine Fotos nie dein Gerät. Nur die Decoder selbst werden heruntergeladen, einmalig: etwa 2 MB für HEIC und 1,5 MB für RAW."
+        },
+        {
+          "q": "Welche RAW-Formate funktionieren?",
+          "a": "Die der meisten Kameras aus den letzten zwei Jahrzehnten: Adobe DNG (auch RAW vom Handy), Canon CR2, CR3 und CRW, Nikon NEF, Sony ARW, Fujifilm RAF, Panasonic RW2, Olympus ORF, Pentax PEF, Samsung SRW, Hasselblad, Phase One, Leica und andere, die die Open-Source-Bibliothek LibRaw unterstützt."
+        },
+        {
+          "q": "Bleiben die Angaben zum Foto erhalten?",
+          "a": "Ja, standardmäßig: Kamera, Objektiv, Datum und Uhrzeit, Belichtung, ISO und, wenn du ihn nicht entfernst, der Standort. Sie werden in JPEG-, PNG- und WebP-Dateien geschrieben; AVIF-Dateien werden ohne sie gespeichert. Das Foto wird richtig herum gedreht, deshalb wird die Angabe zur Ausrichtung zurückgesetzt."
+        },
+        {
+          "q": "Wie gut ist die RAW-Umwandlung?",
+          "a": "Es ist eine einfache Entwicklung mit dem Weißabgleich der Kamera (oder automatisch oder für Tageslicht), normaler Farbe und Helligkeit und auf Wunsch einer geänderten Belichtung. Wenn du Lichter, Farbe und Rauschen sorgfältig bearbeiten willst, nimm ein spezielles Fotoprogramm. Zum schnellen Teilen bekommst du ein sauberes JPEG."
+        },
+        {
+          "q": "Warum kann mein Browser HEIC nicht öffnen?",
+          "a": "HEIC verwendet den Video-Codec HEVC, den die meisten Browser außerhalb von Apple-Geräten nicht enthalten. Dieses Tool bringt einen eigenen Open-Source-Decoder mit und funktioniert deshalb in jedem modernen Browser."
+        }
       ]
     }
   }

@@ -1,5 +1,10 @@
 {
   "avifFailed": "L’encodeur AVIF a échoué.",
+  "avifNotStarted": "L’encodeur AVIF n’a pas pu démarrer.",
+  "heicNotStarted": "Le décodeur HEIC n’a pas pu démarrer.",
+  "rawNotStarted": "Le décodeur RAW n’a pas pu démarrer.",
+  "rawFailed": "Impossible de décoder ce fichier RAW.",
+  "notHeicOrRaw": "Ce n’est pas un fichier HEIC ni un RAW d’appareil photo. Pour JPEG, PNG et WebP, utilisez « Convertir des images ».",
   "heicEmpty": "Aucune image trouvée dans ce fichier.",
   "heicFailed": "Impossible de décoder ce fichier HEIC.",
   "downloadFailed": "Le téléchargement a échoué (HTTP {status}). Vérifiez votre connexion et réessayez.",

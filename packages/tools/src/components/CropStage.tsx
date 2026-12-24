@@ -54,7 +54,7 @@ export function TurnControls({ ratio, onRatio, turn, onTurn }: { ratio: number; 
   return (
     <>
       <Segmented label={t('ratio')} value={String(ratio)} onChange={(v) => onRatio(Number(v))} options={RATIOS.map(([l, r]) => ({ value: String(r), label: r ? l : t('free') }))} />
-      <span className="shrink u-d-flex-gap-6">
+      <span className="shrink inline-group wrap">
         <Button onClick={() => onTurn({ ...turn, rot: (turn.rot + 270) % 360 })} aria-label={t('rotateLeft')}>↺</Button>
         <Button onClick={() => onTurn({ ...turn, rot: (turn.rot + 90) % 360 })} aria-label={t('rotateRight')}>↻</Button>
         <button type="button" className={'btn' + (turn.flipH ? ' primary' : '')} onClick={() => onTurn({ ...turn, flipH: !turn.flipH })} aria-pressed={turn.flipH}>⇋ {t('flip')}</button>

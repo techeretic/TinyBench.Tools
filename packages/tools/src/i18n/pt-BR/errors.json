@@ -1,5 +1,10 @@
 {
   "avifFailed": "O codificador de AVIF falhou.",
+  "avifNotStarted": "Não foi possível iniciar o codificador de AVIF.",
+  "heicNotStarted": "Não foi possível iniciar o decodificador de HEIC.",
+  "rawNotStarted": "Não foi possível iniciar o decodificador de RAW.",
+  "rawFailed": "Não foi possível decodificar este arquivo RAW.",
+  "notHeicOrRaw": "Este arquivo não é HEIC nem RAW de câmera. Para JPEG, PNG e WebP, use “Converter imagens”.",
   "heicEmpty": "Nenhuma imagem foi encontrada neste arquivo.",
   "heicFailed": "Não foi possível decodificar este arquivo HEIC.",
   "downloadFailed": "O download falhou (HTTP {status}). Verifique sua conexão e tente de novo.",

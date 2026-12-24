@@ -1,0 +1,55 @@
+{
+  "drop": "Suelta fotos HEIC de un teléfono o archivos RAW de una cámara, o <u>elígelos</u>",
+  "dropMore": {
+    "one": "{n} foto: suelta más o <u>elígelas</u>",
+    "other": "{n} fotos: suelta más o <u>elígelas</u>"
+  },
+  "notOurs": {
+    "one": "{names} no es un archivo HEIC ni RAW. Para JPEG, PNG y WebP, usa «Convertir imágenes».",
+    "other": "{names} no son archivos HEIC ni RAW. Para JPEG, PNG y WebP, usa «Convertir imágenes»."
+  },
+  "convertTo": "Convertir a",
+  "quality": "Calidad",
+  "keepExif": "Conservar EXIF (cámara, fecha, ajustes)",
+  "dropGps": "Quitar la ubicación",
+  "avifNote": "Los archivos AVIF se guardan sin EXIF.",
+  "development": "Revelado RAW",
+  "whiteBalance": "Balance de blancos",
+  "asShot": "Como se tomó",
+  "auto": "Automático",
+  "daylight": "Luz de día",
+  "exposure": "Exposición",
+  "half": "Mitad de tamaño (unas 4 veces más rápido)",
+  "decoders": "El decodificador de HEIC (2 MB) y el de RAW (1,5 MB) se descargan la primera vez que un archivo los necesita, y después funcionan sin conexión. Los dos son de código abierto (LGPL) y funcionan en este dispositivo: no se sube nada.",
+  "photos": "Fotos",
+  "ready": "Lista",
+  "converting": "Convirtiendo…",
+  "result": "{name}: {w} × {h}, {size}.",
+  "resultCamera": "{name}: {w} × {h}, {size}, {camera}.",
+  "exif-kept": "EXIF conservado.",
+  "exif-kept-gps": "EXIF conservado (con la ubicación).",
+  "exif-kept-no-gps": "EXIF conservado, ubicación quitada.",
+  "exif-none": "El original no tiene EXIF.",
+  "exif-unsupported": "AVIF: no se conserva el EXIF.",
+  "exif-removed": "EXIF quitado.",
+  "preview": "El decodificador de RAW aún no admite del todo esta cámara, así que se usó el JPEG de la propia cámara que hay dentro del archivo; los ajustes de revelado RAW no se le aplican.",
+  "downloadItem": "Descargar {name}",
+  "convertOne": "Convertir y descargar",
+  "convertAll": {
+    "one": "Convertir {n} (ZIP)",
+    "other": "Convertir las {n} (ZIP)"
+  },
+  "zipName": "fotos-convertidas.zip",
+  "done": {
+    "one": "Fotos convertidas: {done} de {n}, en {seconds} s.",
+    "other": "Fotos convertidas: {done} de {n}, en {seconds} s."
+  },
+  "failed": {
+    "one": "{n} archivo no se pudo convertir: mira la lista.",
+    "other": "{n} archivos no se pudieron convertir: mira la lista."
+  },
+  "scaled": {
+    "one": "{n} se redujo a 16 megapíxeles, lo máximo que este dispositivo puede dibujar.",
+    "other": "{n} se redujeron a 16 megapíxeles, lo máximo que este dispositivo puede dibujar."
+  }
+}

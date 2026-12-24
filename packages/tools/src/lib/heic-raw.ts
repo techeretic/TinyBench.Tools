@@ -63,7 +63,7 @@ export class HeicPool {
         if (e.data.error) job?.reject(new Error(errorText(e.data.error))); else job?.resolve(e.data);
         this.pump();
       };
-      w.onerror = (e) => { e.preventDefault(); for (const j of this.jobs.values()) j.reject(new Error(e.message || 'The HEIC decoder could not start.')); this.jobs.clear(); slot.busy = false; };
+      w.onerror = (e) => { e.preventDefault(); for (const j of this.jobs.values()) j.reject(new Error(e.message || errorText({ code: 'heicNotStarted' }))); this.jobs.clear(); slot.busy = false; };
       this.workers.push(slot);
     }
   }
@@ -99,7 +99,7 @@ export class RawWorker {
       this.pending.delete(data.id);
       if (data.error) p.reject(new Error(data.error)); else p.resolve(data.out);
     };
-    this.w.onerror = (e) => { e.preventDefault(); for (const p of this.pending.values()) p.reject(new Error(e.message || 'The RAW decoder could not start.')); this.pending.clear(); };
+    this.w.onerror = (e) => { e.preventDefault(); for (const p of this.pending.values()) p.reject(new Error(e.message || errorText({ code: 'rawNotStarted' }))); this.pending.clear(); };
   }
   call<T>(fn: string, ...args: unknown[]): Promise<T> {
     return new Promise((resolve, reject) => {
@@ -236,7 +236,7 @@ export class Converter {
     const kind = kindOf(file);
     if (kind === 'heic') return this.convertHeic(file, o);
     if (kind === 'raw') return this.convertRaw(file, o);
-    throw new Error('This isn’t a HEIC or camera RAW file. Use Image Converter for JPEG, PNG and WebP.');
+    throw new Error(errorText({ code: 'notHeicOrRaw' }));
   }
 
   private async convertHeic(file: File, o: Options): Promise<Result> {
@@ -264,7 +264,7 @@ export class Converter {
     const exif = fromCamera(info);
     const camera = [info.make, info.model].filter(Boolean).join(' ') || undefined;
     const img = await this.raw.call<{ width: number; height: number; colors: number; bits: number; data: Uint8Array }>('imageData');
-    if (!img?.data || img.bits !== 8) throw new Error('This RAW file could not be decoded.');
+    if (!img?.data || img.bits !== 8) throw new Error(errorText({ code: 'rawFailed' }));
     const n = img.width * img.height, rgba = new Uint8ClampedArray(n * 4), src = img.data;
     if (img.colors === 3) for (let i = 0, j = 0; i < n; i++, j += 3) { rgba[i * 4] = src[j]; rgba[i * 4 + 1] = src[j + 1]; rgba[i * 4 + 2] = src[j + 2]; rgba[i * 4 + 3] = 255; }
     else for (let i = 0; i < n; i++) { rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = src[i * img.colors]; rgba[i * 4 + 3] = 255; }

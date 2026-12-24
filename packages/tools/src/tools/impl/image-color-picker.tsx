@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Button, CopyButton, Dropzone, ErrorText, Fixed, IconButton, Note, Panel, Row, Segmented, Stack, downloadBlob } from '../../components/ds';
+import { MARKS, tu } from '../../components/ui';
+import { messages, number } from '../../i18n';
+import en from '../../i18n/en/image-color-picker';
+import imageEn from '../../i18n/en/image';
 import { toHex, toHslString, type RGB } from '../../lib/color';
 import { medianCut, type Swatch } from '../../lib/palette-extract';
+
+const t = messages('image-color-picker', en);
+const ti = messages('image', imageEn);
 
 const MAX_SIDE = 4096; // larger images are scaled down for sampling
 const LOUPE = 11; // pixels across in the magnifier
@@ -37,7 +44,7 @@ export default function ImageColorPicker() {
       setAt({ x: Math.floor(w / 2), y: Math.floor(h / 2) });
       setPicks([]);
     } catch {
-      setError('That file couldn’t be opened as an image.');
+      setError(ti('notAnImage'));
     }
   }, []);
 
@@ -56,12 +63,12 @@ export default function ImageColorPicker() {
     if (!img) return;
     const src = canvas.current!;
     const k = Math.min(1, 160 / Math.max(img.w, img.h));
-    const t = document.createElement('canvas');
-    t.width = Math.max(1, Math.round(img.w * k)); t.height = Math.max(1, Math.round(img.h * k));
-    const g = t.getContext('2d', { willReadFrequently: true })!;
+    const small = document.createElement('canvas');
+    small.width = Math.max(1, Math.round(img.w * k)); small.height = Math.max(1, Math.round(img.h * k));
+    const g = small.getContext('2d', { willReadFrequently: true })!;
     g.imageSmoothingEnabled = k < 1;
-    g.drawImage(src, 0, 0, t.width, t.height);
-    setPalette(medianCut(g.getImageData(0, 0, t.width, t.height).data, count));
+    g.drawImage(src, 0, 0, small.width, small.height);
+    setPalette(medianCut(g.getImageData(0, 0, small.width, small.height).data, count));
   }, [img, count]);
 
   const pixel = useMemo((): RGB | null => {
@@ -115,7 +122,7 @@ export default function ImageColorPicker() {
   return (
     <Stack>
       <Dropzone sample="photo" accept="image/*" multiple={false} onFiles={(f) => f[0] && load(f[0])}>
-        {img ? <>{img.name}: drop another, paste, or <u>browse</u></> : <>Drop an image, paste one, or <u>browse</u></>}
+        {img ? t.rich('dropAnother', MARKS, { name: img.name }) : t.rich('drop', MARKS)}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
 
@@ -124,7 +131,7 @@ export default function ImageColorPicker() {
           ref={canvas}
           className="icp-canvas"
           tabIndex={0}
-          aria-label="Image. Move the pointer or use the arrow keys (Shift for 10 pixels), then click or press Enter to pick the color."
+          aria-label={t('image')}
           onPointerMove={(e) => img && setAt(toPixel(e))}
           onPointerDown={(e) => { if (!img) return; const p = toPixel(e); setAt(p); const [r, g, b] = e.currentTarget.getContext('2d', { willReadFrequently: true })!.getImageData(p.x, p.y, 1, 1).data; pick({ r, g, b, a: 1 }); }}
           onKeyDown={onKey}
@@ -142,39 +149,39 @@ export default function ImageColorPicker() {
                     <Row align="center">
                       <span className="icp-chip" style={{ background: toHex(pixel) }} aria-hidden="true" />
                       <b className="mono shrink">{toHex(pixel)}</b>
-                      <span className="muted shrink">at {at!.x}, {at!.y}</span>
+                      <span className="muted shrink">{t('at', { x: String(at!.x), y: String(at!.y) })}</span>
                     </Row>
                     <Row align="center">
                       <code className="shrink">{rgbString(pixel)}</code>
                       <code className="shrink">{toHslString(pixel)}</code>
                     </Row>
                     <Row align="center">
-                      <Button onClick={() => pick(pixel)}>Pick this color</Button>
-                      <CopyButton text={toHex(pixel)} label="Copy hex" />
+                      <Button onClick={() => pick(pixel)}>{t('pick')}</Button>
+                      <CopyButton text={toHex(pixel)} label={t('copyHex')} className="btn wraps" />
                     </Row>
                   </Stack>
                 )}
               </div>
             </Row>
-            {img.scaled && <Note>This image is large, so it was scaled to {img.w}×{img.h} for sampling.</Note>}
+            {img.scaled && <Note>{t('scaled', { w: String(img.w), h: String(img.h) })}</Note>}
           </Panel>
 
           {picks.length > 0 && (
             <Panel>
               <Row align="center" bar>
-                <b className="shrink">Picked</b>
-                <span className="muted shrink">{picks.length}</span>
-                <CopyButton text={picks.map(toHex).join('\n')} label="Copy all" className="btn push" />
-                <Button onClick={() => setPicks([])}>Clear</Button>
+                <b className="shrink">{t('picked')}</b>
+                <span className="muted shrink">{number(picks.length)}</span>
+                <CopyButton text={picks.map(toHex).join('\n')} label={t('copyAll')} className="btn push" />
+                <Button onClick={() => setPicks([])}>{tu('clear')}</Button>
               </Row>
-              <ul className="icp-list" aria-label="Picked colors">
+              <ul className="icp-list" aria-label={t('pickedColors')}>
                 {picks.map((c) => (
                   <li key={toHex(c)}>
                     <span className="icp-chip" style={{ background: toHex(c) }} aria-hidden="true" />
                     <code>{toHex(c)}</code>
                     <span className="muted">{rgbString(c)}</span>
                     <CopyButton text={toHex(c)} className="btn compact push" />
-                    <IconButton icon="trash" label={`Remove ${toHex(c)}`} onClick={() => setPicks(picks.filter((q) => q !== c))} />
+                    <IconButton icon="trash" label={tu('removeItem', { item: toHex(c) })} onClick={() => setPicks(picks.filter((q) => q !== c))} />
                   </li>
                 ))}
               </ul>
@@ -183,10 +190,10 @@ export default function ImageColorPicker() {
 
           <Panel result>
             <Row align="center" bar>
-              <b className="shrink">Main colors</b>
+              <b className="shrink">{t('mainColors')}</b>
               <Fixed width={150}>
-                <select id="icp-count" aria-label="Number of colors" value={count} onChange={(e) => setCount(Number(e.target.value))}>
-                  {[3, 4, 5, 6, 8, 10].map((n) => <option key={n} value={n}>{n} colors</option>)}
+                <select id="icp-count" aria-label={t('count')} value={count} onChange={(e) => setCount(Number(e.target.value))}>
+                  {[3, 4, 5, 6, 8, 10].map((n) => <option key={n} value={n}>{t('colors', { n })}</option>)}
                 </select>
               </Fixed>
             </Row>
@@ -194,20 +201,20 @@ export default function ImageColorPicker() {
               {palette.map((s) => {
                 const hex = toHex(rgb(s));
                 return (
-                  <button type="button" key={hex} className="icp-swatch" onClick={() => pick(rgb(s))} title={`Add ${hex} to picked colors`}>
+                  <button type="button" key={hex} className="icp-swatch" onClick={() => pick(rgb(s))} title={t('add', { color: hex })}>
                     <span className="icp-swatch-color" style={{ background: hex }} aria-hidden="true" />
                     <code>{hex}</code>
-                    <span className="muted">{Math.round(s.share * 100)}%</span>
+                    <span className="muted">{tu('percent', { n: Math.round(s.share * 100) })}</span>
                   </button>
                 );
               })}
             </div>
             <Row align="center" spaced>
-              <Segmented<Fmt> value={fmt} onChange={setFmt} options={[{ value: 'css', label: 'CSS variables' }, { value: 'json', label: 'JSON' }]} />
+              <Segmented<Fmt> value={fmt} onChange={setFmt} options={[{ value: 'css', label: t('cssVariables') }, { value: 'json', label: 'JSON' }]} />
               <CopyButton text={exported} className="btn push" />
-              <Button icon="download" onClick={() => downloadBlob(new Blob([exported], { type: fmt === 'css' ? 'text/css' : 'application/json' }), fmt === 'css' ? 'palette.css' : 'palette.json')}>Download</Button>
+              <Button icon="download" onClick={() => downloadBlob(new Blob([exported], { type: fmt === 'css' ? 'text/css' : 'application/json' }), t('file', { ext: fmt }))}>{tu('download')}</Button>
             </Row>
-            <pre className="output mono u-mt-0_6rem" data-testid="icp-export">{exported}</pre>
+            <pre className="output mono u-mt-0_6rem" data-testid="icp-export" data-no-i18n>{exported}</pre>
           </Panel>
         </>
       )}

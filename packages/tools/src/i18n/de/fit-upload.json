@@ -1,0 +1,18 @@
+{
+  "requirements": "Vorgaben für das JPEG",
+  "drop": "Foto hier ablegen oder <u>auswählen</u>",
+  "dropAnother": "{name}, oder <u>auswählen</u>",
+  "maxWidth": "Maximale Breite (px)",
+  "maxHeight": "Maximale Höhe (px, optional)",
+  "maxSize": "Dateigröße unter (KB, 1 KB = 1000 Byte)",
+  "keepExif": "EXIF-Daten des Original-JPEGs behalten, einschließlich GPS, falls vorhanden",
+  "prepare": "JPEG vorbereiten",
+  "preparing": "Wird vorbereitet …",
+  "withGps": "{w} × {h} px · {bytes} Byte · mit GPS",
+  "withoutGps": "{w} × {h} px · {bytes} Byte · ohne GPS",
+  "download": "JPEG herunterladen",
+  "notMet": "Die exportierte Datei erfüllt die gewählten Vorgaben nicht.",
+  "tooStrict": "Erhöhe die maximale Dateigröße oder entferne die Fotodaten und versuch es noch einmal.",
+  "failed": "Dieses Foto konnte nicht vorbereitet werden.",
+  "file": "{name}-formular.jpg"
+}
