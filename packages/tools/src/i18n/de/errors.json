@@ -17,5 +17,9 @@
   "tableNotStarted": "Die Datei konnte nicht gelesen werden.",
   "jsonNotList": "Erwartet wird ein JSON-Array aus Objekten (oder aus Arrays).",
   "jsonMixedList": "Erwartet wird, dass alle Elemente Objekte sind (oder alle Arrays).",
-  "jsonBroken": "Diese Datei ist kein gültiges JSON. „JSON formatieren“ zeigt, wo der Fehler steckt."
+  "jsonBroken": "Diese Datei ist kein gültiges JSON. „JSON formatieren“ zeigt, wo der Fehler steckt.",
+  "tablesLoop": "Die Tabellen verweisen im Kreis aufeinander ({table}). Eine von ihnen muss zuerst kommen.",
+  "schemaNoObject": "Das Schema hat keine \"properties\": Es muss ein Objekt beschreiben.",
+  "noType": "Füge ein Interface oder einen Typ ein, zum Beispiel: {example}",
+  "typeNoFields": "In diesem Typ wurden keine Felder gefunden."
 }

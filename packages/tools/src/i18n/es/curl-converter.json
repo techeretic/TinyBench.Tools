@@ -1,0 +1,6 @@
+{
+  "command": "Comando curl",
+  "code": "Código generado",
+  "was": "era {file}",
+  "tip": "Consejo: en las DevTools de Chrome o Firefox, haz clic derecho en una solicitud de la pestaña Red y elige Copiar › Copiar como cURL (bash)."
+}

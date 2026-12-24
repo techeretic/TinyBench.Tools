@@ -1,0 +1,23 @@
+{
+  "token": "Jeton",
+  "threeParts": "Un JWT a trois parties séparées par des points.",
+  "undecodable": "Décodage impossible. Vérifiez que le jeton est complet.",
+  "matches": "<b>✓ La signature correspond à ce secret.</b> Quelqu’un qui possède le secret a signé ce jeton, et son contenu n’a pas changé depuis. Votre serveur doit encore vérifier l’expiration, l’émetteur et l’audience.",
+  "noMatch": "<b>✗ La signature ne correspond pas à ce secret. Ne faites pas confiance à ce jeton.</b> Il a été modifié, inventé ou signé avec un autre secret.",
+  "notVerified": "<b>Décodé, non vérifié.</b> N’importe qui peut écrire un jeton avec n’importe quel contenu : ne vous fiez pas à ce que dit celui-ci.",
+  "noSignature": "Il n’a pas de signature, il n’y a donc rien à vérifier.",
+  "enterSecret": "Pour vérifier qu’il est authentique, saisissez son secret sous « Vérifier la signature ».",
+  "cannotCheck": "Cet outil ne peut pas vérifier les signatures {alg}. Vérifiez-la sur votre serveur, avec la clé publique de l’émetteur.",
+  "issued": "Émis le",
+  "notBefore": "Pas valable avant le",
+  "expires": "Expire le",
+  "time": "{time} ({relative})",
+  "timeExpired": "{time} ({relative}) — expiré",
+  "header": "En-tête (header)",
+  "payload": "Contenu (payload)",
+  "verify": "Vérifier la signature (secret HMAC)",
+  "hintNoSignature": "Ce jeton n’a pas de signature",
+  "hintSecret": "Saisissez le secret partagé",
+  "hintOnlyHmac": "Seuls {names} peuvent être vérifiés ici",
+  "sampleSecret": "Le secret de ce jeton d’exemple est <code>{secret}</code>."
+}

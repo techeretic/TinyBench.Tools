@@ -3532,6 +3532,318 @@
       "faq": [
         "privacy"
       ]
+    },
+    "api-tester": {
+      "name": "Testar uma API",
+      "summary": "Envie requisições HTTP com cabeçalhos, autenticação e corpo, e examine a resposta.",
+      "description": "Teste uma API HTTP no navegador: escolha um método, defina parâmetros de consulta, cabeçalhos, autenticação e um corpo JSON, de formulário ou multipart, envie a requisição e examine o status, o tempo, os cabeçalhos e uma resposta JSON que você pode recolher e pesquisar. Importe um comando curl, copie como curl ou fetch, use {{variables}} e repita requisições do histórico.",
+      "keywords": [
+        "testar api",
+        "cliente rest",
+        "cliente http",
+        "enviar requisição http",
+        "testar api online",
+        "api tester",
+        "rest client",
+        "curl online",
+        "api json",
+        "testar endpoint",
+        "requisição http"
+      ],
+      "howTo": [
+        "Escolha o método e digite a URL (ou cole um comando curl com “Importar curl”).",
+        "Adicione os parâmetros de consulta, os cabeçalhos, a autenticação e o corpo de que precisar; as {{variables}} são preenchidas com a aba Variáveis.",
+        "Pressione Enviar (ou Ctrl+Enter) e examine a resposta. Repita requisições anteriores pelo Histórico."
+      ],
+      "faq": [
+        "network",
+        {
+          "q": "Por que aparece um erro de CORS?",
+          "a": "Os navegadores só deixam uma página ler a resposta de outro site se aquele servidor permitir, com um cabeçalho Access-Control-Allow-Origin. APIs públicas costumam permitir; as privadas, nem sempre. Ative o CORS no seu servidor, teste com localhost ou copie a requisição como curl e execute em um terminal."
+        },
+        {
+          "q": "Por que alguns cabeçalhos faltam ou não são enviados?",
+          "a": "Os navegadores não deixam páginas da web definirem alguns cabeçalhos da requisição (Host, Cookie, User-Agent e mais alguns) e só mostram os cabeçalhos da resposta que o servidor expõe. A ferramenta avisa quais cabeçalhos da requisição ela não consegue enviar."
+        },
+        {
+          "q": "Meus tokens são salvos?",
+          "a": "Só se você ativar “Salvar as credenciais”. Por padrão, os campos de autenticação e os cabeçalhos, valores de consulta e variáveis que pareçam secretos ficam de fora do que é guardado neste navegador, e o histórico sempre os mostra ocultos."
+        }
+      ]
+    },
+    "curl-converter": {
+      "name": "Converter cURL em código",
+      "summary": "Transforme um comando curl em código fetch, axios ou Python.",
+      "description": "Cole um comando curl e obtenha a mesma requisição como código JavaScript com fetch, axios, Node ou Python requests, com cabeçalhos, corpo e autenticação incluídos.",
+      "keywords": [
+        "curl",
+        "converter curl",
+        "curl para fetch",
+        "curl para python",
+        "curl para javascript",
+        "curl para axios",
+        "fetch",
+        "axios",
+        "python requests",
+        "http",
+        "api",
+        "comando curl"
+      ],
+      "howTo": [
+        "Cole um comando curl (por exemplo, com “Copiar como cURL” no DevTools do navegador).",
+        "Escolha a linguagem de destino.",
+        "Copie o código."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "fake-data-generator": {
+      "name": "Gerador de dados fictícios",
+      "summary": "Gere dados fictícios realistas (nomes, e-mails, endereços, datas, números) em JSON, CSV, NDJSON ou SQL, até 100.000 linhas.",
+      "description": "Crie dados de teste que parecem reais: nomes, e-mails, telefones, endereços, empresas, produtos, UUIDs, datas, números, listas de valores e texto lorem, em seis variantes de idioma e país. Monte várias tabelas ligadas por chaves estrangeiras (pedidos que pertencem a clientes) ou parta de um JSON Schema ou de um tipo TypeScript. Use uma semente para obter exatamente os mesmos dados todas as vezes. Baixe JSON, CSV, NDJSON ou instruções SQL INSERT com CREATE TABLE, ou abra o resultado em “Ver e converter CSV”. Tudo é gerado no seu navegador, então nada é enviado para lugar nenhum.",
+      "keywords": [
+        "gerador de dados fictícios",
+        "dados falsos",
+        "dados de teste",
+        "massa de dados",
+        "dados aleatórios",
+        "dados de exemplo",
+        "fake data",
+        "mock data",
+        "dummy data",
+        "json de teste",
+        "csv de teste",
+        "gerar insert sql",
+        "nomes aleatórios",
+        "seed data",
+        "json schema para dados"
+      ],
+      "howTo": [
+        "Descreva cada tabela: os campos e os tipos deles (nome, e-mail, data, número, um de uma lista, uma referência a outra tabela…).",
+        "Defina o número de linhas, o idioma e país e uma semente; ou parta de um JSON Schema ou de um tipo TypeScript.",
+        "Escolha JSON, CSV, NDJSON ou SQL, pressione Gerar e baixe ou copie o resultado."
+      ],
+      "faq": [
+        {
+          "q": "Vou obter os mesmos dados de novo?",
+          "a": "Sim. Os dados vêm da semente: a mesma semente, as mesmas tabelas e as mesmas configurações sempre dão exatamente as mesmas linhas, em qualquer dispositivo. Pressione “Nova semente” para obter outros dados."
+        },
+        {
+          "q": "Como uma tabela faz referência a outra?",
+          "a": "Dê a um campo o tipo “Referência a outra tabela” e escolha um campo, como customers.id. Cada linha recebe então um valor que realmente existe naquela tabela, e os dados funcionam com chaves estrangeiras. As tabelas referenciadas são geradas primeiro."
+        },
+        {
+          "q": "Os nomes e endereços são reais?",
+          "a": "Não. Eles são combinados ao acaso a partir de nomes, sobrenomes e cidades comuns e de nomes de rua genéricos, com domínios de e-mail do tipo example.com e telefones das faixas reservadas para exemplos nos países que têm uma. Qualquer semelhança com uma pessoa real é coincidência."
+        },
+        {
+          "q": "Quantos dados ela consegue criar?",
+          "a": "Até 100.000 linhas por tabela. A geração roda em segundo plano, então a página continua respondendo; 100.000 linhas costumam levar poucos segundos, no máximo."
+        },
+        {
+          "q": "Que SQL ela escreve?",
+          "a": "Instruções INSERT padrão em lotes de 500 linhas, com nomes entre aspas duplas e, se você quiser, CREATE TABLE com os tipos das colunas e REFERENCES para os campos ligados. Funciona com PostgreSQL, SQLite e a maioria dos outros bancos de dados."
+        },
+        "privacy"
+      ]
+    },
+    "jwt-decoder": {
+      "name": "Decodificador de JWT",
+      "summary": "Decodifique JSON Web Tokens e examine as claims.",
+      "description": "Decodifique o cabeçalho e o conteúdo de um JWT, veja em linguagem clara quando ele foi emitido e quando expira, e verifique assinaturas HMAC. Decodificar um token não prova que ele é autêntico: verifique a assinatura antes de confiar nele.",
+      "keywords": [
+        "jwt",
+        "json web token",
+        "decodificar jwt",
+        "decodificador jwt",
+        "ler jwt",
+        "verificar jwt",
+        "claims",
+        "bearer",
+        "hs256",
+        "assinatura jwt"
+      ],
+      "howTo": [
+        "Cole um JWT.",
+        "Leia o cabeçalho e o conteúdo decodificados.",
+        "Para verificar se o token é autêntico, digite o segredo HMAC e verifique a assinatura."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Decodificar um token significa que ele é válido?",
+          "a": "Não. Qualquer pessoa pode escrever um token com qualquer conteúdo, e ele é decodificado do mesmo jeito que um autêntico. Só a verificação da assinatura com a chave certa mostra quem o criou e que ninguém o alterou. Depois disso, seu servidor ainda deve verificar a validade, o emissor e a audiência."
+        },
+        {
+          "q": "Quais assinaturas podem ser verificadas?",
+          "a": "HS256, HS384 e HS512 (HMAC com segredo compartilhado). Tokens com algoritmos de chave pública são decodificados, mas não verificados."
+        }
+      ]
+    },
+    "uuid-generator": {
+      "name": "Gerador de UUID",
+      "summary": "Gere UUIDs v4 e v7 um a um ou em lote.",
+      "description": "Gere identificadores UUID v4 aleatórios ou UUID v7 ordenados por tempo, um ou vários de uma vez.",
+      "keywords": [
+        "uuid",
+        "guid",
+        "gerador uuid",
+        "gerar uuid",
+        "uuid v4",
+        "uuid v7",
+        "id único",
+        "identificador único"
+      ],
+      "howTo": [
+        "Escolha uma versão e quantos gerar.",
+        "Clique em Gerar.",
+        "Copie um ou todos."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "timestamp-converter": {
+      "name": "Conversor de timestamp",
+      "summary": "Converta timestamps Unix em datas e vice-versa, em qualquer fuso horário.",
+      "description": "Converta segundos ou milissegundos da época Unix em datas legíveis em UTC, no seu horário local e em qualquer fuso horário, e transforme datas de volta em timestamps.",
+      "keywords": [
+        "timestamp",
+        "unix",
+        "epoch",
+        "converter timestamp",
+        "timestamp para data",
+        "data para timestamp",
+        "hora unix",
+        "carimbo de data",
+        "iso 8601",
+        "fuso horário",
+        "utc",
+        "milissegundos"
+      ],
+      "howTo": [
+        "Cole um timestamp ou uma data, ou use a hora atual.",
+        "Segundos e milissegundos são detectados automaticamente.",
+        "Copie o formato que quiser."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "cron-explainer": {
+      "name": "Explicar expressões cron",
+      "summary": "Explique uma expressão cron e veja as próximas execuções.",
+      "description": "Transforme uma expressão cron em uma frase clara e veja quando ela será executada nas próximas vezes, no seu fuso horário ou em UTC.",
+      "keywords": [
+        "cron",
+        "crontab",
+        "expressão cron",
+        "explicar cron",
+        "traduzir cron",
+        "agendar tarefa",
+        "tarefa agendada",
+        "próxima execução",
+        "cron job"
+      ],
+      "howTo": [
+        "Digite uma expressão cron ou escolha uma das prontas.",
+        "Leia a descrição em palavras.",
+        "Confira os horários das próximas execuções."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Qual sintaxe é aceita?",
+          "a": "Cron padrão de 5 campos (minuto, hora, dia do mês, mês, dia da semana) com intervalos, passos, listas, nomes em inglês como MON ou JAN e atalhos como @daily."
+        }
+      ]
+    },
+    "subnet-calculator": {
+      "name": "Calculadora de sub-redes",
+      "summary": "Faixas CIDR de IPv4, máscaras e número de hosts.",
+      "description": "Calcule a rede, o broadcast, a faixa de hosts utilizáveis, a máscara de rede e a wildcard de qualquer endereço IPv4 com prefixo, e divida uma rede em sub-redes menores.",
+      "keywords": [
+        "sub-rede",
+        "subrede",
+        "calculadora de sub-rede",
+        "calculadora ip",
+        "cidr",
+        "ipv4",
+        "máscara de rede",
+        "máscara de sub-rede",
+        "faixa de ip",
+        "subnet",
+        "rede"
+      ],
+      "howTo": [
+        "Digite um endereço com um prefixo, como 192.168.1.10/24.",
+        "Leia os dados da rede.",
+        "Se quiser, divida a rede em sub-redes menores."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "chmod-calculator": {
+      "name": "Calculadora chmod",
+      "summary": "Converta permissões de arquivos Unix entre 755 e rwxr-xr-x.",
+      "description": "Marque as caixas de leitura, escrita e execução do proprietário, do grupo e dos outros para obter os valores numérico e simbólico do chmod, ou digite um deles para preencher as caixas.",
+      "keywords": [
+        "chmod",
+        "permissões",
+        "permissões linux",
+        "permissões de arquivos",
+        "unix",
+        "linux",
+        "755",
+        "644",
+        "rwx",
+        "octal",
+        "calculadora chmod"
+      ],
+      "howTo": [
+        "Marque as permissões ou digite 755 ou rwxr-xr-x.",
+        "Copie o comando chmod."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "number-base-converter": {
+      "name": "Conversor de bases numéricas",
+      "summary": "Converta números entre binário, octal, decimal, hexadecimal e qualquer base.",
+      "description": "Converta números inteiros de qualquer tamanho entre binário, octal, decimal, hexadecimal e qualquer base de 2 a 36. Escolha um tamanho de 8, 16, 32 ou 64 bits para ver números negativos em complemento de dois, e veja o padrão de bits, a quantidade de bits e a de bytes.",
+      "keywords": [
+        "binário",
+        "hexadecimal",
+        "octal",
+        "decimal",
+        "hex",
+        "conversor de bases",
+        "binário para decimal",
+        "decimal para binário",
+        "decimal para hexadecimal",
+        "sistemas de numeração",
+        "complemento de dois",
+        "bits"
+      ],
+      "howTo": [
+        "Digite um número em qualquer campo; os outros são atualizados.",
+        "Escolha um tamanho para ver o complemento de dois e detectar estouros.",
+        "Copie o valor de que precisar."
+      ],
+      "faq": [
+        {
+          "q": "Que tamanho os números podem ter?",
+          "a": "Com “Qualquer tamanho” não há limite: os números são tratados como inteiros de precisão arbitrária, então um decimal de 100 dígitos é convertido com exatidão."
+        },
+        {
+          "q": "Como os números negativos são mostrados?",
+          "a": "Com “Qualquer tamanho”, as outras bases recebem um sinal de menos. Se você escolher um tamanho, os números negativos aparecem com o padrão de bits em complemento de dois, do jeito que um computador os armazena; ao digitar um padrão com o bit mais alto igual a 1, ele é lido como negativo quando “Com sinal” está ativado."
+        },
+        "privacy"
+      ]
     }
   }
 }

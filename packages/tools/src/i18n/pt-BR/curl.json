@@ -1,0 +1,7 @@
+{
+  "notCurl": "Comece com “{command}”.",
+  "noUrl": "Nenhuma URL foi encontrada no comando.",
+  "ignored": "Opção ignorada: {option}",
+  "bodyFile": "O corpo vem do arquivo {file}, que esta página não consegue ler: coloque o conteúdo dele no lugar de {value}.",
+  "fileParts": "Os arquivos enviados ({option}) viram marcadores: escolha o arquivo no código."
+}

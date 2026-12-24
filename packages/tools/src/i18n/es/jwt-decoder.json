@@ -1,0 +1,23 @@
+{
+  "token": "Token",
+  "threeParts": "Un JWT tiene tres partes separadas por puntos.",
+  "undecodable": "No se pudo decodificar. Comprueba que el token esté completo.",
+  "matches": "<b>✓ La firma coincide con este secreto.</b> Alguien que tiene el secreto firmó este token, y su contenido no ha cambiado desde entonces. Tu servidor todavía tiene que comprobar la caducidad, el emisor y la audiencia.",
+  "noMatch": "<b>✗ La firma no coincide con este secreto. No te fíes de este token.</b> Lo han modificado, se lo han inventado o está firmado con otro secreto.",
+  "notVerified": "<b>Decodificado, no verificado.</b> Cualquiera puede escribir un token con cualquier contenido, así que no te fíes de lo que dice este.",
+  "noSignature": "No tiene firma, así que no hay nada que comprobar.",
+  "enterSecret": "Para comprobar que es auténtico, escribe su secreto en «Verificar la firma».",
+  "cannotCheck": "Esta herramienta no puede comprobar firmas {alg}. Compruébala en tu servidor, con la clave pública del emisor.",
+  "issued": "Emitido",
+  "notBefore": "No válido antes de",
+  "expires": "Caduca",
+  "time": "{time} ({relative})",
+  "timeExpired": "{time} ({relative}) — caducado",
+  "header": "Encabezado (header)",
+  "payload": "Contenido (payload)",
+  "verify": "Verificar la firma (secreto HMAC)",
+  "hintNoSignature": "Este token no tiene firma",
+  "hintSecret": "Escribe el secreto compartido",
+  "hintOnlyHmac": "Aquí solo se pueden verificar {names}",
+  "sampleSecret": "El secreto de este token de ejemplo es <code>{secret}</code>."
+}

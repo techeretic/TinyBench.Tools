@@ -3640,6 +3640,320 @@
       "faq": [
         "privacy"
       ]
+    },
+    "api-tester": {
+      "name": "Tester une API",
+      "summary": "Envoyez des requêtes HTTP avec en-têtes, authentification et corps, et examinez la réponse.",
+      "description": "Testez une API HTTP depuis votre navigateur : choisissez une méthode, définissez les paramètres de requête, les en-têtes, l’authentification et un corps JSON, de formulaire ou multipart, puis envoyez la requête et examinez le statut, la durée, les en-têtes et une réponse JSON à replier et à parcourir par recherche. Importez une commande curl, copiez en curl ou fetch, utilisez des {{variables}} et relancez des requêtes depuis votre historique.",
+      "keywords": [
+        "tester api",
+        "client rest",
+        "client http",
+        "envoyer requête http",
+        "tester api en ligne",
+        "api tester",
+        "rest client",
+        "curl en ligne",
+        "api json",
+        "tester un endpoint",
+        "requête http"
+      ],
+      "howTo": [
+        "Choisissez la méthode et saisissez l’URL (ou collez une commande curl avec « Importer curl »).",
+        "Ajoutez au besoin des paramètres de requête, des en-têtes, une authentification et un corps ; les {{variables}} sont remplies depuis l’onglet Variables.",
+        "Appuyez sur Envoyer (ou Ctrl+Enter) et examinez la réponse. Relancez des requêtes passées depuis l’Historique."
+      ],
+      "faq": [
+        "network",
+        {
+          "q": "Pourquoi ai-je une erreur CORS ?",
+          "a": "Les navigateurs ne laissent une page lire la réponse d’un autre site que si ce serveur l’autorise, avec un en-tête Access-Control-Allow-Origin. Les API publiques le font souvent ; les API privées, pas toujours. Activez CORS sur votre serveur, testez avec localhost, ou copiez la requête en curl et exécutez-la dans un terminal."
+        },
+        {
+          "q": "Pourquoi certains en-têtes manquent-ils ou ne sont-ils pas envoyés ?",
+          "a": "Les navigateurs ne laissent pas les pages web définir certains en-têtes de requête (Host, Cookie, User-Agent et quelques autres) et n’affichent que les en-têtes de réponse que le serveur expose. L’outil signale les en-têtes de requête qu’il ne peut pas envoyer."
+        },
+        {
+          "q": "Mes jetons sont-ils enregistrés ?",
+          "a": "Non, sauf si vous activez « Enregistrer les identifiants ». Par défaut, les champs d’authentification et les en-têtes, valeurs de requête et variables qui semblent secrets sont exclus de ce qui est conservé dans ce navigateur, et l’historique les affiche toujours masqués."
+        }
+      ]
+    },
+    "curl-converter": {
+      "name": "Convertir cURL en code",
+      "summary": "Transformez une commande curl en code fetch, axios ou Python.",
+      "description": "Collez une commande curl et obtenez la même requête en code JavaScript avec fetch, axios, Node ou Python requests, avec les en-têtes, le corps et l’authentification.",
+      "keywords": [
+        "curl",
+        "convertir curl",
+        "curl en fetch",
+        "curl en python",
+        "curl en javascript",
+        "curl en axios",
+        "fetch",
+        "axios",
+        "python requests",
+        "http",
+        "api",
+        "commande curl"
+      ],
+      "howTo": [
+        "Collez une commande curl (par exemple, avec « Copier comme cURL » dans les DevTools du navigateur).",
+        "Choisissez le langage cible.",
+        "Copiez le code."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "fake-data-generator": {
+      "name": "Générateur de données fictives",
+      "summary": "Générez des données fictives réalistes (noms, e-mails, adresses, dates, nombres) en JSON, CSV, NDJSON ou SQL, jusqu’à 100 000 lignes.",
+      "description": "Créez des données de test qui ont l’air vraies : noms, e-mails, numéros de téléphone, adresses, entreprises, produits, UUID, dates, nombres, listes de valeurs et texte lorem, dans six variantes de langue et de pays. Créez plusieurs tables liées par des clés étrangères (des commandes qui appartiennent à des clients), ou partez d’un JSON Schema ou d’un type TypeScript. Utilisez une graine pour obtenir à chaque fois exactement les mêmes données. Téléchargez du JSON, du CSV, du NDJSON ou des instructions SQL INSERT avec CREATE TABLE, ou ouvrez le résultat dans « Afficher et convertir un CSV ». Tout est généré dans votre navigateur : rien n’est envoyé nulle part.",
+      "keywords": [
+        "générateur de données fictives",
+        "données fictives",
+        "fausses données",
+        "données de test",
+        "jeu de données",
+        "données aléatoires",
+        "données d’exemple",
+        "fake data",
+        "mock data",
+        "dummy data",
+        "json de test",
+        "csv de test",
+        "générer insert sql",
+        "noms aléatoires",
+        "json schema en données"
+      ],
+      "howTo": [
+        "Décrivez chaque table : ses champs et leurs types (nom, e-mail, date, nombre, un choix dans une liste, une référence à une autre table…).",
+        "Définissez le nombre de lignes, la langue et le pays, et une graine ; ou partez d’un JSON Schema ou d’un type TypeScript.",
+        "Choisissez JSON, CSV, NDJSON ou SQL, appuyez sur Générer, puis téléchargez ou copiez le résultat."
+      ],
+      "faq": [
+        {
+          "q": "Vais-je retrouver les mêmes données ?",
+          "a": "Oui. Les données viennent de la graine : la même graine, les mêmes tables et les mêmes réglages donnent toujours exactement les mêmes lignes, sur n’importe quel appareil. Appuyez sur « Nouvelle graine » pour d’autres données."
+        },
+        {
+          "q": "Comment les tables se font-elles référence ?",
+          "a": "Donnez à un champ le type « Référence à une autre table » et choisissez un champ, comme customers.id. Chaque ligne reçoit alors une valeur qui existe vraiment dans cette table, et les données fonctionnent avec des clés étrangères. Les tables référencées sont générées en premier."
+        },
+        {
+          "q": "Les noms et les adresses sont-ils réels ?",
+          "a": "Non. Ils sont combinés au hasard à partir de prénoms, de noms et de villes courants et de noms de rue génériques, avec des domaines d’e-mail du type example.com et des numéros de téléphone pris dans les plages réservées aux exemples, pour les pays qui en ont une. Toute ressemblance avec une personne réelle est une coïncidence."
+        },
+        {
+          "q": "Combien de données peut-il créer ?",
+          "a": "Jusqu’à 100 000 lignes par table. La génération se fait en arrière-plan, la page reste donc réactive ; 100 000 lignes prennent en général quelques secondes tout au plus."
+        },
+        {
+          "q": "Quel SQL écrit-il ?",
+          "a": "Des instructions INSERT standard par lots de 500 lignes, avec les noms entre guillemets doubles et, en option, CREATE TABLE avec les types des colonnes et REFERENCES pour les champs liés. Cela fonctionne avec PostgreSQL, SQLite et la plupart des autres bases de données."
+        },
+        "privacy"
+      ]
+    },
+    "jwt-decoder": {
+      "name": "Décodeur de JWT",
+      "summary": "Décodez des JSON Web Tokens et examinez leurs claims.",
+      "description": "Décodez l’en-tête et le contenu d’un JWT, voyez en langage clair quand il a été émis et quand il expire, et vérifiez les signatures HMAC. Décoder un jeton ne prouve pas qu’il est authentique : vérifiez la signature avant de lui faire confiance.",
+      "keywords": [
+        "jwt",
+        "json web token",
+        "décoder jwt",
+        "décodeur jwt",
+        "lire un jwt",
+        "vérifier jwt",
+        "jeton",
+        "claims",
+        "bearer",
+        "hs256",
+        "signature jwt"
+      ],
+      "howTo": [
+        "Collez un JWT.",
+        "Lisez l’en-tête et le contenu décodés.",
+        "Pour vérifier que le jeton est authentique, saisissez son secret HMAC et vérifiez la signature."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Si un jeton se décode, est-il valide ?",
+          "a": "Non. N’importe qui peut écrire un jeton avec n’importe quel contenu, et il se décode exactement comme un vrai. Seule la vérification de la signature avec la bonne clé montre qui l’a créé et que personne ne l’a modifié. Ensuite, votre serveur doit encore vérifier l’expiration, l’émetteur et l’audience."
+        },
+        {
+          "q": "Quelles signatures peuvent être vérifiées ?",
+          "a": "HS256, HS384 et HS512 (HMAC à secret partagé). Les jetons à clé publique sont décodés, mais pas vérifiés."
+        }
+      ]
+    },
+    "uuid-generator": {
+      "name": "Générateur d’UUID",
+      "summary": "Générez des UUID v4 et v7, un par un ou par lots.",
+      "description": "Générez des identifiants UUID v4 aléatoires ou UUID v7 triables par date, un seul ou plusieurs à la fois.",
+      "keywords": [
+        "uuid",
+        "guid",
+        "générateur uuid",
+        "générer uuid",
+        "uuid v4",
+        "uuid v7",
+        "identifiant unique",
+        "id unique"
+      ],
+      "howTo": [
+        "Choisissez une version et le nombre à générer.",
+        "Cliquez sur Générer.",
+        "Copiez-en un ou tous."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "timestamp-converter": {
+      "name": "Convertisseur de timestamp",
+      "summary": "Convertissez des timestamps Unix en dates et inversement, dans tous les fuseaux horaires.",
+      "description": "Convertissez des secondes ou des millisecondes Unix en dates lisibles en UTC, à votre heure locale et dans n’importe quel fuseau horaire, et transformez des dates en timestamps.",
+      "keywords": [
+        "timestamp",
+        "unix",
+        "epoch",
+        "horodatage",
+        "convertir timestamp",
+        "timestamp en date",
+        "date en timestamp",
+        "heure unix",
+        "iso 8601",
+        "fuseau horaire",
+        "utc",
+        "millisecondes"
+      ],
+      "howTo": [
+        "Collez un timestamp ou une date, ou utilisez l’heure actuelle.",
+        "Les secondes et les millisecondes sont détectées automatiquement.",
+        "Copiez le format voulu."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "cron-explainer": {
+      "name": "Expliquer une expression cron",
+      "summary": "Expliquez une expression cron et voyez ses prochaines exécutions.",
+      "description": "Transformez une expression cron en une phrase claire et voyez quand auront lieu ses prochaines exécutions, dans votre fuseau horaire ou en UTC.",
+      "keywords": [
+        "cron",
+        "crontab",
+        "expression cron",
+        "expliquer cron",
+        "traduire cron",
+        "planifier une tâche",
+        "tâche planifiée",
+        "prochaine exécution",
+        "cron job"
+      ],
+      "howTo": [
+        "Saisissez une expression cron ou choisissez-en une toute prête.",
+        "Lisez la description en toutes lettres.",
+        "Consultez les heures des prochaines exécutions."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Quelle syntaxe est acceptée ?",
+          "a": "Le cron standard à 5 champs (minute, heure, jour du mois, mois, jour de la semaine) avec des plages, des pas, des listes, des noms anglais comme MON ou JAN et des raccourcis comme @daily."
+        }
+      ]
+    },
+    "subnet-calculator": {
+      "name": "Calculateur de sous-réseaux",
+      "summary": "Plages CIDR IPv4, masques et nombre d’hôtes.",
+      "description": "Calculez le réseau, l’adresse de diffusion, la plage d’hôtes utilisables, le masque de réseau et le masque inversé de n’importe quelle adresse IPv4 avec son préfixe, et divisez un réseau en sous-réseaux plus petits.",
+      "keywords": [
+        "sous-réseau",
+        "calculateur de sous-réseau",
+        "calculateur ip",
+        "calcul masque",
+        "cidr",
+        "ipv4",
+        "masque de sous-réseau",
+        "masque réseau",
+        "plage ip",
+        "subnet",
+        "réseau"
+      ],
+      "howTo": [
+        "Saisissez une adresse avec un préfixe, comme 192.168.1.10/24.",
+        "Lisez les informations du réseau.",
+        "Au besoin, divisez-le en sous-réseaux plus petits."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "chmod-calculator": {
+      "name": "Calculateur chmod",
+      "summary": "Convertissez les permissions de fichiers Unix entre 755 et rwxr-xr-x.",
+      "description": "Cochez les cases de lecture, d’écriture et d’exécution pour le propriétaire, le groupe et les autres afin d’obtenir les valeurs numérique et symbolique de chmod, ou saisissez l’une des deux pour remplir les cases.",
+      "keywords": [
+        "chmod",
+        "permissions",
+        "permissions linux",
+        "droits de fichiers",
+        "droits unix",
+        "unix",
+        "linux",
+        "755",
+        "644",
+        "rwx",
+        "octal",
+        "calculateur chmod"
+      ],
+      "howTo": [
+        "Cochez les permissions, ou saisissez 755 ou rwxr-xr-x.",
+        "Copiez la commande chmod."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "number-base-converter": {
+      "name": "Convertisseur de bases",
+      "summary": "Convertissez des nombres entre binaire, octal, décimal, hexadécimal et toute autre base.",
+      "description": "Convertissez des nombres entiers de toute taille entre binaire, octal, décimal, hexadécimal et n’importe quelle base de 2 à 36. Choisissez une taille de 8, 16, 32 ou 64 bits pour voir les nombres négatifs en complément à deux, et obtenez la suite de bits, le nombre de bits et le nombre d’octets.",
+      "keywords": [
+        "binaire",
+        "hexadécimal",
+        "octal",
+        "décimal",
+        "hex",
+        "convertisseur de base",
+        "binaire en décimal",
+        "décimal en binaire",
+        "décimal en hexadécimal",
+        "bases numériques",
+        "complément à deux",
+        "bits"
+      ],
+      "howTo": [
+        "Saisissez un nombre dans n’importe quel champ ; les autres se mettent à jour.",
+        "Choisissez une taille pour voir le complément à deux et repérer les dépassements.",
+        "Copiez la valeur dont vous avez besoin."
+      ],
+      "faq": [
+        {
+          "q": "Quelle taille les nombres peuvent-ils avoir ?",
+          "a": "Avec « Toute taille », il n’y a pas de limite : les nombres sont traités comme des entiers de précision arbitraire, et un nombre décimal de 100 chiffres est donc converti exactement."
+        },
+        {
+          "q": "Comment les nombres négatifs sont-ils affichés ?",
+          "a": "Avec « Toute taille », les autres bases reçoivent un signe moins. Si vous choisissez une taille, les nombres négatifs sont affichés par leur suite de bits en complément à deux, comme un ordinateur les stocke ; si vous saisissez une suite dont le bit de poids fort est à 1, elle est lue comme un nombre négatif quand « Signé » est activé."
+        },
+        "privacy"
+      ]
     }
   }
 }

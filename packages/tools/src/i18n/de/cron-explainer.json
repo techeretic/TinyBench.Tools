@@ -1,0 +1,73 @@
+{
+  "expression": "Cron-Ausdruck",
+  "every5Minutes": "Alle 5 Minuten",
+  "hourly": "Stündlich",
+  "weekdaysAt9": "Montag bis Freitag um 9:00",
+  "dailyAt230": "Täglich um 2:30",
+  "sundays": "Sonntags um Mitternacht",
+  "firstOfMonth": "Am Monatsersten",
+  "every6Hours": "Alle 6 Stunden",
+  "minute": "Minute",
+  "hour": "Stunde",
+  "dayOfMonth": "Tag des Monats",
+  "month": "Monat",
+  "dayOfWeek": "Wochentag",
+  "fiveFields": "Erwartet werden 5 Felder (Minute, Stunde, Tag, Monat und Wochentag), gefunden: {n}.",
+  "outOfRange": "{field}: „{value}“ liegt nicht zwischen {min} und {max}.",
+  "badStep": "{field}: Die Schrittweite „{step}“ ist ungültig.",
+  "backwards": "{field}: Der Bereich „{range}“ läuft rückwärts.",
+  "valid": "Gültiger Ausdruck",
+  "nextRuns": "Nächste Ausführungen",
+  "localTime": "Ortszeit",
+  "never": "Dieser Zeitplan wird nie ausgeführt (zum Beispiel am 30. Februar).",
+  "note": "Sind Tag des Monats und Wochentag beide angegeben, läuft cron, wenn <em>einer von beiden</em> passt – oder nur, wenn beide passen, falls einer mit <code>{star}</code> beginnt, wie <code>{step}</code>. Kürzel wie <code>{daily}</code> und <code>{hourly}</code> funktionieren auch.",
+  "at": "um {times} Uhr",
+  "minutesBetween": "jede Minute zwischen {from} und {to} Uhr",
+  "everyMinute": "jede Minute",
+  "everyMinutes": {
+    "one": "jede {n}. Minute",
+    "other": "alle {n} Minuten"
+  },
+  "onTheHour": "zur vollen Stunde",
+  "minutePast": {
+    "one": "in Minute {n}",
+    "other": "in Minute {n}"
+  },
+  "minutesPast": "in den Minuten {minutes}",
+  "minuteRange": "von Minute {from} bis {to}",
+  "everyHour": "jede Stunde",
+  "everyHours": {
+    "one": "jede {n}. Stunde",
+    "other": "alle {n} Stunden"
+  },
+  "hoursBetween": "zwischen {from} und {to} Uhr",
+  "atHours": {
+    "one": "um {times} Uhr",
+    "other": "zu diesen Zeiten: {times}"
+  },
+  "everyDay": "jeden Tag",
+  "everyDays": "alle {days} Tage im Monat",
+  "daysBetween": "vom {from}. bis {to}. Tag des Monats",
+  "onDays": {
+    "one": "am {days}. Tag des Monats",
+    "other": "an den Tagen {days} des Monats"
+  },
+  "through": "von {from} bis {to}",
+  "andThrough": "und von {from} bis {to}",
+  "onlyOn": {
+    "one": "nur am {weekdays}",
+    "other": "nur an diesen Tagen: {weekdays}"
+  },
+  "andOn": {
+    "one": "und am {weekdays}",
+    "other": "und an diesen Tagen: {weekdays}"
+  },
+  "everyWeekdays": "alle {days} Tage der Woche",
+  "everyMonths": "alle {months} Monate",
+  "onlyIn": {
+    "one": "nur im {months}",
+    "other": "nur in diesen Monaten: {months}"
+  },
+  "starting": "beginnend {when}",
+  "and": "und"
+}

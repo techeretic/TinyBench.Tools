@@ -17,5 +17,9 @@
   "tableNotStarted": "Impossible de lire le fichier.",
   "jsonNotList": "Un tableau JSON d’objets (ou de tableaux) est attendu.",
   "jsonMixedList": "Tous les éléments doivent être des objets (ou tous des tableaux).",
-  "jsonBroken": "Ce fichier n’est pas du JSON valide. « Formater du JSON » montre où se trouve l’erreur."
+  "jsonBroken": "Ce fichier n’est pas du JSON valide. « Formater du JSON » montre où se trouve l’erreur.",
+  "tablesLoop": "Les tables se font référence en boucle ({table}). L’une d’elles doit venir en premier.",
+  "schemaNoObject": "Le schéma n’a pas de \"properties\" : il doit décrire un objet.",
+  "noType": "Collez une interface ou un type, par exemple : {example}",
+  "typeNoFields": "Aucun champ trouvé dans ce type."
 }

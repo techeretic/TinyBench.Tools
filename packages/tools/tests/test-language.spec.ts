@@ -3621,6 +3621,405 @@ test('mcp-tester', async ({ page, errors }) => {
   allowConsole(errors, /status of (404|405|500)|ERR_FAILED/);
 });
 
+test('curl-converter', async ({ page }) => {
+  await openInTestLanguage(page, 'curl-converter');
+  const cmd = page.locator('#curl-in'), code = page.locator('textarea').nth(1), own = ['JavaScript fetch', 'axios', 'Python requests'];
+  await clean(page, ...own);
+  await cmd.fill(`curl https://a.test -x zz -d @zz.json`);
+  await expect(page.locator('.tool-root')).toContainText('Ígñóréd óptíóñ -x');
+  await clean(page, ...own, 'zz.json');
+  await cmd.fill(`curl https://a.test -F x=@zz.png`);
+  await clean(page, ...own, '-F name=@file');
+  await expect(code).toHaveValue(/files\[0\]\); \/\/ \[wás @zz\.png ~+\]/);
+  for (const bad of ['zz', 'curl']) {
+    await cmd.fill(bad);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, ...own, 'curl');
+  }
+});
+
+test('api-tester', async ({ page, errors }) => {
+  const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+  const PNG = (await png(2, 2)).buffer;
+  await page.route('https://api.test/**', async (r) => {
+    const path = new URL(r.request().url()).pathname;
+    if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers });
+    if (path === '/slow') return new Promise(() => {});
+    if (path === '/png') return r.fulfill({ headers: { ...headers, 'content-type': 'image/png' }, body: PNG });
+    if (path === '/bin') return r.fulfill({ headers: { ...headers, 'content-type': 'application/zip' }, body: Buffer.from([0, 1, 2, 3]) });
+    if (path === '/none') return r.fulfill({ headers: { ...headers, 'content-type': 'text/plain' }, body: '' });
+    return r.fulfill({ headers: { ...headers, 'content-type': 'application/json' }, body: '{"x":[1,2],"z":{"x":"xx"}}' });
+  });
+  await page.route('https://down.test/**', (r) => r.abort('failed'));
+  await page.route('http://127.0.0.1:7899/**', (r) => r.abort('failed'));
+  const tool = page.locator('.tool-root'), url = page.locator('#api-url'), tab = (n: number) => page.locator('.api-tabs').getByRole('radio').nth(n).click();
+  // Methods, formats, addresses and the names of headers.
+  const own = [/^curl [\s\S]*/, /https?:\/\/[^\s]*/, /\{\{[\w.]+\}\}(\/items)?/, /\b(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|JSON|XML)\b/, 'X-API-Key', 'URL', 'Ctrl+Enter', /curl -X POST .*/, 'curl', 'fetch', 'baseUrl', 'httpbin.org', /\bOK\b/];
+  const check = async (...more: (string | RegExp)[]) => {
+    await page.locator('.jk, .js, .jnum, .api-headers dt, .api-headers dd').evaluateAll((l) => l.forEach((e) => e.setAttribute('data-no-i18n', '')));
+    await clean(page, ...own, ...more);
+  };
+  const send = async () => { await button(page, /^\[Séñd /).click(); };
+  await openInTestLanguage(page, 'api-tester');
+  await expect(page.getByTestId('network-note')).toContainText('réqúésts');
+  await expect(tool).toContainText('Réqúésts ýóú séñd shów úp héré');
+  await check('hello', 'world');
+
+  // Headers
+  await tab(1);
+  const row = (n: number, i: number) => page.locator('.api .kvt-row').nth(n).locator('input:not([type=checkbox])').nth(i);
+  await row(0, 0).fill('Cookie');
+  await expect(tool).toContainText('ít wóñ’t bé séñt');
+  await row(1, 0).fill('X-Token');
+  await row(2, 0).fill('x x');
+  await expect(tool.locator('.error')).toContainText('ísñ’t á válíd héádér ñámé');
+  await check('Cookie', 'X-Token');
+  await row(2, 0).fill('x');
+  // Auth
+  await tab(2);
+  for (const n of [1, 2, 3, 0]) {
+    await page.locator('.api .panel').first().getByRole('radio').nth(5 + n).click();
+    await check('Cookie', 'X-Token');
+  }
+  // Body
+  await tab(3);
+  const kind = (n: number) => page.locator('.api .panel').first().getByRole('radio').nth(5 + n).click();
+  await kind(1);
+  await expect(tool).toContainText('réqúésts çáñ’t çárrý á bódý');
+  await check('Cookie', 'X-Token');
+  await page.locator('#api-method').selectOption('POST');
+  await page.locator('#api-body').fill('{x');
+  await expect(tool.locator('.error')).toContainText('Éxpéçtéd á qúótéd ñámé');
+  await check('Cookie', 'X-Token');
+  await page.locator('#api-body').fill('{"x":"{{zz}}"}');
+  await expect(tool).toContainText('✓ [Válíd JSÓÑ');
+  await expect(tool).toContainText('Ñót défíñéd: {{zz}}');
+  await check('Cookie', 'X-Token');
+  for (const n of [2, 3, 4, 5]) { await kind(n); await check('Cookie', 'X-Token'); }
+  await page.locator('input[type=file]').setInputFiles({ name: 'zz.txt', mimeType: 'text/plain', buffer: Buffer.from('zz') });
+  await expect(tool).toContainText('zz.txt · [2 B');
+  await check('Cookie', 'X-Token');
+  await tab(1);
+  await row(3, 0).fill('Content-Type');
+  await expect(tool).toContainText('sét bý thé brówsér fór múltípárt');
+  await check('Cookie', 'X-Token', 'Content-Type');
+  await tab(4);
+  await check('Cookie', 'X-Token', 'Content-Type');
+  // Addresses that can't be used
+  for (const bad of ['', 'https://', 'ftp://x']) {
+    await url.fill(bad);
+    await expect(tool.locator('.error')).toBeVisible();
+    await check('Cookie', 'X-Token', 'Content-Type', 'ftp://');
+  }
+
+  // A curl command
+  await button(page, /Ñéw réqúést/).click();
+  await button(page, /Ímpórt çúrl/).click();
+  const paste = async (cmd: string) => { await page.locator('#api-curl').fill(cmd); await button(page, /^\[Ímpórt ~/).click(); };
+  await paste('zz');
+  await expect(tool.locator('.error').first()).toContainText('Stárt wíth “curl”');
+  await check();
+  await paste('curl -X PROPFIND https://api.test/x -F x=@z');
+  await expect(tool).toContainText('PROPFIND réqúésts çáñ’t bé séñt');
+  await check('PROPFIND', '-F name=@file');
+  await paste("curl https://api.test/x -H 'X-Token: zz'");
+  await expect(page.locator('#api-curl')).toHaveCount(0);
+
+  // Responses
+  const answers: [string, string, ...(string | RegExp)[]][] = [['x', '200 OK'], ['png', 'image/png'], ['bin', 'Bíñárý réspóñsé'], ['none', 'Émptý bódý']];
+  await button(page, /Ñéw réqúést/).click();
+  for (const [path, says] of answers) {
+    await url.fill(`https://api.test/${path}`);
+    await send();
+    // A response that isn't text opens on its headers.
+    if (path === 'bin') await tool.getByRole('radio', { name: /Préttý/ }).click();
+    await expect(tool).toContainText(says);
+    await expect(page.getByRole('status')).toContainText('míllíséçóñds');
+    await check(/\b(application\/(json|zip)|image\/png|text\/plain)\b/);
+    if (path === 'bin') {
+      const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Dówñlóád/).click()]);
+      expect(d.suggestedFilename()).toMatch(/réspóñsé.*\.bin$/);
+    }
+  }
+  await url.fill('https://api.test/x');
+  await send();
+  await page.locator('#api-search').fill('x');
+  await expect(tool).toContainText('3 mátçhés');
+  await check(/\b(application\/(json|zip)|image\/png|text\/plain)\b/);
+  await tool.getByRole('radio', { name: /Réspóñsé héádérs/ }).click();
+  await expect(tool).toContainText('Brówsérs óñlý shów');
+  await check(/\b(application\/(json|zip)|image\/png|text\/plain)\b/, 'Access-Control-Expose-Headers');
+  await tool.locator('summary', { hasText: 'Çópý ás' }).click();
+  await check(/\b(application\/(json|zip)|image\/png|text\/plain)\b/, 'Access-Control-Expose-Headers');
+  // History never shows a secret, and says it isn't kept.
+  await tab(1);
+  await row(0, 0).fill('X-Token');
+  await row(0, 1).fill('zz');
+  await send();
+  await expect(page.locator('.api-history li').first()).toContainText('•••• [(ñót sávéd)');
+  await page.getByLabel(/Sávé çrédéñtíáls/).check();
+  await tab(2);
+  await page.locator('.api .panel').first().getByRole('radio').nth(6).click();
+  await expect(tool).toContainText('béçáúsé ýóú túrñéd óñ');
+  await check('X-Token', /\b(application\/(json|zip)|image\/png|text\/plain)\b/);
+
+  // No response
+  await url.fill('https://api.test/slow');
+  await send();
+  await expect(page.getByRole('status')).toContainText('Séñdíñg…');
+  await check('X-Token');
+  await button(page, /Çáñçél/).click();
+  await expect(page.locator('.api-fail')).toContainText('Réqúést çáñçélléd');
+  await check('X-Token');
+  for (const [address, says] of [['https://down.test/x', 'Thé sérvér máý álsó bé dówñ'], ['http://127.0.0.1:7899/x', 'Thé sérvér óñ lóçálhóst']]) {
+    await url.fill(address);
+    await send();
+    await expect(page.locator('.api-fail')).toContainText(says);
+    await check('X-Token', 'Access-Control-Allow-Origin');
+  }
+  await expect(page.locator('.api-history li').first()).toContainText('fáíléd');
+  allowConsole(errors, /ERR_FAILED/);
+});
+
+test('api-tester: a request that timed out, and plain HTTP from a page with HTTPS', async () => {
+  // The browser decides when these happen, so they are asked for here: the text is a message, in English and in German.
+  const { configureTools } = await import('../src/config');
+  const { addMessages } = await import('../src/i18n');
+  const { explainFailure } = await import('../src/lib/api-request');
+  (globalThis as { location?: unknown }).location = { protocol: 'https:' };
+  try {
+    expect(explainFailure(new DOMException('', 'TimeoutError'), 'https://a.test').title).toBe('The request timed out.');
+    expect(explainFailure(new TypeError(), 'http://a.test').title).toBe('Blocked: this page is HTTPS and the URL is plain HTTP.');
+    expect(explainFailure(new TypeError(), 'http://localhost').title).toBe('The browser couldn’t get a response.');
+    const de = JSON.parse(readFileSync(new URL('../src/i18n/de/api-tester.json', import.meta.url), 'utf8'));
+    addMessages('de', 'api-tester', de);
+    configureTools({ language: 'de' });
+    expect(explainFailure(new DOMException('', 'TimeoutError'), 'https://a.test')).toEqual({ title: de.timedOut, points: [de.timedOutWhy] });
+    expect(explainFailure(new TypeError(), 'http://a.test').points).toEqual([de.mixedWhy, de.mixedFix.replace('{https}', 'https://')]);
+  } finally { configureTools({ language: 'en' }); delete (globalThis as { location?: unknown }).location; }
+});
+
+test('fake-data-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'fake-data-generator');
+  const tool = page.locator('.tool-root'), generate = button(page, /^\[Géñéráté ~/);
+  // Names of tables and fields, languages, and the rows themselves.
+  const own = [/\b(customers|orders|customer_id|users|rows|table_\d|field_\d)(\.\w+)?/, / (id|name|email|city|signed_up|plan|total|paid|x)(?= ~)/, /interface User \{[^}]*\}/, /English \(\w+\)/, 'Deutsch', 'Français', 'Español', /\b(JSON|CSV|NDJSON|SQL|CREATE TABLE)\b/];
+  const field = async (kind: string) => { await page.locator('#fd-t0-f0-kind').selectOption(kind); };
+  const check = async (...more: (string | RegExp)[]) => {
+    await page.locator('.fd-preview table').evaluateAll((l) => l.forEach((e) => e.setAttribute('data-no-i18n', '')));
+    await clean(page, ...own, ...more);
+  };
+  await check('product');
+  for (const kind of await page.locator('#fd-t0-f0-kind option').evaluateAll((l) => (l as HTMLOptionElement[]).map((o) => o.value))) {
+    await field(kind);
+    await check('product');
+  }
+  await generate.click(); // the last kind is a reference, and nothing is chosen
+  await expect(tool.locator('.error')).toContainText('Çhóósé thé fíéld thát id íñ customers');
+  await check('product', 'id');
+  await field('id');
+  await generate.click();
+  await expect(page.getByTestId('fd-summary')).toContainText('100 customers');
+  await check('product');
+  let [d] = await Promise.all([page.waitForEvent('download'), button(page, /Dówñlóád áll/).click()]);
+  expect(d.suggestedFilename()).toMatch(/fáké-dátá.*\.zip/);
+  await page.locator('#fd-t0-f1-name').fill('');
+  await generate.click();
+  await expect(tool.locator('.error')).toContainText('Évérý fíéld íñ customers');
+  await check('product');
+  await page.locator('#fd-t1-name').fill('');
+  await generate.click();
+  await expect(tool.locator('.error')).toContainText('Évérý táblé');
+  await check('product');
+
+  // Two tables that need each other
+  await page.locator('#fd-t1-name').fill('orders');
+  await page.locator('#fd-t0-f1-name').fill('x');
+  await page.locator('#fd-t0-f1-kind').selectOption('ref');
+  await page.locator('#fd-t0-f1-ref').selectOption('orders.id');
+  await generate.click();
+  await expect(tool.locator('.error')).toContainText('íñ á lóóp');
+  await check('product');
+  await button(page, /Rémóvé táblé/).click();
+  await button(page, /Ádd táblé/).click();
+  await button(page, /Ádd fíéld/).click();
+  await check('product');
+
+  // From a schema or a type
+  await tool.locator('summary').click();
+  for (const [text, n, says] of [['{x', 0, 'Éxpéçtéd á qúótéd ñámé'], ['{}', 0, 'thé sçhémá hás ñó'], ['zz', 1, 'Pásté óñé'], ['type X = { ( }', 1, 'Ñó fíélds']] as const) {
+    await page.locator('#fd-import').fill(text);
+    await page.locator('.fd-import .btn').nth(n).click();
+    await expect(tool.locator('.fd-import .error')).toContainText(new RegExp(says, 'i'));
+    await check('product', 'interface User { id: number; name: string }');
+  }
+  await page.locator('#fd-import').fill('interface User { id: number }');
+  await page.locator('.fd-import .btn').nth(1).click();
+  await expect(page.locator('#fd-t2-name')).toHaveValue('users');
+  while (await page.locator('.fd-table').count() > 1) await button(page, /Rémóvé táblé/).click();
+  await tool.getByRole('radio', { name: 'SQL' }).click();
+  await generate.click();
+  await expect(page.getByTestId('fd-summary')).toContainText('100 users');
+  [d] = await Promise.all([page.waitForEvent('download'), button(page, /Dówñlóád/).click()]);
+  expect(d.suggestedFilename()).toBe('users.sql');
+  await check('product', 'users.sql');
+});
+
+test('jwt-decoder', async ({ page }) => {
+  await openInTestLanguage(page, 'jwt-decoder');
+  const status = page.getByTestId('jwt-status'), token = page.locator('#jwt-token'), secret = page.locator('#jwt-secret');
+  const made = (header: object, payload: object, signature = 'eA') => [header, payload].map((x) => Buffer.from(JSON.stringify(x)).toString('base64url')).concat(signature).join('.');
+  const own = ['HS256/384/512', /\bRS256\b/, /\d+\/\d+\/\d+, [\d:]+ [AP]M/, /\(?(in )?[\d,]+ (days?|hours?|minutes?|seconds?)( ago)?\)?/];
+  // The decoded token is data.
+  const check = async () => { await page.locator('.tool-root pre').evaluateAll((l) => l.forEach((e) => e.setAttribute('data-no-i18n', ''))); await clean(page, ...own); };
+  await expect(status).toContainText('Déçódéd, ñót vérífíéd.');
+  await check();
+  await secret.fill('sample-secret');
+  await expect(status).toContainText('✓ Thé sígñátúré mátçhés thís séçrét.');
+  await check();
+  await secret.fill('zz');
+  await expect(status).toContainText('Dóñ’t trúst thís tókéñ.');
+  await check();
+  await token.fill(made({ alg: 'HS256' }, { iat: 1, nbf: 1, exp: 1 }));
+  await expect(page.locator('.kv')).toContainText('éxpíréd');
+  await check();
+  await token.fill(made({ alg: 'none' }, {}, ''));
+  await expect(status).toContainText('Ít hás ñó sígñátúré');
+  await check();
+  await token.fill(made({ alg: 'RS256' }, {}));
+  await expect(status).toContainText('çáñ’t çhéçk RS256');
+  await check();
+  for (const bad of ['zz', 'z.z.z']) {
+    await token.fill(bad);
+    await expect(page.locator('.tool-root .error')).toBeVisible();
+    await check();
+  }
+});
+
+test('uuid-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'uuid-generator');
+  await clean(page);
+  await page.getByRole('radio').nth(1).click();
+  for (const box of await page.locator('input[type=checkbox]').all()) await box.check();
+  await button(page, /Géñéráté/).click();
+  await expect(page.locator('textarea')).toHaveValue(/^[0-9A-F]{32}\n/);
+  await clean(page);
+});
+
+test('timestamp-converter', async ({ page }) => {
+  await openInTestLanguage(page, 'timestamp-converter');
+  const input = page.locator('#ts-in'), tool = page.locator('.tool-root');
+  // Zones, times as standards write them, and how long ago it is from the browser.
+  const own = [/\b[A-Z]\w+(\/[\w+-]+)+/, 'UTC', 'ISO 8601', 'RFC 2822', /[A-Z][a-z]{2}, \d\d [A-Z][a-z]{2} \d{4}/, /(in )?[\d,]+ (years?|months?|weeks?|days?|hours?|minutes?|seconds?)( ago)?/, 'now', /(last|next) year|yesterday|tomorrow/, /^[A-Z][\w+-]+$/];
+  for (const [typed, says] of [['1700000000', 'séçóñds'], ['1700000000000', 'míllíséçóñds'], ['1700000000000000', 'míçróséçóñds'], ['1700000000000000000', 'ñáñóséçóñds']]) {
+    await input.fill(typed);
+    await expect(tool).toContainText(`réád ás ${says}`);
+    await expect(tool).toContainText('2023-11-14');
+    await clean(page, ...own);
+  }
+  for (const bad of ['zz', '9999999999999999999999999']) {
+    await input.fill(bad);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, ...own);
+  }
+  await button(page, /Ñów \(ms\)/).click();
+  await expect(input).toHaveValue(/^\d{13}$/);
+  await button(page, /Ñów \(s\)/).click();
+  await expect(input).toHaveValue(/^\d{10}$/);
+});
+
+test('timestamp-converter: a date is read the way each language writes it', async ({ page }) => {
+  for (const [language, typed] of [['es', '3/12/2026 14:30'], ['pt-BR', '03/12/2026 14:30'], ['fr', '03/12/2026 14:30'], ['de', '3.12.2026, 14:30']]) {
+    await page.goto(`/tools/timestamp-converter/?lang=${language}`, { waitUntil: 'networkidle' });
+    await page.locator('#ts-in').fill(typed);
+    await expect(page.locator('.tool-root')).toContainText('2026-12-03 14:30:00');
+  }
+});
+
+test('cron-explainer', async ({ page }) => {
+  await openInTestLanguage(page, 'cron-explainer');
+  const input = page.locator('#cron-in'), says = page.locator('.result-card div').first();
+  // Days and months come from the browser.
+  const own = [/[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4}(, | at )\d\d:\d\d/, /\b(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day\b/, /\b(January|February|March|April|May|June|December)\b/, 'UTC'];
+  await expect(says).toHaveText(/^\[át 09:00 ~+\], \[Monday thróúgh Friday/);
+  await clean(page, ...own);
+  for (const chip of await page.locator('.chip').all()) {
+    await chip.click();
+    await clean(page, ...own);
+  }
+  for (const e of ['* * * * *', '5-10 9 * * *', '0 9,12,17 1,15 1-3 1', '5 */3 1-7 2 1-5', '1 */5 */2 */2 */2', '5,10 9-17 3/2 1,6 1,3', '5-10 8/2 5 3/2 2/2', '@daily']) {
+    await input.fill(e);
+    await expect(says).toHaveText(/\[/);
+    await clean(page, ...own);
+  }
+  await page.getByRole('radio').nth(1).click();
+  await input.fill('0 0 30 2 *');
+  await expect(page.locator('.tool-root')).toContainText('ñévér rúñs');
+  await clean(page, ...own);
+  for (const bad of ['* *', '61 * * * *', '*/0 * * * *', '* * * * 5-1']) {
+    await input.fill(bad);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, ...own);
+  }
+});
+
+test('subnet-calculator', async ({ page }) => {
+  await openInTestLanguage(page, 'subnet-calculator');
+  const input = page.locator('#sn-in'), tool = page.locator('.tool-root');
+  await clean(page);
+  for (const [address, kind] of [['10.0.0.0/8', 'Príváté'], ['127.0.0.1/30', 'Lóópbáçk'], ['169.254.0.1/31', 'Líñk-lóçál'], ['100.64.0.0/10', 'Çárríér-grádé'], ['203.0.113.9/29', 'Dóçúméñtátíóñ'], ['198.18.0.0/15', 'Béñçhmárkíñg'], ['224.0.0.1/32', 'Múltíçást'], ['250.0.0.1/4', 'Résérvéd'], ['0.0.0.0/0', 'Thís ñétwórk'], ['8.8.0.8/20', 'Públíç']]) {
+    await input.fill(address);
+    await expect(tool).toContainText(kind);
+    await clean(page);
+  }
+  await page.locator('.tool-root select').selectOption('32');
+  await expect(tool).toContainText('(fírst 256 shówñ)');
+  await expect(tool).toContainText('çóñtáíñs ýóúr áddréss');
+  await clean(page);
+  for (const bad of ['zz', '1.2.3.400', '1.2.3.4/33', '1.2.3.4 255.0.255.0']) {
+    await input.fill(bad);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+});
+
+test('chmod-calculator', async ({ page }) => {
+  await openInTestLanguage(page, 'chmod-calculator');
+  const own = [/[r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-]/, 'setuid', 'setgid', 'sticky', '/tmp', 'ls -l'];
+  await clean(page, ...own);
+  await page.locator('#ch-in').fill('zz');
+  await expect(page.locator('.error')).toBeVisible();
+  await page.locator('#ch-path').fill('');
+  await expect(page.locator('code.output')).toContainText('fílé');
+  await clean(page, ...own);
+});
+
+test('number-base-converter', async ({ page }) => {
+  await openInTestLanguage(page, 'number-base-converter');
+  const type = async (key: string, text: string) => { await page.locator(`#nb-${key}`).fill(text); };
+  await clean(page);
+  for (const [key, text, says] of [['dec', '-1', 'Píçk á wídth'], ['dec', '0', 'Zéró']]) {
+    await type(key, text);
+    await expect(page.locator('.tool-root')).toContainText(says);
+    await clean(page);
+  }
+  for (const [key, text] of [['dec', '12,5'], ['dec', '-'], ['dec', '0x'], ['hex', '0x'], ['dec', '9z']]) {
+    await type(key, text);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await page.locator('#nb-width').selectOption('8');
+  for (const [key, text] of [['hex', 'fff'], ['dec', '200']]) {
+    await type(key, text);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  await page.locator('input[type=checkbox]').first().uncheck();
+  await type('dec', '300');
+  await expect(page.locator('.error')).toContainText('úñsígñéd');
+  await clean(page);
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;
