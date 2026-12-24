@@ -205,7 +205,8 @@ table.list td, table.list th { padding: 0.4rem 0.5rem; border-bottom: var(--bord
 
 
 /* ---------- Markdown preview ---------- */
-.md-preview { max-width: none; line-height: 1.6; }
+/* contain: nothing in the text, even with position: fixed, can be drawn outside the preview. */
+.md-preview { max-width: none; line-height: 1.6; contain: layout paint; }
 .md-preview > :first-child { margin-top: 0; }
 .md-preview h1, .md-preview h2, .md-preview h3 { line-height: 1.25; margin: 1.1em 0 0.45em; }
 .md-preview h1 { font-size: 1.6rem; }
