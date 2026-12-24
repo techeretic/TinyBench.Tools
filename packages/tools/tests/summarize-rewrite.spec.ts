@@ -57,6 +57,23 @@ test('on this device: key points of a pasted text, streamed from the local model
   await expect(page.getByRole('button', { name: 'Copy' })).toBeVisible();
 });
 
+test('on this device: Stop while the model is still starting', async ({ page }) => {
+  await openTool(page, 'summarize-rewrite');
+  await seedDouble(page);
+  let start = () => {};
+  const waiting = new Promise<void>((asked) => page.route('**/vendor/ort/*.wasm', async (route) => { asked(); await new Promise<void>((r) => { start = r; }); await route.continue(); }));
+  await page.reload();
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready', { timeout: 30_000 });
+  await page.getByRole('button', { name: 'Try a sample' }).click();
+  await page.getByRole('button', { name: 'Key points' }).click();
+  await expect(page.getByText('Starting the model…')).toBeVisible();
+  await waiting;
+  await page.getByRole('button', { name: 'Stop' }).click();
+  start();
+  await expect(page.getByRole('button', { name: 'Key points' })).toBeEnabled({ timeout: 30_000 });
+  await expect(page.getByTestId('sr-result')).toBeHidden(); // no answer was written
+});
+
 test('your provider: grammar fix shown as a word diff; only the text is sent', async ({ page }) => {
   const bodies = await withProvider(page, () => ['Sure! Here is the corrected text:\n\n', 'They’re going to the store tomorrow, ', 'and we’ll meet them there.']);
   await openTool(page, 'summarize-rewrite');

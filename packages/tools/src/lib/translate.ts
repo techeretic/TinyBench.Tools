@@ -10,15 +10,8 @@ type Session = Pick<Ort.InferenceSession, 'run'>;
 
 export type Lang = 'en' | 'es' | 'fr' | 'de' | 'hi' | 'ja';
 
-export const LANGS: { id: Lang; name: string }[] = [
-  { id: 'en', name: 'English' },
-  { id: 'es', name: 'Spanish' },
-  { id: 'fr', name: 'French' },
-  { id: 'de', name: 'German' },
-  { id: 'hi', name: 'Hindi' },
-  { id: 'ja', name: 'Japanese' },
-];
-export const langName = (l: Lang) => LANGS.find((x) => x.id === l)!.name;
+/** Their names come from the browser (languageName in ../i18n). */
+export const LANGS: Lang[] = ['en', 'es', 'fr', 'de', 'hi', 'ja'];
 
 /** The pairs with a model. Others go through English. */
 export const PAIRS = ['en-es', 'es-en', 'en-fr', 'fr-en', 'en-de', 'de-en', 'en-hi', 'hi-en', 'ja-en'] as const;
@@ -36,15 +29,17 @@ export function route(from: Lang, to: Lang): Pair[] | null {
 
 /* ---------- Language detection ---------- */
 
-const STOP: Record<'en' | 'es' | 'fr' | 'de', string[]> = {
-  en: ['the', 'and', 'is', 'are', 'of', 'to', 'in', 'that', 'it', 'you', 'with', 'for', 'this', 'was', 'have', 'on', 'not', 'be', 'we', 'they'],
+/** Portuguese has no model, but it has to be known, or it is taken for Spanish. */
+const STOP: Record<'en' | 'es' | 'fr' | 'de' | 'pt', string[]> = {
+  en: ['the', 'and', 'is', 'are', 'of', 'to', 'in', 'that', 'it', 'you', 'with', 'for', 'this', 'was', 'have', 'on', 'not', 'be', 'we', 'they', 'as', 'do'],
   es: ['el', 'la', 'los', 'las', 'de', 'que', 'y', 'en', 'un', 'una', 'es', 'por', 'con', 'para', 'del', 'se', 'no', 'lo', 'como', 'pero', 'está'],
   fr: ['le', 'la', 'les', 'de', 'des', 'et', 'est', 'un', 'une', 'que', 'qui', 'dans', 'pour', 'pas', 'sur', 'avec', 'ce', 'il', 'nous', 'vous', 'du', 'au'],
   de: ['der', 'die', 'das', 'und', 'ist', 'nicht', 'ein', 'eine', 'zu', 'mit', 'den', 'von', 'sie', 'wir', 'ich', 'auf', 'für', 'dem', 'auch', 'es', 'sind'],
+  pt: ['o', 'os', 'as', 'de', 'que', 'e', 'em', 'um', 'uma', 'é', 'por', 'com', 'para', 'do', 'da', 'dos', 'das', 'na', 'não', 'se', 'ao', 'mais', 'como', 'mas', 'está', 'são', 'você'],
 };
 
 /** The language of a text, from its script, then its most common little words. */
-export function detect(text: string): Lang | null {
+export function detect(text: string): Lang | 'pt' | null {
   const sample = text.slice(0, 4000);
   const count = (re: RegExp) => (sample.match(re) ?? []).length;
   const letters = count(/\p{L}/gu);
@@ -57,7 +52,7 @@ export function detect(text: string): Lang | null {
     return [l, words.filter((w) => set.has(w)).length] as const;
   });
   // Letters that only some of these languages use tip close calls.
-  const bonus: Record<string, number> = { es: count(/[ñ¿¡]/g) * 3, fr: count(/[çœèêëàâîôû]/g), de: count(/[äöüß]/g) * 2, en: 0 };
+  const bonus: Record<string, number> = { es: count(/[ñ¿¡]/g) * 3, fr: count(/[çœèêëàâîôû]/g), de: count(/[äöüß]/g) * 2, pt: count(/[ãõ]/g) * 3 + count(/[çâêô]/g), en: 0 };
   score.sort((a, b) => b[1] + bonus[b[0]] - (a[1] + bonus[a[0]]));
   return score[0][1] + bonus[score[0][0]] > 0 ? score[0][0] : 'en';
 }
@@ -198,7 +193,7 @@ const int64 = (ort: OrtLike, a: number[], dims: number[]) => new ort.Tensor('int
  * Translates one sentence's token ids (greedy: the most likely next token every step).
  * Returns the output token ids, without the start and end tokens.
  */
-export async function translateIds(ort: OrtLike, encoder: Session, decoder: Session, cfg: MtConfig, ids: number[], opts: { maxNew?: number; onToken?: (id: number) => boolean | void } = {}): Promise<number[]> {
+export async function translateIds(ort: OrtLike, encoder: Session, decoder: Session, cfg: MtConfig, ids: number[], opts: { maxNew?: number; onToken?: (id: number) => boolean | void | Promise<boolean | void> } = {}): Promise<number[]> {
   const n = ids.length;
   const mask = int64(ort, ids.map(() => 1), [1, n]);
   const enc = await encoder.run({ input_ids: int64(ort, ids, [1, n]), attention_mask: mask });
@@ -235,7 +230,7 @@ export async function translateIds(ort: OrtLike, encoder: Session, decoder: Sess
     }
     if (best === cfg.eos) break;
     out.push(best);
-    if (opts.onToken?.(best) === false) break;
+    if ((await opts.onToken?.(best)) === false) break;
     token = best;
   }
   return out;

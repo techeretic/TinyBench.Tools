@@ -1,0 +1,30 @@
+{
+  "english": "<b>Las descripciones están solo en inglés.</b> El modelo no puede escribir texto alternativo en otros idiomas, así que tradúcelo antes de usarlo en una página en español.",
+  "longer": "Descripción más larga",
+  "tags": "Palabras clave",
+  "drop": "Suelta imágenes o <u>elígelas</u>",
+  "skipped": "Algunos archivos no eran imágenes y se omitieron.",
+  "describe": {
+    "one": "Describir la imagen",
+    "other": "Describir las imágenes"
+  },
+  "starting": "Iniciando el modelo de descripción de imágenes…",
+  "notStarted": "No se pudo iniciar el modelo de descripción de imágenes.",
+  "progress": "Describiendo las imágenes",
+  "waiting": "En espera",
+  "working": "Describiendo…",
+  "unreadable": "No se pudo leer esta imagen: {reason}",
+  "done": {
+    "one": "{n} imagen descrita en {seconds} s, en este dispositivo.",
+    "other": "{n} imágenes descritas en {seconds} s, en este dispositivo."
+  },
+  "doneStopped": {
+    "one": "{n} imagen descrita en {seconds} s, en este dispositivo. Detenido.",
+    "other": "{n} imágenes descritas en {seconds} s, en este dispositivo. Detenido."
+  },
+  "altText": "Texto alternativo",
+  "copyAlt": "Copiar el texto alternativo",
+  "copyImg": "Copiar la etiqueta {tag}",
+  "copyTag": "Copiar la palabra clave {tag}",
+  "about": "Descripción de imágenes: un modelo abierto de visión y lenguaje de 230 millones de parámetros (MIT), que funciona en este dispositivo. Las descripciones de la IA pueden omitir o malinterpretar detalles: revisa el texto alternativo antes de publicarlo y añade lo que importa en su contexto, como nombres o el texto de la imagen."
+}

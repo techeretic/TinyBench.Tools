@@ -1,0 +1,30 @@
+{
+  "english": "<b>Die Beschreibungen gibt es nur auf Englisch.</b> Das Modell kann keinen Alt-Text in anderen Sprachen schreiben. Übersetze ihn, bevor du ihn auf einer deutschen Seite verwendest.",
+  "longer": "Längere Beschreibung",
+  "tags": "Schlagwörter",
+  "drop": "Bilder ablegen oder <u>auswählen</u>",
+  "skipped": "Einige Dateien waren keine Bilder und wurden übersprungen.",
+  "describe": {
+    "one": "Bild beschreiben",
+    "other": "Bilder beschreiben"
+  },
+  "starting": "Modell für Bildbeschreibungen wird gestartet …",
+  "notStarted": "Das Modell für Bildbeschreibungen konnte nicht gestartet werden.",
+  "progress": "Bilder werden beschrieben",
+  "waiting": "Wartet",
+  "working": "Wird beschrieben …",
+  "unreadable": "Dieses Bild konnte nicht gelesen werden: {reason}",
+  "done": {
+    "one": "{n} Bild in {seconds} s beschrieben, auf diesem Gerät.",
+    "other": "{n} Bilder in {seconds} s beschrieben, auf diesem Gerät."
+  },
+  "doneStopped": {
+    "one": "{n} Bild in {seconds} s beschrieben, auf diesem Gerät. Gestoppt.",
+    "other": "{n} Bilder in {seconds} s beschrieben, auf diesem Gerät. Gestoppt."
+  },
+  "altText": "Alt-Text",
+  "copyAlt": "Alt-Text kopieren",
+  "copyImg": "{tag}-Tag kopieren",
+  "copyTag": "Schlagwort {tag} kopieren",
+  "about": "Bildbeschreibung: ein offenes Bild-Sprach-Modell mit 230 Millionen Parametern (MIT), das auf diesem Gerät läuft. KI-Beschreibungen können Details übersehen oder falsch deuten: Prüfe den Alt-Text, bevor du ihn veröffentlichst, und ergänze, was im Zusammenhang wichtig ist, etwa Namen oder Text im Bild."
+}

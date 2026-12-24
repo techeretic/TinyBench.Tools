@@ -1,0 +1,20 @@
+{
+  "model": "Modelo",
+  "small": "Pequeño (más rápido, menos preciso)",
+  "better": "Mejor (necesita una buena GPU)",
+  "smallNote": "Un modelo de lenguaje pequeño que funciona en este dispositivo: es rápido, pero sigue las instrucciones de forma aproximada y puede equivocarse en los detalles. Funciona sin GPU (con lentitud). Se descarga una sola vez y se comparte con las demás herramientas de texto con IA.",
+  "betterNote": "Un modelo más grande que escribe mejor. Necesita WebGPU con soporte de 16 bits, como el de los Mac recientes y las GPU de escritorio. Se descarga una sola vez y se comparte con las demás herramientas de texto con IA.",
+  "setUp": "Configura un proveedor (tu propia clave o un servidor local) en <link>AI Chat</link> y vuelve aquí.",
+  "provider": "Proveedor (configurado en AI Chat)",
+  "sends": "Envía {what} a <b>{host}</b>, directamente desde tu navegador. No se envía nada más.",
+  "providerReads": "Tu proveedor de IA puede leer todo lo que le envías, y puede conservarlo o usarlo para entrenar IA. Consulta antes sus condiciones de privacidad y no incluyas nada que no quieras que vea. TinyBench nunca recibe nada de eso.",
+  "localReads": "Este servidor de IA funciona en tu propio dispositivo. Si pasa tu texto a otro servicio, ese servicio puede leerlo. TinyBench nunca recibe nada de eso.",
+  "dropProvider": "Añadir un archivo no envía nada. Su texto se envía a tu proveedor de IA solo cuando pides un resultado.",
+  "addKey": "Primero añade la clave de este proveedor en <link>AI Chat</link>.",
+  "chooseFirst": "Elige primero un proveedor.",
+  "doneHere": {
+    "one": "{n} palabra o fragmento en {seconds} s, en este dispositivo",
+    "other": "{n} palabras y fragmentos en {seconds} s, en este dispositivo"
+  },
+  "doneBy": "Por {provider}"
+}

@@ -12,6 +12,8 @@ export default {
   clear: 'Clear',
   cancel: 'Cancel',
   reset: 'Reset',
+  /** Stops what the tool is doing. What is already there stays. */
+  stop: 'Stop',
   saving: 'Saving…',
   // Drop area
   dropFiles: 'Drop files here, or <u>browse</u>',

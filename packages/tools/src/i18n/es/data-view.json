@@ -1,0 +1,27 @@
+{
+  "jsonResponse": "Respuesta JSON",
+  "matches": {
+    "one": "{n} coincidencia",
+    "other": "{n} coincidencias"
+  },
+  "items": {
+    "one": "{n} elemento",
+    "other": "{n} elementos"
+  },
+  "keys": {
+    "one": "{n} clave",
+    "other": "{n} claves"
+  },
+  "showMore": "Mostrar {more} más de {left}",
+  "name": "Nombre",
+  "value": "Valor",
+  "rowOn": "{table}: activar la fila {row}",
+  "rowName": "{table}: nombre de la fila {row}",
+  "rowValue": "{table}: valor de la fila {row}",
+  "rowRemove": "{table}: quitar la fila {row}",
+  "noArguments": "Esta herramienta no necesita argumentos.",
+  "badJson": "Todavía no es JSON válido.",
+  "addItem": "+ Añadir {name}",
+  "copyCode": "Copiar el código",
+  "plainCode": "texto"
+}

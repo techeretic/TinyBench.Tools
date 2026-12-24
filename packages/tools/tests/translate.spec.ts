@@ -75,6 +75,31 @@ test('a model that isn’t downloaded yet: the notice, and no translating until 
   await expect(page.getByText('goes through English')).toBeVisible();
 });
 
+test('Stop ends a long translation, and keeps what was done', async ({ page }) => {
+  await openTool(page, 'translate');
+  await seed(page, 'en-es');
+  await page.reload();
+  await page.getByLabel(/^Text/).fill('The movers are here. '.repeat(4000));
+  await ready(page);
+  await page.getByRole('button', { name: 'Translate', exact: true }).click();
+  await expect(page.getByTestId('tr-output')).toHaveValue(/HERE/);
+  await page.getByRole('button', { name: 'Stop' }).click();
+  await expect(page.getByTestId('tr-info')).toHaveText('Stopped.');
+  const out = await page.getByTestId('tr-output').inputValue();
+  expect(out.length).toBeLessThan(4000 * 21);
+  expect(out).toMatch(/^(THE MOVERS ARE HERE\. )+\s*$/); // whole sentences only
+});
+
+test('Portuguese text: says there is no model for it', async ({ page }) => {
+  await openTool(page, 'translate');
+  await page.getByLabel(/^Text/).fill('A reunião é amanhã, e não na sexta. Traga os documentos com você.');
+  await expect(page.getByLabel('From')).toContainText('Detect (Portuguese)');
+  await expect(page.getByText('Portuguese to Spanish isn’t available yet.')).toBeVisible();
+  await expect(page.getByTestId('model-panel')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Swap the languages' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Translate', exact: true })).toBeDisabled();
+});
+
 test('through English: Spanish to French uses two models', async ({ page }) => {
   await openTool(page, 'translate');
   await seed(page, 'es-en', 'en-fr');
@@ -130,6 +155,11 @@ test('language detection, routes, sentences and documents', () => {
   expect(detect('El perro come la comida que está en la mesa y no tiene hambre.')).toBe('es');
   expect(detect('Le chat est sur la table et il ne veut pas descendre avec nous.')).toBe('fr');
   expect(detect('Der Hund ist nicht im Haus, und die Katze schläft auf dem Sofa.')).toBe('de');
+  // Portuguese isn't taken for Spanish, though there is no model for it; Spanish and English stay what they are.
+  expect(detect('O cachorro come a comida que está na mesa e não tem fome.')).toBe('pt');
+  expect(detect('As caixas chegam amanhã de manhã.')).toBe('pt');
+  expect(detect('El precio de la casa no es alto para un piso en Madrid.')).toBe('es');
+  expect(detect('Do as you like, and do it as soon as we go.')).toBe('en');
   expect(detect('मुझे हिंदी में बात करना पसंद है।')).toBe('hi');
   expect(detect('今日はとても良い天気ですね。')).toBe('ja');
   expect(detect('12345 !!!')).toBeNull();

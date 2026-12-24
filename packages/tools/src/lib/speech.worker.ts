@@ -12,6 +12,7 @@
 import type * as Ort from 'onnxruntime-web';
 import { RATE, SpeechModel, WINDOW, makeVocab, type Options } from './speech';
 import { CodedError, errorReply } from '../i18n/errors';
+import { letMessagesIn } from './let-messages-in';
 
 let ort: typeof Ort;
 let model: SpeechModel | null = null;
@@ -60,6 +61,7 @@ self.onmessage = async (e: MessageEvent) => {
       const opts: Options & { language: string } = { language, task: m.task };
       let pos = 0;
       while (pos < audio.length - RATE / 2) {
+        await letMessagesIn();
         if (cancelled) { self.postMessage({ type: 'cancelled' }); return; }
         const { segments, consumed } = await model.window(audio.subarray(pos, pos + WINDOW), pos / RATE, opts);
         pos = Math.min(audio.length, pos + Math.round(consumed * RATE));

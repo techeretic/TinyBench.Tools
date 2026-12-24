@@ -43,6 +43,36 @@ async function ready(page: Page) {
 
 const TEXT = 'Hello world. This is a test! Hello to the world, again.';
 
+test('Stop ends the making of speech, not only the sound', async ({ page }) => {
+  await openTool(page, 'text-to-speech');
+  await seed(page);
+  await page.reload();
+  await ready(page);
+  await page.getByLabel('Text', { exact: true }).fill('Hello world. '.repeat(3000));
+  // The stand-in makes a thousand sentences a second, so Stop is pressed by the page itself, as soon as the first is there.
+  await page.evaluate(() => {
+    const watch = new MutationObserver(() => {
+      if (!document.querySelector('.tts-sentence:enabled')) return;
+      watch.disconnect();
+      [...document.querySelectorAll('button')].find((b) => b.textContent === 'Stop')!.click();
+    });
+    watch.observe(document.body, { childList: true, subtree: true, attributes: true });
+  });
+  await page.getByRole('button', { name: 'Read aloud' }).click();
+  await expect(page.getByTestId('tts-info')).toHaveText('Stopped.');
+  await expect(page.getByTestId('tts-reading').getByRole('button').last()).toBeDisabled(); // never made
+  // Reading it again makes the rest too, instead of playing the part that was made.
+  await page.getByRole('button', { name: 'Read aloud' }).click();
+  await expect(page.getByTestId('tts-info')).toContainText('of speech made in', { timeout: 30_000 });
+  await expect(page.getByTestId('tts-reading').getByRole('button').last()).toBeEnabled();
+});
+
+test('a length just under a minute is 1:00, not 0:60', async ({ page }) => {
+  await openTool(page, 'text-to-speech');
+  await page.getByLabel('Text', { exact: true }).fill('word '.repeat(159)); // 59.6 seconds
+  await expect(page.getByText('159 words, about 1:00 to read')).toBeVisible();
+});
+
 test('reads sentence by sentence with the sentence highlighted, then downloads WAV and MP3', async ({ page }) => {
   await openTool(page, 'text-to-speech');
   await seed(page);

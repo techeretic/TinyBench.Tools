@@ -1533,7 +1533,7 @@
         "aiPhotos",
         {
           "q": "Ele encontra todos os rostos?",
-          "a": "Ele encontra rostos nítidos de a maioria dos tamanhos, inclusive os pequenos em fotos de grupo, que ele procura em partes sobrepostas da foto. Rostos virados, minúsculos ou parcialmente escondidos podem passar despercebidos, então confira o resultado e desenhe uma caixa sobre o que não foi detectado."
+          "a": "Ele encontra rostos nítidos da maioria dos tamanhos, inclusive os pequenos em fotos de grupo, que ele procura em partes sobrepostas da foto. Rostos virados, minúsculos ou parcialmente escondidos podem passar despercebidos, então confira o resultado e desenhe uma caixa sobre o que não foi detectado."
         },
         {
           "q": "Dá para desfazer um desfoque?",
@@ -2755,6 +2755,307 @@
         {
           "q": "Tem som?",
           "a": "Não. O GIF não tem faixa de áudio."
+        }
+      ]
+    },
+    "transcribe-audio": {
+      "name": "Transcrever áudio e vídeo",
+      "summary": "Transforme fala em texto e legendas com IA que roda no seu dispositivo. Nada é enviado.",
+      "description": "Transforme a fala de um arquivo de áudio ou vídeo, ou de uma gravação do seu microfone, em uma transcrição com marcações de tempo, usando um modelo de reconhecimento de fala que roda no seu navegador. Ele detecta o idioma (são quase 100, entre eles o português) ou usa o que você escolher, pode traduzir para o inglês e salva texto simples, Markdown ou legendas SRT e VTT. Clique em qualquer linha para ouvir o áudio a partir dali.",
+      "keywords": [
+        "transcrever áudio",
+        "transcrever áudio em texto",
+        "áudio para texto",
+        "converter áudio em texto",
+        "voz para texto",
+        "transcrever vídeo",
+        "vídeo para texto",
+        "gerar legendas",
+        "gerador de legendas",
+        "legenda srt",
+        "legenda vtt",
+        "transcrição",
+        "transcrição sem internet",
+        "transcrição privada",
+        "transcrever mensagem de voz",
+        "traduzir áudio para inglês"
+      ],
+      "howTo": [
+        "Escolha “Rápido”, “Equilibrado” ou “Preciso” e baixe esse modelo uma única vez.",
+        "Solte um arquivo de áudio ou vídeo, ou grave com o microfone. Depois escolha o idioma (ou deixe que ele seja detectado) e clique em “Transcrever”.",
+        "Clique em uma linha para ouvir a partir dali. Copie o texto ou baixe como texto, Markdown, SRT ou VTT."
+      ],
+      "faq": [
+        "aiRecordings",
+        {
+          "q": "Qual modelo devo escolher?",
+          "a": "“Rápido” (cerca de 41 MB) é o mais veloz e basta para fala clara. “Equilibrado” (cerca de 76 MB) erra bem menos. “Preciso” (cerca de 240 MB) é o melhor para nomes, sotaques, ruído de fundo e idiomas menos comuns, e é mais lento: combina com um computador de mesa. Cada um é baixado uma única vez e depois funciona sem conexão."
+        },
+        {
+          "q": "Quais idiomas ele reconhece?",
+          "a": "Quase 100, entre eles o português. O idioma é detectado automaticamente, ou você escolhe. Nos idiomas menos comuns, “Preciso” dá resultados melhores."
+        },
+        {
+          "q": "Qual pode ser a duração de uma gravação?",
+          "a": "Gravações longas são transcritas em trechos de 30 segundos. O progresso aparece durante o trabalho, e as linhas surgem assim que ficam prontas. O limite é a memória do seu dispositivo: uma hora de áudio precisa de cerca de 250 MB enquanto é transcrita. Você pode parar a qualquer momento e ficar com o que já está pronto."
+        },
+        {
+          "q": "Ele cria legendas para um vídeo?",
+          "a": "Sim. Solte o vídeo, transcreva e baixe SRT ou VTT. A maioria dos players, editores e sites de vídeo aceita os dois. As linhas acompanham a fala com uma margem de alguns décimos de segundo."
+        },
+        {
+          "q": "Ele traduz?",
+          "a": "Ele pode traduzir para o inglês a fala de qualquer um dos idiomas aceitos: escolha “Traduzir para o inglês”. Estes modelos não traduzem para outros idiomas."
+        }
+      ]
+    },
+    "translate": {
+      "name": "Tradutor",
+      "summary": "Traduza textos, documentos e legendas no seu dispositivo entre inglês, espanhol, francês, alemão e hindi, e a partir do japonês. Não traduz português.",
+      "description": "Traduza textos com privacidade, no seu navegador: nada é enviado. Esta ferramenta não traduz de nem para o português: ela funciona entre inglês, espanhol, francês, alemão e hindi, e a partir do japonês. Chinês e coreano também não estão disponíveis. Cole um texto ou solte um arquivo .txt, Markdown, .srt ou .vtt. O idioma é detectado para você. As legendas mantêm exatamente os números e os tempos, então você pode transcrever um vídeo e depois traduzir as legendas; o Markdown mantém os blocos de código, os links e a formatação. Cada par de idiomas é um modelo de tradução pequeno, baixado uma única vez e usado depois sem conexão.",
+      "keywords": [
+        "tradutor",
+        "traduzir texto",
+        "tradutor offline",
+        "tradutor sem internet",
+        "tradutor privado",
+        "traduzir legendas",
+        "traduzir srt",
+        "traduzir vtt",
+        "tradutor inglês espanhol",
+        "traduzir espanhol para inglês",
+        "traduzir inglês para francês",
+        "traduzir inglês para alemão",
+        "traduzir japonês para inglês",
+        "traduzir markdown",
+        "traduzir documentos"
+      ],
+      "howTo": [
+        "Escolha o idioma de destino (o idioma do seu texto é detectado). O português não está disponível.",
+        "Baixe o modelo de tradução desses dois idiomas, uma única vez.",
+        "Cole um texto ou solte um arquivo .txt, .md, .srt ou .vtt e clique em “Traduzir”. Copie o texto ou baixe o arquivo traduzido."
+      ],
+      "faq": [
+        {
+          "q": "Meu texto é enviado para algum lugar?",
+          "a": "Não. A tradução é feita no seu dispositivo. Só o modelo é baixado, uma única vez, do repositório de modelos; depois disso, funciona sem conexão."
+        },
+        {
+          "q": "Dá para traduzir para o português?",
+          "a": "Não. Ainda não há um modelo de português nesta ferramenta, nem de chinês ou coreano."
+        },
+        {
+          "q": "Quais idiomas estão disponíveis?",
+          "a": "Do inglês para espanhol, francês, alemão e hindi e vice-versa, e do japonês para o inglês. Outras combinações, como do espanhol para o francês, passam pelo inglês com dois modelos. Não dá para traduzir para o japonês."
+        },
+        {
+          "q": "As legendas mantêm os tempos?",
+          "a": "Sim. Os números, os tempos e os ajustes ficam exatamente iguais; só as palavras mudam, divididas no mesmo número de linhas."
+        },
+        {
+          "q": "A tradução é boa?",
+          "a": "Serve para entender o sentido e para textos do dia a dia. Ela trabalha frase por frase e pode errar expressões, nomes ou o contexto, então peça a uma pessoa que revise as traduções importantes."
+        },
+        {
+          "q": "Quais modelos ela usa?",
+          "a": "Os modelos de tradução OPUS-MT da Universidade de Helsinque, com licença Apache-2.0 (do inglês para o alemão: CC-BY-4.0)."
+        }
+      ]
+    },
+    "alt-text": {
+      "name": "Gerador de texto alternativo",
+      "summary": "Escreva em inglês o texto alternativo, as descrições e as palavras-chave das suas imagens, com IA no seu dispositivo.",
+      "description": "Solte suas imagens e receba, em inglês, um texto alternativo para a web, uma descrição mais longa e palavras-chave. Quem escreve é um pequeno modelo de IA que funciona no seu navegador: suas imagens nunca são enviadas. O modelo só escreve em inglês, então você precisa traduzir o resultado para uma página em português. O texto alternativo tem no máximo 125 caracteres, para que os leitores de tela o leiam de uma vez, e você pode editá-lo antes de copiar, sozinho ou como uma tag <img> pronta. Descreva uma pasta inteira de uma vez e exporte os resultados em CSV ou JSON.",
+      "keywords": [
+        "texto alternativo",
+        "gerador de texto alternativo",
+        "alt text",
+        "atributo alt",
+        "texto alt para imagens",
+        "texto alternativo em inglês",
+        "descrever imagem",
+        "descrição de imagens com ia",
+        "palavras-chave para imagens",
+        "tags para fotos",
+        "acessibilidade web",
+        "texto alternativo em lote",
+        "descrever imagem offline"
+      ],
+      "howTo": [
+        "Baixe uma única vez o modelo de descrição de imagens (depois ele funciona sem conexão).",
+        "Solte uma ou várias imagens, escolha se também quer uma descrição mais longa e palavras-chave e clique em “Descrever a imagem”.",
+        "Edite ou traduza o texto alternativo, se precisar. Depois copie o texto ou a tag <img>, ou exporte tudo em CSV ou JSON."
+      ],
+      "faq": [
+        {
+          "q": "Minhas imagens são enviadas?",
+          "a": "Não. O modelo funciona no seu navegador, então suas imagens nunca saem do seu dispositivo. Só o modelo é baixado, uma única vez."
+        },
+        {
+          "q": "Ele escreve em português?",
+          "a": "Não. O modelo só escreve em inglês. Traduza o resultado antes de usá-lo em uma página em português. A ferramenta “Tradutor” do TinyBench ainda não traduz para o português."
+        },
+        {
+          "q": "Por que 125 caracteres?",
+          "a": "Os leitores de tela leem o texto alternativo de uma vez, e muitos guias recomendam que ele seja curto, com cerca de 125 caracteres. A ferramenta sempre respeita esse limite, corta em uma pausa natural e deixa você editar o texto."
+        },
+        {
+          "q": "O texto alternativo está sempre certo?",
+          "a": "É um bom primeiro rascunho. O modelo pode deixar passar detalhes ou ler errado o texto da imagem, e não sabe por que ela está na sua página. Confira e acrescente o que importa, como nomes ou o que a imagem quer mostrar."
+        },
+        {
+          "q": "Posso processar muitas imagens de uma vez?",
+          "a": "Sim. Solte um lote: elas são descritas uma depois da outra, e você pode exportar os nomes dos arquivos com o texto alternativo, as descrições e as palavras-chave em CSV ou JSON."
+        },
+        {
+          "q": "Qual modelo ele usa?",
+          "a": "Um modelo aberto de visão e linguagem com cerca de 230 milhões de parâmetros, licença MIT e pesos de 8 bits (cerca de 260 MB), que funciona no processador."
+        }
+      ]
+    },
+    "text-to-speech": {
+      "name": "Converter texto em voz",
+      "summary": "Transforme texto em voz no seu dispositivo: vozes naturais em inglês, com download em WAV ou MP3, e as vozes do navegador para português e outros idiomas.",
+      "description": "Digite ou cole um texto e ouça a leitura em voz alta. As vozes naturais, americanas e britânicas, só leem em inglês: quem as cria é um pequeno modelo de voz que funciona no seu navegador, então esse texto não sai do seu dispositivo. Para português e outros idiomas, ou para começar na hora sem baixar nada, use as vozes integradas do seu navegador; algumas enviam o texto a um serviço on-line. Textos longos são lidos frase por frase, com a frase atual destacada, e você pode começar de qualquer uma. Com as vozes naturais, dá para baixar a leitura inteira em um único arquivo WAV ou MP3.",
+      "keywords": [
+        "texto em voz",
+        "converter texto em voz",
+        "texto para fala",
+        "ler texto em voz alta",
+        "leitor de texto",
+        "tts",
+        "texto em áudio",
+        "texto para mp3",
+        "texto para wav",
+        "voz em inglês",
+        "pronúncia em inglês",
+        "voz com ia",
+        "texto em voz grátis",
+        "texto em voz offline",
+        "síntese de voz"
+      ],
+      "howTo": [
+        "Escolha uma voz e uma velocidade. Para as vozes naturais (só em inglês), baixe uma vez o modelo de voz; para português, escolha “Vozes do navegador”.",
+        "Digite ou cole o texto e clique em “Ler em voz alta”. A fala começa quando a primeira frase fica pronta; a frase que está sendo lida aparece destacada.",
+        "Selecione qualquer frase para ler a partir dela. Com as vozes naturais, você também pode baixar a leitura inteira em WAV ou MP3."
+      ],
+      "faq": [
+        {
+          "q": "Meu texto é enviado para algum lugar?",
+          "a": "Com as vozes naturais, não: o modelo de voz funciona no seu navegador e o texto nunca sai do seu dispositivo. Só o modelo é baixado, uma única vez. Algumas vozes do navegador são serviços on-line, então, para textos privados, use as vozes naturais."
+        },
+        {
+          "q": "Quais idiomas ele lê?",
+          "a": "As vozes naturais só leem em inglês, com sotaque americano ou britânico. As vozes do navegador cobrem os idiomas que o seu dispositivo oferece, em geral também o português."
+        },
+        {
+          "q": "Posso baixar o áudio?",
+          "a": "Sim, com as vozes naturais: a leitura inteira é baixada em um arquivo WAV ou em um MP3 menor, que tocam em qualquer dispositivo. As vozes do navegador só podem ser ouvidas, não salvas."
+        },
+        {
+          "q": "Que tamanho o texto pode ter?",
+          "a": "O que você quiser. Ele é lido frase por frase, e a reprodução começa assim que a primeira frase fica pronta, enquanto o resto é criado."
+        },
+        {
+          "q": "Qual modelo ele usa?",
+          "a": "Um modelo de voz aberto com 82 milhões de parâmetros e um dicionário aberto de pronúncia do inglês, os dois com licença Apache-2.0, que funcionam no processador."
+        }
+      ]
+    },
+    "summarize-rewrite": {
+      "name": "Resumir e reescrever textos",
+      "summary": "Resuma, reescreva, corrija a gramática ou transforme um texto em e-mail, com IA no seu dispositivo.",
+      "description": "Cole um texto ou solte um documento e escolha uma ação: um resumo curto, os pontos principais ou uma única frase; reescrever de forma mais curta, mais amigável ou mais formal; corrigir a gramática; transformar em e-mail ou post curto; ou extrair a lista de tarefas. Um modelo de linguagem funciona no seu dispositivo, então seu texto não sai dele; ou use o provedor de IA que você configurou no AI Chat. As instruções para a IA estão em inglês, então com textos em português o resultado pode sair em inglês ou ser menos preciso, principalmente com o modelo pequeno. As reescritas mostram exatamente o que mudou, palavra por palavra. Documentos longos são processados por partes.",
+      "keywords": [
+        "resumir texto",
+        "resumidor de texto",
+        "resumir com ia",
+        "reescrever texto",
+        "parafrasear",
+        "corrigir gramática",
+        "corretor gramatical",
+        "texto mais formal",
+        "transformar texto em e-mail",
+        "extrair tarefas",
+        "resumir pdf",
+        "resumo offline",
+        "ia privada para escrever"
+      ],
+      "howTo": [
+        "Escolha “IA neste dispositivo” (o modelo é baixado uma única vez) ou seu próprio provedor de IA.",
+        "Cole seu texto ou solte um arquivo PDF, de texto ou Markdown.",
+        "Escolha uma ação, como “Pontos principais”, “Corrigir a gramática” ou “E-mail”. O resultado aparece enquanto é escrito; pare quando quiser e copie."
+      ],
+      "faq": [
+        {
+          "q": "Meu texto é enviado para algum lugar?",
+          "a": "Com “IA neste dispositivo”, não: o modelo funciona no seu navegador e o texto nunca sai dele. Se você escolher seu próprio provedor de IA, o texto vai direto do seu navegador para esse provedor e para nenhum outro lugar."
+        },
+        {
+          "q": "Meu provedor de IA pode ver o que eu envio?",
+          "a": "Sim. Se você usa seu próprio provedor de IA, ele pode ler tudo o que você envia, e pode guardar ou usar para treinar IA. Isso depende dos termos de privacidade dele, então confira antes. O TinyBench nunca recebe nada disso. Um modelo no seu próprio dispositivo evita isso."
+        },
+        {
+          "q": "Funciona com textos em português?",
+          "a": "Você pode colar textos em qualquer idioma, mas as instruções para a IA estão em inglês e os modelos pequenos escrevem melhor em inglês. O resultado pode sair em inglês: confira sempre."
+        },
+        {
+          "q": "Que tamanho o texto pode ter?",
+          "a": "O que você quiser. Textos longos são processados por partes: os resumos são feitos com os pontos principais de cada parte, e as reescritas, parte por parte."
+        },
+        {
+          "q": "Qual modelo funciona no meu dispositivo?",
+          "a": "Um modelo de linguagem aberto e pequeno (Apache-2.0), baixado uma única vez e guardado no seu navegador. Ele é compartilhado com “Pergunte aos seus documentos”, então você só baixa uma vez. Com WebGPU, é mais rápido."
+        },
+        {
+          "q": "Posso ver o que mudou na reescrita?",
+          "a": "Sim. As reescritas e correções mostram riscadas as palavras removidas e destacadas as novas. Desmarque “Mostrar as mudanças” para ver o texto limpo."
+        }
+      ]
+    },
+    "ask-documents": {
+      "name": "Pergunte aos seus documentos",
+      "summary": "Faça perguntas sobre seus PDFs e anotações e receba respostas com a página de origem, no seu dispositivo. Funciona melhor em inglês.",
+      "description": "Solte arquivos PDF, de texto ou Markdown e faça perguntas sobre eles. Um pequeno modelo de busca com IA lê seus documentos no navegador e encontra os trechos que respondem à sua pergunta, cada um com um link para a página. A busca funciona melhor com documentos e perguntas em inglês; em português, ela pode deixar passar trechos. Para uma resposta escrita, use um modelo de linguagem que funciona no seu dispositivo, ou o provedor de IA que você configurou no AI Chat, que recebe sua pergunta, os trechos correspondentes e os nomes dos arquivos deles. PDFs digitalizados podem ser lidos antes com OCR.",
+      "keywords": [
+        "perguntar a um pdf",
+        "chat com pdf",
+        "perguntas sobre documentos",
+        "buscar em pdf",
+        "buscar por significado",
+        "busca semântica",
+        "ia para documentos",
+        "ia para pdf offline",
+        "ia privada para documentos",
+        "resumir pdf",
+        "analisar pdf com ia",
+        "rag local"
+      ],
+      "howTo": [
+        "Baixe uma única vez o modelo de busca (cerca de 24 MB) e solte seus documentos; eles são indexados no navegador.",
+        "Escolha como responder: “Só busca”, “IA neste dispositivo” ou “Seu provedor de IA”.",
+        "Faça uma pergunta. A resposta mostra as fontes; abra uma para ir até aquela página."
+      ],
+      "faq": [
+        {
+          "q": "Meus documentos são enviados?",
+          "a": "Não. A leitura, a indexação e a busca acontecem no seu navegador, e o índice fica apenas nesta aba. Com “IA neste dispositivo”, nada sai do seu computador. Com “Seu provedor de IA”, são enviados para o endereço que você configurou no AI Chat a sua pergunta, os poucos trechos correspondentes e os nomes dos arquivos e números de página ou linha de onde eles vêm. Um documento curto pode caber inteiro nesses trechos. Nada mais dos seus arquivos é enviado."
+        },
+        {
+          "q": "Meu provedor de IA pode ver o que eu envio?",
+          "a": "Sim. Se você usa seu próprio provedor de IA, ele pode ler tudo o que você envia, e pode guardar ou usar para treinar IA. Isso depende dos termos de privacidade dele, então confira antes. O TinyBench nunca recebe nada disso. Um modelo no seu próprio dispositivo evita isso."
+        },
+        {
+          "q": "Funciona com documentos em português?",
+          "a": "Em parte. O modelo de busca aprendeu com textos em inglês, então em português ele pode deixar passar trechos, principalmente se a sua pergunta usa palavras diferentes das do documento. A resposta da IA pode sair em inglês."
+        },
+        {
+          "q": "As respostas são boas?",
+          "a": "Os modelos no dispositivo são pequenos: bons para encontrar e repetir fatos que estão nos seus documentos, mais fracos em raciocínios longos. As fontes são sempre mostradas, então confira. Para perguntas mais difíceis, use seu próprio provedor de IA, ou “Só busca” para ler os trechos você mesmo."
+        },
+        {
+          "q": "O que ele consegue ler?",
+          "a": "PDFs com texto, texto simples e arquivos Markdown. Páginas de PDF digitalizadas podem ser lidas antes com OCR, na própria ferramenta."
         }
       ]
     }

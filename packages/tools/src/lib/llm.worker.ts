@@ -13,6 +13,7 @@ import type * as Ort from 'onnxruntime-web';
 import { Bpe } from './tokenizers';
 import { generate, llmConfig, type LlmConfig } from './llm';
 import { CodedError, errorReply } from '../i18n/errors';
+import { letMessagesIn } from './let-messages-in';
 
 let ort: typeof Ort;
 let session: Ort.InferenceSession | null = null;
@@ -58,10 +59,10 @@ self.onmessage = async (e: MessageEvent) => {
       let last = 0;
       const out = await generate(ort, session, cfg, tok.encode(m.prompt), {
         maxNew: m.maxNew ?? 512,
-        onToken: (id) => {
+        onToken: async (id) => {
           ids.push(id);
           // Send text a few times a second, not on every token; hold back a split character.
-          if (performance.now() - last > 120) { last = performance.now(); self.postMessage({ type: 'text', text: tok!.decode(ids).replace(/�+$/, '') }); }
+          if (performance.now() - last > 120) { last = performance.now(); self.postMessage({ type: 'text', text: tok!.decode(ids).replace(/�+$/, '') }); await letMessagesIn(); }
           return !cancelled;
         },
       });

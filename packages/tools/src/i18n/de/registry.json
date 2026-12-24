@@ -2453,7 +2453,7 @@
         },
         {
           "q": "Was wird gefunden?",
-          "a": "In englischen Texten: Namen, E-Mails, Telefonnummern, Anschriften und Postleitzahlen, Orte und Organisationen, Kartennummern, IBANs, Kontonummern und Routing-Nummern von US-Banken, Ausweis- und Steuernummern (Sozialversicherungsnummer der USA, britische National-Insurance-Nummer, kanadische SIN, indische Aadhaar- und PAN-Nummern sowie Reisepass- und Führerscheinnummern nach einer englischen Beschriftung), IP-Adressen, API-Schlüssel, Tokens, private Schlüssel, Passwörter und Geburtsdaten."
+          "a": "In englischen Texten: Namen, E-Mails, Telefonnummern, Anschriften und Postleitzahlen, Orte und Organisationen, Kartennummern, IBANs, Kontonummern und Routing-Nummern von US-Banken, Identifikationsnummern (Sozialversicherungsnummer der USA, britische National-Insurance-Nummer, kanadische SIN, indische Aadhaar- und PAN-Nummern sowie Reisepass- und Führerscheinnummern nach einer englischen Beschriftung), IP-Adressen, API-Schlüssel, Tokens, private Schlüssel, Passwörter und Geburtsdaten."
         },
         {
           "q": "Kann ich Namen schwärzen, ohne das Modell herunterzuladen?",
@@ -2818,6 +2818,304 @@
         {
           "q": "Gibt es Ton?",
           "a": "Nein. GIF hat keine Tonspur."
+        }
+      ]
+    },
+    "transcribe-audio": {
+      "name": "Audio und Video transkribieren",
+      "summary": "Sprache in Text und Untertitel umwandeln, mit KI, die auf deinem Gerät läuft. Nichts wird hochgeladen.",
+      "description": "Wandle Gesprochenes aus einer Audio- oder Videodatei oder aus einer Aufnahme mit deinem Mikrofon in ein Transkript mit Zeitangaben um, mit einem Spracherkennungsmodell, das in deinem Browser läuft. Es erkennt die Sprache (fast 100 werden unterstützt, auch Deutsch) oder verwendet die, die du wählst, kann ins Englische übersetzen und speichert reinen Text, Markdown oder SRT- und VTT-Untertitel. Klicke auf eine Zeile, um die Aufnahme ab dort abzuspielen.",
+      "keywords": [
+        "audio transkribieren",
+        "transkription",
+        "audio in text umwandeln",
+        "sprache in text umwandeln",
+        "speech to text",
+        "video transkribieren",
+        "video in text umwandeln",
+        "untertitel erstellen",
+        "untertitel generator",
+        "srt erstellen",
+        "vtt untertitel",
+        "offline transkribieren",
+        "transkription ohne cloud",
+        "sprachnachricht in text umwandeln",
+        "interview transkribieren",
+        "audio ins englische übersetzen"
+      ],
+      "howTo": [
+        "Wähle „Schnell“, „Ausgewogen“ oder „Genau“ und lade dieses Modell einmalig herunter.",
+        "Lege eine Audio- oder Videodatei ab oder nimm mit dem Mikrofon auf. Wähle dann die Sprache (oder lass sie erkennen) und klicke auf „Transkribieren“.",
+        "Klicke auf eine Zeile, um ab dort abzuspielen. Kopiere den Text oder lade ihn als Text, Markdown, SRT oder VTT herunter."
+      ],
+      "faq": [
+        "aiRecordings",
+        {
+          "q": "Welches Modell soll ich nehmen?",
+          "a": "„Schnell“ (etwa 41 MB) ist am flottesten und reicht für deutliche Aussprache. „Ausgewogen“ (etwa 76 MB) macht merklich weniger Fehler. „Genau“ (etwa 240 MB) ist am besten für Namen, Akzente, Hintergrundgeräusche und seltenere Sprachen, aber langsamer. Es passt zu einem Desktop-Computer. Jedes Modell wird einmalig heruntergeladen und funktioniert danach offline."
+        },
+        {
+          "q": "Welche Sprachen erkennt das Tool?",
+          "a": "Fast 100, auch Deutsch. Die Sprache wird automatisch erkannt, oder du wählst sie selbst. Bei selteneren Sprachen liefert „Genau“ bessere Ergebnisse."
+        },
+        {
+          "q": "Wie lang darf eine Aufnahme sein?",
+          "a": "Lange Aufnahmen werden in Abschnitten von 30 Sekunden transkribiert. Dabei siehst du den Fortschritt, und die Zeilen erscheinen, sobald sie fertig sind. Die Grenze ist der Arbeitsspeicher deines Geräts: Eine Stunde Audio braucht während der Transkription etwa 250 MB. Du kannst jederzeit stoppen und behalten, was fertig ist."
+        },
+        {
+          "q": "Kann das Tool Untertitel für ein Video erstellen?",
+          "a": "Ja. Lege das Video ab, transkribiere es und lade SRT oder VTT herunter. Die meisten Videoplayer, Schnittprogramme und Videoportale nehmen beides an. Die Zeilen folgen dem Gesprochenen auf einige Zehntelsekunden genau."
+        },
+        {
+          "q": "Kann das Tool übersetzen?",
+          "a": "Es kann Gesprochenes aus jeder unterstützten Sprache ins Englische übersetzen: Wähle „Ins Englische übersetzen“. Andere Zielsprachen unterstützen diese Modelle nicht."
+        }
+      ]
+    },
+    "translate": {
+      "name": "Übersetzer",
+      "summary": "Texte, Dokumente und Untertitel auf deinem Gerät übersetzen: zwischen Englisch, Deutsch, Spanisch, Französisch und Hindi sowie aus dem Japanischen.",
+      "description": "Übersetze Texte privat in deinem Browser: Nichts wird hochgeladen. Füge Text ein oder lege eine .txt-, Markdown-, .srt- oder .vtt-Datei ab. Die Sprache wird für dich erkannt. Das Tool übersetzt zwischen Englisch, Deutsch, Spanisch, Französisch und Hindi sowie aus dem Japanischen; Portugiesisch, Chinesisch und Koreanisch sind nicht verfügbar. Untertitel behalten ihre Nummern und Zeiten genau bei, du kannst also ein Video transkribieren und danach die Untertitel übersetzen. Markdown behält Codeblöcke, Links und Formatierung. Für jedes Sprachpaar gibt es ein kleines Übersetzungsmodell, das einmalig heruntergeladen wird und danach offline funktioniert.",
+      "keywords": [
+        "übersetzer",
+        "text übersetzen",
+        "übersetzung",
+        "offline übersetzer",
+        "übersetzer ohne internet",
+        "privat übersetzen",
+        "untertitel übersetzen",
+        "srt übersetzen",
+        "vtt übersetzen",
+        "englisch deutsch übersetzer",
+        "deutsch englisch übersetzer",
+        "französisch deutsch übersetzen",
+        "spanisch deutsch übersetzen",
+        "dokument übersetzen",
+        "markdown übersetzen"
+      ],
+      "howTo": [
+        "Wähle die Zielsprache (die Sprache deines Textes wird erkannt).",
+        "Lade das Übersetzungsmodell für dieses Sprachpaar einmalig herunter.",
+        "Füge Text ein oder lege eine .txt-, .md-, .srt- oder .vtt-Datei ab und klicke auf „Übersetzen“. Kopiere den Text oder lade die übersetzte Datei herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Text irgendwohin gesendet?",
+          "a": "Nein. Die Übersetzung läuft auf deinem Gerät. Nur das Modell wird einmalig von der Modellplattform heruntergeladen; danach funktioniert alles offline."
+        },
+        {
+          "q": "Welche Sprachen werden unterstützt?",
+          "a": "Englisch in beide Richtungen mit Deutsch, Spanisch, Französisch und Hindi, außerdem Japanisch nach Englisch. Andere Kombinationen, etwa Deutsch nach Französisch, laufen mit zwei Modellen über das Englische. Portugiesisch, Chinesisch und Koreanisch sind nicht verfügbar, und ins Japanische kann das Tool nicht übersetzen."
+        },
+        {
+          "q": "Behalten Untertitel ihre Zeiten?",
+          "a": "Ja. Nummern, Zeiten und Einstellungen bleiben genau gleich; nur die Wörter ändern sich, verteilt auf dieselbe Zahl von Zeilen."
+        },
+        {
+          "q": "Wie gut ist die Übersetzung?",
+          "a": "Gut genug, um den Sinn zu verstehen, und für Alltagstexte. Das Tool arbeitet Satz für Satz und kann Redewendungen, Namen oder den Zusammenhang falsch wiedergeben. Lass wichtige Übersetzungen deshalb von einem Menschen prüfen."
+        },
+        {
+          "q": "Welche Modelle verwendet das Tool?",
+          "a": "Die Übersetzungsmodelle OPUS-MT der Universität Helsinki, lizenziert unter Apache-2.0 (Englisch nach Deutsch: CC-BY-4.0)."
+        }
+      ]
+    },
+    "alt-text": {
+      "name": "Alt-Text-Generator",
+      "summary": "Alt-Texte, Beschreibungen und Schlagwörter für deine Bilder auf Englisch schreiben, mit KI auf deinem Gerät.",
+      "description": "Lege Bilder ab und erhalte auf Englisch einen Alt-Text fürs Web, eine längere Beschreibung und Schlagwörter. Sie stammen von einem kleinen KI-Modell, das in deinem Browser läuft: Deine Bilder werden nie hochgeladen. Das Modell schreibt nur Englisch, für eine deutsche Seite musst du das Ergebnis also übersetzen. Der Alt-Text ist höchstens 125 Zeichen lang, damit Screenreader ihn in einem Zug vorlesen, und du kannst ihn bearbeiten, bevor du ihn kopierst: allein oder als fertiges <img>-Tag. Beschreibe einen ganzen Ordner auf einmal und exportiere die Ergebnisse als CSV oder JSON.",
+      "keywords": [
+        "alt-text generator",
+        "alternativtext",
+        "alt text erstellen",
+        "alt-attribut",
+        "bildbeschreibung",
+        "bildbeschreibung ki",
+        "alternativtext englisch",
+        "bilder beschreiben",
+        "schlagwörter für bilder",
+        "bild tags",
+        "barrierefreiheit web",
+        "alt-texte für viele bilder",
+        "bildbeschreibung offline"
+      ],
+      "howTo": [
+        "Lade das Modell für Bildbeschreibungen einmalig herunter (danach funktioniert es offline).",
+        "Lege ein oder mehrere Bilder ab, wähle, ob du auch eine längere Beschreibung und Schlagwörter möchtest, und klicke auf „Bild beschreiben“.",
+        "Bearbeite oder übersetze den Alt-Text bei Bedarf. Kopiere dann den Text oder das <img>-Tag, oder exportiere alles als CSV oder JSON."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Bilder hochgeladen?",
+          "a": "Nein. Das Modell läuft in deinem Browser, deine Bilder verlassen dein Gerät also nie. Nur das Modell wird einmalig heruntergeladen."
+        },
+        {
+          "q": "Kann das Tool Deutsch schreiben?",
+          "a": "Nein. Das Modell schreibt nur Englisch. Du kannst das Ergebnis mit dem Tool „Übersetzer“ übersetzen, das ebenfalls auf deinem Gerät läuft, und es vor dem Veröffentlichen prüfen."
+        },
+        {
+          "q": "Warum 125 Zeichen?",
+          "a": "Screenreader lesen Alt-Text in einem Zug vor, und viele Leitfäden empfehlen, ihn kurz zu halten, bei etwa 125 Zeichen. Das Tool bleibt immer darunter, kürzt an einer natürlichen Stelle, und du kannst den Text bearbeiten."
+        },
+        {
+          "q": "Stimmt der Alt-Text immer?",
+          "a": "Er ist ein guter erster Entwurf. Das Modell kann Details übersehen oder Text im Bild falsch lesen, und es weiß nicht, warum das Bild auf deiner Seite steht. Prüfe ihn und ergänze, was wichtig ist, etwa Namen oder die Aussage des Bildes."
+        },
+        {
+          "q": "Kann ich viele Bilder auf einmal bearbeiten?",
+          "a": "Ja. Lege mehrere Bilder ab: Sie werden nacheinander beschrieben, und du kannst die Dateinamen mit Alt-Text, Beschreibungen und Schlagwörtern als CSV oder JSON exportieren."
+        },
+        {
+          "q": "Welches Modell verwendet das Tool?",
+          "a": "Ein offenes Bild-Sprach-Modell mit etwa 230 Millionen Parametern, lizenziert unter MIT, mit 8-Bit-Gewichten (etwa 260 MB). Es läuft auf dem Prozessor."
+        }
+      ]
+    },
+    "text-to-speech": {
+      "name": "Text vorlesen lassen",
+      "summary": "Text auf deinem Gerät in Sprache umwandeln: natürliche Stimmen auf Englisch, als WAV oder MP3 zum Herunterladen, und Browser-Stimmen für Deutsch und andere Sprachen.",
+      "description": "Gib Text ein oder füge ihn ein und lass ihn dir vorlesen. Die natürlichen Stimmen, amerikanisch und britisch, lesen nur Englisch: Ein kleines Sprachausgabemodell erzeugt sie in deinem Browser, dieser Text verlässt dein Gerät also nicht. Für Deutsch und andere Sprachen, oder um ohne Download sofort zu starten, nimm die eingebauten Stimmen deines Browsers; manche senden den Text an einen Onlinedienst. Lange Texte werden Satz für Satz vorgelesen, der aktuelle Satz ist hervorgehoben, und du kannst bei jedem Satz beginnen. Mit den natürlichen Stimmen lädst du alles als eine WAV- oder MP3-Datei herunter.",
+      "keywords": [
+        "text vorlesen",
+        "text vorlesen lassen",
+        "text in sprache umwandeln",
+        "text to speech",
+        "tts",
+        "sprachausgabe",
+        "vorlesefunktion",
+        "text in audio umwandeln",
+        "text in mp3",
+        "text in wav",
+        "englische aussprache",
+        "englische stimme",
+        "ki stimme",
+        "text vorlesen kostenlos",
+        "sprachausgabe offline"
+      ],
+      "howTo": [
+        "Wähle eine Stimme und ein Tempo. Lade für die natürlichen Stimmen (nur Englisch) einmalig das Sprachausgabemodell herunter; wähle für Deutsch „Browser-Stimmen“.",
+        "Gib deinen Text ein oder füge ihn ein und klicke auf „Vorlesen“. Es geht los, sobald der erste Satz fertig ist; der Satz, der gerade gelesen wird, ist hervorgehoben.",
+        "Wähle einen beliebigen Satz aus, um ab dort vorzulesen. Mit den natürlichen Stimmen kannst du alles als WAV oder MP3 herunterladen."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Text irgendwohin gesendet?",
+          "a": "Nicht mit den natürlichen Stimmen: Das Sprachausgabemodell läuft in deinem Browser, und der Text verlässt dein Gerät nie. Nur das Modell wird einmalig heruntergeladen. Manche Browser-Stimmen sind Onlinedienste. Nimm für private Texte deshalb die natürlichen Stimmen."
+        },
+        {
+          "q": "Welche Sprachen kann das Tool vorlesen?",
+          "a": "Die natürlichen Stimmen lesen nur Englisch, mit amerikanischem oder britischem Akzent. Browser-Stimmen decken die Sprachen ab, die dein Gerät anbietet, meistens auch Deutsch. Sie eignen sich also auch für Texte aus dem „Übersetzer“."
+        },
+        {
+          "q": "Kann ich die Aufnahme herunterladen?",
+          "a": "Ja, mit den natürlichen Stimmen: Alles wird als eine WAV-Datei oder als kleinere MP3-Datei heruntergeladen, die auf jedem Gerät läuft. Browser-Stimmen lassen sich nur anhören, nicht speichern."
+        },
+        {
+          "q": "Wie lang darf der Text sein?",
+          "a": "So lang du möchtest. Er wird Satz für Satz vorgelesen, und die Wiedergabe beginnt, sobald der erste Satz fertig ist, während der Rest erzeugt wird."
+        },
+        {
+          "q": "Welches Modell verwendet das Tool?",
+          "a": "Ein offenes Sprachausgabemodell mit 82 Millionen Parametern und ein offenes Wörterbuch der englischen Aussprache, beide lizenziert unter Apache-2.0. Sie laufen auf dem Prozessor."
+        }
+      ]
+    },
+    "summarize-rewrite": {
+      "name": "Texte zusammenfassen und umschreiben",
+      "summary": "Texte zusammenfassen, umschreiben, Grammatik korrigieren oder in eine E-Mail umwandeln, mit KI auf deinem Gerät.",
+      "description": "Füge Text ein oder lege ein Dokument ab und wähle eine Aktion: eine kurze Zusammenfassung, die Kernpunkte oder alles in einem Satz; kürzer, freundlicher oder förmlicher umschreiben; die Grammatik korrigieren; in eine E-Mail oder einen kurzen Beitrag umwandeln; oder die Aufgaben herausziehen. Ein Sprachmodell läuft auf deinem Gerät, dein Text verlässt es also nicht. Oder du nutzt den KI-Anbieter, den du in AI Chat eingerichtet hast. Die Anweisungen an die KI sind auf Englisch: Bei deutschen Texten kann das Ergebnis englisch oder ungenauer sein, vor allem mit dem kleinen Modell. Umgeschriebene Texte zeigen Wort für Wort, was sich geändert hat. Lange Dokumente werden in Teilen bearbeitet.",
+      "keywords": [
+        "text zusammenfassen",
+        "zusammenfassung erstellen",
+        "ki zusammenfassung",
+        "text umschreiben",
+        "umformulieren",
+        "grammatik prüfen",
+        "grammatik korrigieren",
+        "text förmlicher machen",
+        "text in e-mail umwandeln",
+        "aufgaben aus text",
+        "pdf zusammenfassen",
+        "zusammenfassen offline",
+        "private ki zum schreiben"
+      ],
+      "howTo": [
+        "Wähle „KI auf diesem Gerät“ (das Modell wird einmalig heruntergeladen) oder deinen eigenen KI-Anbieter.",
+        "Füge deinen Text ein oder lege eine PDF-, Text- oder Markdown-Datei ab.",
+        "Wähle eine Aktion, etwa „Kernpunkte“, „Grammatik korrigieren“ oder „E-Mail“. Das Ergebnis erscheint, während es geschrieben wird; stoppe es jederzeit und kopiere es dann."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Text irgendwohin gesendet?",
+          "a": "Nicht mit „KI auf diesem Gerät“: Das Modell läuft in deinem Browser, und der Text verlässt ihn nie. Wenn du deinen eigenen KI-Anbieter wählst, geht der Text direkt aus deinem Browser an diesen Anbieter und nirgendwo sonst hin."
+        },
+        {
+          "q": "Kann mein KI-Anbieter sehen, was ich sende?",
+          "a": "Ja. Wenn du deinen eigenen KI-Anbieter nutzt, kann er alles lesen, was du ihm sendest, und es möglicherweise speichern oder zum Trainieren von KI verwenden. Das hängt von seinen Datenschutzbestimmungen ab, lies sie also vorher. TinyBench erhält davon nie etwas. Mit einem Modell auf deinem eigenen Gerät vermeidest du das."
+        },
+        {
+          "q": "Funktioniert das mit deutschen Texten?",
+          "a": "Du kannst Text in jeder Sprache einfügen, aber die Anweisungen an die KI sind auf Englisch, und kleine Modelle schreiben besser Englisch. Das Ergebnis kann auf Englisch sein: Prüfe es immer."
+        },
+        {
+          "q": "Wie lang darf der Text sein?",
+          "a": "So lang du möchtest. Lange Texte werden in Teilen bearbeitet: Zusammenfassungen entstehen aus den Kernpunkten jedes Teils, umgeschrieben wird Teil für Teil."
+        },
+        {
+          "q": "Welches Modell läuft auf meinem Gerät?",
+          "a": "Ein kleines offenes Sprachmodell (Apache-2.0), das einmalig heruntergeladen und in deinem Browser gespeichert wird. Es wird auch von „Fragen an deine Dokumente“ verwendet, du lädst es also nur einmal herunter. Mit WebGPU ist es am schnellsten."
+        },
+        {
+          "q": "Sehe ich, was beim Umschreiben geändert wurde?",
+          "a": "Ja. Entfernte Wörter sind durchgestrichen, neue hervorgehoben. Entferne das Häkchen bei „Änderungen anzeigen“, um nur den fertigen Text zu sehen."
+        }
+      ]
+    },
+    "ask-documents": {
+      "name": "Fragen an deine Dokumente",
+      "summary": "Stelle Fragen zu deinen PDFs und Notizen und erhalte Antworten mit der passenden Seite, auf deinem Gerät. Funktioniert auf Englisch am besten.",
+      "description": "Lege PDF-, Text- oder Markdown-Dateien ab und stelle Fragen dazu. Ein kleines KI-Suchmodell liest deine Dokumente im Browser und findet die Textstellen, die deine Frage beantworten, jede mit einem Link zur Seite. Die Suche funktioniert mit englischen Dokumenten und Fragen am besten; auf Deutsch kann sie Textstellen übersehen. Für eine ausformulierte Antwort nimm ein Sprachmodell, das auf deinem Gerät läuft, oder den KI-Anbieter, den du in AI Chat eingerichtet hast. Er erhält deine Frage, die passenden Textstellen und die Namen ihrer Dateien. Gescannte PDFs können vorher per OCR gelesen werden.",
+      "keywords": [
+        "fragen an pdf",
+        "chat mit pdf",
+        "pdf fragen stellen",
+        "dokumente befragen",
+        "pdf durchsuchen",
+        "nach bedeutung suchen",
+        "semantische suche",
+        "ki für dokumente",
+        "pdf ki offline",
+        "private dokumenten ki",
+        "pdf zusammenfassen",
+        "pdf mit ki analysieren",
+        "lokales rag"
+      ],
+      "howTo": [
+        "Lade das Suchmodell einmalig herunter (etwa 24 MB) und lege deine Dokumente ab; sie werden im Browser indexiert.",
+        "Wähle, wie geantwortet wird: „Nur Suche“, „KI auf diesem Gerät“ oder „Dein KI-Anbieter“.",
+        "Stelle eine Frage. Die Antwort nennt ihre Quellen; öffne eine, um zu dieser Seite zu gelangen."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Dokumente hochgeladen?",
+          "a": "Nein. Lesen, Indexieren und Suchen passieren in deinem Browser, und der Index bleibt nur in diesem Tab. Mit „KI auf diesem Gerät“ verlässt gar nichts deinen Computer. Mit „Dein KI-Anbieter“ werden deine Frage, die wenigen passenden Textstellen sowie die Dateinamen und Seiten- oder Zeilennummern, von denen sie stammen, an die Adresse gesendet, die du in AI Chat eingerichtet hast. Ein kurzes Dokument kann vollständig in diese Textstellen passen. Sonst wird nichts aus deinen Dateien gesendet."
+        },
+        {
+          "q": "Kann mein KI-Anbieter sehen, was ich sende?",
+          "a": "Ja. Wenn du deinen eigenen KI-Anbieter nutzt, kann er alles lesen, was du ihm sendest, und es möglicherweise speichern oder zum Trainieren von KI verwenden. Das hängt von seinen Datenschutzbestimmungen ab, lies sie also vorher. TinyBench erhält davon nie etwas. Mit einem Modell auf deinem eigenen Gerät vermeidest du das."
+        },
+        {
+          "q": "Funktioniert das mit deutschen Dokumenten?",
+          "a": "Teilweise. Das Suchmodell hat mit englischen Texten gelernt. Auf Deutsch kann es Textstellen übersehen, vor allem wenn deine Frage andere Wörter verwendet als das Dokument. Die Antwort der KI kann auf Englisch sein."
+        },
+        {
+          "q": "Wie gut sind die Antworten?",
+          "a": "Die Modelle auf dem Gerät sind klein: gut darin, Fakten aus deinen Dokumenten zu finden und wiederzugeben, schwächer bei langen Überlegungen. Die Quellen werden immer angezeigt, prüfe sie also. Nimm für schwierigere Fragen deinen eigenen KI-Anbieter oder „Nur Suche“, um die Textstellen selbst zu lesen."
+        },
+        {
+          "q": "Was kann das Tool lesen?",
+          "a": "PDFs mit Text, reinen Text und Markdown-Dateien. Gescannte PDF-Seiten können vorher per OCR gelesen werden, direkt im Tool."
         }
       ]
     }

@@ -8,7 +8,7 @@ import { allowConsole, dng, expect, failDevices, fakeDevices, FIXTURES, makeWebm
 
 const file = (name: string) => FIXTURES + name;
 const broken: { name: string; mimeType: string; buffer: Buffer } = { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') };
-const add = (page: Page, files: string | string[] | typeof broken) => page.locator('input[type=file]').first().setInputFiles(files);
+const add = (page: Page, files: string | string[] | typeof broken | (typeof broken)[]) => page.locator('input[type=file]').first().setInputFiles(files);
 const button = (page: Page, name: string | RegExp) => page.locator('.tool-root').getByRole('button', { name }).first();
 
 /** No plain English, and no sideways scrolling, on the screen as it is now. */
@@ -2534,6 +2534,433 @@ test('video-to-gif', async ({ page }) => {
   await end.fill('50');
   await expect(page.locator('.tool-root')).toContainText('450 frámés');
   await clean(page, 'GIF');
+});
+
+// ---------- AI ----------
+
+// The fast model is small enough for the test server to have it, and the sample is a computer voice. Not here:
+// the two larger models at work (76 and 240 MB), which show the same screens.
+test('transcribe-audio', async ({ page }) => {
+  test.setTimeout(240_000);
+  await fakeDevices(page);
+  await openInTestLanguage(page, 'transcribe-audio');
+  const ok = [...modelText, 'Markdown'];
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  for (const i of [1, 2, 0]) {
+    await page.getByRole('radio').nth(i).click();
+    await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+    await clean(page, ...ok);
+  }
+  await add(page, fake('notes.txt', 'text/plain'));
+  await expect(page.locator('.error')).toContainText('Çhóósé áñ áúdíó');
+  await clean(page, ...ok);
+  await failDevices(page, { mic: 'NotAllowedError' });
+  await button(page, /Réçórd fróm/).click();
+  await expect(page.locator('.error')).toContainText('wás blóçkéd');
+  await clean(page, ...ok);
+  await failDevices(page, {});
+  await button(page, /Réçórd fróm/).click();
+  await expect(button(page, /Stóp réçórdíñg/)).toBeVisible();
+  await clean(page, ...ok);
+  await page.waitForTimeout(400);
+  await button(page, /Stóp réçórdíñg/).click();
+  await expect(page.locator('.dropzone')).toContainText(/réçórdíñg-20.*\.webm/);
+  await expect(page.locator('.tool-root')).toContainText('Dówñlóád thé módél ábóvé fírst');
+  // The choice of languages is the browser's, in English here.
+  await page.locator('#tr-lang option:not(:first-child)').evaluateAll((all) => { for (const o of all) o.setAttribute('data-no-i18n', ''); });
+  await clean(page, ...ok);
+  await getModels(page);
+  await add(page, fake('broken.mp3', 'audio/mpeg'));
+  await button(page, /Tráñsçríbé/).click();
+  await expect(page.locator('.error')).toContainText('çóúldñ’t réád thé áúdíó íñ broken.mp3');
+  await clean(page, ...ok);
+  const silence = wavFile('silence.wav');
+  silence.buffer.fill(0, 44);
+  await add(page, silence);
+  await button(page, /Tráñsçríbé/).click();
+  await expect(page.getByTestId('tr-empty')).toBeVisible({ timeout: 60_000 });
+  await expect(button(page, /Tráñsçríbé ágáíñ/)).toBeVisible();
+  await clean(page, ...ok);
+  // Speech, with the language found by the model.
+  await openInTestLanguage(page, 'transcribe-audio');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+  await button(page, /Trý wíth á sámplé/).click();
+  await expect(page.locator('audio')).toBeVisible();
+  await page.locator('#tr-lang option:not(:first-child)').evaluateAll((all) => { for (const o of all) o.setAttribute('data-no-i18n', ''); });
+  const said = await listen(page);
+  await button(page, /Tráñsçríbé/).click();
+  await expect(page.locator('.tr-line').first()).toBeVisible({ timeout: 120_000 });
+  await expect(button(page, /Tráñsçríbé ágáíñ/)).toBeVisible({ timeout: 120_000 });
+  expect(await said()).toMatch(/Réádíñg thé áúdíó….*Stártíñg thé módél….*Tráñsçríbéd 0:00 óf 0:1\d/s);
+  await expect(page.getByTestId('tr-result')).toContainText('(détéçtéd)');
+  const lines = await page.locator('.tr-line span:last-child').allTextContents();
+  await clean(page, ...ok, ...lines, 'English');
+  for (const [name, ending] of [[/\[Téxt/, 'txt'], ['Markdown', 'md'], [/SRT/, 'srt'], [/VTT/, 'vtt']] as const) expect(await saved(page, name)).toMatch(new RegExp(`\\.${ending}$`));
+  await page.locator('#tr-lang').selectOption('en');
+  await button(page, /Tráñsçríbé ágáíñ/).click();
+  await button(page, /\[Stóp/).click();
+  await expect(button(page, /Tráñsçríbé ágáíñ/)).toBeVisible({ timeout: 60_000 });
+  await clean(page, ...ok, ...lines, 'English');
+});
+
+/** Puts small stand-ins for large models in the browser's storage: files of tests/assets, under the names they are saved by. */
+async function seedModels(page: Page, models: Record<string, Record<string, string | number>>) {
+  const all = Object.entries(models).map(([id, files]) => [id, Object.entries(files).map(([name, from]) => [name, typeof from === 'number' ? from : Array.from(readFileSync(`tests/assets/${from}`))])] as const);
+  await page.evaluate(async (all) => {
+    const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('ai-models', { create: true });
+    for (const [id, files] of all as [string, [string, number | number[]][]][]) {
+      const dir = await root.getDirectoryHandle(id, { create: true });
+      const put = async (n: string, b: BlobPart) => { const w = await (await dir.getFileHandle(n, { create: true })).createWritable(); await w.write(b as FileSystemWriteChunkType); await w.close(); };
+      for (const [name, bytes] of files) await put(name, new Uint8Array(bytes as number[]));
+      await put('meta.json', JSON.stringify({ id, name: 'x', bytes: 1, savedAt: new Date().toISOString() }));
+    }
+  }, all);
+}
+/** Names of languages come from the browser, in English here. */
+const languageNames = ['English', 'Spanish', 'French', 'German', 'Hindi', 'Japanese'];
+
+// The models are stand-ins that write in capitals: a real pair is over 100 MB. Not here: a model that can't start.
+test('translate', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'translate');
+  const ok = [...modelText, ...languageNames, 'movie.srt', 'readme.md', '.txt', '.md', '.srt', '.vtt', /OPUS-MT|CC-BY-4\.0/, /University of Helsinki/];
+  await expect(page.getByTestId('tr-languages')).toContainText('áré ñót áváíláblé');
+  await clean(page, ...ok);
+  const from = page.locator('#tr-from'), to = page.locator('#tr-to'), text = page.locator('#tr-in');
+  await button(page, /Trý wíth á sámplé/).click();
+  await expect(from.locator('option').first()).toHaveText(/Détéçt \(English\)/);
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'needed');
+  await clean(page, ...ok);
+  await to.selectOption('en');
+  await expect(page.locator('.tool-root')).toContainText('álréádý íñ English');
+  await clean(page, ...ok);
+  await to.selectOption('ja');
+  await expect(page.locator('.tool-root')).toContainText('English tó Japanese ísñ’t áváíláblé');
+  await clean(page, ...ok);
+  await from.selectOption('es');
+  await to.selectOption('fr');
+  await expect(page.getByTestId('model-panel')).toHaveCount(2);
+  await expect(page.locator('.tool-root')).toContainText('góés thróúgh Éñglísh');
+  await expect(page.getByTestId('model-panel').last()).toHaveAttribute('data-status', 'needed');
+  await clean(page, ...ok);
+
+  await seedModels(page, { 'mt-en-es-v1': { 'onnx__encoder_model_quantized.onnx': 'mt-double/encoder.onnx', 'onnx__decoder_model_merged_quantized.onnx': 'mt-double/decoder.onnx', 'tokenizer.json': 'mt-double/tokenizer.json', 'config.json': 'mt-double/config.json' } });
+  await openInTestLanguage(page, 'translate');
+  await text.fill('The movers are here. Thanks.');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+  const said = await listen(page);
+  const run = page.locator('.btn.primary');
+  await run.click();
+  await expect(page.getByTestId('tr-info')).toContainText(/2 píéçés íñ [\d.]+ s/);
+  expect(await said()).toContain('Stártíñg thé tráñslátíóñ módél');
+  await expect(button(page, /Lístéñ/)).toBeVisible();
+  await clean(page, ...ok);
+  await text.fill('The movers are here. '.repeat(4000));
+  await run.click();
+  await button(page, /\[Stóp/).click();
+  await expect(page.getByTestId('tr-info')).toContainText('Stóppéd');
+  await clean(page, ...ok);
+
+  await page.getByRole('radio', { name: /Á fílé/ }).click();
+  await clean(page, ...ok);
+  await add(page, fake('photo.jpg', 'image/jpeg'));
+  await expect(page.locator('.error')).toContainText('Çhóósé á .txt');
+  await clean(page, ...ok);
+  for (const [name, says] of [['notes.txt', 'líñé bréáks'], ['readme.md', 'fórmáttíñg'], ['movie.srt', 'tímíñgs']] as const) {
+    await add(page, { name, mimeType: 'text/plain', buffer: Buffer.from('1\n00:00:01,000 --> 00:00:03,500\nThe movers are here.\n') });
+    await expect(page.locator('.tool-root')).toContainText(says);
+    await clean(page, ...ok);
+  }
+  await run.first().click();
+  await expect(page.getByTestId('tr-result').getByRole('button')).toBeVisible();
+  await page.locator('.tr-preview').evaluate((e) => e.setAttribute('data-no-i18n', '')); // the translation
+  await clean(page, 'movie.es.srt', ...ok);
+  expect(await saved(page, /Dówñlóád movie/)).toBe('movie.es.srt');
+});
+
+// The model is a stand-in that knows a red and a blue square: the real one is 260 MB.
+// Not here: a model that can't start.
+test('alt-text', async ({ page }) => {
+  await openInTestLanguage(page, 'alt-text');
+  const ok = [...modelText, /\d+\/125/, '<img>', 'photo.png', 'second.png', 'broken.png', '.png', 'CSV', 'JSON', 'square', 'circle', 'bright', 'plain', 'backdrop'];
+  await expect(page.getByTestId('alt-english')).toContainText('íñ Éñglísh óñlý');
+  await clean(page, ...ok);
+  await add(page, notAnImage);
+  await expect(page.locator('.error')).toContainText('wéré ñót ímágés');
+  await clean(page, ...ok);
+  await seedModels(page, { 'describe-image-v1': {
+    'onnx__vision_encoder_quantized.onnx': 'caption-double/vision.onnx', 'onnx__embed_tokens_quantized.onnx': 'caption-double/embed.onnx',
+    'onnx__encoder_model_quantized.onnx': 'caption-double/encoder.onnx', 'onnx__decoder_model_merged_quantized.onnx': 'caption-double/decoder.onnx',
+    'tokenizer.json': 'caption-double/tokenizer.json', 'config.json': 'caption-double/config.json',
+  } });
+  await openInTestLanguage(page, 'alt-text');
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+  const image = await png(40, 30);
+  await add(page, image);
+  await expect(page.getByTestId('alt-item')).toHaveCount(1);
+  await clean(page, ...ok);
+  await button(page, /Désçríbé ímágé /).click();
+  await expect(page.getByTestId('alt-info')).toContainText(/1 ímágé désçríbéd íñ [\d.]+ s/);
+  await page.evaluate(() => document.querySelectorAll('[lang="en"]').forEach((e) => e.setAttribute('data-no-i18n', ''))); // the model's words
+  await clean(page, /[Aa] \w+ \w+ on white\./, ...ok);
+  // One that can't be read. The reason is the browser's own text.
+  const said = await listen(page);
+  await add(page, [{ ...image, name: 'second.png' }, { ...image, name: 'broken.png', buffer: brokenImage.buffer }]);
+  await button(page, /Désçríbé ímágés /).click();
+  await expect(page.getByTestId('alt-info')).toContainText('1 ímágé');
+  await expect(page.locator('.error')).toContainText('Çóúldñ’t réád thís ímágé');
+  await page.locator('.error').evaluate((e) => e.setAttribute('data-no-i18n', ''));
+  await page.evaluate(() => document.querySelectorAll('[lang="en"]').forEach((e) => e.setAttribute('data-no-i18n', '')));
+  await clean(page, /[Aa] \w+ \w+ on white\./, ...ok);
+  expect(await said()).toContain('Désçríbíñg…');
+  expect(await saved(page, /\[?CSV/)).toBe('alt-text.csv');
+  expect(await saved(page, /\[?JSON/)).toBe('alt-text.json');
+  // Stopped after the first of many.
+  await button(page, /Çléár/).click();
+  await add(page, Array.from({ length: 12 }, () => image));
+  await button(page, /Désçríbé ímágés /).click();
+  await button(page, /\[Stóp/).click();
+  await expect(page.getByTestId('alt-info')).toContainText('Stóppéd');
+});
+
+// The model is a stand-in that plays a tone for every sound: the real one is 92 MB. The browser's voices
+// are made up too: a test browser has none. Not here: a model that can't start, an MP3 that can't be made.
+test('text-to-speech', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('voices') === 'none') return;
+    const voices = [{ name: 'Lucia', lang: 'es-ES', voiceURI: 'lucia' }, { name: 'Emil', lang: 'de-DE', voiceURI: 'emil' }];
+    speechSynthesis.getVoices = () => voices as SpeechSynthesisVoice[];
+    Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { set() {} });
+    speechSynthesis.speak = (u) => { setTimeout(() => u.onerror?.({ error: 'network' } as SpeechSynthesisErrorEvent), 300); };
+  });
+  await openInTestLanguage(page, 'text-to-speech');
+  // Names of voices, and the browser's own code for what went wrong.
+  const ok = [...modelText, ...languageNames, 'Heart', 'Michael', 'Bella', 'Fenrir', 'Emma', 'George', 'Lucia', 'Emil', 'es-ES', 'de-DE', 'network', 'WAV', 'MP3'];
+  await expect(page.getByTestId('tts-english')).toContainText('Éñglísh óñlý');
+  await expect(page.locator('.tool-root')).toContainText('Ámérícáñ Éñglísh próñúñçíátíóñ díctíóñárý'.replace(/c/g, 'ç'));
+  await clean(page, ...ok);
+  await page.locator('#tts-voice').selectOption('bf_emma');
+  await expect(page.locator('.tool-root')).toContainText('Brítísh Éñglísh próñúñçíátíóñ');
+  await clean(page, ...ok);
+  const text = page.locator('#tts-text');
+  await text.fill('one');
+  await expect(page.locator('.tool-root')).toContainText('1 wórd');
+  await text.fill('Bonjour à tous, voici une petite mise à jour sur le déménagement.');
+  await expect(page.locator('.tool-root')).toContainText('lóóks líké French');
+  await clean(page, ...ok);
+
+  await page.getByRole('radio', { name: /Brówsér vóíçés/ }).click();
+  await expect(page.locator('#tts-bvoice')).toBeVisible();
+  await clean(page, ...ok);
+  await text.fill('Hello.');
+  await button(page, /Réád álóúd/).click();
+  await expect(page.locator('.error')).toContainText('network');
+  await expect(button(page, /Páúsé/)).toBeVisible();
+  await page.evaluate(() => document.querySelectorAll('.tts-sentence').forEach((e) => e.setAttribute('data-no-i18n', ''))); // the text itself
+  await clean(page, ...ok);
+  await button(page, /Páúsé/).click();
+  await expect(button(page, /Résúmé/)).toBeVisible();
+  await clean(page, ...ok, 'Hello.');
+
+  const double = (name: string) => `tts-double/${name}`;
+  const styles = Object.fromEntries(['af_heart', 'bf_emma'].map((v) => [`voices__${v}.bin`, 510 * 256 * 4]));
+  await seedModels(page, {
+    'tts-voice-v1': { 'onnx__model_quantized.onnx': double('model.onnx'), 'tokenizer.json': double('tokenizer.json'), ...styles },
+    'tts-lexicon-us-v1': { 'misaki__data__us_gold.json': double('gold.json'), 'misaki__data__us_silver.json': double('silver.json') },
+  });
+  await openInTestLanguage(page, 'text-to-speech');
+  await expect(page.getByTestId('model-panel').first()).toHaveAttribute('data-status', 'ready');
+  const said = await listen(page);
+  await text.fill('Hello world. This is a test!');
+  await button(page, /Réád álóúd/).click();
+  await expect(page.getByTestId('tts-info')).toContainText('óf spééçh mádé íñ');
+  expect(await said()).toContain('Stártíñg thé spééçh módél');
+  await clean(page, ...ok, 'Hello world.', 'This is a test!');
+  expect(await saved(page, /Dówñlóád WAV/)).toMatch(/spééçh.*\.wav$/);
+  expect(await saved(page, /Dówñlóád MP3/)).toMatch(/spééçh.*\.mp3$/);
+  expect(await said()).toContain('Mákíñg MP3');
+  await text.fill('Hello world. '.repeat(3000));
+  await page.evaluate(() => new MutationObserver((_, watch) => {
+    if (!document.querySelector('.tts-sentence:enabled')) return;
+    watch.disconnect();
+    [...document.querySelectorAll('button')].find((b) => /Stóp/.test(b.textContent!))!.click();
+  }).observe(document.body, { childList: true, subtree: true, attributes: true }));
+  await button(page, /Réád álóúd/).click();
+  await expect(page.getByTestId('tts-info')).toContainText('Stóppéd');
+
+  // A browser without voices of its own.
+  await page.addInitScript(() => { delete (window as { speechSynthesis?: unknown }).speechSynthesis; delete (Window.prototype as { speechSynthesis?: unknown }).speechSynthesis; });
+  await page.evaluate(() => sessionStorage.setItem('voices', 'none'));
+  await openInTestLanguage(page, 'text-to-speech');
+  await page.getByRole('radio', { name: /Brówsér vóíçés/ }).click();
+  await expect(page.locator('.tool-root')).toContainText('hás ñó búílt-íñ vóíçés');
+  await clean(page, ...ok);
+});
+
+/** A made-up AI server on this computer, set up as in AI Chat. `answer` gives the reply to what was asked. */
+async function aiServer(page: Page, answer: (asked: string) => string | Promise<string>) {
+  await page.route('http://localhost:9999/v1/chat/completions', async (route) => {
+    const headers = { 'content-type': 'text/event-stream', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    const text = await answer(JSON.parse(route.request().postData()!).messages.at(-1).content);
+    await route.fulfill({ status: 200, headers, body: `data: ${JSON.stringify({ choices: [{ delta: { content: text } }] })}\n\ndata: [DONE]\n\n` }).catch(() => {}); // it may have been stopped
+  });
+  await page.addInitScript(() => localStorage.setItem('pa:ai:profiles', JSON.stringify([
+    { id: 'p1', name: 'Server A', adapter: 'openai', baseUrl: 'http://localhost:9999/v1', model: 'model-a', keyless: true },
+    { id: 'p2', name: 'Server B', adapter: 'openai', baseUrl: 'https://ai.example.com/v1', model: 'model-b' },
+  ])));
+}
+const aiNames = ['Server A', 'Server B', 'model-a', 'model-b', 'localhost:9999', 'ai.example.com', 'AI Chat'];
+
+// The answers come from a made-up server and a stand-in model: the real ones are 250 MB and more. Not here: a model that
+// can't start, and a provider's own errors, which are AI Chat's.
+test('summarize-rewrite', async ({ page }) => {
+  test.setTimeout(120_000);
+  const tool = page.locator('.tool-root');
+  const provider = page.getByRole('radio', { name: /Ýóúr ÁÍ próvídér/ });
+  const ok = [...modelText, ...aiNames, 'WebGPU', 'PDF', 'TL;DR', 'Anthropic', 'claude-opus-5-5', 'api.anthropic.com'];
+  await openInTestLanguage(page, 'summarize-rewrite');
+  await expect(page.getByTestId('sr-english')).toBeVisible();
+  await clean(page, ...ok);
+  await page.getByRole('radio', { name: /Béttér/ }).click();
+  await clean(page, ...ok);
+  await provider.click();
+  await expect(tool).toContainText('Ádd thís próvídér’s kéý'); // the one that is there to start with
+  await expect(tool).toContainText('Çhóósé á próvídér ábóvé');
+  await clean(page, ...ok);
+  await add(page, { ...broken, name: 'b.bin', mimeType: 'application/octet-stream' });
+  await expect(page.locator('.error')).toContainText('Çhóósé á PDF');
+  await clean(page, ...ok);
+  await add(page, await textPdf(''));
+  await expect(page.locator('.error')).toContainText('ñó téxt láýér');
+  await clean(page, ...ok);
+  await add(page, { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('Notes.') });
+  await expect(tool).toContainText('Réád notes.txt');
+  await expect(tool).toContainText('1 wórd');
+  await clean(page, ...ok, 'notes.txt');
+
+  let release = () => {};
+  let wait = false;
+  await aiServer(page, async (asked) => { if (wait) await new Promise<void>((r) => { release = r; }); return asked.includes('longer document') ? 'Tout.' : '- Un.\n- Deux.\n\n```\nx\n```'; });
+  await openInTestLanguage(page, 'summarize-rewrite');
+  await provider.click();
+  await expect(page.getByTestId('provider-warning')).toContainText('rúñs óñ ýóúr ówñ dévíçé');
+  await button(page, /Trý á sámplé/).click();
+  await clean(page, ...ok);
+  await page.locator('#sr-profile').selectOption('p2');
+  await expect(page.getByTestId('provider-warning')).toContainText('çáñ réád évérýthíñg');
+  await expect(tool).toContainText('kéý');
+  await clean(page, ...ok);
+  await page.locator('#sr-profile').selectOption('p1');
+  const result = page.getByTestId('sr-output');
+  for (const action of [/Shórt súmmárý/, /Fíx grámmár/]) {
+    await button(page, action).click();
+    await expect(page.getByTestId('sr-info')).toContainText('Server A (model-a)');
+    if (String(action).includes('Fíx')) {
+      await page.locator('input[type=checkbox]').last().uncheck();
+      await expect(tool).toContainText(/Shów çháñgés \(\d+/);
+    }
+    await result.evaluate((e) => e.querySelectorAll('p, ul, pre').forEach((x) => x.setAttribute('data-no-i18n', ''))); // the answer
+    await clean(page, ...ok);
+  }
+  // A long text, in parts; then one that is stopped.
+  await page.locator('#sr-text').fill('Un deux trois. '.repeat(5000));
+  const said = await listen(page);
+  await button(page, /Shórt súmmárý/).click();
+  await expect(page.getByTestId('sr-info')).toContainText(/2 párts, [\d.]+ s íñ áll\. .*Server A/);
+  expect(await said()).toContain('Réádíñg párt 1 óf 2…');
+  await result.evaluate((e) => e.setAttribute('data-no-i18n', ''));
+  await clean(page, ...ok);
+  wait = true;
+  await button(page, /Shórt súmmárý/).click();
+  await expect(tool).toContainText('Wáítíñg fór thé próvídér…');
+  await result.evaluate((e) => e.removeAttribute('data-no-i18n'));
+  await clean(page, ...ok);
+  await button(page, /\[Stóp/).click();
+  release();
+  await expect(button(page, /Shórt súmmárý/)).toBeEnabled();
+
+  // On this device.
+  const double = (name: string) => `llm-double/${name}`;
+  await seedModels(page, { 'ask-small-v1': { 'onnx__model_q4f16.onnx': double('model.onnx'), 'config.json': double('config.json'), 'generation_config.json': double('generation_config.json'), 'tokenizer.json': double('tokenizer.json') } });
+  await openInTestLanguage(page, 'summarize-rewrite');
+  await page.getByRole('radio', { name: /ÁÍ óñ thís dévíçé/ }).click();
+  await page.getByRole('radio', { name: /Smáll/ }).click();
+  await expect(page.getByTestId('model-panel')).toHaveAttribute('data-status', 'ready');
+  await page.locator('#sr-text').fill('Un deux trois. '.repeat(600));
+  const heard = await listen(page);
+  await button(page, /Shórtér/).click();
+  await expect(page.getByTestId('sr-info')).toContainText(/2 párts, [\d.]+ s íñ áll, óñ thís dévíçé/, { timeout: 60_000 });
+  expect(await heard()).toContain('Stártíñg thé módél…');
+});
+
+// The search model is the real one, from the test server. The answers come from a made-up server and a stand-in model.
+// Not here: reading a scanned page (pdf-to-text has it), and a provider's own errors, which are AI Chat's.
+test('ask-documents', async ({ page }) => {
+  test.setTimeout(180_000);
+  const tool = page.locator('.tool-root');
+  const ok = [...modelText, ...aiNames, ...languageNames, 'PDF', 'WebGPU', 'text.pdf', 'scan.pdf', 'notes.md', 'photo.png'];
+  await aiServer(page, () => 'Réponse.');
+  await openInTestLanguage(page, 'ask-documents');
+  await expect(page.getByTestId('ask-english')).toContainText('wórks bést íñ Éñglísh');
+  await clean(page, ...ok);
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toContainText('Çhóósé PDF');
+  await clean(page, ...ok);
+  await add(page, { ...await textPdf('Zara keeps the lighthouse open every Monday morning.'), name: 'text.pdf' });
+  await expect(tool).toContainText('text.pdf · 1 págé');
+  await expect(tool).toContainText('Dówñlóád thé séárçh módél ábóvé');
+  await clean(page, ...ok);
+  const said = await listen(page);
+  await getModels(page);
+  await expect(page.getByTestId('ask-indexed')).toContainText(/Iñdéxéd 1 |Íñdéxéd 1 pásságé íñ [\d.]+ s/);
+  await add(page, [{ name: 'notes.md', mimeType: 'text/markdown', buffer: Buffer.from('The garage code is 4417. '.repeat(60)) }, { ...await textPdf('Zed zulu zara.', ''), name: 'scan.pdf' }]);
+  await expect(page.getByTestId('ask-indexed')).toContainText(/Íñdéxéd \d+ pásságés íñ/);
+  expect(await said()).toMatch(/Réádíñg notes\.md…/);
+  expect(await said()).toMatch(/Íñdéxíñg \d+ pásságés…/);
+  await expect(tool).toContainText('3 dóçúméñts áddéd');
+  await expect(tool).toContainText('scan.pdf · 2 págés');
+  await expect(page.getByTestId('ocr-fallback')).toBeVisible();
+  // Languages to read with OCR, by the names the browser has for them.
+  await page.locator('#ptt-ocr-lang').evaluate((e) => e.setAttribute('data-no-i18n', ''));
+  await clean(page, ...ok);
+
+  const passages = () => page.evaluate(() => document.querySelectorAll('.ask-snippet, [data-testid=ask-answer] > div').forEach((e) => e.setAttribute('data-no-i18n', ''))); // from the documents
+  await page.locator('#ask-q').fill('Garage code?');
+  await button(page, /\[Séárçh/).click();
+  const sources = page.getByTestId('ask-sources');
+  await expect(sources).toContainText('notes.md, líñé 1');
+  await expect(sources).toContainText('text.pdf, págé 1');
+  await expect(tool).toContainText('Bést mátçhés');
+  await passages();
+  await clean(page, ...ok);
+
+  await page.getByRole('radio', { name: /Ýóúr ÁÍ próvídér/ }).click();
+  await expect(page.getByTestId('network-note')).toContainText('ýóúr qúéstíóñ, thé féw mátçhíñg pásságés, áñd thé fílé ñámés');
+  await button(page, /\[Ásk/).click();
+  await expect(page.getByTestId('ask-answer')).toContainText('Áñswéréd bý Server A (model-a)');
+  await expect(tool).toContainText('Sóúrçés');
+  await passages();
+  await clean(page, ...ok, 'Réponse.');
+  const heard = await listen(page);
+  await button(page, /\[Ásk/).click();
+  await expect.poll(heard).toContain('Thíñkíñg…');
+
+  const double = (name: string) => `llm-double/${name}`;
+  await seedModels(page, { 'ask-small-v1': { 'onnx__model_q4f16.onnx': double('model.onnx'), 'config.json': double('config.json'), 'generation_config.json': double('generation_config.json'), 'tokenizer.json': double('tokenizer.json') } });
+  await openInTestLanguage(page, 'ask-documents');
+  await add(page, { name: 'notes.md', mimeType: 'text/markdown', buffer: Buffer.from('The garage code is 4417.') });
+  await page.getByRole('radio', { name: /ÁÍ óñ thís dévíçé/ }).click();
+  await page.getByRole('radio', { name: /Smáll/ }).click();
+  await expect(page.getByTestId('model-panel').last()).toHaveAttribute('data-status', 'ready');
+  await page.locator('#ask-q').fill('Garage code?');
+  const local = await listen(page);
+  await button(page, /\[Ásk/).click();
+  await expect(page.getByTestId('ask-answer')).toContainText(/íñ [\d.]+ s, óñ thís dévíçé/);
+  expect(await local()).toContain('Stártíñg thé láñgúágé módél…');
+  await passages();
+  await clean(page, ...ok, 'Found it.');
 });
 
 test('model names match the catalog', async () => {

@@ -18,4 +18,6 @@ export default {
   addItem: '+ Add {name}',
   // Code in a chat reply
   copyCode: 'Copy code',
+  /** Above code whose language isn’t given. */
+  plainCode: 'text',
 } as const;

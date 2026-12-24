@@ -1,17 +1,27 @@
+import { fixed } from '../../lib/bytes';
+import { toolsConfig } from '../../config';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
 import { withMessages } from '../../i18n/load';
+import en from '../../i18n/en/ask-documents';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import ModelPanel from '../../components/ModelPanel';
 import { dropNote, LlmSettings, useLlm } from '../../components/LlmEngine';
 import ChatMarkdown from '../../components/ChatMarkdown';
-import { Button, Dropzone, ErrorText, Field, Meter, Note, Panel, Row, Segmented, Stack } from '../../components/ds';
+import { Button, Dropzone, ErrorText, Field, Meter, Note, Panel, Row, Segmented, Stack, Warning } from '../../components/ds';
 import { ModelSession, useModel } from '../../lib/ai-runtime';
 import { modelFile } from '../../lib/ai-models';
-import { SYSTEM, chunk, embed, highlight, lineStarts, placeOf, rank, userPrompt, type Hit, type Passage } from '../../lib/ask-docs';
+import { SYSTEM, chunk, embed, highlight, lineStarts, rank, userPrompt, type Hit, type Passage } from '../../lib/ask-docs';
 import { WordPiece } from '../../lib/tokenizers';
 import { openPdf } from '../../lib/pdf';
 import { itemsToText, type TextItem } from '../../lib/pdf-text';
 
 const OcrFallback = lazy(() => withMessages('ocr', () => import('../../components/OcrFallback')));
+
+const t = messages('ask-documents', en);
+
+/** The sample document is in English, and so is the search model: the question is too, in every language. */
+const SAMPLE_QUESTION = 'Which month had the most visitors?'; // text-ok: the comment above
 
 const EMBED = 'embed-minilm-v1';
 type Mode = 'search' | 'local' | 'provider';
@@ -54,33 +64,33 @@ export default function AskDocuments() {
   const openEmbedder = async () => {
     session.current ??= await ModelSession.open(embedModel.spec, embedModel.backend!);
     tok.current ??= new WordPiece(JSON.parse(await (await modelFile(embedModel.spec, 'tokenizer.json')).text()));
-    return { s: session.current, t: tok.current };
+    return { s: session.current, words: tok.current };
   };
 
   /** Embeds new passages and adds them to the index. */
   const index = async (items: { doc: number; texts: { where: Omit<Passage, 'text'>; text: string; lines?: number[] }[] }[]) => {
-    const fresh = items.flatMap((d) => d.texts.flatMap((t) => chunk(t.text, t.where, t.lines)));
+    const fresh = items.flatMap((d) => d.texts.flatMap((x) => chunk(x.text, x.where, x.lines)));
     if (!fresh.length) return;
     const t0 = performance.now();
-    const { s, t } = await openEmbedder();
-    setBusy(`Indexing ${fresh.length} passages…`);
-    const v = await embed(s, t, fresh.map((p) => p.text), (n) => setProgress(n / fresh.length));
+    const { s, words } = await openEmbedder();
+    setBusy(t('indexing', { n: fresh.length }));
+    const v = await embed(s, words, fresh.map((p) => p.text), (n) => setProgress(n / fresh.length));
     setPassages((cur) => [...cur, ...fresh]);
     setVecs((cur) => [...cur, ...v]);
-    setIndexInfo(`Indexed ${fresh.length} passages in ${((performance.now() - t0) / 1000).toFixed(1)} s.`);
+    setIndexInfo(t('indexed', { n: fresh.length, seconds: fixed((performance.now() - t0) / 1000, 1) }));
   };
 
   const add = async (files: File[]) => {
     setError('');
     const ok = files.filter((f) => /\.(pdf|txt|md|markdown|text|csv|json|html?)$/i.test(f.name) || f.type === 'application/pdf' || f.type.startsWith('text/'));
-    if (!ok.length) { setError('Choose PDF, text or Markdown files.'); return; }
+    if (!ok.length) { setError(t('wrongType')); return; }
     try {
       const base = docs.length;
       const newDocs: Doc[] = [];
       const items: typeof pendingText = [];
       for (const [k, f] of ok.entries()) {
         const docId = base + k;
-        setBusy(`Reading ${f.name}…`); setProgress(0);
+        setBusy(t('reading', { name: f.name })); setProgress(0);
         if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
           const data = await f.arrayBuffer();
           const pdf = await openPdf(data);
@@ -137,16 +147,16 @@ export default function AskDocuments() {
     if (!q || !ready) return;
     setError(''); setAnswer(''); setAnswerInfo(''); setAsked(q);
     try {
-      const { s, t } = await openEmbedder();
-      const [qv] = await embed(s, t, [q]);
+      const { s, words } = await openEmbedder();
+      const [qv] = await embed(s, words, [q]);
       const found = rank(qv, q, passages, vecs, mode === 'search' ? 8 : 5);
       setHits(found);
       if (mode === 'search') return;
       setAnswering(true);
       const prompt = userPrompt(q, found, names);
-      if (mode === 'local' && llm.model.spec.id) setAnswerInfo('Starting the language model…');
-      const r = await llm.generate({ system: SYSTEM, user: prompt, maxTokens: mode === 'local' ? 400 : 800, temperature: 0.2, onText: (t) => { setAnswerInfo(''); setAnswer(t); } });
-      setAnswerInfo(mode === 'local' ? r.info : `Answered ${r.info.replace(/^By/, 'by')}`);
+      if (mode === 'local' && llm.model.spec.id) setAnswerInfo(t('starting'));
+      const r = await llm.generate({ system: SYSTEM, user: prompt, maxTokens: mode === 'local' ? 400 : 800, temperature: 0.2, onText: (s) => { setAnswerInfo(''); setAnswer(s); } });
+      setAnswerInfo(r.by ? t('answeredBy', { provider: r.by }) : r.info);
     } catch (err) {
       if ((err as Error).name !== 'AbortError') setError((err as Error).message);
     }
@@ -154,6 +164,8 @@ export default function AskDocuments() {
   };
 
   const stop = () => llm.stop();
+  /** Where a passage is, for the person. The model gets the English of placeOf (lib/ask-docs). */
+  const place = ({ doc, page, line }: Passage) => (page ? t('onPage', { name: names[doc], page }) : line ? t('onLine', { name: names[doc], line }) : names[doc]);
   const sourceHref = (p: Passage) => {
     const d = docs[p.doc];
     return d.pdf && p.page ? `${d.url}#page=${p.page}` : d.url;
@@ -162,30 +174,31 @@ export default function AskDocuments() {
   return (
     <Stack>
       <Panel className="stack">
+        {toolsConfig().language !== 'en' && <Warning data-testid="ask-english">{t.rich('english', MARKS)}</Warning>}
         <ModelPanel model={embedModel} filesStay={mode !== 'provider'} />
       </Panel>
 
-      <Dropzone accept="application/pdf,.pdf,.txt,.md,.markdown,text/plain,text/markdown" onFiles={add} note={dropNote(mode === 'provider')} sample="pdf" onSample={() => setQuestion('Which month had the most visitors?')}>
-        {docs.length ? <>{docs.length} document{docs.length > 1 ? 's' : ''} added: drop more, or <u>browse</u></> : <>Drop PDFs, text or Markdown files, or <u>browse</u></>}
+      <Dropzone accept="application/pdf,.pdf,.txt,.md,.markdown,text/plain,text/markdown" onFiles={add} note={dropNote(mode === 'provider')} sample="pdf" onSample={() => setQuestion(SAMPLE_QUESTION)}>
+        {docs.length ? t.rich('dropMore', MARKS, { n: docs.length }) : t.rich('drop', MARKS)}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
       {busy && (
         <div className="stack">
-          <Meter value={progress} label="Progress" />
+          <Meter value={progress} label={t('progress')} />
           <Note aria-live="polite">{busy}</Note>
         </div>
       )}
 
       {docs.length > 0 && (
         <Panel className="stack">
-          <ul className="ask-docs" aria-label="Documents">
-            {docs.map((d) => <li key={d.url}>{d.name}{d.pages ? ` · ${d.pages} page${d.pages === 1 ? '' : 's'}` : ''}</li>)}
+          <ul className="ask-docs" aria-label={t('documents')}>
+            {docs.map((d) => <li key={d.url}>{d.pages ? t('withPages', { name: d.name, n: d.pages }) : d.name}</li>)}
           </ul>
           {indexInfo && <Note className="muted small" data-testid="ask-indexed">{indexInfo}</Note>}
-          {embedModel.status !== 'ready' && <Note>Download the search model above to index your documents.</Note>}
+          {embedModel.status !== 'ready' && <Note>{t('needModel')}</Note>}
           {docs.map((d, i) => d.pdf && d.scanned.length > 0 && embedModel.status === 'ready' && (
             <Suspense key={d.url} fallback={null}>
-              <Note>{d.name}:</Note>
+              <Note>{t('scanned', { name: d.name })}</Note>
               <OcrFallback data={d.pdf} pages={d.scanned} onText={(page, text) => { void ocrText(i, page, text); }} />
             </Suspense>
           ))}
@@ -193,35 +206,35 @@ export default function AskDocuments() {
       )}
 
       <Panel className="stack">
-        <Segmented<Mode> label="Answer with" value={mode} onChange={setMode} options={[{ value: 'search', label: 'Search only' }, { value: 'local', label: 'AI on this device' }, { value: 'provider', label: 'Your AI provider' }]} />
-        {mode === 'search' && <Note>Shows the passages that best match your question, with the page each is on. Nothing else to download.</Note>}
-        {mode !== 'search' && <LlmSettings llm={llm} id="ask" sends="your question, the few matching passages, and the file names and page or line numbers they come from" />}
+        <Segmented<Mode> label={t('answerWith')} value={mode} onChange={setMode} options={[{ value: 'search', label: t('searchOnly') }, { value: 'local', label: t('local') }, { value: 'provider', label: t('provider') }]} />
+        {mode === 'search' && <Note>{t('searchNote')}</Note>}
+        {mode !== 'search' && <LlmSettings llm={llm} id="ask" sends={t('sends')} />}
       </Panel>
 
       <form className="stack" onSubmit={ask}>
-        <Field label="Your question" htmlFor="ask-q">
-          <input id="ask-q" type="text" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="What does it say about…" disabled={!ready} autoComplete="off" />
+        <Field label={t('question')} htmlFor="ask-q">
+          <input id="ask-q" type="text" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t('placeholder')} disabled={!ready} autoComplete="off" />
         </Field>
         <Row>
-          <Button type="submit" variant="primary" icon="search" disabled={!ready || !question.trim() || answering || !canAnswer}>{mode === 'search' ? 'Search' : 'Ask'}</Button>
-          {answering && <Button onClick={stop}>Stop</Button>}
+          <Button type="submit" variant="primary" icon="search" disabled={!ready || !question.trim() || answering || !canAnswer}>{t(mode === 'search' ? 'search' : 'ask')}</Button>
+          {answering && <Button onClick={stop}>{tu('stop')}</Button>}
         </Row>
-        {!ready && <Note>Add documents (and the search model) to ask about them.</Note>}
+        {!ready && <Note>{t('addFirst')}</Note>}
       </form>
 
       {asked && (hits.length > 0 || answer) && (
         <Panel result className="stack" data-testid="ask-result">
           {mode !== 'search' && (
             <div className="stack" aria-live="polite" data-testid="ask-answer">
-              {answer ? <ChatMarkdown text={answer} /> : answering && <Note>Thinking…</Note>}
+              {answer ? <ChatMarkdown text={answer} /> : answering && <Note>{t('thinking')}</Note>}
               {answerInfo && <Note className="muted small">{answerInfo}</Note>}
             </div>
           )}
-          <h3 className="ask-h">{mode === 'search' ? 'Best matches' : 'Sources'}</h3>
+          <h3 className="ask-h">{t(mode === 'search' ? 'bestMatches' : 'sources')}</h3>
           <ol className="ask-sources" data-testid="ask-sources">
             {hits.map((h, i) => (
               <li key={i}>
-                <a href={sourceHref(h.passage)} target="_blank" rel="noopener">{placeOf(h.passage, names[h.passage.doc])}</a>
+                <a href={sourceHref(h.passage)} target="_blank" rel="noopener">{place(h.passage)}</a>
                 <p className="ask-snippet">{highlight(h.passage.text, asked).map((part, j) => (part.hit ? <mark key={j}>{part.text}</mark> : <span key={j}>{part.text}</span>))}</p>
               </li>
             ))}
