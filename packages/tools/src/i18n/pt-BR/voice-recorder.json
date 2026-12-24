@@ -1,0 +1,23 @@
+{
+  "unsupported": "Este navegador não consegue gravar áudio. Tente uma versão recente do Chrome, Edge, Firefox ou Safari.",
+  "start": "Começar a gravar",
+  "pause": "Pausar",
+  "resume": "Continuar",
+  "stop": "Parar",
+  "level": "Nível de entrada",
+  "recording": "Gravando.",
+  "paused": "Em pausa.",
+  "saved": "Salvo: “{name}”, {time}.",
+  "microphone": "Microfone",
+  "defaultMic": "Padrão",
+  "micNumber": "Microfone {number}",
+  "clean": "Reduzir ruído e eco",
+  "note": "Seu navegador pede acesso ao microfone na primeira vez. O áudio é gravado neste dispositivo e nunca é enviado para um servidor.",
+  "keep": "As gravações se perdem quando você fecha esta aba. Baixe antes as que você quer guardar.",
+  "take": "Gravação {number}",
+  "name": "Nome da gravação",
+  "transcribe": "Transcrever",
+  "removeNoise": "Remover ruído",
+  "remove": "Excluir {name}",
+  "wavFailed": "Não foi possível converter esta gravação para WAV."
+}

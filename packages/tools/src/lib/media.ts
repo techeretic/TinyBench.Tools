@@ -1,12 +1,17 @@
 // Shared helpers for the Media tools (TOOL-24, TOOL-25).
+import { messages, plainNumber } from '../i18n';
+import en from '../i18n/en/media';
+import { fixed } from './bytes';
+
+const t = messages('media', en);
 
 /** Wait for one event on a media element (rejects on its error event). */
 export function once(el: HTMLMediaElement, type: string, timeout = 15000) {
   return new Promise<void>((resolve, reject) => {
-    const t = setTimeout(() => { done(); reject(new Error('The video stopped responding. Try another file.')); }, timeout);
+    const timer = setTimeout(() => { done(); reject(new Error(t('stopped'))); }, timeout);
     const ok = () => { done(); resolve(); };
-    const bad = () => { done(); reject(new Error('This file can’t be played in your browser. Try MP4 (H.264) or WebM.')); };
-    const done = () => { clearTimeout(t); el.removeEventListener(type, ok); el.removeEventListener('error', bad); };
+    const bad = () => { done(); reject(new Error(t('cantPlay'))); };
+    const done = () => { clearTimeout(timer); el.removeEventListener(type, ok); el.removeEventListener('error', bad); };
     el.addEventListener(type, ok);
     el.addEventListener('error', bad);
   });
@@ -28,24 +33,26 @@ export async function mediaDuration(el: HTMLMediaElement): Promise<number> {
   return Number.isFinite(d) ? d : 0;
 }
 
-/** Seek and wait until the frame at `t` is ready to draw. */
-export async function seekTo(el: HTMLVideoElement, t: number) {
-  if (Math.abs(el.currentTime - t) < 1e-4 && el.readyState >= 2) return;
+/** Seek and wait until the frame at `at` is ready to draw. */
+export async function seekTo(el: HTMLVideoElement, at: number) {
+  if (Math.abs(el.currentTime - at) < 1e-4 && el.readyState >= 2) return;
   const p = once(el, 'seeked');
-  el.currentTime = t;
+  el.currentTime = at;
   await p;
 }
 
+/** "1:04.5", with the page's decimal sign. */
 export const fmtTime = (s: number) => {
   if (!Number.isFinite(s)) return '–';
-  const m = Math.floor(s / 60);
-  const sec = s - m * 60;
-  return `${m}:${sec.toFixed(1).padStart(4, '0')}`;
+  const r = Math.round(s * 10) / 10; // first, so 59.97 is 1:00.0 and not 0:60.0
+  const m = Math.floor(r / 60);
+  const sec = r - m * 60;
+  return `${m}:${fixed(sec, 1).padStart(4, '0')}`;
 };
 
-/** "1:02.5", "62.5", "1:02" → seconds (NaN when unreadable). */
+/** "1:02.5", "62.5", "1:02" → seconds (NaN when unreadable). A comma is a decimal sign, as in "1:02,5". */
 export function parseTime(v: string): number {
-  const parts = v.trim().split(':').map(Number);
+  const parts = v.trim().replace(/,/g, '.').split(':').map(Number);
   if (!parts.length || parts.some((n) => Number.isNaN(n))) return NaN;
   return parts.reduce((a, n) => a * 60 + n, 0);
 }
@@ -118,13 +125,13 @@ export function pickMime(kind: 'audio' | 'video'): { mime: string; ext: string }
 /** A friendly message for getUserMedia / getDisplayMedia failures. */
 export function captureError(e: unknown, what: 'microphone' | 'screen'): string {
   const name = (e as DOMException)?.name;
-  if (name === 'NotAllowedError' || name === 'SecurityError') return what === 'screen' ? 'Screen sharing was cancelled or blocked.' : 'Microphone access was blocked. Allow it in your browser’s site settings and try again.';
-  if (name === 'NotFoundError' || name === 'OverconstrainedError') return what === 'screen' ? 'No screen could be captured.' : 'No microphone was found.';
-  if (name === 'NotReadableError') return `The ${what} is in use by another app.`;
-  return (e as Error)?.message || `Could not start the ${what}.`;
+  if (name === 'NotAllowedError' || name === 'SecurityError') return t(what === 'screen' ? 'screenBlocked' : 'micBlocked');
+  if (name === 'NotFoundError' || name === 'OverconstrainedError') return t(what === 'screen' ? 'screenMissing' : 'micMissing');
+  if (name === 'NotReadableError') return t(what === 'screen' ? 'screenBusy' : 'micBusy');
+  return (e as Error)?.message || t(what === 'screen' ? 'screenFailed' : 'micFailed');
 }
 
 export const stamp = () => new Date().toISOString().slice(0, 19).replace('T', '-').replace(/:/g, '');
 
 /** Time for an input field: "4.5" under a minute, else "1:04.5". */
-export const fmtInput = (s: number) => (s < 60 ? String(Math.round(s * 10) / 10) : fmtTime(s));
+export const fmtInput = (s: number) => (s < 60 ? plainNumber(Math.round(s * 10) / 10) : fmtTime(s));

@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, Checkbox, Dropzone, ErrorText, Field, Fixed, Note, Panel, Row, Slider, Stack, Stat, StatGrid, downloadBlob, formatBytes } from '../../components/ds';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/audio-trimmer';
 import { encodeWav, fmtInput, fmtTime, maxPeak, parseTime, peaks } from '../../lib/media';
+
+const t = messages('audio-trimmer', en);
 
 interface Loaded { name: string; buf: AudioBuffer }
 
@@ -31,13 +36,13 @@ export default function AudioTrimmer() {
 
   const load = async (files: File[]) => {
     const f = files.find((x) => x.type.startsWith('audio/') || x.type.startsWith('video/') || /\.(mp3|wav|ogg|oga|opus|m4a|aac|flac|webm|mp4)$/i.test(x.name));
-    if (!f) { setError('Choose an audio file.'); return; }
+    if (!f) { setError(t('notAudio')); return; }
     stop(); setError(''); setBusy(true);
     try {
       const buf = await ac().decodeAudioData(await f.arrayBuffer());
       setAudio({ name: f.name, buf });
       setRange(0, buf.duration);
-    } catch { setError('This file can’t be decoded by your browser. Try MP3, WAV, OGG, M4A or WebM.'); }
+    } catch { setError(t('unreadable')); }
     setBusy(false);
   };
 
@@ -113,7 +118,7 @@ export default function AudioTrimmer() {
     if (!audio) return;
     const g = normalize ? Math.min(8, 0.98 / (maxPeak(audio.buf, sel[0], sel[1]) || 1)) : 1;
     const blob = encodeWav(audio.buf, sel[0], sel[1], fadeIn, fadeOut, g);
-    downloadBlob(blob, audio.name.replace(/\.[^.]+$/, '') + '-trimmed.wav');
+    downloadBlob(blob, t('file', { name: audio.name.replace(/\.[^.]+$/, '') }));
   };
 
   const len = sel[1] - sel[0];
@@ -127,9 +132,9 @@ export default function AudioTrimmer() {
   return (
     <Stack>
       <Dropzone accept="audio/*,video/*,.mp3,.wav,.ogg,.opus,.m4a,.aac,.flac,.webm" multiple={false} onFiles={load} sample="speech">
-        {audio ? <><b>{audio.name}</b> · {fmtTime(dur)} · {audio.buf.numberOfChannels === 1 ? 'mono' : 'stereo'} · drop another to replace</> : <>Drop an audio file here, or <u>browse</u></>}
+        {audio ? t.rich('loaded', MARKS, { name: audio.name, time: fmtTime(dur), channels: t(audio.buf.numberOfChannels === 1 ? 'mono' : 'stereo') }) : t.rich('drop', MARKS)}
       </Dropzone>
-      {busy && <Note>Decoding…</Note>}
+      {busy && <Note>{t('decoding')}</Note>}
       <ErrorText>{error}</ErrorText>
       {audio && (
         <Panel>
@@ -137,31 +142,31 @@ export default function AudioTrimmer() {
             <canvas
               ref={canvas}
               className="at-wave"
-              aria-label={`Waveform. Selected ${fmtTime(sel[0])} to ${fmtTime(sel[1])}. Drag to select; or use the start and end fields.`}
+              aria-label={t('waveform', { start: fmtTime(sel[0]), end: fmtTime(sel[1]) })}
               role="img"
-              onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); const t = timeAt(e.clientX); drag.current = t; setRange(t, t); }}
+              onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); const at = timeAt(e.clientX); drag.current = at; setRange(at, at); }}
               onPointerMove={(e) => { if (drag.current != null) setRange(drag.current, timeAt(e.clientX)); }}
               onPointerUp={(e) => { if (drag.current != null && Math.abs(timeAt(e.clientX) - drag.current) < dur / 500) setRange(0, dur); drag.current = null; }}
             />
             <Row>
-              <Field label="Start" htmlFor="at-start"><input id="at-start" inputMode="decimal" value={startText} onChange={(e) => setStartText(e.target.value)} onBlur={(e) => commit(0, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && commit(0, (e.target as HTMLInputElement).value)} /></Field>
-              <Field label="End" htmlFor="at-end"><input id="at-end" inputMode="decimal" value={endText} onChange={(e) => setEndText(e.target.value)} onBlur={(e) => commit(1, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && commit(1, (e.target as HTMLInputElement).value)} /></Field>
-              <Fixed><Button onClick={() => setRange(0, dur)}>Select all</Button></Fixed>
+              <Field label={t('start')} htmlFor="at-start"><input id="at-start" inputMode="decimal" value={startText} onChange={(e) => setStartText(e.target.value)} onBlur={(e) => commit(0, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && commit(0, (e.target as HTMLInputElement).value)} /></Field>
+              <Field label={t('end')} htmlFor="at-end"><input id="at-end" inputMode="decimal" value={endText} onChange={(e) => setEndText(e.target.value)} onBlur={(e) => commit(1, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && commit(1, (e.target as HTMLInputElement).value)} /></Field>
+              <Fixed><Button onClick={() => setRange(0, dur)}>{t('selectAll')}</Button></Fixed>
             </Row>
             <Row>
-              <Slider id="at-fi" label="Fade in" unit=" s" min={0} max={5} step={0.1} value={fadeIn} onValue={setFadeIn} />
-              <Slider id="at-fo" label="Fade out" unit=" s" min={0} max={5} step={0.1} value={fadeOut} onValue={setFadeOut} />
-              <Checkbox atInput label="Normalize volume" checked={normalize} onChange={(e) => setNormalize(e.target.checked)} />
+              <Slider id="at-fi" label={t('fadeIn')} unit=" s" min={0} max={5} step={0.1} value={fadeIn} onValue={setFadeIn} />
+              <Slider id="at-fo" label={t('fadeOut')} unit=" s" min={0} max={5} step={0.1} value={fadeOut} onValue={setFadeOut} />
+              <Checkbox atInput label={t('normalize')} checked={normalize} onChange={(e) => setNormalize(e.target.checked)} />
             </Row>
             <StatGrid>
-              <Stat value={fmtTime(len)} label="selection" />
-              <Stat value={formatBytes(wavBytes)} label="WAV size" />
+              <Stat value={fmtTime(len)} label={t('selection')} />
+              <Stat value={formatBytes(wavBytes)} label={t('wavSize')} />
             </StatGrid>
             <Row align="center">
-              {playing ? <Button icon="stop" onClick={stop}>Stop</Button> : <Button icon="play" onClick={play} disabled={len <= 0}>Play selection</Button>}
-              <Button variant="primary" icon="download" onClick={exportWav} disabled={len <= 0}>Download WAV</Button>
+              {playing ? <Button icon="stop" onClick={stop}>{t('stop')}</Button> : <Button icon="play" onClick={play} disabled={len <= 0}>{t('play')}</Button>}
+              <Button variant="primary" icon="download" onClick={exportWav} disabled={len <= 0}>{tu('downloadAs', { format: 'WAV' })}</Button>
             </Row>
-            <Note>WAV keeps full quality and plays everywhere. To make it smaller, convert it to MP3 or Opus in your audio app.</Note>
+            <Note>{t('note')}</Note>
           </Stack>
         </Panel>
       )}

@@ -1,0 +1,21 @@
+{
+  "unsupported": "Ce navigateur ne peut pas enregistrer l’écran. Il faut pour cela un navigateur sur ordinateur, comme Chrome, Edge, Firefox ou Safari ; les téléphones ne le permettent pas.",
+  "sound": "Inclure le son de l’onglet ou du système (quand le navigateur le propose)",
+  "mic": "Inclure mon micro",
+  "withoutMic": "{problem} L’enregistrement se fait sans micro.",
+  "endedEarly": "Le partage d’écran s’est arrêté avant le début de l’enregistrement. Choisissez à nouveau ce qu’il faut enregistrer.",
+  "start": "Choisir quoi enregistrer",
+  "again": "Enregistrer à nouveau",
+  "stop": "Arrêter l’enregistrement",
+  "note": "Votre navigateur demande quel écran, quelle fenêtre ou quel onglet partager. L’enregistrement est fait sur cet appareil et n’est jamais envoyé.",
+  "recording": "Enregistrement de votre écran en cours.",
+  "stopped": "L’enregistrement s’est arrêté après {time}.",
+  "result": "Votre enregistrement",
+  "length": "durée",
+  "size": "taille",
+  "format": "format",
+  "transcribe": "Transcrire",
+  "keep": "L’enregistrement est perdu quand vous fermez cet onglet. Téléchargez-le d’abord si vous voulez le garder.",
+  "gif": "Vous voulez en faire un court GIF ? Téléchargez l’enregistrement, puis ouvrez-le dans <link>Convertir une vidéo en GIF</link>.",
+  "file": "enregistrement-ecran"
+}

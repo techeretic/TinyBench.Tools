@@ -69,6 +69,10 @@
     "aiImages": {
       "q": "¿Se suben mis imágenes a un servicio de IA?",
       "a": "No. El modelo de IA funciona dentro de tu navegador, en tu propio dispositivo. La primera vez que usas la herramienta, descarga el archivo del modelo una sola vez, desde la dirección que se muestra en la página, y lo guarda en este navegador. Después, la herramienta funciona sin conexión. Tus imágenes nunca se envían a ninguna parte. Puedes eliminar los modelos guardados en Ajustes."
+    },
+    "videoDetails": {
+      "q": "¿El archivo nuevo conserva la ubicación y otros datos?",
+      "a": "No. Los datos guardados en el archivo original, como dónde y cuándo se grabó, el modelo del teléfono, el título y los comentarios, no se copian al archivo nuevo."
     }
   },
   "offline": {
@@ -2419,6 +2423,347 @@
         {
           "q": "¿Lee páginas escaneadas?",
           "a": "No. Lee el texto de un PDF, no las imágenes. Si una página no tiene texto, la herramienta indica cuál es. El texto dentro de una imagen, en una página que también tiene texto, no se encuentra, y no hay ningún aviso. Pasa antes el documento escaneado por «Hacer un PDF buscable» o dibuja los recuadros a mano en «Censurar PDF»."
+        }
+      ]
+    },
+    "audio-trimmer": {
+      "name": "Cortar audio",
+      "summary": "Corta un fragmento de un archivo de audio, con fundidos, y guárdalo como WAV.",
+      "description": "Corta audio en tu navegador: mira la forma de onda, arrastra para seleccionar la parte que quieres, añade un fundido de entrada o de salida, normaliza el volumen, escucha el resultado y descárgalo como archivo WAV. Abre MP3, WAV, OGG, M4A, FLAC y el sonido de los videos. No se sube nada.",
+      "keywords": [
+        "cortar audio",
+        "cortar mp3",
+        "recortar audio",
+        "cortar canciones",
+        "editor de audio",
+        "cortador de audio",
+        "crear tono de llamada",
+        "cortar música",
+        "cortar audio online",
+        "recortar mp3"
+      ],
+      "howTo": [
+        "Suelta un archivo de audio (o un video, para usar su sonido).",
+        "Arrastra sobre la forma de onda o escribe el inicio y el fin. Si quieres, añade fundidos o normaliza el volumen.",
+        "Reproduce la selección para comprobarla y descarga el WAV."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Por qué WAV y no MP3?",
+          "a": "Esta herramienta solo guarda WAV. El WAV conserva toda la calidad y se abre en cualquier parte. Si necesitas que ocupe menos, conviértelo a MP3 u Opus en cualquier aplicación de audio."
+        },
+        {
+          "q": "¿Qué hace «Normalizar el volumen»?",
+          "a": "Sube (o baja) todo el fragmento para que su momento más fuerte quede justo por debajo del máximo, sin saturar. Un sonido muy bajo se sube 18 dB como máximo."
+        }
+      ]
+    },
+    "noise-remover": {
+      "name": "Quitar ruido de audio",
+      "summary": "Quita el ruido de fondo de grabaciones de voz y del sonido de videos, de forma privada en tu dispositivo.",
+      "description": "Limpia grabaciones de voz, pódcasts, notas de voz y el sonido de videos: una IA que funciona en tu navegador quita el ruido de fondo, como ventiladores, zumbidos, teclados, tráfico y ruido de la sala, así que tu audio nunca se sube. «Estándar» funciona al instante y sin descargas; «Estudio» usa un modelo más potente para un resultado más limpio. Ajusta la intensidad, compara el antes y el después, normaliza la sonoridad a −16 LUFS para pódcasts y descarga WAV, MP3 o M4A, o el video con el sonido limpio.",
+      "keywords": [
+        "quitar ruido de audio",
+        "eliminar ruido de fondo",
+        "quitar ruido de fondo",
+        "limpiar audio",
+        "reducir ruido",
+        "reducción de ruido",
+        "quitar ruido de un video",
+        "mejorar audio",
+        "mejorar voz",
+        "limpiar audio con ia",
+        "quitar zumbido",
+        "audio para pódcast",
+        "normalizar volumen"
+      ],
+      "howTo": [
+        "Elige «Estándar» (sin descargas) o «Estudio» (un modelo pequeño que se descarga una sola vez).",
+        "Suelta una grabación o un video, ajusta la intensidad y, si es para un pódcast, normaliza la sonoridad.",
+        "Pulsa «Quitar ruido», compara con el original y descarga el audio o el video con el sonido limpio, o envíalo a la herramienta de transcripción con «Transcribir»."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi audio?",
+          "a": "No. El ruido se quita en tu navegador, así que tu grabación nunca sale de tu dispositivo. «Estudio» descarga su modelo una sola vez; «Estándar» no necesita ninguna descarga."
+        },
+        {
+          "q": "¿«Estándar» o «Estudio»?",
+          "a": "«Estándar» es rápido y va bien con ruidos constantes, como ventiladores y zumbidos. «Estudio» quita más, también ruidos que cambian, como el tráfico o los teclados, y con menos defectos. Es un poco más lento, pero aun así tarda mucho menos de lo que dura la grabación."
+        },
+        {
+          "q": "¿Qué hace la intensidad?",
+          "a": "Al 100 % se quita todo el ruido posible. Con valores más bajos se mezcla un poco del original, lo que puede sonar más natural cuando el ruido es leve."
+        },
+        {
+          "q": "¿Qué son −16 LUFS?",
+          "a": "Un nivel de sonoridad muy usado para pódcasts y audio hablado. Si activas la normalización, el sonido limpio se sube o se baja para llegar a ese nivel, sin dejar que los picos saturen."
+        },
+        {
+          "q": "¿Puedo limpiar el sonido de un video?",
+          "a": "Sí. Suelta el video y descárgalo con «Video»: la imagen se copia sin cambios y solo se reemplaza el sonido por la versión limpia."
+        },
+        {
+          "q": "¿El resultado es mono?",
+          "a": "Sí. La limpieza está pensada para la voz, así que el resultado tiene un canal a 48 kHz, que es lo habitual en grabaciones de voz y pódcasts."
+        },
+        "videoDetails"
+      ]
+    },
+    "voice-recorder": {
+      "name": "Grabadora de voz",
+      "summary": "Graba tu voz con el micrófono y descárgala.",
+      "description": "Graba audio con el micrófono en el navegador, con medidor de nivel, pausa y reducción de ruido. Escucha cada grabación, cámbiale el nombre y descárgala como WebM/Opus (o en el formato en que grabe tu navegador) o como WAV. No se sube nada.",
+      "keywords": [
+        "grabadora de voz",
+        "grabar voz",
+        "grabar audio",
+        "grabadora de voz online",
+        "grabadora de audio",
+        "grabar micrófono",
+        "nota de voz",
+        "grabar audio online",
+        "dictáfono"
+      ],
+      "howTo": [
+        "Haz clic en «Empezar a grabar» y permite el acceso al micrófono.",
+        "Haz pausas cuando lo necesites; el medidor muestra tu nivel.",
+        "Detén la grabación, escúchala y descárgala en el formato grabado o como WAV."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi grabación a algún sitio?",
+          "a": "No. El audio va directamente de tu micrófono a esta página y se queda en tu dispositivo. Esta página solo la conserva mientras la pestaña está abierta, así que descarga las grabaciones que quieras guardar. «Transcribir» y «Quitar ruido» abren una copia de la grabación en esa herramienta, en una pestaña nueva."
+        },
+        {
+          "q": "¿En qué formato queda?",
+          "a": "En el que grabe tu navegador, normalmente WebM con el códec Opus (MP4/AAC en Safari). También puedes descargar cualquier grabación como WAV, que se reproduce en cualquier parte."
+        },
+        {
+          "q": "El navegador no pidió permiso para usar el micrófono.",
+          "a": "Puede que lo hayas bloqueado antes. Abre los ajustes del sitio (el icono junto a la dirección), permite el micrófono e inténtalo otra vez."
+        }
+      ]
+    },
+    "screen-recorder": {
+      "name": "Grabador de pantalla",
+      "summary": "Graba tu pantalla, una ventana o una pestaña, con sonido.",
+      "description": "Graba tu pantalla, la ventana de una aplicación o una pestaña directamente desde el navegador, con el sonido de la pestaña y tu micrófono si quieres. Detén la grabación desde aquí o desde la barra de uso compartido del navegador, reprodúcela y descarga el video. No se sube nada, y no hay marca de agua ni límite de tiempo.",
+      "keywords": [
+        "grabador de pantalla",
+        "grabar pantalla",
+        "grabar pantalla con sonido",
+        "grabar pantalla online",
+        "capturar video de pantalla",
+        "grabar pestaña",
+        "grabar pantalla pc",
+        "grabar pantalla sin marca de agua",
+        "grabar ventana"
+      ],
+      "howTo": [
+        "Decide si quieres incluir el sonido de la pestaña o del sistema y tu micrófono.",
+        "Haz clic en «Elegir qué grabar» y elige una pantalla, una ventana o una pestaña.",
+        "Haz clic en «Detener la grabación» (o en «Dejar de compartir» en el navegador), mira el video y descárgalo."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi grabación a algún sitio?",
+          "a": "No. El navegador entrega la pantalla a esta página y el video se crea en tu dispositivo. No se envía nada a ninguna parte."
+        },
+        {
+          "q": "¿Por qué no hay sonido?",
+          "a": "El sonido de una pestaña se puede compartir en Chrome y Edge (activa «Compartir también el audio de la pestaña» al elegir). El sonido de toda la pantalla depende de tu sistema. Activa «Incluir mi micrófono» para narrar."
+        },
+        {
+          "q": "¿Funciona en teléfonos?",
+          "a": "No. Los navegadores móviles no dejan que las páginas web capturen la pantalla. Usa el grabador de pantalla de tu teléfono."
+        }
+      ]
+    },
+    "compress-video": {
+      "name": "Comprimir video",
+      "summary": "Reduce un archivo de video a un tamaño concreto, como 25 MB, o a la calidad que elijas.",
+      "description": "Reduce videos en tu navegador, sin subirlos. Elige un tamaño, como «menos de 25 MB» para un correo o una aplicación de mensajería, o un nivel de calidad. Si quieres, baja también la resolución o los fotogramas por segundo, o quita el sonido. Usa el codificador de video de tu dispositivo (H.264, y H.265 o AV1 si el navegador los admite), así que es rápido y privado, y guarda un MP4. H.264 se reproduce en casi todos los dispositivos.",
+      "keywords": [
+        "comprimir video",
+        "comprimir videos",
+        "reducir tamaño de video",
+        "reducir peso de video",
+        "comprimir mp4",
+        "comprimir video para whatsapp",
+        "comprimir video para correo",
+        "comprimir video online",
+        "video de menos de 25 mb",
+        "comprimir mov",
+        "achicar video",
+        "comprimir vídeo"
+      ],
+      "howTo": [
+        "Suelta un video.",
+        "Elige un tamaño (por ejemplo, 25 MB) o una calidad y, si quieres, menos resolución o menos fotogramas por segundo.",
+        "Pulsa «Comprimir video», mira el resultado y descarga el MP4."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi video?",
+          "a": "No. Se comprime en tu dispositivo con el codificador de video de tu propio navegador, y no se envía nada a ninguna parte. Cuando la página ya se ha cargado, funciona sin conexión."
+        },
+        {
+          "q": "¿Cuánto se puede reducir?",
+          "a": "La herramienta te dice el tamaño mínimo razonable según la duración de tu video. Si bajas la resolución (por ejemplo, a 720p), los archivos pequeños se siguen viendo bien."
+        },
+        {
+          "q": "¿Qué formatos puede leer?",
+          "a": "MP4, MOV (también los videos del teléfono), WebM y MKV, con video H.264, H.265, VP8, VP9 o AV1, siempre que tu navegador pueda decodificarlos. AVI todavía no se admite."
+        },
+        "videoDetails"
+      ]
+    },
+    "trim-video": {
+      "name": "Cortar video",
+      "summary": "Corta el principio y el final de un video, o conserva varias partes y únelas, con precisión de fotograma.",
+      "description": "Corta videos en tu navegador. Marca dónde empieza y termina cada parte en el fotograma exacto, avanzando de uno en uno; conserva una parte o varias (se unen en orden), quita el sonido o gira el video. Un modo rápido copia una sola parte sin recodificar, sin pérdida de calidad. No se sube nada.",
+      "keywords": [
+        "cortar video",
+        "recortar video",
+        "cortar videos online",
+        "cortador de videos",
+        "cortar mp4",
+        "recortar mp4",
+        "quitar parte de un video",
+        "dividir video",
+        "girar video",
+        "quitar sonido a un video",
+        "cortar vídeo"
+      ],
+      "howTo": [
+        "Suelta un video.",
+        "Marca el inicio y el fin de cada parte que quieras conservar, con el reproductor, el control de posición y los botones de fotogramas. Añade más partes si hace falta.",
+        "Elige el giro, el sonido y el modo de corte; después corta y descarga."
+      ],
+      "faq": [
+        {
+          "q": "¿Es exacto al fotograma?",
+          "a": "Sí. En el modo exacto el corte cae en los fotogramas que elegiste, y el video que se conserva se recodifica en alta calidad. El modo rápido copia el video tal cual, así que el inicio retrocede hasta el fotograma clave anterior."
+        },
+        {
+          "q": "¿Se sube mi video?",
+          "a": "No. Todo ocurre en tu dispositivo, y funciona sin conexión cuando la página ya se ha cargado."
+        },
+        {
+          "q": "¿Puedo quitar la parte del medio?",
+          "a": "Sí: conserva dos partes, la de antes y la de después, y se unen en un solo video."
+        },
+        "videoDetails"
+      ]
+    },
+    "convert-video": {
+      "name": "Convertir video",
+      "summary": "Convierte videos entre MP4, WebM, MOV y MKV en tu navegador.",
+      "description": "Cambia el formato de un video sin subirlo: MOV a MP4, WebM a MP4, MKV a MP4, MP4 a WebM y más. Cuando el video y el sonido caben en el formato nuevo tal como están, se copian sin recodificar, así que es rápido y no se pierde nada; si no, se recodifican con el codificador de tu dispositivo.",
+      "keywords": [
+        "convertir video",
+        "convertidor de video",
+        "convertir video a mp4",
+        "mov a mp4",
+        "webm a mp4",
+        "mkv a mp4",
+        "mp4 a webm",
+        "convertir mov",
+        "conversor de video",
+        "convertidor mp4",
+        "convertir vídeo"
+      ],
+      "howTo": [
+        "Suelta un video.",
+        "Elige MP4, WebM, MOV o MKV.",
+        "Convierte, mira el resultado y descárgalo."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi video?",
+          "a": "No. La conversión se hace en tu navegador, en tu dispositivo."
+        },
+        {
+          "q": "¿Se pierde calidad al convertir?",
+          "a": "No cuando la imagen y el sonido se pueden copiar tal como están, algo habitual en MOV ↔ MP4 y WebM ↔ MKV. Cuando hay que recodificarlos, se usa un ajuste de alta calidad."
+        },
+        {
+          "q": "¿Puede convertir AVI?",
+          "a": "Todavía no: los navegadores no pueden leer archivos AVI. Se admiten MP4, MOV, WebM y MKV."
+        },
+        "videoDetails"
+      ]
+    },
+    "extract-audio": {
+      "name": "Extraer audio de un video",
+      "summary": "Guarda el sonido de un video como MP3, M4A o WAV.",
+      "description": "Saca la pista de audio de un video en tu navegador: MP4 a MP3, MOV a M4A, WebM a WAV y más. Elige la calidad para MP3 y M4A. No se sube nada.",
+      "keywords": [
+        "extraer audio de un video",
+        "extraer audio de video",
+        "video a mp3",
+        "mp4 a mp3",
+        "convertir video a audio",
+        "convertir video a mp3",
+        "sacar audio de un video",
+        "mov a mp3",
+        "video a wav",
+        "mp4 a m4a",
+        "separar audio de video"
+      ],
+      "howTo": [
+        "Suelta un video.",
+        "Elige MP3, M4A o WAV, y la calidad.",
+        "Extrae el audio, escúchalo y descárgalo."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi video?",
+          "a": "No. El sonido se extrae en tu dispositivo y el archivo nunca sale de él."
+        },
+        {
+          "q": "¿Qué formato elijo?",
+          "a": "MP3 se reproduce en cualquier parte. M4A ocupa menos con la misma calidad y es lo que usan los teléfonos. WAV no está comprimido y sirve para editar."
+        },
+        "videoDetails"
+      ]
+    },
+    "video-to-gif": {
+      "name": "Convertir video a GIF",
+      "summary": "Convierte un fragmento corto de video en un GIF animado.",
+      "description": "Crea un GIF animado con una parte de un video, directamente en tu navegador. Elige el inicio y el fin, y ajusta los fotogramas por segundo, el ancho, el número de colores, la velocidad y la repetición. Funciona con MP4 y WebM, también con grabaciones de pantalla. No se sube nada.",
+      "keywords": [
+        "convertir video a gif",
+        "video a gif",
+        "mp4 a gif",
+        "webm a gif",
+        "crear gif",
+        "hacer gif de un video",
+        "gif animado",
+        "creador de gif",
+        "grabación de pantalla a gif",
+        "vídeo a gif"
+      ],
+      "howTo": [
+        "Suelta un archivo de video.",
+        "Marca el inicio y el fin (reproduce el video y usa «Usar el momento actual») y después los fotogramas por segundo, el ancho y los colores.",
+        "Haz clic en «Crear GIF», mira la vista previa y descárgalo."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Por qué mi GIF ocupa tanto?",
+          "a": "El GIF guarda cada fotograma como una imagen completa con 256 colores como máximo, así que el tamaño crece con la duración, el ancho y los fotogramas por segundo. Un clip de 5 segundos a 480 px y 10 fps suele ocupar unos pocos MB. Para que ocupe menos, baja el ancho o los fotogramas por segundo, o acorta el clip."
+        },
+        {
+          "q": "¿Qué videos funcionan?",
+          "a": "Cualquiera que tu navegador pueda reproducir: MP4 (H.264) y WebM en casi todos, MOV y HEVC en algunos dispositivos. Los fotogramas se capturan reproduciendo el video en la página, así que no hay que descargar ningún conversor grande."
+        },
+        {
+          "q": "¿Tiene sonido?",
+          "a": "No. El GIF no tiene pista de audio."
         }
       ]
     }

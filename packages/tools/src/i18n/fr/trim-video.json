@@ -1,0 +1,28 @@
+{
+  "position": "Position",
+  "back": "◀ Reculer d’une image",
+  "forward": "Avancer d’une image ▶",
+  "parts": "Parties à garder",
+  "part": "Partie {number}",
+  "from": "De",
+  "to": "à",
+  "partStart": "Début de la partie {number} (secondes)",
+  "partEnd": "Fin de la partie {number} (secondes)",
+  "setTo": "Mettre {time}",
+  "removePart": "Retirer la partie {number}",
+  "add": "Ajouter une partie",
+  "kept": "Durée gardée : {kept} sur {total}",
+  "keptParts": {
+    "other": "Durée gardée : {kept} sur {total}, en {n} parties assemblées"
+  },
+  "rotate": "Pivoter",
+  "noTurn": "Sans rotation",
+  "cutting": "Coupe",
+  "exact": "Exacte (réencodage)",
+  "fast": "Rapide, sans perte de qualité",
+  "exactNote": "Coupe aux images exactes que vous avez choisies. La vidéo gardée est réencodée en haute qualité.",
+  "fastNote": "Copie la vidéo sans la réencoder : c’est instantané et sans perte, mais le début recule jusqu’à l’image clé précédente (jusqu’à quelques secondes plus tôt).",
+  "trim": "Couper la vidéo",
+  "join": "Couper et assembler",
+  "suffix": "-extrait"
+}

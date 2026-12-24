@@ -1,0 +1,21 @@
+{
+  "unsupported": "Este navegador no puede grabar la pantalla. Para grabarla hace falta un navegador de escritorio como Chrome, Edge, Firefox o Safari; los teléfonos no lo permiten.",
+  "sound": "Incluir el sonido de la pestaña o del sistema (si el navegador lo ofrece)",
+  "mic": "Incluir mi micrófono",
+  "withoutMic": "{problem} Se graba sin micrófono.",
+  "endedEarly": "Se dejó de compartir la pantalla antes de empezar a grabar. Elige de nuevo qué grabar.",
+  "start": "Elegir qué grabar",
+  "again": "Grabar otra vez",
+  "stop": "Detener la grabación",
+  "note": "Tu navegador pregunta qué pantalla, ventana o pestaña quieres compartir. La grabación se hace en este dispositivo y nunca se sube.",
+  "recording": "Grabando tu pantalla.",
+  "stopped": "La grabación se detuvo después de {time}.",
+  "result": "Tu grabación",
+  "length": "duración",
+  "size": "tamaño",
+  "format": "formato",
+  "transcribe": "Transcribir",
+  "keep": "La grabación se pierde al cerrar esta pestaña. Descárgala antes si quieres conservarla.",
+  "gif": "¿Quieres un GIF corto de la grabación? Descárgala y ábrela en <link>Convertir video a GIF</link>.",
+  "file": "grabacion-de-pantalla"
+}

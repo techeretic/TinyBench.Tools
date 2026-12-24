@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-68 tools are translated.
+77 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -25,13 +25,15 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated |
+| video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | partly translated |
+| categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated and checked by AI |
@@ -100,10 +102,19 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | invoice-generator | translated and checked by AI |
 | barcode-generator | translated |
 | totp-generator | translated and checked by AI |
+| audio-trimmer | translated and checked by AI |
+| noise-remover | translated and checked by AI |
+| voice-recorder | translated and checked by AI |
+| screen-recorder | translated and checked by AI |
+| compress-video | translated and checked by AI |
+| trim-video | translated and checked by AI |
+| convert-video | translated and checked by AI |
+| extract-audio | translated and checked by AI |
+| video-to-gif | translated and checked by AI |
 
 ## Português (Brasil) (`pt-BR`)
 
-68 tools are translated.
+77 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -124,13 +135,15 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated |
+| video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | partly translated |
+| categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
 | split-pdf | translated |
 | organize-pdf | translated and checked by AI |
@@ -199,10 +212,19 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | invoice-generator | translated |
 | barcode-generator | translated |
 | totp-generator | translated and checked by AI |
+| audio-trimmer | translated and checked by AI |
+| noise-remover | translated and checked by AI |
+| voice-recorder | translated and checked by AI |
+| screen-recorder | translated and checked by AI |
+| compress-video | translated and checked by AI |
+| trim-video | translated and checked by AI |
+| convert-video | translated and checked by AI |
+| extract-audio | translated and checked by AI |
+| video-to-gif | translated and checked by AI |
 
 ## Français (`fr`)
 
-68 tools are translated.
+77 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -223,13 +245,15 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated and checked by AI |
+| video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | partly translated |
+| categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated |
@@ -298,10 +322,19 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | invoice-generator | translated and checked by AI |
 | barcode-generator | translated |
 | totp-generator | translated and checked by AI |
+| audio-trimmer | translated and checked by AI |
+| noise-remover | translated and checked by AI |
+| voice-recorder | translated and checked by AI |
+| screen-recorder | translated and checked by AI |
+| compress-video | translated and checked by AI |
+| trim-video | translated and checked by AI |
+| convert-video | translated and checked by AI |
+| extract-audio | translated and checked by AI |
+| video-to-gif | translated and checked by AI |
 
 ## Deutsch (`de`)
 
-68 tools are translated.
+77 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -322,13 +355,15 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated |
 | json-error | translated and checked by AI |
+| media | translated and checked by AI |
 | metadata | translated |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated |
+| video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| categories, shared questions and offline notes | partly translated |
+| categories, shared questions and offline notes | translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
 | organize-pdf | translated |
@@ -397,3 +432,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | invoice-generator | translated and checked by AI |
 | barcode-generator | translated |
 | totp-generator | translated |
+| audio-trimmer | translated and checked by AI |
+| noise-remover | translated and checked by AI |
+| voice-recorder | translated and checked by AI |
+| screen-recorder | translated and checked by AI |
+| compress-video | translated and checked by AI |
+| trim-video | translated and checked by AI |
+| convert-video | translated and checked by AI |
+| extract-audio | translated and checked by AI |
+| video-to-gif | translated and checked by AI |

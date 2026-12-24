@@ -1,0 +1,21 @@
+{
+  "unsupported": "Este navegador não consegue gravar a tela. Para isso, é preciso um navegador de computador, como Chrome, Edge, Firefox ou Safari; celulares não permitem.",
+  "sound": "Incluir o som da aba ou do sistema (quando o navegador oferecer)",
+  "mic": "Incluir meu microfone",
+  "withoutMic": "{problem} Gravando sem microfone.",
+  "endedEarly": "O compartilhamento da tela parou antes de a gravação começar. Escolha de novo o que gravar.",
+  "start": "Escolher o que gravar",
+  "again": "Gravar de novo",
+  "stop": "Parar a gravação",
+  "note": "Seu navegador pergunta qual tela, janela ou aba compartilhar. A gravação é feita neste dispositivo e nunca é enviada para um servidor.",
+  "recording": "Gravando sua tela.",
+  "stopped": "A gravação parou depois de {time}.",
+  "result": "Sua gravação",
+  "length": "duração",
+  "size": "tamanho",
+  "format": "formato",
+  "transcribe": "Transcrever",
+  "keep": "A gravação se perde quando você fecha esta aba. Baixe-a antes se quiser guardá-la.",
+  "gif": "Quer um GIF curto da gravação? Baixe-a e abra em <link>Converter vídeo em GIF</link>.",
+  "file": "gravacao-de-tela"
+}

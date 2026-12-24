@@ -10,6 +10,8 @@ import { messages } from '../i18n';
 import en from '../i18n/en/video';
 
 const t = messages('video', en);
+/** The messages the video tools share, for tools: tv('dropAnother'). */
+export { t as tv };
 
 export function useVideoFile() {
   const [file, setFile] = useState<File | null>(null);

@@ -1,0 +1,22 @@
+{
+  "drop": "Suelta un archivo de audio aquí o <u>elígelo</u>",
+  "loaded": "<b>{name}</b> · {time} · {channels}. Suelta otro para reemplazarlo",
+  "mono": "mono",
+  "stereo": "estéreo",
+  "notAudio": "Elige un archivo de audio.",
+  "unreadable": "Tu navegador no puede decodificar este archivo. Prueba con MP3, WAV, OGG, M4A o WebM.",
+  "decoding": "Decodificando…",
+  "waveform": "Forma de onda. Selección de {start} a {end}. Arrastra para seleccionar o usa los campos de inicio y fin.",
+  "start": "Inicio",
+  "end": "Fin",
+  "selectAll": "Seleccionar todo",
+  "fadeIn": "Fundido de entrada",
+  "fadeOut": "Fundido de salida",
+  "normalize": "Normalizar el volumen",
+  "selection": "selección",
+  "wavSize": "tamaño del WAV",
+  "play": "Reproducir selección",
+  "stop": "Detener",
+  "note": "El WAV conserva toda la calidad y se reproduce en cualquier parte. Para que ocupe menos, conviértelo a MP3 u Opus en tu aplicación de audio.",
+  "file": "{name}-cortado.wav"
+}

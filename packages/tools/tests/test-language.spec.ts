@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { PDFDocument, PDFName } from 'pdf-lib';
 import sharp from 'sharp';
-import { allowConsole, dng, expect, FIXTURES, openInTestLanguage, plainEnglish, test } from './helpers';
+import { allowConsole, dng, expect, failDevices, fakeDevices, FIXTURES, makeWebm, openInTestLanguage, plainEnglish, test } from './helpers';
 
 const file = (name: string) => FIXTURES + name;
-const broken = { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') };
+const broken: { name: string; mimeType: string; buffer: Buffer } = { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') };
 const add = (page: Page, files: string | string[] | typeof broken) => page.locator('input[type=file]').first().setInputFiles(files);
 const button = (page: Page, name: string | RegExp) => page.locator('.tool-root').getByRole('button', { name }).first();
 
@@ -2189,6 +2189,351 @@ test('find-personal-info with the model', async ({ page }) => {
   await clean(page, ...modelText, 'Zara Quill');
   await model(Buffer.from('zz'));
   await expect(page.locator('.error')).toContainText('Çóúldñ’t sçáñ');
+});
+
+// ---------- Audio and video ----------
+
+/** A 16-bit WAV with a tone in it. `quiet` with one loud click can't be made louder without clipping. */
+function toneWav(channels = 1, seconds = 2, quiet = false) {
+  const rate = 48000, n = seconds * rate * channels, b = Buffer.alloc(44 + n * 2);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20);
+  b.writeUInt16LE(channels, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * channels * 2, 28); b.writeUInt16LE(channels * 2, 32); b.writeUInt16LE(16, 34);
+  b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(Math.sin(i / channels / 20) * (quiet ? 300 : 12000)) + (quiet && i > 1000 && i < 1100 ? 30000 : 0), 44 + i * 2);
+  return b;
+}
+const wavFile = (name = 'tone.wav', ...a: Parameters<typeof toneWav>): typeof broken => ({ name, mimeType: 'audio/wav', buffer: toneWav(...a) });
+/** A file with this name that isn't what it says. */
+const fake = (name: string, mimeType: string) => ({ name, mimeType, buffer: Buffer.from('nothing of the kind') });
+const webm = async (page: Page, seconds = 1, sound = false, name = 'clip.webm') => ({ name, mimeType: 'video/webm', buffer: await makeWebm(page, seconds, 320, 180, sound) });
+
+test('audio-trimmer', async ({ page }) => {
+  await openInTestLanguage(page, 'audio-trimmer');
+  const ok = ['WAV'];
+  await clean(page);
+  for (const f of [broken, fake('broken.mp3', 'audio/mpeg')]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page);
+  }
+  const said = await listen(page);
+  await add(page, wavFile('two.wav', 2));
+  await expect(page.locator('.dropzone')).toContainText('stéréó');
+  expect(await said()).toContain('Déçódíñg');
+  await clean(page, ...ok);
+  await add(page, wavFile());
+  await expect(page.locator('.dropzone')).toContainText('móñó');
+  await clean(page, ...ok);
+  await button(page, /Pláý séléçtíóñ/).click();
+  await expect(button(page, /Stóp/)).toBeVisible();
+  await clean(page, ...ok);
+  expect(await saved(page, /Dówñlóád WAV/)).toMatch(/tone-trímméd\.wáv/);
+});
+
+// Studio's model is small, and the test server has it.
+test('noise-remover', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openInTestLanguage(page, 'noise-remover');
+  const ok = [...modelText, 'LUFS', 'WAV', 'MP3', 'M4A'];
+  await clean(page, ...ok);
+  await add(page, fake('broken.mp3', 'audio/mpeg'));
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...ok);
+  await add(page, wavFile());
+  await expect(page.locator('.nr-wave')).toBeVisible();
+  let said = await listen(page);
+  await add(page, wavFile('memo.wav', 1, 2, true));
+  await expect(page.locator('.dropzone')).toContainText('memo.wav');
+  await clean(page, ...ok);
+  await page.locator('input[type=checkbox]').check();
+  await button(page, /Rémóvé ñóísé/).click();
+  await expect(page.getByTestId('nr-done')).toContainText('héld lówér');
+  expect(await said()).toMatch(/Réádíñg thé sóúñd.*Rémóvíñg ñóísé…/s);
+  await clean(page, ...ok);
+  await button(page, /Héár órígíñál/).click();
+  await expect(button(page, /Héár çléáñéd/)).toBeVisible();
+  await clean(page, ...ok);
+  expect(await saved(page, /Dówñlóád/)).toMatch(/memo.*-çléáñ.*\.wav/);
+  await page.getByRole('radio', { name: 'MP3' }).click();
+  said = await listen(page);
+  expect(await saved(page, /Dówñlóád/)).toMatch(/memo.*-çléáñ.*\.mp3/);
+  expect(await said()).toContain('Sávíñg');
+  const silence = wavFile('silence.wav');
+  silence.buffer.fill(0, 44);
+  await add(page, silence);
+  await expect(page.locator('.dropzone')).toContainText('silence.wav');
+  await button(page, /Rémóvé ñóísé/).click();
+  await expect(page.getByTestId('nr-done')).toContainText('síléñt');
+  await add(page, await webm(page, 1, true));
+  await expect(page.locator('.dropzone')).toContainText('clip.webm');
+  await button(page, /Rémóvé ñóísé/).click();
+  await expect(page.getByRole('radio', { name: /Vídéó/ })).toBeVisible();
+  await clean(page, ...ok);
+  expect(await saved(page, /Dówñlóád/)).toMatch(/clip.*-çléáñ.*\.webm/);
+  await page.getByRole('radio', { name: /Stúdíó/ }).click();
+  await expect(page.locator('.tool-root')).toContainText('Dówñlóád thé stúdíó módél ábóvé');
+  await clean(page, ...ok);
+  await getModels(page);
+  said = await listen(page);
+  await button(page, /Rémóvé ñóísé/).click();
+  await expect(page.getByTestId('nr-done')).toBeVisible({ timeout: 60_000 });
+  expect(await said()).toContain('(stúdíó)');
+  await clean(page, ...ok);
+});
+
+test('noise-remover: an engine that can’t load, and saving that fails', async ({ page }) => {
+  await page.route('**/ort.webgpu.min.mjs', (r) => r.abort('failed'));
+  await openInTestLanguage(page, 'noise-remover');
+  await page.getByRole('radio', { name: /Stúdíó/ }).click();
+  await getModels(page);
+  await add(page, wavFile());
+  await button(page, /Rémóvé ñóísé/).click();
+  await expect(page.locator('.error')).toContainText('Çóúldñ’t rémóvé thé ñóísé'); // then the browser's own text
+  await page.getByRole('radio', { name: /Stáñdárd/ }).click();
+  await button(page, /Rémóvé ñóísé/).click();
+  await expect(page.getByTestId('nr-done')).toBeVisible();
+  await page.route('**/*.js', (r) => r.abort('failed'));
+  await page.getByRole('radio', { name: 'MP3' }).click();
+  await button(page, /Dówñlóád/).click();
+  await expect(page.locator('.error')).toContainText('Çóúldñ’t sávé'); // then the browser's own text
+});
+
+test('voice-recorder', async ({ page }) => {
+  await fakeDevices(page);
+  await openInTestLanguage(page, 'voice-recorder');
+  const ok = ['TestMic', '.webm', '.wav'];
+  await expect(page.locator('#vr-dev option')).toHaveCount(3);
+  await clean(page, ...ok);
+  for (const [mic, says] of [['NotAllowedError', 'wás blóçkéd'], ['NotFoundError', 'Ñó míçróphóñé'], ['NotReadableError', 'áñóthér ápp'], ['AbortError', 'stárt thé míçróphóñé']] as const) {
+    await failDevices(page, { mic });
+    await button(page, /Stárt réçórdíñg/).click();
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...ok);
+  }
+  await failDevices(page, {});
+  const status = page.getByRole('status');
+  await button(page, /Stárt réçórdíñg/).click();
+  await expect(status).toContainText('Réçórdíñg');
+  await clean(page, ...ok);
+  await page.waitForTimeout(400);
+  await button(page, /Páúsé/).click();
+  await expect(status).toContainText('Páúséd');
+  await clean(page, ...ok);
+  await button(page, /Résúmé/).click();
+  await button(page, /Stóp/).click();
+  await expect(status).toContainText(/Sávéd .*Réçórdíñg 1/);
+  await expect(page.locator('.vr-take')).toHaveCount(1);
+  await expect(page.locator('.vr-name')).toHaveValue(/Réçórdíñg 1/);
+  await clean(page, ...ok);
+  expect(await saved(page, /Dówñlóád \.webm/)).toMatch(/réçórdíñg-1.*\.webm/);
+  await page.evaluate(() => { AudioContext.prototype.decodeAudioData = () => Promise.reject(new Error()); });
+  await button(page, /Dówñlóád \.wav/).click();
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...ok);
+  await page.addInitScript(() => { Object.defineProperty(window, 'MediaRecorder', { value: undefined }); });
+  await openInTestLanguage(page, 'voice-recorder');
+  await expect(page.locator('.error')).toContainText('çáñ’t réçórd áúdíó');
+  await clean(page);
+});
+
+test('screen-recorder', async ({ page }) => {
+  await fakeDevices(page);
+  await openInTestLanguage(page, 'screen-recorder');
+  const ok = ['WEBM', '.webm'];
+  await clean(page);
+  const start = button(page, /Çhóósé whát tó réçórd/);
+  for (const [screen, says] of [['NotAllowedError', 'çáñçélléd ór blóçkéd'], ['NotFoundError', 'Ñó sçrééñ'], ['NotReadableError', 'áñóthér ápp'], ['AbortError', 'stárt thé sçrééñ']] as const) {
+    await failDevices(page, { screen });
+    await start.click();
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page);
+  }
+  await failDevices(page, { mic: 'NotAllowedError' });
+  await page.locator('input[type=checkbox]').nth(1).check();
+  await start.click();
+  await expect(page.locator('.error')).toContainText('Réçórdíñg wíthóút ít');
+  await expect(page.getByRole('status')).toContainText('Réçórdíñg ýóúr sçrééñ');
+  await clean(page);
+  await page.waitForTimeout(1200);
+  await button(page, /Stóp réçórdíñg/).click();
+  await expect(page.locator('video')).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('stóppéd áftér');
+  await expect(button(page, /Réçórd ágáíñ/)).toBeVisible();
+  await clean(page, ...ok);
+  expect(await saved(page, /Dówñlóád \.webm/)).toMatch(/sçrééñ-réçórdíñg.*\.webm/);
+  await page.addInitScript(() => { Object.defineProperty(window, 'MediaRecorder', { value: undefined }); });
+  await openInTestLanguage(page, 'screen-recorder');
+  await expect(page.locator('.error')).toContainText('çáñ’t réçórd thé sçrééñ');
+  await clean(page);
+});
+
+/** Files the video tools can't open, then one they can. What they say about it is the same in all of them. */
+async function openVideo(page: Page, slug: string, sound = true) {
+  await openInTestLanguage(page, slug);
+  await clean(page, ...codecs);
+  for (const f of [fake('old.avi', 'video/x-msvideo'), fake('broken.mp4', 'video/mp4')]) {
+    await add(page, f);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, ...codecs);
+  }
+  const said = await listen(page);
+  await add(page, await webm(page, 1, sound));
+  await expect(page.getByTestId('video-info')).toContainText('clip.webm');
+  expect(await said()).toContain('Réádíñg thé vídéó');
+  await clean(page, ...codecs);
+}
+const codecs = [/clip.*-(çómprésséd|trímméd)/, 'MP4', 'MOV', 'WebM', 'MKV', 'MP3', 'M4A', 'WAV', 'Opus', 'VP9'];
+/** Runs the job, keeps what it says on the way, and gives the name of the file. */
+async function convertVideo(page: Page, name: RegExp) {
+  const said = await listen(page);
+  await button(page, name).click();
+  await expect(page.getByTestId('video-result')).toBeVisible({ timeout: 90_000 });
+  expect(await said()).toMatch(/Wórkíñg… \d+%.*Çáñçél|Çáñçél.*Wórkíñg… \d+%/s);
+  await clean(page, ...codecs);
+  const [d] = await Promise.all([page.waitForEvent('download'), page.getByTestId('video-result').getByRole('button', { name: /Dówñlóád/ }).click()]);
+  return d.suggestedFilename();
+}
+
+test('compress-video', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openVideo(page, 'compress-video');
+  await page.locator('#cv-target').fill('0');
+  await expect(page.locator('.error')).toContainText('át léást');
+  await clean(page, ...codecs);
+  await page.getByRole('radio').nth(1).click();
+  await page.locator('input[type=checkbox]').check();
+  await clean(page, ...codecs);
+  expect(await convertVideo(page, /Çómpréss vídéó/)).toMatch(/clip.*-çómprésséd.*\.mp4/);
+  await page.addInitScript(() => { VideoEncoder.isConfigSupported = async (config) => ({ supported: false, config }); });
+  await openInTestLanguage(page, 'compress-video');
+  await add(page, await webm(page));
+  await expect(page.locator('.error')).toContainText('çáñ’t éñçódé vídéó');
+  await clean(page, ...codecs);
+});
+
+test('compress-video: a video that doesn’t get small enough', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openInTestLanguage(page, 'compress-video');
+  // Noise in every frame, which nothing can compress.
+  await page.evaluate(() => {
+    const p = CanvasRenderingContext2D.prototype, fill = p.fillRect;
+    p.fillRect = function (...a) {
+      fill.apply(this, a);
+      const d = this.getImageData(0, 0, 320, 180);
+      for (let i = 0; i < d.data.length; i++) if (i % 4 < 3) d.data[i] = Math.random() * 255;
+      this.putImageData(d, 0, 0);
+    };
+  });
+  await add(page, await webm(page, 2));
+  await page.locator('input[type=checkbox]').check();
+  await page.locator('#cv-target').fill('0.1');
+  await convertVideo(page, /Çómpréss vídéó/);
+  const result = page.getByTestId('video-result');
+  await expect(result).toContainText('sávéd wíth VP9 íñstéád');
+  await expect(result).toContainText('hárd tó çómpréss');
+});
+
+test('trim-video', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openVideo(page, 'trim-video');
+  await page.getByRole('radio').last().click(); // fast
+  await clean(page, ...codecs);
+  expect(await convertVideo(page, /Trím vídéó/)).toMatch(/clip.*-trímméd.*\.webm/);
+  await page.locator('.vt-seg input').nth(1).fill('0,4');
+  await button(page, /Ádd á párt/).click();
+  await page.locator('.vt-seg input').nth(2).fill('0.6');
+  await page.locator('.vt-seg input').nth(3).fill('0.9');
+  await expect(page.getByTestId('vt-kept')).toContainText('íñ 2 párts');
+  await clean(page, ...codecs);
+  await convertVideo(page, /Çút áñd jóíñ/);
+});
+
+test('convert-video', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openVideo(page, 'convert-video');
+  for (let i = 1; i < 4; i++) {
+    await page.getByRole('radio').nth(i).click();
+    await clean(page, ...codecs);
+  }
+  expect(await convertVideo(page, /Çóñvért tó MKV/)).toBe('clip.mkv');
+});
+
+test('extract-audio', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openVideo(page, 'extract-audio', false);
+  await expect(page.locator('.error')).toContainText('ñó sóúñd');
+  await add(page, await webm(page, 1, true));
+  await expect(page.locator('.error')).toHaveCount(0);
+  await clean(page, ...codecs);
+  expect(await convertVideo(page, /Éxtráçt MP3/)).toBe('clip.mp3');
+  await page.getByRole('radio', { name: 'WAV' }).click();
+  await clean(page, ...codecs);
+  // A browser without an AAC encoder.
+  await page.evaluate(() => { AudioEncoder.isConfigSupported = async (config) => ({ supported: false, config }); });
+  await page.getByRole('radio', { name: 'M4A' }).click();
+  await clean(page, ...codecs);
+  await button(page, /Éxtráçt M4A/).click();
+  await expect(page.locator('.error')).toContainText('çáñ’t máké M4Á');
+  await clean(page, ...codecs);
+});
+
+// What a video tool leaves out, and why, depends on the browser's codecs. Not here: joining parts of a video that
+// this browser can't decode (the messages next to these in video.ts).
+test('video tools: what was left out is said in the page’s language', async () => {
+  const { configureTools } = await import('../src/config');
+  const { useTestLanguage } = await import('../src/i18n/test-language');
+  const { setDisguise } = await import('../src/i18n');
+  const { discardNotes } = await import('../src/lib/video');
+  const reasons = ['max_track_count_reached', 'max_track_count_of_type_reached', 'unknown_source_codec', 'undecodable_source_codec', 'no_encodable_target_codec', 'cannot_copy', 'unknown_maximum_packet_count', 'discarded_by_user'];
+  const notes = () => ['video', 'audio'].map((type) => discardNotes({ discardedTracks: reasons.map((reason) => ({ reason, track: { type, codec: 'hevc' }, trackOptions: {} })) } as never));
+  expect(notes()[0]).toEqual(['The video was left out (max track count reached).', 'The video was left out (max track count of type reached).', 'The video was left out (unknown source codec).',
+    'The video uses a format this browser can’t read (hevc), so it was left out.', 'The video couldn’t be saved: this browser can’t encode a format this file type allows.', 'The video was left out (cannot copy).', 'The video was left out (unknown maximum packet count).']);
+  useTestLanguage();
+  try {
+    for (const [i, what] of ['vídéó', 'sóúñd'].entries()) {
+      expect(notes()[i]).toHaveLength(7);
+      for (const n of notes()[i]) { expect(n).toContain(`Thé ${what}`); expect(n.replaceAll('hevc', '')).not.toMatch(/[aeiou]/); }
+    }
+  } finally { configureTools({ language: 'en' }); setDisguise(undefined); }
+});
+
+// Not here: a video that stops responding (15 seconds of silence), and an encoder that can't load.
+test('video-to-gif', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'video-to-gif');
+  await clean(page);
+  for (const [f, says] of [[broken, 'Çhóósé á vídéó'], [fake('broken.webm', 'video/webm'), 'çáñ’t bé pláýéd'], [{ ...wavFile('sound.webm'), mimeType: 'video/webm' }, 'ñó vídéó tráçk']] as const) {
+    await add(page, f as typeof broken);
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page);
+  }
+  await add(page, await webm(page, 2));
+  await expect(page.locator('.dropzone')).toContainText('320×180');
+  await clean(page, 'GIF');
+  const end = page.locator('#vg-end');
+  for (const [text, says] of [['x', '4.5'], ['99', 'lóñg'], ['0', 'áftér thé stárt']] as const) {
+    await end.fill(text);
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, 'GIF');
+  }
+  await end.fill('1');
+  await page.locator('#vg-fps').fill('30');
+  const said = await listen(page);
+  await button(page, /Máké GÍF/).click();
+  await button(page, /Çáñçél/).click();
+  await expect(button(page, /Máké GÍF/)).toBeVisible();
+  await expect(page.locator('.error')).toHaveCount(0);
+  await button(page, /Máké GÍF/).click();
+  await expect(page.locator('.vg-result')).toBeVisible({ timeout: 60_000 });
+  expect(await said()).toMatch(/Çáptúríñg frámés: \d+ óf 30/);
+  await clean(page, 'GIF');
+  expect(await saved(page, /Dówñlóád GIF/)).toBe('clip.gif');
+  // A longer video than it is worth recording here.
+  await page.evaluate(() => { Object.defineProperty(HTMLMediaElement.prototype, 'duration', { get: () => 60 }); });
+  await add(page, await webm(page, 1));
+  await end.fill('50');
+  await expect(page.locator('.tool-root')).toContainText('450 frámés');
+  await clean(page, 'GIF');
 });
 
 test('model names match the catalog', async () => {

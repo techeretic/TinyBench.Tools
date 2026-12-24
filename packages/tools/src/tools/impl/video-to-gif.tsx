@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, Dropzone, ErrorText, Field, Fixed, Meter, Note, Panel, Row, Segmented, Slider, Stack, Stat, StatGrid, downloadBlob, formatBytes } from '../../components/ds';
+import { tv } from '../../components/VideoJob';
+import { MARKS, tu } from '../../components/ui';
+import { messages, number } from '../../i18n';
+import en from '../../i18n/en/video-to-gif';
+import { Stopped } from '../../lib/stopped';
 import { fmtInput, fmtTime, mediaDuration, parseTime, seekTo } from '../../lib/media';
+
+const t = messages('video-to-gif', en);
 
 const MAX_FRAMES = 450;
 type Loop = 'forever' | 'once';
@@ -17,7 +24,7 @@ export default function VideoToGif() {
   const [colors, setColors] = useState(256);
   const [loop, setLoop] = useState<Loop>('forever');
   const [speed, setSpeed] = useState<Speed>('1');
-  const [progress, setProgress] = useState<{ stage: string; done: number; total: number } | null>(null);
+  const [progress, setProgress] = useState<{ stage: 'capturing' | 'encoding'; done: number; total: number } | null>(null);
   const [result, setResult] = useState<{ blob: Blob; url: string; frames: number; w: number; h: number } | null>(null);
   const [error, setError] = useState('');
   const player = useRef<HTMLVideoElement>(null);
@@ -28,14 +35,14 @@ export default function VideoToGif() {
 
   const load = async (files: File[]) => {
     const f = files.find((x) => x.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogv|mkv)$/i.test(x.name));
-    if (!f) { setError('Choose a video file.'); return; }
+    if (!f) { setError(t('notVideo')); return; }
     setError(''); setResult(null);
     const url = URL.createObjectURL(f);
     const v = document.createElement('video');
     v.muted = true; v.preload = 'auto'; v.src = url;
     try {
       const duration = await mediaDuration(v);
-      if (!v.videoWidth) throw new Error('This file has no video track.');
+      if (!v.videoWidth) throw new Error(t('noPicture'));
       setClip({ file: f, url, duration, w: v.videoWidth, h: v.videoHeight });
       setStart('0'); setEnd(fmtInput(Math.min(duration || 3, 3)));
       setWidth(Math.min(480, v.videoWidth));
@@ -46,7 +53,7 @@ export default function VideoToGif() {
   const s = parseTime(start);
   const e = parseTime(end);
   const dur = clip?.duration ?? 0;
-  const rangeError = !clip ? '' : Number.isNaN(s) || Number.isNaN(e) ? 'Times look like 4.5 or 1:04.5.' : s < 0 || e > dur + 0.05 ? `The video is ${fmtTime(dur)} long.` : e <= s ? 'The end must be after the start.' : '';
+  const rangeError = !clip ? '' : Number.isNaN(s) || Number.isNaN(e) ? t('times', { short: fmtInput(4.5), long: fmtInput(64.5) }) : s < 0 || e > dur + 0.05 ? t('tooLong', { time: fmtTime(dur) }) : e <= s ? t('endFirst') : '';
   const frames = rangeError ? 0 : Math.max(1, Math.round((e - s) * fps));
   const tooMany = frames > MAX_FRAMES;
   const outW = Math.max(16, Math.round(width));
@@ -68,23 +75,23 @@ export default function VideoToGif() {
     let capturing = true;
     const finished = new Promise<ArrayBuffer>((resolve, reject) => {
       worker.onmessage = (m) => {
-        if (m.data.type === 'frame-done') { if (!capturing) setProgress({ stage: 'Encoding', done: m.data.count, total: frames }); }
+        if (m.data.type === 'frame-done') { if (!capturing) setProgress({ stage: 'encoding', done: m.data.count, total: frames }); }
         else if (m.data.type === 'done') resolve(m.data.bytes);
         else if (m.data.type === 'error') reject(new Error(m.data.error));
       };
-      worker.onerror = (er) => reject(new Error(er.message || 'The GIF encoder failed to load.'));
+      worker.onerror = (er) => reject(new Error(er.message || t('notStarted')));
     });
     try {
       await mediaDuration(v);
       worker.postMessage({ type: 'start', width: outW, height: outH, colors, repeat: loop === 'forever' ? 0 : -1 });
       for (let i = 0; i < frames; i++) {
-        if (cancelled.current) throw new Error('Cancelled.');
+        if (cancelled.current) throw new Stopped();
         // Sample the middle of each frame's time slot, never past the end.
         await seekTo(v, Math.min(s + (i + 0.5) / fps, dur - 0.001));
         ctx.drawImage(v, 0, 0, outW, outH);
         const data = ctx.getImageData(0, 0, outW, outH).data;
         worker.postMessage({ type: 'frame', rgba: data.buffer, delay }, [data.buffer]);
-        setProgress({ stage: 'Capturing frames', done: i + 1, total: frames });
+        setProgress({ stage: 'capturing', done: i + 1, total: frames });
       }
       capturing = false;
       worker.postMessage({ type: 'finish' });
@@ -92,7 +99,7 @@ export default function VideoToGif() {
       const blob = new Blob([bytes], { type: 'image/gif' });
       setResult({ blob, url: URL.createObjectURL(blob), frames, w: outW, h: outH });
     } catch (er) {
-      if ((er as Error).message !== 'Cancelled.') setError((er as Error).message);
+      if (!(er instanceof Stopped)) setError((er as Error).message);
     } finally {
       worker.terminate();
       v.removeAttribute('src'); v.load();
@@ -103,39 +110,39 @@ export default function VideoToGif() {
   return (
     <Stack>
       <Dropzone accept="video/*,.mp4,.webm,.mov,.m4v,.ogv,.mkv" multiple={false} onFiles={load} sample="video">
-        {clip ? <><b>{clip.file.name}</b> · {clip.w}×{clip.h} · {fmtTime(clip.duration)} · drop another to replace</> : <>Drop a video here, or <u>browse</u></>}
+        {clip ? t.rich('loaded', MARKS, { name: clip.file.name, size: `${clip.w}×${clip.h}`, time: fmtTime(clip.duration) }) : tv.rich('drop', MARKS)}
       </Dropzone>
       <ErrorText>{error}</ErrorText>
       {clip && (
         <>
-          <video ref={player} className="vg-player" src={clip.url} controls muted playsInline aria-label="Source video" />
+          <video ref={player} className="vg-player" src={clip.url} controls muted playsInline aria-label={t('source')} />
           <Panel>
             <Stack>
               <Row>
-                <Field label="Start (seconds or m:ss)" htmlFor="vg-start">
+                <Field label={t('start')} htmlFor="vg-start">
                   <input id="vg-start" inputMode="decimal" value={start} onChange={(ev) => setStart(ev.target.value)} aria-invalid={!!rangeError} />
                 </Field>
-                <Fixed><Button compact onClick={() => setStart(here())}>Use current time</Button></Fixed>
-                <Field label="End" htmlFor="vg-end">
+                <Fixed><Button compact onClick={() => setStart(here())}>{t('useCurrent')}</Button></Fixed>
+                <Field label={t('end')} htmlFor="vg-end">
                   <input id="vg-end" inputMode="decimal" value={end} onChange={(ev) => setEnd(ev.target.value)} aria-invalid={!!rangeError} />
                 </Field>
-                <Fixed><Button compact onClick={() => setEnd(here())}>Use current time</Button></Fixed>
+                <Fixed><Button compact onClick={() => setEnd(here())}>{t('useCurrent')}</Button></Fixed>
               </Row>
               <ErrorText>{rangeError}</ErrorText>
               <Row>
-                <Slider id="vg-fps" label="Frame rate" unit=" fps" min={2} max={30} value={fps} onValue={setFps} />
-                <Slider id="vg-w" label="Width" unit=" px" min={64} max={Math.min(1024, clip.w)} step={8} value={Math.min(width, clip.w)} onValue={setWidth} />
-                <Slider id="vg-colors" label="Colors" min={16} max={256} step={16} value={colors} onValue={setColors} />
+                <Slider id="vg-fps" label={t('frameRate')} unit=" fps" min={2} max={30} value={fps} onValue={setFps} />
+                <Slider id="vg-w" label={t('width')} unit=" px" min={64} max={Math.min(1024, clip.w)} step={8} value={Math.min(width, clip.w)} onValue={setWidth} />
+                <Slider id="vg-colors" label={t('colors')} min={16} max={256} step={16} value={colors} onValue={setColors} />
               </Row>
               <Row align="center">
-                <Fixed><Segmented value={loop} onChange={setLoop} options={[{ value: 'forever', label: 'Loop forever' }, { value: 'once', label: 'Play once' }]} /></Fixed>
-                <Fixed><Segmented value={speed} onChange={setSpeed} options={[{ value: '0.5', label: '0.5×' }, { value: '1', label: '1×' }, { value: '2', label: '2×' }]} /></Fixed>
+                <Fixed><Segmented value={loop} onChange={setLoop} options={[{ value: 'forever', label: t('forever') }, { value: 'once', label: t('once') }]} /></Fixed>
+                <Fixed><Segmented value={speed} onChange={setSpeed} options={[{ value: '0.5', label: `${number(0.5)}×` }, { value: '1', label: '1×' }, { value: '2', label: '2×' }]} /></Fixed>
               </Row>
-              <Note>{frames ? `${frames} frames at ${outW}×${outH}.` : ''} {tooMany ? `That's more than ${MAX_FRAMES} frames: shorten the clip or lower the frame rate.` : 'GIFs get big quickly: short clips, small widths and 10–15 fps work best.'}</Note>
+              <Note>{frames ? t('frames', { n: frames, size: `${outW}×${outH}` }) : ''} {tooMany ? t('tooMany', { n: MAX_FRAMES }) : t('tip')}</Note>
               <Row align="center">
                 {progress
-                  ? <><Fixed><Button onClick={() => { cancelled.current = true; }}>Cancel</Button></Fixed><div className="vg-progress"><Meter value={progress.done / progress.total} label="Conversion progress" /><Note aria-live="polite">{progress.stage}: {progress.done} of {progress.total}</Note></div></>
-                  : <Button variant="primary" icon="play" disabled={!!rangeError || tooMany} onClick={make}>Make GIF</Button>}
+                  ? <><Fixed><Button onClick={() => { cancelled.current = true; }}>{tu('cancel')}</Button></Fixed><div className="vg-progress"><Meter value={progress.done / progress.total} label={t('progress')} /><Note aria-live="polite">{t(progress.stage, { done: progress.done, total: progress.total })}</Note></div></>
+                  : <Button variant="primary" icon="play" disabled={!!rangeError || tooMany} onClick={make}>{t('make')}</Button>}
               </Row>
             </Stack>
           </Panel>
@@ -144,14 +151,14 @@ export default function VideoToGif() {
       {result && (
         <Panel result>
           <Stack>
-            <img className="vg-result checker" src={result.url} alt={`GIF preview, ${result.frames} frames`} width={result.w} height={result.h} />
+            <img className="vg-result checker" src={result.url} alt={t('preview', { n: result.frames })} width={result.w} height={result.h} />
             <StatGrid>
-              <Stat value={formatBytes(result.blob.size)} label="size" />
-              <Stat value={result.frames} label="frames" />
-              <Stat value={`${result.w}×${result.h}`} label="pixels" />
+              <Stat value={formatBytes(result.blob.size)} label={t('size')} />
+              <Stat value={result.frames} label={t('frameCount')} />
+              <Stat value={`${result.w}×${result.h}`} label={t('pixels')} />
             </StatGrid>
             <Row align="center">
-              <Button variant="primary" icon="download" onClick={() => downloadBlob(result.blob, (clip?.file.name.replace(/\.[^.]+$/, '') || 'clip') + '.gif')}>Download GIF</Button>
+              <Button variant="primary" icon="download" onClick={() => downloadBlob(result.blob, (clip?.file.name.replace(/\.[^.]+$/, '') || 'clip') + '.gif')}>{tu('downloadAs', { format: 'GIF' })}</Button>
             </Row>
           </Stack>
         </Panel>

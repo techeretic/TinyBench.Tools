@@ -1,0 +1,10 @@
+{
+  "drop": "Déposez une vidéo (MP4, MOV, WebM, MKV) ici, ou <u>parcourez</u> votre appareil",
+  "convertTo": "Convertir en",
+  "mp4": "Se lit presque partout : téléphones, navigateurs, logiciels de montage et téléviseurs.",
+  "webm": "Un format ouvert pour le web. Se lit dans les navigateurs ; certains téléphones et logiciels de montage ne l’ouvrent pas.",
+  "mov": "Le format QuickTime utilisé par les applications Apple.",
+  "mkv": "Un format souple, apprécié des lecteurs sur ordinateur.",
+  "copied": "Quand l’image et le son peuvent aller tels quels dans le format {format}, ils sont copiés sans réencodage, ce qui est rapide et ne perd rien.",
+  "run": "Convertir en {format}"
+}

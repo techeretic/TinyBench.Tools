@@ -2,7 +2,12 @@ import { openInTool } from '../../lib/handoff';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Checkbox, ErrorText, Note, Panel, Row, Stack, Stat, StatGrid, downloadBlob, formatBytes } from '../../components/ds';
 import { captureError, fmtTime, pickMime, stamp } from '../../lib/media';
+import { tu } from '../../components/ui';
 import { toolsConfig } from '../../config';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/screen-recorder';
+
+const t = messages('screen-recorder', en);
 
 interface Result { blob: Blob; url: string; seconds: number; ext: string }
 
@@ -27,7 +32,7 @@ export default function ScreenRecorder() {
 
   function release() {
     clearInterval(tick.current);
-    streams.current.forEach((s) => s.getTracks().forEach((t) => t.stop()));
+    streams.current.forEach((s) => s.getTracks().forEach((x) => x.stop()));
     streams.current = [];
     ctx.current?.close().catch(() => {});
     ctx.current = null;
@@ -45,13 +50,13 @@ export default function ScreenRecorder() {
       let mic: MediaStream | null = null;
       if (withMic) {
         try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); streams.current.push(mic); }
-        catch (e) { setError(captureError(e, 'microphone') + ' Recording without it.'); }
+        catch (e) { setError(t('withoutMic', { problem: captureError(e, 'microphone') })); }
         if (gone.current) { release(); return; }
         // Sharing can be stopped while the microphone prompt is open. Without this, only the
         // microphone would be recorded, with nothing to say so.
         if (screen.getVideoTracks()[0]?.readyState !== 'live') {
           release();
-          setError('Screen sharing stopped before the recording began. Choose what to record again.');
+          setError(t('endedEarly'));
           return;
         }
       }
@@ -78,14 +83,14 @@ export default function ScreenRecorder() {
         const blob = new Blob(chunks, { type: r.mimeType || mime || 'video/webm' });
         setResult({ blob, url: URL.createObjectURL(blob), seconds, ext });
         setRecording(false);
-        setStatus(`Recording stopped after ${fmtTime(seconds)}.`);
+        setStatus(t('stopped', { time: fmtTime(seconds) }));
         release();
       };
       // The browser's own "Stop sharing" button ends the video track.
       screen.getVideoTracks()[0]?.addEventListener('ended', () => r.state !== 'inactive' && r.stop());
       r.start(1000);
       rec.current = r;
-      setElapsed(0); setRecording(true); setStatus('Recording your screen.');
+      setElapsed(0); setRecording(true); setStatus(t('recording'));
       tick.current = setInterval(() => setElapsed((performance.now() - t0) / 1000), 250);
     } catch (e) { release(); setError(captureError(e, 'screen')); }
     finally { starting.current = false; }
@@ -93,7 +98,7 @@ export default function ScreenRecorder() {
 
   const stop = () => { if (rec.current && rec.current.state !== 'inactive') rec.current.stop(); };
 
-  if (!supported) return <ErrorText>This browser can’t record the screen. Screen recording needs a desktop browser such as Chrome, Edge, Firefox or Safari; phones don’t allow it.</ErrorText>;
+  if (!supported) return <ErrorText>{t('unsupported')}</ErrorText>;
 
   return (
     <Stack>
@@ -101,34 +106,35 @@ export default function ScreenRecorder() {
         <Stack>
           {!recording && (
             <div className="sr-opts">
-              <Checkbox label="Include tab or system sound (when the browser offers it)" checked={withAudio} onChange={(e) => setWithAudio(e.target.checked)} />
-              <Checkbox label="Include my microphone" checked={withMic} onChange={(e) => setWithMic(e.target.checked)} />
+              <Checkbox label={t('sound')} checked={withAudio} onChange={(e) => setWithAudio(e.target.checked)} />
+              <Checkbox label={t('mic')} checked={withMic} onChange={(e) => setWithMic(e.target.checked)} />
             </div>
           )}
           <Row align="center">
             {recording
-              ? <><Button variant="primary" icon="stop" onClick={stop}>Stop recording</Button><span className="vr-time live" aria-hidden="true">● {fmtTime(elapsed)}</span></>
-              : <Button variant="primary" icon="screenRec" onClick={start}>{result ? 'Record again' : 'Choose what to record'}</Button>}
+              ? <><Button variant="primary" icon="stop" onClick={stop}>{t('stop')}</Button><span className="vr-time live" aria-hidden="true">● {fmtTime(elapsed)}</span></>
+              : <Button variant="primary" icon="screenRec" onClick={start}>{t(result ? 'again' : 'start')}</Button>}
           </Row>
           <p className="sr-only" role="status" aria-live="polite">{status}</p>
-          {!recording && !result && <Note>Your browser asks which screen, window or tab to share. The recording is made on this device and never uploaded.</Note>}
+          {!recording && !result && <Note>{t('note')}</Note>}
         </Stack>
       </Panel>
       <ErrorText>{error}</ErrorText>
       {result && (
         <Panel result>
           <Stack>
-            <video className="vg-player" src={result.url} controls playsInline aria-label="Your recording" />
+            <video className="vg-player" src={result.url} controls playsInline aria-label={t('result')} />
             <StatGrid>
-              <Stat value={fmtTime(result.seconds)} label="length" />
-              <Stat value={formatBytes(result.blob.size)} label="size" />
-              <Stat value={result.ext.toUpperCase()} label="format" />
+              <Stat value={fmtTime(result.seconds)} label={t('length')} />
+              <Stat value={formatBytes(result.blob.size)} label={t('size')} />
+              <Stat value={result.ext.toUpperCase()} label={t('format')} />
             </StatGrid>
             <Row align="center">
-              <Button variant="primary" icon="download" onClick={() => downloadBlob(result.blob, `screen-recording-${stamp()}.${result.ext}`)}>Download .{result.ext}</Button>
-              <Button icon="ai" onClick={() => openInTool('transcribe-audio', toolsConfig().href({ tool: 'transcribe-audio' }), [new File([result.blob], `screen-recording-${stamp()}.${result.ext}`, { type: result.blob.type })])}>Transcribe</Button>
+              <Button variant="primary" icon="download" onClick={() => downloadBlob(result.blob, `${t('file')}-${stamp()}.${result.ext}`)}>{tu('downloadAs', { format: `.${result.ext}` })}</Button>
+              <Button icon="ai" onClick={() => openInTool('transcribe-audio', toolsConfig().href({ tool: 'transcribe-audio' }), [new File([result.blob], `${t('file')}-${stamp()}.${result.ext}`, { type: result.blob.type })])}>{t('transcribe')}</Button>
             </Row>
-            <Note>Want a short GIF of it? Download the recording, then open it in <a href={toolsConfig().href({ tool: 'video-to-gif' })}>Video to GIF</a>.</Note>
+            <Note>{t('keep')}</Note>
+            <Note>{t.rich('gif', { link: (c) => <a href={toolsConfig().href({ tool: 'video-to-gif' })}>{c}</a> })}</Note>
           </Stack>
         </Panel>
       )}

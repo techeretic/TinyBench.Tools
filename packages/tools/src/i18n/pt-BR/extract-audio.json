@@ -1,0 +1,12 @@
+{
+  "noSound": "Este vídeo não tem som para extrair.",
+  "saveAs": "Salvar como",
+  "quality": "Qualidade",
+  "high": "Alta (192 kbps)",
+  "medium": "Menor (128 kbps)",
+  "mp3": "Toca em qualquer lugar. Codificado neste dispositivo.",
+  "m4a": "Áudio AAC, como usam os celulares e os aplicativos da Apple.",
+  "wav": "Sem compressão: a melhor qualidade para editar e os maiores arquivos.",
+  "run": "Extrair {format}",
+  "noM4a": "Este navegador não consegue criar áudio M4A (AAC). Escolha MP3 ou WAV."
+}

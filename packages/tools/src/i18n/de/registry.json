@@ -69,6 +69,10 @@
     "aiImages": {
       "q": "Werden meine Bilder zu einem KI-Dienst hochgeladen?",
       "a": "Nein. Das KI-Modell läuft in deinem Browser, auf deinem eigenen Gerät. Beim ersten Verwenden lädt das Tool die Modelldatei einmalig herunter, von der auf der Seite angezeigten Adresse, und speichert sie in diesem Browser. Danach funktioniert das Tool offline. Deine Bilder werden nie irgendwohin gesendet. Gespeicherte Modelle kannst du in den Einstellungen löschen."
+    },
+    "videoDetails": {
+      "q": "Behält die neue Datei den Standort und andere Angaben?",
+      "a": "Nein. In der Originaldatei gespeicherte Angaben, etwa wo und wann gefilmt wurde, das Handymodell, der Titel und Kommentare, werden nicht in die neue Datei übernommen."
     }
   },
   "offline": {
@@ -2470,6 +2474,350 @@
         {
           "q": "Liest es auch gescannte Seiten?",
           "a": "Nein. Es liest den Text in einem PDF, keine Bilder. Enthält eine Seite keinen Text, sagt das Tool, welche es ist. Text in einem Bild auf einer Seite, die auch Text enthält, wird nicht gefunden, und es gibt keinen Hinweis darauf. Bearbeite einen Scan zuerst mit „PDF durchsuchbar machen“ oder zeichne die Balken in „PDF schwärzen“ von Hand."
+        }
+      ]
+    },
+    "audio-trimmer": {
+      "name": "Audio schneiden",
+      "summary": "Schneide einen Ausschnitt aus einer Audiodatei, blende ihn ein und aus und speichere ihn als WAV.",
+      "description": "Schneide Audio in deinem Browser: Sieh dir die Wellenform an, wähle durch Ziehen den gewünschten Teil, blende ein oder aus, normalisiere die Lautstärke, hör ihn dir an und lade ihn als WAV-Datei herunter. Öffnet MP3, WAV, OGG, M4A, FLAC und den Ton von Videos. Nichts wird hochgeladen.",
+      "keywords": [
+        "audio schneiden",
+        "mp3 schneiden",
+        "musik schneiden",
+        "audio kürzen",
+        "mp3 cutter",
+        "lied schneiden",
+        "audio editor",
+        "klingelton erstellen",
+        "audio schneiden online",
+        "wav schneiden",
+        "tonspur schneiden"
+      ],
+      "howTo": [
+        "Lege eine Audiodatei ab (oder ein Video, um seinen Ton zu verwenden).",
+        "Ziehe über die Wellenform oder gib Anfang und Ende ein. Blende bei Bedarf ein oder aus oder normalisiere die Lautstärke.",
+        "Spiele die Auswahl zur Kontrolle ab und lade das WAV herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Warum WAV und nicht MP3?",
+          "a": "Dieses Tool speichert nur WAV. WAV behält die volle Qualität und lässt sich überall öffnen. Wenn es kleiner sein soll, wandle es in einem beliebigen Audioprogramm in MP3 oder Opus um."
+        },
+        {
+          "q": "Was macht „Lautstärke normalisieren“?",
+          "a": "Der ganze Ausschnitt wird lauter (oder leiser), sodass seine lauteste Stelle knapp unter dem Maximum liegt, ohne zu übersteuern. Sehr leiser Ton wird um höchstens 18 dB angehoben."
+        }
+      ]
+    },
+    "noise-remover": {
+      "name": "Hintergrundgeräusche entfernen",
+      "summary": "Entferne Hintergrundgeräusche aus Sprachaufnahmen und dem Ton von Videos, privat auf deinem Gerät.",
+      "description": "Bereinige Sprachaufnahmen, Podcasts, Sprachnachrichten und den Ton von Videos: Hintergrundgeräusche wie Lüfter, Brummen, Tastaturen, Verkehr und Raumgeräusche entfernt eine KI, die in deinem Browser läuft. Dein Audio wird also nie hochgeladen. „Standard“ funktioniert sofort und ohne Download, „Studio“ verwendet ein stärkeres Modell für ein saubereres Ergebnis. Stell die Stärke ein, vergleiche vorher und nachher, normalisiere die Lautheit für Podcasts auf −16 LUFS und lade WAV, MP3 oder M4A herunter, oder das Video mit bereinigtem Ton.",
+      "keywords": [
+        "hintergrundgeräusche entfernen",
+        "rauschen entfernen",
+        "audio rauschen entfernen",
+        "rauschunterdrückung",
+        "störgeräusche entfernen",
+        "audio bereinigen",
+        "audio verbessern",
+        "hintergrundgeräusche aus video entfernen",
+        "sprache verbessern",
+        "ki rauschunterdrückung",
+        "brummen entfernen",
+        "podcast audio",
+        "lautstärke normalisieren"
+      ],
+      "howTo": [
+        "Wähle „Standard“ (kein Download) oder „Studio“ (ein kleines Modell, das einmalig heruntergeladen wird).",
+        "Lege eine Aufnahme oder ein Video ab, stell die Stärke ein und normalisiere bei Bedarf die Lautheit für Podcasts.",
+        "Klicke auf „Geräusche entfernen“ und vergleiche mit dem Original. Dann lädst du das Audio oder das Video mit bereinigtem Ton herunter oder öffnest es über „Transkribieren“ im Transkriptions-Tool."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Audio hochgeladen?",
+          "a": "Nein. Die Geräusche werden in deinem Browser entfernt, deine Aufnahme verlässt dein Gerät also nie. „Studio“ lädt sein Modell einmal herunter, „Standard“ braucht gar keinen Download."
+        },
+        {
+          "q": "„Standard“ oder „Studio“?",
+          "a": "„Standard“ ist schnell und gut bei gleichmäßigen Geräuschen wie Lüftern und Brummen. „Studio“ entfernt mehr, auch wechselnde Geräusche wie Verkehr oder Tastaturen, und das mit weniger Störungen im Klang. Es ist etwas langsamer, braucht aber immer noch viel weniger Zeit, als die Aufnahme dauert."
+        },
+        {
+          "q": "Was macht die Stärke?",
+          "a": "Bei 100 % werden so viele Geräusche wie möglich entfernt. Niedrigere Werte mischen etwas vom Original wieder dazu. Das kann natürlicher klingen, wenn die Geräusche schwach sind."
+        },
+        {
+          "q": "Was bedeutet −16 LUFS?",
+          "a": "Ein Lautheitspegel, der für Podcasts und Gesprochenes weit verbreitet ist. Mit eingeschalteter Normalisierung wird der bereinigte Ton lauter oder leiser gemacht, bis er dazu passt, ohne dass die Spitzen übersteuern."
+        },
+        {
+          "q": "Kann ich den Ton eines Videos bereinigen?",
+          "a": "Ja. Lege das Video ab und lade es über „Video“ herunter: Das Bild wird unverändert kopiert, und nur der Ton wird durch die bereinigte Version ersetzt."
+        },
+        {
+          "q": "Ist das Ergebnis mono?",
+          "a": "Ja. Das Entfernen der Geräusche arbeitet mit Sprache. Das Ergebnis hat deshalb einen Kanal mit 48 kHz, wie bei Sprachaufnahmen und Podcasts üblich."
+        },
+        "videoDetails"
+      ]
+    },
+    "voice-recorder": {
+      "name": "Sprachrekorder",
+      "summary": "Nimm deine Stimme mit dem Mikrofon auf und lade sie herunter.",
+      "description": "Nimm im Browser Ton mit deinem Mikrofon auf, mit Pegelanzeige, Pause und Rauschunterdrückung. Hör dir jede Aufnahme an, benenne sie um und lade sie als WebM/Opus (oder in dem Format, in dem dein Browser aufnimmt) oder als WAV herunter. Nichts wird hochgeladen.",
+      "keywords": [
+        "sprachrekorder",
+        "diktiergerät",
+        "stimme aufnehmen",
+        "audio aufnehmen",
+        "sprachaufnahme",
+        "diktiergerät online",
+        "mikrofon aufnehmen",
+        "sprachmemo",
+        "ton aufnehmen",
+        "audiorekorder",
+        "voice recorder"
+      ],
+      "howTo": [
+        "Klicke auf „Aufnahme starten“ und erlaube den Zugriff auf das Mikrofon.",
+        "Mach Pausen, wenn du sie brauchst. Die Anzeige zeigt deinen Pegel.",
+        "Stoppe, hör dir die Aufnahme an und lade sie im aufgenommenen Format oder als WAV herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird meine Aufnahme irgendwohin hochgeladen?",
+          "a": "Nein. Der Ton geht von deinem Mikrofon direkt in diese Seite und bleibt auf deinem Gerät. Diese Seite behält ihn nur, solange der Tab offen ist. Lade also die Aufnahmen herunter, die du behalten möchtest. „Transkribieren“ und „Geräusche entfernen“ öffnen eine Kopie der Aufnahme in diesem Tool, in einem neuen Tab."
+        },
+        {
+          "q": "Welches Format bekomme ich?",
+          "a": "Das, in dem dein Browser aufnimmt, meist WebM mit dem Codec Opus (MP4/AAC in Safari). Du kannst jede Aufnahme auch als WAV herunterladen, das überall läuft."
+        },
+        {
+          "q": "Der Browser hat nicht nach dem Mikrofon gefragt.",
+          "a": "Vielleicht hast du es früher blockiert. Öffne die Website-Einstellungen (das Symbol neben der Adresse), erlaube das Mikrofon und versuche es noch einmal."
+        }
+      ]
+    },
+    "screen-recorder": {
+      "name": "Bildschirm aufnehmen",
+      "summary": "Nimm deinen Bildschirm, ein Fenster oder einen Tab auf, mit Ton.",
+      "description": "Nimm deinen Bildschirm, ein Programmfenster oder einen Browser-Tab direkt im Browser auf, auf Wunsch mit dem Ton des Tabs und deinem Mikrofon. Stoppe hier oder in der Freigabeleiste des Browsers, sieh dir die Aufnahme an und lade das Video herunter. Nichts wird hochgeladen, und es gibt weder Wasserzeichen noch Zeitlimit.",
+      "keywords": [
+        "bildschirm aufnehmen",
+        "bildschirmaufnahme",
+        "bildschirm aufnehmen mit ton",
+        "screen recorder",
+        "bildschirmvideo",
+        "bildschirm filmen",
+        "tab aufnehmen",
+        "bildschirm aufnehmen online",
+        "bildschirmrekorder",
+        "bildschirm aufnehmen ohne wasserzeichen"
+      ],
+      "howTo": [
+        "Entscheide, ob der Ton des Tabs oder Systems und dein Mikrofon mit aufgenommen werden.",
+        "Klicke auf „Auswählen, was aufgenommen wird“ und wähle einen Bildschirm, ein Fenster oder einen Tab.",
+        "Klicke auf „Aufnahme stoppen“ (oder im Browser auf „Freigabe beenden“), sieh dir das Video an und lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird meine Aufnahme irgendwohin hochgeladen?",
+          "a": "Nein. Der Browser übergibt den Bildschirm an diese Seite, und das Video entsteht auf deinem Gerät. Nichts wird irgendwohin gesendet."
+        },
+        {
+          "q": "Warum gibt es keinen Ton?",
+          "a": "Der Ton eines Tabs lässt sich in Chrome und Edge teilen (schalte bei der Auswahl „Auch Audio des Tabs teilen“ ein). Ob es Ton für den ganzen Bildschirm gibt, hängt von deinem System ab. Schalte „Mein Mikrofon aufnehmen“ ein, um dazu zu sprechen."
+        },
+        {
+          "q": "Funktioniert es auf Smartphones?",
+          "a": "Nein. Mobile Browser erlauben Webseiten nicht, den Bildschirm aufzunehmen. Nutze die eingebaute Bildschirmaufnahme deines Smartphones."
+        }
+      ]
+    },
+    "compress-video": {
+      "name": "Video komprimieren",
+      "summary": "Mach eine Videodatei kleiner, auf eine Zielgröße wie 25 MB oder mit einer Qualität deiner Wahl.",
+      "description": "Verkleinere Videos in deinem Browser, ohne Upload. Wähle eine Zielgröße, zum Beispiel „unter 25 MB“ für eine E-Mail oder einen Messenger, oder eine Qualitätsstufe. Bei Bedarf senkst du die Auflösung oder die Bildrate oder entfernst den Ton. Das Tool verwendet den Video-Encoder deines Geräts (H.264, dazu H.265 oder AV1, wo der Browser sie unterstützt). Deshalb ist es schnell und privat und speichert ein MP4. H.264 läuft auf fast jedem Gerät.",
+      "keywords": [
+        "video komprimieren",
+        "video verkleinern",
+        "videogröße reduzieren",
+        "video kleiner machen",
+        "mp4 komprimieren",
+        "video komprimieren für e-mail",
+        "video für whatsapp verkleinern",
+        "video komprimieren online",
+        "video unter 25 mb",
+        "dateigröße video verringern",
+        "mov komprimieren"
+      ],
+      "howTo": [
+        "Lege ein Video ab.",
+        "Wähle eine Zielgröße (zum Beispiel 25 MB) oder eine Qualität und bei Bedarf eine niedrigere Auflösung oder Bildrate.",
+        "Klicke auf „Video komprimieren“, sieh dir die Vorschau an und lade das MP4 herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Video hochgeladen?",
+          "a": "Nein. Es wird auf deinem Gerät vom Video-Encoder deines Browsers komprimiert, und nichts wird irgendwohin gesendet. Sobald die Seite geladen ist, funktioniert sie offline."
+        },
+        {
+          "q": "Wie klein kann es werden?",
+          "a": "Das Tool nennt dir die kleinste sinnvolle Größe für die Länge deines Videos. Mit einer niedrigeren Auflösung (zum Beispiel 720p) sehen auch kleine Dateien gut aus."
+        },
+        {
+          "q": "Welche Formate kann es lesen?",
+          "a": "MP4, MOV (auch Videos vom Handy), WebM und MKV, mit Video in H.264, H.265, VP8, VP9 oder AV1, soweit dein Browser sie decodieren kann. AVI wird noch nicht unterstützt."
+        },
+        "videoDetails"
+      ]
+    },
+    "trim-video": {
+      "name": "Video schneiden",
+      "summary": "Schneide Anfang und Ende eines Videos ab oder behalte mehrere Teile und füge sie zusammen, bildgenau.",
+      "description": "Schneide Videos in deinem Browser. Lege Anfang und Ende jedes Teils genau auf das Bild fest, Bild für Bild. Behalte einen oder mehrere Teile (sie werden der Reihe nach zusammengefügt), entferne den Ton oder drehe das Video. Ein schneller Modus kopiert einen einzelnen Teil, ohne ihn neu zu codieren, also ohne Qualitätsverlust. Nichts wird hochgeladen.",
+      "keywords": [
+        "video schneiden",
+        "video kürzen",
+        "video zuschneiden",
+        "video schneiden online",
+        "mp4 schneiden",
+        "video cutter",
+        "teil aus video entfernen",
+        "video teilen",
+        "video drehen",
+        "ton aus video entfernen",
+        "videoschnitt"
+      ],
+      "howTo": [
+        "Lege ein Video ab.",
+        "Lege Anfang und Ende jedes Teils fest, der bleiben soll: mit dem Player, dem Positionsregler und den Tasten für einzelne Bilder. Füge bei Bedarf weitere Teile hinzu.",
+        "Wähle Drehung, Ton und Schnittmodus. Dann schneidest du das Video und lädst es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Ist der Schnitt bildgenau?",
+          "a": "Ja. Im genauen Modus sitzt der Schnitt auf den Bildern, die du gewählt hast, und das Video, das bleibt, wird in hoher Qualität neu codiert. Der schnelle Modus kopiert das Video unverändert, deshalb springt der Anfang zum vorherigen Keyframe zurück."
+        },
+        {
+          "q": "Wird mein Video hochgeladen?",
+          "a": "Nein. Alles passiert auf deinem Gerät, und es funktioniert offline, sobald die Seite geladen ist."
+        },
+        {
+          "q": "Kann ich die Mitte herausschneiden?",
+          "a": "Ja: Behalte zwei Teile, den davor und den danach. Sie werden zu einem Video zusammengefügt."
+        },
+        "videoDetails"
+      ]
+    },
+    "convert-video": {
+      "name": "Video umwandeln",
+      "summary": "Wandle Videos in deinem Browser zwischen MP4, WebM, MOV und MKV um.",
+      "description": "Ändere das Format eines Videos, ohne es hochzuladen: MOV in MP4, WebM in MP4, MKV in MP4, MP4 in WebM und mehr. Wenn Bild und Ton unverändert in das neue Format passen, werden sie kopiert und nicht neu codiert. Das geht schnell, und nichts geht verloren. Sonst werden sie mit dem Encoder deines Geräts neu codiert.",
+      "keywords": [
+        "video umwandeln",
+        "video konvertieren",
+        "video converter",
+        "video in mp4 umwandeln",
+        "mov in mp4",
+        "webm in mp4",
+        "mkv in mp4",
+        "mp4 in webm",
+        "mov umwandeln",
+        "mp4 converter",
+        "videoformat ändern"
+      ],
+      "howTo": [
+        "Lege ein Video ab.",
+        "Wähle MP4, WebM, MOV oder MKV.",
+        "Wandle es um, sieh dir die Vorschau an und lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Video hochgeladen?",
+          "a": "Nein. Das Umwandeln passiert in deinem Browser, auf deinem Gerät."
+        },
+        {
+          "q": "Wird die Qualität beim Umwandeln schlechter?",
+          "a": "Nicht, wenn Bild und Ton unverändert kopiert werden können. Das ist bei MOV ↔ MP4 und WebM ↔ MKV häufig der Fall. Müssen sie neu codiert werden, wird eine Einstellung mit hoher Qualität verwendet."
+        },
+        {
+          "q": "Kann es AVI umwandeln?",
+          "a": "Noch nicht: Browser können AVI-Dateien nicht lesen. MP4, MOV, WebM und MKV werden unterstützt."
+        },
+        "videoDetails"
+      ]
+    },
+    "extract-audio": {
+      "name": "Audio aus Video extrahieren",
+      "summary": "Speichere den Ton eines Videos als MP3, M4A oder WAV.",
+      "description": "Hol die Tonspur aus einem Video, in deinem Browser: MP4 in MP3, MOV in M4A, WebM in WAV und so weiter. Für MP3 und M4A wählst du die Qualität. Nichts wird hochgeladen.",
+      "keywords": [
+        "audio aus video extrahieren",
+        "ton aus video extrahieren",
+        "video in mp3",
+        "mp4 in mp3",
+        "video in mp3 umwandeln",
+        "mp4 zu mp3",
+        "video in audio umwandeln",
+        "mov in mp3",
+        "video in wav",
+        "mp4 in m4a",
+        "tonspur extrahieren"
+      ],
+      "howTo": [
+        "Lege ein Video ab.",
+        "Wähle MP3, M4A oder WAV und die Qualität.",
+        "Extrahiere den Ton, hör ihn dir an und lade ihn herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Video hochgeladen?",
+          "a": "Nein. Der Ton wird auf deinem Gerät extrahiert, und die Datei verlässt es nie."
+        },
+        {
+          "q": "Welches Format soll ich nehmen?",
+          "a": "MP3 läuft überall. M4A ist bei gleicher Qualität kleiner, und Smartphones verwenden es. WAV ist unkomprimiert und für die Bearbeitung gedacht."
+        },
+        "videoDetails"
+      ]
+    },
+    "video-to-gif": {
+      "name": "Video in GIF umwandeln",
+      "summary": "Mach aus einem kurzen Videoausschnitt ein animiertes GIF.",
+      "description": "Erstelle ein animiertes GIF aus einem Teil eines Videos, direkt in deinem Browser. Wähle Anfang und Ende und stell Bildrate, Breite, Zahl der Farben, Geschwindigkeit und Wiederholung ein. Funktioniert mit MP4 und WebM, auch mit Bildschirmaufnahmen. Nichts wird hochgeladen.",
+      "keywords": [
+        "video in gif umwandeln",
+        "video zu gif",
+        "mp4 in gif",
+        "webm in gif",
+        "gif erstellen",
+        "gif aus video erstellen",
+        "animiertes gif",
+        "gif maker",
+        "gif machen",
+        "bildschirmaufnahme als gif"
+      ],
+      "howTo": [
+        "Lege eine Videodatei ab.",
+        "Lege Anfang und Ende fest (spiele das Video ab und klicke auf „Aktuelle Zeit nehmen“), dann Bildrate, Breite und Farben.",
+        "Klicke auf „GIF erstellen“, prüfe die Vorschau und lade das GIF herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Warum ist mein GIF so groß?",
+          "a": "GIF speichert jedes Bild vollständig, mit höchstens 256 Farben. Die Größe wächst deshalb mit Länge, Breite und Bildrate. Ein Ausschnitt von 5 Sekunden mit 480 px und 10 fps hat meist ein paar MB. Kleiner wird es mit weniger Breite, einer niedrigeren Bildrate oder einem kürzeren Ausschnitt."
+        },
+        {
+          "q": "Welche Videos funktionieren?",
+          "a": "Alle, die dein Browser abspielen kann: MP4 (H.264) und WebM fast überall, MOV und HEVC auf manchen Geräten. Die Bilder werden erfasst, während das Video auf der Seite läuft. Es gibt also keinen großen Konverter zum Herunterladen."
+        },
+        {
+          "q": "Gibt es Ton?",
+          "a": "Nein. GIF hat keine Tonspur."
         }
       ]
     }

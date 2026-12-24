@@ -23,7 +23,7 @@ const SKIP = /(^src\/lib\/(ai-catalog|icons)\.|registry\.|loaders\.ts$|\.d\.ts$)
 const ATTRIBUTES = new Set(['label', 'title', 'placeholder', 'alt', 'hint', 'action', 'note', 'what', 'sends', 'keyPlaceholder', 'valuePlaceholder', 'aria-label', 'aria-description', 'aria-valuetext', 'aria-roledescription']);
 const PROPERTIES = new Set(['label', 'title', 'placeholder', 'hint', 'note', 'description', 'message', 'reason', 'help', 'text']);
 /** The same in every language: formats, standards, units and code styles. */
-const SAME = /\b(PDF|JPE?G|JPG|PNG|WebP|AVIF|HEIC|RAW|GIF|SVG|ICO|ZIP|TXT|txt|JSON|JSONL|CSV|csv|md|TSV|XML|YAML|HTML|CSS|URL|URI|UTF-8|ASCII|Base64|SHA-\d+|MD5|RSA|Ed25519|ECDSA|HMAC|AES|WPA\d?|WEP|MP3|MP4|WAV|WebM|FLAC|OGG|H\.26\d|RGB|HSL|HEX|OKLCH|CMYK|DPI|px|pt|em|rem|mm|cm|in|ms|fps|kbps|KB|MB|GB|dB|SSIM|PSNR|PEM|DER|JWT|UUID|ULID|HTTP|GET|POST|PUT|PATCH|DELETE|kebab-case|snake_case|dot\.case|camelCase|PascalCase|CONSTANT_CASE)\b/g;
+const SAME = /\b(PDF|JPE?G|JPG|PNG|WebP|AVIF|HEIC|RAW|GIF|SVG|ICO|ZIP|TXT|txt|JSON|JSONL|CSV|csv|md|TSV|XML|YAML|HTML|CSS|URL|URI|UTF-8|ASCII|Base64|SHA-\d+|MD5|RSA|Ed25519|ECDSA|HMAC|AES|WPA\d?|WEP|MP3|MP4|MOV|MKV|WAV|WebM|VP[89]|FLAC|OGG|H\.26\d|RGB|HSL|HEX|OKLCH|CMYK|DPI|px|pt|em|rem|mm|cm|in|ms|fps|kbps|KB|MB|GB|dB|SSIM|PSNR|PEM|DER|JWT|UUID|ULID|HTTP|GET|POST|PUT|PATCH|DELETE|kebab-case|snake_case|dot\.case|camelCase|PascalCase|CONSTANT_CASE)\b/g;
 
 /** Does a person have to be able to read it? Two letters in a row that aren't a name. */
 export const readable = (s) => /\p{L}{2}/u.test(s.replace(/&\w+;/g, ' ').replace(SAME, ' '));

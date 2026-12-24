@@ -1,0 +1,37 @@
+{
+  "loaded": "<b>{name}</b> · {size} · {time}. Zum Ersetzen ein anderes Video ablegen",
+  "notVideo": "Wähle eine Videodatei aus.",
+  "noPicture": "Diese Datei hat keine Videospur.",
+  "source": "Originalvideo",
+  "start": "Anfang (Sekunden oder m:ss)",
+  "end": "Ende",
+  "useCurrent": "Aktuelle Zeit nehmen",
+  "times": "Zeiten sehen so aus: {short} oder {long}.",
+  "tooLong": "Das Video dauert {time}.",
+  "endFirst": "Das Ende muss nach dem Anfang liegen.",
+  "frameRate": "Bildrate",
+  "width": "Breite",
+  "colors": "Farben",
+  "forever": "Endlos wiederholen",
+  "once": "Einmal abspielen",
+  "frames": {
+    "one": "{n} Bild mit {size}.",
+    "other": "{n} Bilder mit {size}."
+  },
+  "tooMany": {
+    "other": "Das sind mehr als {n} Bilder: Kürze den Ausschnitt oder senke die Bildrate."
+  },
+  "tip": "GIFs werden schnell groß: Am besten klappt es mit kurzen Ausschnitten, kleiner Breite und 10–15 fps.",
+  "make": "GIF erstellen",
+  "progress": "Fortschritt der Umwandlung",
+  "capturing": "Bilder werden erfasst: {done} von {total}",
+  "encoding": "Wird codiert: {done} von {total}",
+  "notStarted": "Der GIF-Encoder konnte nicht geladen werden.",
+  "preview": {
+    "one": "GIF-Vorschau, {n} Bild",
+    "other": "GIF-Vorschau, {n} Bilder"
+  },
+  "size": "Größe",
+  "frameCount": "Bilder",
+  "pixels": "Pixel"
+}

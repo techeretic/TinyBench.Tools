@@ -1,0 +1,10 @@
+{
+  "drop": "Solte um vídeo (MP4, MOV, WebM, MKV) aqui ou <u>escolha</u>",
+  "convertTo": "Converter para",
+  "mp4": "Toca em quase qualquer lugar: celulares, navegadores, editores e TVs.",
+  "webm": "Um formato aberto para a web. Toca nos navegadores; nem todo celular ou editor abre.",
+  "mov": "O formato QuickTime usado pelos aplicativos da Apple.",
+  "mkv": "Um formato flexível, popular nos players de computador.",
+  "copied": "Quando a imagem e o som podem ir para {format} como estão, eles são copiados sem recodificar, o que é rápido e não perde nada.",
+  "run": "Converter para {format}"
+}
