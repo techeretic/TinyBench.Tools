@@ -3185,11 +3185,11 @@
       "faq": [
         {
           "q": "Les comptes sont-ils exacts ?",
-          "a": "Oui, pour chaque tokenizer publié : ils correspondent, token par token, aux implémentations de référence sur notre jeu de tests (prose, code, nombreuses langues et emojis). Un service peut ajouter quelques tokens à lui, pour des définitions d’outils, des images ou des instructions cachées."
+          "a": "Oui, pour chaque tokenizer publié : ils correspondent, token par token, aux implémentations de référence sur notre jeu de tests (prose, code, nombreuses langues et emojis). Un service peut ajouter quelques tokens de son côté, pour des définitions d’outils, des images ou des instructions cachées."
         },
         {
           "q": "Comment les messages de chat sont-ils comptés ?",
-          "a": "Pour les tokenizers à poids ouverts, les messages sont entourés par le modèle de chat (template) publié avec le modèle, exactement comme celui-ci les voit. Quand aucun template n’est publié, on estime 3 tokens de plus par message et 3 autres pour la réponse, et le résultat est signalé comme une estimation."
+          "a": "Pour les tokenizers à poids ouverts, les messages sont entourés par le template de chat publié avec le modèle, exactement comme celui-ci les voit. Quand aucun template n’est publié, on estime 3 tokens de plus par message et 3 autres pour la réponse, et le résultat est signalé comme une estimation."
         },
         {
           "q": "Pourquoi n’y a-t-il pas de prix ?",
@@ -3255,7 +3255,7 @@
     "mcp-tester": {
       "name": "Tester un serveur MCP",
       "summary": "Connectez-vous à un serveur Model Context Protocol ; listez et appelez ses outils, ressources et prompts.",
-      "description": "Testez un serveur Model Context Protocol (MCP) depuis votre navigateur. Connectez-vous par Streamable HTTP ou par l’ancien transport HTTP + SSE, voyez ses capacités, appelez ses outils avec des formulaires créés à partir de leurs schémas d’entrée, lisez ses ressources et ses modèles, obtenez ses prompts et examinez chaque message JSON-RPC dans un journal du protocole que vous pouvez exporter.",
+      "description": "Testez un serveur Model Context Protocol (MCP) depuis votre navigateur. Connectez-vous par Streamable HTTP ou par l’ancien transport HTTP + SSE, voyez ses capacités, appelez ses outils avec des formulaires créés à partir de leurs schémas d’entrée, lisez ses ressources et ses modèles de ressources, obtenez ses prompts et examinez chaque message JSON-RPC dans un journal du protocole que vous pouvez exporter.",
       "keywords": [
         "tester serveur mcp",
         "mcp tester",

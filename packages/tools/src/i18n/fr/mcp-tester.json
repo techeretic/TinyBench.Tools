@@ -59,7 +59,7 @@
   "read": "Lire",
   "readThis": "Lire {address}",
   "reading": "Lecture de {address}…",
-  "template": "Modèle",
+  "template": "Modèle de ressource",
   "noPrompts": "Le serveur ne propose aucun prompt.",
   "getPrompt": "Obtenir le prompt",
   "logLevel": "Niveau de journalisation du serveur",

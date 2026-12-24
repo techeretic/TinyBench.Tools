@@ -37,7 +37,7 @@
   },
   "window": "Ventana de contexto",
   "windowOf": "Ventana de contexto de {size}",
-  "over": "sobran {tokens}",
+  "over": "{tokens} de más",
   "all": "Todos los tokenizadores descargados",
   "tokensHeading": "Tokens",
   "estimatedCount": "{tokens} (est.)",

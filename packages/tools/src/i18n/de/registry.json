@@ -3163,14 +3163,14 @@
         },
         {
           "q": "Warum ergibt derselbe Text unterschiedliche Zahlen?",
-          "a": "Jeder Tokenizer hat seinen eigenen Wortschatz. Größere Wortschätze brauchen meist weniger Token, und am stärksten schwanken andere Sprachen als Englisch, Code und Emojis."
+          "a": "Jeder Tokenizer hat sein eigenes Vokabular. Größere Vokabulare brauchen meist weniger Token, und am stärksten schwanken andere Sprachen als Englisch, Code und Emojis."
         }
       ]
     },
     "ai-chat": {
       "name": "KI-Chat",
       "summary": "Chatte mit jedem Modell, mit deinem eigenen Schlüssel oder einem lokalen Server. Mit Live-Antworten, Verzweigungen und Anhängen.",
-      "description": "Eine Chat-App, die vollständig in deinem Browser läuft: Verbinde dich mit deinem eigenen Schlüssel mit der Anthropic Messages API, einem beliebigen OpenAI-kompatiblen Endpunkt oder einem lokalen Modellserver wie Ollama oder LM Studio. Antworten erscheinen, während sie geschrieben werden, mit Markdown und hervorgehobenem Code. Bearbeite eine frühere Nachricht, um eine Verzweigung anzulegen, wiederhole Antworten, hänge Bilder und Textdateien an und behalte deine Chats in diesem Browser, mit Suche, Export und Import.",
+      "description": "Eine Chat-App, die vollständig in deinem Browser läuft: Verbinde dich mit der Anthropic Messages API, einem beliebigen OpenAI-kompatiblen Endpunkt oder einem lokalen Modellserver wie Ollama oder LM Studio, mit deinem eigenen Schlüssel. Antworten erscheinen, während sie geschrieben werden, mit Markdown und hervorgehobenem Code. Bearbeite eine frühere Nachricht, um eine Verzweigung anzulegen, wiederhole Antworten, hänge Bilder und Textdateien an und behalte deine Chats in diesem Browser, mit Suche, Export und Import.",
       "keywords": [
         "ki chat",
         "chat mit ki",

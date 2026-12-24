@@ -3090,7 +3090,7 @@
         },
         {
           "q": "Como as mensagens de chat são contadas?",
-          "a": "Nos tokenizadores de pesos abertos, as mensagens são envolvidas pelo modelo de chat (template) publicado do próprio modelo, exatamente como ele as vê. Quando não há um template publicado, são estimados mais 3 tokens por mensagem e outros 3 para a resposta, e o resultado é marcado como estimativa."
+          "a": "Nos tokenizadores de pesos abertos, as mensagens são envolvidas pelo template de chat publicado do próprio modelo, exatamente como ele as vê. Quando não há um template publicado, são estimados mais 3 tokens por mensagem e outros 3 para a resposta, e o resultado é marcado como estimativa."
         },
         {
           "q": "Por que não há preços?",
@@ -3155,7 +3155,7 @@
     "mcp-tester": {
       "name": "Testar servidores MCP",
       "summary": "Conecte-se a um servidor Model Context Protocol; liste e chame suas ferramentas, recursos e prompts.",
-      "description": "Teste um servidor Model Context Protocol (MCP) no seu navegador. Conecte-se por Streamable HTTP ou pelo transporte mais antigo, HTTP + SSE, veja os recursos que ele declara, chame ferramentas em formulários criados a partir dos esquemas de entrada, leia recursos e modelos, obtenha prompts e examine cada mensagem JSON-RPC em um registro do protocolo que você pode exportar.",
+      "description": "Teste um servidor Model Context Protocol (MCP) no seu navegador. Conecte-se por Streamable HTTP ou pelo transporte mais antigo, HTTP + SSE, veja as capacidades que ele declara, chame ferramentas em formulários criados a partir dos esquemas de entrada, leia recursos e templates de recursos, obtenha prompts e examine cada mensagem JSON-RPC em um log do protocolo que você pode exportar.",
       "keywords": [
         "testar servidor mcp",
         "mcp tester",
@@ -3173,7 +3173,7 @@
       "howTo": [
         "Digite a URL do servidor (muitas vezes termina em /mcp), adicione um token ou cabeçalhos se ele precisar e conecte-se.",
         "Escolha uma ferramenta, preencha o formulário criado a partir do esquema dela (ou mude para JSON bruto) e chame-a; leia recursos e obtenha prompts do mesmo jeito.",
-        "Veja cada mensagem no registro do protocolo, com os tempos, e exporte-o como JSON."
+        "Veja cada mensagem no log do protocolo, com os tempos, e exporte-o como JSON."
       ],
       "faq": [
         "network",

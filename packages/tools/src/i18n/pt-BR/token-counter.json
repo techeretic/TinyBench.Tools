@@ -30,7 +30,7 @@
   "perToken": "caracteres por token",
   "counting": "Contando…",
   "estimated": "O que envolve cada mensagem é uma estimativa (3 tokens por mensagem e 3 para a resposta): o formato de chat desses modelos não é publicado.",
-  "exact": "Contado exatamente como o modelo de chat (template) publicado envolve as mensagens, incluindo o início da resposta.",
+  "exact": "Contado exatamente como o template de chat publicado do modelo envolve as mensagens, incluindo o início da resposta.",
   "skipped": {
     "one": "{n} parte que não é texto foi ignorada (cada serviço conta imagens e arquivos de um jeito).",
     "other": "{n} partes que não são texto foram ignoradas (cada serviço conta imagens e arquivos de um jeito)."

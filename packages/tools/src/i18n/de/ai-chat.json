@@ -78,7 +78,7 @@
   "versionOf": "Version {number} von {total}",
   "edit": "Bearbeiten",
   "retry": "Erneut versuchen",
-  "usage": "Token: {input} rein · {output} raus",
+  "usage": "Token: {input} Eingabe · {output} Ausgabe",
   "message": "Nachricht",
   "needKey": "Füge oben einen API-Schlüssel hinzu und schreib dann eine Nachricht",
   "attach": "Anhängen",

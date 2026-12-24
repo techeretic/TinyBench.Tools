@@ -30,7 +30,7 @@
   "perToken": "caractères par token",
   "counting": "Comptage…",
   "estimated": "Ce qui entoure chaque message est estimé (3 tokens par message et 3 pour la réponse) : le format de chat de ces modèles n’est pas publié.",
-  "exact": "Compté exactement comme le modèle de chat (template) publié entoure les messages, début de la réponse compris.",
+  "exact": "Compté exactement comme le template de chat publié du modèle entoure les messages, début de la réponse compris.",
   "skipped": {
     "one": "{n} partie qui n’est pas du texte a été ignorée (chaque service compte les images et les fichiers à sa façon).",
     "other": "{n} parties qui ne sont pas du texte ont été ignorées (chaque service compte les images et les fichiers à sa façon)."
@@ -60,5 +60,5 @@
     "one": "Affichage du premier token.",
     "other": "Affichage des {n} premiers tokens."
   },
-  "privacy": "Votre texte ne quitte jamais cet appareil. Le compte est exact pour chaque tokenizer publié ; les services peuvent ajouter quelques tokens à eux (pour des outils, des images ou des instructions système)."
+  "privacy": "Votre texte ne quitte jamais cet appareil. Le compte est exact pour chaque tokenizer publié ; les services peuvent ajouter quelques tokens de leur côté (pour des outils, des images ou des instructions système)."
 }

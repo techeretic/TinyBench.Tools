@@ -70,7 +70,7 @@
   "editMessage": "Editar a mensagem",
   "saveAndSend": "Salvar e enviar",
   "reasoning": "Raciocínio",
-  "stopped": "Parado.",
+  "stopped": "Interrompido.",
   "refused": "O modelo se recusou a responder a isto.",
   "cutOff": "Cortado no limite de tokens.",
   "previousVersion": "Versão anterior",
