@@ -1,0 +1,32 @@
+{
+  "work": "Concentration",
+  "short": "Pause courte",
+  "long": "Pause longue",
+  "tabTitle": "{time} · {phase}",
+  "tabTitlePaused": "{time} · {phase} (en pause)",
+  "workNow": "C’est le moment de se concentrer.",
+  "shortNow": "C’est l’heure d’une pause courte.",
+  "longNow": "C’est l’heure d’une pause longue.",
+  "pressStart": "{what} Cliquez sur « Démarrer » quand vous êtes prêt.",
+  "left": "Il reste {time}",
+  "elapsed": "Temps écoulé",
+  "round": "Tour {round} sur {every}",
+  "sessions": {
+    "one": "{n} session terminée",
+    "other": "{n} sessions terminées"
+  },
+  "start": "Démarrer",
+  "pause": "Pause",
+  "resume": "Reprendre",
+  "skip": "Passer",
+  "presets": "Préréglages",
+  "longEvery": "Pause longue tous les",
+  "min": "min",
+  "rounds": "tours",
+  "autoStart": "Démarrer la phase suivante automatiquement",
+  "sound": "Émettre un son à chaque changement",
+  "notify": "Afficher une notification sur le bureau",
+  "notifyMissing": "Ce navigateur ne prend pas en charge les notifications.",
+  "notifyBlocked": "Les notifications sont bloquées pour ce site. Autorisez-les dans les paramètres du site de votre navigateur pour utiliser cette option.",
+  "note": "Le temps est calculé à partir de l’horloge : il reste donc juste dans un onglet en arrière-plan ou après une mise en veille de votre ordinateur. Les réglages sont conservés dans ce navigateur. Appuyez sur la barre d’espace pour démarrer ou mettre en pause."
+}

@@ -2054,6 +2054,184 @@
       "faq": [
         "privacy"
       ]
+    },
+    "unit-converter": {
+      "name": "Einheiten umrechnen",
+      "summary": "Länge, Gewicht, Temperatur, Daten, Geschwindigkeit und mehr.",
+      "description": "Rechne Einheiten für Länge, Gewicht, Temperatur, Fläche, Volumen, Geschwindigkeit, Zeit und digitalen Speicher um und sieh alle Einheiten auf einmal.",
+      "keywords": [
+        "einheiten umrechnen",
+        "einheitenrechner",
+        "einheitenumrechner",
+        "maßeinheiten umrechnen",
+        "länge",
+        "gewicht",
+        "temperatur",
+        "celsius",
+        "fahrenheit",
+        "km in meilen",
+        "zoll in cm",
+        "kg in pfund",
+        "byte"
+      ],
+      "howTo": [
+        "Wähle eine Kategorie.",
+        "Gib einen Wert ein und wähle seine Einheit.",
+        "Lies den Wert in allen anderen Einheiten ab."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "focus-timer": {
+      "name": "Fokus-Timer",
+      "summary": "Ein Timer für Arbeit und Pausen, der auch im Hintergrund richtig läuft.",
+      "description": "Arbeite in konzentrierten Einheiten mit kurzen Pausen und einer längeren Pause nach einigen Runden. Wähle eigene Längen oder eine Vorgabe (25/5, 50/10), sieh die verbleibende Zeit im Titel des Tabs und lass dir auf Wunsch jeden Wechsel mit einem Ton oder einer Desktop-Benachrichtigung melden. Die Zeit wird anhand der Uhr berechnet und stimmt deshalb auch in einem Tab im Hintergrund.",
+      "keywords": [
+        "fokus timer",
+        "pomodoro timer",
+        "pomodoro",
+        "arbeitstimer",
+        "pausentimer",
+        "lerntimer",
+        "intervall timer",
+        "pomodoro technik",
+        "produktivität",
+        "countdown",
+        "25 5"
+      ],
+      "howTo": [
+        "Wähle eine Vorgabe oder stelle die Länge für Fokus, kurze Pause und lange Pause ein.",
+        "Drücke „Start“ (oder die Leertaste). Die verbleibende Zeit steht auf der Seite und im Titel des Tabs.",
+        "Bei jedem Wechsel hörst du einen Ton oder bekommst eine Benachrichtigung. Starte die nächste Phase selbst oder lass sie automatisch starten."
+      ],
+      "faq": [
+        {
+          "q": "Stimmt die Zeit, wenn ich den Tab wechsle?",
+          "a": "Ja. Browser verlangsamen Timer in Hintergrund-Tabs, deshalb zählt dieser keine Sekunden. Er berechnet die verbleibende Zeit jedes Mal anhand der Uhr und stimmt daher, wenn du zurückkommst, auch nachdem dein Computer im Ruhezustand war. Mit automatischem Start holt er auch die Phasen nach, die in deiner Abwesenheit abgelaufen sind."
+        },
+        {
+          "q": "Warum fragt er, ob er Benachrichtigungen anzeigen darf?",
+          "a": "Nur wenn du Desktop-Benachrichtigungen einschaltest, damit du vom Ende einer Phase erfährst, während du in einer anderen App bist. Du kannst ablehnen und trotzdem den Ton nutzen oder auf den Titel des Tabs achten."
+        },
+        {
+          "q": "Werden meine Einstellungen gespeichert?",
+          "a": "Deine Längen und Optionen bleiben im lokalen Speicher dieses Browsers. Nichts wird irgendwohin gesendet, und der Timer selbst wird nicht gespeichert: Wenn du die Seite neu lädst, beginnt er von vorn."
+        }
+      ]
+    },
+    "date-calculator": {
+      "name": "Datumsrechner",
+      "summary": "Tage zwischen zwei Daten, oder Zeit addieren und abziehen.",
+      "description": "Zähle die Tage, Wochen und Arbeitstage zwischen zwei Daten, oder addiere und subtrahiere Tage, Wochen, Monate und Jahre.",
+      "keywords": [
+        "datumsrechner",
+        "tage zwischen zwei daten",
+        "tagerechner",
+        "tage berechnen",
+        "datum berechnen",
+        "tage addieren",
+        "arbeitstage berechnen",
+        "arbeitstagerechner",
+        "werktage",
+        "alter berechnen"
+      ],
+      "howTo": [
+        "Wähle zwei Daten zum Vergleichen, oder ein Datum und eine Zeitspanne zum Addieren.",
+        "Lies das Ergebnis in Tagen, Wochen, Monaten und Arbeitstagen ab."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "time-zone-converter": {
+      "name": "Zeitzonen-Umrechner",
+      "summary": "Vergleiche eine Uhrzeit in mehreren Städten und Zeitzonen.",
+      "description": "Rechne Datum und Uhrzeit zwischen Zeitzonen um, vergleiche mehrere Städte auf einmal und finde Besprechungszeiten, die für alle passen.",
+      "keywords": [
+        "zeitzonen umrechner",
+        "zeitzonenrechner",
+        "zeitzonen umrechnen",
+        "zeitzone",
+        "zeitverschiebung",
+        "zeitunterschied",
+        "weltzeituhr",
+        "weltzeit",
+        "utc",
+        "besprechungsplaner",
+        "uhrzeit in anderen ländern"
+      ],
+      "howTo": [
+        "Wähle ein Datum, eine Uhrzeit und die Zeitzone dazu.",
+        "Füge die Städte hinzu, die du brauchst.",
+        "Lies die Uhrzeit an jedem Ort ab."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "invoice-generator": {
+      "name": "Rechnung erstellen",
+      "summary": "Eine PDF-Rechnung mit Positionen, Steuer und Rabatt.",
+      "description": "Erstelle eine übersichtliche PDF-Rechnung in deinem Browser: deine Angaben und dein Logo, dein Kunde, Rechnungspositionen, Steuer und Rabatt in jeder Währung, dazu Hinweise mit den Zahlungsangaben. Das Tool merkt sich deine Angaben und die nächste Rechnungsnummer in diesem Browser. So dauert die nächste nur Sekunden.",
+      "keywords": [
+        "rechnung erstellen",
+        "rechnung schreiben",
+        "rechnungsgenerator",
+        "rechnungsvorlage",
+        "rechnung pdf",
+        "rechnung vorlage",
+        "rechnung freiberufler",
+        "rechnung online erstellen",
+        "quittung"
+      ],
+      "howTo": [
+        "Trage deine Angaben, deinen Kunden und die Rechnungspositionen ein.",
+        "Stelle Währung, Steuersatz und bei Bedarf einen Rabatt ein. Summen und Vorschau ändern sich beim Tippen.",
+        "Lade das PDF herunter. Deine Angaben und die nächste Rechnungsnummer sind für das nächste Mal gespeichert."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Wo werden meine Angaben gespeichert?",
+          "a": "Nur im lokalen Speicher dieses Browsers: deine eigenen Angaben, das Logo, die Hinweise und die nächste Rechnungsnummer, dazu die Rechnung, an der du gerade arbeitest, mit den Angaben deines Kunden, damit sie nicht verloren geht, wenn du die Seite schließt. „Neue Rechnung“ löscht diese Rechnung. Nichts wird irgendwohin gesendet. Du kannst alles in den Einstellungen löschen."
+        },
+        {
+          "q": "Wie wird die Steuer berechnet?",
+          "a": "Jede Position wird auf die kleinste Einheit der Währung gerundet. Dann wird der Rabatt von der Zwischensumme abgezogen und auf den Rest die Steuer aufgeschlagen."
+        },
+        {
+          "q": "Kann ich in anderen Sprachen schreiben?",
+          "a": "Ja. Namen, Adressen und Beschreibungen können in den meisten Schriften stehen. Die nötigen Noto-Sans-Schriften werden beim ersten Mal heruntergeladen."
+        }
+      ]
+    },
+    "barcode-generator": {
+      "name": "Barcode-Generator",
+      "summary": "Erstelle Code 128, EAN-13, UPC und andere Barcodes.",
+      "description": "Erzeuge Barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF und weiteren Formaten und lade sie als PNG oder SVG herunter.",
+      "keywords": [
+        "barcode generator",
+        "barcode erstellen",
+        "strichcode generator",
+        "strichcode erstellen",
+        "strichcode",
+        "code 128",
+        "ean 13",
+        "ean",
+        "upc",
+        "code 39",
+        "svg",
+        "png"
+      ],
+      "howTo": [
+        "Wähle ein Format und gib den Wert ein.",
+        "Passe Größe und Farben an.",
+        "Lade das PNG oder SVG herunter."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

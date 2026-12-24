@@ -576,7 +576,7 @@ textarea.sf-json { min-height: 5rem; }
 .ft-announce { min-height: 1.4em; margin: var(--space-3) 0 0; font-size: var(--text-sm); }
 .ft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-3); }
 .ft-num { display: flex; align-items: center; gap: var(--space-2); }
-.ft-num input { width: 6em; }
+.ft-num input { flex: 0 1 6em; width: 6em; min-width: 0; }
 .ft-opts { display: grid; gap: var(--space-2); }
 
 /* Wrapper the Tool component puts around a tool (it links labels to controls); no box of its own. */

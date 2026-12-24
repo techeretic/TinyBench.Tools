@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-56 tools are translated.
+62 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -19,6 +19,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
+| cities | translated |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
@@ -77,6 +78,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
+| unit-converter | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
@@ -87,10 +89,15 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | gradient-generator | translated and checked by AI |
 | palette-generator | translated and checked by AI |
 | box-shadow-generator | translated and checked by AI |
+| focus-timer | translated and checked by AI |
+| date-calculator | translated and checked by AI |
+| time-zone-converter | translated and checked by AI |
+| invoice-generator | translated |
+| barcode-generator | translated |
 
 ## Português (Brasil) (`pt-BR`)
 
-56 tools are translated.
+62 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -105,6 +112,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
+| cities | translated |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
@@ -163,6 +171,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
+| unit-converter | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
@@ -173,10 +182,15 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | gradient-generator | translated and checked by AI |
 | palette-generator | translated and checked by AI |
 | box-shadow-generator | translated and checked by AI |
+| focus-timer | translated and checked by AI |
+| date-calculator | translated and checked by AI |
+| time-zone-converter | translated and checked by AI |
+| invoice-generator | translated |
+| barcode-generator | translated |
 
 ## Français (`fr`)
 
-56 tools are translated.
+62 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -191,6 +205,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
+| cities | translated |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
@@ -249,6 +264,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
+| unit-converter | translated and checked by AI |
 | searchable-pdf | translated |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
@@ -259,10 +275,15 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | gradient-generator | translated and checked by AI |
 | palette-generator | translated and checked by AI |
 | box-shadow-generator | translated |
+| focus-timer | translated |
+| date-calculator | translated and checked by AI |
+| time-zone-converter | translated and checked by AI |
+| invoice-generator | translated |
+| barcode-generator | translated |
 
 ## Deutsch (`de`)
 
-56 tools are translated.
+62 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -277,6 +298,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | shell | translated |
 | tool | translated |
 | ai-model | translated |
+| cities | translated |
 | crop | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
@@ -335,6 +357,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
+| unit-converter | translated and checked by AI |
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated |
 | pdf-metadata | translated and checked by AI |
@@ -345,3 +368,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | gradient-generator | translated and checked by AI |
 | palette-generator | translated and checked by AI |
 | box-shadow-generator | translated and checked by AI |
+| focus-timer | translated and checked by AI |
+| date-calculator | translated |
+| time-zone-converter | translated and checked by AI |
+| invoice-generator | translated |
+| barcode-generator | translated |

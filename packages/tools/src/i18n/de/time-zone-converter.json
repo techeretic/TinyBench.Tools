@@ -1,0 +1,18 @@
+{
+  "date": "Datum",
+  "time": "Uhrzeit",
+  "inZone": "in der Zeitzone",
+  "now": "Jetzt",
+  "dayShift": {
+    "one": "({shift} Tag)",
+    "other": "({shift} Tage)"
+  },
+  "useAsSource": "Als Ausgangsort verwenden",
+  "useCity": "{city} als Ausgangsort verwenden",
+  "removeCity": "{city} entfernen",
+  "addHint": "Stadt oder Zone (z. B. Berlin)",
+  "add": "Zeitzone hinzufügen",
+  "planner": "Besprechungsplaner",
+  "legend": "Besprechungsplaner · Grün = 9:00–17:00 Uhr Ortszeit, Gelb = früh oder spät",
+  "note": "Klicke auf eine Stunde, um sie auszuwählen. Deine Städteliste wird auf diesem Gerät gespeichert."
+}

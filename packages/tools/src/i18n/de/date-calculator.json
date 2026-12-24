@@ -1,0 +1,60 @@
+{
+  "difference": "Tage zwischen zwei Daten",
+  "change": "Addieren oder abziehen",
+  "startDate": "Startdatum",
+  "endDate": "Enddatum",
+  "swap": "Start- und Enddatum tauschen",
+  "includeEnd": "Enddatum mitzählen",
+  "apart": {
+    "one": "{n} Tag <m>Abstand</m>",
+    "other": "{n} Tage <m>Abstand</m>"
+  },
+  "before": {
+    "one": "{n} Tag <m>davor</m>",
+    "other": "{n} Tage <m>davor</m>"
+  },
+  "sameDay": {
+    "one": "{n} Tag <m>(derselbe Tag)</m>",
+    "other": "{n} Tage <m>(derselbe Tag)</m>"
+  },
+  "nYears": {
+    "one": "{n} Jahr",
+    "other": "{n} Jahre"
+  },
+  "nMonths": {
+    "one": "{n} Monat",
+    "other": "{n} Monate"
+  },
+  "nDays": {
+    "one": "{n} Tag",
+    "other": "{n} Tage"
+  },
+  "calendar": "Kalender",
+  "weeksDays": "{weeks} Wo. {days} T.",
+  "weeks": "Wochen",
+  "workingDays": "Arbeitstage (Mo–Fr)",
+  "hours": "Stunden",
+  "range": "{from} → {to}. Feiertage werden nicht abgezogen.",
+  "add": "+ Addieren",
+  "subtract": "− Abziehen",
+  "years": "Jahre",
+  "months": "Monate",
+  "days": "Tage",
+  "workingOnly": "Nur Arbeitstage",
+  "after": {
+    "one": "{date} · {n} Kalendertag nach dem Startdatum.",
+    "other": "{date} · {n} Kalendertage nach dem Startdatum."
+  },
+  "earlier": {
+    "one": "{date} · {n} Kalendertag vor dem Startdatum.",
+    "other": "{date} · {n} Kalendertage vor dem Startdatum."
+  },
+  "afterWorking": {
+    "one": "{date} · {n} Kalendertag nach dem Startdatum (Wochenenden übersprungen).",
+    "other": "{date} · {n} Kalendertage nach dem Startdatum (Wochenenden übersprungen)."
+  },
+  "earlierWorking": {
+    "one": "{date} · {n} Kalendertag vor dem Startdatum (Wochenenden übersprungen).",
+    "other": "{date} · {n} Kalendertage vor dem Startdatum (Wochenenden übersprungen)."
+  }
+}

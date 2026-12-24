@@ -75,6 +75,8 @@ test.describe('message helper', () => {
       // The one that can mean two things.
       expect(parseNumber('1.234')).toBe(language === 'en' ? 1.234 : 1234);
       expect(parseNumber('1,234')).toBe(language === 'en' ? 1234 : 1.234);
+      // With an exponent a comma that might group thousands is not guessed: 1234 or 1234000.
+      expect(parseNumber('1,234e3'), language).toEqual(language === 'en' ? NaN : 1234);
     }
   });
 

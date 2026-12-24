@@ -2001,6 +2001,180 @@
       "faq": [
         "privacy"
       ]
+    },
+    "unit-converter": {
+      "name": "Conversor de unidades",
+      "summary": "Comprimento, peso, temperatura, dados, velocidade e mais.",
+      "description": "Converta entre unidades de comprimento, peso, temperatura, área, volume, velocidade, tempo e armazenamento digital, e veja todas as unidades de uma vez.",
+      "keywords": [
+        "conversor de unidades",
+        "converter unidades",
+        "conversor de medidas",
+        "comprimento",
+        "peso",
+        "temperatura",
+        "celsius",
+        "fahrenheit",
+        "km para milhas",
+        "polegadas para cm",
+        "kg para libras",
+        "bytes"
+      ],
+      "howTo": [
+        "Escolha uma categoria.",
+        "Digite um valor e escolha a unidade dele.",
+        "Leia o valor em todas as outras unidades."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "focus-timer": {
+      "name": "Temporizador de foco",
+      "summary": "Um temporizador de trabalho e pausa que continua contando em segundo plano.",
+      "description": "Trabalhe em sessões de foco com pausas curtas e uma pausa mais longa a cada algumas rodadas. Escolha suas durações ou uma predefinição (25/5, 50/10), veja o tempo restante no título da aba e, se quiser, receba um som ou uma notificação na área de trabalho a cada mudança. O tempo é calculado pelo relógio, então continua certo em uma aba em segundo plano.",
+      "keywords": [
+        "temporizador de foco",
+        "timer pomodoro",
+        "pomodoro",
+        "timer de foco",
+        "cronômetro de estudo",
+        "temporizador de estudo",
+        "técnica pomodoro",
+        "temporizador de intervalos",
+        "produtividade",
+        "contagem regressiva",
+        "25 5"
+      ],
+      "howTo": [
+        "Escolha uma predefinição ou defina a duração do foco, da pausa curta e da pausa longa.",
+        "Pressione “Iniciar” (ou a barra de espaço). O tempo restante aparece na página e no título da aba.",
+        "A cada mudança você ouve um aviso ou recebe uma notificação; inicie a próxima fase ou deixe que ela comece automaticamente."
+      ],
+      "faq": [
+        {
+          "q": "O tempo continua certo se eu mudar de aba?",
+          "a": "Sim. Os navegadores deixam os temporizadores mais lentos em abas em segundo plano, então este não conta segundos. Ele calcula o tempo restante pelo relógio a cada vez, por isso está certo quando você volta, mesmo depois que o computador ficou em suspensão. Com o início automático ligado, ele também passa pelas fases que terminaram enquanto você estava fora."
+        },
+        {
+          "q": "Por que ele pede para mostrar notificações?",
+          "a": "Só se você ativar as notificações na área de trabalho, para avisar quando uma fase termina enquanto você está em outro aplicativo. Você pode recusar e ainda usar o som ou acompanhar o título da aba."
+        },
+        {
+          "q": "Minhas configurações ficam salvas?",
+          "a": "Suas durações e opções ficam salvas no armazenamento local deste navegador. Nada é enviado para lugar nenhum, e o temporizador em si não é salvo: se você recarregar a página, ele começa do zero."
+        }
+      ]
+    },
+    "date-calculator": {
+      "name": "Calculadora de datas",
+      "summary": "Dias entre datas, ou soma e subtração de tempo.",
+      "description": "Conte os dias, as semanas e os dias úteis entre duas datas, ou some e subtraia dias, semanas, meses e anos de uma data.",
+      "keywords": [
+        "calculadora de datas",
+        "dias entre datas",
+        "diferença entre datas",
+        "calculadora de dias",
+        "somar dias a uma data",
+        "dias úteis",
+        "calculadora de dias úteis",
+        "contar dias",
+        "calcular idade"
+      ],
+      "howTo": [
+        "Escolha duas datas para comparar, ou uma data e a quantidade a somar.",
+        "Leia o resultado em dias, semanas, meses e dias úteis."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "time-zone-converter": {
+      "name": "Conversor de fuso horário",
+      "summary": "Compare um horário entre cidades e fusos horários.",
+      "description": "Converta uma data e um horário entre fusos, compare várias cidades de uma vez e encontre horários de reunião que funcionem para todos.",
+      "keywords": [
+        "conversor de fuso horário",
+        "converter horário",
+        "fuso horário",
+        "fusos horários",
+        "diferença de horário",
+        "horário mundial",
+        "relógio mundial",
+        "utc",
+        "planejador de reuniões",
+        "hora em outro país"
+      ],
+      "howTo": [
+        "Escolha uma data, um horário e o fuso horário.",
+        "Adicione as cidades que interessam a você.",
+        "Leia o horário em cada lugar."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "invoice-generator": {
+      "name": "Gerador de faturas",
+      "summary": "Faça uma fatura em PDF com itens, imposto e desconto.",
+      "description": "Crie uma fatura limpa em PDF no seu navegador: seus dados e seu logotipo, seu cliente, os itens, o imposto e o desconto em qualquer moeda, além de observações com os dados de pagamento. Ele guarda seus dados e o número da próxima fatura neste navegador, então a próxima leva segundos.",
+      "keywords": [
+        "gerador de faturas",
+        "gerador de fatura",
+        "criar fatura",
+        "fazer fatura",
+        "modelo de fatura",
+        "fatura pdf",
+        "invoice",
+        "fatura freelancer",
+        "cobrança",
+        "recibo"
+      ],
+      "howTo": [
+        "Preencha seus dados, os do seu cliente e os itens.",
+        "Defina a moeda, a alíquota do imposto e o desconto, se houver; os totais e a prévia se atualizam enquanto você digita.",
+        "Baixe o PDF. Seus dados e o número da próxima fatura ficam salvos para a próxima vez."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Onde meus dados ficam guardados?",
+          "a": "Somente no armazenamento local deste navegador: seus próprios dados, o logotipo, as observações e o número da próxima fatura, e também a fatura em que você está trabalhando, com os dados do seu cliente, para que ela não se perca se você fechar a página. “Nova fatura” apaga essa última. Nada é enviado para lugar nenhum. Você pode apagar tudo nas Configurações."
+        },
+        {
+          "q": "Como o imposto é calculado?",
+          "a": "Cada linha é arredondada para a menor unidade da moeda, depois o desconto é tirado do subtotal e, por fim, o imposto é somado sobre o que sobra."
+        },
+        {
+          "q": "Posso escrever em outros idiomas?",
+          "a": "Sim. Nomes, endereços e descrições podem usar a maioria dos alfabetos; as fontes Noto Sans necessárias são baixadas na primeira vez."
+        }
+      ]
+    },
+    "barcode-generator": {
+      "name": "Gerador de código de barras",
+      "summary": "Crie códigos Code 128, EAN-13, UPC e outros.",
+      "description": "Gere códigos de barras em Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF e mais, e baixe em PNG ou SVG.",
+      "keywords": [
+        "gerador de código de barras",
+        "criar código de barras",
+        "código de barras",
+        "code 128",
+        "ean 13",
+        "ean",
+        "upc",
+        "code 39",
+        "svg",
+        "png"
+      ],
+      "howTo": [
+        "Escolha um formato e digite o valor.",
+        "Ajuste o tamanho e as cores.",
+        "Baixe o PNG ou o SVG."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

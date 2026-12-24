@@ -1,0 +1,60 @@
+{
+  "difference": "Jours entre deux dates",
+  "change": "Ajouter ou soustraire",
+  "startDate": "Date de début",
+  "endDate": "Date de fin",
+  "swap": "Inverser les dates",
+  "includeEnd": "Inclure la date de fin",
+  "apart": {
+    "one": "{n} jour <m>d’écart</m>",
+    "other": "{n} jours <m>d’écart</m>"
+  },
+  "before": {
+    "one": "{n} jour <m>avant</m>",
+    "other": "{n} jours <m>avant</m>"
+  },
+  "sameDay": {
+    "one": "{n} jour <m>(même jour)</m>",
+    "other": "{n} jours <m>(même jour)</m>"
+  },
+  "nYears": {
+    "one": "{n} an",
+    "other": "{n} ans"
+  },
+  "nMonths": {
+    "one": "{n} mois",
+    "other": "{n} mois"
+  },
+  "nDays": {
+    "one": "{n} jour",
+    "other": "{n} jours"
+  },
+  "calendar": "Calendrier",
+  "weeksDays": "{weeks} sem. {days} j",
+  "weeks": "Semaines",
+  "workingDays": "Jours ouvrés (lun–ven)",
+  "hours": "Heures",
+  "range": "{from} → {to}. Les jours fériés ne sont pas exclus.",
+  "add": "+ Ajouter",
+  "subtract": "− Soustraire",
+  "years": "Années",
+  "months": "Mois",
+  "days": "Jours",
+  "workingOnly": "Jours ouvrés seulement",
+  "after": {
+    "one": "{date} · {n} jour calendaire après la date de début.",
+    "other": "{date} · {n} jours calendaires après la date de début."
+  },
+  "earlier": {
+    "one": "{date} · {n} jour calendaire avant la date de début.",
+    "other": "{date} · {n} jours calendaires avant la date de début."
+  },
+  "afterWorking": {
+    "one": "{date} · {n} jour calendaire après la date de début (week-ends sautés).",
+    "other": "{date} · {n} jours calendaires après la date de début (week-ends sautés)."
+  },
+  "earlierWorking": {
+    "one": "{date} · {n} jour calendaire avant la date de début (week-ends sautés).",
+    "other": "{date} · {n} jours calendaires avant la date de début (week-ends sautés)."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "value": "Wert",
+  "CODE128": "Beliebiger Text. Die Allzweckwahl für Etiketten und Versand.",
+  "EAN13": "12 oder 13 Ziffern (die 13. ist eine Prüfziffer). Produkte im Einzelhandel außerhalb Nordamerikas.",
+  "EAN8": "7 oder 8 Ziffern. Kleine Verpackungen im Einzelhandel.",
+  "UPC": "11 oder 12 Ziffern. Produkte im Einzelhandel in Nordamerika.",
+  "CODE39": "Großbuchstaben, Ziffern und - . $ / + % Leerzeichen.",
+  "ITF14": "13 oder 14 Ziffern. Versandkartons.",
+  "codabar": "Ziffern und - $ : / . +, am Anfang und am Ende ein Buchstabe von A bis D. Bibliotheken und Blutbanken.",
+  "MSI": "Nur Ziffern. Lagerregale.",
+  "invalid": "„{value}“ ist für {format} nicht gültig. {hint}",
+  "invalidValue": "Ungültiger Wert für {format}.",
+  "accents": "Code 128 kann keine Umlaute, kein ß, keine Buchstaben mit Akzent, keine anderen Schriften und keine Emojis enthalten. Verwende Buchstaben ohne Umlaute und Akzente, Ziffern und gängige Symbole.",
+  "picture": "{format}-Barcode für {value}",
+  "barWidth": "Balkenbreite",
+  "height": "Höhe",
+  "px": "{n} px",
+  "showText": "Text anzeigen",
+  "bars": "Balken",
+  "background": "Hintergrund",
+  "note": "Verwende dunkle Balken auf hellem Hintergrund mit gutem Kontrast, sonst können Scanner versagen.",
+  "fileName": "barcode-{format}-{value}"
+}

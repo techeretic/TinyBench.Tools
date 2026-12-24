@@ -1,0 +1,18 @@
+{
+  "date": "Fecha",
+  "time": "Hora",
+  "inZone": "en la zona horaria",
+  "now": "Ahora",
+  "dayShift": {
+    "one": "({shift} día)",
+    "other": "({shift} días)"
+  },
+  "useAsSource": "Usar como origen",
+  "useCity": "Usar {city} como origen",
+  "removeCity": "Quitar {city}",
+  "addHint": "Ciudad o zona (p. ej., Berlín)",
+  "add": "Añadir una zona horaria",
+  "planner": "Planificador de reuniones",
+  "legend": "Planificador de reuniones · verde = 9:00–17:00 hora local, ámbar = temprano o tarde",
+  "note": "Haz clic en una hora para seleccionarla. Tu lista de ciudades se recuerda en este dispositivo."
+}

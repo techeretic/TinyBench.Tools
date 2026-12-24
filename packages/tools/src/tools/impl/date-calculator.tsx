@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Segmented } from '../../components/ui';
 import { Button, Checkbox, Fixed, NumberInput, Panel, Row, Stack } from '../../components/ds';
-import { date, number } from '../../i18n';
+import { date, messages, number } from '../../i18n';
+import en from '../../i18n/en/date-calculator';
+
+const t = messages('date-calculator', en);
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const toStr = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -42,7 +45,8 @@ function addBusiness(d: Date, n: number) {
   return r;
 }
 
-const plural = (n: number, w: string) => `${number(n)} ${w}${Math.abs(n) === 1 ? '' : 's'}`;
+/** The smaller words after the number. */
+const SMALL = { m: (c: string) => <span className="muted u-fs-1rem-fw-500">{c}</span> };
 
 /** About 10,000 years. More would run past the last date there is. */
 const MAX = { years: 10_000, months: 120_000, weeks: 520_000, days: 3_650_000 };
@@ -82,42 +86,42 @@ export default function DateCalculator() {
 
   return (
     <Stack>
-      <Segmented value={mode} onChange={setMode} options={[{ value: 'diff', label: 'Days between dates' }, { value: 'add', label: 'Add or subtract' }]} />
+      <Segmented value={mode} onChange={setMode} options={[{ value: 'diff', label: t('difference') }, { value: 'add', label: t('change') }]} />
       {mode === 'diff' ? (
         <>
           <Row>
-            <div><label htmlFor="dc-a">Start date</label><input id="dc-a" type="date" value={a} onChange={(e) => setA(e.target.value)} /></div>
-            <Button onClick={() => { setA(b); setB(a); }} aria-label="Swap dates">⇄</Button>
-            <div><label htmlFor="dc-b">End date</label><input id="dc-b" type="date" value={b} onChange={(e) => setB(e.target.value)} /></div>
-            <Checkbox atInput label="Include end date" checked={inclusive} onChange={(e) => setInclusive(e.target.checked)} />
+            <div><label htmlFor="dc-a">{t('startDate')}</label><input id="dc-a" type="date" value={a} onChange={(e) => setA(e.target.value)} /></div>
+            <Button onClick={() => { setA(b); setB(a); }} aria-label={t('swap')}>⇄</Button>
+            <div><label htmlFor="dc-b">{t('endDate')}</label><input id="dc-b" type="date" value={b} onChange={(e) => setB(e.target.value)} /></div>
+            <Checkbox atInput label={t('includeEnd')} checked={inclusive} onChange={(e) => setInclusive(e.target.checked)} />
           </Row>
           {diff && (
             <Panel result>
-              <div className="u-fs-1_8rem-fw-750">{plural(diff.abs, 'day')} <span className="muted u-fs-1rem-fw-500">{diff.days < 0 ? 'before' : diff.days === 0 && !inclusive ? '(same day)' : 'apart'}</span></div>
+              <div className="u-fs-1_8rem-fw-750">{t.rich(diff.days < 0 ? 'before' : diff.days === 0 && !inclusive ? 'sameDay' : 'apart', SMALL, { n: diff.abs })}</div>
               <div className="stat-grid u-mt-0_6rem">
-                <div className="stat"><b>{[diff.parts.years && plural(diff.parts.years, 'year'), diff.parts.months && plural(diff.parts.months, 'month'), plural(diff.parts.days, 'day')].filter(Boolean).join(', ')}</b><span>Calendar</span></div>
-                <div className="stat"><b>{Math.floor(diff.abs / 7)}w {diff.abs % 7}d</b><span>Weeks</span></div>
-                <div className="stat"><b>{number(diff.work)}</b><span>Working days (Mon–Fri)</span></div>
-                <div className="stat"><b>{number(diff.abs * 24)}</b><span>Hours</span></div>
+                <div className="stat"><b>{[diff.parts.years && t('nYears', { n: diff.parts.years }), diff.parts.months && t('nMonths', { n: diff.parts.months }), t('nDays', { n: diff.parts.days })].filter(Boolean).join(', ')}</b><span>{t('calendar')}</span></div>
+                <div className="stat"><b>{t('weeksDays', { weeks: String(Math.floor(diff.abs / 7)), days: diff.abs % 7 })}</b><span>{t('weeks')}</span></div>
+                <div className="stat"><b>{number(diff.work)}</b><span>{t('workingDays')}</span></div>
+                <div className="stat"><b>{number(diff.abs * 24)}</b><span>{t('hours')}</span></div>
               </div>
-              <p className="muted small u-m-0_6rem-0-0">{fmt(diff.x)} → {fmt(diff.y)}. Public holidays are not excluded.</p>
+              <p className="muted small u-m-0_6rem-0-0">{t('range', { from: fmt(diff.x), to: fmt(diff.y) })}</p>
             </Panel>
           )}
         </>
       ) : (
         <>
           <Row>
-            <Fixed width={170}><label htmlFor="dc-base">Start date</label><input id="dc-base" type="date" value={base} onChange={(e) => setBase(e.target.value)} /></Fixed>
-            <Segmented value={String(sign)} onChange={(v) => setSign(Number(v) as 1 | -1)} options={[{ value: '1', label: '+ Add' }, { value: '-1', label: '− Subtract' }]} />
+            <Fixed width={170}><label htmlFor="dc-base">{t('startDate')}</label><input id="dc-base" type="date" value={base} onChange={(e) => setBase(e.target.value)} /></Fixed>
+            <Segmented value={String(sign)} onChange={(v) => setSign(Number(v) as 1 | -1)} options={[{ value: '1', label: t('add') }, { value: '-1', label: t('subtract') }]} />
             {(['years', 'months', 'weeks', 'days'] as const).filter((k) => !business || k === 'weeks' || k === 'days').map((k) => (
-              <Fixed key={k} width={90}><label htmlFor={`dc-${k}`}>{k[0].toUpperCase() + k.slice(1)}</label><NumberInput id={`dc-${k}`} whole min={0} max={MAX[k]} value={amt[k]} onValue={(n) => setAmt({ ...amt, [k]: n })} /></Fixed>
+              <Fixed key={k} width={90}><label htmlFor={`dc-${k}`}>{t(k)}</label><NumberInput id={`dc-${k}`} whole min={0} max={MAX[k]} value={amt[k]} onValue={(n) => setAmt({ ...amt, [k]: n })} /></Fixed>
             ))}
-            <Checkbox atInput label="Working days only" checked={business} onChange={(e) => setBusiness(e.target.checked)} />
+            <Checkbox atInput label={t('workingOnly')} checked={business} onChange={(e) => setBusiness(e.target.checked)} />
           </Row>
           {added && (
             <Panel result>
               <div className="u-fs-1_6rem-fw-750">{fmt(added)}</div>
-              <p className="muted u-m-0_3rem-0-0">{toStr(added)} · {plural(Math.abs(daysBetween(parse(base)!, added)), 'calendar day')} {sign > 0 ? 'after' : 'before'} the start date{business ? ' (skipping weekends)' : ''}.</p>
+              <p className="muted u-m-0_3rem-0-0">{t(sign > 0 ? (business ? 'afterWorking' : 'after') : (business ? 'earlierWorking' : 'earlier'), { n: Math.abs(daysBetween(parse(base)!, added)), date: toStr(added) })}</p>
             </Panel>
           )}
         </>

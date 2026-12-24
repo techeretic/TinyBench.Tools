@@ -1457,7 +1457,7 @@
         },
         {
           "q": "Un texte flouté est-il sûr ?",
-          "a": "Flouter et pixeliser modifient les pixels de l’image enregistrée, et les pixels d’origine n’y sont pas conservés. Il reste toutefois des traces des formes, à partir desquelles on peut parfois retrouver un texte court, comme un numéro. Pour toute donnée sensible, utilisez « Cadre opaque » : rien de ce qui se trouvait dessous ne figure dans l’image enregistrée."
+          "a": "Flouter et pixeliser modifient les pixels de l’image enregistrée, et les pixels d’origine n’y sont pas conservés. Il reste toutefois des traces des formes, à partir desquelles on peut parfois retrouver un texte court, comme un numéro. Pour toute donnée sensible, utilisez « Cadre opaque » : rien de ce qui se trouvait dessous ne figure dans l’image enregistrée."
         },
         {
           "q": "Quelles tailles puis-je obtenir ?",
@@ -1890,8 +1890,8 @@
           "a": "Oui, dans le stockage local de ce navigateur : il est donc encore là quand vous revenez. Il ne quitte jamais votre appareil."
         },
         {
-          "q": "L’aperçu charge-t-il les images d’autres sites ?",
-          "a": "Pas de lui-même. Charger une image indique au site qui l’héberge que quelqu’un consulte le texte ; l’aperçu affiche donc un lien à la place. Cliquez sur « Charger les images » si vous voulez les voir."
+          "q": "L’aperçu charge-t-il les images d’autres sites ?",
+          "a": "Pas de lui-même. Charger une image indique au site qui l’héberge que quelqu’un consulte le texte ; l’aperçu affiche donc un lien à la place. Cliquez sur « Charger les images » si vous voulez les voir."
         }
       ]
     },
@@ -2015,7 +2015,7 @@
         "privacy",
         {
           "q": "L’apparence de mon SVG va-t-elle changer ?",
-          "a": "Les réglages par défaut sont ceux que SVGO juge sans risque pour le dessin : il reste identique. Si vous réduisez trop la précision des nombres, de petits détails peuvent se décaler ; comparez les deux aperçus avant d’enregistrer."
+          "a": "Les réglages par défaut sont ceux que SVGO juge sans risque pour le dessin : il reste identique. Si vous réduisez trop la précision des nombres, de petits détails peuvent se décaler ; comparez les deux aperçus avant d’enregistrer."
         },
         {
           "q": "Faut-il retirer la largeur et la hauteur ?",
@@ -2094,6 +2094,181 @@
         "Choisissez une ombre toute prête ou déplacez les curseurs.",
         "Ajoutez des couches pour des ombres plus douces.",
         "Copiez le CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "unit-converter": {
+      "name": "Convertisseur d’unités",
+      "summary": "Longueur, poids, température, données, vitesse et plus encore.",
+      "description": "Convertissez des unités de longueur, poids, température, surface, volume, vitesse, temps et stockage numérique, et voyez toutes les unités à la fois.",
+      "keywords": [
+        "convertisseur d’unités",
+        "conversion d’unités",
+        "convertisseur de mesures",
+        "longueur",
+        "poids",
+        "température",
+        "celsius",
+        "fahrenheit",
+        "km en miles",
+        "pouces en cm",
+        "kg en livres",
+        "octets"
+      ],
+      "howTo": [
+        "Choisissez une catégorie.",
+        "Saisissez une valeur et choisissez son unité.",
+        "Lisez la valeur dans toutes les autres unités."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "focus-timer": {
+      "name": "Minuteur de concentration",
+      "summary": "Un minuteur de travail et de pause qui reste juste en arrière-plan.",
+      "description": "Travaillez par sessions de concentration avec des pauses courtes, et une pause plus longue après quelques tours. Choisissez vos durées ou un préréglage (25/5, 50/10), voyez le temps restant dans le titre de l’onglet et, si vous le souhaitez, recevez un son ou une notification sur le bureau à chaque changement. Le temps est calculé à partir de l’horloge : il reste donc juste dans un onglet en arrière-plan.",
+      "keywords": [
+        "minuteur pomodoro",
+        "pomodoro",
+        "minuteur de concentration",
+        "timer pomodoro",
+        "minuteur de travail",
+        "minuteur pour étudier",
+        "technique pomodoro",
+        "minuteur à intervalles",
+        "productivité",
+        "compte à rebours",
+        "25 5"
+      ],
+      "howTo": [
+        "Choisissez un préréglage ou réglez la durée de la concentration, de la pause courte et de la pause longue.",
+        "Cliquez sur « Démarrer » (ou appuyez sur la barre d’espace). Le temps restant s’affiche sur la page et dans le titre de l’onglet.",
+        "À chaque changement, vous entendez un signal ou recevez une notification ; démarrez la phase suivante, ou laissez-la démarrer automatiquement."
+      ],
+      "faq": [
+        {
+          "q": "Le temps reste-t-il juste si je change d’onglet ?",
+          "a": "Oui. Les navigateurs ralentissent les minuteurs des onglets en arrière-plan, alors celui-ci ne compte pas les secondes. Il calcule à chaque fois le temps restant à partir de l’horloge : il est donc juste quand vous revenez, même après une mise en veille de votre ordinateur. Avec le démarrage automatique, il rejoue aussi les phases qui se sont terminées pendant votre absence."
+        },
+        {
+          "q": "Pourquoi demande-t-il à afficher des notifications ?",
+          "a": "Seulement si vous activez les notifications sur le bureau, afin de vous prévenir de la fin d’une phase quand vous êtes dans une autre application. Vous pouvez refuser et utiliser quand même le son ou surveiller le titre de l’onglet."
+        },
+        {
+          "q": "Mes réglages sont-ils enregistrés ?",
+          "a": "Vos durées et options sont conservées dans le stockage local de ce navigateur. Rien n’est envoyé nulle part, et le minuteur lui-même n’est pas enregistré : si vous rechargez la page, il repart de zéro."
+        }
+      ]
+    },
+    "date-calculator": {
+      "name": "Calculateur de dates",
+      "summary": "Jours entre deux dates, ou ajout et retrait de temps.",
+      "description": "Comptez les jours, les semaines et les jours ouvrés entre deux dates, ou ajoutez et retirez des jours, des semaines, des mois et des années à une date.",
+      "keywords": [
+        "calculateur de dates",
+        "calcul de dates",
+        "nombre de jours entre deux dates",
+        "différence entre deux dates",
+        "calcul de jours",
+        "ajouter des jours à une date",
+        "jours ouvrés",
+        "calcul jours ouvrés",
+        "calcul d’âge"
+      ],
+      "howTo": [
+        "Choisissez deux dates à comparer, ou une date et une durée à ajouter.",
+        "Lisez le résultat en jours, semaines, mois et jours ouvrés."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "time-zone-converter": {
+      "name": "Convertisseur de fuseaux horaires",
+      "summary": "Comparez une heure entre plusieurs villes et fuseaux horaires.",
+      "description": "Convertissez une date et une heure d’un fuseau horaire à l’autre, comparez plusieurs villes à la fois et trouvez des heures de réunion qui conviennent à tout le monde.",
+      "keywords": [
+        "convertisseur de fuseaux horaires",
+        "fuseau horaire",
+        "décalage horaire",
+        "convertir une heure",
+        "heure mondiale",
+        "horloge mondiale",
+        "utc",
+        "planificateur de réunions",
+        "heure dans le monde"
+      ],
+      "howTo": [
+        "Choisissez une date, une heure et son fuseau horaire.",
+        "Ajoutez les villes qui vous intéressent.",
+        "Lisez l’heure dans chaque lieu."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "invoice-generator": {
+      "name": "Générateur de factures",
+      "summary": "Créez une facture PDF avec lignes, taxe et remise.",
+      "description": "Créez une facture PDF soignée dans votre navigateur : vos informations et votre logo, votre client, les lignes de la facture, la taxe et la remise dans n’importe quelle devise, ainsi que des notes pour les informations de paiement. L’outil conserve vos informations et le numéro de la prochaine facture dans ce navigateur : la suivante ne prend que quelques secondes.",
+      "keywords": [
+        "générateur de factures",
+        "créer une facture",
+        "faire une facture",
+        "modèle de facture",
+        "facture pdf",
+        "facture en ligne",
+        "facture freelance",
+        "facture auto-entrepreneur",
+        "facturation",
+        "reçu"
+      ],
+      "howTo": [
+        "Remplissez vos informations, celles de votre client et les lignes de la facture.",
+        "Réglez la devise, le taux de la taxe et une éventuelle remise ; les totaux et l’aperçu se mettent à jour pendant la saisie.",
+        "Téléchargez le PDF. Vos informations et le numéro de la prochaine facture sont conservés pour la prochaine fois."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Où mes informations sont-elles conservées ?",
+          "a": "Uniquement dans le stockage local de ce navigateur : vos propres informations, le logo, les notes et le numéro de la prochaine facture, ainsi que la facture en cours, avec les informations de votre client, pour qu’elle ne soit pas perdue si vous fermez la page. « Nouvelle facture » efface cette dernière. Rien n’est envoyé nulle part. Vous pouvez tout supprimer dans les Réglages."
+        },
+        {
+          "q": "Comment la taxe est-elle calculée ?",
+          "a": "Chaque ligne est arrondie à la plus petite unité de la devise, puis la remise est déduite du sous-total, et la taxe est ajoutée sur ce qui reste."
+        },
+        {
+          "q": "Puis-je écrire dans d’autres langues ?",
+          "a": "Oui. Les noms, les adresses et les descriptions peuvent utiliser la plupart des écritures ; les polices Noto Sans nécessaires sont téléchargées la première fois."
+        }
+      ]
+    },
+    "barcode-generator": {
+      "name": "Générateur de codes-barres",
+      "summary": "Créez des codes Code 128, EAN-13, UPC et autres.",
+      "description": "Générez des codes-barres Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF et autres, et téléchargez-les en PNG ou en SVG.",
+      "keywords": [
+        "générateur de code-barres",
+        "générateur de codes-barres",
+        "créer un code-barres",
+        "code-barres",
+        "code barre",
+        "code 128",
+        "ean 13",
+        "ean",
+        "upc",
+        "code 39",
+        "svg",
+        "png"
+      ],
+      "howTo": [
+        "Choisissez un format et saisissez la valeur.",
+        "Réglez la taille et les couleurs.",
+        "Téléchargez le PNG ou le SVG."
       ],
       "faq": [
         "privacy"
