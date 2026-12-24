@@ -207,3 +207,40 @@ test('a problem names a key as it is written', async () => {
   const { problems } = await validateTool({ properties: { 'größe b': { type: 'string' } } }, { 'größe b': 1 }, '2020-12');
   expect(problems[0]).toMatchObject({ path: '/größe b', schemaPaths: ['#/properties/größe b/type'] });
 });
+
+test('the validator’s own words are the library’s, for every message', async () => {
+  const { FluentBundle, FluentResource } = await import('@fluent/bundle');
+  const { SAY, textOf } = await import('../src/lib/json-schema-errors');
+  const { default: ftl } = await import(new URL('../../../node_modules/@hyperjump/json-schema-errors/src/translations/en-US.js', import.meta.url).href) as { default: string };
+  const own = new FluentBundle('en-US', { useIsolating: false });
+  own.addResource(new FluentResource(ftl));
+  expect([...ftl.matchAll(/^([\w-]+) = /gm)].map((m) => m[1]).sort()).toEqual([...Object.keys(SAY), 'property-name'].sort());
+  const samples: Record<string, (string | number)[]> = {
+    type: ['string', 'array', 'integer', 'null'], scope: ['all', 'names', 'patterns', 'both'], kind: ['exactly', 'atMost', 'between', 'atLeast'], quantifier: ['one', 'all', 'some'],
+    ...Object.fromEntries(['types', 'expectedTypes', 'expected', 'format', 'keyword', 'pattern', 'patterns', 'properties', 'property', 'required'].map((k) => [k, [`<${k}>`]])),
+  };
+  for (const [id, [values]] of Object.entries(SAY)) {
+    let cases: Record<string, string | number>[] = [{}];
+    for (const v of values.split(' ').filter(Boolean)) cases = cases.flatMap((c) => (samples[v] ?? [0, 1, 2, 1234.5]).map((x) => ({ ...c, [v]: x })));
+    for (const c of cases) {
+      const want = own.formatPattern(own.getMessage(id)!.value!, c);
+      expect(textOf(id + Object.entries(c).map(([k, x]) => `\uE000${k}\uE001${x}`).join('')), `${id} ${JSON.stringify(c)}`).toBe(want);
+    }
+  }
+});
+
+test('a problem shows its options, and small limits keep their digits', async ({ page }) => {
+  const problems = async (schema: unknown, data: unknown) => (await validateTool(schema, data, '2020-12')).problems;
+  expect((await problems({ minimum: 0.0005, multipleOf: 0.00001 }, 1e-7)).map((p) => p.message)).toEqual(['Expected a number greater than or equal to 0.0005', 'Expected a number that is a multiple of 0.00001']);
+  expect((await problems({ enum: ['a', 1, null] }, 2))[0].message).toBe('Expected one of "a", 1, or null');
+  expect((await problems({ not: { type: 'object', required: ['a'] } }, { a: 1 }))[0]).toMatchObject({
+    message: 'Expected at least one of the following to be true', options: [[{ message: 'The value is not an object' }], [{ message: 'The value is an object without property \'a\'' }]],
+  });
+  // Conditions inside a "not" are counted, with only some of the values given.
+  await problems({ not: { oneOf: [{ minLength: 1 }, { maxLength: 0 }, { type: 'number' }] } }, 'x');
+  await problems({ not: { anyOf: [{ minLength: 1 }, { type: 'number' }] } }, 'x');
+  await openTool(page, 'json-schema-validator');
+  await fill(page, 'Schema', '{"oneOf": [{"type": "string"}, {"minLength": 3}]}');
+  await fill(page, 'JSON data', '"abcd"');
+  await expect(page.locator('.js-problems')).toContainText('Expected the value to satisfy only one of the following optionsThe value is a stringThe value is either not a string or has at least 3 characters'.replace('options', 'options (schema #/oneOf)'));
+});

@@ -6,7 +6,7 @@ import { readText } from '../../lib/decode-text';
 import { takeHandOff } from '../../lib/handoff';
 import { parseExact } from '../../lib/json-exact';
 import { useToolSlug } from '../../lib/tool-context';
-import { declaredDraft, DRAFTS, GEN_DEFAULTS, generate, parseJson, validate, type Draft, type GenOptions, type Problem } from '../../lib/json-schema';
+import { declaredDraft, DRAFTS, GEN_DEFAULTS, generate, parseJson, validate, type Draft, type GenOptions, type Problem, type Reason } from '../../lib/json-schema';
 
 type Mode = 'validate' | 'generate';
 const draftName = (d: Draft) => (d === '07' ? 'draft 7' : `draft ${d}`);
@@ -37,6 +37,21 @@ const SAMPLE_GEN = `[
 ]`;
 
 type Result = { state: 'idle' } | { state: 'busy' } | { state: 'error'; error: string; where: 'schema' | 'data' } | { state: 'done'; valid: boolean; problems: Problem[]; draft: Draft };
+
+/** What "one of the following" is about, below it. A group with several parts needs all of them. */
+function Options({ of }: { of: Reason }) {
+  return (
+    <ul>
+      {of.options!.map((group, i) => (
+        <li key={i}>
+          {group.map((r, j) => (
+            <div key={j}>{r.path !== of.path && <><code>{r.path || '/'}</code> </>}{r.message}{r.options && <Options of={r} />}</div>
+          ))}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function JsonSchemaTool() {
   const [mode, setMode] = useState<Mode>('validate');
@@ -146,7 +161,9 @@ export default function JsonSchemaTool() {
                       <button type="button" className="js-at" onClick={() => jump(p)} disabled={p.offset == null} title="Show it in the data">
                         {p.line != null ? `Line ${p.line}:${p.col}` : 'Document'}
                       </button>
-                      <span><code>{p.path || '/'}</code> {p.message}{p.schemaPaths[0] ? <span className="muted small"> (schema {p.schemaPaths[0]})</span> : null}</span>
+                      <span><code>{p.path || '/'}</code> {p.message}{p.schemaPaths[0] ? <span className="muted small"> (schema {p.schemaPaths[0]})</span> : null}
+                        {p.options && <Options of={p} />}
+                      </span>
                     </li>
                   ))}
                 </ol>

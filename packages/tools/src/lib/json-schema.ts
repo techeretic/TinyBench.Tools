@@ -12,9 +12,10 @@ import { registerSchema, setShouldValidateFormat, unregisterSchema, validate as 
 import '@hyperjump/json-schema/draft-2019-09';
 import '@hyperjump/json-schema/draft-07';
 import '@hyperjump/json-schema/formats';
-import { JSE } from '@hyperjump/json-schema-errors';
+import { JSE, type ErrorObject } from '@hyperjump/json-schema-errors';
 import { findNodeAtLocation, parseTree, type Node } from 'jsonc-parser';
 import { jsonErrorAt } from './json-error';
+import { errorLocale, textOf } from './json-schema-errors';
 
 for (const scheme of ['http', 'https', 'file']) removeUriSchemePlugin(scheme);
 
@@ -37,10 +38,14 @@ export function declaredDraft(schema: unknown): Draft | null {
 }
 
 export interface Located { line: number; col: number; offset: number; length: number }
-export interface Problem extends Partial<Located> {
+/** What is wrong, and for "one of the following", what the following are: groups of which one, some or all count. */
+export interface Reason {
   /** Where in the data, as a JSON pointer ('' is the whole document). */
   path: string;
   message: string;
+  options?: Reason[][];
+}
+export interface Problem extends Partial<Located>, Reason {
   /** Where in the schema the rule is (pointers into the schema). */
   schemaPaths: string[];
 }
@@ -86,6 +91,13 @@ export interface Validation { valid: boolean; problems: Problem[]; draft: Draft 
 
 let seq = 0;
 
+/** The library's error in our words. */
+const reason = (e: ErrorObject): Reason => ({
+  path: readableUri(e.instanceLocation.replace(/^#\*?/, '')), // a key like "größe" as it is
+  message: textOf(e.message),
+  ...(e.alternatives && { options: e.alternatives.map((a) => a.map(reason)) }),
+});
+
 /**
  * Validates `data` against `schema`. Throws (with a readable message) when the schema itself is
  * wrong or refers to a schema that isn't included. `asDraft`: use `draft` even if $schema says another.
@@ -98,14 +110,13 @@ export async function validate(schema: unknown, data: unknown, draft: Draft, opt
     const named = schema && typeof schema === 'object' && '$schema' in schema && (opts.asDraft || declaredDraft(schema));
     try { registerSchema((named ? { ...schema, $schema: dialectOf(draft) } : schema) as never, id, dialectOf(draft)); }
     catch (e) { throw new Error(`The schema isn’t valid: ${(e as Error).message}`); }
-    let out: { valid: boolean; errors?: { message: string; instanceLocation: string; schemaLocations: string[] }[] };
-    try { out = await hjValidate(id, data as never, { outputFormat: JSE } as never) as typeof out; }
+    let out: { valid: boolean; errors?: ErrorObject[] };
+    try { out = await hjValidate(id, data as never, { outputFormat: JSE, locale: errorLocale() } as never) as typeof out; }
     catch (e) { throw new Error(explain(e as Error)); }
     const problems: Problem[] = (out.errors ?? []).map((e) => {
-      const path = readableUri(e.instanceLocation.replace(/^#/, '')); // a key like "größe" as it is
       const node = nodeAt(dataTree, e.instanceLocation);
       const at = node && dataText ? { offset: node.offset, length: node.length, ...lineCol(dataText, node.offset) } : {};
-      return { path, message: e.message, schemaPaths: e.schemaLocations.map((l) => readableUri(l.replace(id, ''))), ...at };
+      return { ...reason(e), schemaPaths: e.schemaLocations.map((l) => readableUri(l.replace(id, ''))), ...at };
     });
     return { valid: out.valid, problems, draft };
   } finally {
