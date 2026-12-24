@@ -66,7 +66,7 @@
 | 🧮 | **Utilities** (7) | QR Code · Unit Converter · Focus Timer · Date Calculator · Time Zone Converter · Invoice Generator · Barcode Generator |
 
 > [!NOTE]
-> Only three tools use the network, because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen, and its byte counter shows what it sent.
+> Three tools send what you enter to a server you choose, because that is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. **Summarize & Rewrite** and **Ask Your Documents** run on your device, but can use your own AI provider if you choose one. Each one says so on screen, and its byte counter shows what it sent. AI tools and a few others download what they need once.
 
 ### 🔗 Flows
 
@@ -81,12 +81,12 @@
 
 ## 🏠 Self-host
 
-The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. From version 1.2.0 it includes the Spanish and Brazilian Portuguese pages, from 1.3.0 the German ones, and from 1.4.0 the French ones. It comes in two versions, both for amd64 and arm64 (sizes are the download):
+The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. It has every tool in English, Spanish, Brazilian Portuguese, French and German; versions up to 1.7.3 have fewer tools in the languages other than English. It comes in two versions, both for amd64 and arm64 (sizes are the download):
 
 | Image | Size | AI models |
 |---|---|---|
-| `ghcr.io/techeretic/tinybench` (default) | about 42 MB | Not included. An AI tool downloads its model the first time you choose to, from TinyBench's copy on a public model-hosting site, and keeps it in your browser. |
-| `ghcr.io/techeretic/tinybench:latest-ai` | about 193 MB | The smaller ones are included and served by the container: text recognition (OCR) in 35 languages, basic transcription, background removal, upscaling, document search and more. The largest (translation, text to speech, the language models and a few others, 3.9 GB in all) still download from the model-hosting site the first time you choose to use one. |
+| `ghcr.io/techeretic/tinybench` (default) | about 50 MB | Not included. An AI tool downloads its model the first time you choose to, from TinyBench's copy on a public model-hosting site, and keeps it in your browser. |
+| `ghcr.io/techeretic/tinybench:latest-ai` | about 200 MB | The smaller ones are included and served by the container: text recognition (OCR) in 35 languages, basic transcription, background removal, upscaling, document search and more. The largest (translation, text to speech, the language models and a few others, 3.9 GB in all) still download from the model-hosting site the first time you choose to use one. |
 
 ```sh
 docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
@@ -103,7 +103,7 @@ TinyBench.Tools is in the TrueNAS **community** app catalog. Go to **Apps → Di
 Search for **TinyBench** in the **Apps** tab (Community Applications). The template is in [techeretic/tinybench-unraid](https://github.com/techeretic/tinybench-unraid).
 
 
-**From other devices, use HTTPS.** Browsers allow the AI tools (they save models on the device) and offline use only on `https://` or `localhost`. At a plain `http://` network address, like `http://192.168.1.20:8080`, the other tools work but the AI tools won't run. Put the container behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
+**From other devices, use HTTPS.** Browsers allow offline use, saving AI models on the device, and some other features only on `https://` or `localhost`. At a plain `http://` network address, like `http://192.168.1.20:8080`, most tools work, but the AI tools won't run, and neither will voice and screen recording, video compression, text and file encryption, hashes and a few others. Put the container behind your HTTPS reverse proxy (Caddy, Traefik, nginx); any domain or port works.
 
 <details>
 <summary><b>Details: offline use, server, updates</b></summary>

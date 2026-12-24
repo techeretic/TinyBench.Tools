@@ -6,7 +6,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { tools } from '@pshetye/tools/registry';
 import { messages } from '@pshetye/tools/i18n';
-import { GAMES_COUNT } from '../../lib/games';
+import { GAMES_COUNT, GAMES_URL } from '../../lib/games';
 import { REPO_PUBLIC, REPO_URL, REQUEST_URL, SHOW_REQUEST } from '../../lib/repo';
 import { toolPath } from '../../../design-system/components/links';
 import { t as shell } from '../../../design-system/components/text';
@@ -18,10 +18,14 @@ export const getStaticPaths = () => versions('/about/');
 const t = messages('about', en);
 // Tools that send requests to an address the user enters (#16), named from the registry.
 const netTools = registry().tools.filter((x) => x.network);
+// Tools that run on the device, but can use the visitor's own AI provider instead.
+const providerTools = registry().tools.filter((x) => x.provider);
+const linked = (tools: typeof netTools) => listHtml(tools.map((x) => anchor(toolPath(x.slug), x.name)));
 const links = {
   privacy: '/privacy/#network', credits: '/credits/',
   guide: { href: 'https://prathamesh.dev/2026/12/07/idea-to-app-store-with-an-ai-agent/', 'data-testid': 'guide' },
   blog: { href: 'https://prathamesh.dev', rel: 'me' },
+  games: GAMES_URL,
   selfhost: { href: '/self-host/', 'data-testid': 'about-selfhost' },
   repo: { href: REPO_URL, 'data-testid': 'about-code' },
   roadmap: { href: `${REPO_URL}#roadmap`, 'data-testid': 'about-roadmap' },
@@ -45,7 +49,7 @@ const links = {
     </ul>
 
     <h2 class="tb-display sm">{t('network')}</h2>
-    <p data-testid="about-network" set:html={html(t, 'networkText', { links, raw: { tools: listHtml(netTools.map((x) => anchor(toolPath(x.slug), x.name))) } })} />
+    <p data-testid="about-network" set:html={html(t, 'networkText', { links, raw: { tools: linked(netTools), providers: linked(providerTools) } })} />
 
     <h2 class="tb-display sm">{t('built')}</h2>
     <p set:html={html(t, 'built1', { links })} />
