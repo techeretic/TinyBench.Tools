@@ -7,6 +7,7 @@
   "notVerified": "<b>Decodificado, no verificado.</b> Cualquiera puede escribir un token con cualquier contenido, así que no te fíes de lo que dice este.",
   "noSignature": "No tiene firma, así que no hay nada que comprobar.",
   "enterSecret": "Para comprobar que es auténtico, escribe su secreto en «Verificar la firma».",
+  "notSecure": "Tu navegador solo puede comprobar firmas en una página segura (https:// o localhost), así que esta no se puede comprobar aquí.",
   "cannotCheck": "Esta herramienta no puede comprobar firmas {alg}. Compruébala en tu servidor, con la clave pública del emisor.",
   "issued": "Emitido",
   "notBefore": "No válido antes de",

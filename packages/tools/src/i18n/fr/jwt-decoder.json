@@ -7,6 +7,7 @@
   "notVerified": "<b>Décodé, non vérifié.</b> N’importe qui peut écrire un jeton avec n’importe quel contenu : ne vous fiez pas à ce que dit celui-ci.",
   "noSignature": "Il n’a pas de signature, il n’y a donc rien à vérifier.",
   "enterSecret": "Pour vérifier qu’il est authentique, saisissez son secret sous « Vérifier la signature ».",
+  "notSecure": "Votre navigateur ne peut vérifier les signatures que sur une page sécurisée (https:// ou localhost), celle-ci ne peut donc pas être vérifiée ici.",
   "cannotCheck": "Cet outil ne peut pas vérifier les signatures {alg}. Vérifiez-la sur votre serveur, avec la clé publique de l’émetteur.",
   "issued": "Émis le",
   "notBefore": "Pas valable avant le",

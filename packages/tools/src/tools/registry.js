@@ -669,7 +669,7 @@ export const tools = [
       networkFaq,
       { q: 'Why do I get a CORS error?', a: 'Browsers only let a page read a response from another site if that server allows it, with an Access-Control-Allow-Origin header. Public APIs often do; private ones may not. Enable CORS on your server, test against localhost, or copy the request as curl and run it in a terminal.' },
       { q: 'Why are some headers missing or not sent?', a: 'Browsers don’t let web pages set some request headers (Host, Cookie, User-Agent and a few others), and only show the response headers a server exposes. The tool flags the request headers it can’t send.' },
-      { q: 'Are my tokens saved?', a: 'Not unless you turn on “Save credentials”. By default, auth fields and secret-looking headers, query values and variables are left out of what is kept in this browser, and history always shows them masked.' },
+      { q: 'Are my tokens saved?', a: 'Not unless you turn on “Save credentials”. By default, auth fields are left out of what is kept in this browser, and so are values that look secret in the URL, headers, body and variables: those with a name like “password” or “token”, and well-known kinds of keys. History shows them masked. A secret under any other name can’t be recognised and is kept, so put it in an auth field or in a variable called “token”.' },
     ],
   },
   {

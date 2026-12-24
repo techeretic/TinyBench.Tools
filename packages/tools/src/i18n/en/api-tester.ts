@@ -57,6 +57,7 @@ export default {
   fileName: 'File field {n} name',
   removeFile: 'Remove file {name}',
   addFile: '+ Add a file',
+  bodyNotSaved: 'Values that look secret, like a password or a token, aren’t saved: they are gone after a reload unless you turn on saving credentials below.',
   filesNote: 'Files are sent as picked and never saved.',
   noBody: '{method} requests can’t carry a body in a browser. Switch the method to send it.',
   /** {variable} is {{name}}. */
@@ -100,7 +101,7 @@ export default {
   // History
   history: 'History',
   clearAll: 'Clear all',
-  saveSecrets: 'Save credentials (auth, secret-looking headers and variables) in this browser',
+  saveSecrets: 'Save credentials (auth, and values that look secret) in this browser',
   noHistory: 'Requests you send show up here. They are kept in this browser only.',
   failed: 'failed',
   notSaved: '(not saved)',
@@ -108,6 +109,9 @@ export default {
   runAgain: 'Run again',
   /** {request} is like "GET https://…". */
   runAgainThis: 'Run again: {request}',
+  /** A request from the history that isn't sent, and why. "Body" and "Send" are the labels above. */
+  incomplete: 'This request isn’t complete.',
+  incompleteWhy: 'Files, and secret-looking values in the body, aren’t saved. Add them again under Body, then press Send.',
   // No response
   cancelled: 'Request cancelled.',
   timedOut: 'The request timed out.',

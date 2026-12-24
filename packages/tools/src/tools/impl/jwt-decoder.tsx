@@ -36,10 +36,12 @@ export default function JwtDecoder() {
   const [token, setToken] = useState(SAMPLE);
   const [secret, setSecret] = useState('');
   const [verified, setVerified] = useState<null | boolean>(null);
+  /** Browsers only offer this on secure pages. Not checked is not the same as wrong. */
+  const canVerify = !!globalThis.crypto?.subtle;
 
   const decoded = useMemo((): { error: string } | { header: Record<string, unknown>; payload: Record<string, unknown>; parts: string[] } => {
     const parts = token.trim().split('.');
-    if (parts.length < 2) return { error: t('threeParts') };
+    if (parts.length < 2 || parts.length > 3) return { error: t('threeParts') };
     try {
       return { header: b64urlJson(parts[0]), payload: b64urlJson(parts[1]), parts };
     } catch {
@@ -52,7 +54,7 @@ export default function JwtDecoder() {
     if (!secret || 'error' in decoded) return;
     const alg = String(decoded.header.alg || '');
     const hash = { HS256: 'SHA-256', HS384: 'SHA-384', HS512: 'SHA-512' }[alg];
-    if (!hash || !decoded.parts[2]) return;
+    if (!hash || !decoded.parts[2] || !canVerify) return;
     let cancelled = false;
     (async () => {
       const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash }, false, ['verify']);
@@ -87,6 +89,7 @@ export default function JwtDecoder() {
               <Warning>
                 {t.rich('notVerified', MARKS)}{' '}
                 {!signed ? t('noSignature')
+                  : !canVerify && isHmac ? t('notSecure')
                   : isHmac ? t('enterSecret')
                     : t('cannotCheck', { alg })}
               </Warning>
@@ -107,7 +110,7 @@ export default function JwtDecoder() {
           </Grid2>
           <Panel>
             <label htmlFor="jwt-secret">{t('verify')}</label>
-            <input id="jwt-secret" type="text" value={secret} onChange={(e) => setSecret(e.target.value)} placeholder={!signed ? t('hintNoSignature') : isHmac ? t('hintSecret') : t('hintOnlyHmac', { names: 'HS256/384/512' })} disabled={!isHmac || !signed} />
+            <input id="jwt-secret" type="text" value={secret} onChange={(e) => setSecret(e.target.value)} placeholder={!signed ? t('hintNoSignature') : isHmac ? t('hintSecret') : t('hintOnlyHmac', { names: 'HS256/384/512' })} disabled={!isHmac || !signed || !canVerify} />
             {token.trim() === SAMPLE && <p className="muted small u-mt-8">{t.rich('sampleSecret', { code: (c) => <code>{c}</code> }, { secret: SAMPLE_SECRET })}</p>}
           </Panel>
         </>

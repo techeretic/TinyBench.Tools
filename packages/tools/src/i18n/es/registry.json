@@ -3571,7 +3571,7 @@
         },
         {
           "q": "¿Se guardan mis tokens?",
-          "a": "No, a menos que actives «Guardar las credenciales». De forma predeterminada, los campos de autenticación y los encabezados, valores de consulta y variables que parezcan secretos se excluyen de lo que se guarda en este navegador, y el historial siempre los muestra ocultos."
+          "a": "No, a menos que actives «Guardar las credenciales». De forma predeterminada, los campos de autenticación se excluyen de lo que se guarda en este navegador, igual que los valores que parecen secretos en la URL, los encabezados, el cuerpo y las variables: los que tienen un nombre como «password» o «token», y los tipos de claves conocidos. El historial los muestra ocultos. Un secreto con cualquier otro nombre no se puede reconocer y se guarda, así que ponlo en un campo de autenticación o en una variable llamada «token»."
         }
       ]
     },

@@ -9,6 +9,7 @@ export default {
   noSignature: 'It has no signature, so there is nothing to check.',
   /** Quotes the label "verify" up to the bracket. */
   enterSecret: 'To check that it is genuine, enter its secret under “Verify signature”.',
+  notSecure: 'Your browser can only check signatures on a secure page (https:// or localhost), so this one can’t be checked here.',
   /** {alg} is the name of a kind of signature, like RS256. */
   cannotCheck: 'This tool can’t check {alg} signatures. Check it on your server, with the issuer’s public key.',
   issued: 'Issued',

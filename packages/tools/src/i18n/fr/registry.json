@@ -3675,7 +3675,7 @@
         },
         {
           "q": "Mes jetons sont-ils enregistrés ?",
-          "a": "Non, sauf si vous activez « Enregistrer les identifiants ». Par défaut, les champs d’authentification et les en-têtes, valeurs de requête et variables qui semblent secrets sont exclus de ce qui est conservé dans ce navigateur, et l’historique les affiche toujours masqués."
+          "a": "Non, sauf si vous activez « Enregistrer les identifiants ». Par défaut, les champs d’authentification sont exclus de ce qui est conservé dans ce navigateur, tout comme les valeurs qui semblent secrètes dans l’URL, les en-têtes, le corps et les variables : celles qui portent un nom comme « password » ou « token », et les types de clés connus. L’historique les affiche masquées. Un secret portant un autre nom ne peut pas être reconnu et est conservé : placez-le donc dans un champ d’authentification ou dans une variable nommée « token »."
         }
       ]
     },

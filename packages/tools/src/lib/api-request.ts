@@ -54,8 +54,15 @@ export const isForbiddenHeader = (name: string) => {
 };
 export const isValidHeaderName = (name: string) => /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(name.trim());
 
-/** Header names and query keys that usually hold credentials. */
-export const isSecretName = (name: string) => /authorization|api[-_]?key|token|secret|password|passwd|cookie|session|\bkey\b|^key$|signature/i.test(name.trim());
+/** Names of headers, fields and variables that usually hold credentials. "author" and "max_tokens" are not, "authorization" is. */
+export const isSecretName = (name: string) => !/^(max|min|n|num|total|prompt|completion|input|output|reasoning|budget)[\w-]*tokens?$|token[-_]?(type|count|limit)$/i.test(name.trim()) &&
+  /auth(?!or(?!iz))|(api|access|private|secret|license)[-_.]?key|token|secret|passw|passphrase|passcode|pwd|jwt|cookie|session|credential|signature|bearer|verifier|(^|[^a-z])(key|pass|sig|sid|otp|pin|cvv|cvc)($|[^a-z])/i.test(name.trim());
+/** Values that are credentials whatever their name: "Bearer …", a JWT, and keys that well-known services give out. */
+const looksSecret = (value: string) => /^\s*((bearer|basic)\s+\S|eyJ[\w-]{8,}\.|(sk|pk|rk)[-_]\w{8}|gh[a-z]_\w{8}|github_pat_|glpat-|xox[a-z]-|AKIA[A-Z0-9]{8}|AIza\w{8})/i.test(value);
+/** Nothing but {{variables}}, also after "Bearer": safe to keep and to show. */
+const onlyVariables = (value: string) => /^\s*((bearer|basic|token)\s+)?(\{\{\s*[\w.-]+\s*\}\}[\s:]*)+$/i.test(value);
+/** Is this value one to leave out of what is saved, and to mask? */
+export const isSecret = (name: string, value: string) => !!value && !onlyVariables(value) && (isSecretName(name) || looksSecret(value));
 
 /* ---------- Query params ↔ URL ---------- */
 
@@ -243,26 +250,82 @@ export function fromCurl(cmd: string): { req: ApiReq; warnings: string[] } {
 
 /* ---------- History ---------- */
 
-export interface HistoryItem { id: number; at: number; req: ApiReq; status?: number; ms?: number; error?: boolean }
+export interface HistoryItem { id: number; at: number; req: ApiReq; status?: number; ms?: number; error?: boolean; /** It had files or secrets in its body, which weren't kept. */ partial?: boolean }
 
-/** A copy with credential values removed: secret-looking headers, auth fields and query values. */
+const strip = (name: string, value: string) => (isSecret(name, value) ? '' : value);
+const stripRows = (rows: KV[]) => rows.map((r) => (isSecret(r.k, r.v) ? { ...r, v: '' } : r));
+export const stripEnv = stripRows;
+
+/** Applies `f` to the values in a URL: its user name and password, its query, and a fragment like #access_token=… */
+function mapUrl(url: string, f: (name: string, value: string) => string): string {
+  const { base, params, hash } = splitUrl(url);
+  const [, scheme, user, rest] = /^([a-z][a-z0-9+.-]*:\/\/)?(?:([^/@]*)@)?(.*)$/is.exec(base)!;
+  let changed = false;
+  // "code" is a sign-in code in an address; in a body it is mostly something else.
+  const g = (name: string, value: string) => { const x = f(name === 'code' ? 'password' : name, value); changed ||= x !== value; return x; };
+  const kept = user === undefined ? '' : g('password', user);
+  const query = params.map(([k, v]) => [k, g(k, v)] as [string, string]);
+  const inHash = hash.includes('=') ? splitUrl(`?${hash.slice(1)}`).params.map(([k, v]) => [k, g(k, v)] as [string, string]) : null;
+  if (!changed) return url;
+  return joinUrl(`${scheme ?? ''}${kept ? `${kept}@` : ''}${rest}`, query, inHash ? `#${joinUrl('', inHash).slice(1)}` : hash);
+}
+
+/**
+ * JSON with the values under secret-looking names emptied, everything inside them too.
+ * Works on the text, so the rest stays as it was typed. `s` has to be valid JSON.
+ */
+function stripJson(s: string): string {
+  let out = '', secret = false, depth = 0; // depth: how deep inside a secret-looking object or list
+  for (const [tok] of s.matchAll(/"[^"\\]*(?:\\.[^"\\]*)*"(?:\s*:)?|[[\]{},]|[^"[\]{},]+/g)) {
+    const name = tok[0] === '"' && tok.endsWith(':');
+    if (name) secret = isSecretName(JSON.parse(tok.slice(0, -1)));
+    const hide = secret || depth > 0;
+    if (tok === '{' || tok === '[') { if (hide) depth++; secret = false; }
+    else if (tok === '}' || tok === ']') { if (depth) depth--; secret = false; }
+    else if (tok === ',') secret = false;
+    else if (!name && tok[0] === '"') { out += (hide ? !onlyVariables(JSON.parse(tok)) : looksSecret(JSON.parse(tok))) ? '""' : tok; continue; }
+    else if (!name && hide) { out += tok.replace(/-?\d[\d.eE+-]*/, '""'); continue; }
+    out += tok;
+  }
+  return out;
+}
+
+/** Text of any kind: if it names a password, a token or the like, none of it is kept, because where the value ends is a guess. */
+function stripText(s: string): string {
+  if (/-----BEGIN [A-Z ]*PRIVATE KEY/.test(s)) return '';
+  for (const m of s.matchAll(/[\w.-]+/g)) {
+    const after = s.slice(m.index + m[0].length, m.index + m[0].length + 4).replace(/^["'\s]+/, '')[0];
+    const named = (after && '=:>'.includes(after)) || /<([\w.-]+:)?$/.test(s.slice(Math.max(0, m.index - 40), m.index));
+    if ((named && isSecretName(m[0])) || looksSecret(m[0]) || /^(bearer|basic)\s+[\w+/=.-]{8}/i.test(s.slice(m.index, m.index + 40))) return '';
+  }
+  return s;
+}
+function stripBody(s: string): string {
+  try { JSON.parse(s); } catch { return stripText(s); }
+  return stripJson(s);
+}
+
+/** A copy without credentials: auth fields, and secret-looking values in the headers, the URL and the body. */
 export function stripSecrets(r: ApiReq): ApiReq {
-  const { base, params, hash } = splitUrl(r.url);
   return {
     ...r,
-    url: joinUrl(base, params.map(([k, v]) => [k, isSecretName(k) && !/^\{\{.*\}\}$/.test(v) ? '' : v]), hash),
-    headers: r.headers.map((h) => (isSecretName(h.k) && !/^\{\{.*\}\}$/.test(h.v) ? { ...h, v: '' } : h)),
-    auth: { ...r.auth, token: '', pass: '', keyValue: '' },
+    url: mapUrl(r.url, strip),
+    headers: stripRows(r.headers),
+    auth: { ...emptyAuth(), type: r.auth.type },
+    body: stripBody(r.body), form: stripRows(r.form), multipart: stripRows(r.multipart),
   };
 }
 
-/** For display: secret values shown as •••• (variables stay visible). */
-export const mask = (name: string, value: string) => (isSecretName(name) && value && !/^\{\{.*\}\}$/.test(value) ? '••••' : value);
-
-export function maskedUrl(url: string) {
-  const { base, params, hash } = splitUrl(url);
-  return params.length ? joinUrl(base, params.map(([k, v]) => [k, mask(k, v)]), hash).replace(/%E2%80%A2/g, '•') : url;
+/** A history item as it is kept without credentials. It is `partial` if its body can't be sent again as it was. */
+export function stripItem(h: HistoryItem): HistoryItem {
+  const { bodyType: t } = h.req, req = stripSecrets({ ...emptyReq(), ...h.req });
+  const of = (r: ApiReq) => (t === 'none' ? '' : t === 'form' || t === 'multipart' ? JSON.stringify(r[t]) : r.body);
+  return { ...h, req, partial: h.partial || of(req) !== of({ ...emptyReq(), ...h.req }) };
 }
+
+/** For display: secret-looking values shown as •••• (variables stay visible). */
+export const mask = (name: string, value: string) => (isSecret(name, value) ? '••••' : value);
+export const maskedUrl = (url: string) => mapUrl(url, mask).replace(/%E2%80%A2/g, '•');
 
 /* ---------- Errors ---------- */
 

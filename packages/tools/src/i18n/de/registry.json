@@ -3635,7 +3635,7 @@
         },
         {
           "q": "Werden meine Tokens gespeichert?",
-          "a": "Nur, wenn du „Zugangsdaten … speichern“ einschaltest. Standardmäßig werden Authentifizierungsfelder sowie Header, Query-Werte und Variablen, die geheim aussehen, nicht in dem gespeichert, was in diesem Browser bleibt, und der Verlauf zeigt sie immer verdeckt an."
+          "a": "Nur, wenn du „Zugangsdaten … speichern“ einschaltest. Standardmäßig bleiben die Authentifizierungsfelder nicht in diesem Browser, und auch keine Werte, die in der URL, den Headern, dem Body und den Variablen geheim aussehen: solche mit einem Namen wie „password“ oder „token“ und bekannte Arten von Schlüsseln. Der Verlauf zeigt sie verdeckt an. Ein Geheimnis mit einem anderen Namen lässt sich nicht erkennen und bleibt gespeichert. Trage es deshalb in ein Authentifizierungsfeld oder in eine Variable namens „token“ ein."
         }
       ]
     },

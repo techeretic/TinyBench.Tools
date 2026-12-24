@@ -3567,7 +3567,7 @@
         },
         {
           "q": "Meus tokens são salvos?",
-          "a": "Só se você ativar “Salvar as credenciais”. Por padrão, os campos de autenticação e os cabeçalhos, valores de consulta e variáveis que pareçam secretos ficam de fora do que é guardado neste navegador, e o histórico sempre os mostra ocultos."
+          "a": "Só se você ativar “Salvar as credenciais”. Por padrão, os campos de autenticação ficam de fora do que é guardado neste navegador, assim como os valores que parecem secretos na URL, nos cabeçalhos, no corpo e nas variáveis: os que têm um nome como “password” ou “token” e os tipos de chave conhecidos. O histórico os mostra ocultos. Um segredo com qualquer outro nome não pode ser reconhecido e é guardado, então coloque-o em um campo de autenticação ou em uma variável chamada “token”."
         }
       ]
     },
