@@ -1,22 +1,8 @@
 [
  "src/flows/impl/image-flows.tsx",
  "src/flows/impl/pdf-flows.tsx",
- "src/lib/api-request.ts",
- "src/lib/curl.ts",
- "src/lib/fake-data.ts",
  "src/lib/flow-run.ts",
  "src/lib/flow.ts",
  "src/lib/pdf-flow-run.ts",
- "src/lib/pdf-flow.ts",
- "src/lib/radix.ts",
- "src/tools/impl/api-tester.tsx",
- "src/tools/impl/chmod-calculator.tsx",
- "src/tools/impl/cron-explainer.tsx",
- "src/tools/impl/curl-converter.tsx",
- "src/tools/impl/fake-data-generator.tsx",
- "src/tools/impl/jwt-decoder.tsx",
- "src/tools/impl/number-base-converter.tsx",
- "src/tools/impl/subnet-calculator.tsx",
- "src/tools/impl/timestamp-converter.tsx",
- "src/tools/impl/uuid-generator.tsx"
+ "src/lib/pdf-flow.ts"
 ]

@@ -1,0 +1,35 @@
+export default {
+  width: 'Width',
+  /** A size in bits: "8-bit". */
+  bitWidth: '{bits}-bit',
+  anySize: 'Any size',
+  signed: 'Signed (two’s complement)',
+  groupDigits: 'Group digits',
+  decimal: 'Decimal (base 10)',
+  hexadecimal: 'Hexadecimal (base 16)',
+  binary: 'Binary (base 2)',
+  octal: 'Octal (base 8)',
+  base: 'Base',
+  baseN: 'Base {base}',
+  // Mistakes
+  empty: 'Enter a number.',
+  noDigits: 'Enter some digits.',
+  notWhole: 'Only whole numbers can be converted, and “{number}” isn’t one.',
+  /** {prefix} is like 0x. */
+  wrongPrefix: 'The {prefix} prefix is for base {base}.',
+  badDigit: '“{digit}” isn’t a base-{base} digit.',
+  tooManyBits: 'That needs more than {bits} bits.',
+  outOfSigned: '{number} doesn’t fit in {bits} bits signed ({min} to {max}).',
+  outOfUnsigned: '{number} doesn’t fit in {bits} bits unsigned ({min} to {max}).',
+  // The answer
+  bitsFixed: 'Bits (fixed width)',
+  bitsNeeded: 'Bits needed',
+  bytes: 'Bytes',
+  negative: 'Negative',
+  zero: 'Zero',
+  positive: 'Positive',
+  sign: 'Sign',
+  bits: 'Bits',
+  pickWidth: 'Pick a width to see the two’s complement bits of a negative number.',
+  note: 'Type in any box. Prefixes like 0x, 0b and 0o work, and so do spaces, underscores and separators between thousands. Numbers can be any size.',
+} as const;

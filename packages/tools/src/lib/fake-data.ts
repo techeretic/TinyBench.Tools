@@ -1,6 +1,8 @@
 // Fake Data Generator (TOOL-132): rows of made-up data from a shape (tables of fields), seeded so
 // the same seed always gives the same output, as JSON, NDJSON, CSV or SQL INSERTs.
-// Pure code (no DOM): runs in fake-data.worker.ts and in tests.
+// Pure code (no DOM): runs in fake-data.worker.ts and in tests. What it makes is sample data, which is
+// the same in every language; the page has the words around it (src/i18n/en/fake-data-generator.ts).
+import { CodedError } from '../i18n/errors';
 
 /* ---------------- Seeded random numbers ---------------- */
 
@@ -27,7 +29,7 @@ export function rng(seed: string) {
 }
 export type Rand = () => number;
 const int = (r: Rand, min: number, max: number) => min + Math.floor(r() * (max - min + 1));
-const pick = <T>(r: Rand, a: readonly T[]): T => a[Math.floor(r() * a.length)];
+const pick = <T,>(r: Rand, a: readonly T[]): T => a[Math.floor(r() * a.length)];
 
 /* ---------------- Locales ---------------- */
 
@@ -45,37 +47,37 @@ export interface Locale {
 }
 
 export const LOCALES: Locale[] = [
-  { id: 'en-US', label: 'English (US)', country: 'United States',
+  { id: 'en-US', label: 'English (US)', country: 'United States', // text-ok: the language's own name, and sample data
     first: ['James', 'Mary', 'Robert', 'Patricia', 'John', 'Jennifer', 'Michael', 'Linda', 'David', 'Elizabeth', 'William', 'Barbara', 'Richard', 'Susan', 'Joseph', 'Jessica', 'Thomas', 'Sarah', 'Carlos', 'Karen', 'Daniel', 'Lisa', 'Matthew', 'Nancy', 'Anthony', 'Betty', 'Mark', 'Sandra', 'Andre', 'Ashley', 'Kevin', 'Emily', 'Brian', 'Michelle', 'Jamal', 'Amanda', 'Ryan', 'Melissa', 'Wei', 'Stephanie'],
     last: ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez', 'Hernandez', 'Lopez', 'Gonzalez', 'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore', 'Jackson', 'Martin', 'Lee', 'Perez', 'Thompson', 'White', 'Harris', 'Sanchez', 'Clark', 'Ramirez', 'Lewis', 'Robinson', 'Walker', 'Young', 'Allen', 'King', 'Wright', 'Scott', 'Nguyen', 'Hill', 'Flores', 'Green'],
     cities: ['Springfield', 'Riverside', 'Franklin', 'Greenville', 'Bristol', 'Clinton', 'Fairview', 'Salem', 'Madison', 'Georgetown', 'Arlington', 'Ashland', 'Dover', 'Oxford', 'Jackson', 'Burlington', 'Manchester', 'Milton', 'Newport', 'Auburn'],
     streets: ['Main St', 'Oak Ave', 'Maple Dr', 'Cedar Ln', 'Pine St', 'Elm St', 'Washington Ave', 'Lake Rd', 'Hill St', 'Park Ave', 'Sunset Blvd', 'River Rd', 'Church St', 'Highland Ave', 'Mill Rd'],
     postcode: '#####', phone: '(###) 555-__01##', address: (n, s) => `${n} ${s}`, domains: ['example.com', 'example.org', 'example.net'] },
-  { id: 'en-GB', label: 'English (UK)', country: 'United Kingdom',
+  { id: 'en-GB', label: 'English (UK)', country: 'United Kingdom', // text-ok: the language's own name, and sample data
     first: ['Oliver', 'Amelia', 'George', 'Isla', 'Harry', 'Ava', 'Jack', 'Mia', 'Noah', 'Ivy', 'Leo', 'Lily', 'Arthur', 'Grace', 'Muhammad', 'Freya', 'Oscar', 'Emily', 'Charlie', 'Florence', 'Thomas', 'Sophie', 'Alfie', 'Evie', 'Henry', 'Poppy', 'Archie', 'Rosie', 'Theo', 'Ella'],
     last: ['Smith', 'Jones', 'Taylor', 'Brown', 'Williams', 'Wilson', 'Johnson', 'Davies', 'Patel', 'Robinson', 'Wright', 'Thompson', 'Evans', 'Walker', 'White', 'Roberts', 'Green', 'Hall', 'Wood', 'Jackson', 'Clarke', 'Khan', 'Hughes', 'Edwards', 'Turner', 'Hill', 'Moore', 'Cooper', 'Ward', 'Morris'],
     cities: ['Ashford', 'Bradford', 'Chester', 'Derby', 'Exeter', 'Harrogate', 'Ipswich', 'Kendal', 'Lincoln', 'Norwich', 'Preston', 'Reading', 'Salisbury', 'Truro', 'Wakefield', 'York', 'Bath', 'Durham', 'Carlisle', 'Hereford'],
     streets: ['High Street', 'Station Road', 'Church Lane', 'Victoria Road', 'Green Lane', 'Manor Road', 'Park Road', 'Queens Road', 'The Crescent', 'Mill Lane', 'Kings Road', 'New Road', 'School Lane', 'The Avenue', 'London Road'],
     postcode: 'AA# #AA', phone: '07700 900###', address: (n, s) => `${n} ${s}`, domains: ['example.co.uk', 'example.com', 'example.org'] },
-  { id: 'en-IN', label: 'English (India)', country: 'India',
+  { id: 'en-IN', label: 'English (India)', country: 'India', // text-ok: the language's own name, and sample data
     first: ['Aarav', 'Ananya', 'Vivaan', 'Diya', 'Aditya', 'Saanvi', 'Arjun', 'Aadhya', 'Reyansh', 'Isha', 'Sai', 'Kavya', 'Krishna', 'Meera', 'Ishaan', 'Priya', 'Rohan', 'Neha', 'Kabir', 'Pooja', 'Rahul', 'Sneha', 'Vikram', 'Anjali', 'Arnav', 'Riya', 'Siddharth', 'Tara', 'Dev', 'Nisha'],
     last: ['Sharma', 'Verma', 'Patel', 'Gupta', 'Singh', 'Kumar', 'Reddy', 'Iyer', 'Nair', 'Shetty', 'Joshi', 'Desai', 'Mehta', 'Rao', 'Pillai', 'Menon', 'Chopra', 'Banerjee', 'Das', 'Kulkarni', 'Bose', 'Malhotra', 'Shah', 'Agarwal', 'Mishra', 'Pandey', 'Chatterjee', 'Naidu', 'Kapoor', 'Fernandes'],
     cities: ['Pune', 'Nagpur', 'Indore', 'Jaipur', 'Lucknow', 'Kochi', 'Mysuru', 'Surat', 'Bhopal', 'Coimbatore', 'Vadodara', 'Nashik', 'Mangaluru', 'Chandigarh', 'Dehradun', 'Goa', 'Ranchi', 'Patna', 'Agra', 'Udaipur'],
     streets: ['MG Road', 'Station Road', 'Nehru Nagar', 'Gandhi Marg', 'Lake View Road', 'Temple Street', 'Park Street', 'Hill Road', 'Ring Road', 'Market Road', 'Church Street', 'College Road', 'Main Road', 'Link Road', 'Palace Road'],
     postcode: '4#####', phone: '+91 98### #####', address: (n, s) => `${n}, ${s}`, domains: ['example.in', 'example.com', 'example.org'] },
-  { id: 'de-DE', label: 'Deutsch', country: 'Deutschland',
+  { id: 'de-DE', label: 'Deutsch', country: 'Deutschland', // text-ok: the language's own name, and sample data
     first: ['Lukas', 'Mia', 'Leon', 'Emma', 'Finn', 'Hannah', 'Jonas', 'Sophia', 'Paul', 'Lea', 'Felix', 'Marie', 'Elias', 'Lena', 'Noah', 'Anna', 'Ben', 'Laura', 'Max', 'Lina', 'Moritz', 'Clara', 'Tim', 'Johanna', 'Jan', 'Sarah', 'Emil', 'Ida', 'Anton', 'Greta'],
     last: ['Müller', 'Schmidt', 'Schneider', 'Fischer', 'Weber', 'Meyer', 'Wagner', 'Becker', 'Schulz', 'Hoffmann', 'Schäfer', 'Koch', 'Bauer', 'Richter', 'Klein', 'Wolf', 'Schröder', 'Neumann', 'Schwarz', 'Zimmermann', 'Braun', 'Krüger', 'Hofmann', 'Hartmann', 'Lange', 'Schmitt', 'Werner', 'Krause', 'Meier', 'Lehmann'],
     cities: ['Lindenberg', 'Neustadt', 'Bergheim', 'Waldkirch', 'Rosenheim', 'Bad Homburg', 'Freiberg', 'Weiden', 'Landshut', 'Herford', 'Göttingen', 'Bamberg', 'Konstanz', 'Lüneburg', 'Marburg', 'Passau', 'Ulm', 'Fulda', 'Jena', 'Celle'],
     streets: ['Hauptstraße', 'Schulstraße', 'Gartenstraße', 'Bahnhofstraße', 'Dorfstraße', 'Bergstraße', 'Lindenstraße', 'Kirchstraße', 'Waldstraße', 'Ringstraße', 'Mühlenweg', 'Am Markt', 'Rosenweg', 'Birkenweg', 'Feldstraße'],
     postcode: '#####', phone: '+49 30 23125____###', address: (n, s) => `${s} ${n}`, domains: ['example.de', 'example.com', 'example.org'] },
-  { id: 'fr-FR', label: 'Français', country: 'France',
+  { id: 'fr-FR', label: 'Français', country: 'France', // text-ok: the language's own name, and sample data
     first: ['Gabriel', 'Louise', 'Raphaël', 'Ambre', 'Léo', 'Jade', 'Louis', 'Alice', 'Arthur', 'Emma', 'Jules', 'Rose', 'Adam', 'Anna', 'Maël', 'Mia', 'Lucas', 'Léna', 'Hugo', 'Chloé', 'Noé', 'Inès', 'Paul', 'Juliette', 'Nathan', 'Manon', 'Tom', 'Camille', 'Théo', 'Zoé'],
     last: ['Martin', 'Bernard', 'Thomas', 'Petit', 'Robert', 'Richard', 'Durand', 'Dubois', 'Moreau', 'Laurent', 'Simon', 'Michel', 'Lefebvre', 'Leroy', 'Roux', 'David', 'Bertrand', 'Morel', 'Fournier', 'Girard', 'Bonnet', 'Dupont', 'Lambert', 'Fontaine', 'Rousseau', 'Vincent', 'Muller', 'Lefèvre', 'Faure', 'André'],
     cities: ['Saint-Martin', 'Villeneuve', 'Montreuil', 'Beaumont', 'Annecy', 'Colmar', 'Dijon', 'Nîmes', 'Rennes', 'Tours', 'Angers', 'Brest', 'Limoges', 'Nancy', 'Pau', 'Poitiers', 'Reims', 'Vannes', 'Arles', 'Chartres'],
     streets: ['rue de la Paix', 'rue Victor Hugo', 'avenue Jean Jaurès', 'rue du Moulin', 'place de l’Église', 'rue de la Gare', 'chemin des Vignes', 'rue Pasteur', 'boulevard Gambetta', 'rue des Écoles', 'allée des Tilleuls', 'rue du Château', 'rue de Paris', 'impasse des Lilas', 'rue Nationale'],
     postcode: '#####', phone: '+33 1 99 00 ____## ##', address: (n, s) => `${n} ${s}`, domains: ['example.fr', 'example.com', 'example.org'] },
-  { id: 'es-ES', label: 'Español', country: 'España',
+  { id: 'es-ES', label: 'Español', country: 'España', // text-ok: the language's own name, and sample data
     first: ['Hugo', 'Lucía', 'Martín', 'Sofía', 'Mateo', 'Martina', 'Leo', 'María', 'Pablo', 'Julia', 'Daniel', 'Paula', 'Alejandro', 'Valeria', 'Manuel', 'Emma', 'Álvaro', 'Daniela', 'Adrián', 'Carla', 'Diego', 'Alba', 'Mario', 'Noa', 'Javier', 'Sara', 'Lucas', 'Carmen', 'Marcos', 'Elena'],
     last: ['García', 'Rodríguez', 'González', 'Fernández', 'López', 'Martínez', 'Sánchez', 'Pérez', 'Gómez', 'Martín', 'Jiménez', 'Ruiz', 'Hernández', 'Díaz', 'Moreno', 'Muñoz', 'Álvarez', 'Romero', 'Alonso', 'Gutiérrez', 'Navarro', 'Torres', 'Domínguez', 'Vázquez', 'Ramos', 'Gil', 'Ramírez', 'Serrano', 'Blanco', 'Molina'],
     cities: ['Villanueva', 'San Martín', 'Santa Cruz', 'Alcalá', 'Toledo', 'Segovia', 'Cáceres', 'Logroño', 'Huesca', 'Cuenca', 'Teruel', 'Soria', 'Zamora', 'Lugo', 'Ourense', 'Jaén', 'Almería', 'Burgos', 'León', 'Ávila'],
@@ -121,15 +123,11 @@ export interface Field {
 export interface Table { name: string; rows: number; fields: Field[] }
 export interface Shape { tables: Table[]; seed: string; locale: string }
 
-export const KINDS: { id: Kind; label: string }[] = [
-  { id: 'id', label: 'ID (1, 2, 3…)' }, { id: 'uuid', label: 'UUID' }, { id: 'firstName', label: 'First name' }, { id: 'lastName', label: 'Last name' },
-  { id: 'fullName', label: 'Full name' }, { id: 'email', label: 'Email' }, { id: 'username', label: 'Username' }, { id: 'phone', label: 'Phone' },
-  { id: 'address', label: 'Street address' }, { id: 'city', label: 'City' }, { id: 'postcode', label: 'Postcode' }, { id: 'country', label: 'Country' },
-  { id: 'company', label: 'Company' }, { id: 'product', label: 'Product' }, { id: 'url', label: 'URL' }, { id: 'ipv4', label: 'IPv4 address' }, { id: 'color', label: 'Color (hex)' },
-  { id: 'integer', label: 'Whole number' }, { id: 'decimal', label: 'Decimal number' }, { id: 'boolean', label: 'True/false' },
-  { id: 'date', label: 'Date' }, { id: 'datetime', label: 'Date and time' }, { id: 'enum', label: 'One of a list' },
-  { id: 'words', label: 'Words (lorem)' }, { id: 'sentence', label: 'Sentence (lorem)' }, { id: 'paragraph', label: 'Paragraph (lorem)' },
-  { id: 'constant', label: 'Fixed value' }, { id: 'ref', label: 'Reference to another table' },
+export const KINDS: Kind[] = [
+  'id', 'uuid', 'firstName', 'lastName', 'fullName', 'email', 'username', 'phone', 'address',
+  'city', 'postcode', 'country', 'company', 'product', 'url', 'ipv4', 'color', 'integer',
+  'decimal', 'boolean', 'date', 'datetime', 'enum', 'words', 'sentence', 'paragraph', 'constant',
+  'ref',
 ];
 
 const pattern = (r: Rand, p: string) => p.replace(/[#A_]/g, (c) => (c === '_' ? (r(), '') : c === '#' ? String(int(r, 0, 9)) : String.fromCharCode(65 + int(r, 0, 25))));
@@ -202,7 +200,7 @@ export function order(tables: Table[]): Table[] {
   const out: Table[] = [], seen = new Set<string>(), busy = new Set<string>();
   const visit = (t: Table) => {
     if (seen.has(t.name)) return;
-    if (busy.has(t.name)) throw new Error(`Tables refer to each other in a loop (${t.name}). One of them must come first.`);
+    if (busy.has(t.name)) throw new CodedError('tablesLoop', { table: t.name });
     busy.add(t.name);
     for (const f of t.fields) if (f.kind === 'ref') { const dep = target(f.ref, tables)?.table; if (dep && dep !== t) visit(dep); }
     busy.delete(t.name); seen.add(t.name); out.push(t);
@@ -334,7 +332,7 @@ export function fromJsonSchema(text: string): { name: string; fields: Field[] } 
   if (!s || typeof s !== 'object') s = {};
   if (s.type === 'array' && s.items && typeof s.items === 'object') s = s.items as Record<string, unknown>;
   const props = s.properties as Record<string, Record<string, unknown>> | undefined;
-  if (!props || typeof props !== 'object') throw new Error('The schema has no "properties": it needs to describe an object.');
+  if (!props || typeof props !== 'object') throw new CodedError('schemaNoObject');
   const fields = Object.entries(props).map(([k, v]) => fieldFromSchema(k, v && typeof v === 'object' ? v : {}));
   const title = typeof s.title === 'string' ? s.title : 'rows';
   return { name: title.replace(/\W+/g, '_').toLowerCase() || 'rows', fields };
@@ -344,7 +342,7 @@ export function fromJsonSchema(text: string): { name: string; fields: Field[] } 
 export function fromTypeScript(text: string): { name: string; fields: Field[] } {
   const head = /(?:interface|type)\s+([A-Za-z_$][\w$]*)/.exec(text);
   const body = text.slice(text.indexOf('{') + 1, text.lastIndexOf('}'));
-  if (!head || !body.trim()) throw new Error('Paste one interface or type, such as: interface User { id: number; name: string }');
+  if (!head || !body.trim()) throw new CodedError('noType', { example: 'interface User { id: number; name: string }' });
   const fields: Field[] = [];
   let depth = 0, cur = '';
   const lines: string[] = [];
@@ -370,7 +368,7 @@ export function fromTypeScript(text: string): { name: string; fields: Field[] } 
     else if (t === 'Date') fields.push({ ...base, kind: kindFromName(name) === 'date' ? 'date' : 'datetime' });
     else fields.push({ ...base, kind: kindFromName(name) ?? 'words', min: 2, max: 4 });
   }
-  if (!fields.length) throw new Error('No fields were found in that type.');
+  if (!fields.length) throw new CodedError('typeNoFields');
   return { name: head[1].replace(/([a-z])([A-Z])/g, '$1_$2').toLowerCase() + 's', fields };
 }
 

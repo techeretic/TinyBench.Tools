@@ -1,4 +1,7 @@
-import { decimalSign } from '../i18n';
+import { decimalSign, messages } from '../i18n';
+import en from '../i18n/en/number-base-converter';
+
+const t = messages('number-base-converter', en);
 
 // Integer base conversion with BigInt (any size), plus two's complement.
 
@@ -13,24 +16,24 @@ export function parseInBase(input: string, base: number): bigint {
   if (base === 10 && signs.length) {
     const groups = /^[+-]?\d{1,3}([.,])\d{3}(?:\1\d{3})*$/.test(s) || /^[+-]?\d{1,2}(?:,\d{2})*,\d{3}$/.test(s);
     // A single sign is what this page writes 1.5 with, or it's the other one.
-    if (!groups || (signs.length === 1 && signs[0] === decimalSign())) throw new Error(`Only whole numbers can be converted, and “${input.trim()}” isn’t one.`);
+    if (!groups || (signs.length === 1 && signs[0] === decimalSign())) throw new Error(t('notWhole', { number: input.trim() }));
     s = s.replace(/[.,]/g, '');
   } else s = s.replace(/,/g, '');
-  if (!s) throw new Error('Enter a number.');
+  if (!s) throw new Error(t('empty'));
   let neg = false;
   if (s[0] === '-' || s[0] === '+') { neg = s[0] === '-'; s = s.slice(1); }
   const p = s.slice(0, 2);
   // A prefix only counts when its letter isn't a digit here: in hex, 0b101 is the number 0xb101.
   if (PREFIX[p] !== undefined && (PREFIX[p] === base || DIGITS.indexOf(p[1]) >= base)) {
-    if (PREFIX[p] !== base) throw new Error(`The ${p} prefix is for base ${PREFIX[p]}.`);
+    if (PREFIX[p] !== base) throw new Error(t('wrongPrefix', { prefix: p, base: PREFIX[p] }));
     s = s.slice(2);
   }
-  if (!s) throw new Error('Enter some digits.');
+  if (!s) throw new Error(t('noDigits'));
   const B = BigInt(base);
   let v = 0n;
   for (const ch of s) {
     const d = DIGITS.indexOf(ch);
-    if (d < 0 || d >= base) throw new Error(`“${ch}” isn’t a base-${base} digit.`);
+    if (d < 0 || d >= base) throw new Error(t('badDigit', { digit: ch, base }));
     v = v * B + BigInt(d);
   }
   return neg ? -v : v;

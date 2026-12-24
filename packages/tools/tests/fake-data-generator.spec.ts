@@ -3,8 +3,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 import { unzipSync } from 'fflate';
 import { test, expect, openTool } from './helpers';
+import { errorReply } from '../src/i18n/errors';
+import { errorText } from '../src/i18n/error-text';
 import { DEFAULT_SHAPE, fromJsonSchema, fromTypeScript, generateRows, render, rng, type Shape } from '../src/lib/fake-data';
 
+/** What the page says when `f` can't work. */
+const said = (f: () => unknown) => { try { f(); return ''; } catch (e) { return errorText(errorReply(e)); } };
 const PINNED = 'id,name,email,city,signed_up,plan\r\n1,Richard Gonzalez,richard.gonzalez36@example.com,Burlington,2023-01-22,pro\r\n2,John Johnson,john.johnson@example.com,Springfield,2025-08-17,free\r\n';
 const PINNED_RNG = ['0.561654', '0.856289', '0.826736'];
 const big = (rows: number): Shape => ({ ...DEFAULT_SHAPE, tables: [{ ...DEFAULT_SHAPE.tables[0], rows, fields: [...DEFAULT_SHAPE.tables[0].fields, { name: 'id2', kind: 'uuid' }, { name: 'bio', kind: 'sentence' }, { name: 'score', kind: 'decimal', min: 0, max: 100, decimals: 1, nulls: 0.2 }] }] });
@@ -36,7 +40,7 @@ test('references point at rows that exist; values stay in their ranges; emails m
     expect(String(c[4]) >= '2023-01-01' && String(c[4]) <= '2025-12-31').toBe(true);
   }
   // Tables that refer to each other in a loop are refused.
-  expect(() => generateRows({ ...DEFAULT_SHAPE, tables: [{ name: 'a', rows: 1, fields: [{ name: 'x', kind: 'ref', ref: 'b.y' }] }, { name: 'b', rows: 1, fields: [{ name: 'y', kind: 'ref', ref: 'a.x' }] }] })).toThrow(/loop/);
+  expect(said(() => generateRows({ ...DEFAULT_SHAPE, tables: [{ name: 'a', rows: 1, fields: [{ name: 'x', kind: 'ref', ref: 'b.y' }] }, { name: 'b', rows: 1, fields: [{ name: 'y', kind: 'ref', ref: 'a.x' }] }] }))).toMatch(/loop/);
 });
 
 test('phone numbers are from the ranges for examples, and nothing else changed for a seed', () => {
@@ -101,7 +105,7 @@ test('shapes from a JSON Schema and from a TypeScript type', () => {
   expect(t.name).toBe('blog_posts');
   expect(t.fields.map((f) => [f.name, f.kind])).toEqual([['id', 'id'], ['title', 'sentence'], ['authorEmail', 'email'], ['status', 'enum'], ['createdAt', 'datetime'], ['tags', 'words'], ['meta', 'words']]);
   expect(t.fields[3].values).toEqual(['draft', 'published']);
-  expect(() => fromJsonSchema('{"type": "string"}')).toThrow(/properties/);
+  expect(said(() => fromJsonSchema('{"type": "string"}'))).toMatch(/properties/);
 });
 
 test('100,000 rows generate in the worker in under 3 s, and the page stays responsive', async ({ page }) => {

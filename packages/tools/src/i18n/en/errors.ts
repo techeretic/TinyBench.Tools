@@ -20,4 +20,9 @@ export default {
   jsonNotList: 'Expected a JSON array of objects (or arrays).',
   jsonMixedList: 'Expected every item to be an object (or every item to be an array).',
   jsonBroken: 'This file isn’t valid JSON. JSON Formatter shows where the mistake is.',
+  // Fake Data Generator
+  tablesLoop: 'Tables refer to each other in a loop ({table}). One of them must come first.',
+  schemaNoObject: 'The schema has no "properties": it needs to describe an object.',
+  noType: 'Paste one interface or type, such as: {example}',
+  typeNoFields: 'No fields were found in that type.',
 } as const;

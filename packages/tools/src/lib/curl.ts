@@ -1,4 +1,8 @@
 // curl command parsing, shared by the cURL Converter and the API Tester.
+import { messages } from '../i18n';
+import en from '../i18n/en/curl';
+
+const t = messages('curl', en);
 
 /** A name and a value, and whether an @ at the start of the value is only text (--form-string). */
 export type FormPart = [name: string, value: string, text?: boolean];
@@ -42,6 +46,8 @@ export function shellWords(src: string): string[] {
   return out;
 }
 
+/** How curl names a file to send. */
+export const FILE_OPTION = '-F name=@file';
 /** One-letter options without a value, which can stand together: -sSL, -skX POST. */
 const FLAGS = /^-[sSLkivfgN#OJjnlpqaBMRZ012346]$/;
 /** Options that mean nothing in code but have a value, which must not be taken for the URL. */
@@ -51,7 +57,7 @@ const QUIET = /^(-[sSLkivfgN#omO]|--(compressed|location|insecure|silent|show-er
 
 export function parseCurl(cmd: string): Req {
   const w = shellWords(cmd.trim());
-  if (w[0] !== 'curl') throw new Error('Start with “curl”.');
+  if (w[0] !== 'curl') throw new Error(t('notCurl', { command: 'curl' }));
   const r: Req = { method: '', url: '', headers: [], json: false, form: [], warnings: [] };
   const data: string[] = [];
   let get = false;
@@ -71,7 +77,7 @@ export function parseCurl(cmd: string): Req {
     switch (a) {
       case '-X': case '--request': r.method = next().toUpperCase(); break;
       case '-H': case '--header': { const h = next(); const k = h.indexOf(':'); if (k > 0) r.headers.push([h.slice(0, k).trim(), h.slice(k + 1).trim()]); break; }
-      case '-d': case '--data': case '--data-binary': case '--data-ascii': case '--json': { const d = next(); data.push(d); r.json ||= a === '--json'; if (d.startsWith('@')) r.warnings.push(`The body comes from the file ${d.slice(1)}, which this page can’t read: put its contents in place of ${d}.`); break; }
+      case '-d': case '--data': case '--data-binary': case '--data-ascii': case '--json': { const d = next(); data.push(d); r.json ||= a === '--json'; if (d.startsWith('@')) r.warnings.push(t('bodyFile', { file: d.slice(1), value: d })); break; }
       case '--data-raw': data.push(next()); break;
       case '--data-urlencode': { const d = next(); const k = d.indexOf('='); data.push(k >= 0 ? (k ? d.slice(0, k + 1) : '') + encodeURIComponent(d.slice(k + 1)) : encodeURIComponent(d)); break; }
       case '-F': case '--form': case '--form-string': { const f = next(); const k = f.indexOf('='); r.form.push([f.slice(0, k), f.slice(k + 1), a === '--form-string']); break; }
@@ -83,11 +89,11 @@ export function parseCurl(cmd: string): Req {
       case '-I': case '--head': r.method = 'HEAD'; break;
       case '--url': r.url = next(); break;
       default:
-        if (a.startsWith('-')) { if (WITH_VALUE.test(a)) next(); if (!QUIET.test(a)) r.warnings.push(`Ignored option ${a}`); }
+        if (a.startsWith('-')) { if (WITH_VALUE.test(a)) next(); if (!QUIET.test(a)) r.warnings.push(t('ignored', { option: a })); }
         else if (!r.url) r.url = a;
     }
   }
-  if (!r.url) throw new Error('No URL found in the command.');
+  if (!r.url) throw new Error(t('noUrl'));
   if (!/^https?:\/\//i.test(r.url)) r.url = 'http://' + r.url;
   if (data.length) {
     const body = data.join('&');
@@ -100,6 +106,6 @@ export function parseCurl(cmd: string): Req {
   }
   if (r.body !== undefined && !r.json && !r.headers.some(([k]) => /^content-type$/i.test(k))) r.headers.push(['Content-Type', 'application/x-www-form-urlencoded']);
   r.method ||= r.body !== undefined || r.form.length ? 'POST' : 'GET';
-  if (r.form.some(isFilePart)) r.warnings.push('File uploads (-F name=@file) become placeholders: pick the file in code.');
+  if (r.form.some(isFilePart)) r.warnings.push(t('fileParts', { option: FILE_OPTION }));
   return r;
 }

@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CopyButton } from '../../components/ui';
+import { CopyButton, MARKS } from '../../components/ui';
 import { Grid2, Output, Panel, Row, Stack, Warning } from '../../components/ds';
 import { isRaw, parseExact } from '../../lib/json-exact';
-import { dateTime, relativeTime } from '../../i18n';
+import { dateTime, messages, relativeTime } from '../../i18n';
+import en from '../../i18n/en/jwt-decoder';
+
+const t = messages('jwt-decoder', en);
 
 const SAMPLE =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkphbmUgRG9lIiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjQxMDI0NDQ4MDB9.6OhEuZfV7WlCmIuYk_6-dMVEPqCIWLDINM2rGk1nCPU';
@@ -21,7 +24,7 @@ function b64urlJson(s: string): Record<string, unknown> {
 }
 /** A time in the token, which can be 0. Anything that isn't a time is only in the payload. */
 const time = (v: unknown) => (typeof v === 'number' && Math.abs(v) <= 8.64e12 ? v : null);
-const fmtTime = (sec: number) => `${dateTime(new Date(sec * 1000))} (${relative(sec)})`;
+const fmtTime = (sec: number, expired = false) => t(expired ? 'timeExpired' : 'time', { time: dateTime(new Date(sec * 1000)), relative: relative(sec) });
 function relative(sec: number) {
   const d = Math.round(sec - Date.now() / 1000);
   const abs = Math.abs(d);
@@ -36,11 +39,11 @@ export default function JwtDecoder() {
 
   const decoded = useMemo((): { error: string } | { header: Record<string, unknown>; payload: Record<string, unknown>; parts: string[] } => {
     const parts = token.trim().split('.');
-    if (parts.length < 2) return { error: 'A JWT has three parts separated by dots.' };
+    if (parts.length < 2) return { error: t('threeParts') };
     try {
       return { header: b64urlJson(parts[0]), payload: b64urlJson(parts[1]), parts };
     } catch {
-      return { error: 'Could not decode. Check that the token is complete.' };
+      return { error: t('undecodable') };
     }
   }, [token]);
 
@@ -69,7 +72,7 @@ export default function JwtDecoder() {
 
   return (
     <Stack>
-      <div><label htmlFor="jwt-token">Token</label><textarea id="jwt-token" className="u-minh-120-wb-break-all" value={token} onChange={(e) => setToken(e.target.value)} spellCheck={false} /></div>
+      <div><label htmlFor="jwt-token">{t('token')}</label><textarea id="jwt-token" className="u-minh-120-wb-break-all" value={token} onChange={(e) => setToken(e.target.value)} spellCheck={false} /></div>
       {'error' in decoded ? (
         <p className="error">{decoded.error}</p>
       ) : (
@@ -77,35 +80,35 @@ export default function JwtDecoder() {
           {/* Decoding proves nothing: say so before the contents, and say what a check did or didn't show. */}
           <div aria-live="polite" data-testid="jwt-status">
             {verified === true ? (
-              <Panel><b className="ok">✓ The signature matches this secret.</b> Someone with the secret signed this token, and its contents haven’t changed since. Your server still has to check the expiry, issuer and audience.</Panel>
+              <Panel>{t.rich('matches', { b: (c) => <b className="ok">{c}</b> })}</Panel>
             ) : verified === false ? (
-              <Warning><b className="error">✗ The signature does not match this secret. Don’t trust this token.</b> It was changed, made up, or signed with a different secret.</Warning>
+              <Warning>{t.rich('noMatch', { b: (c) => <b className="error">{c}</b> })}</Warning>
             ) : (
               <Warning>
-                <b>Decoded, not verified.</b> Anyone can write a token with any contents, so don’t trust what this one says.{' '}
-                {!signed ? 'It has no signature, so there is nothing to check.'
-                  : isHmac ? 'To check that it is genuine, enter its secret under “Verify signature”.'
-                    : `This tool can’t check ${alg} signatures. Check it on your server, with the issuer’s public key.`}
+                {t.rich('notVerified', MARKS)}{' '}
+                {!signed ? t('noSignature')
+                  : isHmac ? t('enterSecret')
+                    : t('cannotCheck', { alg })}
               </Warning>
             )}
           </div>
           {(iat ?? nbf ?? exp) !== null && (
             <Panel>
               <dl className="kv">
-                {iat !== null && (<><dt>Issued</dt><dd>{fmtTime(iat)}</dd></>)}
-                {nbf !== null && (<><dt>Not before</dt><dd>{fmtTime(nbf)}</dd></>)}
-                {exp !== null && (<><dt>Expires</dt><dd className={expired ? 'error' : verified ? 'ok' : undefined}>{fmtTime(exp)}{expired ? ' — expired' : ''}</dd></>)}
+                {iat !== null && (<><dt>{t('issued')}</dt><dd>{fmtTime(iat)}</dd></>)}
+                {nbf !== null && (<><dt>{t('notBefore')}</dt><dd>{fmtTime(nbf)}</dd></>)}
+                {exp !== null && (<><dt>{t('expires')}</dt><dd className={expired ? 'error' : verified ? 'ok' : undefined}>{fmtTime(exp, expired)}</dd></>)}
               </dl>
             </Panel>
           )}
           <Grid2>
-            <div><Row><label>Header</label><span className="shrink"><CopyButton text={JSON.stringify(decoded.header, null, 2)} className="btn ghost" /></span></Row><Output>{JSON.stringify(decoded.header, null, 2)}</Output></div>
-            <div><Row><label>Payload</label><span className="shrink"><CopyButton text={JSON.stringify(p, null, 2)} className="btn ghost" /></span></Row><Output>{JSON.stringify(p, null, 2)}</Output></div>
+            <div><Row><label>{t('header')}</label><span className="shrink"><CopyButton text={JSON.stringify(decoded.header, null, 2)} className="btn ghost" /></span></Row><Output>{JSON.stringify(decoded.header, null, 2)}</Output></div>
+            <div><Row><label>{t('payload')}</label><span className="shrink"><CopyButton text={JSON.stringify(p, null, 2)} className="btn ghost" /></span></Row><Output>{JSON.stringify(p, null, 2)}</Output></div>
           </Grid2>
           <Panel>
-            <label htmlFor="jwt-secret">Verify signature (HMAC secret)</label>
-            <input id="jwt-secret" type="text" value={secret} onChange={(e) => setSecret(e.target.value)} placeholder={!signed ? 'This token has no signature' : isHmac ? 'Enter the shared secret' : 'Only HS256/384/512 can be verified here'} disabled={!isHmac || !signed} />
-            {token.trim() === SAMPLE && <p className="muted small u-mt-8">The secret of this example token is <code>{SAMPLE_SECRET}</code>.</p>}
+            <label htmlFor="jwt-secret">{t('verify')}</label>
+            <input id="jwt-secret" type="text" value={secret} onChange={(e) => setSecret(e.target.value)} placeholder={!signed ? t('hintNoSignature') : isHmac ? t('hintSecret') : t('hintOnlyHmac', { names: 'HS256/384/512' })} disabled={!isHmac || !signed} />
+            {token.trim() === SAMPLE && <p className="muted small u-mt-8">{t.rich('sampleSecret', { code: (c) => <code>{c}</code> }, { secret: SAMPLE_SECRET })}</p>}
           </Panel>
         </>
       )}

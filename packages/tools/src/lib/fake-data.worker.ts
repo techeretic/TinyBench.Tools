@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 // Fake Data Generator (TOOL-132): generates and renders off the main thread, so 100,000 rows
 // don't freeze the page.
+import { errorReply } from '../i18n/errors';
 import { generateRows, render, type Format, type Shape, type Value } from './fake-data';
 
 self.onmessage = (e: MessageEvent) => {
@@ -15,6 +16,6 @@ self.onmessage = (e: MessageEvent) => {
     });
     (self as unknown as Worker).postMessage({ id, tables, ms: performance.now() - t0 });
   } catch (err) {
-    (self as unknown as Worker).postMessage({ id, error: (err as Error).message });
+    (self as unknown as Worker).postMessage({ id, error: errorReply(err) });
   }
 };

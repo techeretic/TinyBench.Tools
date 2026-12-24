@@ -370,6 +370,16 @@ textarea.inv-addr { min-height: 4.5rem; font-family: inherit; font-size: inherit
 .json-view mark { background: var(--color-mark); color: inherit; }
 .json-count { margin: 0 0 var(--space-1); }
 
+/* Cron Explainer: the five fields side by side, or one below the other on a phone */
+.stat-grid.cron-parts { margin-top: 0.6rem; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 560px) {
+  .stat-grid.cron-parts { grid-template-columns: 1fr; gap: var(--space-1); }
+  .cron-parts .stat { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); padding-block: 0.4rem; }
+}
+
+/* chmod Calculator: "Propriétaire" and "Eigentümer" fit on a small phone */
+@media (max-width: 420px) { table.list.chmod-grid td, table.list.chmod-grid th { padding-inline: 0.15rem; font-size: 0.78rem; } }
+
 /* API Tester */
 .api-bar { flex-wrap: nowrap; }
 .api-bar .api-url { flex: 1 1 auto; min-width: 0; }

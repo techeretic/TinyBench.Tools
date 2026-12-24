@@ -1,6 +1,11 @@
 // API Tester (TOOL-56): the request model and everything that isn't UI.
-import { isFilePart, parseCurl } from './curl';
+import { messages } from '../i18n';
+import en from '../i18n/en/api-tester';
+import { FILE_OPTION, isFilePart, parseCurl } from './curl';
+import { jsonProblem } from './json-error';
 import { keepsNumbers, parseExact } from './json-exact';
+
+const t = messages('api-tester', en);
 
 export const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'] as const;
 export type Method = (typeof METHODS)[number];
@@ -89,10 +94,12 @@ export interface Built {
   /** The text fields of a multipart body, with the variables filled in. */
   parts?: [string, string][];
   problems: string[];
+  /** One of the problems is the JSON. */
+  badJson: boolean;
   warnings: string[];
 }
 
-const DEFAULT_TYPE: Partial<Record<BodyType, string>> = { json: 'application/json', text: 'text/plain', xml: 'application/xml' };
+const DEFAULT_TYPE: Partial<Record<BodyType, string>> = { json: 'application/json', text: 'text/plain', xml: 'application/xml' }; // text-ok: types of files
 
 export function build(r: ApiReq, env: KV[], files: MultipartFile[] = []): Built {
   const missing = new Set<string>();
@@ -104,15 +111,15 @@ export function build(r: ApiReq, env: KV[], files: MultipartFile[] = []): Built 
   if (url && !/^[a-z][a-z0-9+.-]*:\/\//i.test(url)) url = (/^(localhost|127\.|\[::1\])/.test(url) ? 'http://' : 'https://') + url;
   try {
     const u = new URL(url);
-    if (!/^https?:$/.test(u.protocol)) problems.push('Only http:// and https:// URLs can be requested.');
-  } catch { problems.push(url ? 'That URL isn’t valid.' : 'Enter a URL.'); }
+    if (!/^https?:$/.test(u.protocol)) problems.push(t('onlyHttp', { http: 'http://', https: 'https://' }));
+  } catch { problems.push(t(url ? 'badUrl' : 'noUrl')); }
 
   const headers: [string, string][] = [];
   for (const h of r.headers) {
     if (!h.on || !h.k.trim()) continue;
-    if (!h.v && isSecretName(h.k)) { warnings.push(`${h.k.trim()} is empty (credentials aren’t saved unless you turn that on), so it is left out.`); continue; }
-    if (!isValidHeaderName(h.k)) { problems.push(`“${h.k}” isn’t a valid header name.`); continue; }
-    if (isForbiddenHeader(h.k)) { warnings.push(`Browsers don’t let pages set ${h.k.trim()}; it is left out.`); continue; }
+    if (!h.v && isSecretName(h.k)) { warnings.push(t('emptySecret', { name: h.k.trim() })); continue; }
+    if (!isValidHeaderName(h.k)) { problems.push(t('badHeader', { name: h.k })); continue; }
+    if (isForbiddenHeader(h.k)) { warnings.push(t('forbiddenLeftOut', { name: h.k.trim() })); continue; }
     headers.push([h.k.trim(), v(h.v)]);
   }
   const has = (name: string) => headers.some(([k]) => k.toLowerCase() === name.toLowerCase());
@@ -124,15 +131,16 @@ export function build(r: ApiReq, env: KV[], files: MultipartFile[] = []): Built 
   }
   if (a.type === 'apikey' && a.keyName.trim() && a.keyValue) {
     if (isValidHeaderName(a.keyName)) headers.push([a.keyName.trim(), v(a.keyValue)]);
-    else problems.push(`“${a.keyName}” isn’t a valid header name.`);
+    else problems.push(t('badHeader', { name: a.keyName }));
   }
 
   let body: BodyInit | undefined;
   let bodyText: string | undefined;
   let parts: [string, string][] | undefined;
+  let badJson = false;
   const canHaveBody = r.method !== 'GET' && r.method !== 'HEAD';
   if (r.bodyType !== 'none') {
-    if (!canHaveBody) warnings.push(`${r.method} requests can’t have a body in a browser; it is left out.`);
+    if (!canHaveBody) warnings.push(t('bodyLeftOut', { method: r.method }));
     else if (r.bodyType === 'form') {
       const p = new URLSearchParams();
       r.form.filter((f) => f.on && f.k).forEach((f) => p.append(v(f.k), v(f.v)));
@@ -146,17 +154,17 @@ export function build(r: ApiReq, env: KV[], files: MultipartFile[] = []): Built 
       body = fd;
       bodyText = [...parts.map((p) => p.join('=')), ...files.map((f) => `${f.k}=@${f.file.name}`)].join('\n');
       // The browser sets multipart Content-Type with its boundary; a hand-written one would break it.
-      for (let i = headers.length - 1; i >= 0; i--) if (headers[i][0].toLowerCase() === 'content-type') { headers.splice(i, 1); warnings.push('Content-Type is set by the browser for multipart bodies.'); }
+      for (let i = headers.length - 1; i >= 0; i--) if (headers[i][0].toLowerCase() === 'content-type') { headers.splice(i, 1); warnings.push(t('boundary', { header: 'Content-Type' })); }
     } else {
       body = bodyText = v(r.body);
       if (r.bodyType === 'json' && bodyText.trim()) {
-        try { JSON.parse(bodyText); } catch (e) { problems.push(`The JSON body isn’t valid: ${(e as Error).message}`); }
+        try { JSON.parse(bodyText); } catch (e) { badJson = true; problems.push(t('badJson', { reason: jsonProblem(bodyText, (e as Error).message) })); }
       }
       if (!has('content-type') && DEFAULT_TYPE[r.bodyType]) headers.push(['Content-Type', DEFAULT_TYPE[r.bodyType]!]);
     }
   }
-  if (missing.size) warnings.push(`Not defined: ${[...missing].map((m) => `{{${m}}}`).join(', ')}. Add them under Variables.`);
-  return { url, method: r.method, headers, body, bodyText, parts, problems, warnings };
+  if (missing.size) warnings.push(t('notDefined', { names: [...missing].map((m) => `{{${m}}}`).join(', ') }));
+  return { url, method: r.method, headers, body, bodyText, parts, badJson, problems, warnings };
 }
 
 /* ---------- Code export ---------- */
@@ -228,8 +236,8 @@ export function fromCurl(cmd: string): { req: ApiReq; warnings: string[] } {
   const files = c.form.some(isFilePart);
   // The last warning is about files in code, which there is none of here.
   const warnings = files ? c.warnings.slice(0, -1) : [...c.warnings];
-  if (c.method !== req.method) warnings.push(`${c.method} requests can’t be sent from here, so the method is now GET.`);
-  if (files) warnings.push('File fields (-F name=@file) were skipped: add the files under Body.');
+  if (c.method !== req.method) warnings.push(t('methodChanged', { method: c.method }));
+  if (files) warnings.push(t('filesSkipped', { option: FILE_OPTION }));
   return { req, warnings };
 }
 
@@ -262,24 +270,21 @@ export interface FetchProblem { title: string; points: string[] }
 
 /** A plain explanation for a request that failed before any response arrived. */
 export function explainFailure(err: unknown, url: string): FetchProblem {
-  if ((err as DOMException)?.name === 'AbortError') return { title: 'Request cancelled.', points: [] };
-  if ((err as DOMException)?.name === 'TimeoutError') return { title: 'The request timed out.', points: ['The server took too long to answer. Check the URL, or try again.'] };
+  if ((err as DOMException)?.name === 'AbortError') return { title: t('cancelled'), points: [] };
+  if ((err as DOMException)?.name === 'TimeoutError') return { title: t('timedOut'), points: [t('timedOutWhy')] };
   let u: URL | null = null;
   try { u = new URL(url); } catch { /* ignore */ }
   const local = !!u && /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(u.hostname);
   if (u && u.protocol === 'http:' && location.protocol === 'https:' && !local) {
-    return { title: 'Blocked: this page is HTTPS and the URL is plain HTTP.', points: ['Browsers block insecure requests from secure pages (mixed content).', 'Use the https:// address, or test a server on localhost (allowed).'] };
+    return { title: t('mixed'), points: [t('mixedWhy'), t('mixedFix', { https: 'https://' })] };
   }
   return {
-    title: 'The browser couldn’t get a response.',
-    points: [
-      'Most often this is CORS: the server must allow this site by sending an Access-Control-Allow-Origin header (and, for custom headers or methods, answer the OPTIONS preflight).',
-      local ? 'The server on localhost may not be running, or may not allow cross-origin requests. Enable CORS in its settings.' : 'The server may also be down, the address mistyped, or blocked by your network or an extension.',
-      'To test a server without CORS, copy the request as curl and run it in a terminal.',
-    ],
+    title: t('noResponse'),
+    points: [t('cors', { header: 'Access-Control-Allow-Origin' }), t(local ? 'localDown' : 'serverDown'), t('useCurl')],
   };
 }
 
+/** The phrases of the HTTP standard, which servers send too: the same in every language. */
 export const STATUS_TEXT: Record<number, string> = {
   100: 'Continue', 101: 'Switching Protocols', 200: 'OK', 201: 'Created', 202: 'Accepted', 204: 'No Content', 206: 'Partial Content',
   301: 'Moved Permanently', 302: 'Found', 303: 'See Other', 304: 'Not Modified', 307: 'Temporary Redirect', 308: 'Permanent Redirect',

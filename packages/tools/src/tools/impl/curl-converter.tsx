@@ -3,6 +3,10 @@ import { CopyButton, Segmented } from '../../components/ui';
 import { isFilePart, parseCurl as parse, partFile, type Req } from '../../lib/curl';
 import { keepsNumbers } from '../../lib/json-exact';
 import { Note, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/curl-converter';
+
+const t = messages('curl-converter', en);
 
 const q = (s: string) => JSON.stringify(s);
 /** JSON to write out as an object. Anything else goes into the code as the text it was. */
@@ -23,7 +27,7 @@ function headersWithAuth(r: Req): [string, string][] {
   return h.filter(([k]) => !(r.form.length && /^content-type$/i.test(k)));
 }
 
-const formLines = (r: Req) => r.form.map((f) => (isFilePart(f) ? `form.append(${q(f[0])}, fileInput.files[0]); // was ${f[1]}` : `form.append(${q(f[0])}, ${q(f[1])});`));
+const formLines = (r: Req) => r.form.map((f) => (isFilePart(f) ? `form.append(${q(f[0])}, fileInput.files[0]); // ${t('was', { file: f[1].replace(/\s+/g, ' ') })}` : `form.append(${q(f[0])}, ${q(f[1])});`));
 
 function toFetch(r: Req) {
   const h = headersWithAuth(r);
@@ -95,16 +99,16 @@ export default function CurlConverter() {
   return (
     <Stack>
       <div>
-        <label htmlFor="curl-in">curl command</label>
+        <label htmlFor="curl-in">{t('command')}</label>
         <textarea className="u-minh-140" id="curl-in" value={cmd} onChange={(e) => setCmd(e.target.value)} spellCheck={false} />
       </div>
       <Row align="center">
-        <Segmented<Lang> value={lang} onChange={setLang} options={[{ value: 'fetch', label: 'JavaScript fetch' }, { value: 'axios', label: 'axios' }, { value: 'python', label: 'Python requests' }]} />
+        <Segmented<Lang> value={lang} onChange={setLang} options={[{ value: 'fetch', label: 'JavaScript fetch' }, { value: 'axios', label: 'axios' }, { value: 'python', label: 'Python requests' }] /* text-ok: names of libraries */} />
         <span className="shrink push"><CopyButton text={code} /></span>
       </Row>
-      {error ? <p className="error">{error}</p> : <textarea className="u-minh-280" readOnly value={code} spellCheck={false} aria-label="Generated code" />}
+      {error ? <p className="error">{error}</p> : <textarea className="u-minh-280" readOnly value={code} spellCheck={false} aria-label={t('code')} />}
       {warnings.length > 0 && <Note>{warnings.join(' · ')}</Note>}
-      <Note>Tip: in Chrome or Firefox DevTools, right-click a request in the Network tab and choose Copy › Copy as cURL (bash).</Note>
+      <Note>{t('tip')}</Note>
     </Stack>
   );
 }
