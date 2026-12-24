@@ -3,6 +3,7 @@ import { CopyButton, Segmented } from '../../components/ui';
 import { Button, Checkbox, Grid2, Row, Stack } from '../../components/ds';
 import { openInTool } from '../../lib/handoff';
 import { toolsConfig } from '../../config';
+import { isRaw, parseExact } from '../../lib/json-exact';
 import { jsonErrorAt, jsonErrorText } from '../../lib/json-error';
 import { messages } from '../../i18n';
 import en from '../../i18n/en/json-formatter';
@@ -13,7 +14,7 @@ type Mode = '2' | '4' | 'tab' | 'min';
 
 function sortKeys(v: unknown): unknown {
   if (Array.isArray(v)) return v.map(sortKeys);
-  if (v && typeof v === 'object') {
+  if (v && typeof v === 'object' && !isRaw(v)) {
     return Object.fromEntries(Object.keys(v as object).sort().map((k) => [k, sortKeys((v as Record<string, unknown>)[k])]));
   }
   return v;
@@ -34,7 +35,7 @@ export default function JsonFormatter() {
   const { output, error } = useMemo(() => {
     if (!input.trim()) return { output: '', error: '' };
     try {
-      let v = JSON.parse(input);
+      let v = parseExact(input);
       if (sort) v = sortKeys(v);
       const indent = mode === 'min' ? undefined : mode === 'tab' ? '\t' : Number(mode);
       return { output: JSON.stringify(v, null, indent), error: '' };

@@ -1,4 +1,5 @@
 // JSONPath (RFC 9535): a hand-written parser and evaluator. Filters are parsed, never eval'd.
+import { isRaw, plain } from './json-exact';
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 export type PathPart = string | number;
@@ -248,7 +249,7 @@ export function parse(query: string): Query { return new Parser(query).query(); 
 const NOTHING = Symbol('nothing');
 type Val = Json | typeof NOTHING;
 
-const isObj = (v: Json): v is { [k: string]: Json } => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isObj = (v: Json): v is { [k: string]: Json } => typeof v === 'object' && v !== null && !Array.isArray(v) && !isRaw(v);
 
 function children(n: Match): Match[] {
   if (Array.isArray(n.value)) return n.value.map((v, i) => ({ value: v, path: [...n.path, i] }));
@@ -289,15 +290,16 @@ function run(q: Query, current: Json, root: Json): Match[] {
   let nodes: Match[] = [{ value: q.root === '$' ? root : current, path: [] }];
   for (const seg of q.segs) {
     const next: Match[] = [];
-    for (const n of nodes) for (const d of seg.desc ? descendants(n) : [n]) for (const s of seg.sels) next.push(...select(s, d, root));
+    for (const n of nodes) for (const d of seg.desc ? descendants(n) : [n]) for (const s of seg.sels) for (const m of select(s, d, root)) next.push(m); // not push(...): a long list is too many arguments
     nodes = next;
   }
   return nodes;
 }
 
-function deepEq(a: Json, b: Json): boolean {
+function deepEq(x: Json, y: Json): boolean {
+  const a = plain(x), b = plain(y);
   if (a === b) return true;
-  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => deepEq(x, b[i]));
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => deepEq(v, b[i]));
   if (isObj(a) && isObj(b)) { const ka = Object.keys(a); return ka.length === Object.keys(b).length && ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && deepEq(a[k], b[k])); }
   return false;
 }
@@ -324,7 +326,7 @@ function iregexp(src: string, whole: boolean): RegExp | null {
 
 function valueOf(c: Comparable, cur: Json, root: Json): Val {
   if (c.k === 'lit') return c.v;
-  if (c.k === 'q') { const r = run(c.q, cur, root); return r.length === 1 ? r[0].value : NOTHING; }
+  if (c.k === 'q') { const r = run(c.q, cur, root); return r.length === 1 ? plain(r[0].value) : NOTHING; }
   return call(c, cur, root) as Val;
 }
 
@@ -334,7 +336,7 @@ function call(f: Comparable & { k: 'fn' }, cur: Json, root: Json): Val | boolean
   switch (f.name) {
     case 'length': { const v = arg(0); if (typeof v === 'string') return [...v].length; if (Array.isArray(v)) return v.length; if (v !== NOTHING && isObj(v)) return Object.keys(v).length; return NOTHING; }
     case 'count': return nodes(0).length;
-    case 'value': { const n = nodes(0); return n.length === 1 ? n[0].value : NOTHING; }
+    case 'value': { const n = nodes(0); return n.length === 1 ? plain(n[0].value) : NOTHING; }
     case 'match': case 'search': {
       const s = arg(0), re = arg(1);
       if (typeof s !== 'string' || typeof re !== 'string') return false;

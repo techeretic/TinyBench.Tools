@@ -1,6 +1,8 @@
 import { useMemo, useState, type DragEvent } from 'react';
 import { Chip, Chips, CopyButton, ErrorText, Output, Panel, Row, Segmented, Stack } from '../../components/ds';
+import { readText } from '../../lib/decode-text';
 import { jsonErrorAt } from '../../lib/json-error';
+import { parseExact } from '../../lib/json-exact';
 import { JsonPathError, normalizedPath, query, type Match } from '../../lib/jsonpath';
 
 // The example document from RFC 9535, section 1.5.
@@ -42,7 +44,7 @@ export default function JsonQuery() {
   const [view, setView] = useState<'values' | 'paths'>('values');
   const [copied, setCopied] = useState('');
 
-  const doc = useMemo(() => { try { return { ok: true as const, v: JSON.parse(text) as unknown }; } catch { return { ok: false as const, msg: jsonError(text) }; } }, [text]);
+  const doc = useMemo(() => { try { return { ok: true as const, v: parseExact(text) }; } catch { return { ok: false as const, msg: jsonError(text) }; } }, [text]);
   const result = useMemo((): { matches: Match[] } | { error: string; pos: number } | null => {
     const q = path.trim();
     if (!q || !doc.ok) return null;
@@ -61,7 +63,7 @@ export default function JsonQuery() {
     const f = e.dataTransfer.files[0];
     if (!f) return;
     e.preventDefault();
-    setText(await f.text());
+    setText(await readText(f));
   };
 
   return (
