@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CopyButton, downloadBlob, Dropzone, Segmented } from '../../components/ui';
 import { Button, Checkbox, ErrorText, Field, Note, OkText, Panel, Row, Stack } from '../../components/ds';
+import { readText } from '../../lib/decode-text';
 import { takeHandOff } from '../../lib/handoff';
 import { useToolSlug } from '../../lib/tool-context';
 import {
-  declaration, FORMAT_DEFAULTS, formatXml, jsonToXml, parseXml, pathOf, TO_JSON_DEFAULTS, xmlToJson, xpath,
+  declaration, declaredEncoding, doctype, FORMAT_DEFAULTS, formatXml, jsonToXml, parseXml, pathOf, TO_JSON_DEFAULTS, xmlToJson, xpath,
   type FormatOptions, type Spans, type ToJsonOptions, type XPathOut,
 } from '../../lib/xml';
 import { number } from '../../i18n';
@@ -60,7 +61,7 @@ export default function XmlFormatter() {
   const slug = useToolSlug();
 
   const load = async (f: File) => {
-    const text = await f.text();
+    const text = await readText(f, declaredEncoding);
     setName(f.name.replace(/\.[^.]+$/, ''));
     if (/\.json$/i.test(f.name) || /json$/i.test(f.type)) { setJson(text); setMode('from-json'); }
     else { setXml(text); if (mode === 'from-json') setMode('format'); }
@@ -80,7 +81,7 @@ export default function XmlFormatter() {
 
   const formatted = useMemo(() => {
     if (!doc || mode !== 'format') return '';
-    const o = { ...opts, indent: INDENT[indent] };
+    const o = { ...opts, indent: INDENT[indent], doctype: doctype(xml) };
     const decl = declaration(xml);
     return (decl ? decl + (o.indent ? '\n' : '') : '') + formatXml(doc, o);
   }, [doc, mode, opts, indent, xml]);

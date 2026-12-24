@@ -1,5 +1,6 @@
 // XML Formatter & XPath (TOOL-133): parse with the browser's DOMParser, format, minify, query with
 // its XPath engine (document.evaluate), and convert XML ⇄ JSON. No dependencies.
+import { asText, isRaw, parseExact } from './json-exact';
 
 export type ParseResult = { ok: true; doc: XMLDocument } | { ok: false; error: string; line?: number; col?: number };
 
@@ -20,7 +21,9 @@ export function parseXml(text: string): ParseResult {
   return { ok: false, error: first || 'The XML isn’t well-formed.' };
 }
 
-const escText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r/g, '&#13;');
+/** Only what XML calls white space: a no-break space is text. */
+const blank = (s: string) => !/[^ \t\r\n]/.test(s);
 const escAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/\t/g, '&#9;').replace(/\n/g, '&#10;').replace(/\r/g, '&#13;');
 
 export interface FormatOptions {
@@ -29,6 +32,8 @@ export interface FormatOptions {
   comments: boolean;
   /** Put each attribute on its own line when an element has more than this many (0 = never). */
   wrapAttrs: number;
+  /** The document type as it was written (see doctype()): the DOM drops what is between its brackets. */
+  doctype?: string;
 }
 export const FORMAT_DEFAULTS: FormatOptions = { indent: '  ', comments: true, wrapAttrs: 0 };
 
@@ -37,7 +42,8 @@ export type Spans = Map<Node, [number, number]>;
 
 /**
  * Serialises a document. Elements whose content mixes text and elements keep their content as is
- * (re-indenting would change the text); elements with only text stay on one line.
+ * (re-indenting would change the text), and so do those with xml:space="preserve"; elements with only
+ * text stay on one line.
  */
 export function formatXml(doc: Document, o: FormatOptions = FORMAT_DEFAULTS, spans?: Spans): string {
   const out: string[] = [];
@@ -45,15 +51,19 @@ export function formatXml(doc: Document, o: FormatOptions = FORMAT_DEFAULTS, spa
   const push = (s: string) => { out.push(s); len += s.length; };
   const min = o.indent === '';
   const nl = (depth: number) => (min ? '' : '\n' + o.indent.repeat(depth));
-  const isBlank = (n: Node) => n.nodeType === 3 && !(n.nodeValue ?? '').trim();
+  const isBlank = (n: Node) => n.nodeType === 3 && blank(n.nodeValue ?? '');
   const write = (n: Node, depth: number, inline: boolean) => {
     const start = len;
     switch (n.nodeType) {
       case 1: {
         const el = n as Element;
         const kids = Array.from(el.childNodes).filter((c) => (o.comments || c.nodeType !== 8));
-        const meaningful = kids.filter((c) => !isBlank(c));
-        const mixed = meaningful.some((c) => c.nodeType === 3 || c.nodeType === 4) && meaningful.some((c) => c.nodeType === 1);
+        // Spaces are layout between elements, but the content of <sep> </sep>.
+        const only = kids.length > 0 && kids.every((c) => isBlank(c) && !/\n/.test(c.nodeValue ?? ''));
+        const keep = inline || only || el.getAttribute('xml:space') === 'preserve';
+        const meaningful = keep ? kids : kids.filter((c) => !isBlank(c));
+        const text = (c: Node) => c.nodeType === 3 || c.nodeType === 4;
+        const mixed = meaningful.some(text) && !meaningful.every(text);
         // Attributes: write them while tracking their positions.
         push(`<${el.tagName}`);
         const list = Array.from(el.attributes);
@@ -66,9 +76,9 @@ export function formatXml(doc: Document, o: FormatOptions = FORMAT_DEFAULTS, spa
         }
         if (!meaningful.length) { push('/>'); break; }
         push('>');
-        if (inline || mixed || meaningful.every((c) => c.nodeType === 3 || c.nodeType === 4)) {
+        if (keep || mixed || meaningful.every(text)) {
           // Keep text exactly; inside mixed content keep every child as written.
-          for (const c of (mixed || inline ? kids : meaningful)) write(c, depth + 1, true);
+          for (const c of (mixed || keep ? kids : meaningful)) write(c, depth + 1, true);
         } else {
           for (const c of meaningful) { push(nl(depth + 1)); write(c, depth + 1, false); }
           push(nl(depth));
@@ -76,11 +86,12 @@ export function formatXml(doc: Document, o: FormatOptions = FORMAT_DEFAULTS, spa
         push(`</${el.tagName}>`);
         break;
       }
-      case 3: { const v = n.nodeValue ?? ''; push(escText(inline ? v : v.trim())); break; }
+      case 3: push(escText(n.nodeValue ?? '')); break; // always inside an element that keeps its text
       case 4: push(`<![CDATA[${(n as CDATASection).data}]]>`); break;
-      case 7: push(`<?${(n as ProcessingInstruction).target} ${(n as ProcessingInstruction).data}?>`); break;
+      case 7: { const pi = n as ProcessingInstruction; push(`<?${pi.target}${pi.data && ` ${pi.data}`}?>`); break; }
       case 8: push(`<!--${(n as Comment).data}-->`); break;
       case 10: {
+        if (o.doctype) { push(o.doctype); break; }
         const d = n as DocumentType;
         push(`<!DOCTYPE ${d.name}${d.publicId ? ` PUBLIC "${d.publicId}"` : ''}${d.systemId ? `${d.publicId ? '' : ' SYSTEM'} "${d.systemId}"` : ''}>`);
         break;
@@ -89,8 +100,10 @@ export function formatXml(doc: Document, o: FormatOptions = FORMAT_DEFAULTS, spa
     spans?.set(n, [start, len]);
   };
   let first = true;
+  let inside = ''; // of the document type: Chromium also gives its comments as if they came after it
   for (const c of Array.from(doc.childNodes)) {
-    if (c.nodeType === 8 && !o.comments) continue;
+    if (c.nodeType === 10) inside = o.doctype ?? '';
+    if (c.nodeType === 8 && (!o.comments || inside.includes(`<!--${c.nodeValue}-->`))) { inside = inside.replace(`<!--${c.nodeValue}-->`, ''); continue; }
     if (!first) push(min ? '' : '\n');
     write(c, 0, false);
     first = false;
@@ -98,9 +111,17 @@ export function formatXml(doc: Document, o: FormatOptions = FORMAT_DEFAULTS, spa
   return out.join('') + (min ? '' : '\n');
 }
 
-/** The XML declaration of the source, if it has one (DOMParser drops it). */
+/** The XML declaration of the source, if it has one (DOMParser drops it). What we write is always UTF-8. */
 export function declaration(text: string): string {
-  return /^﻿?\s*(<\?xml\s[^?]*\?>)/.exec(text)?.[1] ?? '';
+  return (/^\ufeff?\s*(<\?xml\s[^?]*\?>)/.exec(text)?.[1] ?? '').replace(/(\sencoding\s*=\s*)(["'])(?!utf-8\2).*?\2/i, '$1$2UTF-8$2');
+}
+/** The encoding a file says it is in. */
+export const declaredEncoding = (start: string) => /^\s*<\?xml\s[^?]*?\sencoding\s*=\s*["']([\w.:-]+)["']/.exec(start)?.[1];
+
+/** The document type of the source, with the entities it declares. */
+export function doctype(text: string): string | undefined {
+  // Only comments and instructions can come before it.
+  return /^\ufeff?(?:\s|<\?[\s\S]*?\?>|<!--[\s\S]*?-->)*(<!DOCTYPE\s(?:[^[>"']|"[^"]*"|'[^']*')*(?:\[(?:[^\]"'<]|"[^"]*"|'[^']*'|<!--[\s\S]*?-->|<(?!!--))*\]\s*)?>)/.exec(text)?.[1];
 }
 
 /* ---------------- XPath ---------------- */
@@ -180,14 +201,14 @@ type J = string | number | boolean | null | J[] | { [k: string]: J };
 const typedValue = (s: string, on: boolean): J => {
   if (!on) return s;
   if (s === 'true' || s === 'false') return s === 'true';
-  if (/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/.test(s) && s.length < 16) return Number(s);
+  if (/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/.test(s) && s.length < 16 && Number.isFinite(Number(s))) return Number(s);
   return s;
 };
 
 /** One element as JSON: text-only elements become strings; repeated child names become arrays. */
 export function elementToJson(el: Element, o: ToJsonOptions = TO_JSON_DEFAULTS): J {
   const name = (n: Element | Attr) => (o.prefixes ? n.nodeName : n.localName);
-  const obj: { [k: string]: J } = {};
+  const obj: { [k: string]: J } = Object.create(null); // an element may be called "constructor"
   if (o.attrPrefix) for (const a of Array.from(el.attributes)) {
     if (!o.prefixes && (a.name === 'xmlns' || a.name.startsWith('xmlns:'))) continue;
     obj[o.attrPrefix + name(a)] = typedValue(a.value, o.typed);
@@ -203,7 +224,7 @@ export function elementToJson(el: Element, o: ToJsonOptions = TO_JSON_DEFAULTS):
   }
   // A repeated child name becomes an array; an attribute with the same key is kept apart by its prefix.
   for (const [k, list] of groups) obj[k in obj ? `${k}_` : k] = list.length > 1 ? list : list[0];
-  const t = text.trim();
+  const t = text.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '');
   if (!Object.keys(obj).length) return t ? typedValue(t, o.typed) : null;
   if (t) obj[o.textKey] = typedValue(t, o.typed);
   return obj;
@@ -215,32 +236,33 @@ export function xmlToJson(doc: Document, o: ToJsonOptions = TO_JSON_DEFAULTS): s
 }
 
 const validName = (k: string) => {
-  let s = k.replace(/[^\w.:-]/g, '_');
-  if (!/^[A-Za-z_:]/.test(s)) s = '_' + s;
+  let s = k.replace(/[^\p{L}\p{N}_.:-]/gu, '_'); // "dirección" is a name in XML too
+  if (!/^[\p{L}_:]/u.test(s)) s = '_' + s;
   return s;
 };
 
 /** JSON to XML: keys with the attribute prefix become attributes, the text key becomes text, arrays repeat the element. */
 export function jsonToXml(text: string, o: { attrPrefix: string; textKey: string; root: string; indent: string } = { attrPrefix: '@', textKey: '#text', root: 'root', indent: '  ' }): string {
-  const v = JSON.parse(text) as J;
+  const v = parseExact(text) as J;
+  const leaf = (x: J): x is string | number | boolean | null => x === null || typeof x !== 'object' || isRaw(x);
   const nl = (d: number) => (o.indent ? '\n' + o.indent.repeat(d) : '');
   const el = (name: string, val: J, d: number): string => {
     const n = validName(name);
     if (Array.isArray(val)) return val.map((x, i) => (i ? nl(d) : '') + el(name, x, d)).join('');
     if (val === null) return `<${n}/>`;
-    if (typeof val !== 'object') return `<${n}>${escText(String(val))}</${n}>`;
+    if (leaf(val)) return `<${n}>${escText(asText(val))}</${n}>`;
     let attrs = '', body = '', txt = '';
     const kids: string[] = [];
     for (const [k, x] of Object.entries(val)) {
-      if (o.attrPrefix && k.startsWith(o.attrPrefix) && (x === null || typeof x !== 'object')) attrs += ` ${validName(k.slice(o.attrPrefix.length))}="${escAttr(x === null ? '' : String(x))}"`;
-      else if (k === o.textKey && (x === null || typeof x !== 'object')) txt = escText(x === null ? '' : String(x));
-      else kids.push(el(k, x, d + 1));
+      if (o.attrPrefix && k.startsWith(o.attrPrefix) && leaf(x)) attrs += ` ${validName(k.slice(o.attrPrefix.length))}="${escAttr(x === null ? '' : asText(x))}"`;
+      else if (k === o.textKey && leaf(x)) txt = escText(x === null ? '' : asText(x));
+      else { const s = el(k, x, d + 1); if (s) kids.push(s); } // nothing for an empty list
     }
     if (!kids.length) return txt ? `<${n}${attrs}>${txt}</${n}>` : `<${n}${attrs}/>`;
     body = (txt ? nl(d + 1) + txt : '') + kids.map((k) => nl(d + 1) + k).join('') + nl(d);
     return `<${n}${attrs}>${body}</${n}>`;
   };
-  const keys = v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v) : [];
+  const keys = v && !leaf(v) && !Array.isArray(v) ? Object.keys(v) : [];
   const body = keys.length === 1 && !Array.isArray((v as Record<string, J>)[keys[0]]) ? el(keys[0], (v as Record<string, J>)[keys[0]], 0) : el(o.root, Array.isArray(v) ? { item: v } : v, 0);
   return `<?xml version="1.0" encoding="UTF-8"?>\n${body}\n`;
 }
