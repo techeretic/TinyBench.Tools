@@ -103,13 +103,15 @@ const own = translations.map(({ code, name }) => ({ home: `${prefixOf(code)}/`, 
   <Footer />
   <script is:inline>window.tbTranslate?.(document.querySelector('.tb-footer'));</script>
   <script is:inline slot="end">
+    // This page isn't any language's page, so the picker's link to English goes to the start, not to /404/.
+    document.querySelector('[data-lang-choice="en"]')?.setAttribute('href', '/');
     // The search's code draws these same words, and finds the note it shows later in its properties.
     if (window.tbTranslate) {
       const search = document.querySelector('.tb-palette');
       window.tbTranslate(search);
       window.tbTranslate(document.getElementById('tb-install'));
       const island = search.closest('astro-island'), props = JSON.parse(island.getAttribute('props'));
-      if (props.request) { props.request[1].note[1] = window.tbWord(props.request[1].note[1]); island.setAttribute('props', JSON.stringify(props)); }
+      if (props.request?.[1]?.note) { props.request[1].note[1] = window.tbWord(props.request[1].note[1]); island.setAttribute('props', JSON.stringify(props)); }
     }
   </script>
 </Base>
