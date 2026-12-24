@@ -4032,7 +4032,7 @@ test('image-flows', async ({ page, context }) => {
   await expect(page.locator('#flow-name')).toHaveValue(/Wéb-réádý phótós/);
   await expect(page.locator('#flow-pattern')).toHaveValue(/^\[\{name\}-wéb/);
   await page.locator('#flow-load').selectOption('starter:1');
-  await expect(say).toContainText('Lóádéd “[Sháré sáfélý');
+  await expect(say).toContainText('Lóádéd “[Sháré wíthóút lóçátíóñ');
   await expect(steps.nth(1).locator('input').first()).toHaveValue(/© Ýóúr ñámé/); // goes on the photo in the page's language
   await expect(page.locator('.tool-root')).toContainText('Óthér çámérá détáíls áré képt.');
   await clean(page, ...own);
@@ -4059,7 +4059,7 @@ test('image-flows', async ({ page, context }) => {
   await expect(say).toContainText('Délétéd “');
   await clean(page, ...own);
   const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Éxpórt/).click()]);
-  expect(d.suggestedFilename()).toBe('share-safely.flow.json');
+  expect(d.suggestedFilename()).toBe('share-without-location.flow.json');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await button(page, /Çópý sháré líñk/).click();
   await expect(say).toContainText('ñévér séñt tó á sérvér');
@@ -4071,7 +4071,7 @@ test('image-flows', async ({ page, context }) => {
   await clean(page, ...own, /http\S+/);
   // Files and links that aren't a flow
   await json.setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: readFileSync(await d.path()) });
-  await expect(say).toContainText('Ímpórtéd “[Sháré sáfélý');
+  await expect(say).toContainText('Ímpórtéd “[Sháré wíthóút lóçátíóñ');
   await clean(page, ...own);
   for (const [text, says] of [['nope', 'ñót válíd JSÓÑ'], ['{}', 'ñót áñ Ímágé Flóws réçípé'], ['{"v":2,"steps":[]}', 'ñéwér vérsíóñ']]) {
     await json.setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from(text) });

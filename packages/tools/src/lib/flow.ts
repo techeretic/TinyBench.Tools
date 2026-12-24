@@ -60,7 +60,7 @@ export const PLACES = ['br', 'bl', 'bc', 'tr', 'tl', 'tc', 'mc', 'tile'] as cons
 const NAMES: Words = {
   untitled: { en: 'Untitled flow', own: () => tf('untitled') },
   webReady: { en: 'Web-ready photos', own: () => t('webReady') },
-  shareSafely: { en: 'Share safely', own: () => t('shareSafely') },
+  shareWithoutLocation: { en: 'Share without location', own: () => t('shareWithoutLocation') },
 };
 const PATTERNS: Words = { web: { en: '{name}-web', own: () => t('webFile', { name: '{name}' }) } };
 const TEXTS: Words = { yourName: { en: '© Your name', own: () => t('yourName') } };
@@ -217,7 +217,7 @@ const STARTERS = [
     ],
   },
   {
-    v: 1, name: 'Share safely', nameId: 'shareSafely', output: { pattern: '{name}' }, steps: [
+    v: 1, name: 'Share without location', nameId: 'shareWithoutLocation', output: { pattern: '{name}' }, steps: [
       { kind: 'strip', options: { what: 'location' } },
       { kind: 'watermark', options: { text: '© Your name', textId: 'yourName', place: 'br', size: 4, opacity: 70, color: '#ffffff' } }, // text-ok: how it is saved, with its id
     ],

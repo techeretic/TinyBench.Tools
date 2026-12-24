@@ -42,7 +42,8 @@ export default {
   // Ready-made flows, and the names of their files
   webReady: 'Web-ready photos',
   webFile: '{name}-web',
-  shareSafely: 'Share safely',
+  /** It removes only the location; the camera and the date stay. The name must not promise more. */
+  shareWithoutLocation: 'Share without location',
   // Photos
   drop: 'Drop photos here, or <u>browse</u>. They stay on your device.',
   dropMore: { one: '{n} photo: drop more, or <u>browse</u>', other: '{n} photos: drop more, or <u>browse</u>' },
