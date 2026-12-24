@@ -1665,6 +1665,188 @@
           "a": "Sí, en JPEG, PNG, WebP y los archivos de 16 bits: cámara, objetivo, fecha y ajustes de exposición, con la opción de quitar la ubicación. Los archivos AVIF se guardan sin EXIF."
         }
       ]
+    },
+    "word-counter": {
+      "name": "Contador de palabras",
+      "summary": "Cuenta palabras, caracteres, oraciones y tiempo de lectura.",
+      "description": "Cuenta al instante palabras, caracteres, oraciones y párrafos, y calcula el tiempo aproximado de lectura y de habla.",
+      "keywords": [
+        "contador de palabras",
+        "contar palabras",
+        "contador de caracteres",
+        "contar caracteres",
+        "contar letras",
+        "cuántas palabras tiene un texto",
+        "tiempo de lectura",
+        "contar oraciones"
+      ],
+      "howTo": [
+        "Escribe o pega tu texto.",
+        "Los recuentos se actualizan mientras escribes."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "case-converter": {
+      "name": "Convertir mayúsculas y minúsculas",
+      "summary": "Convierte texto a MAYÚSCULAS, minúsculas, Tipo Título, camelCase, snake_case y más.",
+      "description": "Cambia el texto entre mayúsculas, minúsculas, tipo título, tipo oración y los estilos camelCase, PascalCase, snake_case, kebab-case y CONSTANT_CASE.",
+      "keywords": [
+        "mayúsculas",
+        "minúsculas",
+        "convertir a mayúsculas",
+        "convertir a minúsculas",
+        "pasar de mayúsculas a minúsculas",
+        "tipo título",
+        "primera letra en mayúscula",
+        "camelcase",
+        "snake case",
+        "kebab case"
+      ],
+      "howTo": [
+        "Pega tu texto.",
+        "Pulsa un estilo.",
+        "Copia el resultado."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "text-cleaner": {
+      "name": "Limpiar texto",
+      "summary": "Quita espacios y duplicados, ordena y arregla líneas de texto.",
+      "description": "Limpia textos desordenados: quita los espacios sobrantes al inicio y al final, elimina líneas duplicadas o vacías, ordena, invierte el orden, une espacios repetidos, quita HTML, y busca y reemplaza.",
+      "keywords": [
+        "limpiar texto",
+        "quitar líneas duplicadas",
+        "eliminar duplicados",
+        "ordenar líneas",
+        "ordenar alfabéticamente",
+        "quitar espacios",
+        "quitar líneas vacías",
+        "buscar y reemplazar",
+        "quitar html"
+      ],
+      "howTo": [
+        "Pega tu texto.",
+        "Activa los pasos de limpieza que quieras.",
+        "Copia el resultado."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "find-replace": {
+      "name": "Buscar y reemplazar",
+      "summary": "Reemplaza texto en bloque con texto normal o expresiones regulares.",
+      "description": "Busca y reemplaza en un texto pegado, con varias reglas que se aplican en orden. Usa texto normal o expresiones regulares con grupos de captura, distingue mayúsculas y minúsculas o busca solo palabras completas, y mira cada coincidencia resaltada y contada antes de copiar el resultado.",
+      "keywords": [
+        "buscar y reemplazar",
+        "reemplazar texto",
+        "sustituir texto",
+        "cambiar palabras en un texto",
+        "reemplazar con regex",
+        "expresiones regulares",
+        "reemplazo masivo",
+        "grupos de captura"
+      ],
+      "howTo": [
+        "Pega tu texto.",
+        "Escribe qué buscar y con qué reemplazarlo; añade más reglas si las necesitas.",
+        "Revisa las coincidencias resaltadas y copia o descarga el resultado."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo uso los grupos de captura?",
+          "a": "Activa «Expresión regular», pon entre paréntesis partes del patrón y usa $1, $2… (o $<name> para los grupos con nombre) en el reemplazo. $& inserta la coincidencia entera y $$, un signo de dólar."
+        },
+        {
+          "q": "¿Qué cuenta como palabra en «Palabra completa»?",
+          "a": "Letras, dígitos y guiones bajos de cualquier alfabeto. Así, «sol» coincide en «hace sol hoy», pero no en «solución», y las palabras con acentos, como «café», se tratan bien."
+        },
+        {
+          "q": "¿Puedo reemplazar saltos de línea?",
+          "a": "Sí. En una expresión regular, usa \\n. Con texto normal, activa «Leer \\n y \\t como salto de línea y tabulación» y escribe \\n en cualquiera de las dos casillas."
+        },
+        "privacy"
+      ]
+    },
+    "markdown-editor": {
+      "name": "Editor de Markdown",
+      "summary": "Escribe Markdown con vista previa en vivo y exporta HTML.",
+      "description": "Escribe Markdown con una vista previa en vivo al lado. Copia o descarga el HTML generado. Tu borrador se guarda en este dispositivo.",
+      "keywords": [
+        "editor markdown",
+        "markdown",
+        "md",
+        "vista previa markdown",
+        "markdown a html",
+        "convertir markdown a html",
+        "abrir archivo md",
+        "readme",
+        "gfm"
+      ],
+      "howTo": [
+        "Escribe o pega Markdown a la izquierda.",
+        "Mira la vista previa a la derecha.",
+        "Copia el HTML o descarga el archivo .md."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Se guarda mi borrador?",
+          "a": "Sí, en el almacenamiento local de este navegador, así que sigue aquí cuando vuelves. Nunca sale de tu dispositivo."
+        },
+        {
+          "q": "¿La vista previa carga imágenes de otros sitios?",
+          "a": "Por sí sola, no. Cargar una imagen le indica al sitio donde está que alguien está viendo el texto, así que la vista previa muestra un enlace en su lugar. Pulsa «Cargar imágenes» si quieres verlas."
+        }
+      ]
+    },
+    "lorem-ipsum": {
+      "name": "Generador de Lorem Ipsum",
+      "summary": "Párrafos, oraciones o palabras de relleno.",
+      "description": "Genera texto de relleno lorem ipsum por párrafos, oraciones o palabras, como texto sin formato o HTML.",
+      "keywords": [
+        "lorem ipsum",
+        "generador lorem ipsum",
+        "texto de relleno",
+        "texto de prueba",
+        "texto falso",
+        "texto simulado"
+      ],
+      "howTo": [
+        "Elige la cantidad y la unidad.",
+        "Copia el texto."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "slug-generator": {
+      "name": "Generador de slugs",
+      "summary": "Convierte títulos en slugs limpios para URL.",
+      "description": "Convierte títulos en slugs aptos para URL: en minúsculas, sin acentos y con las palabras unidas por guiones o guiones bajos. Uno por línea, varios a la vez.",
+      "keywords": [
+        "slug",
+        "generador de slug",
+        "slug url",
+        "url amigable",
+        "crear slug",
+        "título a url",
+        "enlace permanente",
+        "seo",
+        "kebab"
+      ],
+      "howTo": [
+        "Pega uno o más títulos, uno por línea.",
+        "Elige el separador y las opciones.",
+        "Copia los slugs."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

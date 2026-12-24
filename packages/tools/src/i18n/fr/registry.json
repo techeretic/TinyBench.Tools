@@ -1750,6 +1750,196 @@
           "a": "Oui, en JPEG, PNG, WebP et dans les fichiers 16 bits : appareil, objectif, date et réglages d’exposition, avec la possibilité de retirer la localisation. Les fichiers AVIF sont enregistrés sans EXIF."
         }
       ]
+    },
+    "word-counter": {
+      "name": "Compteur de mots",
+      "summary": "Comptez les mots, les caractères, les phrases et le temps de lecture.",
+      "description": "Comptez en direct les mots, les caractères, les phrases et les paragraphes, avec une estimation du temps de lecture et de parole.",
+      "keywords": [
+        "compteur de mots",
+        "compter les mots",
+        "nombre de mots",
+        "compteur de caractères",
+        "nombre de caractères",
+        "compter les lettres",
+        "temps de lecture",
+        "temps de parole",
+        "compter les signes",
+        "nombre de phrases"
+      ],
+      "howTo": [
+        "Écrivez ou collez votre texte.",
+        "Les chiffres se mettent à jour pendant que vous écrivez."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "case-converter": {
+      "name": "Convertir majuscules et minuscules",
+      "summary": "Passez un texte en MAJUSCULES, minuscules, Style Titre, camelCase, snake_case et plus.",
+      "description": "Passez un texte des majuscules aux minuscules, en style titre, en style phrase, ou en camelCase, PascalCase, snake_case, kebab-case et CONSTANT_CASE.",
+      "keywords": [
+        "majuscule en minuscule",
+        "minuscule en majuscule",
+        "convertir en majuscules",
+        "convertir en minuscules",
+        "convertisseur majuscule minuscule",
+        "changer la casse",
+        "casse",
+        "première lettre en majuscule",
+        "camelcase",
+        "snake case",
+        "kebab case"
+      ],
+      "howTo": [
+        "Collez votre texte.",
+        "Cliquez sur un style.",
+        "Copiez le résultat."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "text-cleaner": {
+      "name": "Nettoyer du texte",
+      "summary": "Retirez les espaces et les doublons, triez et remettez en ordre des lignes de texte.",
+      "description": "Nettoyez un texte en désordre : supprimez les espaces en début et fin de ligne, les lignes en double ou vides, triez, inversez l’ordre, réduisez les espaces répétés, retirez le HTML, et recherchez et remplacez.",
+      "keywords": [
+        "nettoyer un texte",
+        "nettoyeur de texte",
+        "supprimer les doublons",
+        "supprimer les lignes en double",
+        "trier des lignes",
+        "trier par ordre alphabétique",
+        "supprimer les espaces",
+        "supprimer les lignes vides",
+        "rechercher et remplacer",
+        "supprimer le html"
+      ],
+      "howTo": [
+        "Collez votre texte.",
+        "Activez les étapes de nettoyage souhaitées.",
+        "Copiez le résultat."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "find-replace": {
+      "name": "Rechercher et remplacer",
+      "summary": "Remplacez du texte en masse, en texte brut ou avec des expressions régulières.",
+      "description": "Recherchez et remplacez dans un texte collé, avec plusieurs règles appliquées dans l’ordre. Utilisez du texte brut ou des expressions régulières avec des groupes de capture, respectez la casse ou limitez-vous aux mots entiers, et voyez chaque occurrence surlignée et comptée avant de copier le résultat.",
+      "keywords": [
+        "rechercher et remplacer",
+        "chercher et remplacer",
+        "remplacer du texte",
+        "remplacer un mot dans un texte",
+        "remplacer avec regex",
+        "expression régulière",
+        "remplacement en masse",
+        "groupes de capture",
+        "substituer"
+      ],
+      "howTo": [
+        "Collez votre texte.",
+        "Saisissez ce qu’il faut rechercher et par quoi le remplacer ; ajoutez d’autres règles si besoin.",
+        "Vérifiez les occurrences surlignées, puis copiez ou téléchargez le résultat."
+      ],
+      "faq": [
+        {
+          "q": "Comment utiliser les groupes de capture ?",
+          "a": "Activez « Expression régulière », mettez des parties du motif entre parenthèses et utilisez $1, $2… (ou $<name> pour les groupes nommés) dans le remplacement. $& insère l’occurrence entière et $$ un signe dollar."
+        },
+        {
+          "q": "Qu’est-ce qui compte comme un mot avec « Mot entier » ?",
+          "a": "Les lettres, les chiffres et les tirets bas de toutes les écritures. Ainsi, « sol » est trouvé dans « le sol est froid », mais pas dans « solution », et les mots accentués comme « café » sont bien pris en compte."
+        },
+        {
+          "q": "Puis-je remplacer des sauts de ligne ?",
+          "a": "Oui. Dans une expression régulière, utilisez \\n. En texte brut, activez « Lire \\n et \\t comme saut de ligne et tabulation » et saisissez \\n dans l’un des deux champs."
+        },
+        "privacy"
+      ]
+    },
+    "markdown-editor": {
+      "name": "Éditeur Markdown",
+      "summary": "Écrivez en Markdown avec un aperçu en direct et exportez en HTML.",
+      "description": "Écrivez en Markdown avec un aperçu en direct, côte à côte. Copiez ou téléchargez le HTML obtenu. Votre brouillon est conservé sur cet appareil.",
+      "keywords": [
+        "éditeur markdown",
+        "markdown",
+        "md",
+        "aperçu markdown",
+        "markdown en ligne",
+        "markdown en html",
+        "convertir markdown en html",
+        "lire fichier md",
+        "readme",
+        "gfm"
+      ],
+      "howTo": [
+        "Écrivez ou collez du Markdown à gauche.",
+        "Voyez l’aperçu à droite.",
+        "Copiez le HTML ou téléchargez le fichier .md."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Mon brouillon est-il enregistré ?",
+          "a": "Oui, dans le stockage local de ce navigateur : il est donc encore là quand vous revenez. Il ne quitte jamais votre appareil."
+        },
+        {
+          "q": "L’aperçu charge-t-il les images d’autres sites ?",
+          "a": "Pas de lui-même. Charger une image indique au site qui l’héberge que quelqu’un consulte le texte ; l’aperçu affiche donc un lien à la place. Cliquez sur « Charger les images » si vous voulez les voir."
+        }
+      ]
+    },
+    "lorem-ipsum": {
+      "name": "Générateur de Lorem Ipsum",
+      "summary": "Des paragraphes, des phrases ou des mots de remplissage.",
+      "description": "Générez du faux texte lorem ipsum par paragraphes, phrases ou mots, en texte brut ou en HTML.",
+      "keywords": [
+        "lorem ipsum",
+        "générateur lorem ipsum",
+        "faux texte",
+        "générateur de faux texte",
+        "texte de remplissage",
+        "texte factice",
+        "faux latin"
+      ],
+      "howTo": [
+        "Choisissez la quantité et l’unité.",
+        "Copiez le texte."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "slug-generator": {
+      "name": "Générateur de slugs",
+      "summary": "Transformez des titres en slugs propres pour vos URL.",
+      "description": "Convertissez des titres en slugs adaptés aux URL : en minuscules, sans accents, avec des mots reliés par des tirets ou des tirets bas. Un par ligne, plusieurs à la fois.",
+      "keywords": [
+        "slug",
+        "générateur de slug",
+        "slug url",
+        "url propre",
+        "créer un slug",
+        "titre en url",
+        "permalien",
+        "réécriture url",
+        "seo",
+        "kebab"
+      ],
+      "howTo": [
+        "Collez un ou plusieurs titres, un par ligne.",
+        "Choisissez le séparateur et les options.",
+        "Copiez les slugs."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

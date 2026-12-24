@@ -1,0 +1,16 @@
+{
+  "sample": "10 Tipps für bessere Speisekarten im Café – Ausgabe 2026!\nWas ist neu in Astro & React?\nPDFs superschnell: zusammenfügen, teilen + komprimieren",
+  "lowercase": "Kleinschreibung",
+  "dropSmall": "Kleine Wörter weglassen (der, die, von …)",
+  "smallWords": "aber am an auf aus bei das dein deine dem den der des die diese dieser dieses ein eine einem einen einer eines für im in ist mit oder sind und vom von wann warum was wer wie wo zu zum zur",
+  "and": "und",
+  "at": "bei",
+  "percent": "Prozent",
+  "plus": "plus",
+  "maxLength": "Maximale Länge",
+  "maxLengthLabel": "Maximale Länge, 0 für unbegrenzt",
+  "copyAll": "Alle kopieren",
+  "input": "Titel, einer pro Zeile",
+  "output": "Slugs",
+  "note": "Akzente und Umlautpunkte fallen weg (café → cafe, ü → u), & wird zu „und“, und Buchstaben aus anderen Schriften bleiben erhalten."
+}

@@ -1,0 +1,29 @@
+{
+  "sample": "Bonjour,\n\nVotre commande n° 1042 a été expédiée le 2026-12-01 et devrait arriver au plus tard le 2026-12-05.\nLa commande n° 1043 a été expédiée le 2026-12-02.\n\nPour toute question, écrivez à support@example.com.",
+  "text": "Texte",
+  "find": "Rechercher",
+  "findRule": "{rule}. Rechercher",
+  "replaceWith": "Remplacer par",
+  "groups": "$1, $<name>, $& pour les occurrences",
+  "removeRule": "Supprimer la règle {rule}",
+  "regex": "Expression régulière",
+  "matchCase": "Respecter la casse",
+  "wholeWord": "Mot entier",
+  "invalid": "Non valide",
+  "matches": {
+    "one": "{n} occurrence",
+    "other": "{n} occurrences"
+  },
+  "addRule": "Ajouter une règle",
+  "escapes": "Lire <code>\\n</code> et <code>\\t</code> comme saut de ligne et tabulation",
+  "order": "Les règles s’appliquent de haut en bas, chacune sur le résultat de la précédente.",
+  "matchesTitle": "Occurrences",
+  "matchesOf": "Occurrences de la règle {rule}",
+  "result": "Résultat",
+  "replacements": {
+    "one": "{n} remplacement",
+    "other": "{n} remplacements"
+  },
+  "fileName": "texte-remplace.txt",
+  "useResult": "Utiliser comme entrée"
+}

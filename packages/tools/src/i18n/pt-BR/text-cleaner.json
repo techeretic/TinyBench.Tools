@@ -1,0 +1,33 @@
+{
+  "sample": "  banana  \nmaçã\n\nBanana\ntorta   de   cereja\nmaçã\n<b>negrito</b> “entre aspas”\n",
+  "trim": "Tirar espaços do início e do fim",
+  "spaces": "Juntar espaços repetidos",
+  "empty": "Remover linhas vazias",
+  "dedupe": "Remover linhas duplicadas",
+  "dedupeCase": "…sem diferenciar maiúsculas",
+  "html": "Remover tags HTML",
+  "quotes": "Aspas curvas para retas",
+  "sort": "Ordenar linhas A→Z",
+  "sortDesc": "Ordenar Z→A",
+  "reverse": "Inverter a ordem das linhas",
+  "number": "Numerar linhas",
+  "find": "Localizar",
+  "optional": "Opcional",
+  "replaceWith": "Substituir por",
+  "groups": "Use $1 para os grupos",
+  "regex": "Regex",
+  "input": {
+    "one": "Entrada · {n} linha",
+    "other": "Entrada · {n} linhas"
+  },
+  "result": {
+    "one": "Resultado · {n} linha",
+    "other": "Resultado · {n} linhas"
+  },
+  "replaced": {
+    "one": "{n} substituição",
+    "other": "{n} substituições"
+  },
+  "resultLabel": "Resultado",
+  "useResult": "Usar o resultado como entrada"
+}

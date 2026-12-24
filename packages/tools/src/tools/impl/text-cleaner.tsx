@@ -2,26 +2,21 @@ import { stripTags } from '../../lib/strip-tags';
 import { useMemo, useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Button, Checkbox, Grid2, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/text-cleaner';
 
-const STEPS = [
-  { id: 'trim', label: 'Trim each line' },
-  { id: 'spaces', label: 'Collapse repeated spaces' },
-  { id: 'empty', label: 'Remove empty lines' },
-  { id: 'dedupe', label: 'Remove duplicate lines' },
-  { id: 'dedupeCase', label: '…ignoring case' },
-  { id: 'html', label: 'Strip HTML tags' },
-  { id: 'quotes', label: 'Straighten smart quotes' },
-  { id: 'sort', label: 'Sort lines A→Z' },
-  { id: 'sortDesc', label: 'Sort Z→A' },
-  { id: 'reverse', label: 'Reverse line order' },
-  { id: 'number', label: 'Number lines' },
-] as const;
-type Step = (typeof STEPS)[number]['id'];
+const t = messages('text-cleaner', en);
+
+const STEPS = ['trim', 'spaces', 'empty', 'dedupe', 'dedupeCase', 'html', 'quotes', 'sort', 'sortDesc', 'reverse', 'number'] as const;
+type Step = (typeof STEPS)[number];
+
+/** The sample with its HTML tags, which t() would take for a tag of the message. */
+const sample = () => t.parts('sample').map((p) => (p.tag ? `<${p.tag}>${p.text}</${p.tag}>` : p.text)).join('');
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
 export default function TextCleaner() {
-  const [text, setText] = useState('  banana  \napple\n\nBanana\ncherry   pie\napple\n<b>bold</b> “quoted”\n');
+  const [text, setText] = useState(sample);
   const [on, setOn] = useState<Set<Step>>(new Set(['trim', 'spaces', 'empty', 'dedupe']));
   const [find, setFind] = useState('');
   const [repl, setRepl] = useState('');
@@ -38,12 +33,12 @@ export default function TextCleaner() {
   });
 
   const { out, error, replaced } = useMemo(() => {
-    let t = text.replace(/\r\n?/g, '\n');
+    let whole = text.replace(/\r\n?/g, '\n');
     let error = '';
     let replaced = 0;
-    if (on.has('html')) t = stripTags(t);
-    if (on.has('quotes')) t = t.replace(/[‘’‚‛]/g, "'").replace(/[“”„‟]/g, '"');
-    let lines = t.split('\n');
+    if (on.has('html')) whole = stripTags(whole);
+    if (on.has('quotes')) whole = whole.replace(/[‘’‚‛]/g, "'").replace(/[“”„‟]/g, '"');
+    let lines = whole.split('\n');
     if (on.has('spaces')) lines = lines.map((l) => l.replace(/[ \t]{2,}/g, ' '));
     if (on.has('trim')) lines = lines.map((l) => l.trim());
     if (on.has('empty')) lines = lines.filter((l) => l.trim());
@@ -72,31 +67,31 @@ export default function TextCleaner() {
     <Stack>
       <div className="chips flush">
         {STEPS.map((s) => (
-          <label key={s.id} className="chip check" style={{ padding: '4px 10px', cursor: 'pointer', background: on.has(s.id) ? 'var(--cat-soft)' : undefined }}>
-            <input type="checkbox" checked={on.has(s.id)} onChange={() => toggle(s.id)} /> {s.label}
+          <label key={s} className="chip check" style={{ padding: '4px 10px', cursor: 'pointer', background: on.has(s) ? 'var(--cat-soft)' : undefined }}>
+            <input type="checkbox" checked={on.has(s)} onChange={() => toggle(s)} /> {t(s)}
           </label>
         ))}
       </div>
       <Row>
-        <div><label>Find</label><input type="text" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Optional" spellCheck={false} /></div>
-        <div><label>Replace with</label><input type="text" value={repl} onChange={(e) => setRepl(e.target.value)} placeholder={regex ? 'Use $1 for groups' : ''} spellCheck={false} /></div>
-        <Checkbox atInput label="Regex" checked={regex} onChange={(e) => setRegex(e.target.checked)} />
+        <div><label>{t('find')}</label><input type="text" value={find} onChange={(e) => setFind(e.target.value)} placeholder={t('optional')} spellCheck={false} /></div>
+        <div><label>{t('replaceWith')}</label><input type="text" value={repl} onChange={(e) => setRepl(e.target.value)} placeholder={regex ? t('groups') : ''} spellCheck={false} /></div>
+        <Checkbox atInput label={t('regex')} checked={regex} onChange={(e) => setRegex(e.target.checked)} />
       </Row>
       {error && <p className="error">{error}</p>}
       <Grid2>
         <div>
-          <label>Input · {count(text)} lines</label>
+          <label>{t('input', { n: count(text) })}</label>
           <textarea className="u-minh-340" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
         </div>
         <div>
           <Row className="u-items-center-mb-4">
-            <label className="flush">Result · {count(out)} lines{find && !error ? ` · ${replaced} replaced` : ''}</label>
+            <label className="flush">{t('result', { n: count(out) })}{find && !error ? ` · ${t('replaced', { n: replaced })}` : ''}</label>
             <span className="shrink push"><CopyButton text={out} /></span>
           </Row>
-          <textarea className="u-minh-340" readOnly aria-label="Result" value={out} spellCheck={false} />
+          <textarea className="u-minh-340" readOnly aria-label={t('resultLabel')} value={out} spellCheck={false} />
         </div>
       </Grid2>
-      <Button className="u-self-flex-start" onClick={() => setText(out)}>Use result as input</Button>
+      <Button className="u-self-flex-start" onClick={() => setText(out)}>{t('useResult')}</Button>
     </Stack>
   );
 }

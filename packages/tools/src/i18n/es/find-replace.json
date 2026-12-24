@@ -1,0 +1,29 @@
+{
+  "sample": "Hola:\n\nTu pedido n.º 1042 se envió el 2026-12-01 y debería llegar el 2026-12-05 como muy tarde.\nEl pedido n.º 1043 se envió el 2026-12-02.\n\nSi tienes preguntas, escribe a support@example.com.",
+  "text": "Texto",
+  "find": "Buscar",
+  "findRule": "{rule}. Buscar",
+  "replaceWith": "Reemplazar con",
+  "groups": "$1, $<name>, $& para coincidencias",
+  "removeRule": "Quitar la regla {rule}",
+  "regex": "Expresión regular",
+  "matchCase": "Distinguir mayúsculas y minúsculas",
+  "wholeWord": "Palabra completa",
+  "invalid": "No válida",
+  "matches": {
+    "one": "{n} coincidencia",
+    "other": "{n} coincidencias"
+  },
+  "addRule": "Añadir regla",
+  "escapes": "Leer <code>\\n</code> y <code>\\t</code> como salto de línea y tabulación",
+  "order": "Las reglas se aplican de arriba abajo, cada una sobre el resultado de la anterior.",
+  "matchesTitle": "Coincidencias",
+  "matchesOf": "Coincidencias de la regla {rule}",
+  "result": "Resultado",
+  "replacements": {
+    "one": "{n} reemplazo",
+    "other": "{n} reemplazos"
+  },
+  "fileName": "reemplazado.txt",
+  "useResult": "Usar como entrada"
+}

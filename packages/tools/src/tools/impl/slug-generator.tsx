@@ -6,14 +6,20 @@ import en from '../../i18n/en/slug-generator';
 
 const t = messages('slug-generator', en);
 
-const STOP = new Set('a an and are as at be but by for from how in into is it of on or the this to was what when where who why with your'.split(' '));
-const SPECIAL: Record<string, string> = { ß: 'ss', æ: 'ae', Æ: 'AE', ø: 'o', Ø: 'O', œ: 'oe', Œ: 'OE', đ: 'd', Đ: 'D', ł: 'l', Ł: 'L', þ: 'th', ð: 'd', '&': ' and ', '@': ' at ', '%': ' percent ', '+': ' plus ' };
+const SPECIAL: Record<string, string> = { ß: 'ss', æ: 'ae', Æ: 'AE', ø: 'o', Ø: 'O', œ: 'oe', Œ: 'OE', đ: 'd', Đ: 'D', ł: 'l', Ł: 'L', þ: 'th', ð: 'd' };
+const SIGNS = { '&': 'and', '@': 'at' } as const;
+/** % and + stand for a word that "Drop small words" must keep: "por ciento" would lose "por" and become "ciento". */
+const KEPT = { '%': '\uE000', '+': '\uE001' } as const;
+
+const plain = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '');
 
 function slugify(s: string, sep: string, lower: boolean, stop: boolean, max: number) {
-  let x = s.replace(/[ßæÆøØœŒđĐłŁþð&@%+]/g, (c) => SPECIAL[c]).normalize('NFKD').replace(/[̀-ͯ]/g, '');
+  let x = plain(s.replace(/[\uE000\uE001]/g, '').replace(/[&@]/g, (c) => ` ${t(SIGNS[c as keyof typeof SIGNS])} `).replace(/[%+]/g, (c) => ` ${KEPT[c as keyof typeof KEPT]} `).replace(/[ßæÆøØœŒđĐłŁþð]/g, (c) => SPECIAL[c]));
   x = x.replace(/['’]/g, '');
-  let words = x.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  if (stop && words.length > 2) { const kept = words.filter((w) => !STOP.has(w.toLowerCase())); if (kept.length) words = kept; }
+  let words = x.split(/[^\p{L}\p{N}\uE000\uE001]+/u).filter(Boolean);
+  if (stop && words.length > 2) { const small = new Set(plain(t('smallWords')).split(' ')); const kept = words.filter((w) => !small.has(w.toLowerCase())); if (kept.length) words = kept; }
+  const split = (m: string) => plain(m).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  words = words.flatMap((w) => (w === KEPT['%'] ? split(t('percent')) : w === KEPT['+'] ? split(t('plus')) : [w]));
   let out = words.join(sep);
   if (lower) out = out.toLowerCase();
   if (max > 0 && out.length > max) {
@@ -25,7 +31,7 @@ function slugify(s: string, sep: string, lower: boolean, stop: boolean, max: num
 }
 
 export default function SlugGenerator() {
-  const [input, setInput] = useState('10 Tips for Writing Better Café Menus — 2026 Edition!\nWhat’s new in Astro & React?\nÜber-fast PDFs: Merge, Split + Compress');
+  const [input, setInput] = useState(() => t('sample'));
   const [sep, setSep] = useState<'-' | '_' | '.'>('-');
   const [lower, setLower] = useState(true);
   const [stop, setStop] = useState(false);

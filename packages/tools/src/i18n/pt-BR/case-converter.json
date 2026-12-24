@@ -1,0 +1,11 @@
+{
+  "sample": "à noite, vovô kowalsky vê o ímã cair no pé do pinguim queixoso",
+  "text": "Texto a converter",
+  "upper": "MAIÚSCULAS",
+  "lower": "minúsculas",
+  "title": "Formato Título",
+  "sentence": "Formato frase",
+  "alt": "aLtErNaDo",
+  "smallWords": "a à ao aos as às com da das de do dos e em entre na nas nem no nos o os ou para pela pelas pelo pelos por sem um uma umas uns",
+  "note": "Os botões transformam diretamente o texto acima."
+}

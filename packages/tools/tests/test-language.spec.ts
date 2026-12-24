@@ -1441,6 +1441,129 @@ test('photo-noise-remover', async ({ page }) => {
   await clean(page, ...ok);
 });
 
+test('word-counter', async ({ page }) => {
+  await openInTestLanguage(page, 'word-counter');
+  await clean(page);
+  const text = page.locator('textarea');
+  await text.fill('zzzz '.repeat(20));
+  await expect(page.locator('.stat').nth(5)).toContainText('5 séç');
+  await clean(page, 'zzzz');
+  await text.fill('zzzz. '.repeat(1234));
+  await expect(page.locator('.stat').nth(5)).toContainText('5 míñ');
+  await expect(page.locator('.stat').nth(3)).toContainText('1,234');
+  await clean(page, 'zzzz');
+});
+
+test('case-converter', async ({ page }) => {
+  await openInTestLanguage(page, 'case-converter');
+  await page.locator('textarea').fill('zz bb vs zz');
+  const styles = ['camelCase', 'PascalCase', 'snake_case', 'kebab-case', 'CONSTANT_CASE', 'dot.case'];
+  await clean(page, ...styles, /zz.?bb.?vs.?zz/i);
+  await button(page, /Títlé Çásé/).click();
+  await expect(page.locator('textarea')).toHaveValue('Zz Bb vs Zz');
+  await clean(page, ...styles, /zz.?bb.?vs.?zz/i);
+});
+
+test('text-cleaner', async ({ page }) => {
+  await openInTestLanguage(page, 'text-cleaner');
+  await expect(page.locator('textarea').first()).toHaveValue(/<b>bóld<\/b> “qúótéd”/);
+  await clean(page);
+  const steps = page.locator('.chip input');
+  for (let i = 0; i < await steps.count(); i++) await steps.nth(i).click();
+  await page.locator('input[type=text]').first().fill('p+');
+  await page.getByLabel('Régéx').check();
+  await expect(page.locator('.tool-root')).toContainText(/[1-9] répláçéd/);
+  await clean(page);
+  await page.locator('input[type=text]').first().fill('(');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, /Invalid regular expression.*/); // the browser's own text
+  await page.locator('input[type=text]').first().fill('');
+  await page.locator('textarea').first().fill('one');
+  await expect(page.locator('.tool-root')).toContainText('1 líñé ');
+  await button(page, /Úsé résúlt/).click();
+});
+
+test('find-replace', async ({ page }) => {
+  await openInTestLanguage(page, 'find-replace');
+  const text = ['$<name>', /zz.*zz/s];
+  await expect(page.getByTestId('fr-count-0')).toContainText('3 mátçhés'); // the rule works on the sample in any language
+  await page.locator('#fr-text').fill('zz 2026-12-01 zz');
+  await expect(page.getByTestId('fr-count-0')).toContainText('1 mátçh ');
+  await clean(page, ...text);
+  await button(page, /Ádd rúlé/).click();
+  await page.locator('#fr-find-1').fill('01');
+  await clean(page, ...text);
+  await page.locator('.check input').nth(3).check();
+  await page.locator('#fr-find-1').fill('(');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...text, /Invalid regular expression.*/); // the browser's own text
+  expect(await saved(page, /Dówñlóád/)).toMatch(/répláçéd\.txt/);
+  await page.locator('.tool-root').getByRole('button', { name: /Rémóvé rúlé 2/ }).click();
+  await button(page, /Úsé ás íñpút/).click();
+  await expect(page.locator('#fr-text')).toHaveValue('zz 01/12/2026 zz');
+});
+
+test('markdown-editor', async ({ page }) => {
+  await openInTestLanguage(page, 'markdown-editor');
+  await expect(page.locator('.md-preview')).toContainText('Ýóúr dráft ís sávéd íñ thís brówsér');
+  await expect(page.locator('.md-preview pre').first()).toContainText('const greet');
+  await clean(page, 'Markdown', '.html');
+  // Only what the person wrote is kept, not the sample: it has to follow the page's language.
+  const kept = () => page.evaluate(() => localStorage.getItem('pa:markdown-draft'));
+  await page.waitForTimeout(500);
+  expect(await kept()).toBeNull();
+  await page.locator('textarea').fill('# Zz bb\n\n- [x] zz');
+  await expect.poll(kept).toBe('# Zz bb\n\n- [x] zz');
+  await expect(page.locator('.md-preview input')).toHaveAttribute('aria-label', /Tásk/);
+  await clean(page, 'Markdown', '.html');
+  for (const i of [1, 2]) { await page.getByRole('radio').nth(i).click(); await clean(page, 'Markdown', '.html'); }
+  expect(await saved(page, '.md')).toBe('zz-bb.md');
+  // An image from another site.
+  await page.getByRole('radio').first().click();
+  await page.locator('textarea').fill('# Zz bb\n\n![zz](https://images.example/zz.png)');
+  await expect(page.getByTestId('md-blocked')).toBeVisible();
+  await clean(page, 'Markdown', '.html');
+  page.once('dialog', (d) => { expect(d.message()).toMatch(/Thís délétés ýóúr sávéd dráft/); void d.accept(); });
+  await button(page, /Çléár/).click();
+  await expect(page.locator('.md-preview')).toContainText('Ñóthíñg tó prévíéw');
+  await clean(page, 'Markdown', '.html');
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, '.html').click()]);
+  expect(d.suggestedFilename()).toBe('document.html'); // names have no accents
+  expect(readFileSync(await d.path(), 'utf8')).toMatch(/<html lang="en-XA">.*<title>\[dóçúméñt/s);
+});
+
+test('markdown-editor: the English sample from an earlier visit is not a draft', async ({ page }) => {
+  await page.goto('/tools/markdown-editor/', { waitUntil: 'networkidle' });
+  const sample = await page.locator('textarea').inputValue();
+  expect(sample).toContain('const greet = (name) => `Hello, ${name}!`;');
+  await page.evaluate((s) => localStorage.setItem('pa:markdown-draft', s), sample);
+  await openInTestLanguage(page, 'markdown-editor');
+  await expect(page.locator('textarea')).toHaveValue(/Hélló, Márkdówñ/);
+});
+
+test('lorem-ipsum', async ({ page }) => {
+  await openInTestLanguage(page, 'lorem-ipsum');
+  await clean(page, '<p>');
+  await page.getByRole('radio').nth(2).click();
+  await page.locator('#li-n').fill('1');
+  await page.locator('.check input').nth(1).check();
+  await expect(page.locator('.tool-root')).toContainText('1 wórd ');
+  await expect(page.locator('textarea')).toHaveValue('<p>Lorem</p>');
+  await clean(page, '<p>');
+  await button(page, /Régéñéráté/).click();
+});
+
+test('slug-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'slug-generator');
+  const styles = ['kebab-case', 'snake_case', 'dot.case', /[\w-]+-[\w-]+/];
+  await clean(page, ...styles);
+  await page.getByLabel(/Títlés, óñé pér líñé/).fill('Zz & the zz');
+  await expect(page.locator('td.mono')).toHaveText('zz-and-the-zz');
+  await page.locator('.check input').nth(1).check();
+  await expect(page.locator('td.mono')).toHaveText('zz-zz');
+  await clean(page, ...styles);
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;

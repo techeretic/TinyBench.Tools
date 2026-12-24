@@ -1,0 +1,33 @@
+{
+  "sample": "  banane  \npomme\n\nBanane\ntarte   aux   cerises\npomme\n<b>gras</b> “entre guillemets”\n",
+  "trim": "Supprimer les espaces en début et fin de ligne",
+  "spaces": "Réduire les espaces répétés",
+  "empty": "Supprimer les lignes vides",
+  "dedupe": "Supprimer les lignes en double",
+  "dedupeCase": "…sans tenir compte de la casse",
+  "html": "Supprimer les balises HTML",
+  "quotes": "Redresser les guillemets et apostrophes courbes",
+  "sort": "Trier les lignes A→Z",
+  "sortDesc": "Trier Z→A",
+  "reverse": "Inverser l’ordre des lignes",
+  "number": "Numéroter les lignes",
+  "find": "Rechercher",
+  "optional": "Facultatif",
+  "replaceWith": "Remplacer par",
+  "groups": "Utilisez $1 pour les groupes",
+  "regex": "Regex",
+  "input": {
+    "one": "Entrée · {n} ligne",
+    "other": "Entrée · {n} lignes"
+  },
+  "result": {
+    "one": "Résultat · {n} ligne",
+    "other": "Résultat · {n} lignes"
+  },
+  "replaced": {
+    "one": "{n} remplacement",
+    "other": "{n} remplacements"
+  },
+  "resultLabel": "Résultat",
+  "useResult": "Utiliser le résultat comme entrée"
+}

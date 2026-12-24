@@ -1705,6 +1705,195 @@
           "a": "Ja, in JPEG, PNG, WebP und den 16-Bit-Dateien: Kamera, Objektiv, Datum und Belichtungseinstellungen. Den Standort kannst du auf Wunsch entfernen. AVIF-Dateien werden ohne EXIF gespeichert."
         }
       ]
+    },
+    "word-counter": {
+      "name": "Wörter zählen",
+      "summary": "Zähle Wörter, Zeichen, Sätze und die Lesezeit.",
+      "description": "Zählt live Wörter, Zeichen, Sätze und Absätze und schätzt die Lesezeit und die Sprechzeit.",
+      "keywords": [
+        "wörter zählen",
+        "wortzähler",
+        "wörterzähler",
+        "zeichen zählen",
+        "zeichenzähler",
+        "buchstaben zählen",
+        "anzahl wörter",
+        "lesezeit berechnen",
+        "sprechzeit berechnen",
+        "sätze zählen"
+      ],
+      "howTo": [
+        "Schreib deinen Text oder füge ihn ein.",
+        "Die Zahlen ändern sich beim Tippen mit."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "case-converter": {
+      "name": "Groß- und Kleinschreibung ändern",
+      "summary": "Wandle Text in GROSSBUCHSTABEN, kleinbuchstaben, Wortanfänge Groß, camelCase, snake_case und mehr um.",
+      "description": "Wechsle zwischen Großbuchstaben, Kleinbuchstaben, großen Wortanfängen, großem Satzanfang und den Schreibweisen camelCase, PascalCase, snake_case, kebab-case und CONSTANT_CASE.",
+      "keywords": [
+        "großbuchstaben in kleinbuchstaben",
+        "kleinbuchstaben in großbuchstaben",
+        "groß- und kleinschreibung umwandeln",
+        "text in großbuchstaben",
+        "text in kleinbuchstaben",
+        "großschreibung",
+        "kleinschreibung",
+        "case converter",
+        "camelcase",
+        "snake case",
+        "kebab case"
+      ],
+      "howTo": [
+        "Füge deinen Text ein.",
+        "Klicke auf eine Schreibweise.",
+        "Kopiere das Ergebnis."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "text-cleaner": {
+      "name": "Text bereinigen",
+      "summary": "Leerzeichen und Duplikate entfernen, Zeilen sortieren und aufräumen.",
+      "description": "Räume unordentlichen Text auf: Leerzeichen am Zeilenrand, doppelte oder leere Zeilen entfernen, sortieren, die Reihenfolge umkehren, mehrfache Leerzeichen kürzen, HTML entfernen, suchen und ersetzen.",
+      "keywords": [
+        "text bereinigen",
+        "text säubern",
+        "doppelte zeilen entfernen",
+        "duplikate entfernen",
+        "zeilen sortieren",
+        "alphabetisch sortieren",
+        "leerzeichen entfernen",
+        "leere zeilen entfernen",
+        "suchen und ersetzen",
+        "html entfernen"
+      ],
+      "howTo": [
+        "Füge deinen Text ein.",
+        "Schalte die gewünschten Schritte ein.",
+        "Kopiere das Ergebnis."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "find-replace": {
+      "name": "Suchen und Ersetzen",
+      "summary": "Ersetze Text in großen Mengen, mit normalem Text oder regulären Ausdrücken.",
+      "description": "Suche und ersetze in eingefügtem Text mit mehreren Regeln, die nacheinander laufen. Nutze normalen Text oder reguläre Ausdrücke mit Erfassungsgruppen, beachte die Groß-/Kleinschreibung oder suche nur ganze Wörter. Alle Treffer werden markiert und gezählt, bevor du das Ergebnis kopierst.",
+      "keywords": [
+        "suchen und ersetzen",
+        "text ersetzen",
+        "wörter ersetzen",
+        "wort in text ersetzen",
+        "regex ersetzen",
+        "regulärer ausdruck",
+        "regular expression",
+        "massenhaft ersetzen",
+        "erfassungsgruppen"
+      ],
+      "howTo": [
+        "Füge deinen Text ein.",
+        "Gib ein, was gesucht und wodurch es ersetzt werden soll. Bei Bedarf fügst du weitere Regeln hinzu.",
+        "Prüfe die markierten Treffer und kopiere das Ergebnis oder lade es herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wie nutze ich Erfassungsgruppen?",
+          "a": "Schalte „Regulärer Ausdruck“ ein, setze Teile des Musters in runde Klammern und nutze $1, $2 … (oder $<name> für benannte Gruppen) in der Ersetzung. $& fügt den ganzen Treffer ein und $$ ein Dollarzeichen."
+        },
+        {
+          "q": "Was zählt bei „Ganzes Wort“ als Wort?",
+          "a": "Buchstaben, Ziffern und Unterstriche aus allen Schriften. „Haus“ wird also in „das Haus steht“ gefunden, aber nicht in „Haustür“, und Wörter mit Akzenten oder Umlauten wie „Café“ funktionieren auch."
+        },
+        {
+          "q": "Kann ich Zeilenumbrüche ersetzen?",
+          "a": "Ja. In einem regulären Ausdruck nimmst du \\n. Bei normalem Text schaltest du „\\n und \\t als Zeilenumbruch und Tab lesen“ ein und gibst \\n in eines der beiden Felder ein."
+        },
+        "privacy"
+      ]
+    },
+    "markdown-editor": {
+      "name": "Markdown-Editor",
+      "summary": "Markdown mit Live-Vorschau schreiben und als HTML exportieren.",
+      "description": "Schreibe Markdown mit Live-Vorschau direkt daneben. Kopiere das erzeugte HTML oder lade es herunter. Dein Entwurf bleibt auf diesem Gerät gespeichert.",
+      "keywords": [
+        "markdown editor",
+        "markdown",
+        "md",
+        "markdown vorschau",
+        "markdown viewer",
+        "markdown in html",
+        "markdown zu html",
+        "md datei öffnen",
+        "readme",
+        "gfm"
+      ],
+      "howTo": [
+        "Schreib links Markdown oder füge es ein.",
+        "Rechts siehst du die Vorschau.",
+        "Kopiere das HTML oder lade die .md-Datei herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Wird mein Entwurf gespeichert?",
+          "a": "Ja, im lokalen Speicher dieses Browsers. Er ist also noch da, wenn du wiederkommst. Er verlässt nie dein Gerät."
+        },
+        {
+          "q": "Lädt die Vorschau Bilder von anderen Websites?",
+          "a": "Nicht von selbst. Beim Laden eines Bildes erfährt die Website, auf der es liegt, dass jemand den Text ansieht. Deshalb zeigt die Vorschau stattdessen einen Link. Klicke auf „Bilder laden“, wenn du sie sehen möchtest."
+        }
+      ]
+    },
+    "lorem-ipsum": {
+      "name": "Lorem-Ipsum-Generator",
+      "summary": "Platzhaltertext als Absätze, Sätze oder Wörter.",
+      "description": "Erzeuge Lorem-ipsum-Platzhaltertext in Absätzen, Sätzen oder Wörtern, als reinen Text oder HTML.",
+      "keywords": [
+        "lorem ipsum",
+        "lorem ipsum generator",
+        "blindtext",
+        "blindtext generator",
+        "platzhaltertext",
+        "fülltext",
+        "dummy text"
+      ],
+      "howTo": [
+        "Wähle Anzahl und Einheit.",
+        "Kopiere den Text."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "slug-generator": {
+      "name": "Slug-Generator",
+      "summary": "Mach aus Titeln saubere URL-Slugs.",
+      "description": "Wandle Titel in URL-taugliche Slugs um: kleingeschrieben, ohne Akzente, Wörter mit Bindestrichen oder Unterstrichen verbunden. Einer pro Zeile, viele auf einmal.",
+      "keywords": [
+        "slug",
+        "slug generator",
+        "url slug",
+        "slug erstellen",
+        "sprechende url",
+        "titel in url",
+        "permalink",
+        "seo",
+        "kebab"
+      ],
+      "howTo": [
+        "Füge einen oder mehrere Titel ein, einen pro Zeile.",
+        "Wähle Trennzeichen und Optionen.",
+        "Kopiere die Slugs."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }
