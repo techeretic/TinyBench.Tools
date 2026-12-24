@@ -1,5 +1,6 @@
 import type { Page, Request } from '@playwright/test';
 import { test, expect, openTool } from './helpers';
+import { emptyReq, isSecretName, maskedUrl, stripSecrets, type ApiReq } from '../src/lib/api-request';
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': 'x-request-id' };
 
@@ -148,4 +149,110 @@ test('fits a phone', async ({ page }) => {
   await openTool(page, 'api-tester');
   await expect(page.getByTestId('network-note')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+const kept = (page: Page) => page.evaluate(() => JSON.stringify([localStorage.getItem('pa:api:draft'), localStorage.getItem('pa:api:history'), localStorage.getItem('pa:api:env')]));
+
+test('what counts as a secret, and what is left of a request without them', () => {
+  for (const n of ['Authorization', 'X-Auth', 'X-Api-Key', 'accessKey', 'pwd', 'Password', 'jwt', 'refresh_token', 'client_secret', 'key', 'sid', 'oauth_verifier']) expect(isSecretName(n), n).toBe(true);
+  for (const n of ['author', 'authority', 'max_tokens', 'maxTokens', 'token_type', 'monkey', 'keyboard', 'passenger', 'country_code', 'X-Trace', 'Accept']) expect(isSecretName(n), n).toBe(false);
+
+  const left = (r: Partial<ApiReq>) => stripSecrets({ ...emptyReq(), ...r });
+  const url = (u: string) => left({ url: u }).url;
+  expect(url('https://user:hunter2@api.test/x?page=2&pwd=hunter2#access_token=hunter2&state=1')).toBe('https://api.test/x?page=2&pwd#access_token&state=1');
+  expect(url('https://api.test/cb?code=hunter2')).toBe('https://api.test/cb?code');
+  for (const same of ['https://api.test/a@b?q=a+b&x=%20', '{{baseUrl}}/x?token={{token}}', 'https://{{user}}:{{pass}}@api.test/', 'https://api.test/#/route?x=1']) expect(url(same)).toBe(same);
+  expect(url('https://api.test/?token={{a}}hunter2{{b}}')).not.toContain('hunter2');
+  expect(maskedUrl('https://user:hunter2@api.test/?a=1&token=hunter2#id_token=hunter2')).toBe('https://••••@api.test/?a=1&token=••••#id_token=••••');
+  expect(left({ headers: [{ on: true, k: 'X-Custom', v: 'Bearer hunter2' }, { on: true, k: 'Authorization', v: 'Bearer {{token}}' }] }).headers.map((h) => h.v)).toEqual(['', 'Bearer {{token}}']);
+
+  // JSON keeps its layout and everything else; other text is kept whole or not at all.
+  const body = (b: string) => left({ body: b }).body;
+  expect(body('{\n  "user": "ada",\n  "password": "hunter2", "pin": 1234, "max_tokens": 500,\n  "big": 12345678901234567890,\n  "credentials": {"a": ["hunter2", {"b": "hunter2"}], "ok": true},\n  "after": "x, \\"password\\": y", "token": "{{token}}"\n}'))
+    .toBe('{\n  "user": "ada",\n  "password": "", "pin": "", "max_tokens": 500,\n  "big": 12345678901234567890,\n  "credentials": {"a": ["", {"b": ""}], "ok": true},\n  "after": "x, \\"password\\": y", "token": "{{token}}"\n}');
+  for (const b of ['{"password": "hunter2', 'user=ada&password=hunter2', '<login><password>hunter2</password></login>', '<wsse:Password Type="x">hunter2</wsse:Password>', 'Authorization: Bearer hunter2hunter2', '-----BEGIN RSA PRIVATE KEY-----\nhunter2']) expect(body(b), b).toBe('');
+  for (const b of ['Hello, basic text about https://auth.test/ and passwords.', '<a><b>1</b></a>', '{"a": [1, 2', '']) expect(body(b), b).toBe(b);
+});
+
+test('stripping a long body stays fast', () => {
+  const t = Date.now();
+  for (const b of ['a'.repeat(400_000), '"'.repeat(200_000), '\\"'.repeat(200_000), '<'.repeat(200_000), JSON.stringify({ a: '\\"'.repeat(200_000) })]) stripSecrets({ ...emptyReq(), body: b });
+  expect(Date.now() - t).toBeLessThan(3000);
+});
+
+test('credentials are not saved anywhere unless asked, and what an earlier version saved is removed', async ({ page }) => {
+  await mockApi(page);
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    const req = { method: 'GET', url: 'https://api.test/old#access_token=hunter2', headers: [{ on: true, k: 'X-Auth', v: 'hunter2' }], auth: { type: 'basic', token: '', user: 'hunter2', pass: '', keyName: 'X-hunter2', keyValue: '' }, bodyType: 'form', body: '', form: [{ on: true, k: 'password', v: 'hunter2' }], multipart: [] };
+    localStorage.setItem('pa:api:draft', JSON.stringify(req));
+    localStorage.setItem('pa:api:history', JSON.stringify([{ id: 1, at: 1, status: 200, ms: 1, req }]));
+    localStorage.setItem('pa:api:env', JSON.stringify([{ on: true, k: 'pwd', v: 'hunter2' }]));
+  });
+  await openTool(page, 'api-tester');
+  await expect(page.locator('.api-history li')).toHaveCount(1);
+  expect(await kept(page)).not.toContain('hunter2');
+
+  await page.locator('#api-method').selectOption('POST');
+  await page.locator('#api-url').fill('https://api.test/login');
+  await page.getByRole('radio', { name: /^Auth/ }).click();
+  await page.locator('#api-user').fill('hunter2');
+  await page.locator('#api-pass').fill('hunter2');
+  await page.getByRole('radio', { name: /^Body/ }).click();
+  await page.getByLabel('Form field row 1 value').fill('hunter2');
+  await expect(page.getByLabel('Form field row 1 value')).toHaveAttribute('type', 'password');
+  await expect(page.getByText('Values that look secret, like a password or a token, aren’t saved')).toBeVisible();
+  await page.getByRole('button', { name: 'Send' }).click();
+  await expect(page.locator('.api-code')).toHaveText('201 Created');
+  expect(await kept(page)).not.toContain('hunter2');
+  await page.reload();
+  await page.getByRole('radio', { name: /^Auth/ }).click();
+  await expect(page.locator('#api-user')).toHaveValue('');
+
+  // Turned on, it is all kept; turned off again, it is gone.
+  const save = page.getByRole('checkbox', { name: /Save credentials/ });
+  await save.check();
+  await page.locator('#api-user').fill('hunter2');
+  await expect.poll(() => kept(page)).toContain('hunter2');
+  await save.uncheck();
+  await expect.poll(() => kept(page)).not.toContain('hunter2');
+});
+
+test('a request from the history never takes other files along, and is not sent with parts missing', async ({ page }) => {
+  const seen = await mockApi(page);
+  await openTool(page, 'api-tester');
+  const send = async () => { await page.getByRole('button', { name: 'Send' }).click(); await expect(page.locator('.api-code')).toHaveText('201 Created'); };
+  const again = (path: string) => page.getByRole('button', { name: `Run again: POST https://api.test/${path}` }).click();
+  const attach = (name: string) => page.locator('.api input[type=file]').setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from('private') });
+  await page.locator('#api-method').selectOption('POST');
+  await page.locator('#api-url').fill('https://api.test/plain');
+  await page.getByRole('radio', { name: /^Body/ }).click();
+  await page.getByRole('radio', { name: 'Multipart' }).click();
+  await page.getByLabel('Multipart field row 1 name').fill('a');
+  await page.getByLabel('Multipart field row 1 value').fill('1');
+  await send();
+  await page.locator('#api-url').fill('https://api.test/other');
+  await attach('private.txt');
+  await again('plain');
+  await expect.poll(() => seen.length).toBe(2);
+  expect(new URL(seen[1].url()).pathname).toBe('/plain');
+  expect(seen[1].postData() ?? '').not.toContain('private');
+  await expect(page.locator('.api')).not.toContainText('private.txt');
+
+  // It had a file: that has to be added again before it is sent.
+  await page.locator('#api-url').fill('https://api.test/file');
+  await attach('mine.txt');
+  await send();
+  await again('file');
+  await expect(page.locator('.api-fail')).toContainText('This request isn’t complete.');
+  // It had a password in its body: never sent as an empty one.
+  await page.getByRole('radio', { name: 'JSON' }).click();
+  await page.locator('#api-url').fill('https://api.test/json');
+  await page.locator('#api-body').fill('{"name": "ada", "password": "hunter2"}');
+  await send();
+  await again('json');
+  await expect(page.locator('.api-fail')).toContainText('This request isn’t complete.');
+  await expect(page.locator('#api-body')).toHaveValue('{"name": "ada", "password": ""}');
+  expect(seen).toHaveLength(4);
 });
