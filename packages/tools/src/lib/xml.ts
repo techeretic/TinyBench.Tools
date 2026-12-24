@@ -104,10 +104,14 @@ export function formatXml(doc: Document, o: FormatOptions = FORMAT_DEFAULTS, spa
     spans?.set(n, [start, len]);
   };
   let first = true;
-  let inside = ''; // of the document type: Chromium also gives its comments as if they came after it
+  let inside = ''; // of the document type: Chromium also gives its comments and instructions as if they came after it
   for (const c of Array.from(doc.childNodes)) {
-    if (c.nodeType === 10) inside = o.doctype ?? '';
-    if (c.nodeType === 8 && (!o.comments || inside.includes(`<!--${c.nodeValue}-->`))) { inside = inside.replace(`<!--${c.nodeValue}-->`, ''); continue; }
+    if (c.nodeType === 10) inside = (o.doctype ?? '').replace(/(<\?[^\s?]+)\s+/g, '$1 ');
+    const pi = c as ProcessingInstruction;
+    const written = c.nodeType === 8 ? `<!--${c.nodeValue}-->` : c.nodeType === 7 ? `<?${pi.target}${pi.data && ` ${pi.data}`}?>` : '';
+    const at = written ? inside.indexOf(written) : -1;
+    if (at >= 0) inside = inside.slice(0, at) + inside.slice(at + written.length);
+    if (at >= 0 || (c.nodeType === 8 && !o.comments)) continue;
     if (!first) push(min ? '' : '\n');
     write(c, 0, false);
     first = false;
@@ -124,8 +128,28 @@ export const declaredEncoding = (start: string) => /^\s*<\?xml\s[^?]*?\sencoding
 
 /** The document type of the source, with the entities it declares. */
 export function doctype(text: string): string | undefined {
+  // A scan, not one expression: many comments at the start made that try every way to split them.
+  const past = (end: string, from: number) => { const i = text.indexOf(end, from); return i < 0 ? text.length : i + end.length; };
+  let i = 0;
   // Only comments and instructions can come before it.
-  return /^\ufeff?(?:\s|<\?[\s\S]*?\?>|<!--[\s\S]*?-->)*(<!DOCTYPE\s(?:[^[>"']|"[^"]*"|'[^']*')*(?:\[(?:[^\]"'<]|"[^"]*"|'[^']*'|<!--[\s\S]*?-->|<(?!!--))*\]\s*)?>)/.exec(text)?.[1];
+  for (;;) {
+    if (/\s/.test(text.charAt(i))) i++; // the byte order mark is white space here too
+    else if (text.startsWith('<?', i)) i = past('?>', i + 2);
+    else if (text.startsWith('<!--', i)) i = past('-->', i + 4);
+    else break;
+  }
+  if (!/^<!DOCTYPE\s/.test(text.slice(i, i + 10))) return undefined;
+  const start = i;
+  let inside = false; // the brackets
+  for (i += 10; i < text.length;) {
+    const c = text[i];
+    if (c === '"' || c === "'") i = past(c, i + 1);
+    else if (inside && text.startsWith('<!--', i)) i = past('-->', i + 4);
+    else if (inside && text.startsWith('<?', i)) i = past('?>', i + 2);
+    else if (c === '>' && !inside) return text.slice(start, i + 1);
+    else { if (c === '[') inside = true; else if (c === ']') inside = false; i++; }
+  }
+  return undefined;
 }
 
 /* ---------------- XPath ---------------- */
