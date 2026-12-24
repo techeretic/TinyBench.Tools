@@ -10,7 +10,8 @@ self.onmessage = (e: MessageEvent) => {
     const all = generateRows(shape);
     const tables = shape.tables.map((t) => {
       const rows = all.get(t.name) ?? [];
-      return { name: t.name, count: rows.length, text: render(t, rows, format, { createTable, tables: shape.tables }), header: t.fields.map((f) => f.name), preview: rows.slice(0, 20) as Value[][] };
+      const text = render(t, rows, format, { createTable, tables: shape.tables });
+      return { name: t.name, count: rows.length, text, size: new Blob([text]).size, header: t.fields.map((f) => f.name), preview: rows.slice(0, 20) as Value[][] };
     });
     (self as unknown as Worker).postMessage({ id, tables, ms: performance.now() - t0 });
   } catch (err) {

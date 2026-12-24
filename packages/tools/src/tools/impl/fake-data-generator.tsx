@@ -1,14 +1,14 @@
 // Fake Data Generator (TOOL-132). See lib/fake-data.ts; generation runs in fake-data.worker.ts.
 import { useEffect, useRef, useState } from 'react';
 import { CopyButton, downloadBlob, formatBytes, Segmented } from '../../components/ui';
-import { Button, Checkbox, ErrorText, Field, Fixed, IconButton, Note, OkText, Panel, Row, Stack } from '../../components/ds';
+import { Button, Checkbox, ErrorText, Field, Fixed, IconButton, Note, NumberInput, OkText, OptionalNumberInput, Panel, Row, Stack } from '../../components/ds';
 import { zipFiles } from '../../lib/pdf';
 import { openInTool } from '../../lib/handoff';
 import { toolsConfig } from '../../config';
-import { DEFAULT_SHAPE, EXT, fromJsonSchema, fromTypeScript, KINDS, LOCALES, MAX_ROWS, MIME, type Field as F, type Format, type Kind, type Shape, type Table, type Value } from '../../lib/fake-data';
+import { DEFAULT_SHAPE, EXT, fromJsonSchema, fromTypeScript, KINDS, LOCALES, MAX_ROWS, MIME, target, type Field as F, type Format, type Kind, type Shape, type Table, type Value } from '../../lib/fake-data';
 import { number } from '../../i18n';
 
-interface Out { name: string; count: number; text: string; header: string[]; preview: Value[][] }
+interface Out { name: string; count: number; text: string; size: number; header: string[]; preview: Value[][] }
 type Result = { tables: Out[]; ms: number; format: Format };
 
 const newSeed = () => Math.random().toString(36).slice(2, 10);
@@ -16,7 +16,7 @@ const KIND_LABEL = new Map(KINDS.map((k) => [k.id, k.label]));
 
 function Options({ f, set, refs, id }: { f: F; set: (p: Partial<F>) => void; refs: string[]; id: string }) {
   const num = (k: 'min' | 'max' | 'decimals', label: string, placeholder?: string) => (
-    <Fixed width={92}><Field label={label} htmlFor={`${id}-${k}`}><input id={`${id}-${k}`} type="number" placeholder={placeholder} value={f[k] ?? ''} onChange={(e) => set({ [k]: e.target.value === '' ? undefined : Number(e.target.value) })} /></Field></Fixed>
+    <Fixed width={92}><Field label={label} htmlFor={`${id}-${k}`}><OptionalNumberInput id={`${id}-${k}`} placeholder={placeholder} value={f[k]} onValue={(v) => set({ [k]: v })} {...(k === 'decimals' ? { whole: true, min: 0, max: 10 } : { whole: f.kind !== 'decimal', ...(f.kind === 'words' && { min: 0, max: 1000 }) })} /></Field></Fixed>
   );
   switch (f.kind) {
     case 'integer': return <>{num('min', 'From')}{num('max', 'To')}</>;
@@ -29,7 +29,7 @@ function Options({ f, set, refs, id }: { f: F; set: (p: Partial<F>) => void; ref
     </>);
     case 'enum': return <Field className="fd-grow" label="Values (comma-separated)" htmlFor={`${id}-values`}><input id={`${id}-values`} value={(f.values ?? []).join(', ')} onChange={(e) => set({ values: e.target.value.split(',').map((v) => v.trim()) })} /></Field>;
     case 'constant': return <Field className="fd-grow" label="Value" htmlFor={`${id}-value`}><input id={`${id}-value`} value={f.value ?? ''} onChange={(e) => set({ value: e.target.value })} /></Field>;
-    case 'boolean': return <Fixed width={110}><Field label="% true" htmlFor={`${id}-chance`}><input id={`${id}-chance`} type="number" min={0} max={100} value={Math.round((f.chance ?? 0.5) * 100)} onChange={(e) => set({ chance: Math.max(0, Math.min(100, Number(e.target.value))) / 100 })} /></Field></Fixed>;
+    case 'boolean': return <Fixed width={110}><Field label="% true" htmlFor={`${id}-chance`}><NumberInput id={`${id}-chance`} whole min={0} max={100} value={Math.round((f.chance ?? 0.5) * 100)} onValue={(v) => set({ chance: v / 100 })} /></Field></Fixed>;
     case 'ref': return (
       <Field className="fd-grow" label="Refers to" htmlFor={`${id}-ref`}>
         <select id={`${id}-ref`} value={f.ref ?? ''} onChange={(e) => set({ ref: e.target.value })}>
@@ -58,12 +58,31 @@ export default function FakeDataGenerator() {
 
   const setTable = (i: number, p: Partial<Table>) => { setResult(null); setShape((s) => ({ ...s, tables: s.tables.map((t, k) => (k === i ? { ...t, ...p } : t)) })); };
   const setField = (i: number, j: number, p: Partial<F>) => setTable(i, { fields: shape.tables[i].fields.map((f, k) => (k === j ? { ...f, ...p } : f)) });
+  /** References follow a table or a field that gets another name. */
+  const rename = (i: number, p: { table: string } | { j: number; field: string }) => {
+    setResult(null);
+    setShape((s) => {
+      const t = s.tables[i], only = s.tables.filter((x) => x.name === t.name).length === 1 && ('table' in p || t.fields.filter((f) => f.name === t.fields[p.j].name).length === 1);
+      const to = (name: string) => ('table' in p ? `${p.table}.${name}` : name === t.fields[p.j].name ? `${t.name}.${p.field}` : `${t.name}.${name}`);
+      const refs = new Map(only ? t.fields.map((f) => [`${t.name}.${f.name}`, to(f.name)]) : []);
+      return { ...s, tables: s.tables.map((x, k) => ({
+        ...x, name: k === i && 'table' in p ? p.table : x.name,
+        fields: x.fields.map((f, l) => ({ ...f, ...(f.ref !== undefined && refs.has(f.ref) && { ref: refs.get(f.ref) }), ...(k === i && 'field' in p && l === p.j && { name: p.field }) })),
+      })) };
+    });
+  };
   const refsFor = (i: number) => shape.tables.filter((_, k) => k !== i).flatMap((t) => t.fields.filter((f) => f.kind !== 'ref').map((f) => `${t.name}.${f.name}`));
 
   const run = () => {
-    setError(''); setBusy(true);
-    const names = shape.tables.map((t) => t.name.trim());
-    if (names.some((n) => !n) || new Set(names).size !== names.length) { setError('Every table needs its own name.'); setBusy(false); return; }
+    setError(''); setResult(null);
+    const twice = (names: string[]) => names.some((n) => !n) || new Set(names).size !== names.length;
+    if (twice(shape.tables.map((t) => t.name))) { setError('Every table needs its own name.'); return; }
+    for (const t of shape.tables) {
+      if (twice(t.fields.map((f) => f.name))) { setError(`Every field in ${t.name} needs its own name.`); return; }
+      const lost = t.fields.find((f) => f.kind === 'ref' && !target(f.ref, shape.tables));
+      if (lost) { setError(`Choose the field that ${lost.name} in ${t.name} refers to.`); return; }
+    }
+    setBusy(true);
     worker.current ??= new Worker(new URL('../../lib/fake-data.worker.ts', import.meta.url), { type: 'module' });
     const id = ++job.current;
     worker.current.onmessage = (e) => {
@@ -71,7 +90,7 @@ export default function FakeDataGenerator() {
       setBusy(false);
       if (e.data.error) setError(e.data.error); else { setResult({ tables: e.data.tables, ms: e.data.ms, format }); setView(0); }
     };
-    worker.current.postMessage({ id, shape: { ...shape, tables: shape.tables.map((t) => ({ ...t, name: t.name.trim() })) }, format, createTable });
+    worker.current.postMessage({ id, shape, format, createTable });
   };
 
   const files = () => (result?.tables ?? []).map((t) => ({ name: `${t.name}.${EXT[result!.format]}`, text: t.text }));
@@ -80,7 +99,7 @@ export default function FakeDataGenerator() {
     if (fs.length === 1) downloadBlob(new Blob([fs[0].text], { type: MIME[result!.format] }), fs[0].name);
     else downloadBlob(await zipFiles(fs.map((f) => ({ name: f.name, data: new TextEncoder().encode(f.text) }))), 'fake-data.zip');
   };
-  const total = (result?.tables ?? []).reduce((s, t) => s + t.text.length, 0);
+  const total = (result?.tables ?? []).reduce((s, t) => s + t.size, 0);
 
   const doImport = (how: 'schema' | 'ts') => {
     setImportError('');
@@ -110,8 +129,8 @@ export default function FakeDataGenerator() {
       {shape.tables.map((t, i) => (
         <Panel key={i} className="stack fd-table" aria-label={`Table ${t.name}`} role="group">
           <Row>
-            <Fixed width={200}><Field label="Table name" htmlFor={`fd-t${i}-name`}><input id={`fd-t${i}-name`} value={t.name} onChange={(e) => setTable(i, { name: e.target.value.replace(/\s+/g, '_') })} /></Field></Fixed>
-            <Fixed width={140}><Field label="Rows" htmlFor={`fd-t${i}-rows`}><input id={`fd-t${i}-rows`} type="number" min={1} max={MAX_ROWS} value={t.rows} onChange={(e) => setTable(i, { rows: Math.max(0, Math.min(MAX_ROWS, Number(e.target.value) || 0)) })} /></Field></Fixed>
+            <Fixed width={200}><Field label="Table name" htmlFor={`fd-t${i}-name`}><input id={`fd-t${i}-name`} value={t.name} onChange={(e) => rename(i, { table: e.target.value.replace(/\s+/g, '_') })} /></Field></Fixed>
+            <Fixed width={140}><Field label="Rows" htmlFor={`fd-t${i}-rows`}><NumberInput id={`fd-t${i}-rows`} whole min={1} max={MAX_ROWS} value={t.rows} onValue={(v) => setTable(i, { rows: v })} /></Field></Fixed>
             <Fixed push><Button variant="ghost" compact disabled={shape.tables.length === 1} onClick={() => { setResult(null); setShape({ ...shape, tables: shape.tables.filter((_, k) => k !== i) }); }}>Remove table</Button></Fixed>
           </Row>
           <ul className="fd-fields">
@@ -119,14 +138,14 @@ export default function FakeDataGenerator() {
               const id = `fd-t${i}-f${j}`;
               return (
                 <li key={j}>
-                  <Fixed width={160}><Field label="Field" htmlFor={`${id}-name`}><input id={`${id}-name`} value={f.name} onChange={(e) => setField(i, j, { name: e.target.value })} /></Field></Fixed>
+                  <Fixed width={160}><Field label="Field" htmlFor={`${id}-name`}><input id={`${id}-name`} value={f.name} onChange={(e) => rename(i, { j, field: e.target.value })} /></Field></Fixed>
                   <Fixed width={200}><Field label="Type" htmlFor={`${id}-kind`}>
                     <select id={`${id}-kind`} value={f.kind} onChange={(e) => setField(i, j, { kind: e.target.value as Kind })}>
                       {KINDS.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
                     </select>
                   </Field></Fixed>
                   <Options f={f} id={id} refs={refsFor(i)} set={(p) => setField(i, j, p)} />
-                  {f.kind !== 'id' && <Fixed width={90}><Field label="% empty" htmlFor={`${id}-nulls`}><input id={`${id}-nulls`} type="number" min={0} max={100} value={Math.round((f.nulls ?? 0) * 100)} onChange={(e) => setField(i, j, { nulls: Math.max(0, Math.min(100, Number(e.target.value))) / 100 })} /></Field></Fixed>}
+                  {f.kind !== 'id' && <Fixed width={90}><Field label="% empty" htmlFor={`${id}-nulls`}><NumberInput id={`${id}-nulls`} whole min={0} max={100} value={Math.round((f.nulls ?? 0) * 100)} onValue={(v) => setField(i, j, { nulls: v / 100 })} /></Field></Fixed>}
                   <IconButton icon="trash" label={`Remove field ${f.name || KIND_LABEL.get(f.kind)}`} onClick={() => setTable(i, { fields: t.fields.filter((_, k) => k !== j) })} />
                 </li>
               );

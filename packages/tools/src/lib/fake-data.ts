@@ -34,7 +34,10 @@ const pick = <T>(r: Rand, a: readonly T[]): T => a[Math.floor(r() * a.length)];
 export interface Locale {
   id: string; label: string; country: string;
   first: string[]; last: string[]; cities: string[]; streets: string[];
-  /** # = digit, A = capital letter. */
+  /**
+   * # = digit, A = capital letter, _ = nothing (it uses up a random number, so that other columns stay
+   * the same for a seed). Phone numbers are from the range a country keeps for examples and films, if it has one.
+   */
   postcode: string; phone: string;
   /** Builds an address line from a number and a street. */
   address: (n: number, street: string) => string;
@@ -47,7 +50,7 @@ export const LOCALES: Locale[] = [
     last: ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez', 'Hernandez', 'Lopez', 'Gonzalez', 'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore', 'Jackson', 'Martin', 'Lee', 'Perez', 'Thompson', 'White', 'Harris', 'Sanchez', 'Clark', 'Ramirez', 'Lewis', 'Robinson', 'Walker', 'Young', 'Allen', 'King', 'Wright', 'Scott', 'Nguyen', 'Hill', 'Flores', 'Green'],
     cities: ['Springfield', 'Riverside', 'Franklin', 'Greenville', 'Bristol', 'Clinton', 'Fairview', 'Salem', 'Madison', 'Georgetown', 'Arlington', 'Ashland', 'Dover', 'Oxford', 'Jackson', 'Burlington', 'Manchester', 'Milton', 'Newport', 'Auburn'],
     streets: ['Main St', 'Oak Ave', 'Maple Dr', 'Cedar Ln', 'Pine St', 'Elm St', 'Washington Ave', 'Lake Rd', 'Hill St', 'Park Ave', 'Sunset Blvd', 'River Rd', 'Church St', 'Highland Ave', 'Mill Rd'],
-    postcode: '#####', phone: '(###) 555-####', address: (n, s) => `${n} ${s}`, domains: ['example.com', 'example.org', 'example.net'] },
+    postcode: '#####', phone: '(###) 555-__01##', address: (n, s) => `${n} ${s}`, domains: ['example.com', 'example.org', 'example.net'] },
   { id: 'en-GB', label: 'English (UK)', country: 'United Kingdom',
     first: ['Oliver', 'Amelia', 'George', 'Isla', 'Harry', 'Ava', 'Jack', 'Mia', 'Noah', 'Ivy', 'Leo', 'Lily', 'Arthur', 'Grace', 'Muhammad', 'Freya', 'Oscar', 'Emily', 'Charlie', 'Florence', 'Thomas', 'Sophie', 'Alfie', 'Evie', 'Henry', 'Poppy', 'Archie', 'Rosie', 'Theo', 'Ella'],
     last: ['Smith', 'Jones', 'Taylor', 'Brown', 'Williams', 'Wilson', 'Johnson', 'Davies', 'Patel', 'Robinson', 'Wright', 'Thompson', 'Evans', 'Walker', 'White', 'Roberts', 'Green', 'Hall', 'Wood', 'Jackson', 'Clarke', 'Khan', 'Hughes', 'Edwards', 'Turner', 'Hill', 'Moore', 'Cooper', 'Ward', 'Morris'],
@@ -65,13 +68,13 @@ export const LOCALES: Locale[] = [
     last: ['Müller', 'Schmidt', 'Schneider', 'Fischer', 'Weber', 'Meyer', 'Wagner', 'Becker', 'Schulz', 'Hoffmann', 'Schäfer', 'Koch', 'Bauer', 'Richter', 'Klein', 'Wolf', 'Schröder', 'Neumann', 'Schwarz', 'Zimmermann', 'Braun', 'Krüger', 'Hofmann', 'Hartmann', 'Lange', 'Schmitt', 'Werner', 'Krause', 'Meier', 'Lehmann'],
     cities: ['Lindenberg', 'Neustadt', 'Bergheim', 'Waldkirch', 'Rosenheim', 'Bad Homburg', 'Freiberg', 'Weiden', 'Landshut', 'Herford', 'Göttingen', 'Bamberg', 'Konstanz', 'Lüneburg', 'Marburg', 'Passau', 'Ulm', 'Fulda', 'Jena', 'Celle'],
     streets: ['Hauptstraße', 'Schulstraße', 'Gartenstraße', 'Bahnhofstraße', 'Dorfstraße', 'Bergstraße', 'Lindenstraße', 'Kirchstraße', 'Waldstraße', 'Ringstraße', 'Mühlenweg', 'Am Markt', 'Rosenweg', 'Birkenweg', 'Feldstraße'],
-    postcode: '#####', phone: '+49 30 #######', address: (n, s) => `${s} ${n}`, domains: ['example.de', 'example.com', 'example.org'] },
+    postcode: '#####', phone: '+49 30 23125____###', address: (n, s) => `${s} ${n}`, domains: ['example.de', 'example.com', 'example.org'] },
   { id: 'fr-FR', label: 'Français', country: 'France',
     first: ['Gabriel', 'Louise', 'Raphaël', 'Ambre', 'Léo', 'Jade', 'Louis', 'Alice', 'Arthur', 'Emma', 'Jules', 'Rose', 'Adam', 'Anna', 'Maël', 'Mia', 'Lucas', 'Léna', 'Hugo', 'Chloé', 'Noé', 'Inès', 'Paul', 'Juliette', 'Nathan', 'Manon', 'Tom', 'Camille', 'Théo', 'Zoé'],
     last: ['Martin', 'Bernard', 'Thomas', 'Petit', 'Robert', 'Richard', 'Durand', 'Dubois', 'Moreau', 'Laurent', 'Simon', 'Michel', 'Lefebvre', 'Leroy', 'Roux', 'David', 'Bertrand', 'Morel', 'Fournier', 'Girard', 'Bonnet', 'Dupont', 'Lambert', 'Fontaine', 'Rousseau', 'Vincent', 'Muller', 'Lefèvre', 'Faure', 'André'],
     cities: ['Saint-Martin', 'Villeneuve', 'Montreuil', 'Beaumont', 'Annecy', 'Colmar', 'Dijon', 'Nîmes', 'Rennes', 'Tours', 'Angers', 'Brest', 'Limoges', 'Nancy', 'Pau', 'Poitiers', 'Reims', 'Vannes', 'Arles', 'Chartres'],
     streets: ['rue de la Paix', 'rue Victor Hugo', 'avenue Jean Jaurès', 'rue du Moulin', 'place de l’Église', 'rue de la Gare', 'chemin des Vignes', 'rue Pasteur', 'boulevard Gambetta', 'rue des Écoles', 'allée des Tilleuls', 'rue du Château', 'rue de Paris', 'impasse des Lilas', 'rue Nationale'],
-    postcode: '#####', phone: '+33 1 ## ## ## ##', address: (n, s) => `${n} ${s}`, domains: ['example.fr', 'example.com', 'example.org'] },
+    postcode: '#####', phone: '+33 1 99 00 ____## ##', address: (n, s) => `${n} ${s}`, domains: ['example.fr', 'example.com', 'example.org'] },
   { id: 'es-ES', label: 'Español', country: 'España',
     first: ['Hugo', 'Lucía', 'Martín', 'Sofía', 'Mateo', 'Martina', 'Leo', 'María', 'Pablo', 'Julia', 'Daniel', 'Paula', 'Alejandro', 'Valeria', 'Manuel', 'Emma', 'Álvaro', 'Daniela', 'Adrián', 'Carla', 'Diego', 'Alba', 'Mario', 'Noa', 'Javier', 'Sara', 'Lucas', 'Carmen', 'Marcos', 'Elena'],
     last: ['García', 'Rodríguez', 'González', 'Fernández', 'López', 'Martínez', 'Sánchez', 'Pérez', 'Gómez', 'Martín', 'Jiménez', 'Ruiz', 'Hernández', 'Díaz', 'Moreno', 'Muñoz', 'Álvarez', 'Romero', 'Alonso', 'Gutiérrez', 'Navarro', 'Torres', 'Domínguez', 'Vázquez', 'Ramos', 'Gil', 'Ramírez', 'Serrano', 'Blanco', 'Molina'],
@@ -129,7 +132,7 @@ export const KINDS: { id: Kind; label: string }[] = [
   { id: 'constant', label: 'Fixed value' }, { id: 'ref', label: 'Reference to another table' },
 ];
 
-const pattern = (r: Rand, p: string) => p.replace(/[#A]/g, (c) => (c === '#' ? String(int(r, 0, 9)) : String.fromCharCode(65 + int(r, 0, 25))));
+const pattern = (r: Rand, p: string) => p.replace(/[#A_]/g, (c) => (c === '_' ? (r(), '') : c === '#' ? String(int(r, 0, 9)) : String.fromCharCode(65 + int(r, 0, 25))));
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 const sentence = (r: Rand, n: number) => { const w = Array.from({ length: n }, () => pick(r, LOREM)).join(' '); return w[0].toUpperCase() + w.slice(1) + '.'; };
 const dayMs = 86_400_000;
@@ -142,7 +145,8 @@ interface Person { first: string; last: string }
 
 /** A generator for one field, given the row number and the row's person. */
 function fieldGen(f: Field, loc: Locale, refs: Map<string, Value[]>): (r: Rand, i: number, p: () => Person) => Value {
-  const lo = f.min ?? 0, hi = f.max ?? 1000;
+  // With one end given, the other stays on its side: from 5,000 is 5,000 to 6,000.
+  const lo = f.min ?? ((f.max ?? 0) < 0 ? f.max! - 1000 : 0), hi = f.max ?? (lo >= 1000 ? lo + 1000 : 1000);
   switch (f.kind) {
     case 'id': return (_r, i) => (f.min ?? 1) + i;
     case 'uuid': return (r) => {
@@ -180,7 +184,7 @@ function fieldGen(f: Field, loc: Locale, refs: Map<string, Value[]>): (r: Rand, 
       };
     }
     case 'enum': { const vs = (f.values ?? []).filter((v) => v !== ''); return (r) => (vs.length ? pick(r, vs) : null); }
-    case 'words': return (r) => Array.from({ length: int(r, f.min ?? 2, f.max ?? 5) }, () => pick(r, LOREM)).join(' ');
+    case 'words': { const a = f.min ?? Math.min(2, f.max ?? 2), b = f.max ?? Math.max(5, a); return (r) => Array.from({ length: Math.max(0, int(r, Math.min(a, b), Math.max(a, b))) }, () => pick(r, LOREM)).join(' '); }
     case 'sentence': return (r) => sentence(r, int(r, 6, 14));
     case 'paragraph': return (r) => Array.from({ length: int(r, 3, 6) }, () => sentence(r, int(r, 6, 14))).join(' ');
     case 'constant': return () => f.value ?? '';
@@ -188,15 +192,19 @@ function fieldGen(f: Field, loc: Locale, refs: Map<string, Value[]>): (r: Rand, 
   }
 }
 
+/** The table and the field a reference points at. Names can have dots in them. */
+export function target(ref: string | undefined, tables: Table[]): { table: Table; field: Field } | undefined {
+  for (const table of tables) for (const field of table.fields) if (`${table.name}.${field.name}` === ref) return { table, field };
+}
+
 /** Tables in an order where every referenced table comes before the tables that refer to it. */
 export function order(tables: Table[]): Table[] {
-  const byName = new Map(tables.map((t) => [t.name, t]));
   const out: Table[] = [], seen = new Set<string>(), busy = new Set<string>();
   const visit = (t: Table) => {
     if (seen.has(t.name)) return;
     if (busy.has(t.name)) throw new Error(`Tables refer to each other in a loop (${t.name}). One of them must come first.`);
     busy.add(t.name);
-    for (const f of t.fields) if (f.kind === 'ref') { const dep = byName.get((f.ref ?? '').split('.')[0]); if (dep && dep !== t) visit(dep); }
+    for (const f of t.fields) if (f.kind === 'ref') { const dep = target(f.ref, tables)?.table; if (dep && dep !== t) visit(dep); }
     busy.delete(t.name); seen.add(t.name); out.push(t);
   };
   tables.forEach(visit);
@@ -260,9 +268,9 @@ export function render(t: Table, rows: Value[][], format: Format, opts: { create
     case 'sql': {
       const parts: string[] = [];
       if (opts.createTable) {
-        const target = (f: Field) => { const [tn, fn] = (f.ref ?? '').split('.'); return opts.tables?.find((x) => x.name === tn)?.fields.find((x) => x.name === fn); };
-        const typeOf = (f: Field) => { if (f.kind !== 'ref') return sqlType(f); const g = target(f); return g ? sqlType(g).replace(' PRIMARY KEY', '') : 'TEXT'; };
-        const cols = t.fields.map((f) => `  ${sqlIdent(f.name)} ${typeOf(f)}${f.kind === 'ref' && f.ref?.includes('.') ? ` REFERENCES ${sqlIdent(f.ref.split('.')[0])}(${sqlIdent(f.ref.split('.').slice(1).join('.'))})` : ''}`);
+        const to = (f: Field) => (f.kind === 'ref' ? target(f.ref, opts.tables ?? []) : undefined);
+        const typeOf = (f: Field) => { if (f.kind !== 'ref') return sqlType(f); const g = to(f); return g ? sqlType(g.field).replace(' PRIMARY KEY', '') : 'TEXT'; };
+        const cols = t.fields.map((f) => { const g = to(f); return `  ${sqlIdent(f.name)} ${typeOf(f)}${g ? ` REFERENCES ${sqlIdent(g.table.name)}(${sqlIdent(g.field.name)})` : ''}`; });
         parts.push(`CREATE TABLE ${sqlIdent(t.name)} (\n${cols.join(',\n')}\n);\n`);
       }
       const head = `INSERT INTO ${sqlIdent(t.name)} (${names.map(sqlIdent).join(', ')}) VALUES\n`;
@@ -323,6 +331,7 @@ function fieldFromSchema(name: string, s: Record<string, unknown>): Field {
 /** Fields from a JSON Schema for an object (or an array of objects). */
 export function fromJsonSchema(text: string): { name: string; fields: Field[] } {
   let s = JSON.parse(text) as Record<string, unknown>;
+  if (!s || typeof s !== 'object') s = {};
   if (s.type === 'array' && s.items && typeof s.items === 'object') s = s.items as Record<string, unknown>;
   const props = s.properties as Record<string, Record<string, unknown>> | undefined;
   if (!props || typeof props !== 'object') throw new Error('The schema has no "properties": it needs to describe an object.');

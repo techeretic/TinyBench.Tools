@@ -39,6 +39,46 @@ test('references point at rows that exist; values stay in their ranges; emails m
   expect(() => generateRows({ ...DEFAULT_SHAPE, tables: [{ name: 'a', rows: 1, fields: [{ name: 'x', kind: 'ref', ref: 'b.y' }] }, { name: 'b', rows: 1, fields: [{ name: 'y', kind: 'ref', ref: 'a.x' }] }] })).toThrow(/loop/);
 });
 
+test('phone numbers are from the ranges for examples, and nothing else changed for a seed', () => {
+  const phones = (locale: string) => generateRows({ seed: 's', locale, tables: [{ name: 'p', rows: 200, fields: [{ name: 'phone', kind: 'phone' }, { name: 'n', kind: 'integer' }] }] }).get('p')!;
+  for (const [locale, range] of [['en-US', /^\(\d{3}\) 555-01\d\d$/], ['en-GB', /^07700 900\d{3}$/], ['de-DE', /^\+49 30 23125\d{3}$/], ['fr-FR', /^\+33 1 99 00 \d\d \d\d$/]] as const) {
+    for (const [p] of phones(locale)) expect(p).toMatch(range);
+  }
+  expect(phones('en-US').slice(0, 3).map((r) => r[1])).toEqual([524, 663, 646]);
+});
+
+test('one end of a range is enough, and names can have dots', () => {
+  const one = (f: object) => generateRows({ seed: 's', locale: 'en-US', tables: [{ name: 't', rows: 300, fields: [{ name: 'x', kind: 'integer', ...f }] }] }).get('t')!.map((r) => r[0] as number);
+  expect(Math.min(...one({ min: 5000 }))).toBeGreaterThanOrEqual(5000);
+  expect(Math.max(...one({ max: -5 }))).toBeLessThanOrEqual(-5);
+  const words = generateRows({ seed: 's', locale: 'en-US', tables: [{ name: 't', rows: 50, fields: [{ name: 'x', kind: 'words', min: 10 }] }] }).get('t')!;
+  for (const [w] of words) expect(String(w).split(' ').length).toBeGreaterThanOrEqual(10);
+  const shape: Shape = { seed: 's', locale: 'en-US', tables: [{ name: 'b', rows: 5, fields: [{ name: 'a', kind: 'ref', ref: 'my.a.id' }] }, { name: 'my.a', rows: 5, fields: [{ name: 'id', kind: 'id' }] }] };
+  const rows = generateRows(shape).get('b')!;
+  expect(rows.every((r) => Number(r[0]) > 0)).toBe(true);
+  expect(render(shape.tables[0], rows, 'sql', { createTable: true, tables: shape.tables })).toContain('"a" INTEGER REFERENCES "my.a"("id")');
+});
+
+test('references follow a new name, and what can’t work is said instead of leaving columns empty', async ({ page }) => {
+  await openTool(page, 'fake-data-generator');
+  const generate = page.getByRole('button', { name: 'Generate' }), error = page.locator('.tool-root .error');
+  await page.getByLabel('Table name').first().fill('people');
+  await page.locator('#fd-t0-f0-name').fill('no');
+  await expect(page.locator('#fd-t1-f1-ref')).toHaveValue('people.no');
+  await generate.click();
+  await expect(page.getByTestId('fd-summary')).toContainText('100 people, 300 orders');
+  await page.locator('#fd-t0-f1-name').fill('no');
+  await generate.click();
+  await expect(error).toContainText('Every field in people needs its own name.');
+  await page.locator('#fd-t0-f1-name').fill('name');
+  await page.getByRole('button', { name: 'Remove field no' }).click();
+  await generate.click();
+  await expect(error).toContainText('Choose the field that customer_id in orders refers to.');
+  await page.locator('#fd-t1-f3-min').fill('0,5');
+  await page.locator('#fd-t1-f3-min').blur();
+  await expect(page.locator('#fd-t1-f3-min')).toHaveValue('0.5');
+});
+
 test('CSV quotes where needed, SQL escapes and batches, JSON and NDJSON parse', () => {
   const t = { name: 'notes', rows: 3, fields: [{ name: 'id', kind: 'id' as const }, { name: 'text', kind: 'constant' as const, value: 'He said "hi", it\'s fine' }, { name: 'n', kind: 'integer' as const, min: 1, max: 1, nulls: 0 }] };
   const rows = generateRows({ seed: 's', locale: 'en-US', tables: [t] }).get('notes')!;
