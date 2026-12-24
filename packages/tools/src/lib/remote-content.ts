@@ -9,18 +9,44 @@ const local = (url: string) => /^\s*(data|blob):/i.test(url) || /^\s*#/.test(url
 /** CSS that can load a file; a backslash can spell any of these another way. */
 const cssLoads = (css: string) => /url|image|@import|src|\\/i.test(css);
 
+/** Things to fill in or press. In someone else's text they could pass for part of this site. */
+const CONTROLS = 'button, textarea, select, datalist, input';
+/** Classes the renderer itself uses. Any other could borrow this site's own look or position. */
+const OWN_CLASS = /^(hljs[\w-]*|\w+_+|md-code(-bar)?|md-copy|btn|ghost|compact)$/;
+
+/**
+ * Takes out what could pass for part of this site: forms and their fields (what is typed there
+ * would go to another site), and styles for the whole page. The words inside stay. With `strict`,
+ * for text from a model, inline styles, ids and foreign classes go too, so nothing can cover the page.
+ */
+function dropControls(root: HTMLElement, strict: boolean) {
+  for (const el of root.querySelectorAll('style')) el.remove();
+  for (const el of root.querySelectorAll('form, dialog')) el.replaceWith(...el.childNodes);
+  for (const el of root.querySelectorAll(CONTROLS)) {
+    if (strict && el.matches('.md-code > .md-code-bar > button.md-copy[type="button"]')) continue;
+    if (el.matches('input[type="checkbox"]')) { el.setAttribute('disabled', ''); continue; } // a task list
+    el.remove();
+  }
+  if (!strict) return;
+  for (const el of root.querySelectorAll('[style], [id], [name], [class]')) {
+    for (const a of ['style', 'id', 'name']) el.removeAttribute(a);
+    const own = [...el.classList].filter((c) => OWN_CLASS.test(c));
+    if (own.length) el.setAttribute('class', own.join(' ')); else el.removeAttribute('class');
+  }
+}
+
 /**
  * Sanitized `html` without anything that would load from an address, except addresses in `allowed`.
  * A blocked image becomes a link to it. `blocked` lists what was taken out.
  */
-export function blockRemote(html: string, allowed: ReadonlySet<string> = new Set()): { html: string; blocked: string[] } {
+export function blockRemote(html: string, allowed: ReadonlySet<string> = new Set(), strict = false): { html: string; blocked: string[] } {
   // A document from DOMParser is inert: nothing in it loads or runs.
   const doc = new DOMParser().parseFromString(html, 'text/html');
+  dropControls(doc.body, strict);
   const blocked = new Set<string>();
   const stop = (what: string) => { if (allowed.has(what)) return false; blocked.add(what); return true; };
   for (const el of doc.body.querySelectorAll('*')) {
     const tag = el.localName.toLowerCase();
-    if (tag === 'style') { if (cssLoads(el.textContent ?? '') && stop(el.textContent!)) el.remove(); continue; }
     if (el.hasAttribute('style') && cssLoads(el.getAttribute('style')!) && stop(el.getAttribute('style')!)) el.removeAttribute('style');
     let image = '';
     for (const a of [...el.attributes]) {

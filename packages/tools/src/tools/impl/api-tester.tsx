@@ -4,7 +4,7 @@ import JsonView from '../../components/JsonView';
 import KVTable from '../../components/KVTable';
 import NetworkNote from '../../components/NetworkNote';
 import {
-  METHODS, STATUS_TEXT, build, emptyAuth, emptyReq, explainFailure, fromCurl, isForbiddenHeader, isSecretName, joinUrl, mask, maskedUrl, splitUrl, stripSecrets, toCurl, toFetchCode,
+  METHODS, STATUS_TEXT, build, emptyAuth, emptyReq, explainFailure, fromCurl, isForbiddenHeader, isSecret, isSecretName, joinUrl, mask, maskedUrl, splitUrl, redactRows, redactItem, redact, toCurl, toFetchCode,
   type ApiReq, type AuthType, type BodyType, type FetchProblem, type HistoryItem, type KV, type Method, type MultipartFile,
 } from '../../lib/api-request';
 
@@ -23,7 +23,6 @@ interface Res {
 }
 
 const read = <T,>(k: string, fallback: T): T => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : fallback; } catch { return fallback; } };
-const stripEnv = (env: KV[]) => env.map((e) => (isSecretName(e.k) ? { ...e, v: '' } : e));
 const SAMPLE: ApiReq = { ...emptyReq(), url: 'https://httpbin.org/get?hello=world' };
 
 export default function ApiTester() {
@@ -46,13 +45,20 @@ export default function ApiTester() {
   const imageUrl = useRef('');
 
   useEffect(() => {
-    setReq({ ...emptyReq(), ...read<Partial<ApiReq>>(DRAFT, SAMPLE) });
-    setEnv(read<KV[]>(ENV, [{ on: true, k: 'baseUrl', v: 'https://httpbin.org' }]));
-    setHistory(read<HistoryItem[]>(HISTORY, []));
-    setSaveSecrets(localStorage.getItem(SAVE_SECRETS) === 'on');
+    // Earlier versions kept some credentials with saving turned off: they are taken out here.
+    const keep = localStorage.getItem(SAVE_SECRETS) === 'on';
+    const draft = { ...emptyReq(), ...read<Partial<ApiReq>>(DRAFT, SAMPLE) };
+    const vars = read<KV[]>(ENV, [{ on: true, k: 'baseUrl', v: 'https://httpbin.org' }]);
+    const past = read<HistoryItem[]>(HISTORY, []);
+    const kept = keep ? past : past.map(redactItem);
+    if (kept.length && !keep) localStorage.setItem(HISTORY, JSON.stringify(kept));
+    setReq(keep ? draft : redact(draft));
+    setEnv(keep ? vars : redactRows(vars));
+    setHistory(kept);
+    setSaveSecrets(keep);
   }, []);
-  useEffect(() => { if (req) localStorage.setItem(DRAFT, JSON.stringify(saveSecrets ? req : stripSecrets(req))); }, [req, saveSecrets]);
-  useEffect(() => { if (req) localStorage.setItem(ENV, JSON.stringify(saveSecrets ? env : stripEnv(env))); }, [env, saveSecrets, req]);
+  useEffect(() => { if (req) localStorage.setItem(DRAFT, JSON.stringify(saveSecrets ? req : redact(req))); }, [req, saveSecrets]);
+  useEffect(() => { if (req) localStorage.setItem(ENV, JSON.stringify(saveSecrets ? env : redactRows(env))); }, [env, saveSecrets, req]);
   useEffect(() => () => { abort.current?.abort(); if (imageUrl.current) URL.revokeObjectURL(imageUrl.current); }, []);
 
   const built = useMemo(() => (req ? build(req, env, files) : null), [req, env, files]);
@@ -61,8 +67,8 @@ export default function ApiTester() {
   const set = (patch: Partial<ApiReq>) => setReq({ ...req, ...patch });
   const { base, params, hash } = splitUrl(req.url);
 
-  const send = async (r: ApiReq = req) => {
-    const b = r === req ? built : build(r, env, files);
+  const send = async (r: ApiReq = req, attached: MultipartFile[] = files) => {
+    const b = r === req && attached === files ? built : build(r, env, attached);
     if (b.problems.length || busy) return;
     abort.current?.abort();
     const ctrl = new AbortController();
@@ -70,7 +76,8 @@ export default function ApiTester() {
     setBusy(true); setRes(null); setFailure(null); setSearch(''); setAnnounce('Sending…');
     if (imageUrl.current) { URL.revokeObjectURL(imageUrl.current); imageUrl.current = ''; }
     const t0 = performance.now();
-    const item: HistoryItem = { id: Date.now(), at: Date.now(), req: saveSecrets ? r : stripSecrets(r) };
+    const sent: HistoryItem = { id: Date.now(), at: Date.now(), req: r, partial: r.bodyType === 'multipart' && attached.length > 0 };
+    const item = saveSecrets ? sent : redactItem(sent);
     try {
       const response = await fetch(b.url, { method: b.method, headers: b.headers, body: b.body, signal: ctrl.signal, credentials: 'omit', cache: 'no-store', redirect: 'follow' });
       const buf = await response.arrayBuffer();
@@ -104,6 +111,18 @@ export default function ApiTester() {
     });
   };
 
+  /** A request from the history. The files attached now belong to another request, so they never go with it. */
+  const load = (h: HistoryItem, again: boolean) => {
+    const r: ApiReq = { ...emptyReq(), ...h.req, auth: { ...emptyAuth(), ...h.req.auth } };
+    setReq(r); setFiles([]);
+    if (h.partial) {
+      // Not sent: an empty password or a missing file could overwrite something on the server.
+      setRes(null); setTab('body');
+      setFailure({ title: 'This request isn’t complete.', points: ['Files, and secret-looking values in the body, aren’t saved. Add them again under Body, then press Send.'] });
+      setAnnounce('This request isn’t complete.');
+    } else if (again) send(r, []);
+  };
+
   const importCurl = () => {
     try {
       const { req: r, warnings } = fromCurl(curlText);
@@ -114,7 +133,7 @@ export default function ApiTester() {
   };
 
   const clearHistory = () => { setHistory([]); localStorage.removeItem(HISTORY); };
-  const toggleSecrets = (on: boolean) => { setSaveSecrets(on); localStorage.setItem(SAVE_SECRETS, on ? 'on' : 'off'); if (!on) { const h = history.map((x) => ({ ...x, req: stripSecrets(x.req) })); setHistory(h); localStorage.setItem(HISTORY, JSON.stringify(h)); } };
+  const toggleSecrets = (on: boolean) => { setSaveSecrets(on); localStorage.setItem(SAVE_SECRETS, on ? 'on' : 'off'); if (!on) { const h = history.map(redactItem); setHistory(h); localStorage.setItem(HISTORY, JSON.stringify(h)); } };
 
   const on = (rows: KV[]) => rows.filter((r) => r.on && r.k).length;
   const tabs: { value: Tab; label: string }[] = [
@@ -170,7 +189,7 @@ export default function ApiTester() {
                 onChange={(rows) => set({ url: joinUrl(base, rows.map((r) => [r.k, r.v]), hash) })} />
             )}
             {tab === 'headers' && (
-              <KVTable label="Header" rows={req.headers} onChange={(headers) => set({ headers })} keyPlaceholder="Header" secret={(r) => isSecretName(r.k)}
+              <KVTable label="Header" rows={req.headers} onChange={(headers) => set({ headers })} keyPlaceholder="Header" secret={(r) => isSecretName(r.k) || isSecret(r.k, r.v)}
                 note={(r) => (r.k && isForbiddenHeader(r.k) ? `Browsers don’t let web pages set ${r.k}; it won’t be sent.` : null)} />
             )}
             {tab === 'auth' && (
@@ -206,10 +225,10 @@ export default function ApiTester() {
                     )}
                   </>
                 )}
-                {req.bodyType === 'form' && <KVTable label="Form field" rows={req.form} onChange={(form) => set({ form })} />}
+                {req.bodyType === 'form' && <KVTable label="Form field" rows={req.form} onChange={(form) => set({ form })} secret={(r) => isSecretName(r.k)} />}
                 {req.bodyType === 'multipart' && (
                   <>
-                    <KVTable label="Multipart field" rows={req.multipart} onChange={(multipart) => set({ multipart })} />
+                    <KVTable label="Multipart field" rows={req.multipart} onChange={(multipart) => set({ multipart })} secret={(r) => isSecretName(r.k)} />
                     {files.map((f, i) => (
                       <Row key={i} align="center">
                         <input aria-label={`File field ${i + 1} name`} value={f.k} onChange={(e) => setFiles(files.map((x, j) => (j === i ? { ...x, k: e.target.value } : x)))} />
@@ -223,13 +242,14 @@ export default function ApiTester() {
                     </Row>
                   </>
                 )}
+                {req.bodyType !== 'none' && !saveSecrets && <Note>Values that look secret, like a password or a token, aren’t saved: they are gone after a reload unless you turn on saving credentials below.</Note>}
                 {req.method === 'GET' || req.method === 'HEAD' ? req.bodyType !== 'none' && <Note>{req.method} requests can’t carry a body in a browser. Switch the method to send it.</Note> : null}
               </Stack>
             )}
             {tab === 'vars' && (
               <Stack>
                 <Note>Use <code>{'{{name}}'}</code> in the URL, headers, auth or body. Values are swapped in when you send.</Note>
-                <KVTable label="Variable" rows={env} onChange={setEnv} secret={(r) => isSecretName(r.k)} />
+                <KVTable label="Variable" rows={env} onChange={setEnv} secret={(r) => isSecretName(r.k) || isSecret(r.k, r.v)} />
               </Stack>
             )}
             {built.problems.map((p) => <ErrorText key={p}>{p}</ErrorText>)}
@@ -289,7 +309,7 @@ export default function ApiTester() {
               <h2 className="api-h">History</h2>
               {history.length > 0 && <Fixed push><Button compact icon="trash" onClick={clearHistory}>Clear all</Button></Fixed>}
             </Row>
-            <Checkbox label="Save credentials (auth, secret-looking headers and variables) in this browser" checked={saveSecrets} onChange={(e) => toggleSecrets(e.target.checked)} />
+            <Checkbox label="Save credentials (auth, and values that look secret) in this browser" checked={saveSecrets} onChange={(e) => toggleSecrets(e.target.checked)} />
             {history.length === 0 ? <Note>Requests you send show up here. They are kept in this browser only.</Note> : (
               <ul className="api-history">
                 {history.map((h) => (
@@ -301,8 +321,8 @@ export default function ApiTester() {
                       <span className="api-hh">{h.req.headers.filter((x) => x.on && x.k).map((x) => `${x.k}: ${!x.v && isSecretName(x.k) ? '•••• (not saved)' : mask(x.k, x.v)}`).join(' · ')}</span>
                     )}
                     <span className="api-hact">
-                      <Button compact onClick={() => { setReq({ ...emptyReq(), ...h.req, auth: { ...emptyAuth(), ...h.req.auth } }); setFiles([]); }}>Load</Button>
-                      <Button compact onClick={() => { const r = { ...emptyReq(), ...h.req }; setReq(r); send(r); }} aria-label={`Run again: ${h.req.method} ${maskedUrl(h.req.url)}`}>Run again</Button>
+                      <Button compact onClick={() => load(h, false)}>Load</Button>
+                      <Button compact onClick={() => load(h, true)} aria-label={`Run again: ${h.req.method} ${maskedUrl(h.req.url)}`}>Run again</Button>
                     </span>
                   </li>
                 ))}
