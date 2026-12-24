@@ -22,5 +22,7 @@
   "gpuTooSmall": "Dieses Modell passt nicht in den Grafikchip dieses Geräts.",
   "noSpace": "Nicht genug freier Speicherplatz für dieses Modell: Es braucht {need}, und der Browser erlaubt noch {have}.",
   "stopped": "Der Download wurde abgebrochen.",
-  "notStarted": "Das Modell konnte nicht gestartet werden."
+  "notStarted": "Das Modell konnte nicht gestartet werden.",
+  "needed": "Lade zuerst oben das Modell herunter.",
+  "starting": "Modell wird gestartet …"
 }

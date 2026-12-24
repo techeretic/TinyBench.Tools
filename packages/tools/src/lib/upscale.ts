@@ -1,11 +1,16 @@
 // Image Upscaler (TOOL-110): 4× super-resolution in overlapping tiles. The models always
 // enlarge 4×; 2× (and results capped to the canvas limit) are made by enlarging 4× and then
 // scaling each tile down, so they keep the model's detail.
+import { messages } from '../i18n';
+import en from '../i18n/en/image-upscaler';
 import type { ModelSession } from './ai-runtime';
+import { Stopped } from './stopped';
+
+const t = messages('image-upscaler', en);
 
 export const UPSCALE_MODELS = {
-  photo: { id: 'upscale-photo-v1', label: 'Photo' },
-  art: { id: 'upscale-art-v1', label: 'Illustration' },
+  photo: { id: 'upscale-photo-v1' },
+  art: { id: 'upscale-art-v1' },
 } as const;
 export type UpscaleKind = keyof typeof UPSCALE_MODELS;
 
@@ -76,7 +81,7 @@ const canvas = (w: number, h: number) => {
 export function memoryMessage(e: unknown): string {
   const m = (e as Error)?.message ?? String(e);
   return /alloc|memory|out of range|OOM|buffer/i.test(m)
-    ? 'This device ran out of memory while enlarging the image. Try 2× instead of 4×, crop the image first, or use a computer.'
+    ? t('noMemory')
     : m;
 }
 
@@ -101,7 +106,7 @@ export async function upscale(image: ImageBitmap, p: Plan, session: ModelSession
   let done = 0;
   for (let ty = 0; ty < p.inH; ty += STEP) {
     for (let tx = 0; tx < p.inW; tx += STEP) {
-      if (stop?.()) throw new Error('Stopped.');
+      if (stop?.()) throw new Stopped();
       const input = tileInput(data, p.inW, p.inH, tx - PAD, ty - PAD);
       const res = await session.run({ [session.inputs[0]]: { type: 'float32', dims: [1, 3, TILE, TILE], data: input } }, [session.outputs[0]]);
       const cw = Math.min(STEP, p.inW - tx), ch = Math.min(STEP, p.inH - ty);

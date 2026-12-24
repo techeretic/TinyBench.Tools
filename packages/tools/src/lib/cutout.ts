@@ -2,6 +2,11 @@
 // into an alpha mask, and the mask plus a background into the final picture. The model itself
 // runs through ModelSession (ai-runtime.ts).
 
+import { messages } from '../i18n';
+import imageEn from '../i18n/en/image';
+
+const ti = messages('image', imageEn);
+
 /** How a background removal model wants its input, and how to read its output. */
 export interface CutoutModel {
   id: string;
@@ -76,7 +81,7 @@ function canvas(w: number, h: number) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const ctx = c.getContext('2d', { willReadFrequently: true });
-  if (!ctx) throw new Error('This browser could not create an image of that size.');
+  if (!ctx) throw new Error(ti('tooBig'));
   return { c, ctx };
 }
 

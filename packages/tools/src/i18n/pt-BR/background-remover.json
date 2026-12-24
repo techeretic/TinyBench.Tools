@@ -1,0 +1,43 @@
+{
+  "quick": "Rápido (modelo pequeno)",
+  "fine": "Bordas finas (precisa de WebGPU)",
+  "quickNote": "Funciona em qualquer dispositivo, em cerca de um segundo por foto. As bordas de cabelos e pelos ficam mais suaves.",
+  "fineNote": "Bordas mais nítidas em cabelos, pelos e detalhes finos. Precisa de um chip gráfico que o navegador possa usar (WebGPU).",
+  "drop": "Solte fotos aqui ou <u>escolha</u>",
+  "dropMore": {
+    "one": "{n} imagem adicionada: solte mais ou <u>escolha</u>",
+    "other": "{n} imagens adicionadas: solte mais ou <u>escolha</u>"
+  },
+  "run": "Remover fundo",
+  "runMany": {
+    "other": "Remover fundos ({n} fotos)"
+  },
+  "removing": "Removendo o fundo: {done} de {total}…",
+  "fineFailed": "“Bordas finas” não conseguiu iniciar no chip gráfico deste dispositivo. Use “Rápido”.",
+  "noMemory": "Este dispositivo ficou sem memória para esse modelo. Tente “Rápido”.",
+  "result": "{name} sem o fundo",
+  "compare": "Antes / depois",
+  "afterShare": "{percent}% depois",
+  "hardness": "Dureza da borda",
+  "shift": "Expandir ou encolher a borda",
+  "transparent": "Transparente",
+  "blurred": "Foto desfocada",
+  "image": "Imagem",
+  "backgroundColor": "Cor do fundo",
+  "blur": "Desfoque",
+  "dropBackground": "Solte uma imagem de fundo ou <u>escolha</u>",
+  "dropAnotherBackground": "Imagem de fundo escolhida: solte outra ou <u>escolha</u>",
+  "backgroundUnreadable": "Não foi possível ler essa imagem de fundo.",
+  "scaled": "Esta foto tem {w}×{h}. Ela é salva com {newW}×{newH}, o maior tamanho que todos os navegadores conseguem mostrar, inclusive os de celular.",
+  "downloadAll": {
+    "other": "Baixar tudo ({n}, ZIP)"
+  },
+  "sendOne": "Abrir em:",
+  "sendMany": "Abrir todas em:",
+  "toResizer": "Redimensionar imagens",
+  "toCompressor": "Comprimir imagens",
+  "usedQuick": "rápido",
+  "usedFine": "bordas finas",
+  "resultFile": "{name}.sem-fundo.{ext}",
+  "zipFile": "sem-fundo.zip"
+}

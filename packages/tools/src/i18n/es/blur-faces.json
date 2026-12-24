@@ -1,0 +1,65 @@
+{
+  "plates": "Buscar también matrículas (placas)",
+  "platesNote": "La detección de matrículas es menos fiable que la de caras: revisa todas las matrículas y dibuja un recuadro sobre las que no se hayan detectado.",
+  "drop": "Suelta fotos o <u>elígelas</u>",
+  "dropMore": {
+    "one": "{n} foto añadida: suelta más o <u>elígelas</u>",
+    "other": "{n} fotos añadidas: suelta más o <u>elígelas</u>"
+  },
+  "unreadable": "No se pudo leer {name}.",
+  "choose": "Elige una foto.",
+  "find": "Buscar caras",
+  "findMany": {
+    "other": "Buscar caras ({n} fotos)"
+  },
+  "findBoth": "Buscar caras y matrículas",
+  "findBothMany": {
+    "other": "Buscar caras y matrículas ({n} fotos)"
+  },
+  "needsModel": "Primero descarga arriba el modelo o dibuja recuadros a mano.",
+  "progress": "Progreso de la detección",
+  "starting": "Iniciando el detector…",
+  "findingFaces": "Buscando caras…",
+  "findingFacesIn": "Buscando caras en la foto {photo} de {total}…",
+  "findingPlates": "Buscando matrículas…",
+  "findingPlatesIn": "Buscando matrículas en la foto {photo} de {total}…",
+  "found": {
+    "one": "Se encontró {n} cara. Haz clic en un recuadro para dejar esa zona sin cubrir, o arrastra sobre la foto para cubrir más.",
+    "other": "Se encontraron {n} caras. Haz clic en un recuadro para dejar esa zona sin cubrir, o arrastra sobre la foto para cubrir más."
+  },
+  "foundBoth": {
+    "one": "Resultado: {n} cara y {plates}. Haz clic en un recuadro para dejar esa zona sin cubrir, o arrastra sobre la foto para cubrir más.",
+    "other": "Resultado: {n} caras y {plates}. Haz clic en un recuadro para dejar esa zona sin cubrir, o arrastra sobre la foto para cubrir más."
+  },
+  "platesFound": {
+    "one": "{n} matrícula",
+    "other": "{n} matrículas"
+  },
+  "byHand": "Arrastra sobre la foto para cubrir una zona a mano.",
+  "preview": "{name}, con las zonas seleccionadas cubiertas",
+  "face-on": "Cara {number}: cubierta",
+  "face-off": "Cara {number}: sin cubrir",
+  "plate-on": "Matrícula {number}: cubierta",
+  "plate-off": "Matrícula {number}: sin cubrir",
+  "manual-on": "Tu recuadro {number}: cubierto",
+  "selectToRemove": "Selecciona para quitar el recuadro",
+  "selectToLeave": "Zona cubierta: selecciona para dejarla sin cubrir",
+  "selectToCover": "Zona sin cubrir: selecciona para cubrirla",
+  "coverWith": "Cubrir con",
+  "blur": "Desenfoque",
+  "pixelate": "Pixelado",
+  "fill": "Color sólido",
+  "coverColor": "Color para cubrir",
+  "strength": "Intensidad",
+  "metadata": "Las fotos se guardan sin la ubicación ni los datos de la cámara.",
+  "scaled": "Las fotos muy grandes se guardan a unos 16 MP, el máximo que los navegadores de los teléfonos pueden manejar de forma fiable.",
+  "unchecked": {
+    "one": "Esta foto no se ha revisado, así que puede haber caras sin cubrir en ella: {names}",
+    "other": "Estas fotos no se han revisado, así que puede haber caras sin cubrir en ellas: {names}"
+  },
+  "uncheckedHelp": "Pulsa «Buscar caras» para revisarlas, cubre las caras a mano o elige qué guardar.",
+  "saveChecked": "Guardar solo las fotos revisadas",
+  "saveAnyway": "Guardar todas de todos modos",
+  "blurredFile": "{name}-cubierta.{ext}",
+  "zipFile": "fotos-cubiertas.zip"
+}

@@ -1378,6 +1378,293 @@
           "a": "Ajustada (solo el margen que elijas), cuadrado, vertical 4:5, 16:9 para diapositivas y video, 9:16 para historias, 4:3 y una forma ancha de tarjeta de enlace. La captura queda centrada y el fondo llena el resto."
         }
       ]
+    },
+    "object-eraser": {
+      "name": "Borrar objetos de fotos",
+      "summary": "Quita personas, objetos, cables e imperfecciones de tus fotos con IA en tu dispositivo.",
+      "description": "Pinta sobre todo lo que quieras que desaparezca, como una persona al fondo, un cable eléctrico, un letrero o una imperfección, y un modelo de IA rellena la zona con lo que podría haber detrás. Funciona en tu navegador, así que tu foto nunca se sube. Cada zona se rellena con la resolución de la propia foto y se integra en ella, así que la foto conserva su tamaño completo. Deshaz y rehaz, compara con la original, acércate para ver los detalles y descarga la foto editada.",
+      "keywords": [
+        "borrar objetos de fotos",
+        "eliminar objetos de una foto",
+        "quitar personas de una foto",
+        "borrar personas de fotos",
+        "borrador de fotos",
+        "quitar cosas de una foto",
+        "quitar cables de una foto",
+        "quitar manchas de una foto",
+        "borrar texto de una imagen",
+        "retocar fotos",
+        "eliminar objetos con ia",
+        "inpainting"
+      ],
+      "howTo": [
+        "Descarga una sola vez el modelo de relleno; después se usa sin conexión.",
+        "Suelta una foto y ajusta el tamaño del pincel; acércate para las cosas pequeñas.",
+        "Pinta sobre lo que quieras quitar y suelta: la zona se rellena. Deshaz si hace falta, compara con la original y descarga la foto."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi foto?",
+          "a": "No. El modelo funciona en tu navegador, así que la foto nunca sale de tu dispositivo. Solo se descarga el modelo, una sola vez."
+        },
+        {
+          "q": "¿Pierde calidad la foto?",
+          "a": "No. Solo se rellena la zona alrededor de lo que pintas, con la resolución de la propia foto si la zona es pequeña, y se integra en la imagen; el resto de la foto no cambia. Las fotos de más de 16 megapíxeles se reducen a ese tamaño, el máximo que pueden editar los teléfonos."
+        },
+        {
+          "q": "¿Con qué funciona mejor?",
+          "a": "Con cosas sobre un fondo bastante uniforme: personas o vehículos a lo lejos, cables contra el cielo, basura en el césped, manchas e imperfecciones. Pinta un poco más allá de los bordes e incluye las sombras. Las zonas grandes o los fondos con mucho detalle pueden necesitar una segunda pasada; siempre puedes deshacer."
+        },
+        {
+          "q": "¿Qué modelo usa?",
+          "a": "Un modelo abierto para rellenar zonas de una imagen (Apache-2.0), con pesos de 8 bits y unos 88 MB, que funciona en el procesador."
+        }
+      ]
+    },
+    "portrait-blur": {
+      "name": "Desenfocar el fondo de una foto",
+      "summary": "Desenfoca el fondo de cualquier foto como con un objetivo de retrato, con IA que calcula la profundidad en tu dispositivo.",
+      "description": "Dale a cualquier foto el aspecto de un objetivo de retrato: un modelo de profundidad con IA calcula a qué distancia está cada parte de la foto, y el fondo recibe un desenfoque suave que aumenta con la distancia, mientras que lo que tocas queda nítido. Funciona en tu navegador, así que tu foto nunca se sube. Ajusta la intensidad del desenfoque y lo gradual que es la transición, revisa el mapa de profundidad, haz más nítidos los bordes del sujeto si quieres y descarga un JPEG o PNG a resolución completa.",
+      "keywords": [
+        "desenfocar fondo de foto",
+        "difuminar fondo",
+        "fondo borroso",
+        "poner fondo borroso a una foto",
+        "modo retrato",
+        "efecto bokeh",
+        "profundidad de campo",
+        "desenfoque de fondo",
+        "foto con fondo desenfocado",
+        "mapa de profundidad",
+        "desenfocar imagen",
+        "desenfocar fondo con ia"
+      ],
+      "howTo": [
+        "Descarga una sola vez el modelo de profundidad; después se usa sin conexión.",
+        "Suelta una foto: se enfoca el sujeto más cercano. Toca cualquier otro punto para enfocar ahí.",
+        "Ajusta la intensidad del desenfoque y la transición, revisa el mapa de profundidad si quieres y descarga la foto como JPEG o PNG."
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube mi foto?",
+          "a": "No. El modelo de profundidad funciona en tu navegador, así que la foto nunca sale de tu dispositivo. Solo se descarga el modelo, una sola vez."
+        },
+        {
+          "q": "¿Cómo sabe qué debe desenfocar?",
+          "a": "Un modelo de profundidad calcula lo cerca que está cada parte de la foto. Lo que está a la distancia que enfocas queda nítido; lo que está más lejos se desenfoca cada vez más, y lo que está más cerca, solo un poco, de forma muy parecida a un objetivo real."
+        },
+        {
+          "q": "¿Para qué sirven los controles?",
+          "a": "«Intensidad del desenfoque» define lo borroso que queda el fondo más lejano. «Transición» define lo gradual que es el desenfoque al alejarse del punto enfocado: un valor bajo produce un corte brusco y uno alto, un cambio suave. «Bordes del sujeto más nítidos» añade un modelo pequeño que reconoce al sujeto para que el pelo y los contornos queden nítidos."
+        },
+        {
+          "q": "¿Pierde resolución la foto?",
+          "a": "No. Se guarda a tamaño completo, hasta 16 megapíxeles, el máximo que pueden mostrar los teléfonos; las fotos más grandes se reducen a ese tamaño."
+        },
+        {
+          "q": "¿Qué modelo usa?",
+          "a": "Un modelo de profundidad abierto (Apache-2.0), con pesos de 8 bits y unos 26 MB, que funciona en el procesador."
+        }
+      ]
+    },
+    "background-remover": {
+      "name": "Quitar el fondo de una imagen",
+      "summary": "Quita el fondo de tus fotos en tu dispositivo, con IA. PNG transparente o un fondo nuevo.",
+      "description": "Recorta el sujeto de una foto (una persona, un producto, una mascota) con un modelo de IA que funciona en tu navegador, así que tus fotos nunca se suben. Guarda un PNG o WebP transparente, o coloca el sujeto sobre un color sólido, una copia desenfocada de la original o una imagen tuya. Ajusta el borde, compara el antes y el después y procesa varias fotos de una vez en un solo ZIP.",
+      "keywords": [
+        "quitar fondo a una imagen",
+        "eliminar fondo de una foto",
+        "borrar fondo de imagen",
+        "quitar fondo",
+        "fondo transparente",
+        "convertir imagen a png sin fondo",
+        "png transparente",
+        "recortar imagen sin fondo",
+        "cambiar fondo de foto",
+        "fondo de foto de producto",
+        "quitar fondo con ia",
+        "quitar fondo sin conexión"
+      ],
+      "howTo": [
+        "Elige «Rápido» (un modelo pequeño que funciona en cualquier dispositivo) o «Bordes finos» (un modelo más grande que necesita WebGPU) y descarga el modelo una sola vez.",
+        "Suelta una o varias fotos y pulsa «Quitar fondo».",
+        "Ajusta el borde y elige un fondo transparente, de color, desenfocado o con una imagen. Después descarga el resultado, guarda todos en un ZIP o envíalo a otra herramienta."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "¿Qué modelo me conviene?",
+          "a": "«Rápido» es un modelo pequeño (unos 4 MB) que funciona en cualquier dispositivo en más o menos un segundo por foto; los bordes del pelo quedan más suaves. «Bordes finos» es un modelo más grande (unos 110 MB) que conserva los mechones de pelo y los detalles finos, y necesita WebGPU (el acceso del navegador al chip gráfico), que tienen la mayoría de los navegadores de escritorio recientes. Los dos se descargan gratis una sola vez y después funcionan sin conexión."
+        },
+        {
+          "q": "¿De qué tamaño pueden ser mis fotos?",
+          "a": "De cualquier tamaño que tu navegador pueda abrir. Los resultados se guardan a tamaño completo hasta 16 megapíxeles; las fotos más grandes se reducen a ese tamaño, porque los navegadores de los teléfonos no pueden mostrar nada mayor. La página te avisa cuando eso ocurre."
+        },
+        {
+          "q": "El borde no queda del todo bien. ¿Qué puedo hacer?",
+          "a": "Sube «Dureza del borde» para un corte limpio (productos, logotipos) o bájala para el pelo suave. Usa «Ampliar o reducir el borde» para recuperar un borde recortado de más o quitar un halo fino del fondo anterior. «Bordes finos» da resultados más limpios en el pelo que «Rápido»."
+        }
+      ]
+    },
+    "blur-faces": {
+      "name": "Desenfocar caras y matrículas",
+      "summary": "Encuentra y desenfoca caras y matrículas (placas) en tus fotos antes de compartirlas, en tu dispositivo.",
+      "description": "Desenfoca, pixela o cubre caras y matrículas (placas) en tus fotos antes de publicarlas o enviarlas. Un pequeño modelo de IA encuentra las caras (y, si quieres, las matrículas) en tu navegador, así que las fotos nunca se suben. Deja cualquier cara sin cubrir con un clic, dibuja recuadros sobre cualquier otra cosa y guarda. Además, las fotos se guardan sin la ubicación ni los datos de la cámara. Funciona con varias fotos a la vez.",
+      "keywords": [
+        "desenfocar caras",
+        "difuminar caras en fotos",
+        "pixelar cara",
+        "pixelar caras en fotos",
+        "tapar caras en fotos",
+        "borrar matrícula de una foto",
+        "difuminar placas de autos",
+        "pixelar matrícula",
+        "anonimizar fotos",
+        "ocultar rostros",
+        "censurar caras",
+        "quitar gps de una foto"
+      ],
+      "howTo": [
+        "Descarga una sola vez el modelo de caras (unos 0,2 MB); marca «Buscar también matrículas (placas)» para el modelo de matrículas.",
+        "Suelta fotos y pulsa «Buscar caras»; cada cara encontrada recibe un recuadro y queda cubierta.",
+        "Haz clic en un recuadro para dejar esa cara sin cubrir, arrastra para cubrir más y descarga la foto."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "¿Encuentra todas las caras?",
+          "a": "Encuentra caras nítidas de la mayoría de los tamaños, incluidas las pequeñas de las fotos de grupo, que busca en partes superpuestas de la foto. Las caras giradas, diminutas o parcialmente ocultas pueden pasar desapercibidas, así que revisa el resultado y dibuja un recuadro sobre lo que no se haya detectado."
+        },
+        {
+          "q": "¿Se puede deshacer un desenfoque?",
+          "a": "No. La zona cubierta se reduce a unos pocos píxeles y se vuelve a ampliar, así que el detalle desaparece del archivo guardado, no solo queda oculto. Para tener la mayor certeza posible, usa «Color sólido»."
+        },
+        {
+          "q": "¿Y los datos de ubicación?",
+          "a": "Las fotos se guardan como archivos de imagen nuevos, sin metadatos: no se incluyen la ubicación GPS, la cámara, la fecha ni otros datos EXIF."
+        }
+      ]
+    },
+    "image-to-text": {
+      "name": "Extraer texto de imágenes (OCR)",
+      "summary": "Copia el texto de capturas de pantalla, fotos y escaneos, en tu dispositivo. Conserva las líneas y las tablas sencillas.",
+      "description": "Lee el texto de una captura de pantalla, la foto de una página o una imagen escaneada con OCR (reconocimiento óptico de caracteres) que funciona en tu navegador, así que la imagen nunca se sube. Se conservan los saltos de línea y los párrafos, y las tablas sencillas se pueden copiar como CSV. Copia el texto o guárdalo como .txt o Markdown. Funciona en español, inglés y decenas de idiomas más; cada uno se descarga una sola vez, cuando lo eliges por primera vez.",
+      "keywords": [
+        "extraer texto de imagen",
+        "imagen a texto",
+        "pasar imagen a texto",
+        "ocr",
+        "copiar texto de una imagen",
+        "convertir foto a texto",
+        "captura de pantalla a texto",
+        "sacar texto de una foto",
+        "escanear texto",
+        "convertir imagen en texto",
+        "ocr sin conexión",
+        "extraer tabla de una imagen"
+      ],
+      "howTo": [
+        "Elige el idioma del texto y descarga una sola vez sus datos de reconocimiento (los del inglés ocupan unos 4 MB).",
+        "Suelta, pega o elige una o varias imágenes y pulsa «Leer texto».",
+        "Copia el texto o guárdalo como .txt, .md o, si hay tablas, .csv."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "¿Qué tan preciso es?",
+          "a": "Muy bueno con capturas de pantalla y escaneos limpios, bueno con fotos claras de páginas impresas, y flojo con la escritura a mano, las páginas curvadas y el texto diminuto o borroso. En las fotos, llena el encuadre con la página y mantenla recta y bien iluminada. La confianza que aparece debajo del resultado es una estimación del propio motor de reconocimiento."
+        },
+        {
+          "q": "¿Puede leer tablas?",
+          "a": "Las sencillas, sí: cuando varias líneas se dividen en el mismo número de columnas, «Copiar como tabla» te da CSV para una hoja de cálculo, y la descarga en Markdown lo escribe como tabla. Las tablas con celdas combinadas o texto en varias líneas pueden necesitar retoques."
+        },
+        {
+          "q": "¿Qué idiomas lee?",
+          "a": "Inglés y más de treinta idiomas más, entre ellos español, francés, alemán, portugués, italiano, neerlandés, polaco, ruso, ucraniano, árabe, hebreo, hindi, chino, japonés, coreano, tailandés y vietnamita. Elige el idioma antes de leer; cada uno es una descarga pequeña (1–4 MB) que se guarda en este navegador."
+        }
+      ]
+    },
+    "image-upscaler": {
+      "name": "Ampliar imágenes con IA",
+      "summary": "Amplía fotos e ilustraciones 2× o 4× con IA que añade detalle real, en tu dispositivo.",
+      "description": "Haz más grandes y nítidas las imágenes pequeñas o borrosas con un modelo de IA de superresolución que funciona en tu navegador, así que la imagen nunca se sube. A diferencia de un cambio de tamaño normal, que solo estira los píxeles, el modelo completa bordes y texturas y limpia el ruido y los bloques de compresión. Elige el modelo de fotos para fotos y capturas de pantalla, o el de ilustraciones para dibujos y anime. Compara el antes y el después en píxeles reales y guarda el resultado como PNG, JPEG o WebP.",
+      "keywords": [
+        "ampliar imagen",
+        "ampliar imagen sin perder calidad",
+        "agrandar imagen",
+        "aumentar resolución de imagen",
+        "mejorar calidad de imagen",
+        "mejorar calidad de una foto",
+        "escalar imagen con ia",
+        "aumentar tamaño de imagen",
+        "superresolución",
+        "ampliar anime",
+        "ampliar imagen 4x",
+        "mejorar foto borrosa"
+      ],
+      "howTo": [
+        "Elige «Foto» o «Ilustración o anime» y descarga ese modelo una sola vez (2–5 MB).",
+        "Suelta una imagen, elige 2× o 4× y pulsa «Ampliar 2×» o «Ampliar 4×».",
+        "Compara con la original y después descarga el resultado o envíalo a «Comprimir imágenes»."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "¿Qué tamaño puede tener el resultado?",
+          "a": "Hasta unos 16 megapíxeles, el máximo que los navegadores de los teléfonos pueden manejar de forma fiable; por ejemplo, una imagen de 1000 × 1000 ampliada 4×. Si pides más, el resultado se hace tan grande como sea posible y la herramienta te avisa. Para fotos muy grandes, usa 2× o recórtalas antes."
+        },
+        {
+          "q": "¿Cuánto tarda?",
+          "a": "La imagen se amplía en pequeños mosaicos superpuestos, y mientras tanto se muestra el progreso. Con un chip gráfico que el navegador pueda usar (WebGPU), una foto de 1 megapíxel tarda unos segundos; solo con el procesador puede tardar uno o dos minutos."
+        },
+        {
+          "q": "¿Puede recuperar cualquier detalle?",
+          "a": "Crea detalles convincentes a partir de lo que hay, y eso funciona bien con bordes, texto, pelo y texturas. No puede recuperar detalles que faltan por completo, como una cara de solo unos pocos píxeles de ancho, y lo que añade es la mejor suposición del modelo, no la escena original."
+        }
+      ]
+    },
+    "photo-noise-remover": {
+      "name": "Quitar ruido de fotos",
+      "summary": "Limpia el grano y las motas de color de fotos nocturnas, de interiores y con ISO alto, incluidos los RAW de cámara.",
+      "description": "Quita el ruido de las fotos hechas con poca luz o con ISO alto, en tu propio dispositivo. Los archivos RAW de cámara (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF y más) se limpian a partir de los datos de 16 bits del decodificador, antes de redondear nada a 8 bits, que es donde mejor se distingue el grano de los detalles. Elige el modelo de IA para la mejor calidad o el filtro clásico para ir más rápido, ajusta cuánto grano y cuántas motas de color quitar y comprueba el resultado al 100 %. Guarda como JPEG, PNG, WebP o AVIF, o como PNG o TIFF de 16 bits para seguir editando, con los datos EXIF. Varias fotos a la vez se entregan en un ZIP. Nada se sube.",
+      "keywords": [
+        "quitar ruido de fotos",
+        "eliminar ruido de una foto",
+        "reducir ruido foto",
+        "quitar grano de una foto",
+        "reducción de ruido",
+        "quitar ruido raw",
+        "ruido iso alto",
+        "quitar ruido con ia",
+        "fotos nocturnas con ruido",
+        "ruido de color",
+        "limpiar foto con ruido",
+        "mejorar foto con poca luz"
+      ],
+      "howTo": [
+        "Elige «IA» (descarga el modelo una sola vez, 118 MB) o «Clásico».",
+        "Suelta uno o varios archivos RAW o fotos y pulsa «Quitar ruido».",
+        "Compara al 100 %, ajusta el grano, el color y los detalles, y descarga la foto o guarda todas en un ZIP."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "¿Cuánto tarda?",
+          "a": "Depende por completo de tu dispositivo. El modelo de IA funciona en el chip gráfico cuando el navegador puede usarlo (WebGPU) y, si no, en el procesador, que es muchas veces más lento. Como orientación, un archivo RAW de 24 megapíxeles tarda bastante menos de un minuto con un chip gráfico rápido y puede tardar muchos minutos en un teléfono o un equipo antiguo. La herramienta muestra el progreso y el tiempo restante mientras trabaja, y puedes detenerla. El modo clásico es mucho más rápido."
+        },
+        {
+          "q": "¿Por qué el RAW da mejores resultados?",
+          "a": "Un archivo RAW conserva todos los datos del sensor. La herramienta lo limpia a 16 bits, antes de redondearlo a los 8 bits de un JPEG, así que los detalles tenues de las sombras se conservan y la cámara aún no ha realzado ni comprimido el ruido hasta convertirlo en manchas."
+        },
+        {
+          "q": "¿De dónde sale la intensidad?",
+          "a": "Del ISO con el que se hizo la foto, que se lee de sus datos EXIF: más con ISO alto, menos con ISO bajo. Mueve los controles para cambiarla; la vista previa se actualiza sin volver a ejecutar el modelo. «Conservar detalles» devuelve la textura fina en bordes, pelo y telas."
+        },
+        {
+          "q": "¿Se conservan los datos EXIF?",
+          "a": "Sí, en JPEG, PNG, WebP y los archivos de 16 bits: cámara, objetivo, fecha y ajustes de exposición, con la opción de quitar la ubicación. Los archivos AVIF se guardan sin EXIF."
+        }
+      ]
     }
   }
 }

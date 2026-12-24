@@ -1418,6 +1418,293 @@
           "a": "Angepasst (nur der gewählte Innenabstand), quadratisch, 4:5 im Hochformat, 16:9 für Folien und Videos, 9:16 für Stories, 4:3 und ein breites Format als Linkkarte. Der Screenshot steht in der Mitte, und der Hintergrund füllt den Rest."
         }
       ]
+    },
+    "object-eraser": {
+      "name": "Objekte aus Fotos entfernen",
+      "summary": "Entferne Personen, Gegenstände, Kabel und Flecken aus Fotos, mit KI auf deinem Gerät.",
+      "description": "Übermale alles, was verschwinden soll, etwa eine Person im Hintergrund, eine Stromleitung, ein Schild oder einen Fleck, und ein KI-Modell füllt die Stelle mit dem, was dahinter sein könnte. Es läuft in deinem Browser, deshalb wird dein Foto nie hochgeladen. Jede Stelle wird in der Auflösung des Fotos aufgefüllt und nahtlos eingefügt, deshalb behält das Foto seine volle Größe. Du kannst Schritte rückgängig machen und wiederholen, mit dem Original vergleichen, für Details hineinzoomen und das bearbeitete Foto herunterladen.",
+      "keywords": [
+        "objekte aus fotos entfernen",
+        "personen aus foto entfernen",
+        "gegenstände aus foto entfernen",
+        "person aus bild entfernen",
+        "etwas aus bild entfernen",
+        "foto radierer",
+        "objekt entfernen ki",
+        "bild retuschieren",
+        "stromleitung aus foto entfernen",
+        "pickel aus foto entfernen",
+        "text aus bild entfernen",
+        "foto retusche",
+        "inpainting"
+      ],
+      "howTo": [
+        "Lade einmalig das Modell zum Auffüllen herunter. Danach wird es offline genutzt.",
+        "Lege ein Foto ab und stelle die Pinselgröße ein. Für kleine Dinge zoomst du hinein.",
+        "Übermale, was weg soll, und lass los: Die Stelle wird aufgefüllt. Mach es rückgängig, wenn nötig, vergleiche mit dem Original und lade das Foto herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Foto hochgeladen?",
+          "a": "Nein. Das Modell läuft in deinem Browser, deshalb verlässt das Foto nie dein Gerät. Nur das Modell wird heruntergeladen, einmalig."
+        },
+        {
+          "q": "Verliert das Foto an Qualität?",
+          "a": "Nein. Nur der Bereich um die übermalte Stelle wird aufgefüllt und nahtlos eingefügt, bei kleinen Stellen in der Auflösung des Fotos. Der Rest des Fotos bleibt unverändert. Fotos über 16 Megapixel werden auf diese Größe verkleinert. Mehr können Handys nicht bearbeiten."
+        },
+        {
+          "q": "Was funktioniert am besten?",
+          "a": "Dinge vor einem recht gleichmäßigen Hintergrund: Personen oder Autos in der Ferne, Kabel vor dem Himmel, Müll auf dem Rasen, Flecken und Hautunreinheiten. Übermale ein wenig über die Ränder hinaus und nimm Schatten mit. Große Bereiche oder detailreiche Hintergründe brauchen manchmal einen zweiten Durchgang. Rückgängig machen kannst du immer."
+        },
+        {
+          "q": "Welches Modell wird verwendet?",
+          "a": "Ein offenes Modell zum Auffüllen von Bildbereichen (Apache-2.0) mit 8-Bit-Gewichten, etwa 88 MB groß, das auf dem Prozessor läuft."
+        }
+      ]
+    },
+    "portrait-blur": {
+      "name": "Hintergrund unscharf machen",
+      "summary": "Mach den Hintergrund jedes Fotos unscharf wie mit einem Porträtobjektiv, mit KI-Tiefenschätzung auf deinem Gerät.",
+      "description": "Gib jedem Foto den Look eines Porträtobjektivs: Ein KI-Tiefenmodell ermittelt, wie weit jeder Teil des Fotos entfernt ist. Der Hintergrund bekommt eine weiche Unschärfe, die mit der Entfernung zunimmt, und was du antippst, bleibt scharf. Es läuft in deinem Browser, deshalb wird dein Foto nie hochgeladen. Stelle die Stärke der Unschärfe und den Übergang ein, sieh dir die Tiefenkarte an, schärfe auf Wunsch die Kanten am Motiv und lade das Foto in voller Auflösung als JPEG oder PNG herunter.",
+      "keywords": [
+        "hintergrund unscharf machen",
+        "hintergrund verschwimmen lassen",
+        "bild hintergrund unscharf",
+        "porträtmodus",
+        "bokeh effekt",
+        "tiefenschärfe",
+        "schärfentiefe",
+        "foto hintergrund weichzeichnen",
+        "hintergrund weichzeichnen",
+        "tiefenkarte",
+        "unschärfe effekt",
+        "porträt unschärfe"
+      ],
+      "howTo": [
+        "Lade einmalig das Tiefenmodell herunter. Danach wird es offline genutzt.",
+        "Lege ein Foto ab: Auf das nächstgelegene Motiv wird scharf gestellt. Tippe auf eine andere Stelle, um dort scharf zu stellen.",
+        "Stelle die Stärke der Unschärfe und den Übergang ein, sieh dir bei Bedarf die Tiefenkarte an und lade das Foto als JPEG oder PNG herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Foto hochgeladen?",
+          "a": "Nein. Das Tiefenmodell läuft in deinem Browser, deshalb verlässt das Foto nie dein Gerät. Nur das Modell wird heruntergeladen, einmalig."
+        },
+        {
+          "q": "Woher weiß das Tool, was unscharf werden soll?",
+          "a": "Ein Tiefenmodell schätzt, wie nah jeder Teil des Fotos ist. Was in der Entfernung liegt, auf die du scharf stellst, bleibt scharf. Was weiter weg ist, wird zunehmend unscharf, und was näher ist, nur leicht, ganz ähnlich wie bei einem echten Objektiv."
+        },
+        {
+          "q": "Was bewirken die Regler?",
+          "a": "„Stärke der Unschärfe“ legt fest, wie weich der am weitesten entfernte Hintergrund wird. „Übergang“ legt fest, wie allmählich die Unschärfe vom Fokus aus zunimmt: Ein niedriger Wert ergibt eine harte Grenze, ein hoher einen sanften Verlauf. „Schärfere Kanten am Motiv“ nutzt zusätzlich ein kleines Modell, das das Motiv erkennt, damit Haare und Umrisse scharf bleiben."
+        },
+        {
+          "q": "Verliert das Foto an Auflösung?",
+          "a": "Nein. Es wird in voller Größe gespeichert, bis 16 Megapixel. Mehr können Handys nicht darstellen, deshalb werden größere Fotos auf diese Größe verkleinert."
+        },
+        {
+          "q": "Welches Modell wird verwendet?",
+          "a": "Ein offenes Tiefenmodell (Apache-2.0) mit 8-Bit-Gewichten, etwa 26 MB groß, das auf dem Prozessor läuft."
+        }
+      ]
+    },
+    "background-remover": {
+      "name": "Hintergrund entfernen",
+      "summary": "Entferne den Hintergrund aus Fotos, mit KI auf deinem Gerät. Als transparentes PNG oder mit neuem Hintergrund.",
+      "description": "Stelle das Motiv eines Fotos frei (eine Person, ein Produkt, ein Haustier), mit einem KI-Modell, das in deinem Browser läuft. Deshalb werden deine Fotos nie hochgeladen. Speichere ein transparentes PNG oder WebP oder setze das Motiv vor eine Farbe, eine unscharfe Kopie des Originals oder ein eigenes Bild. Passe die Kante an, vergleiche vorher und nachher und verarbeite mehrere Fotos auf einmal zu einer ZIP-Datei.",
+      "keywords": [
+        "hintergrund entfernen",
+        "bild freistellen",
+        "foto freistellen",
+        "hintergrund transparent machen",
+        "transparenter hintergrund",
+        "png mit transparentem hintergrund",
+        "produktfoto hintergrund",
+        "hintergrund entfernen ki",
+        "hintergrund ändern",
+        "hintergrund entfernen offline",
+        "freisteller"
+      ],
+      "howTo": [
+        "Wähle „Schnell“ (ein kleines Modell, das auf jedem Gerät läuft) oder „Feine Kanten“ (ein größeres Modell, das WebGPU braucht) und lade das Modell einmalig herunter.",
+        "Lege ein oder mehrere Fotos ab und klicke auf „Hintergrund entfernen“.",
+        "Passe die Kante an und wähle einen transparenten, farbigen oder unscharfen Hintergrund oder ein Bild. Lade dann das Ergebnis herunter, speichere alle als ZIP oder gib es an ein anderes Tool weiter."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Welches Modell soll ich nehmen?",
+          "a": "„Schnell“ ist ein kleines Modell (etwa 4 MB), das auf jedem Gerät läuft und etwa eine Sekunde pro Foto braucht. Die Kanten um Haare und Fell sind weicher. „Feine Kanten“ ist ein größeres Modell (etwa 110 MB), das einzelne Haarsträhnen und feine Details erhält. Es braucht WebGPU (den Zugriff des Browsers auf den Grafikchip), das die meisten aktuellen Desktop-Browser haben. Beide lädst du einmalig und kostenlos herunter, danach funktionieren sie offline."
+        },
+        {
+          "q": "Wie groß dürfen meine Fotos sein?",
+          "a": "So groß, wie dein Browser sie öffnen kann. Ergebnisse werden bis 16 Megapixel in voller Größe gespeichert. Größere Fotos werden auf diese Größe verkleinert, weil Handy-Browser nichts Größeres darstellen können. Die Seite sagt dir, wenn das passiert."
+        },
+        {
+          "q": "Die Kante stimmt nicht ganz. Was kann ich tun?",
+          "a": "Erhöhe die „Kantenhärte“ für einen klaren Schnitt (Produkte, Logos) oder verringere sie für weiche Haare und Fell. Mit „Kante erweitern oder verkleinern“ holst du eine abgeschnittene Kante zurück oder entfernst einen dünnen Rand des alten Hintergrunds. „Feine Kanten“ liefert bei Haaren sauberere Ergebnisse als „Schnell“."
+        }
+      ]
+    },
+    "blur-faces": {
+      "name": "Gesichter und Kennzeichen verpixeln",
+      "summary": "Finde und verdecke Gesichter und Kfz-Kennzeichen in Fotos, bevor du sie teilst, auf deinem Gerät.",
+      "description": "Mach Gesichter und Kfz-Kennzeichen in Fotos unscharf, verpixele oder überdecke sie, bevor du die Fotos postest oder verschickst. Ein kleines KI-Modell findet die Gesichter (und auf Wunsch die Kennzeichen) in deinem Browser, deshalb werden die Fotos nie hochgeladen. Lass jedes Gesicht mit einem Klick frei, zieh Rahmen über alles andere und speichere. Aus gespeicherten Fotos sind außerdem der Standort und die Kameradaten entfernt. Funktioniert mit mehreren Fotos auf einmal.",
+      "keywords": [
+        "gesichter verpixeln",
+        "gesicht verpixeln",
+        "gesicht unkenntlich machen",
+        "kennzeichen verpixeln",
+        "nummernschild verpixeln",
+        "foto anonymisieren",
+        "gesichter unscharf machen",
+        "gesicht verdecken",
+        "bild verpixeln",
+        "foto zensieren",
+        "gps aus foto entfernen"
+      ],
+      "howTo": [
+        "Lade einmalig das Modell für Gesichter herunter (etwa 0,2 MB). Für das Kennzeichen-Modell setzt du ein Häkchen bei „Auch Kfz-Kennzeichen suchen“.",
+        "Lege Fotos ab und klicke auf „Gesichter suchen“. Jedes gefundene Gesicht bekommt einen Rahmen und wird verdeckt.",
+        "Klicke auf einen Rahmen, um das Gesicht nicht zu verdecken, zieh auf dem Foto, um mehr zu verdecken, und lade es dann herunter."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Wird jedes Gesicht gefunden?",
+          "a": "Gefunden werden deutlich sichtbare Gesichter in den meisten Größen, auch kleine Gesichter auf Gruppenfotos. Nach diesen wird in überlappenden Ausschnitten des Fotos gesucht. Abgewandte, winzige oder teilweise verdeckte Gesichter können übersehen werden. Prüfe deshalb das Ergebnis und zieh einen Rahmen über alles, was übersehen wurde."
+        },
+        {
+          "q": "Lässt sich eine Unschärfe rückgängig machen?",
+          "a": "Nein. Der verdeckte Bereich wird auf wenige Pixel verkleinert und wieder vergrößert. Die Details sind also aus der gespeicherten Datei verschwunden, nicht nur versteckt. Wenn du ganz sichergehen willst, nimm „Einfarbige Fläche“."
+        },
+        {
+          "q": "Was ist mit den Standortdaten?",
+          "a": "Gespeicherte Fotos sind neue Bilddateien ohne Metadaten: GPS-Standort, Kamera, Datum und andere EXIF-Angaben sind alle weggelassen."
+        }
+      ]
+    },
+    "image-to-text": {
+      "name": "Bild in Text umwandeln (OCR)",
+      "summary": "Kopiere den Text aus Screenshots, Fotos und Scans, auf deinem Gerät. Zeilen und einfache Tabellen bleiben erhalten.",
+      "description": "Lies den Text in einem Screenshot, einem Foto einer Seite oder einem gescannten Bild aus, mit OCR (optischer Zeichenerkennung), die in deinem Browser läuft. Deshalb wird das Bild nie hochgeladen. Zeilenumbrüche und Absätze bleiben erhalten, und einfache Tabellen kannst du als CSV kopieren. Kopiere den Text oder speichere ihn als .txt oder Markdown. Funktioniert mit Deutsch, Englisch und Dutzenden weiteren Sprachen, die jeweils einmalig heruntergeladen werden, wenn du sie zum ersten Mal auswählst.",
+      "keywords": [
+        "bild in text umwandeln",
+        "text aus bild kopieren",
+        "text aus bild auslesen",
+        "ocr",
+        "texterkennung",
+        "screenshot in text",
+        "foto in text umwandeln",
+        "bild zu text",
+        "scan in text umwandeln",
+        "schrift aus bild kopieren",
+        "ocr offline",
+        "tabelle aus bild"
+      ],
+      "howTo": [
+        "Wähle die Sprache des Textes und lade einmalig ihre Erkennungsdaten herunter (Englisch hat etwa 4 MB).",
+        "Lege ein oder mehrere Bilder ab, füge sie ein oder wähle sie aus und klicke dann auf „Text auslesen“.",
+        "Kopiere den Text oder speichere ihn als .txt, .md oder (bei Tabellen) als .csv."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "Wie genau ist die Erkennung?",
+          "a": "Sehr gut bei sauberen Screenshots und Scans, gut bei klaren Fotos gedruckter Seiten und schwach bei Handschrift, gewölbten Seiten und winzigem oder unscharfem Text. Bei Fotos sollte die Seite das Bild ausfüllen, gerade liegen und gut beleuchtet sein. Die Erkennungssicherheit, die unter dem Ergebnis steht, ist eine Schätzung der Texterkennung selbst."
+        },
+        {
+          "q": "Kann das Tool Tabellen lesen?",
+          "a": "Einfache schon: Wenn sich mehrere Zeilen in gleich viele Spalten teilen, liefert „Als Tabelle kopieren“ CSV für eine Tabellenkalkulation, und die Markdown-Datei enthält sie als Tabelle. Tabellen mit verbundenen Zellen oder umbrochenem Text musst du eventuell nachbearbeiten."
+        },
+        {
+          "q": "Welche Sprachen werden gelesen?",
+          "a": "Englisch und mehr als dreißig weitere, darunter Deutsch, Spanisch, Französisch, Portugiesisch, Italienisch, Niederländisch, Polnisch, Russisch, Ukrainisch, Arabisch, Hebräisch, Hindi, Chinesisch, Japanisch, Koreanisch, Thai und Vietnamesisch. Wähle die Sprache vor dem Auslesen. Jede ist ein kleiner Download (1–4 MB), der in diesem Browser gespeichert wird."
+        }
+      ]
+    },
+    "image-upscaler": {
+      "name": "Bilder mit KI vergrößern",
+      "summary": "Vergrößere Fotos und Illustrationen 2× oder 4×, mit KI, die echte Details ergänzt, auf deinem Gerät.",
+      "description": "Mach kleine oder unscharfe Bilder größer und schärfer, mit einem KI-Modell für Superauflösung, das in deinem Browser läuft. Deshalb wird das Bild nie hochgeladen. Beim gewöhnlichen Vergrößern werden die Pixel nur gestreckt. Das Modell dagegen ergänzt Kanten und Strukturen und bereinigt Rauschen und Kompressionsblöcke. Nimm das Foto-Modell für Fotos und Screenshots oder das Illustrations-Modell für Zeichnungen und Anime. Vergleiche vorher und nachher in echten Pixeln und speichere das Ergebnis als PNG, JPEG oder WebP.",
+      "keywords": [
+        "bild vergrößern",
+        "bild vergrößern ki",
+        "bild hochskalieren",
+        "foto vergrößern",
+        "bildauflösung erhöhen",
+        "bildqualität verbessern",
+        "bild schärfer machen",
+        "ki upscaler",
+        "super resolution",
+        "anime bild vergrößern",
+        "bild vergrößern ohne qualitätsverlust",
+        "bild 4x vergrößern"
+      ],
+      "howTo": [
+        "Wähle „Foto“ oder „Illustration oder Anime“ und lade das Modell dafür einmalig herunter (2–5 MB).",
+        "Lege ein Bild ab, wähle 2× oder 4× und klicke auf „2× vergrößern“ oder „4× vergrößern“.",
+        "Vergleiche mit dem Original. Lade das Ergebnis dann herunter oder gib es an „Bilder komprimieren“ weiter."
+      ],
+      "faq": [
+        "aiImages",
+        {
+          "q": "Wie groß kann das Ergebnis sein?",
+          "a": "Bis etwa 16 Megapixel, zum Beispiel ein Bild mit 1000 × 1000 Pixeln, 4× vergrößert. Mehr können Handy-Browser nicht zuverlässig verarbeiten. Soll das Ergebnis größer werden, wird es so groß wie möglich, und das Tool sagt es dir. Bei sehr großen Fotos nimm 2× oder schneide sie vorher zu."
+        },
+        {
+          "q": "Wie lange dauert es?",
+          "a": "Das Bild wird in kleinen, überlappenden Kacheln vergrößert, und der Fortschritt wird dabei angezeigt. Mit einem Grafikchip, den der Browser nutzen kann (WebGPU), dauert ein Foto mit 1 Megapixel ein paar Sekunden, nur mit dem Prozessor auch mal ein bis zwei Minuten."
+        },
+        {
+          "q": "Lässt sich jedes Detail wiederherstellen?",
+          "a": "Das Modell erzeugt aus dem, was da ist, überzeugende Details. Das klappt gut bei Kanten, Text, Haaren und Strukturen. Details, die ganz fehlen, kann es nicht wiederherstellen, etwa ein Gesicht, das nur ein paar Pixel breit ist. Und was es ergänzt, ist eine möglichst gute Vermutung des Modells, nicht die ursprüngliche Szene."
+        }
+      ]
+    },
+    "photo-noise-remover": {
+      "name": "Bildrauschen entfernen",
+      "summary": "Entferne Körnung und Farbrauschen aus Nacht-, Innen- und High-ISO-Fotos, auch aus RAW-Dateien von Kameras.",
+      "description": "Entferne das Rauschen aus Fotos, die bei wenig Licht oder mit hohem ISO-Wert aufgenommen wurden, auf deinem eigenen Gerät. RAW-Dateien von Kameras (DNG, CR2, CR3, NEF, ARW, RAF, RW2, ORF, PEF und weitere) werden mit den 16-Bit-Daten des Decoders bereinigt, bevor etwas auf 8 Bit gerundet wird. Dort lässt sich Körnung am leichtesten von Details unterscheiden. Nimm das KI-Modell für die beste Qualität oder den klassischen Filter, wenn es schnell gehen soll. Stelle ein, wie viel Körnung und wie viel Farbrauschen entfernt wird, und prüfe das Ergebnis bei 100 %. Speichere als JPEG, PNG, WebP, AVIF oder für die weitere Bearbeitung als PNG oder TIFF mit 16 Bit, mit den EXIF-Daten. Mehrere Fotos auf einmal bekommst du als ZIP. Nichts wird hochgeladen.",
+      "keywords": [
+        "bildrauschen entfernen",
+        "rauschen aus foto entfernen",
+        "foto entrauschen",
+        "bild entrauschen",
+        "raw entrauschen",
+        "rauschreduzierung",
+        "rauschunterdrückung foto",
+        "ki entrauschen",
+        "körnung entfernen",
+        "nachtfoto rauschen",
+        "farbrauschen entfernen",
+        "iso rauschen",
+        "dng entrauschen"
+      ],
+      "howTo": [
+        "Wähle „KI“ (dafür lädst du einmalig das Modell herunter, 118 MB) oder „Klassisch“.",
+        "Lege eine oder mehrere RAW-Dateien oder Fotos ab und klicke auf „Rauschen entfernen“.",
+        "Vergleiche bei 100 %, passe Körnung, Farbrauschen und Details an und lade das Foto herunter oder speichere alle Fotos als ZIP."
+      ],
+      "faq": [
+        "aiPhotos",
+        {
+          "q": "Wie lange dauert es?",
+          "a": "Das hängt ganz von deinem Gerät ab. Das KI-Modell läuft auf dem Grafikchip, wenn der Browser ihn nutzen kann (WebGPU), und sonst auf dem Prozessor, was um ein Vielfaches langsamer ist. Als grober Anhaltspunkt: Eine RAW-Datei mit 24 Megapixeln dauert auf einem schnellen Grafikchip deutlich weniger als eine Minute und kann auf einem Handy oder älteren Computer viele Minuten dauern. Das Tool zeigt dabei den Fortschritt und die verbleibende Zeit, und du kannst es stoppen. Der klassische Modus ist viel schneller."
+        },
+        {
+          "q": "Warum liefert RAW bessere Ergebnisse?",
+          "a": "Eine RAW-Datei enthält die vollen Daten des Sensors. Das Tool bereinigt sie mit 16 Bit, bevor sie auf die 8 Bit eines JPEG gerundet werden. So bleiben schwache Details in den Schatten erhalten, und die Kamera hat das Rauschen noch nicht geschärft und zu Flecken komprimiert."
+        },
+        {
+          "q": "Woher kommt die Stärke?",
+          "a": "Aus dem ISO-Wert der Aufnahme, der aus den EXIF-Daten gelesen wird: mehr bei hohem ISO, weniger bei niedrigem. Mit den Reglern änderst du sie. Die Vorschau wird aktualisiert, ohne dass das Modell noch einmal läuft. „Details erhalten“ bringt feine Strukturen an Kanten, in Haaren und in Stoffen zurück."
+        },
+        {
+          "q": "Bleiben die EXIF-Daten erhalten?",
+          "a": "Ja, in JPEG, PNG, WebP und den 16-Bit-Dateien: Kamera, Objektiv, Datum und Belichtungseinstellungen. Den Standort kannst du auf Wunsch entfernen. AVIF-Dateien werden ohne EXIF gespeichert."
+        }
+      ]
     }
   }
 }

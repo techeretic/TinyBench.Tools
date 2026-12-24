@@ -1,0 +1,43 @@
+{
+  "quick": "Schnell (kleines Modell)",
+  "fine": "Feine Kanten (braucht WebGPU)",
+  "quickNote": "Funktioniert auf jedem Gerät, in etwa einer Sekunde pro Foto. Die Kanten um Haare und Fell sind weicher.",
+  "fineNote": "Schärfere Kanten um Haare, Fell und feine Details. Braucht einen Grafikchip, den der Browser nutzen kann (WebGPU).",
+  "drop": "Fotos hier ablegen oder <u>auswählen</u>",
+  "dropMore": {
+    "one": "{n} Bild hinzugefügt: weitere ablegen oder <u>auswählen</u>",
+    "other": "{n} Bilder hinzugefügt: weitere ablegen oder <u>auswählen</u>"
+  },
+  "run": "Hintergrund entfernen",
+  "runMany": {
+    "other": "Hintergründe entfernen ({n} Fotos)"
+  },
+  "removing": "Hintergrund wird entfernt: {done} von {total} …",
+  "fineFailed": "„Feine Kanten“ konnte auf dem Grafikchip dieses Geräts nicht starten. Nutze stattdessen „Schnell“.",
+  "noMemory": "Der Arbeitsspeicher dieses Geräts reicht für dieses Modell nicht aus. Probiere „Schnell“.",
+  "result": "{name} mit entferntem Hintergrund",
+  "compare": "Vorher / nachher",
+  "afterShare": "{percent} % nachher",
+  "hardness": "Kantenhärte",
+  "shift": "Kante erweitern oder verkleinern",
+  "transparent": "Transparent",
+  "blurred": "Unscharfes Foto",
+  "image": "Bild",
+  "backgroundColor": "Hintergrundfarbe",
+  "blur": "Unschärfe",
+  "dropBackground": "Hintergrundbild ablegen oder <u>auswählen</u>",
+  "dropAnotherBackground": "Hintergrundbild ausgewählt: anderes ablegen oder <u>auswählen</u>",
+  "backgroundUnreadable": "Dieses Hintergrundbild konnte nicht gelesen werden.",
+  "scaled": "Dieses Foto hat {w}×{h} Pixel. Gespeichert wird es mit {newW}×{newH}, der maximalen Größe, die jeder Browser darstellen kann, auch auf Handys.",
+  "downloadAll": {
+    "other": "Alle herunterladen ({n}, ZIP)"
+  },
+  "sendOne": "Weiter zu:",
+  "sendMany": "Alle weiter zu:",
+  "toResizer": "Bildgröße ändern",
+  "toCompressor": "Bilder komprimieren",
+  "usedQuick": "schnell",
+  "usedFine": "feine Kanten",
+  "resultFile": "{name}.ohne-hintergrund.{ext}",
+  "zipFile": "ohne-hintergrund.zip"
+}

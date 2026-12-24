@@ -5,6 +5,7 @@
   "download": "Herunterladen",
   "downloadAll": "Alle herunterladen",
   "downloadZip": "Alle herunterladen (ZIP)",
+  "downloadAs": "{format} herunterladen",
   "remove": "Entfernen",
   "clear": "Leeren",
   "cancel": "Abbrechen",

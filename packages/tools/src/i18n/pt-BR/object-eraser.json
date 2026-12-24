@@ -1,0 +1,18 @@
+{
+  "brush": "Pincel",
+  "zoom": "Zoom",
+  "undo": "Desfazer",
+  "redo": "Refazer",
+  "showEdited": "Mostrar editada",
+  "showOriginal": "Mostrar original",
+  "paint": "Pinte sobre o que você quer remover; a área é preenchida quando você solta. {w} × {h} px.",
+  "needsModel": "Primeiro baixe o modelo acima para começar a apagar.",
+  "scaled": "Esta foto é grande demais para ser editada em um celular, então foi reduzida para {w} × {h} px.",
+  "filling": "Preenchendo…",
+  "filled": "Área preenchida em {seconds} s, neste dispositivo.",
+  "failed": "Não foi possível preencher essa área: {message}",
+  "original": "A foto original",
+  "edited": "A foto em edição",
+  "about": "Modelo de preenchimento: um modelo aberto (Apache-2.0) com pesos de 8 bits, que roda neste dispositivo. Sua foto nunca sai dele.",
+  "editedFile": "{name}-editada.{ext}"
+}

@@ -1,0 +1,32 @@
+{
+  "language": "Idioma del texto",
+  "drop": "Suelta, pega (Ctrl+V) o <u>elige</u> una captura de pantalla, foto o escaneo",
+  "dropMore": {
+    "one": "{n} imagen añadida: suelta más, pégalas o <u>elígelas</u>",
+    "other": "{n} imágenes añadidas: suelta más, pégalas o <u>elígelas</u>"
+  },
+  "notAnImage": "Elige una imagen: una captura de pantalla, una foto o un escaneo.",
+  "pastedFile": "pegada-{number}.png",
+  "images": "Imágenes",
+  "run": "Leer texto",
+  "runMany": {
+    "other": "Leer texto ({n} imágenes)"
+  },
+  "needsData": "Primero descarga arriba los datos de reconocimiento.",
+  "progress": "Progreso de la lectura",
+  "reading": "Leyendo la imagen…",
+  "readingMany": "Leyendo la imagen {image} de {total}…",
+  "textFrom": "Texto de {name}",
+  "noText": "No se encontró texto en esta imagen.",
+  "lines": {
+    "one": "{n} línea",
+    "other": "{n} líneas"
+  },
+  "confidence": "confianza media: {percent} %",
+  "copyText": "Copiar texto",
+  "copyTable": {
+    "other": "Copiar como tabla (CSV, {n} filas)"
+  },
+  "allImages": "Todas las imágenes (.txt)",
+  "allFile": "texto-de-imagenes.txt"
+}

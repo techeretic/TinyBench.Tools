@@ -140,10 +140,10 @@ export function NumberInput({ value, onValue, min = -Infinity, max = Infinity, w
 
 /** Range input whose label shows the current value. */
 /** `unit` follows the number as it is (" mm", "×"); a percent sign goes where the language puts it. */
-export function Slider({ id, label, value, unit = '', onValue, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange'> & { id: string; label: string; value: number; unit?: string; onValue: (v: number) => void }) {
+export function Slider({ id, label, value, unit = '', shown, onValue, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange'> & { id: string; label: string; value: number; unit?: string; shown?: string; onValue: (v: number) => void }) {
   return (
     <div>
-      <label htmlFor={id}>{tu('setting', { label, value: unit === '%' ? tu('percent', { n: value }) : number(value, { useGrouping: false }) + unit })}</label>
+      <label htmlFor={id}>{tu('setting', { label, value: shown ?? (unit === '%' ? tu('percent', { n: value }) : number(value, { useGrouping: false }) + unit) })}</label>
       <input id={id} type="range" value={value} onChange={(e) => onValue(Number(e.target.value))} {...rest} />
     </div>
   );

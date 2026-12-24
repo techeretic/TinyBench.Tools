@@ -1,0 +1,32 @@
+{
+  "language": "Idioma do texto",
+  "drop": "Solte, cole (Ctrl+V) ou <u>escolha</u> uma captura de tela, foto ou digitalização",
+  "dropMore": {
+    "one": "{n} imagem adicionada: solte mais, cole ou <u>escolha</u>",
+    "other": "{n} imagens adicionadas: solte mais, cole ou <u>escolha</u>"
+  },
+  "notAnImage": "Escolha uma imagem: uma captura de tela, foto ou digitalização.",
+  "pastedFile": "colada-{number}.png",
+  "images": "Imagens",
+  "run": "Ler texto",
+  "runMany": {
+    "other": "Ler texto ({n} imagens)"
+  },
+  "needsData": "Primeiro baixe os dados de reconhecimento acima.",
+  "progress": "Progresso da leitura",
+  "reading": "Lendo a imagem…",
+  "readingMany": "Lendo a imagem {image} de {total}…",
+  "textFrom": "Texto de {name}",
+  "noText": "Nenhum texto encontrado nesta imagem.",
+  "lines": {
+    "one": "{n} linha",
+    "other": "{n} linhas"
+  },
+  "confidence": "confiança média: {percent}%",
+  "copyText": "Copiar texto",
+  "copyTable": {
+    "other": "Copiar como tabela (CSV, {n} linhas)"
+  },
+  "allImages": "Todas as imagens (.txt)",
+  "allFile": "texto-das-imagens.txt"
+}

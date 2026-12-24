@@ -1,0 +1,18 @@
+{
+  "brush": "Pinsel",
+  "zoom": "Zoom",
+  "undo": "Rückgängig",
+  "redo": "Wiederholen",
+  "showEdited": "Bearbeitetes zeigen",
+  "showOriginal": "Original zeigen",
+  "paint": "Übermale, was du entfernen willst. Sobald du loslässt, wird die Stelle aufgefüllt. {w} × {h} px.",
+  "needsModel": "Lade zuerst oben das Modell herunter.",
+  "scaled": "Dieses Foto ist zu groß, um es auf Handys zu bearbeiten. Deshalb wurde es auf {w} × {h} px verkleinert.",
+  "filling": "Wird aufgefüllt …",
+  "filled": "In {seconds} s aufgefüllt, auf diesem Gerät.",
+  "failed": "Diese Stelle konnte nicht aufgefüllt werden: {message}",
+  "original": "Das Originalfoto",
+  "edited": "Das Foto in Bearbeitung",
+  "about": "Modell zum Auffüllen: ein offenes Modell (Apache-2.0) mit 8-Bit-Gewichten, das auf diesem Gerät läuft. Dein Foto verlässt es nie.",
+  "editedFile": "{name}-bearbeitet.{ext}"
+}

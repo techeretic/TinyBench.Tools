@@ -22,5 +22,7 @@
   "gpuTooSmall": "La puce graphique de cet appareil ne peut pas contenir ce modèle.",
   "noSpace": "Espace libre insuffisant pour ce modèle : il lui faut {need}, et le navigateur autorise encore {have}.",
   "stopped": "Le téléchargement s’est arrêté.",
-  "notStarted": "Le modèle n’a pas pu démarrer."
+  "notStarted": "Le modèle n’a pas pu démarrer.",
+  "needed": "Téléchargez d’abord le modèle ci-dessus.",
+  "starting": "Démarrage du modèle…"
 }

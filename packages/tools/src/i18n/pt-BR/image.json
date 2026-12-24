@@ -1,12 +1,17 @@
 {
   "cannotEncode": "Este navegador não consegue salvar em {type}",
   "drop": "Solte uma imagem aqui ou <u>escolha</u>",
+  "dropPhoto": "Solte uma foto ou <u>escolha</u>",
   "dropAnother": "{name}: solte outra ou <u>escolha</u>",
   "unreadable": "Não foi possível ler essa imagem. Talvez este navegador não aceite o formato dela.",
   "notAnImage": "Não foi possível abrir esse arquivo como imagem.",
   "notAnImageNamed": "Não foi possível abrir {name} como imagem.",
   "unreadableNamed": "Não foi possível ler {name}. Talvez este navegador não aceite o formato desse arquivo.",
+  "tooBig": "Este navegador não conseguiu criar uma imagem desse tamanho.",
   "noImages": "Esses arquivos não são imagens.",
   "failed": "Algo deu errado: {message}",
-  "background": "Fundo"
+  "background": "Fundo",
+  "photoUnreadable": "Não foi possível ler {name}. Escolha uma foto JPEG, PNG ou WebP.",
+  "photos": "Fotos",
+  "show": "Mostrar {name}"
 }

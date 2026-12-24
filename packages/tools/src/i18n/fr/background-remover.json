@@ -1,0 +1,43 @@
+{
+  "quick": "Rapide (petit modèle)",
+  "fine": "Contours fins (nécessite WebGPU)",
+  "quickNote": "Fonctionne sur tous les appareils, en une seconde environ par photo. Les contours des cheveux et des poils sont moins nets.",
+  "fineNote": "Des contours plus nets autour des cheveux, des poils et des détails fins. Nécessite une puce graphique que le navigateur peut utiliser (WebGPU).",
+  "drop": "Déposez des photos ici, ou <u>parcourez</u> vos fichiers",
+  "dropMore": {
+    "one": "{n} image ajoutée : déposez-en d’autres, ou <u>parcourez</u> vos fichiers",
+    "other": "{n} images ajoutées : déposez-en d’autres, ou <u>parcourez</u> vos fichiers"
+  },
+  "run": "Supprimer l’arrière-plan",
+  "runMany": {
+    "other": "Supprimer les arrière-plans ({n} photos)"
+  },
+  "removing": "Suppression de l’arrière-plan : {done} sur {total}…",
+  "fineFailed": "« Contours fins » n’a pas pu démarrer sur la puce graphique de cet appareil. Utilisez « Rapide » à la place.",
+  "noMemory": "Cet appareil n’a plus assez de mémoire pour ce modèle. Essayez « Rapide ».",
+  "result": "{name} sans son arrière-plan",
+  "compare": "Avant / après",
+  "afterShare": "{percent} % après",
+  "hardness": "Dureté du contour",
+  "shift": "Élargir ou réduire le contour",
+  "transparent": "Transparent",
+  "blurred": "Photo floutée",
+  "image": "Image",
+  "backgroundColor": "Couleur d’arrière-plan",
+  "blur": "Flou",
+  "dropBackground": "Déposez une image d’arrière-plan, ou <u>parcourez</u> vos fichiers",
+  "dropAnotherBackground": "Image d’arrière-plan choisie : déposez-en une autre, ou <u>parcourez</u> vos fichiers",
+  "backgroundUnreadable": "Impossible de lire cette image d’arrière-plan.",
+  "scaled": "Cette photo fait {w}×{h}. Elle est enregistrée en {newW}×{newH}, la plus grande taille que tous les navigateurs peuvent afficher, y compris sur téléphone.",
+  "downloadAll": {
+    "other": "Tout télécharger ({n}, ZIP)"
+  },
+  "sendOne": "Continuer avec :",
+  "sendMany": "Tout ouvrir dans :",
+  "toResizer": "Redimensionner des images",
+  "toCompressor": "Compresser des images",
+  "usedQuick": "rapide",
+  "usedFine": "contours fins",
+  "resultFile": "{name}.sans-arriere-plan.{ext}",
+  "zipFile": "sans-arriere-plan.zip"
+}

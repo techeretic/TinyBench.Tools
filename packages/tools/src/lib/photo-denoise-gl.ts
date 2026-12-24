@@ -1,6 +1,7 @@
 // Photo Noise Remover (#12), classic mode on the graphics chip: the same two filters as
 // classicCpu in photo-denoise.ts (non-local means on luminance, then a cross-bilateral filter on
 // colour), as WebGL2 shaders on 32-bit float textures, in tiles so big photos fit.
+import { Stopped } from './stopped';
 import { CHROMA_R, NLM_P, NLM_R, classicCpu, classicParams, fromYcc, type Img16 } from './photo-denoise';
 
 const KR = 0.299, KG = 0.587, KB = 0.114;
@@ -56,12 +57,12 @@ function program(gl: WebGL2RenderingContext, fs: string): WebGLProgram {
   for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]] as const) {
     const s = gl.createShader(type)!;
     gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader');
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader'); // text-ok: setup() catches it
     gl.attachShader(p, s);
   }
   gl.bindAttribLocation(p, 0, 'p');
   gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link');
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link'); // text-ok: setup() catches it
   return p;
 }
 
@@ -120,7 +121,7 @@ export async function classicDenoise(img: Img16, noise: { luma: number; color: n
   let done = 0;
   for (let ty = 0; ty < ny; ty++) {
     for (let tx = 0; tx < nx; tx++) {
-      if (stop?.()) throw new Error('Stopped.');
+      if (stop?.()) throw new Stopped();
       const x0 = tx * T, y0 = ty * T, cw = Math.min(T, img.w - x0), ch = Math.min(T, img.h - y0);
       const W = cw + 2 * PAD, H = ch + 2 * PAD, src = new Float32Array(W * H * 4);
       for (let j = 0; j < H; j++) {

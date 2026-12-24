@@ -27,4 +27,7 @@ export default {
   noSpace: 'Not enough free storage for this model: it needs {need} and the browser allows {have} more.',
   stopped: 'The download stopped.',
   notStarted: 'The model could not start.',
+  // In the tools: before the download, and while the model loads
+  needed: 'Download the model above first.',
+  starting: 'Starting the model…',
 } as const;

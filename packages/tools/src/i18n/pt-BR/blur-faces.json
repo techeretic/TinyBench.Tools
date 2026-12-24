@@ -1,0 +1,65 @@
+{
+  "plates": "Procurar também placas de veículos",
+  "platesNote": "A detecção de placas é menos confiável que a de rostos: confira todas as placas e desenhe uma caixa sobre as que não forem detectadas.",
+  "drop": "Solte fotos ou <u>escolha</u>",
+  "dropMore": {
+    "one": "{n} foto adicionada: solte mais ou <u>escolha</u>",
+    "other": "{n} fotos adicionadas: solte mais ou <u>escolha</u>"
+  },
+  "unreadable": "Não foi possível ler {name}.",
+  "choose": "Escolha uma foto.",
+  "find": "Procurar rostos",
+  "findMany": {
+    "other": "Procurar rostos ({n} fotos)"
+  },
+  "findBoth": "Procurar rostos e placas",
+  "findBothMany": {
+    "other": "Procurar rostos e placas ({n} fotos)"
+  },
+  "needsModel": "Primeiro baixe o modelo acima ou desenhe caixas à mão.",
+  "progress": "Progresso da detecção",
+  "starting": "Iniciando o detector…",
+  "findingFaces": "Procurando rostos…",
+  "findingFacesIn": "Procurando rostos na foto {photo} de {total}…",
+  "findingPlates": "Procurando placas de veículos…",
+  "findingPlatesIn": "Procurando placas de veículos na foto {photo} de {total}…",
+  "found": {
+    "one": "{n} rosto encontrado. Clique em uma caixa para deixar essa área descoberta ou arraste sobre a foto para cobrir mais.",
+    "other": "{n} rostos encontrados. Clique em uma caixa para deixar essa área descoberta ou arraste sobre a foto para cobrir mais."
+  },
+  "foundBoth": {
+    "one": "Resultado: {n} rosto e {plates}. Clique em uma caixa para deixar essa área descoberta ou arraste sobre a foto para cobrir mais.",
+    "other": "Resultado: {n} rostos e {plates}. Clique em uma caixa para deixar essa área descoberta ou arraste sobre a foto para cobrir mais."
+  },
+  "platesFound": {
+    "one": "{n} placa",
+    "other": "{n} placas"
+  },
+  "byHand": "Arraste sobre a foto para cobrir uma área à mão.",
+  "preview": "{name}, com as áreas selecionadas cobertas",
+  "face-on": "Rosto {number}: coberto",
+  "face-off": "Rosto {number}: descoberto",
+  "plate-on": "Placa de veículo {number}: coberta",
+  "plate-off": "Placa de veículo {number}: descoberta",
+  "manual-on": "Sua caixa {number}: coberta",
+  "selectToRemove": "Selecione para remover a caixa",
+  "selectToLeave": "Área coberta: selecione para deixá-la descoberta",
+  "selectToCover": "Área descoberta: selecione para cobri-la",
+  "coverWith": "Cobrir com",
+  "blur": "Desfoque",
+  "pixelate": "Pixelização",
+  "fill": "Cor sólida",
+  "coverColor": "Cor da cobertura",
+  "strength": "Intensidade",
+  "metadata": "As fotos são salvas sem a localização e sem os dados da câmera.",
+  "scaled": "Fotos muito grandes são salvas com cerca de 16 MP, o máximo que os navegadores de celular conseguem processar de forma confiável.",
+  "unchecked": {
+    "one": "Esta foto não foi verificada, então pode haver rostos descobertos nela: {names}",
+    "other": "Estas fotos não foram verificadas, então pode haver rostos descobertos nelas: {names}"
+  },
+  "uncheckedHelp": "Clique em “Procurar rostos” para verificá-las, cubra os rostos à mão ou escolha o que salvar.",
+  "saveChecked": "Salvar só as fotos verificadas",
+  "saveAnyway": "Salvar todas mesmo assim",
+  "blurredFile": "{name}-coberta.{ext}",
+  "zipFile": "fotos-cobertas.zip"
+}

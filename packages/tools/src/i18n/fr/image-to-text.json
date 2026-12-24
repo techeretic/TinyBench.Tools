@@ -1,0 +1,32 @@
+{
+  "language": "Langue du texte",
+  "drop": "Déposez, collez (Ctrl+V) ou <u>choisissez</u> une capture d’écran, une photo ou un scan",
+  "dropMore": {
+    "one": "{n} image ajoutée : déposez-en ou collez-en d’autres, ou <u>parcourez</u> vos fichiers",
+    "other": "{n} images ajoutées : déposez-en ou collez-en d’autres, ou <u>parcourez</u> vos fichiers"
+  },
+  "notAnImage": "Choisissez une image : une capture d’écran, une photo ou un scan.",
+  "pastedFile": "collee-{number}.png",
+  "images": "Images",
+  "run": "Lire le texte",
+  "runMany": {
+    "other": "Lire le texte ({n} images)"
+  },
+  "needsData": "Téléchargez d’abord les données de reconnaissance ci-dessus.",
+  "progress": "Progression de la lecture",
+  "reading": "Lecture de l’image…",
+  "readingMany": "Lecture de l’image {image} sur {total}…",
+  "textFrom": "Texte de {name}",
+  "noText": "Aucun texte trouvé dans cette image.",
+  "lines": {
+    "one": "{n} ligne",
+    "other": "{n} lignes"
+  },
+  "confidence": "confiance moyenne : {percent} %",
+  "copyText": "Copier le texte",
+  "copyTable": {
+    "other": "Copier comme tableau (CSV, {n} lignes)"
+  },
+  "allImages": "Toutes les images (.txt)",
+  "allFile": "texte-des-images.txt"
+}

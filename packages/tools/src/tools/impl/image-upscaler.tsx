@@ -1,18 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
 import { Button, Dropzone, ErrorText, Meter, Note, Panel, Row, Segmented, Slider, Stack, downloadBlob, formatBytes } from '../../components/ds';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/image-upscaler';
+import modelEn from '../../i18n/en/ai-model';
 import { ModelSession, useModel } from '../../lib/ai-runtime';
 import { encodeCanvas, EXT, renameExt, type OutType } from '../../lib/image';
+import { fixed } from '../../lib/bytes';
 import { handOffFiles } from '../../lib/handoff';
 import { toolsConfig } from '../../config';
+import { Stopped } from '../../lib/stopped';
 import { UPSCALE_MODELS, memoryMessage, plan, upscale, type UpscaleKind } from '../../lib/upscale';
+
+const t = messages('image-upscaler', en);
+const tm = messages('ai-model', modelEn);
 
 type Scale = '2' | '4';
 type View = 'fit' | 'actual';
 interface Source { file: File; bitmap: ImageBitmap; url: string }
-interface Result { canvas: HTMLCanvasElement; url: string; seconds: number; capped: boolean; backend: string }
-
-const mp = (w: number, h: number) => `${((w * h) / 1e6).toFixed(1)} MP`;
+interface Result { canvas: HTMLCanvasElement; url: string; seconds: number; capped: boolean; gpu: boolean }
 
 export default function ImageUpscaler() {
   const [kind, setKind] = useState<UpscaleKind>('photo');
@@ -20,6 +27,7 @@ export default function ImageUpscaler() {
   const [scale, setScale] = useState<Scale>('4');
   const [src, setSrc] = useState<Source | null>(null);
   const [busy, setBusy] = useState('');
+  const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState('');
   const [result, setResult] = useState<Result | null>(null);
@@ -35,48 +43,48 @@ export default function ImageUpscaler() {
 
   const load = async (files: File[]) => {
     const f = files.find((x) => x.type.startsWith('image/') || /\.(avif|heic|bmp|gif|webp|png|jpe?g)$/i.test(x.name));
-    if (!f) { setError('Choose an image file.'); return; }
+    if (!f) { setError(t('notAnImage')); return; }
     setError(''); setResult(null);
     try {
       const bitmap = await createImageBitmap(f, { imageOrientation: 'from-image' });
       setSrc({ file: f, bitmap, url: URL.createObjectURL(f) });
       setFmt(f.type === 'image/jpeg' ? 'image/jpeg' : f.type === 'image/webp' ? 'image/webp' : 'image/png');
-    } catch { setError('Couldn’t read that image.'); }
+    } catch { setError(t('unreadable')); }
   };
 
   const p = src ? plan(src.bitmap.width, src.bitmap.height, Number(scale)) : null;
 
   const run = async () => {
     if (!src || !p) return;
-    setError(''); setResult(null); stop.current = false; setProgress(0);
+    setError(''); setResult(null); stop.current = false; setProgress(0); setRunning(true);
     const t0 = performance.now();
     try {
-      setBusy('Starting the model…');
+      setBusy(tm('starting'));
       if (session.current?.id !== model.spec.id) {
         session.current?.s.close(); session.current = null;
         session.current = { id: model.spec.id, s: await ModelSession.open(model.spec, model.backend!) };
       }
       const s = session.current.s;
-      setBusy(`Enlarging: part 1 of ${p.tiles}…`);
+      setBusy(t('enlarging', { part: 1, total: p.tiles }));
       const canvas = await upscale(src.bitmap, p, s, (done, total) => {
         setProgress(done / total);
-        setBusy(`Enlarging: part ${Math.min(done + 1, total)} of ${total}…`);
+        setBusy(t('enlarging', { part: Math.min(done + 1, total), total }));
       }, () => stop.current);
       const blob = await encodeCanvas(canvas, 'image/png');
-      setResult({ canvas, url: URL.createObjectURL(blob), seconds: (performance.now() - t0) / 1000, capped: p.capped, backend: s.backend === 'webgpu' ? 'the graphics chip (WebGPU)' : 'the processor (WebAssembly)' });
+      setResult({ canvas, url: URL.createObjectURL(blob), seconds: (performance.now() - t0) / 1000, capped: p.capped, gpu: s.backend === 'webgpu' });
     } catch (e) {
-      if ((e as Error).message !== 'Stopped.') setError(memoryMessage(e));
+      if (!(e instanceof Stopped)) setError(memoryMessage(e));
       // A failed run can leave the model in a bad state: start fresh next time.
       session.current?.s.close(); session.current = null;
     }
-    setBusy('');
+    setBusy(''); setRunning(false);
   };
 
-  const outName = src ? renameExt(src.file.name.replace(/(\.[^.]+)$/, `-${scale}x$1`), EXT[fmt]) : 'upscaled.png';
+  const outName = src ? renameExt(src.file.name.replace(/(\.[^.]+)$/, `-${scale}x$1`), EXT[fmt]) : '';
   const save = async () => { if (result) downloadBlob(await encodeCanvas(result.canvas, fmt), outName); };
   const send = async () => {
     if (!result) return;
-    setBusy('Saving…');
+    setBusy(tu('saving'));
     try {
       await handOffFiles('image-compressor', [new File([await encodeCanvas(result.canvas, fmt)], outName, { type: fmt })]);
       location.href = toolsConfig().href({ tool: 'image-compressor' });
@@ -86,33 +94,33 @@ export default function ImageUpscaler() {
   return (
     <Stack>
       <Panel className="stack">
-        <Segmented<UpscaleKind> label="Kind of image" value={kind} onChange={(k) => { setKind(k); setResult(null); }} options={[{ value: 'photo', label: 'Photo' }, { value: 'art', label: 'Illustration or anime' }]} />
+        <Segmented<UpscaleKind> label={t('kind')} value={kind} onChange={(k) => { setKind(k); setResult(null); }} options={[{ value: 'photo', label: t('photo') }, { value: 'art', label: t('art') }]} />
         <Note>{kind === 'photo'
-          ? 'For photos and screenshots: sharpens detail and cleans up blur, noise and compression blocks.'
-          : 'For drawings, anime, cartoons and pixel-clean art: keeps lines crisp and flat colors clean.'}</Note>
+          ? t('photoNote')
+          : t('artNote')}</Note>
         <ModelPanel model={model} />
       </Panel>
 
       <Dropzone accept="image/*" multiple={false} onFiles={load} sample="small-photo">
-        {src ? <>{src.file.name} ({src.bitmap.width} × {src.bitmap.height}, {formatBytes(src.file.size)}): drop another, or <u>browse</u></> : <>Drop an image, or <u>browse</u></>}
+        {src ? t.rich('dropAnother', MARKS, { name: src.file.name, w: String(src.bitmap.width), h: String(src.bitmap.height), size: formatBytes(src.file.size) }) : t.rich('drop', MARKS)}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
 
       {src && p && (
         <Panel className="stack">
-          <Segmented<Scale> label="Enlarge by" value={scale} onChange={(v) => { setScale(v); setResult(null); }} options={[{ value: '2', label: '2×' }, { value: '4', label: '4×' }]} />
+          <Segmented<Scale> label={t('enlargeBy')} value={scale} onChange={(v) => { setScale(v); setResult(null); }} options={[{ value: '2', label: '2×' }, { value: '4', label: '4×' }]} />
           <Note>
-            {src.bitmap.width} × {src.bitmap.height} → <b>{p.outW} × {p.outH}</b> ({mp(p.outW, p.outH)}).
-            {p.capped && ` That’s as large as browsers can reliably hold (about 16 MP), so the result is a bit smaller than ${scale}×.`}
+            {t.rich('size', MARKS, { w: String(src.bitmap.width), h: String(src.bitmap.height), newW: String(p.outW), newH: String(p.outH), megapixels: fixed((p.outW * p.outH) / 1e6, 1) })}
+            {p.capped && ` ${t('capped', { scale })}`}
           </Note>
           <Row spaced>
-            <Button variant="primary" icon="ai" disabled={!!busy || model.status !== 'ready'} onClick={run}>Upscale {scale}×</Button>
-            {busy && busy !== 'Saving…' && <Button onClick={() => { stop.current = true; }}>Stop</Button>}
+            <Button variant="primary" icon="ai" disabled={!!busy || model.status !== 'ready'} onClick={run}>{t('run', { scale })}</Button>
+            {running && <Button onClick={() => { stop.current = true; }}>{t('stop')}</Button>}
           </Row>
-          {model.status !== 'ready' && <Note>Download the model above first.</Note>}
+          {model.status !== 'ready' && <Note>{tm('needed')}</Note>}
           {busy && (
             <div className="stack" data-testid="up-progress">
-              <Meter value={progress} label="Upscaling progress" />
+              <Meter value={progress} label={t('progress')} />
               <Note aria-live="polite">{busy}</Note>
             </div>
           )}
@@ -122,24 +130,24 @@ export default function ImageUpscaler() {
       {result && src && (
         <Panel result className="stack" data-testid="up-result">
           <Note className="muted small">
-            {result.canvas.width} × {result.canvas.height} in {result.seconds.toFixed(1)} s on {result.backend}
+            {t(result.gpu ? 'madeGpu' : 'madeCpu', { w: String(result.canvas.width), h: String(result.canvas.height), seconds: fixed(result.seconds, 1) })}
           </Note>
           <Row>
-            <Segmented<View> label="Preview size" value={view} onChange={setView} options={[{ value: 'fit', label: 'Fit' }, { value: 'actual', label: 'Actual pixels' }]} />
+            <Segmented<View> label={t('previewSize')} value={view} onChange={setView} options={[{ value: 'fit', label: t('fit') }, { value: 'actual', label: t('actual') }]} />
           </Row>
-          <div className={'up-stage' + (view === 'actual' ? ' up-actual' : '')} tabIndex={view === 'actual' ? 0 : undefined} aria-label={view === 'actual' ? 'Preview at actual pixels: scroll to move around' : undefined} role={view === 'actual' ? 'region' : undefined}>
+          <div className={'up-stage' + (view === 'actual' ? ' up-actual' : '')} tabIndex={view === 'actual' ? 0 : undefined} aria-label={view === 'actual' ? t('scroll') : undefined} role={view === 'actual' ? 'region' : undefined}>
             <div className="up-layers">
-              <img className="up-img" src={result.url} alt={`${src.file.name}, enlarged`} data-testid="up-preview" />
+              <img className="up-img" src={result.url} alt={t('enlarged', { name: src.file.name })} data-testid="up-preview" />
               <img className="up-img up-before" src={src.url} alt="" aria-hidden="true" style={{ clipPath: `inset(0 ${100 - compare}% 0 0)` }} />
             </div>
           </div>
-          <Slider id="up-compare" label="Original / enlarged" unit="% original" min={0} max={100} value={compare} onValue={setCompare} />
+          <Slider id="up-compare" label={t('compare')} shown={t('originalShare', { percent: compare })} min={0} max={100} value={compare} onValue={setCompare} />
           <Row>
-            <Segmented<OutType> label="File format" value={fmt} onChange={setFmt} options={[{ value: 'image/png', label: 'PNG' }, { value: 'image/jpeg', label: 'JPEG' }, { value: 'image/webp', label: 'WebP' }]} />
+            <Segmented<OutType> label={t('fileFormat')} value={fmt} onChange={setFmt} options={[{ value: 'image/png', label: 'PNG' }, { value: 'image/jpeg', label: 'JPEG' }, { value: 'image/webp', label: 'WebP' }]} />
           </Row>
           <Row>
-            <Button variant="primary" icon="download" onClick={save}>Download {EXT[fmt].toUpperCase()}</Button>
-            <Button icon="arrowRight" disabled={!!busy} onClick={send}>Compress it</Button>
+            <Button variant="primary" icon="download" onClick={save}>{tu('downloadAs', { format: EXT[fmt].toUpperCase() })}</Button>
+            <Button icon="arrowRight" disabled={!!busy} onClick={send}>{t('compress')}</Button>
           </Row>
         </Panel>
       )}

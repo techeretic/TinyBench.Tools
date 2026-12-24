@@ -1,0 +1,22 @@
+{
+  "subject": "Bordas mais nítidas na pessoa ou objeto (usa também o modelo pequeno de “Remover fundo de imagem”)",
+  "strength": "Intensidade do desfoque",
+  "falloff": "Transição",
+  "showPhoto": "Mostrar foto",
+  "showDepth": "Mostrar mapa de profundidade",
+  "autoFocus": "Foco automático",
+  "needsModel": "Primeiro baixe o modelo de profundidade acima.",
+  "scaled": "Esta foto é grande demais para ser editada em um celular, então é salva com {w} × {h} px.",
+  "estimating": "Calculando a profundidade…",
+  "finding": "Procurando a pessoa ou o objeto principal…",
+  "ready": "Profundidade calculada em {seconds} s, neste dispositivo. Toque na foto para escolher o que fica nítido.",
+  "depthFailed": "Não foi possível calcular a profundidade: {message}",
+  "rendering": "Gerando a foto em tamanho completo…",
+  "saved": "Foto salva com {w} × {h} px, gerada em {seconds} s.",
+  "saveFailed": "Não foi possível salvar a foto: {message}",
+  "depthPicture": "Mapa de profundidade: o que está mais perto é mais claro",
+  "blurredPicture": "A foto com o fundo desfocado; escolha um ponto para focar ali",
+  "photo": "A foto",
+  "about": "Modelo de profundidade: um modelo aberto (Apache-2.0) com pesos de 8 bits, que roda neste dispositivo. Sua foto nunca sai dele.",
+  "portraitFile": "{name}-retrato.{ext}"
+}
