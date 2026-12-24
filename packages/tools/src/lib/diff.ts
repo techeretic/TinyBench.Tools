@@ -2,10 +2,10 @@
 
 export type Op = { t: ' ' | '+' | '-'; line: string; a?: number; b?: number };
 
-/** Longest-common-subsequence diff of two lists (fine for a few thousand items each). */
-export function diffLines(a: string[], b: string[]): Op[] {
+/** Longest-common-subsequence diff of two lists. Null when they are too long together (more than about 5,000 each). */
+export function diffLines(a: string[], b: string[]): Op[] | null {
   const n = a.length, m = b.length;
-  if (n * m > 25_000_000) return [{ t: '-', line: '(Inputs too large to diff in the browser.)' }];
+  if (n * m > 25_000_000) return null;
   const dp = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
   const ops: Op[] = [];
@@ -27,9 +27,8 @@ export function diffWords(before: string, after: string): Piece[] {
   const split = (s: string) => s.match(/\s+|[^\s]+\s*/g) ?? [];
   const a = split(before), b = split(after);
   const key = (w: string) => w.trimEnd();
-  const ops = a.length * b.length > 25_000_000
-    ? [...a.map((w) => ({ t: '-' as const, line: w })), ...b.map((w) => ({ t: '+' as const, line: w }))]
-    : diffLines(a.map(key), b.map(key)).map((o) => ({ ...o, line: o.t === '-' ? a[o.a! - 1] : b[o.b! - 1] })); // unchanged words keep the new text's spacing
+  const ops = diffLines(a.map(key), b.map(key))?.map((o) => ({ ...o, line: o.t === '-' ? a[o.a! - 1] : b[o.b! - 1] })) // unchanged words keep the new text's spacing
+    ?? [...a.map((w) => ({ t: '-' as const, line: w })), ...b.map((w) => ({ t: '+' as const, line: w }))];
   const out: Piece[] = [];
   for (const o of ops) {
     const last = out[out.length - 1];

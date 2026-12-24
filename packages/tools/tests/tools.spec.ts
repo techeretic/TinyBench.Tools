@@ -53,6 +53,64 @@ test('SQL formatter: format and minify', async ({ page }) => {
   expect(min).not.toContain('comment');
 });
 
+test('YAML ⇄ JSON keeps long numbers, merges <<, and quotes what older YAML reads as true or false', async ({ page }) => {
+  await openTool(page, 'yaml-json');
+  await out(page, 0).fill('base: &b {k: 1}\nx:\n  <<: *b\n  id: 12345678901234567890');
+  expect(await out(page).inputValue()).toBe('{\n  "base": {\n    "k": 1\n  },\n  "x": {\n    "k": 1,\n    "id": 12345678901234567890\n  }\n}');
+  await out(page, 0).fill('# nothing yet');
+  await expect(out(page)).toHaveValue('null');
+  await page.getByRole('radio', { name: 'JSON → YAML' }).click();
+  await out(page, 0).fill('{"country": "no", "on": "ok", "id": 12345678901234567890}');
+  await expect(out(page)).toHaveValue('country: "no"\n"on": ok\nid: 12345678901234567890\n');
+});
+
+test('SQL minify knows the dialect’s comments and quotes', async () => {
+  const { minifySql } = await import('../src/lib/sql-minify');
+  expect(minifySql("select 1 # one\nfrom t", 'mysql')).toBe('select 1 from t');
+  expect(minifySql("select a #> '{b}'\nfrom t", 'postgresql')).toBe("select a #> '{b}' from t");
+  expect(minifySql("select 'it\\'s -- fine' , 2", 'mysql')).toBe("select 'it\\'s -- fine',2");
+  expect(minifySql("select 'C:\\' -- a path\n, 2", 'sql')).toBe("select 'C:\\',2");
+  expect(minifySql("select E'it\\'s  -- fine'", 'postgresql')).toBe("select E'it\\'s  -- fine'");
+  expect(minifySql('do $$ begin\n  -- keep\nend $$ ;', 'postgresql')).toBe('do $$ begin\n  -- keep\nend $$;');
+  expect(minifySql('select $1 , $2', 'postgresql')).toBe('select $1,$2');
+  expect(minifySql('select [a  b]\nfrom t', 'transactsql')).toBe('select [a  b] from t');
+  expect(minifySql('select /*+ FULL(t) */ a /* no */ from t', 'plsql')).toBe('select /*+ FULL(t) */ a from t');
+});
+
+test('HTML entities: line breaks and spaces written as entities are kept', async ({ page }) => {
+  await openTool(page, 'html-entities');
+  await page.getByRole('radio', { name: 'Decode' }).click();
+  await page.locator('#he-in').fill('a&#10;b&Tab;c&#32;d&NewLine;');
+  await expect(page.locator('#he-out')).toHaveValue('a\nb\tc d\n');
+});
+
+test('JSON to TypeScript: the root keeps its name, and letters of every language stay', async ({ page }) => {
+  await openTool(page, 'json-to-typescript');
+  await page.locator('#j2t-in').fill('{"user": {"id": 1}, "dirección": {"calle": "x"}}');
+  await expect(page.locator('#j2t-out')).toHaveValue(/export interface User \{\n {2}user: User2;\n {2}"dirección": Dirección;/);
+  await page.locator('.tool-root input[type=text]').fill('usuário');
+  await expect(page.locator('#j2t-out')).toHaveValue(/interface Usuário \{/);
+});
+
+test('diff checker says when texts are too long, and regex tester when there is more', async ({ page }) => {
+  await openTool(page, 'diff-checker');
+  // Not fill(): it takes half a minute for a text this long, the page a moment.
+  for (const i of [0, 1]) await out(page, i).evaluate((t, line) => {
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(t, line.repeat(5100));
+    t.dispatchEvent(new Event('input', { bubbles: true }));
+  }, 'ab'[i] + '\n');
+  await expect(page.locator('.error')).toContainText('too long to compare');
+  await openTool(page, 'regex-tester');
+  const text = page.locator('textarea');
+  await page.locator('input.mono').first().fill('a');
+  await text.fill('a'.repeat(1000));
+  await expect(page.locator('.tool-root')).toContainText('1000 matches');
+  await expect(page.locator('.tool-root')).toContainText('The table has the first 100 matches.');
+  await text.fill('a'.repeat(1001));
+  await expect(page.locator('.tool-root')).toContainText('More than 1,000 matches');
+  await expect(page.locator('.tool-root mark')).toHaveCount(1000);
+});
+
 test('cron explainer', async ({ page }) => {
   await openTool(page, 'cron-explainer');
   const input = page.locator('input[type=text]');

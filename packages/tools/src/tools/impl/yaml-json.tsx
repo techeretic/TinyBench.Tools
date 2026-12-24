@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { parseAllDocuments, stringify } from 'yaml';
 import { CopyButton, Segmented } from '../../components/ui';
 import { Grid2, Row, Stack } from '../../components/ds';
+import { jsonToYaml, yamlToJson } from '../../lib/yaml-convert';
 
 type Dir = 'y2j' | 'j2y';
 
@@ -28,15 +28,7 @@ export default function YamlJson() {
     if (!input.trim()) return { output: '', error: '' };
     const n = Number(indent);
     try {
-      if (dir === 'y2j') {
-        const docs = parseAllDocuments(input, { prettyErrors: true });
-        if (!Array.isArray(docs)) throw new Error('Could not parse YAML.');
-        const err = docs.flatMap((d) => d.errors)[0];
-        if (err) throw new Error(err.message);
-        const values = docs.map((d) => d.toJS({ maxAliasCount: 1000 }));
-        return { output: JSON.stringify(values.length === 1 ? values[0] : values, null, n), error: '' };
-      }
-      return { output: stringify(JSON.parse(input), { indent: n, lineWidth: 0 }), error: '' };
+      return { output: (dir === 'y2j' ? yamlToJson : jsonToYaml)(input, n), error: '' };
     } catch (e) {
       return { output: '', error: (e as Error).message };
     }

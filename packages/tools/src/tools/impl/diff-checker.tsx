@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Checkbox, Grid2, Row, Stack } from '../../components/ds';
+import { Checkbox, ErrorText, Grid2, Row, Stack } from '../../components/ds';
 import { diffLines } from '../../lib/diff';
 
 export default function DiffChecker() {
@@ -17,11 +17,11 @@ export default function DiffChecker() {
     };
     const a = left.split('\n'), b = right.split('\n');
     const raw = diffLines(a.map(norm), b.map(norm));
-    return raw.map((o) => ({ ...o, line: o.t === '+' ? b[o.b! - 1] : o.a ? a[o.a - 1] : o.line }));
+    return raw?.map((o) => ({ ...o, line: o.t === '+' ? b[o.b! - 1] : a[o.a! - 1] })) ?? null;
   }, [left, right, ignoreWs, ignoreCase]);
 
-  const added = ops.filter((o) => o.t === '+').length;
-  const removed = ops.filter((o) => o.t === '-').length;
+  const added = ops?.filter((o) => o.t === '+').length;
+  const removed = ops?.filter((o) => o.t === '-').length;
 
   return (
     <Stack>
@@ -32,16 +32,17 @@ export default function DiffChecker() {
       <Row>
         <Checkbox label="Ignore whitespace" checked={ignoreWs} onChange={(e) => setIgnoreWs(e.target.checked)} />
         <Checkbox label="Ignore case" checked={ignoreCase} onChange={(e) => setIgnoreCase(e.target.checked)} />
-        <span className="shrink push"><span className="ok">+{added}</span> &nbsp; <span className="error">−{removed}</span></span>
+        {ops && <span className="shrink push"><span className="ok">+{added}</span> &nbsp; <span className="error">−{removed}</span></span>}
       </Row>
-      <div className="panel mono u-p-0-ox-auto-fs-0_85rem">
+      {!ops && <ErrorText>These texts are too long to compare in the browser. Try them in parts of a few thousand lines.</ErrorText>}
+      {ops && <div className="panel mono u-p-0-ox-auto-fs-0_85rem">
         {ops.map((o, i) => (
           <div key={i} style={{ display: 'grid', gridTemplateColumns: '3.5em 3.5em 1.5em 1fr', background: o.t === '+' ? 'var(--color-diff-add)' : o.t === '-' ? 'var(--color-diff-del)' : undefined, padding: '0 0.5rem' }}>
             <span className="muted">{o.a ?? ''}</span><span className="muted">{o.b ?? ''}</span><span>{o.t}</span>
             <span className="u-ws-pre-wrap">{o.line || ' '}</span>
           </div>
         ))}
-      </div>
+      </div>}
     </Stack>
   );
 }

@@ -36,16 +36,19 @@ function merge(a: T, b: T): T {
   return ts.length === 1 ? ts[0] : { k: 'union', ts };
 }
 
-const pascal = (s: string) => (s.replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./, (c) => c.toUpperCase()).replace(/^(\d)/, '_$1') || 'Item');
+/** "dirección" is a name in TypeScript too, so letters of every language stay. */
+const pascal = (s: string) => (s.normalize('NFC').replace(/[^\p{L}\p{Nd}]+(.)?/gu, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./u, (c) => c.toUpperCase()).replace(/^(\p{Nd})/u, '_$1') || 'Item');
 const singular = (s: string) => (/ies$/i.test(s) ? s.slice(0, -3) + 'y' : /(ss|us)$/i.test(s) ? s : /s$/i.test(s) ? s.slice(0, -1) : s + 'Item');
 const key = (k: string) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k));
 
 function generate(root: T, rootName: string, style: 'interface' | 'type', readonly: boolean, nullOpt: boolean) {
   const decls: string[] = [];
   const bySig = new Map<string, string>();
-  const used = new Set<string>();
+  // The root gets the name the person typed, also when a field has the same one.
+  const main = pascal(rootName);
+  const used = new Set<string>([root.k === 'arr' ? `${main}List` : main]);
   const ro = readonly ? 'readonly ' : '';
-  const emit = (t: T | null, hint: string): string => {
+  const emit = (t: T | null, hint: string, isRoot = false): string => {
     if (!t) return 'unknown';
     if (t.k === 'prim') return t.n;
     if (t.k === 'arr') { const inner = emit(t.of, singular(hint)); return /[|&]/.test(inner) ? `(${inner})[]` : `${inner}[]`; }
@@ -59,16 +62,16 @@ function generate(root: T, rootName: string, style: 'interface' | 'type', readon
     });
     const body = lines.join('\n');
     const known = bySig.get(body);
-    if (known) return known;
+    if (known && !isRoot) return known;
     let name = pascal(hint);
-    for (let i = 2; used.has(name); i++) name = pascal(hint) + i;
+    if (!isRoot) for (let i = 2; used.has(name); i++) name = pascal(hint) + i;
     used.add(name);
     bySig.set(body, name);
     decls.push(style === 'interface' ? `export interface ${name} {\n${body}\n}` : `export type ${name} = {\n${body}\n};`);
     return name;
   };
-  const top = emit(root, rootName);
-  if (root.k !== 'obj') decls.push(`export type ${pascal(rootName)}${root.k === 'arr' ? 'List' : ''} = ${top};`);
+  const top = emit(root, rootName, root.k === 'obj');
+  if (root.k !== 'obj') decls.push(`export type ${main}${root.k === 'arr' ? 'List' : ''} = ${top};`);
   return decls.reverse().join('\n\n');
 }
 

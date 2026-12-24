@@ -24,7 +24,12 @@ function encode(s: string, scope: Scope, named: boolean) {
 const ENTITY = /&(?:#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z][A-Za-z0-9]{0,31});?/g;
 function decode(s: string) {
   const parser = new DOMParser();
-  return s.replace(ENTITY, (token) => parser.parseFromString(token, 'text/html').body.textContent ?? token);
+  const known = new Map<string, string>();
+  return s.replace(ENTITY, (token) => {
+    // The "x" is there because a page may not start with white space, and "&#10;" alone would be lost.
+    if (!known.has(token)) known.set(token, parser.parseFromString(`x${token}`, 'text/html').body.textContent!.slice(1));
+    return known.get(token)!;
+  });
 }
 
 export default function HtmlEntities() {

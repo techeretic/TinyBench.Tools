@@ -22,3 +22,13 @@ test('url-encoder handles malformed escapes in a URL path', async ({ page }) => 
   await root.locator('textarea').first().fill('https://example.com/caf%C3%A9');
   await expect(root.locator('dd').filter({ hasText: /^\/café$/ })).toBeVisible();
 });
+
+test('url-encoder reads + as a space only when asked', async ({ page }) => {
+  await openTool(page, 'url-encoder');
+  const root = page.locator('.tool-root');
+  await root.getByText('Decode', { exact: true }).click();
+  await root.locator('textarea').first().fill('tel:+49%20123');
+  await expect(root.locator('textarea').last()).toHaveValue('tel: 49 123');
+  await root.getByLabel('Read + as a space').uncheck();
+  await expect(root.locator('textarea').last()).toHaveValue('tel:+49 123');
+});

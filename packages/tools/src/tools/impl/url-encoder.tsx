@@ -13,16 +13,17 @@ function displayPath(pathname: string) {
 export default function UrlEncoder() {
   const [mode, setMode] = useState<'enc' | 'dec'>('enc');
   const [whole, setWhole] = useState(false);
+  const [plus, setPlus] = useState(true);
   const [input, setInput] = useState('https://example.com/search?q=hello world&lang=en#top');
 
   const { out, err } = useMemo(() => {
     try {
       if (mode === 'enc') return { out: whole ? encodeURI(input) : encodeURIComponent(input), err: '' };
-      return { out: decodeURIComponent(input.replace(/\+/g, ' ')), err: '' };
+      return { out: decodeURIComponent(plus ? input.replace(/\+/g, ' ') : input), err: '' };
     } catch {
       return { out: '', err: 'Malformed percent-encoding.' };
     }
-  }, [input, mode, whole]);
+  }, [input, mode, whole, plus]);
 
   const parsed = useMemo(() => {
     for (const candidate of [input, out]) {
@@ -36,6 +37,7 @@ export default function UrlEncoder() {
       <Row>
         <Segmented value={mode} onChange={setMode} options={[{ value: 'enc', label: 'Encode' }, { value: 'dec', label: 'Decode' }]} />
         {mode === 'enc' && <Checkbox label="Whole URL (keep :/?&=#)" checked={whole} onChange={(e) => setWhole(e.target.checked)} />}
+        {mode === 'dec' && <Checkbox label="Read + as a space" checked={plus} onChange={(e) => setPlus(e.target.checked)} />}
         <span className="shrink push"><CopyButton text={out} /></span>
       </Row>
       <Grid2>

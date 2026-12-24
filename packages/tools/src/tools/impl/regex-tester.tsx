@@ -1,7 +1,10 @@
 import { Fragment, useMemo, useState, type ReactNode } from 'react';
-import { Fixed, Grid2, Output, Panel, Row, Stack } from '../../components/ds';
+import { Fixed, Grid2, Note, Output, Panel, Row, Stack } from '../../components/ds';
+import { number } from '../../i18n';
 
 const FLAGS = ['g', 'i', 'm', 's', 'u', 'y'] as const;
+/** Matches that are counted and marked, and rows in the table. */
+const MAX = 1000, MAX_ROWS = 100;
 const FLAG_HELP: Record<string, string> = { g: 'global', i: 'ignore case', m: 'multiline', s: 'dotAll', u: 'unicode', y: 'sticky' };
 
 export default function RegexTester() {
@@ -14,18 +17,21 @@ export default function RegexTester() {
     try { return { re: new RegExp(pattern, flags), error: '' }; } catch (e) { return { re: null, error: (e as Error).message }; }
   }, [pattern, flags]);
 
-  const matches = useMemo(() => {
+  const found = useMemo(() => {
     if (!re || !pattern) return [];
     const r = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
     const out: RegExpExecArray[] = [];
     let m: RegExpExecArray | null;
-    while ((m = r.exec(text)) && out.length < 1000) {
+    while ((m = r.exec(text)) && out.length <= MAX) {
       out.push(m);
       if (m[0] === '') r.lastIndex++;
       if (!re.flags.includes('g')) break;
     }
     return out;
   }, [re, text, pattern]);
+
+  const more = found.length > MAX;
+  const matches = useMemo(() => found.slice(0, MAX), [found]);
 
   const highlighted = useMemo(() => {
     const parts: ReactNode[] = [];
@@ -63,7 +69,7 @@ export default function RegexTester() {
       <Grid2>
         <div><label>Test text</label><textarea value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} /></div>
         <div>
-          <label>{matches.length} match{matches.length === 1 ? '' : 'es'}</label>
+          <label>{more ? `More than ${number(MAX)} matches` : `${matches.length} match${matches.length === 1 ? '' : 'es'}`}</label>
           <Output className="u-minh-180">{highlighted}</Output>
         </div>
       </Grid2>
@@ -72,7 +78,7 @@ export default function RegexTester() {
           <table className="list mono">
             <thead><tr><th>#</th><th>Index</th><th>Match</th>{matches[0].length > 1 && <th>Groups</th>}</tr></thead>
             <tbody>
-              {matches.slice(0, 100).map((m, i) => (
+              {matches.slice(0, MAX_ROWS).map((m, i) => (
                 <tr key={i}>
                   <td>{i + 1}</td><td>{m.index}</td><td>{m[0]}</td>
                   {m.length > 1 && (
@@ -86,6 +92,7 @@ export default function RegexTester() {
           </table>
         </Panel>
       )}
+      {matches.length > MAX_ROWS && <Note>The table has the first {MAX_ROWS} matches{more ? `, and the first ${number(MAX)} are marked in the text` : ''}.</Note>}
       <Grid2>
         <div><label>Replace with (supports $1, $&lt;name&gt;)</label><input type="text" className="mono" value={replace} onChange={(e) => setReplace(e.target.value)} /></div>
         {replace && <div><label>Result</label><Output>{replaced}</Output></div>}
