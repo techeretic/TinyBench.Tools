@@ -8,6 +8,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
+| about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -16,6 +17,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
+| self-host | translated and checked by AI |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |
@@ -159,6 +161,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
+| about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -167,6 +170,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
+| self-host | translated and checked by AI |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |
@@ -310,6 +314,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
+| about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -318,6 +323,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
+| self-host | translated and checked by AI |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |
@@ -461,6 +467,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
+| about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -469,6 +476,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
+| self-host | translated and checked by AI |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |

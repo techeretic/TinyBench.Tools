@@ -278,8 +278,31 @@ test.describe('404', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-XA');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^\[Ñóthíñg/);
     await expect(page.locator('main a:visible')).toHaveAttribute('href', '/en-xa/');
+    // The header, footer, search and install steps too, and their links stay in the language.
+    for (const part of ['.tb-header', '.tb-footer', '.skip-link']) {
+      const left = await page.locator(part).evaluate((root, same) => {
+        const out: string[] = [];
+        const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) if (!walk.currentNode.parentElement!.closest('[data-lang-choice], .tb-wordmark, .tb-lang-label, .tb-star-count, script, style')) out.push(walk.currentNode.textContent!.trim());
+        for (const el of [root, ...root.querySelectorAll('[aria-label], [title]')]) for (const a of ['aria-label', 'title']) out.push(el.getAttribute(a) ?? '');
+        return out.filter((s) => /[a-z]{2}/i.test(s) && !/~\]:?$/.test(s) && !same.includes(s));
+      }, [...same]);
+      expect(left, part).toEqual([]);
+    }
+    expect(await page.locator('.tb-header a[href^="/"]:not([data-lang-choice]), .tb-footer a[href^="/"]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!).filter((h) => !h.startsWith('/en-xa/') && !/^\/(credits|whats-new)\//.test(h)))).toEqual([]);
+    await expect(picker(page).locator('[aria-current]')).toHaveAttribute('data-lang-choice', 'en-XA');
+    await page.keyboard.press('/');
+    await expect(page.locator('.tb-palette')).toHaveAttribute('aria-label', /^\[Séárçh/);
+    await page.locator('#tb-q').fill('zzzz');
+    await expect(page.locator('.tb-palette [data-testid=request-tool] + small')).toHaveText(/^\[Ópéñs GítHúb/);
+    await page.keyboard.press('Escape');
+    await page.locator('[data-install]').first().click();
+    await expect(page.locator('#tb-install h2')).toHaveText(/^\[Íñstáll/);
+    await expect(page.locator('#tb-install li').first()).toHaveText(/^\[Ópéñ/);
+    expect(errors.filter((e) => /PAGEERROR/.test(e)), 'the page drew the same text as the server').toEqual([]);
     await page.goto('/nope/', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nothing on this bench.');
+    await expect(page.locator('.tb-header')).toContainText('Settings');
     errors.length = 0; // the 404 responses themselves
   });
 
