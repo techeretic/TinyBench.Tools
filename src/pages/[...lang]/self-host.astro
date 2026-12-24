@@ -45,7 +45,7 @@ const own = LANGUAGES.filter((l) => l.live && l.code !== 'en').map((l) => ({ ...
     <h2 class="tb-display sm" id="language">{t('language')}</h2>
     <p>{t('languageText')}</p>
     <pre class="tb-code" tabindex="0"><code>docker run -d -p 8080:80 --name tinybench {IMAGE}:latest-es</code></pre>
-    <ul>{own.map((l) => <li><code>{l.tag}</code>: <span lang={l.code}>{l.name}</span></li>)}</ul>
+    <ul>{own.map((l) => <li><code>{l.tag}</code> <span lang={l.code}>{l.name}</span></li>)}</ul>
     <p set:html={html(t, 'languageTags')} />
 
     <h2 class="tb-display sm" id="ai">{t('ai')}</h2>
