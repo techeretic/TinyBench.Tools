@@ -182,6 +182,28 @@
     "menuInstall": "checked:333c2ec3",
     "menuHave": "checked:bdd4b54a"
   },
+  "self-host": {
+    "title": "draft:23e46ce9",
+    "description": "draft:aa696796",
+    "heading": "draft:25d4b3b2",
+    "lead": "draft:0494437e",
+    "start": "draft:a9fa5730",
+    "startText": "draft:b59c6b27",
+    "apps": "draft:3d221e56",
+    "appsTruenas": "draft:d9d4dfc3",
+    "appsUnraid": "draft:18162581",
+    "ai": "draft:5f51f356",
+    "aiText": "draft:0e48fe8d",
+    "https": "draft:ff41e891",
+    "httpsText": "draft:8fefac81",
+    "updates": "draft:96a39bd3",
+    "updatesText": "draft:7d7b8e15",
+    "offline": "draft:cff17bc0",
+    "offlineText": "draft:6ba22258",
+    "build": "draft:b2becb71",
+    "buildModels": "draft:38a7981e",
+    "license": "draft:60c9718c"
+  },
   "settings": {
     "title": "checked:c39cb22e",
     "description": "checked:1a737791",

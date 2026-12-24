@@ -1,0 +1,22 @@
+{
+  "title": "Héberger TinyBench vous-même · TinyBench.Tools",
+  "description": "Utilisez les {n} outils de TinyBench sur votre propre serveur : une petite image de conteneur pour amd64 et arm64, sans compteur de visites et qui n’envoie d’elle-même aucune requête à d’autres sites.",
+  "heading": "Héberger TinyBench vous-même",
+  "lead": "Faites tourner tout le site sur votre propre machine. L’image de conteneur représente un téléchargement d’environ 50 Mo, fonctionne sur amd64 et arm64, n’a pas de compteur de visites et n’envoie d’elle-même aucune requête à d’autres sites. Elle contient tous les outils en anglais, en espagnol, en portugais du Brésil, en français et en allemand. Les versions jusqu’à la 1.7.3 ont moins d’outils dans les langues autres que l’anglais.",
+  "start": "Pour commencer",
+  "startText": "Ouvrez ensuite <code>http://localhost:8080</code>. Ou utilisez <compose>le fichier Compose</compose> du dépôt :",
+  "apps": "Sur TrueNAS ou Unraid",
+  "appsTruenas": "<b>TrueNAS :</b> TinyBench.Tools est dans le catalogue d’applications de la communauté. Allez dans <b>Apps</b>, puis <b>Discover Apps</b>, cherchez <b>TinyBench</b> et cliquez sur <b>Install</b>. S’il n’apparaît pas encore, cliquez d’abord sur <b>Refresh Catalog</b>. L’application utilise l’image par défaut, sans les modèles d’IA. <truenas>Voir l’application</truenas>.",
+  "appsUnraid": "<b>Unraid :</b> cherchez <b>TinyBench</b> dans l’onglet <b>Apps</b> (Community Applications) et installez-le. <unraid>Voir le modèle d’installation</unraid>.",
+  "ai": "Modèles d’IA",
+  "aiText": "L’image par défaut ne contient pas les modèles d’IA. Un outil d’IA télécharge son modèle la première fois que vous le décidez, depuis la copie de TinyBench sur un site public d’hébergement de modèles, et le conserve dans votre navigateur. Pour que le conteneur fournisse lui-même les plus petits modèles, utilisez plutôt <code>{image}:latest-ai</code>, un téléchargement d’environ 200 Mo. Cette image couvre la reconnaissance de texte (OCR) en 35 langues, la transcription de base, la suppression d’arrière-plan, l’agrandissement d’images, la recherche dans les documents et d’autres tâches. Les plus grands modèles, pour la traduction, la synthèse vocale, la rédaction de texte et quelques autres tâches, se téléchargent toujours depuis ce site la première fois que vous choisissez d’en utiliser un. Ensuite, ils fonctionnent aussi hors connexion.",
+  "https": "Depuis d’autres appareils, utilisez HTTPS",
+  "httpsText": "Les navigateurs n’autorisent l’utilisation hors connexion, l’enregistrement de modèles d’IA sur l’appareil et quelques autres fonctions que sur <code>https://</code> ou <code>localhost</code>. À une simple adresse réseau <code>http://</code>, comme <code>http://192.168.1.20:8080</code>, la plupart des outils fonctionnent, mais pas les outils d’IA, ni l’enregistrement de la voix et de l’écran, la compression de vidéos, le chiffrement de textes et de fichiers, le calcul de hash et quelques autres. Placez le conteneur derrière votre proxy inverse HTTPS ; n’importe quel domaine ou port convient.",
+  "updates": "Versions et mises à jour",
+  "updatesText": "Chaque version est publiée sous les noms <code>X.Y.Z</code>, <code>X.Y</code> et <code>latest</code> et, à partir de la 1.1.1, avec les modèles d’IA sous les noms <code>X.Y.Z-ai</code>, <code>X.Y-ai</code> et <code>latest-ai</code>. Pour mettre à jour, téléchargez l’image et redémarrez le conteneur. Pour rester sur une version, utilisez son tag, comme <code>{image}:1.0.0</code>, et pour revenir en arrière, lancez le tag que vous aviez avant. La <releases>liste des versions</releases> les indique toutes.",
+  "offline": "Hors connexion",
+  "offlineText": "Une fois que votre navigateur a chargé le site en HTTPS ou sur <code>localhost</code>, la plupart des outils continuent de fonctionner sans Internet, comme sur tinybench.tools. Les outils d’IA et quelques autres demandent d’abord un téléchargement unique, et ceux qui communiquent avec un serveur que vous choisissez ont besoin d’une connexion à ce serveur.",
+  "build": "Construire l’image vous-même",
+  "buildModels": "Ajoutez <code>--build-arg MODELS=1</code> pour inclure les modèles d’IA.",
+  "license": "Le <repo>code</repo> est public sous la licence Functional Source License (FSL-1.1-ALv2), et chaque version passe sous licence Apache-2.0 deux ans après sa publication. La page <credits>Crédits</credits> énumère les logiciels et les modèles inclus."
+}

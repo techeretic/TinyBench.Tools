@@ -1,0 +1,22 @@
+{
+  "title": "TinyBench en tu servidor · TinyBench.Tools",
+  "description": "Usa las {n} herramientas de TinyBench en tu propio servidor: una imagen de contenedor pequeña para amd64 y arm64, sin contador de visitas y que no hace solicitudes a otros sitios por su cuenta.",
+  "heading": "TinyBench en tu servidor",
+  "lead": "Pon en marcha todo el sitio en tu propio equipo. La imagen del contenedor es una descarga de unos 50 MB, funciona en amd64 y arm64, no tiene contador de visitas y no hace solicitudes a otros sitios por su cuenta. Incluye todas las herramientas en inglés, español, portugués de Brasil, francés y alemán. Las versiones hasta la 1.7.3 tienen menos herramientas en los idiomas distintos del inglés.",
+  "start": "Ponlo en marcha",
+  "startText": "Después abre <code>http://localhost:8080</code>. O usa <compose>el archivo de Compose</compose> del repositorio:",
+  "apps": "En TrueNAS o Unraid",
+  "appsTruenas": "<b>TrueNAS:</b> TinyBench.Tools está en el catálogo de apps de la comunidad. Ve a <b>Apps</b> y luego a <b>Discover Apps</b>, busca <b>TinyBench</b> y pulsa <b>Install</b>. Si todavía no aparece, pulsa antes <b>Refresh Catalog</b>. La app usa la imagen predeterminada, sin los modelos de IA. <truenas>Ver la app</truenas>.",
+  "appsUnraid": "<b>Unraid:</b> busca <b>TinyBench</b> en la pestaña <b>Apps</b> (Community Applications) e instálalo. <unraid>Ver la plantilla</unraid>.",
+  "ai": "Modelos de IA",
+  "aiText": "La imagen predeterminada no incluye los modelos de IA. Una herramienta de IA descarga su modelo la primera vez que tú lo decides, desde la copia de TinyBench en un sitio público que aloja modelos, y lo guarda en tu navegador. Si quieres que el propio contenedor sirva los modelos más pequeños, usa <code>{image}:latest-ai</code>: es una descarga de unos 200 MB. Incluye reconocimiento de texto (OCR) en 35 idiomas, transcripción básica, eliminación de fondos, ampliación de imágenes, búsqueda en documentos y más. Los modelos más grandes, para traducción, texto a voz, redacción de textos y algunas cosas más, se siguen descargando de ese sitio la primera vez que decides usar uno. Después también funcionan sin conexión.",
+  "https": "Desde otros dispositivos, usa HTTPS",
+  "httpsText": "Los navegadores solo permiten el uso sin conexión, guardar modelos de IA en el dispositivo y algunas funciones más en <code>https://</code> o <code>localhost</code>. En una dirección de red <code>http://</code> normal, como <code>http://192.168.1.20:8080</code>, la mayoría de las herramientas funcionan, pero no las de IA, y tampoco la grabación de voz y de pantalla, la compresión de video, el cifrado de texto y archivos, los hashes y algunas más. Pon el contenedor detrás de tu proxy inverso con HTTPS; sirve cualquier dominio o puerto.",
+  "updates": "Versiones y actualizaciones",
+  "updatesText": "Cada versión se publica como <code>X.Y.Z</code>, <code>X.Y</code> y <code>latest</code> y, a partir de la 1.1.1, también con los modelos de IA como <code>X.Y.Z-ai</code>, <code>X.Y-ai</code> y <code>latest-ai</code>. Para actualizar, descarga la imagen y reinicia el contenedor. Para quedarte en una versión, usa su etiqueta, como <code>{image}:1.0.0</code>, y para volver atrás, ejecuta la etiqueta que tenías antes. En la <releases>lista de versiones</releases> están todas.",
+  "offline": "Sin conexión",
+  "offlineText": "Una vez que tu navegador lo ha cargado por HTTPS o desde <code>localhost</code>, la mayoría de las herramientas siguen funcionando sin internet, igual que en tinybench.tools. Las de IA y algunas más necesitan antes una única descarga, y las que se comunican con un servidor que tú eliges necesitan conexión con él.",
+  "build": "Compílalo tú",
+  "buildModels": "Añade <code>--build-arg MODELS=1</code> para incluir los modelos de IA.",
+  "license": "El <repo>código</repo> es público con la licencia Functional Source License (FSL-1.1-ALv2), y cada versión pasa a tener la licencia Apache-2.0 dos años después de publicarse. En <credits>Créditos</credits> se enumeran el software y los modelos que incluye."
+}

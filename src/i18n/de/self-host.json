@@ -1,0 +1,22 @@
+{
+  "title": "TinyBench selbst hosten · TinyBench.Tools",
+  "description": "Nutze alle {n} TinyBench-Tools auf deinem eigenen Server: ein kleines Container-Image für amd64 und arm64, ohne Besuchszähler, das von sich aus keine Anfragen an andere Websites sendet.",
+  "heading": "TinyBench selbst hosten",
+  "lead": "Betreibe die ganze Website auf deinem eigenen Rechner. Das Container-Image ist ein Download von etwa 50 MB, läuft auf amd64 und arm64, hat keinen Besuchszähler und sendet von sich aus keine Anfragen an andere Websites. Es enthält alle Tools auf Englisch, Spanisch, brasilianischem Portugiesisch, Französisch und Deutsch. Versionen bis 1.7.3 haben in den anderen Sprachen als Englisch weniger Tools.",
+  "start": "Starten",
+  "startText": "Öffne dann <code>http://localhost:8080</code>. Oder nutze <compose>die Compose-Datei</compose> aus dem Repository:",
+  "apps": "Auf TrueNAS oder Unraid",
+  "appsTruenas": "<b>TrueNAS:</b> TinyBench.Tools ist im App-Katalog der Community. Gehe zu <b>Apps</b>, dann zu <b>Discover Apps</b>, suche nach <b>TinyBench</b> und klicke auf <b>Install</b>. Wenn es noch nicht angezeigt wird, klicke zuerst auf <b>Refresh Catalog</b>. Die App nutzt das Standard-Image, ohne die KI-Modelle. <truenas>App ansehen</truenas>.",
+  "appsUnraid": "<b>Unraid:</b> Suche im Tab <b>Apps</b> (Community Applications) nach <b>TinyBench</b> und installiere es. <unraid>Vorlage ansehen</unraid>.",
+  "ai": "KI-Modelle",
+  "aiText": "Das Standard-Image enthält die KI-Modelle nicht. Ein KI-Tool lädt sein Modell herunter, wenn du dich zum ersten Mal dafür entscheidest, und zwar von TinyBenchs Kopie auf einer öffentlichen Modell-Hosting-Website, und speichert es in deinem Browser. Soll der Container die kleineren Modelle selbst bereitstellen, nutze stattdessen <code>{image}:latest-ai</code>, einen Download von etwa 200 MB. Darin sind Texterkennung (OCR) in 35 Sprachen, einfache Transkription, das Entfernen von Hintergründen, das Vergrößern von Bildern, die Suche in Dokumenten und mehr. Die größten Modelle, für Übersetzungen, für „Text vorlesen lassen“, für das Schreiben von Texten und einiges andere, werden weiterhin von dieser Website heruntergeladen, wenn du dich zum ersten Mal entscheidest, eines zu nutzen. Danach funktionieren auch sie offline.",
+  "https": "Von anderen Geräten: HTTPS nutzen",
+  "httpsText": "Browser erlauben die Offline-Nutzung, das Speichern von KI-Modellen auf dem Gerät und einige andere Funktionen nur unter <code>https://</code> oder <code>localhost</code>. Unter einer einfachen <code>http://</code>-Netzwerkadresse wie <code>http://192.168.1.20:8080</code> funktionieren die meisten Tools, aber nicht die KI-Tools und auch nicht Sprach- und Bildschirmaufnahme, Videokomprimierung, das Verschlüsseln von Texten und Dateien, Hashes und ein paar andere. Stelle den Container hinter deinen HTTPS-Reverse-Proxy; jede Domain und jeder Port funktioniert.",
+  "updates": "Versionen und Updates",
+  "updatesText": "Jede Version wird als <code>X.Y.Z</code>, <code>X.Y</code> und <code>latest</code> veröffentlicht, ab 1.1.1 auch mit den KI-Modellen als <code>X.Y.Z-ai</code>, <code>X.Y-ai</code> und <code>latest-ai</code>. Zum Aktualisieren lädst du das Image herunter und startest den Container neu. Um bei einer Version zu bleiben, nutze ihren Tag, zum Beispiel <code>{image}:1.0.0</code>, und um zurückzugehen, starte den Tag, den du vorher hattest. In der <releases>Liste der Versionen</releases> stehen alle.",
+  "offline": "Offline",
+  "offlineText": "Sobald dein Browser die Website über HTTPS oder <code>localhost</code> geladen hat, funktionieren die meisten Tools ohne Internet weiter, genau wie auf tinybench.tools. Die KI-Tools und ein paar andere müssen vorher einmalig etwas herunterladen, und die Tools, die mit einem von dir gewählten Server sprechen, brauchen eine Verbindung zu ihm.",
+  "build": "Selbst bauen",
+  "buildModels": "Füge <code>--build-arg MODELS=1</code> hinzu, um die KI-Modelle einzuschließen.",
+  "license": "Der <repo>Code</repo> ist öffentlich unter der Functional Source License (FSL-1.1-ALv2), und jede Version steht zwei Jahre nach ihrer Veröffentlichung unter Apache-2.0. Unter <credits>Credits</credits> stehen die enthaltene Software und die Modelle."
+}
