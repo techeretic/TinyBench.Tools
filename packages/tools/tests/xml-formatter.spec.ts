@@ -179,6 +179,16 @@ test('keeps the entities of a document type', async ({ page }) => {
   await expect(out(page)).toHaveValue(`<!-- first -->\n${type}\n<note a="1">x</note>\n`);
 });
 
+test('many comments and instructions before the first element don\'t freeze the page', async ({ page }) => {
+  await openTool(page, 'xml-formatter');
+  const start = '<!-- a -->\n<?go now?>\n'.repeat(200);
+  const type = '<!DOCTYPE note SYSTEM "a>b.dtd" [<?go it\'s fine?> <!ENTITY me "Ada">]>';
+  for (const xml of [`${start}<note>x</note>\n`, `${start}${type}\n<note>x</note>\n`]) {
+    await setXml(page, xml);
+    await expect(out(page)).toHaveValue(xml, { timeout: 5000 });
+  }
+});
+
 test('a file in Latin-1 is read as such, and its declaration says what the result is', async ({ page }) => {
   await openTool(page, 'xml-formatter');
   const xml = '<?xml version="1.0" encoding="ISO-8859-1"?><a>Señor Müller</a>';
