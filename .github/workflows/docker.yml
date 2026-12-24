@@ -164,7 +164,8 @@ jobs:
             page=tools/merge-pdf/
             case "$suffix" in ''|-ai) ;; *) page=${suffix#-}/$page ;; esac
             for arch in amd64 arm64; do
-              skopeo copy --quiet --override-arch "$arch" "oci-archive:$file" "docker-daemon:tinybench:check-$arch"
+              skopeo copy --quiet --override-arch "$arch" "oci-archive:$file" "docker-archive:check.tar:tinybench:check-$arch"
+              docker load --quiet --input check.tar && rm check.tar
               # --platform fails if the image is for another architecture.
               docker run -d --name "tb-$arch" --platform "linux/$arch" --read-only -p 8080:80 "tinybench:check-$arch"
               ok=""
