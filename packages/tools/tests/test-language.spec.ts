@@ -3108,7 +3108,14 @@ test('ai-chat', async ({ page, errors }) => {
   await page.locator('.ai-convs input').press('Escape');
   await button(page, /^\[Délété Bonjour/).click();
   await expect.poll(() => asked[1]).toContain('Délété “Bonjour”?');
+  await expect(tool).toContainText('Ýóúr çháts áré képt íñ thís brówsér');
+  await openInTestLanguage(page, 'ai-chat');
+  await expect(tool).toContainText('Ýóúr çháts áré képt íñ thís brówsér'); // it stays deleted
   // An API with keys of its own: the help for it.
+  reply = { body: chunk({ content: 'Salut.' }, 'stop') };
+  await say();
+  await expect(page.locator('.ai-conv')).toHaveText('Bonjour');
+  reply = null;
   await page.evaluate(() => localStorage.removeItem('pa:ai:profiles'));
   await page.addInitScript(() => localStorage.removeItem('pa:ai:profiles'));
   await openInTestLanguage(page, 'ai-chat');
