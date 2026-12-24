@@ -406,7 +406,7 @@ export function parseImport(text: string): Conversation[] {
   const list: unknown[] = Array.isArray(j) ? j : Array.isArray(j?.conversations) ? j.conversations : [j];
   return list.map((x) => {
     const c = x as Conversation;
-    if (!c || typeof c !== 'object' || typeof c.nodes !== 'object' || !('leaf' in c)) throw new Error(t('notExport'));
+    if (!c || typeof c !== 'object' || !c.nodes || typeof c.nodes !== 'object' || !('leaf' in c)) throw new Error(t('notExport'));
     return { ...c, id: uid(), title: c.title || IMPORTED, params: c.params ?? {}, system: c.system ?? '' };
   });
 }

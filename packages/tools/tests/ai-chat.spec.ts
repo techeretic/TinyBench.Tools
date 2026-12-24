@@ -331,3 +331,10 @@ test('an image in a reply is a link, not a request to the site it is on', async 
   await page.waitForTimeout(300);
   expect(asked).toEqual([]);
 });
+
+test('a file with a chat that has no messages is refused, and the page stays', async ({ page }) => {
+  await openTool(page, 'ai-chat');
+  await page.locator('.ai-io input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('[{"id":"a","title":"T","leaf":"1","nodes":null}]') });
+  await expect(page.locator('.api-fail')).toContainText('export');
+  await expect(page.locator('#ai-input')).toBeVisible();
+});
