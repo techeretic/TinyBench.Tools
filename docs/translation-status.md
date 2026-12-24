@@ -17,7 +17,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
-| self-host | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |
@@ -170,7 +170,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
-| self-host | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |
@@ -323,7 +323,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
-| self-host | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |
@@ -476,7 +476,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
-| self-host | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |

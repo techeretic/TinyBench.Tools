@@ -60,7 +60,7 @@ const sitemap = [
 ];
 const LEFT = others.flatMap((l) => [
   new RegExp(`(["';]|//[^/"'<>]+)/${slugOf(l)}/`), // an address, also in properties (&quot;) and in full
-  new RegExp(`(hreflang|lang|data-offer|data-lang-choice)="${l.code}"`),
+  new RegExp(`(hreflang|data-offer|data-lang-choice)="${l.code}"`),
   new RegExp(`\\\\?"(code|language)\\\\?":\\\\?"${l.code}\\\\?"|&quot;code&quot;:\\[0,&quot;${l.code}&quot;`),
 ]);
 

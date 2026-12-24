@@ -8,6 +8,9 @@
   "apps": "No TrueNAS ou no Unraid",
   "appsTruenas": "<b>TrueNAS:</b> o TinyBench.Tools está no catálogo de apps da comunidade. Vá em <b>Apps</b> e depois em <b>Discover Apps</b>, busque <b>TinyBench</b> e clique em <b>Install</b>. Se ele ainda não aparecer, clique antes em <b>Refresh Catalog</b>. O app usa a imagem padrão, sem os modelos de IA. <truenas>Ver o app</truenas>.",
   "appsUnraid": "<b>Unraid:</b> busque <b>TinyBench</b> na aba <b>Apps</b> (Community Applications) e instale. <unraid>Ver o modelo do app</unraid>.",
+  "language": "Uma imagem em um só idioma",
+  "languageText": "A imagem padrão traz todos os idiomas e abre em inglês. A partir da 1.8.0, cada um dos outros idiomas também tem uma imagem própria. Ela traz esse idioma e o inglês, abre nesse idioma e não inclui os modelos de IA: é um download de cerca de 45 MB. Esta é a imagem em espanhol:",
+  "languageTags": "As tags de versão terminam do mesmo jeito: <code>X.Y.Z-es</code> e <code>X.Y-es</code>. Você pode mudar para o inglês no topo de cada página. A partir daí, este navegador também abre a sua cópia em inglês, até você mudar de volta.",
   "ai": "Modelos de IA",
   "aiText": "A imagem padrão não traz os modelos de IA. Uma ferramenta de IA baixa o modelo dela na primeira vez que você decide fazer isso, da cópia do TinyBench em um site público que hospeda modelos, e o guarda no seu navegador. Para que o próprio contêiner forneça os modelos menores, use <code>{image}:latest-ai</code>: é um download de cerca de 200 MB. Ela inclui reconhecimento de texto (OCR) em 35 idiomas, transcrição básica, remoção de fundo, ampliação de imagens, busca em documentos e mais. Os modelos maiores, para traduzir, converter texto em voz, escrever texto e fazer algumas outras coisas, continuam sendo baixados desse site na primeira vez que você escolhe usar um. Depois disso, eles também funcionam sem conexão.",
   "https": "Em outros dispositivos, use HTTPS",
@@ -18,5 +21,6 @@
   "offlineText": "Depois que seu navegador carrega o site por HTTPS ou em <code>localhost</code>, a maioria das ferramentas continua funcionando sem internet, assim como em tinybench.tools. As de IA e algumas outras precisam antes de um único download, e as que se comunicam com um servidor escolhido por você precisam de conexão com ele.",
   "build": "Gere você mesmo a imagem",
   "buildModels": "Adicione <code>--build-arg MODELS=1</code> para incluir os modelos de IA.",
+  "buildLanguage": "Ou adicione <code>--build-arg SITE_LANGUAGE=es</code> para ter um só idioma e o inglês, a partir da 1.8.0.",
   "license": "O <repo>código</repo> é público sob a Functional Source License (FSL-1.1-ALv2), e cada versão passa para a licença Apache-2.0 dois anos depois de publicada. A página de <credits>Créditos</credits> lista os programas e modelos incluídos."
 }

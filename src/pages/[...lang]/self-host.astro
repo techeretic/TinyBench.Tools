@@ -6,6 +6,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { tools } from '@pshetye/tools/registry';
 import { messages } from '@pshetye/tools/i18n';
+import { LANGUAGES } from '@pshetye/tools/i18n/languages.js';
 import { REPO_URL } from '../../lib/repo';
 import { versions } from '../../lib/languages';
 import { html } from '../../lib/text';
@@ -23,6 +24,8 @@ const links = {
   unraid: 'https://github.com/techeretic/tinybench-unraid',
 };
 const raw = { image: IMAGE };
+// A live language gets its image without a list to edit (.github/workflows/docker.yml).
+const own = LANGUAGES.filter((l) => l.live && l.code !== 'en').map((l) => ({ ...l, tag: `latest-${l.code.toLowerCase()}` }));
 ---
 <Base title={t('title')} description={t('description', { n: tools.length })}>
   <Header />
@@ -39,6 +42,12 @@ const raw = { image: IMAGE };
     <p set:html={html(t, 'appsTruenas', { links })} />
     <p set:html={html(t, 'appsUnraid', { links })} />
 
+    <h2 class="tb-display sm" id="language">{t('language')}</h2>
+    <p>{t('languageText')}</p>
+    <pre class="tb-code" tabindex="0"><code>docker run -d -p 8080:80 --name tinybench {IMAGE}:latest-es</code></pre>
+    <ul>{own.map((l) => <li><code>{l.tag}</code>: <span lang={l.code}>{l.name}</span></li>)}</ul>
+    <p set:html={html(t, 'languageTags')} />
+
     <h2 class="tb-display sm" id="ai">{t('ai')}</h2>
     <p set:html={html(t, 'aiText', { raw })} />
 
@@ -54,6 +63,7 @@ const raw = { image: IMAGE };
     <h2 class="tb-display sm" id="build">{t('build')}</h2>
     <pre class="tb-code" tabindex="0"><code>docker build -t tinybench .</code></pre>
     <p set:html={html(t, 'buildModels')} />
+    <p set:html={html(t, 'buildLanguage')} />
     <p set:html={html(t, 'license', { links })} />
   </main>
   <Footer />
