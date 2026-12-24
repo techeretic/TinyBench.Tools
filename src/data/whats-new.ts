@@ -22,6 +22,11 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-24T04:34:00Z',
+    title: 'Every tool in Spanish, Portuguese, German and French',
+    text: 'All tools and flows, the About page and the self-host page are now in Spanish, Brazilian Portuguese, German and French too, not only the first 10 tools. Pick the language at the top of any page. AI translated the pages and no person has checked them yet, so each one links to a form for reporting mistakes. Some AI models still work in English only, or best in English, and their pages say so. Self-hosted copies get the translations with the next release.',
+  },
+  {
     date: '2026-12-17T20:30:00Z',
     title: 'Install it on TrueNAS or Unraid',
     href: '/self-host/',

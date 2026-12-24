@@ -41,7 +41,7 @@
 | ✈️ **Works offline** | After one visit most tools work with Wi-Fi off; AI tools and a few others need a one-time download first, and each tool's page says which. Install it like an app. |
 | 🤖 **AI that runs locally** | Background removal, transcription, translation, OCR and more run on your device. Models download only when you ask. |
 | 🙅 **No account, no ads** | Open a tool and use it. Favorites and recent tools stay in your browser. |
-| 🌐 **In Spanish, Portuguese, German and French too** | The site and the first 10 tools are [in Spanish](https://tinybench.tools/es/), [in Brazilian Portuguese](https://tinybench.tools/pt-br/), [in German](https://tinybench.tools/de/) and [in French](https://tinybench.tools/fr/). More tools and languages are coming, and [you can help with translations](docs/translating.md). |
+| 🌐 **In Spanish, Portuguese, German and French too** | Every tool and flow is also [in Spanish](https://tinybench.tools/es/), [in Brazilian Portuguese](https://tinybench.tools/pt-br/), [in German](https://tinybench.tools/de/) and [in French](https://tinybench.tools/fr/). AI translated the pages, and people who speak the language still have to check them: [you can help](docs/translating.md). Credits and What's new are in English. |
 | 🏠 **Self-hostable** | One small Docker image serves the whole site from your own machine. It is also in the TrueNAS and Unraid community apps. |
 
 <p align="center">

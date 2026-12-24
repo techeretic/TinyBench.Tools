@@ -8,6 +8,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -16,8 +17,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
-| shell | translated and checked by AI |
+| shell | translated |
 | tool | translated and checked by AI |
 | ai-model | translated and checked by AI |
 | cities | translated and checked by AI |
@@ -159,6 +161,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -167,8 +170,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
-| shell | translated and checked by AI |
+| shell | translated |
 | tool | translated and checked by AI |
 | ai-model | translated and checked by AI |
 | cities | translated and checked by AI |
@@ -310,6 +314,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -318,8 +323,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
-| shell | translated and checked by AI |
+| shell | translated |
 | tool | translated and checked by AI |
 | ai-model | translated and checked by AI |
 | cities | translated and checked by AI |
@@ -461,6 +467,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -469,8 +476,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
-| shell | translated and checked by AI |
+| shell | translated |
 | tool | translated and checked by AI |
 | ai-model | translated and checked by AI |
 | cities | translated and checked by AI |
