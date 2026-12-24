@@ -1,7 +1,9 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Checkbox, Dropzone, ErrorText, Field, KV, Note, Panel, Row, Segmented, Stack, Stat, StatGrid, downloadBlob, formatBytes } from '../../components/ds';
-import { columnStats, compareCells, exportRows, headerNames, toNumber, type ExportFormat } from '../../lib/csv';
+import { columnStats, compareCells, decimalComma, exportRows, headerNames, toNumber, type ExportFormat } from '../../lib/csv';
 import { number } from '../../i18n';
+import type { ErrorReply } from '../../i18n/errors';
+import { errorText } from '../../i18n/error-text';
 
 const ROW_H = 32;
 const VIEW_H = 520;
@@ -26,13 +28,16 @@ interface Parsed { rows: string[][]; delimiter: string; errors: { row?: number; 
 function parse(source: File | string, delimiter: string): Promise<Parsed> {
   return new Promise((resolve, reject) => {
     const w = new Worker(new URL('../../lib/csv.worker.ts', import.meta.url), { type: 'module' });
-    w.onmessage = (e) => { w.terminate(); e.data.ok ? resolve({ errorCount: 0, ...e.data }) : reject(new Error(e.data.error)); };
-    w.onerror = (e) => { w.terminate(); reject(new Error(e.message || 'Could not parse the file.')); };
-    w.postMessage({ source, delimiter, kind: 'auto' });
+    w.onmessage = (e) => { w.terminate(); e.data.ok ? resolve({ errorCount: 0, ...e.data }) : reject(e.data.error); };
+    w.onerror = (e) => { w.terminate(); reject(e.message || { code: 'tableNotStarted' }); };
+    w.postMessage({ source, delimiter });
   });
 }
 
-const fmtNum = (n: number) => number(n, { maximumFractionDigits: 4 });
+/** A figure we worked out. A small one keeps four digits that say something. */
+const fmtNum = (n: number) => number(n, n && Math.abs(n) < 0.01 ? { maximumSignificantDigits: 4 } : { maximumFractionDigits: 4 });
+/** A number from the data, with every digit it has. */
+const fmtCell = (n: number) => number(n, { maximumFractionDigits: 20 });
 
 export default function CsvViewer() {
   const [source, setSource] = useState<File | string | null>(null);
@@ -49,7 +54,7 @@ export default function CsvViewer() {
   const [guard, setGuard] = useState(false);
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<ErrorReply>('');
   const [scrollTop, setScrollTop] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
 
@@ -65,7 +70,7 @@ export default function CsvViewer() {
           setData(d); setSort(null); setQuery(''); setFilterCol(-1); setStatsCol(0);
           scroller.current?.scrollTo(0, 0); setScrollTop(0);
         })
-        .catch((e) => live && setError(e.message))
+        .catch((e) => { if (live) { setData(null); setError(e as ErrorReply); } }) // not the last file's rows under this one's name
         .finally(() => live && setBusy(false));
     }, typeof source === 'string' ? 300 : 0);
     return () => { live = false; clearTimeout(t); };
@@ -75,25 +80,28 @@ export default function CsvViewer() {
   const header = useMemo(() => headerNames(data?.rows[0], width, hasHeader), [data, width, hasHeader]);
   const body = useMemo(() => (data ? (hasHeader ? data.rows.slice(1) : data.rows) : []), [data, hasHeader]);
 
+  /* Which columns write numbers with a decimal comma */
+  const comma = useMemo(() => header.map((_, c) => decimalComma(body.slice(0, 5000).map((r) => r[c] ?? ''), data?.delimiter ?? '')), [header, body, data]);
+
   /* Filter, then sort, as row indexes into body */
   const q = useDeferredValue(query.trim().toLowerCase());
   const view = useMemo(() => {
     let idx = body.map((_, i) => i);
     if (q) idx = idx.filter((i) => (filterCol < 0 ? body[i].some((c) => c.toLowerCase().includes(q)) : (body[i][filterCol] ?? '').toLowerCase().includes(q)));
-    if (sort) idx.sort((a, b) => compareCells(body[a][sort.col] ?? '', body[b][sort.col] ?? '') * sort.dir || a - b);
+    if (sort) idx.sort((a, b) => compareCells(body[a][sort.col] ?? '', body[b][sort.col] ?? '', comma[sort.col]) * sort.dir || a - b);
     return idx;
-  }, [body, q, filterCol, sort]);
+  }, [body, q, filterCol, sort, comma]);
 
   /* Column widths and numeric alignment from a sample */
   const cols = useMemo(() => header.map((h, c) => {
     const sample = body.slice(0, 200).map((r) => r[c] ?? '');
     const len = Math.max(h.length + 2, ...sample.map((v) => v.length));
     const filled = sample.filter((v) => v.trim());
-    return { w: Math.max(80, Math.min(340, len * 8.4 + 30)), num: filled.length > 0 && filled.every((v) => toNumber(v) !== null) };
-  }), [header, body]);
+    return { w: Math.max(80, Math.min(340, len * 8.4 + 30)), num: filled.length > 0 && filled.every((v) => toNumber(v, comma[c]) !== null) };
+  }), [header, body, comma]);
   const tableW = 56 + cols.reduce((s, c) => s + c.w, 0);
 
-  const stats = useMemo(() => (data && header.length ? columnStats(view.map((i) => body[i][statsCol] ?? '')) : null), [data, header, view, body, statsCol]);
+  const stats = useMemo(() => (data && header.length ? columnStats(view.map((i) => body[i][statsCol] ?? ''), comma[statsCol]) : null), [data, header, view, body, statsCol, comma]);
 
   /* Virtual window */
   const start = Math.max(0, Math.floor(scrollTop / ROW_H) - 8);
@@ -132,7 +140,7 @@ export default function CsvViewer() {
         {!data && <Button compact variant="ghost" onClick={() => { setMode('paste'); setPaste(SAMPLE); setSource(SAMPLE); }}>Try a sample</Button>}
       </Row>
       {busy && <Note>Parsing…</Note>}
-      <ErrorText>{error}</ErrorText>
+      <ErrorText>{errorText(error)}</ErrorText>
 
       {data && (
         <>
@@ -209,7 +217,7 @@ export default function CsvViewer() {
                   ['Type', stats.type],
                   ['Values', `${number(stats.count - stats.empty)} filled · ${number(stats.empty)} empty · ${number(stats.unique)} unique`],
                   ...(stats.type === 'number' ? [
-                    ['Min / max', `${fmtNum(Number(stats.min))} / ${fmtNum(Number(stats.max))}`],
+                    ['Min / max', `${fmtCell(Number(stats.min))} / ${fmtCell(Number(stats.max))}`],
                     ['Mean / median', `${fmtNum(stats.mean!)} / ${fmtNum(stats.median!)}`],
                     ['Sum', fmtNum(stats.sum!)],
                   ] as [string, string][] : []),
@@ -217,6 +225,7 @@ export default function CsvViewer() {
                   ['Most common', stats.top.length ? stats.top.map(([v, n]) => `${v} (${n})`).join(', ') : '—'],
                 ]} />
               )}
+              {!!stats?.notNumbers && <Note>{number(stats.notNumbers)} filled {stats.notNumbers === 1 ? 'cell isn’t a number and is' : 'cells aren’t numbers and are'} left out of these figures.</Note>}
               {q && <Note>Stats cover the {number(view.length)} matching rows.</Note>}
             </Stack>
           </Panel>
