@@ -2,6 +2,11 @@
 // Format: "PAE1" | kind (0 text, 1 file) | salt[16] | iv[12] | ciphertext+tag
 // The 5-byte header is authenticated as additional data, so it can't be altered unnoticed.
 
+import { messages } from '../i18n';
+import en from '../i18n/en/encrypt-decrypt';
+
+const t = messages('encrypt-decrypt', en);
+
 const MAGIC = [0x50, 0x41, 0x45, 0x31];
 const ITER = 600_000;
 export type Kind = 0 | 1;
@@ -29,13 +34,13 @@ export function kindOf(blob: Uint8Array): Kind | null {
 
 export async function decrypt(blob: Uint8Array, password: string): Promise<{ kind: Kind; data: Uint8Array }> {
   const kind = kindOf(blob);
-  if (kind === null) throw new Error('This isn’t something encrypted by this tool (or it was cut off).');
+  if (kind === null) throw new Error(t('notOurs'));
   const key = await deriveKey(password, blob.subarray(5, 21));
   try {
     const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: blob.subarray(21, 33) as BufferSource, additionalData: blob.subarray(0, 5) as BufferSource }, key, blob.subarray(33) as BufferSource);
     return { kind, data: new Uint8Array(pt) };
   } catch {
-    throw new Error('Wrong password, or the data has been changed.');
+    throw new Error(t('wrong'));
   }
 }
 
@@ -49,7 +54,7 @@ export function packFile(name: string, bytes: Uint8Array) {
 }
 export function unpackFile(data: Uint8Array) {
   const len = (data[0] << 8) | data[1];
-  return { name: new TextDecoder().decode(data.subarray(2, 2 + len)) || 'decrypted', bytes: data.subarray(2 + len) };
+  return { name: new TextDecoder().decode(data.subarray(2, 2 + len)) || t('unnamed'), bytes: data.subarray(2 + len) };
 }
 
 export const toB64 = (u: Uint8Array) => {

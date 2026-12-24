@@ -1,0 +1,13 @@
+{
+  "text": "Text",
+  "file": "Datei",
+  "textLabel": "Text für den Hash",
+  "sample": "Hallo Welt",
+  "drop": "Datei für den Hash hier ablegen oder <u>auswählen</u>",
+  "key": "HMAC-Schlüssel (optional)",
+  "keyHint": "Leer lassen für einen einfachen Hash",
+  "output": "Ausgabe",
+  "hex": "Hex",
+  "uppercase": "Großbuchstaben",
+  "about": "MD5 gibt es hier nicht: Browser enthalten es nicht, weil es nicht mehr sicher ist. SHA-1 wird nur aus Kompatibilitätsgründen angezeigt."
+}

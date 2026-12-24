@@ -805,13 +805,13 @@
       "about": [
         "Dieses Tool wandelt Text in Base64 um und wieder zurück. Base64 schreibt beliebige Daten nur mit Buchstaben, Ziffern und wenigen Sonderzeichen. So lassen sie sich in E-Mails, URLs, JSON und HTTP-Headern übertragen. Du findest es in Data-URLs, in Headern der Basic-Authentifizierung und in den Teilen eines JWT.",
         "Der Text wird zuerst als UTF-8 codiert. So überstehen Umlaute, Akzente, nicht lateinische Schriften und Emojis den Weg hin und zurück, was die Browserfunktion btoa allein nicht schafft. Mit „URL-sicher“ werden - und _ statt + und / verwendet und das Füllzeichen = weggelassen, wie in URLs und JWTs. Beim Decodieren funktionieren beide Arten, mit oder ohne Füllzeichen. Das Tool sagt dir, wenn die Eingabe kein gültiges Base64 ist oder keinen Text ergibt.",
-        "Base64 ist eine Codierung, keine Verschlüsselung: Jeder kann es decodieren, es verbirgt also nichts. Wenn du Text schützen musst, nimm stattdessen Encrypt / Decrypt. Was du einfügst, bleibt in deinem Browser und wird nie an einen Server gesendet. Der Zähler auf der Seite zeigt 0 gesendete Bytes."
+        "Base64 ist eine Codierung, keine Verschlüsselung: Jeder kann es decodieren, es verbirgt also nichts. Wenn du Text schützen musst, nimm stattdessen „Verschlüsseln und entschlüsseln“. Was du einfügst, bleibt in deinem Browser und wird nie an einen Server gesendet. Der Zähler auf der Seite zeigt 0 gesendete Bytes."
       ],
       "faq": [
         "privacy",
         {
           "q": "Ist Base64 eine Verschlüsselung?",
-          "a": "Nein. Base64 ändert nur die Schreibweise der Daten, und jeder kann es decodieren. Um Text geheim zu halten, nimm Encrypt / Decrypt, das ein Passwort verwendet."
+          "a": "Nein. Base64 ändert nur die Schreibweise der Daten, und jeder kann es decodieren. Um Text geheim zu halten, nimm „Verschlüsseln und entschlüsseln“, das ein Passwort verwendet."
         },
         {
           "q": "Was ist URL-sicheres Base64?",
@@ -2231,6 +2231,246 @@
       ],
       "faq": [
         "privacy"
+      ]
+    },
+    "hash-generator": {
+      "name": "Hash-Generator",
+      "summary": "SHA-1, SHA-256, SHA-384, SHA-512 und HMAC für Texte oder Dateien.",
+      "description": "Berechne SHA-Hashes und HMACs von Texten oder Dateien mit der Web-Crypto-API des Browsers.",
+      "keywords": [
+        "hash generator",
+        "hash berechnen",
+        "hashwert berechnen",
+        "hash",
+        "sha256",
+        "sha1",
+        "sha512",
+        "hmac",
+        "prüfsumme",
+        "checksumme",
+        "datei hash"
+      ],
+      "howTo": [
+        "Gib Text ein oder lege eine Datei ab.",
+        "Gib bei Bedarf einen HMAC-Schlüssel ein.",
+        "Kopiere den gewünschten Hash."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "encrypt-decrypt": {
+      "name": "Verschlüsseln und entschlüsseln",
+      "summary": "Schütze Texte oder Dateien mit einem Passwort und AES-256.",
+      "description": "Verschlüssle Texte oder Dateien mit einem Passwort und AES-256-GCM und entschlüssle sie hier wieder. Alles passiert auf deinem Gerät.",
+      "keywords": [
+        "verschlüsseln",
+        "entschlüsseln",
+        "datei verschlüsseln",
+        "text verschlüsseln",
+        "datei entschlüsseln",
+        "datei mit passwort schützen",
+        "verschlüsselung",
+        "aes",
+        "aes-256",
+        "passwort",
+        "geheim",
+        "chiffrieren"
+      ],
+      "howTo": [
+        "Wähle Text oder Datei und „Verschlüsseln“ oder „Entschlüsseln“.",
+        "Gib ein starkes Passwort ein.",
+        "Kopiere das Ergebnis oder lade es herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Wie wird verschlüsselt?",
+          "a": "Mit AES-256-GCM und einem Schlüssel, der mit PBKDF2-SHA-256 (600.000 Runden) und einem zufälligen Salt aus deinem Passwort abgeleitet wird, über die Web-Crypto-API des Browsers."
+        },
+        {
+          "q": "Was ist, wenn ich das Passwort vergesse?",
+          "a": "Die Daten lassen sich nicht wiederherstellen. Es gibt keine Hintertür."
+        }
+      ]
+    },
+    "ssh-key-generator": {
+      "name": "SSH-Key-Generator",
+      "summary": "Erstelle ein SSH-Schlüsselpaar mit Ed25519 oder RSA im OpenSSH-Format.",
+      "description": "Erstelle ein SSH-Schlüsselpaar in deinem Browser: Ed25519 oder RSA 3072/4096, im selben OpenSSH-Format, das ssh-keygen schreibt. Kopiere den öffentlichen und den privaten Schlüssel oder lade sie herunter, und vergleiche den SHA256-Fingerabdruck und das Randomart. Nichts wird gesendet oder gespeichert.",
+      "keywords": [
+        "ssh key generator",
+        "ssh key erstellen",
+        "ssh schlüssel erstellen",
+        "ssh key generieren",
+        "ssh schlüssel",
+        "ssh-keygen",
+        "ed25519",
+        "rsa",
+        "schlüsselpaar",
+        "öffentlicher schlüssel",
+        "privater schlüssel",
+        "openssh",
+        "authorized_keys",
+        "git",
+        "id_ed25519",
+        "id_rsa"
+      ],
+      "howTo": [
+        "Wähle einen Schlüsseltyp (Ed25519 ist die übliche Wahl) und gib einen Kommentar ein, zum Beispiel du@laptop.",
+        "Erstelle das Schlüsselpaar.",
+        "Lade beide Dateien nach ~/.ssh herunter und hinterlege den öffentlichen Schlüssel auf dem Server oder der Website, bei der du dich anmeldest."
+      ],
+      "faq": [
+        {
+          "q": "Sind das die gleichen Schlüssel wie von ssh-keygen?",
+          "a": "Ja. Sie verwenden dieselben OpenSSH-Dateiformate, und Fingerabdruck und Randomart stimmen mit dem überein, was ssh-keygen dafür ausgibt. Die Schlüssel kommen aus der eingebauten Kryptografie deines Browsers (Web Crypto)."
+        },
+        {
+          "q": "Warum gibt es keine Option für eine Passphrase?",
+          "a": "Der private Schlüssel wird ohne Passphrase gespeichert. Um eine hinzuzufügen, führe nach dem Speichern ssh-keygen -p -f ~/.ssh/id_ed25519 aus. So kommt deine Passphrase nie mit einer Website in Berührung."
+        },
+        {
+          "q": "Ed25519 oder RSA?",
+          "a": "Ed25519 ist kürzer und schneller und wird von OpenSSH seit 2014 und von den großen Git-Hostern unterstützt. Nimm RSA nur für alte Systeme, die Ed25519 nicht akzeptieren. 3072 Bit ist die aktuelle Standardgröße."
+        },
+        "privacy"
+      ]
+    },
+    "totp-generator": {
+      "name": "TOTP- und 2FA-Codes",
+      "summary": "Erzeuge und teste Codes für die Zwei-Faktor-Authentifizierung.",
+      "description": "Erstelle einen geheimen TOTP-Schlüssel und einen QR-Code für eine Authenticator-App oder gib einen vorhandenen geheimen Schlüssel ein, um die aktuellen 6-stelligen Codes zu sehen. Nützlich, um 2FA zu testen.",
+      "keywords": [
+        "totp",
+        "2fa",
+        "otp",
+        "totp generator",
+        "2fa code",
+        "zwei-faktor-authentifizierung",
+        "zwei-faktor-authentisierung",
+        "bestätigung in zwei schritten",
+        "authenticator",
+        "authenticator app",
+        "mfa",
+        "geheimer schlüssel"
+      ],
+      "howTo": [
+        "Erzeuge einen neuen geheimen Schlüssel oder füge einen ein.",
+        "Scanne den QR-Code mit einer Authenticator-App.",
+        "Vergleiche die Codes."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Soll ich meine echten geheimen 2FA-Schlüssel hier einfügen?",
+          "a": "Es ist insofern sicher, als nichts deinen Browser verlässt. Behandle geheime 2FA-Schlüssel aber wie Passwörter: Füge sie nur auf einem Gerät ein, dem du vertraust."
+        }
+      ]
+    },
+    "certificate-decoder": {
+      "name": "SSL-Zertifikat-Decoder",
+      "summary": "Lies ein SSL/TLS-Zertifikat, eine Kette oder eine CSR: Namen, Daten, Schlüssel und Fingerabdrücke.",
+      "description": "Füge ein PEM- oder DER-Zertifikat, eine ganze Kette oder eine Zertifikatsanforderung ein oder lege die Datei ab und sieh nach, was darin steht: Inhaber und Aussteller, Gültigkeit und verbleibende Tage, alternative Namen, Art und Länge des Schlüssels, Erweiterungen und Fingerabdrücke mit SHA-256 und SHA-1. Decodiert wird vollständig in deinem Browser.",
+      "keywords": [
+        "zertifikat decoder",
+        "ssl zertifikat decodieren",
+        "zertifikat dekodieren",
+        "zertifikat anzeigen",
+        "zertifikat auslesen",
+        "ssl zertifikat prüfen",
+        "x509",
+        "x.509",
+        "ssl",
+        "tls",
+        "pem",
+        "der",
+        "csr",
+        "csr decodieren",
+        "fingerabdruck zertifikat",
+        "ablaufdatum zertifikat",
+        "zertifikatskette",
+        "crt"
+      ],
+      "howTo": [
+        "Füge ein Zertifikat, eine Kette oder eine CSR ein oder lege die Datei ab.",
+        "Lies Inhaber, Gültigkeit, Namen und Erweiterungen jedes Zertifikats.",
+        "Kopiere einen Fingerabdruck, um ihn mit einer anderen Quelle zu vergleichen."
+      ],
+      "faq": [
+        {
+          "q": "Prüft das Tool, ob das Zertifikat vertrauenswürdig ist?",
+          "a": "Nein. Es decodiert das Zertifikat und zeigt, was darin steht, auch ob es abgelaufen ist. Es prüft aber keine Signaturen, bildet keinen Vertrauenspfad und fragt keinen Widerruf ab. In einer Kette werden Zertifikate nur über übereinstimmende Namen zugeordnet. Das zeigt, wie sie zusammengehören sollten."
+        },
+        {
+          "q": "Welche Formate kann ich verwenden?",
+          "a": "PEM-Text (ein oder mehrere Blöcke mit -----BEGIN CERTIFICATE-----), reines Base64, binäre DER-Dateien (.der, .cer, .crt) und Zertifikatsanforderungen (-----BEGIN CERTIFICATE REQUEST-----)."
+        },
+        {
+          "q": "Was passiert, wenn ich einen privaten Schlüssel einfüge?",
+          "a": "Das Tool erkennt ihn, decodiert ihn nicht und erinnert dich daran, ihn geheim zu halten. Nichts, was du einfügst, verlässt deinen Browser. Trotzdem ist es eine gute Gewohnheit, private Schlüssel nicht auf Websites einzufügen."
+        },
+        "privacy"
+      ]
+    },
+    "find-personal-info": {
+      "name": "Persönliche Daten finden",
+      "summary": "Finde und schwärze Namen, E-Mails, Telefon- und Kartennummern und andere persönliche Daten in englischen Texten und PDFs.",
+      "description": "Durchsuche einen englischen Text oder ein englisches PDF nach persönlichen Daten, bevor du es weitergibst: Namen, E-Mails, Telefonnummern, Anschriften, Karten- und Kontonummern, Nummern wie die Sozialversicherungsnummer der USA oder die britische National-Insurance-Nummer, IP-Adressen, API-Schlüssel und Passwörter. Strenge Muster mit Prüfziffern finden Nummern und Schlüssel sofort. Um überall im Text nach Namen, Orten und Organisationen zu suchen, lädst du ein kleines KI-Modell herunter, das auf deinem Gerät läuft und nur Englisch liest. Ohne das Modell werden nur Namen nach englischen Beschriftungen, Anreden oder Titeln gefunden. Prüfe jeden Fund und entferne das Häkchen bei allem, was du behalten möchtest. Dann kopierst du den geschwärzten Text oder öffnest das PDF in „PDF schwärzen“ mit bereits gesetzten Balken. Nichts wird hochgeladen.",
+      "keywords": [
+        "persönliche daten finden",
+        "personenbezogene daten finden",
+        "personenbezogene daten erkennen",
+        "text anonymisieren",
+        "dokument anonymisieren",
+        "text schwärzen",
+        "daten schwärzen",
+        "namen schwärzen",
+        "dsgvo",
+        "datenschutz",
+        "kreditkartennummer finden",
+        "api schlüssel finden",
+        "daten maskieren",
+        "pii"
+      ],
+      "howTo": [
+        "Füge einen englischen Text ein oder lege ein PDF oder eine Textdatei ab. Um Namen zu schwärzen, lade zuerst das Modell zur Namenserkennung herunter, das nur Englisch liest: Ohne das Modell werden viele Namen übersehen.",
+        "Klicke auf „Persönliche Daten finden“, wähle die Kategorien zum Schwärzen und entferne das Häkchen bei allem, was du behalten möchtest.",
+        "Kopiere den geschwärzten Text oder lade ihn herunter. Ein PDF öffnest du in „PDF schwärzen“ mit einem Balken über jedem Fund. Prüfe die Balken und speichere."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Dokument hochgeladen?",
+          "a": "Nein. Alles läuft in deinem Browser: Die Muster und das KI-Modell arbeiten auf deinem Gerät, und der Text verlässt es nie. Nur das Modell wird heruntergeladen, einmal."
+        },
+        {
+          "q": "Funktioniert es mit deutschen Texten?",
+          "a": "Nur zum Teil. Das Modell, das Namen findet, liest nur Englisch. Auch die Beschriftungen, Anreden und Anschriften, die das Tool erkennt, sind englisch. Deutsche Personalausweis-, Steuer- und Rentenversicherungsnummern und Postleitzahlen kennt es nicht. E-Mails, Kartennummern, IBANs und IP-Adressen werden in jeder Sprache gefunden. Telefonnummern ohne Ländervorwahl können übersehen werden. Prüfe den ganzen Text selbst, bevor du ihn weitergibst."
+        },
+        {
+          "q": "Was wird gefunden?",
+          "a": "In englischen Texten: Namen, E-Mails, Telefonnummern, Anschriften und Postleitzahlen, Orte und Organisationen, Kartennummern, IBANs, Kontonummern und Routing-Nummern von US-Banken, Ausweis- und Steuernummern (Sozialversicherungsnummer der USA, britische National-Insurance-Nummer, kanadische SIN, indische Aadhaar- und PAN-Nummern sowie Reisepass- und Führerscheinnummern nach einer englischen Beschriftung), IP-Adressen, API-Schlüssel, Tokens, private Schlüssel, Passwörter und Geburtsdaten."
+        },
+        {
+          "q": "Kann ich Namen schwärzen, ohne das Modell herunterzuladen?",
+          "a": "Nicht zuverlässig. Ohne das Modell findet das Tool nur Namen nach englischen Beschriftungen, Anreden oder Titeln, etwa „Name:“, „Dear“ oder „Dr.“, und dieselben Namen an anderen Stellen im Text. Ein Name, der anders vorkommt, wird übersehen. Lade das Modell herunter, bevor du Namen schwärzt, oder suche selbst danach. E-Mails, Telefonnummern, Kartennummern und Schlüssel brauchen das Modell nicht."
+        },
+        {
+          "q": "Wie genau ist die Erkennung?",
+          "a": "In unserem Testsatz aus künstlich erzeugten englischen Briefen, Formularen, E-Mails, Chatverläufen, Konfigurationsdateien und Rechnungen findet das Tool mit dem Modell über 99 % der eingebauten Angaben, mit Mustern allein etwa 90 %. Fast alles, was ohne das Modell fehlt, ist ein Name oder ein Ort. Bei Kartennummern, IBANs, Routing- und Aadhaar-Nummern muss die Prüfziffer stimmen, was die meisten Fehlalarme vermeidet. Keine Erkennung ist perfekt. Lies das Ergebnis deshalb, bevor du es weitergibst."
+        },
+        {
+          "q": "Ist ein geschwärztes PDF wirklich sicher?",
+          "a": "Ja, wenn du es mit „PDF schwärzen“ speicherst: Seiten mit Balken werden als Bilder neu erstellt, in die die Balken eingebrannt sind. Der Text darunter ist damit aus der Datei verschwunden und nicht nur hinter einem schwarzen Rechteck versteckt."
+        },
+        {
+          "q": "Welches Modell wird verwendet?",
+          "a": "Ein offenes Modell zur Eigennamenerkennung (Apache-2.0) mit 8-Bit-Gewichten, etwa 66 MB groß, das auf dem Prozessor läuft. Es liest nur Englisch."
+        },
+        {
+          "q": "Liest es auch gescannte Seiten?",
+          "a": "Nein. Es liest den Text in einem PDF, keine Bilder. Enthält eine Seite keinen Text, sagt das Tool, welche es ist. Text in einem Bild auf einer Seite, die auch Text enthält, wird nicht gefunden, und es gibt keinen Hinweis darauf. Bearbeite einen Scan zuerst mit „PDF durchsuchbar machen“ oder zeichne die Balken in „PDF schwärzen“ von Hand."
+        }
       ]
     }
   }

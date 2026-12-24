@@ -1,0 +1,20 @@
+{
+  "type": "Tipo de clave",
+  "comment": "Comentario",
+  "commentHint": "usuario@equipo",
+  "generate": "Generar par de claves",
+  "another": "Generar otro",
+  "generating": "Generando…",
+  "noEd25519": "Este navegador no puede crear claves Ed25519, así que solo se ofrece RSA. Las versiones actuales de los principales navegadores admiten Ed25519.",
+  "chooseRsa": "Este navegador no puede crear claves Ed25519. Elige RSA.",
+  "rsaSlow": "Las claves RSA tardan un momento en generarse, sobre todo las de 4096 bits. Ed25519 es más corta y rápida, y hoy es la opción habitual.",
+  "failed": "No se pudo generar la clave.",
+  "public": "Clave pública",
+  "publicAbout": "Ponla en los servidores y sitios en los que inicias sesión, por ejemplo en <code>{path}</code>. Es seguro compartirla.",
+  "private": "Clave privada",
+  "privateAbout": "Mantenla en secreto y no la compartas con nadie. Guárdala como <code>{path}</code> y luego ejecuta <code>{chmod}</code>. No tiene frase de contraseña; para añadir una, ejecuta <code>{keygen}</code>.",
+  "fingerprint": "Huella digital",
+  "fingerprintAbout": "Coincide con la que muestran <code>{keygen}</code> y los servidores para esta clave, así que puedes comprobar que se trata de la misma.",
+  "randomart": "Imagen randomart de la clave",
+  "privacy": "Las claves se crean con la criptografía integrada en tu navegador y nunca salen de esta página. No se guarda nada: cuando te vas, la clave privada desaparece, a menos que la hayas guardado."
+}

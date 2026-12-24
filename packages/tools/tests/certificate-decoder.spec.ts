@@ -76,3 +76,19 @@ test('certificate decoder: chain, expired RSA with UTF-8 names, CSR, DER file, j
   await page.locator('#cd-in').fill('not a certificate at all!');
   await expect(cards.first()).toContainText('doesn’t look like PEM');
 });
+
+test('certificate decoder: one day is "1 day", not "1 days"', async ({ page }) => {
+  // old.pem is valid 2020-01-01 to 2021-01-01, leaf.pem 2026-06-01 to 2035-06-01 (UTC).
+  const status = async (now: string, file: string) => {
+    await page.clock.setFixedTime(new Date(now));
+    await openTool(page, 'certificate-decoder');
+    await page.locator('#cd-in').fill(pem(file));
+    return page.getByTestId('cd-status');
+  };
+  await expect(await status('2021-01-02T12:00:00Z', 'old.pem')).toHaveText('Expired 1 day ago');
+  await expect(await status('2021-01-03T12:00:00Z', 'old.pem')).toHaveText('Expired 2 days ago');
+  await expect(await status('2035-05-30T12:00:00Z', 'leaf.pem')).toHaveText('Valid: 1 day left');
+  await expect(await status('2035-05-29T12:00:00Z', 'leaf.pem')).toHaveText('Valid: 2 days left');
+  await expect(await status('2026-05-31T12:00:00Z', 'leaf.pem')).toHaveText('Not valid yet: starts in 1 day');
+  await expect(await status('2026-05-30T12:00:00Z', 'leaf.pem')).toHaveText('Not valid yet: starts in 2 days');
+});

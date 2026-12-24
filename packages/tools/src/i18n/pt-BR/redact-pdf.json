@@ -13,8 +13,8 @@
   },
   "noMatches": "Nenhum resultado na camada de texto. Páginas digitalizadas não têm texto para buscar: desenhe as tarjas à mão.",
   "fromFindPersonalInfo": {
-    "one": "{n} tarja foi colocada sobre informações pessoais encontradas por Find Personal Info. Confira e adicione ou remova tarjas antes de salvar.",
-    "other": "{n} tarjas foram colocadas sobre informações pessoais encontradas por Find Personal Info. Confira cada uma e adicione ou remova tarjas antes de salvar."
+    "one": "{n} tarja foi colocada sobre informações pessoais encontradas por “Detectar dados pessoais”. Confira e adicione ou remova tarjas antes de salvar.",
+    "other": "{n} tarjas foram colocadas sobre informações pessoais encontradas por “Detectar dados pessoais”. Confira cada uma e adicione ou remova tarjas antes de salvar."
   },
   "boxes": {
     "one": "{n} tarja aqui, {total} no total",

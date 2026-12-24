@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
-import { CopyButton, Dropzone, formatBytes, Segmented } from '../../components/ui';
+import { CopyButton, DropText, Dropzone, MARKS, Segmented } from '../../components/ui';
 import { Checkbox, Fixed, Panel, Row, Stack } from '../../components/ds';
 import { useHandOffPending } from '../../lib/tool-context';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/hash-generator';
+
+const t = messages('hash-generator', en);
 
 const ALGOS = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'] as const;
 const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -10,7 +14,7 @@ const b64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf
 export default function HashGenerator() {
   const [src, setSrc] = useState<'text' | 'file'>('text');
   useHandOffPending(() => setSrc('file')); // a file handed over from another page: hash the file
-  const [text, setText] = useState('hello world');
+  const [text, setText] = useState(() => t('sample'));
   const [file, setFile] = useState<File | null>(null);
   const [key, setKey] = useState('');
   const [enc, setEnc] = useState<'hex' | 'base64'>('hex');
@@ -40,16 +44,16 @@ export default function HashGenerator() {
 
   return (
     <Stack>
-      <Segmented value={src} onChange={setSrc} options={[{ value: 'text', label: 'Text' }, { value: 'file', label: 'File' }]} />
+      <Segmented value={src} onChange={setSrc} options={[{ value: 'text', label: t('text') }, { value: 'file', label: t('file') }]} />
       {src === 'text' ? (
-        <textarea className="u-minh-120" aria-label="Text to hash" value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea className="u-minh-120" aria-label={t('textLabel')} value={text} onChange={(e) => setText(e.target.value)} />
       ) : (
-        <Dropzone multiple={false} onFiles={(f) => setFile(f[0] ?? null)}>{file ? `${file.name} · ${formatBytes(file.size)} — drop another to replace` : <>Drop a file to hash, or <u>browse</u></>}</Dropzone>
+        <Dropzone multiple={false} onFiles={(f) => setFile(f[0] ?? null)}>{file ? <DropText file={file} /> : t.rich('drop', MARKS)}</Dropzone>
       )}
       <Row>
-        <div><label>HMAC key (optional)</label><input type="text" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Leave empty for a plain hash" /></div>
-        <Fixed><label>Output</label><Segmented value={enc} onChange={setEnc} options={[{ value: 'hex', label: 'Hex' }, { value: 'base64', label: 'Base64' }]} /></Fixed>
-        {enc === 'hex' && <Checkbox label="Uppercase" checked={upper} onChange={(e) => setUpper(e.target.checked)} />}
+        <div><label>{t('key')}</label><input type="text" value={key} onChange={(e) => setKey(e.target.value)} placeholder={t('keyHint')} /></div>
+        <Fixed><label>{t('output')}</label><Segmented value={enc} onChange={setEnc} options={[{ value: 'hex', label: t('hex') }, { value: 'base64', label: 'Base64' }]} /></Fixed>
+        {enc === 'hex' && <Checkbox label={t('uppercase')} checked={upper} onChange={(e) => setUpper(e.target.checked)} />}
       </Row>
       <Panel style={{ opacity: busy ? 0.6 : 1 }}>
         <table className="list"><tbody>
@@ -58,7 +62,7 @@ export default function HashGenerator() {
           ))}
         </tbody></table>
       </Panel>
-      <p className="muted small">MD5 isn't offered: browsers don't include it because it's no longer secure. SHA-1 is shown for compatibility only.</p>
+      <p className="muted small">{t('about')}</p>
     </Stack>
   );
 }

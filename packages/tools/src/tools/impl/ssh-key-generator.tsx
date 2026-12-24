@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Button, CopyButton, ErrorText, Field, Note, Output, Panel, Row, Segmented, Stack, downloadBlob } from '../../components/ds';
+import { tu } from '../../components/ui';
 import { ed25519Supported, generate, type KeyType, type SshKeyPair } from '../../lib/ssh-key';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/ssh-key-generator';
+
+const t = messages('ssh-key-generator', en);
+/** Files and commands are the same in every language, so messages get them as values. */
+const CODE = { code: (c: string) => <code>{c}</code> };
 
 const TYPES: { value: KeyType; label: string }[] = [
   { value: 'ed25519', label: 'Ed25519' },
@@ -21,7 +28,7 @@ export default function SshKeyGenerator() {
   const run = async () => {
     setBusy(true); setError('');
     try { setKey(await generate(type, comment)); }
-    catch { setError(type === 'ed25519' ? 'This browser can’t make Ed25519 keys. Choose RSA instead.' : 'Could not generate the key.'); }
+    catch { setError(t(type === 'ed25519' ? 'chooseRsa' : 'failed')); }
     finally { setBusy(false); }
   };
 
@@ -33,18 +40,18 @@ export default function SshKeyGenerator() {
       <Panel>
         <Row align="end">
           <div>
-            <label>Key type</label>
-            <Segmented value={type} options={edOk === false ? TYPES.filter((t) => t.value !== 'ed25519') : TYPES} onChange={(v) => { setType(v); setKey(null); }} />
+            <label>{t('type')}</label>
+            <Segmented value={type} options={edOk === false ? TYPES.filter((x) => x.value !== 'ed25519') : TYPES} onChange={(v) => { setType(v); setKey(null); }} />
           </div>
-          <div className="u-flex-1">
-            <Field label="Comment" htmlFor="sk-comment">
-              <input id="sk-comment" type="text" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="you@laptop" autoComplete="off" spellCheck={false} />
+          <div className="sk-wide">
+            <Field label={t('comment')} htmlFor="sk-comment">
+              <input id="sk-comment" type="text" value={comment} onChange={(e) => setComment(e.target.value)} placeholder={t('commentHint')} autoComplete="off" spellCheck={false} />
             </Field>
           </div>
-          <Button variant="primary" icon="key" onClick={run} disabled={busy}>{busy ? 'Generating…' : key ? 'Generate another' : 'Generate key pair'}</Button>
+          <Button variant="primary" icon="key" onClick={run} disabled={busy}>{t(busy ? 'generating' : key ? 'another' : 'generate')}</Button>
         </Row>
-        {edOk === false && <Note>This browser can’t make Ed25519 keys, so only RSA is offered. Current versions of the major browsers support Ed25519.</Note>}
-        {type !== 'ed25519' && <Note>RSA keys take a moment to generate, longest for 4096-bit. Ed25519 is shorter, faster and the usual choice today.</Note>}
+        {edOk === false && <Note>{t('noEd25519')}</Note>}
+        {type !== 'ed25519' && <Note>{t('rsaSlow')}</Note>}
         {error && <ErrorText>{error}</ErrorText>}
       </Panel>
 
@@ -52,38 +59,38 @@ export default function SshKeyGenerator() {
         <>
           <Panel result>
             <Row align="center" bar>
-              <h3 className="sk-h">Public key <span className="muted">{key.fileBase}.pub</span></h3>
+              <h3 className="sk-h">{t('public')} <span className="muted">{`${key.fileBase}.pub`}</span></h3>{/* text-ok: a file name */}
               <CopyButton text={key.publicKey.trim()} className="btn push" />
-              <Button icon="download" onClick={() => save(key.publicKey, `${key.fileBase}.pub`)}>Download</Button>
+              <Button icon="download" onClick={() => save(key.publicKey, `${key.fileBase}.pub`)}>{tu('download')}</Button>
             </Row>
             <Output data-testid="sk-public" className="sk-out">{key.publicKey.trim()}</Output>
-            <p className="note">Put this on servers and sites you log in to, for example in <code>~/.ssh/authorized_keys</code>. It’s safe to share.</p>
+            <p className="note">{t.rich('publicAbout', CODE, { path: '~/.ssh/authorized_keys' })}</p>
           </Panel>
 
           <Panel result>
             <Row align="center" bar>
-              <h3 className="sk-h">Private key <span className="muted">{key.fileBase}</span></h3>
+              <h3 className="sk-h">{t('private')} <span className="muted">{key.fileBase}</span></h3>
               <CopyButton text={key.privateKey} className="btn push" />
-              <Button icon="download" onClick={() => save(key.privateKey, key.fileBase)}>Download</Button>
+              <Button icon="download" onClick={() => save(key.privateKey, key.fileBase)}>{tu('download')}</Button>
             </Row>
             <Output data-testid="sk-private" className="sk-out sk-private">{key.privateKey.trim()}</Output>
-            <p className="note">Keep this secret, and don’t share it with anyone. Save it as <code>~/.ssh/{key.fileBase}</code>, then run <code>chmod 600 ~/.ssh/{key.fileBase}</code>. It has no passphrase; to add one, run <code>ssh-keygen -p -f ~/.ssh/{key.fileBase}</code>.</p>
+            <p className="note">{t.rich('privateAbout', CODE, { path: `~/.ssh/${key.fileBase}`, chmod: `chmod 600 ~/.ssh/${key.fileBase}`, keygen: `ssh-keygen -p -f ~/.ssh/${key.fileBase}` })}</p>
           </Panel>
 
           <Panel>
             <Row align="start">
-              <div className="u-flex-1">
-                <label>Fingerprint</label>
+              <div className="sk-wide">
+                <label>{t('fingerprint')}</label>
                 <p data-testid="sk-fp" className="mono sk-fp">{key.fingerprint}</p>
-                <p className="note">Matches what <code>ssh-keygen -l</code> and servers show for this key, so you can check you’re looking at the same one.</p>
+                <p className="note">{t.rich('fingerprintAbout', CODE, { keygen: 'ssh-keygen -l' })}</p>
               </div>
-              <pre className="sk-art" aria-label="Randomart image of the key" data-testid="sk-art">{key.randomart}</pre>
+              <pre className="sk-art" aria-label={t('randomart')} data-testid="sk-art">{key.randomart}</pre>
             </Row>
           </Panel>
         </>
       )}
 
-      <Note>Keys are made by your browser’s built-in cryptography and never leave this page. Nothing is stored: once you leave, the private key is gone unless you saved it.</Note>
+      <Note>{t('privacy')}</Note>
     </Stack>
   );
 }

@@ -7,16 +7,20 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import ModelPanel from '../../components/ModelPanel';
 import { Button, Checkbox, CopyButton, Dropzone, SampleButton, ErrorText, Field, Note, Panel, Row, Segmented, Stack, Warning, downloadBlob } from '../../components/ds';
 import { toolsConfig } from '../../config';
-import { list } from '../../i18n';
 import { ModelSession, useModel } from '../../lib/ai-runtime';
 import { modelFile } from '../../lib/ai-models';
 import { openInTool } from '../../lib/handoff';
 import { baseName, openPdf, type PdfHandle } from '../../lib/pdf';
 import {
-  KINDS, LABEL, capitalized, entities, findPatternsIn, lowercaseNames, merge, redactText, windows, type Finding, type Kind, type Style,
+  KINDS, capitalized, entities, findPatternsIn, lowercaseNames, merge, redactText, tag, windows, type Finding, type Kind, type Style,
 } from '../../lib/pii';
 import { boxText, findMatches, pageText, type Box } from '../../lib/redact';
 import { WordPiece } from '../../lib/tokenizers';
+import { MARKS, tu } from '../../components/ui';
+import { list, messages } from '../../i18n';
+import en from '../../i18n/en/find-personal-info';
+
+const t = messages('find-personal-info', en);
 
 const MODEL = 'ner-v1';
 const TEXT_TYPES = /\.(txt|md|markdown|csv|tsv|json|log|xml|html?|ya?ml|ini|env|conf|cfg)$/i;
@@ -27,7 +31,10 @@ interface Source { name: string; pdf?: { file: File; doc: PdfHandle } }
 const key = (p: number, f: Finding) => `${p}:${f.start}:${f.end}`;
 
 
-/** Made up: example.com, a 555-01xx phone number and a test card number. */
+/**
+ * Made up: example.com, a 555-01xx phone number and a test card number. In English on every page,
+ * because the tool looks for English words ("Name:", "Dear").
+ */
 const SAMPLE = `Hi team,
 
 A new customer signed up today. Their details are below.
@@ -44,6 +51,8 @@ Best,
 Dr. Sam Patel`;
 
 export default function FindPersonalInfo() {
+  /** What the tool finds is in English, so every other page has to say so, before and next to the result. */
+  const english = toolsConfig().language === 'en';
   const model = useModel(MODEL);
   const [text, setText] = useState('');
   const [source, setSource] = useState<Source | null>(null);
@@ -99,13 +108,13 @@ export default function FindPersonalInfo() {
       const out: Part[] = [];
       const patterns = findPatternsIn(pages.map((p) => p.text));
       for (const [i, p] of pages.entries()) {
-        setBusy(pages.length > 1 ? `Scanning page ${i + 1} of ${pages.length}…` : 'Scanning…');
+        setBusy(pages.length > 1 ? t('scanningPage', { page: i + 1, total: pages.length }) : t('scanning'));
         out.push({ ...p, findings: merge([...patterns[i], ...await modelFind(p.text)]) });
       }
       setParts(out);
       setNoModel(model.status !== 'ready');
     } catch (e) {
-      setError(`Couldn’t scan: ${(e as Error).message}`);
+      setError(t('cantScan', { reason: (e as Error).message }));
       session.current?.close(); session.current = null;
     }
     setBusy('');
@@ -122,16 +131,16 @@ export default function FindPersonalInfo() {
         for (let p = 1; p <= doc.numPages; p++) pages.push({ page: p, text: await pageText(doc, p, true) });
         setSource({ name: f.name, pdf: { file: f, doc } });
         setText('');
-        if (!pages.some((p) => p.text.trim())) { setError('This PDF has no text layer (it may be scanned). Make it searchable with Make PDF Searchable first, or draw boxes in Redact PDF.'); return; }
+        if (!pages.some((p) => p.text.trim())) { setError(t('noText')); return; }
         setUnread(pages.filter((p) => !p.text.trim()).map((p) => p.page));
         await scan(pages);
       } else if (f.type.startsWith('text/') || TEXT_TYPES.test(f.name)) {
-        const t = await f.text();
-        setSource({ name: f.name }); setText(t);
-        await scan([{ page: 0, text: t }]);
-      } else setError(`Choose a PDF or a text file (${f.name} is neither).`);
+        const own = await f.text();
+        setSource({ name: f.name }); setText(own);
+        await scan([{ page: 0, text: own }]);
+      } else setError(t('wrongType', { name: f.name }));
     } catch (e) {
-      setError(/password/i.test(String(e)) ? 'This PDF is password-protected. Remove the password first with Unlock PDF.' : `Couldn’t read ${f.name}.`);
+      setError(/password/i.test(String(e)) ? t('locked') : t('cantRead', { name: f.name }));
     }
   };
 
@@ -150,7 +159,7 @@ export default function FindPersonalInfo() {
   const sendToRedact = async () => {
     const pdf = source?.pdf;
     if (!pdf || !parts) return;
-    setBusy('Placing boxes…'); setError('');
+    setBusy(t('placing')); setError('');
     try {
       const pages: Record<number, Omit<Box, 'id'>[]> = {};
       let missing = 0;
@@ -166,12 +175,12 @@ export default function FindPersonalInfo() {
       }
       const boxList = new File([JSON.stringify({ pages })], `${baseName(pdf.file.name)}.redact.json`, { type: 'application/json' });
       await openInTool('redact-pdf', toolsConfig().href({ tool: 'redact-pdf' }), [pdf.file, boxList]);
-      if (missing) setError(`${missing} ${missing === 1 ? 'finding' : 'findings'} couldn’t be located on the page; box ${missing === 1 ? 'it' : 'them'} by hand in Redact PDF.`);
-    } catch (e) { setError(`Couldn’t place the boxes: ${(e as Error).message}`); }
+      if (missing) setError(t('notLocated', { n: missing }));
+    } catch (e) { setError(t('cantPlace', { reason: (e as Error).message })); }
     setBusy('');
   };
 
-  const rescan = () => (source?.pdf ? scan(parts?.map(({ page, text: t }) => ({ page, text: t })) ?? []) : scan([{ page: 0, text }]));
+  const rescan = () => (source?.pdf ? scan(parts?.map(({ page, text }) => ({ page, text })) ?? []) : scan([{ page: 0, text }]));
 
   return (
     <Stack>
@@ -179,77 +188,79 @@ export default function FindPersonalInfo() {
         <ModelPanel model={model} />
         {model.status !== 'ready' && (
           <Warning data-testid="pi-no-model">
-            <b>Without the model, names can be missed.</b> Only names after a label, greeting or title (“Name:”, “Dear”, “Dr.”) are found, and the same names elsewhere in the text. To look for names, places and organizations everywhere, download the model first. Emails, phone, card and ID numbers, addresses and keys don’t need it.
+            {t.rich('noModel', MARKS)}
           </Warning>
         )}
+        {!english && <Warning data-testid="pi-languages">{t.rich('languages', MARKS)}</Warning>}
       </Panel>
       <Dropzone accept=".pdf,application/pdf,text/*,.md,.csv,.json,.log" multiple={false} onFiles={open}>
-        {source ? <>{source.name}: drop another, or <u>browse</u></> : <>Drop a PDF or text file, or <u>browse</u></>}
+        {source ? t.rich('dropAnother', MARKS, { name: source.name }) : t.rich('drop', MARKS)}
       </Dropzone>
       {!source?.pdf && (
-        <Field label="Or paste text" htmlFor="pi-text">
-          <textarea id="pi-text" rows={8} value={text} onChange={(e) => { setText(e.target.value); setSource(null); setParts(null); setUnread([]); }} placeholder="Paste an email, a form, a chat log, a config file…" />
+        <Field label={t('paste')} htmlFor="pi-text">
+          <textarea id="pi-text" rows={8} value={text} onChange={(e) => { setText(e.target.value); setSource(null); setParts(null); setUnread([]); }} placeholder={t('pasteHint')} />
           {!text && <SampleButton onClick={() => { setText(SAMPLE); setSource(null); setParts(null); }} />}
         </Field>
       )}
       <Row>
-        <Button variant="primary" icon="search" onClick={rescan} disabled={!!busy || (!text.trim() && !source?.pdf)}>Find personal info</Button>
+        <Button variant="primary" icon="search" onClick={rescan} disabled={!!busy || (!text.trim() && !source?.pdf)}>{t('find')}</Button>
       </Row>
       {busy && <Note className="muted small" aria-live="polite">{busy}</Note>}
       {error && <ErrorText>{error}</ErrorText>}
 
       {parts && unread.length > 0 && (
         <Warning data-testid="pi-unread">
-          <b>{unread.length === 1 ? `Page ${unread[0]} has no text, so it wasn’t checked.` : `Pages ${list(unread.map(String))} have no text, so they weren’t checked.`}</b> A scanned page is a picture: personal information on it is not found and gets no box. Run the file through Make PDF Searchable first, or draw boxes by hand in Redact PDF.
+          {t.rich('unread', MARKS, { n: unread.length, pages: list(unread.map(String)) })}
         </Warning>
       )}
       {parts && (
         <>
           <fieldset className="pi-kinds">
-            <legend>What to redact</legend>
+            <legend>{t('what')}</legend>
             {KINDS.map((k) => (
-              <Checkbox key={k.kind} label={`${k.label} (${byKind.get(k.kind) ?? 0})`} checked={kinds.has(k.kind)}
+              <Checkbox key={k.kind} label={t('kindCount', { kind: t(`kind-${k.kind}`), count: byKind.get(k.kind) ?? 0 })} checked={kinds.has(k.kind)}
                 onChange={() => setKinds((s) => { const n = new Set(s); if (n.has(k.kind)) n.delete(k.kind); else n.add(k.kind); return n; })} />
             ))}
           </fieldset>
-          <Note aria-live="polite" data-testid="pi-count">{count ? `${count} ${count === 1 ? 'item' : 'items'} to redact. Untick any you want to keep.` : 'No personal information found in the chosen categories.'}</Note>
-          <ul className="pi-list" aria-label="Findings">
+          <Note aria-live="polite" data-testid="pi-count">{count ? t('toRedact', { n: count }) : t('nothing')}</Note>
+          <ul className="pi-list" aria-label={t('findings')}>
             {shown.flatMap((p) => p.findings.map((f) => (
               <li key={key(p.page, f)}>
                 <Checkbox checked={!off.has(key(p.page, f))} onChange={() => toggle(key(p.page, f))}
-                  label={<><span className={`pi-tag pi-${f.kind}`}>{LABEL[f.kind]}</span> <mark className={`pi-${f.kind}`}>{p.text.slice(f.start, f.end)}</mark> <span className="muted small">{f.note}{p.page ? `, page ${p.page}` : ''}</span></>} />
+                  label={<><span className={`pi-tag pi-${f.kind}`}>{tag(f.kind)}</span> <mark className={`pi-${f.kind}`}>{p.text.slice(f.start, f.end)}</mark> <span className="muted small">{p.page ? t('onPage', { rule: t(`rule-${f.rule}`), page: p.page }) : t(`rule-${f.rule}`)}</span></>} />
               </li>
             )))}
           </ul>
+          {!english && <Warning data-testid="pi-check-language">{t.rich('languagesCheck', MARKS)}</Warning>}
           {noModel && (['name', 'place', 'organization'] as const).some((k) => kinds.has(k)) && (
             <Warning data-testid="pi-check-names">
-              <b>Check for names before you share this.</b> This scan ran without the name recognition model, so names, places and organizations may still be in the text.
-              {model.status === 'ready' && <div><Button onClick={rescan} disabled={!!busy}>Scan again with the model</Button></div>}
+              {t.rich('checkNames', MARKS)}
+              {model.status === 'ready' && <div><Button onClick={rescan} disabled={!!busy}>{t('scanAgain')}</Button></div>}
             </Warning>
           )}
           {source?.pdf ? (
             <>
               <Row>
-                <Button variant="primary" icon="pdf" onClick={sendToRedact} disabled={!!busy || !count}>Send to Redact PDF</Button>
-                <Button onClick={() => downloadBlob(new Blob([redacted], { type: 'text/plain' }), `${baseName(source.name)}-redacted.txt`)} disabled={!count}>Download redacted text</Button>
+                <Button variant="primary" icon="pdf" onClick={sendToRedact} disabled={!!busy || !count}>{t('send')}</Button>
+                <Button onClick={() => downloadBlob(new Blob([redacted], { type: 'text/plain' }), t('fileName', { name: baseName(source.name) }))} disabled={!count}>{t('downloadText')}</Button>
               </Row>
-              <Note className="muted small">Redact PDF opens with a box over each item. Check them, then save: pages with boxes are rebuilt so the text underneath is really gone, not just covered.</Note>
+              <Note className="muted small">{t('redactPdf')}</Note>
             </>
           ) : (
             <>
               <Row align="end">
-                <Segmented<Style> label="Replace with" value={style} onChange={setStyle} options={[{ value: 'label', label: '[LABEL]' }, { value: 'block', label: '█████' }]} />
-                <CopyButton text={redacted} label="Copy redacted text" />
-                <Button icon="download" onClick={() => downloadBlob(new Blob([redacted], { type: 'text/plain' }), `${source ? baseName(source.name) : 'text'}-redacted.txt`)}>Download</Button>
+                <Segmented<Style> label={t('replaceWith')} value={style} onChange={setStyle} options={[{ value: 'label', label: t('styleLabel') }, { value: 'block', label: '█████' }]} />
+                <CopyButton text={redacted} label={t('copyText')} className="btn wraps" />
+                <Button icon="download" onClick={() => downloadBlob(new Blob([redacted], { type: 'text/plain' }), t('fileName', { name: source ? baseName(source.name) : t('pasted') }))}>{tu('download')}</Button>
               </Row>
-              <Field label="Redacted text" htmlFor="pi-out">
+              <Field label={t('redacted')} htmlFor="pi-out">
                 <textarea id="pi-out" rows={8} readOnly value={redacted} data-testid="pi-out" />
               </Field>
             </>
           )}
         </>
       )}
-      <Note className="muted small">Everything runs on this device: your text and files are never uploaded. Automatic detection can miss things, so read the result before sharing it.</Note>
+      <Note className="muted small">{t('about')}</Note>
     </Stack>
   );
 }

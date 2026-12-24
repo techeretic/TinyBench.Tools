@@ -771,13 +771,13 @@
       "about": [
         "Esta ferramenta codifica texto em Base64 e decodifica Base64 para recuperar o texto original. Base64 escreve qualquer dado só com letras, números e alguns símbolos, para que ele possa passar por e-mail, URLs, JSON e cabeçalhos HTTP. Ele aparece em URLs de dados, em cabeçalhos de autenticação básica e nas partes de um JWT.",
         "O texto é codificado primeiro como UTF-8, então acentos, escritas não latinas e emojis são preservados na ida e na volta, o que a função btoa do próprio navegador não consegue fazer. Ative Seguro para URL para usar - e _ no lugar de + e / e deixar de fora o preenchimento =, como fazem as URLs e os JWTs. A decodificação aceita os dois tipos, com ou sem preenchimento, e avisa se a entrada não é Base64 válido ou não resulta em texto.",
-        "Base64 é uma codificação, não criptografia: qualquer pessoa pode decodificá-lo, então ele não esconde nada. Se você precisa proteger um texto, use o Encrypt / Decrypt. O que você cola fica no seu navegador e nunca é enviado para um servidor. O contador da página mostra 0 bytes enviados."
+        "Base64 é uma codificação, não criptografia: qualquer pessoa pode decodificá-lo, então ele não esconde nada. Se você precisa proteger um texto, use “Criptografar e descriptografar”. O que você cola fica no seu navegador e nunca é enviado para um servidor. O contador da página mostra 0 bytes enviados."
       ],
       "faq": [
         "privacy",
         {
           "q": "Base64 é criptografia?",
-          "a": "Não. Base64 só muda a forma como os dados são escritos, e qualquer pessoa pode decodificá-lo. Para manter um texto em segredo, use o Encrypt / Decrypt, que usa uma senha."
+          "a": "Não. Base64 só muda a forma como os dados são escritos, e qualquer pessoa pode decodificá-lo. Para manter um texto em segredo, use “Criptografar e descriptografar”, que usa uma senha."
         },
         {
           "q": "O que é Base64 seguro para URL?",
@@ -2174,6 +2174,246 @@
       ],
       "faq": [
         "privacy"
+      ]
+    },
+    "hash-generator": {
+      "name": "Gerador de hash",
+      "summary": "SHA-1, SHA-256, SHA-384, SHA-512 e HMAC de textos ou arquivos.",
+      "description": "Calcule hashes SHA e HMACs de textos ou arquivos com a API Web Crypto do navegador.",
+      "keywords": [
+        "gerador de hash",
+        "calcular hash",
+        "hash",
+        "sha256",
+        "sha1",
+        "sha512",
+        "hmac",
+        "checksum",
+        "soma de verificação",
+        "hash de arquivo"
+      ],
+      "howTo": [
+        "Digite um texto ou solte um arquivo.",
+        "Se quiser, adicione uma chave HMAC.",
+        "Copie o hash de que precisar."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "encrypt-decrypt": {
+      "name": "Criptografar e descriptografar",
+      "summary": "Proteja textos ou arquivos com senha e AES-256.",
+      "description": "Criptografe textos ou arquivos com uma senha usando AES-256-GCM e descriptografe depois aqui mesmo. Tudo acontece no seu dispositivo.",
+      "keywords": [
+        "criptografar",
+        "descriptografar",
+        "criptografar arquivo",
+        "criptografar texto",
+        "descriptografar arquivo",
+        "cifrar",
+        "decifrar",
+        "proteger arquivo com senha",
+        "colocar senha em arquivo",
+        "aes",
+        "aes-256",
+        "senha",
+        "segredo",
+        "encriptar"
+      ],
+      "howTo": [
+        "Escolha texto ou arquivo, e “Criptografar” ou “Descriptografar”.",
+        "Digite uma senha forte.",
+        "Copie ou baixe o resultado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Como a criptografia é feita?",
+          "a": "Com AES-256-GCM e uma chave derivada da sua senha por PBKDF2-SHA-256 (600.000 iterações) e um sal aleatório, usando a API Web Crypto do navegador."
+        },
+        {
+          "q": "E se eu esquecer a senha?",
+          "a": "Os dados não podem ser recuperados. Não existe porta dos fundos."
+        }
+      ]
+    },
+    "ssh-key-generator": {
+      "name": "Gerador de chaves SSH",
+      "summary": "Crie um par de chaves SSH Ed25519 ou RSA no formato OpenSSH.",
+      "description": "Gere um par de chaves SSH no seu navegador: Ed25519 ou RSA 3072/4096, no mesmo formato OpenSSH que o ssh-keygen grava. Copie ou baixe a chave pública e a privada, e confira a impressão digital SHA256 e o randomart. Nada é enviado nem guardado.",
+      "keywords": [
+        "gerador de chaves ssh",
+        "gerar chave ssh",
+        "criar chave ssh",
+        "chave ssh",
+        "ssh key",
+        "ssh-keygen",
+        "ed25519",
+        "rsa",
+        "par de chaves",
+        "chave pública",
+        "chave privada",
+        "openssh",
+        "authorized_keys",
+        "git",
+        "id_ed25519",
+        "id_rsa"
+      ],
+      "howTo": [
+        "Escolha um tipo de chave (Ed25519 é a escolha comum) e adicione um comentário, como voce@notebook.",
+        "Gere o par de chaves.",
+        "Baixe os dois arquivos em ~/.ssh e adicione a chave pública ao servidor ou site em que você faz login."
+      ],
+      "faq": [
+        {
+          "q": "Estas chaves são iguais às do ssh-keygen?",
+          "a": "Sim. Elas usam os mesmos formatos de arquivo do OpenSSH, e a impressão digital e o randomart são iguais aos que o ssh-keygen mostra para elas. As chaves vêm da criptografia integrada ao seu navegador (Web Crypto)."
+        },
+        {
+          "q": "Por que não há opção de frase-senha?",
+          "a": "A chave privada é salva sem uma. Para adicionar uma frase-senha, execute ssh-keygen -p -f ~/.ssh/id_ed25519 depois de salvar a chave. Assim, sua frase-senha nunca passa por um site."
+        },
+        {
+          "q": "Ed25519 ou RSA?",
+          "a": "Ed25519 é mais curta e mais rápida, e é aceita pelo OpenSSH desde 2014 e pelos grandes serviços de hospedagem Git. Escolha RSA só para sistemas antigos que não aceitam Ed25519; 3072 bits é o tamanho padrão atual."
+        },
+        "privacy"
+      ]
+    },
+    "totp-generator": {
+      "name": "Códigos TOTP e 2FA",
+      "summary": "Gere e teste códigos de autenticação de dois fatores.",
+      "description": "Crie um segredo TOTP e um QR Code para um aplicativo autenticador, ou digite um segredo que você já tem para ver os códigos atuais de 6 dígitos. Útil para testar 2FA.",
+      "keywords": [
+        "totp",
+        "2fa",
+        "otp",
+        "gerador totp",
+        "código 2fa",
+        "autenticação de dois fatores",
+        "verificação em duas etapas",
+        "aplicativo autenticador",
+        "autenticador",
+        "authenticator",
+        "mfa",
+        "segredo"
+      ],
+      "howTo": [
+        "Gere um segredo novo ou cole um.",
+        "Leia o QR Code com um aplicativo autenticador.",
+        "Compare os códigos."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Devo colar aqui meus segredos 2FA reais?",
+          "a": "É seguro no sentido de que nada sai do seu navegador, mas trate os segredos 2FA como senhas: cole-os só em um dispositivo em que você confia."
+        }
+      ]
+    },
+    "certificate-decoder": {
+      "name": "Decodificador de certificado SSL",
+      "summary": "Leia um certificado SSL/TLS, uma cadeia ou uma CSR: nomes, datas, chave e impressões digitais.",
+      "description": "Cole ou solte um certificado PEM ou DER, uma cadeia inteira ou uma solicitação de assinatura de certificado e veja o que ele diz: assunto e emissor, datas de validade e dias restantes, nomes alternativos, tipo e tamanho da chave, extensões e impressões digitais SHA-256 e SHA-1. Tudo é decodificado no seu navegador.",
+      "keywords": [
+        "decodificador de certificado",
+        "decodificar certificado ssl",
+        "ler certificado",
+        "ver certificado ssl",
+        "certificado digital",
+        "x509",
+        "x.509",
+        "ssl",
+        "tls",
+        "pem",
+        "der",
+        "csr",
+        "decodificar csr",
+        "impressão digital certificado",
+        "validade do certificado",
+        "cadeia de certificados",
+        "crt"
+      ],
+      "howTo": [
+        "Cole um certificado, uma cadeia ou uma CSR, ou solte o arquivo.",
+        "Leia o assunto, as datas, os nomes e as extensões de cada um.",
+        "Copie uma impressão digital para comparar com outra fonte."
+      ],
+      "faq": [
+        {
+          "q": "Ele verifica se o certificado é confiável?",
+          "a": "Não. Ele decodifica e mostra o que o certificado diz, inclusive se já expirou, mas não verifica assinaturas, não monta um caminho de confiança nem confere se houve revogação. Em uma cadeia, os certificados são relacionados só porque os nomes coincidem, o que mostra como deveriam se encaixar."
+        },
+        {
+          "q": "Quais formatos posso usar?",
+          "a": "Texto PEM (um ou vários blocos -----BEGIN CERTIFICATE-----), base64 puro, arquivos DER binários (.der, .cer, .crt) e solicitações de certificado (-----BEGIN CERTIFICATE REQUEST-----)."
+        },
+        {
+          "q": "E se eu colar uma chave privada?",
+          "a": "A ferramenta a reconhece, não a decodifica e lembra você de mantê-la em segredo. Nada do que você cola sai do seu navegador, mas é uma boa prática não colar chaves privadas em sites."
+        },
+        "privacy"
+      ]
+    },
+    "find-personal-info": {
+      "name": "Detectar dados pessoais",
+      "summary": "Encontre e tarje nomes, e-mails, telefones, números de cartão e outros dados pessoais em textos ou PDFs em inglês.",
+      "description": "Analise um texto ou PDF em inglês em busca de informações pessoais antes de compartilhar: nomes, e-mails, números de telefone, endereços, números de cartão e de conta bancária, números de identificação como o Social Security dos Estados Unidos e o National Insurance do Reino Unido, endereços IP, chaves de API e senhas. Padrões rigorosos com dígitos verificadores detectam números e chaves na hora. Para procurar nomes, lugares e organizações em todo o texto, baixe um modelo de IA pequeno que roda no seu dispositivo e lê apenas inglês; sem ele, só são encontrados nomes depois de um rótulo, uma saudação ou um título em inglês. Confira cada item, desmarque o que quiser manter e copie o texto tarjado, ou abra o PDF em “Tarjar PDF” com as tarjas já no lugar. Nada é enviado.",
+      "keywords": [
+        "detectar dados pessoais",
+        "encontrar dados pessoais",
+        "anonimizar texto",
+        "anonimizar documento",
+        "tarjar dados pessoais",
+        "ocultar dados pessoais",
+        "remover dados pessoais",
+        "lgpd",
+        "proteção de dados",
+        "encontrar número de cartão",
+        "detectar chaves de api",
+        "mascarar dados",
+        "pii",
+        "privacidade"
+      ],
+      "howTo": [
+        "Cole um texto em inglês ou solte um PDF ou arquivo de texto. Para tarjar nomes, baixe antes o modelo de reconhecimento de nomes, que lê apenas inglês: sem ele, muitos nomes passam despercebidos.",
+        "Clique em “Detectar dados pessoais”, escolha as categorias a tarjar e desmarque o que quiser manter.",
+        "Copie ou baixe o texto tarjado. Se for um PDF, abra em “Tarjar PDF” com uma tarja sobre cada item, confira as tarjas e salve."
+      ],
+      "faq": [
+        {
+          "q": "Meu documento é enviado para algum lugar?",
+          "a": "Não. Tudo roda no seu navegador: os padrões e o modelo de IA funcionam no seu dispositivo, e o texto nunca sai dele. Só o modelo é baixado, uma única vez."
+        },
+        {
+          "q": "Funciona com textos em português?",
+          "a": "Só em parte. O modelo que encontra nomes lê apenas inglês, e os rótulos, as saudações e os endereços que a ferramenta reconhece também são em inglês. Ela não conhece CPF, CNPJ, RG nem CEP. E-mails, números de cartão, IBANs e endereços IP são encontrados em qualquer idioma. Números de telefone sem o código do país podem passar despercebidos. Confira você mesmo o texto inteiro antes de compartilhar."
+        },
+        {
+          "q": "O que ela encontra?",
+          "a": "Em textos em inglês: nomes, e-mails, números de telefone, endereços e códigos postais, lugares e organizações, números de cartão, IBANs e números de conta e de roteamento bancário, números de identificação (Social Security dos Estados Unidos, National Insurance do Reino Unido, SIN do Canadá, Aadhaar e PAN da Índia, e números de passaporte e de carteira de motorista depois de um rótulo em inglês), endereços IP, chaves de API, tokens, chaves privadas, senhas e datas de nascimento."
+        },
+        {
+          "q": "Posso tarjar nomes sem baixar o modelo?",
+          "a": "Não de forma confiável. Sem o modelo, a ferramenta só encontra nomes depois de um rótulo, uma saudação ou um título em inglês, como “Name:”, “Dear” ou “Dr.”, e esses mesmos nomes no resto do texto. Um nome que aparece de qualquer outra forma passa despercebido. Baixe o modelo antes de tarjar nomes ou procure-os você mesmo. E-mails, números de telefone e de cartão e chaves não precisam do modelo."
+        },
+        {
+          "q": "Qual é a precisão?",
+          "a": "No nosso conjunto de teste de cartas, formulários, e-mails, conversas, arquivos de configuração e faturas sintéticos, em inglês, ela encontra mais de 99% dos itens plantados com o modelo, e cerca de 90% só com os padrões. Quase tudo o que escapa sem o modelo é nome ou lugar. Números de cartão, IBANs, números de roteamento e Aadhaar precisam passar pelos dígitos verificadores, o que evita a maioria dos alarmes falsos. Nenhum detector é perfeito, então leia o resultado antes de compartilhar."
+        },
+        {
+          "q": "Um PDF tarjado é seguro mesmo?",
+          "a": "Sim, quando salvo com “Tarjar PDF”: as páginas com tarjas são refeitas como imagens, com as tarjas gravadas nelas. Assim, o texto que estava embaixo some do arquivo, em vez de ficar só escondido atrás de um retângulo preto."
+        },
+        {
+          "q": "Que modelo ela usa?",
+          "a": "Um modelo aberto de reconhecimento de entidades nomeadas (Apache-2.0) com pesos de 8 bits, de cerca de 66 MB, que roda no processador. Ele lê apenas inglês."
+        },
+        {
+          "q": "Ela lê páginas digitalizadas?",
+          "a": "Não. Ela lê o texto de um PDF, não as imagens. Se uma página não tem texto, a ferramenta diz qual é. Texto dentro de uma imagem, em uma página que também tem texto, não é encontrado, e não há nenhum aviso. Antes, passe o documento digitalizado por “Tornar PDF pesquisável” ou desenhe as tarjas à mão em “Tarjar PDF”."
+        }
       ]
     }
   }

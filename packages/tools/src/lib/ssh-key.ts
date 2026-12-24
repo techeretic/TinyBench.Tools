@@ -32,7 +32,7 @@ export async function ed25519Supported(): Promise<boolean> {
 
 async function fingerprintOf(blob: Uint8Array) {
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', blob as BufferSource));
-  return { text: 'SHA256:' + b64(h).replace(/=+$/, ''), hash: h };
+  return { text: 'SHA256:' + b64(h).replace(/=+$/, ''), hash: h }; // text-ok: how ssh-keygen starts a fingerprint
 }
 
 /**
