@@ -110,7 +110,17 @@ export class McpClient {
     await new Promise<void>((resolve, reject) => {
       const t = setTimeout(() => reject(new McpError('The server didn’t send its “endpoint” event. Is this an HTTP + SSE server?', undefined, undefined, 'http')), 10000);
       this.readSse(res, (event, data) => {
-        if (event === 'endpoint') { clearTimeout(t); this.postUrl = new URL(data.trim(), this.o.url).href; resolve(); }
+        if (event !== 'endpoint') return;
+        clearTimeout(t);
+        const to = new URL(data.trim(), this.o.url);
+        // Every message goes there with the token and headers, so it must be the server the user named.
+        if (to.origin !== new URL(this.o.url).origin) {
+          reject(new McpError(`The server asked for messages to go to another address (${to.origin}). Your token and headers are only sent to the address you entered, so the connection was stopped.`, undefined, undefined, 'http'));
+          ctrl.abort();
+          return;
+        }
+        this.postUrl = to.href;
+        resolve();
       }).then(() => { if (!this.closed) this.o.onClose?.('The server closed the event stream.'); }).catch(() => {});
     });
   }

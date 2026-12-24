@@ -669,7 +669,7 @@ export const tools = [
       networkFaq,
       { q: 'Why do I get a CORS error?', a: 'Browsers only let a page read a response from another site if that server allows it, with an Access-Control-Allow-Origin header. Public APIs often do; private ones may not. Enable CORS on your server, test against localhost, or copy the request as curl and run it in a terminal.' },
       { q: 'Why are some headers missing or not sent?', a: 'Browsers don’t let web pages set some request headers (Host, Cookie, User-Agent and a few others), and only show the response headers a server exposes. The tool flags the request headers it can’t send.' },
-      { q: 'Are my tokens saved?', a: 'Not unless you turn on “Save credentials”. By default, auth fields and secret-looking headers, query values and variables are left out of what is kept in this browser, and history always shows them masked.' },
+      { q: 'Are my tokens saved?', a: 'Not unless you turn on “Save credentials”. By default, auth fields are left out of what is kept in this browser, and so are values that look secret in the URL, headers, body and variables: those with a name like “password” or “token”, and well-known kinds of keys. History shows them masked. A secret under any other name can’t be recognised and is kept, so put it in an auth field or in a variable called “token”.' },
     ],
   },
   {
@@ -847,7 +847,7 @@ export const tools = [
     faq: [
       networkFaq,
       providerFaq,
-      { q: 'Where is my API key kept?', a: 'Only in this browser. By default it is kept for this session and forgotten when you close the browser; tick “Save the key” to keep it. Anyone who can use this browser profile could read a saved key, so prefer keys with a spending limit. “Forget all keys” removes every key at once.' },
+      { q: 'Where is my API key kept?', a: 'Only in this browser. By default it is kept for the open tab only; tick “Save the key” to keep it. A browser that reopens your tabs can bring back a key you didn’t save. Anyone who can use this browser profile could read a saved key, so prefer keys with a spending limit. “Forget all keys” removes every key at once, in every tab.' },
       { q: 'Why does a provider fail with a CORS error?', a: 'Some providers don’t accept calls from web pages. The Anthropic Messages API does. For local servers, allow this site: set OLLAMA_ORIGINS for Ollama, or turn on “Enable CORS” in LM Studio’s server settings.' },
       { q: 'Can it work offline?', a: 'Yes, with a model running on your own computer (for example Ollama or LM Studio). The page itself works offline, and nothing leaves your machine.' },
       { q: 'Where are my chats stored?', a: 'In this browser’s IndexedDB. Export them as JSON to back them up or move them, and import that file elsewhere.' },
@@ -868,7 +868,7 @@ export const tools = [
       { q: 'Can it connect to stdio servers?', a: 'No. A web page can’t start programs on your computer. Run a stdio server behind a local HTTP bridge that speaks Streamable HTTP, and connect to that.' },
       { q: 'Can I test Sandy with it?', a: 'Yes, without a bridge. Sandy (sandy.prathamesh.dev), a sandboxed assistant that only talks to declared MCP servers, can serve MCP over HTTP on your own machine: inside your sandbox run sandy-mcp sandy.json --http 127.0.0.1:7801 --allow-origin followed by this site’s address, then connect here to http://127.0.0.1:7801/mcp and call sandy.status first. The steps are under “Testing Sandy” on the page.' },
       { q: 'Why does connecting fail with a CORS error?', a: 'The server must allow this site: send Access-Control-Allow-Origin, accept the Mcp-Session-Id, MCP-Protocol-Version, Content-Type and Authorization request headers, and list Mcp-Session-Id in Access-Control-Expose-Headers so the session can continue. For a server on your own machine (localhost or 127.0.0.1), your browser may also ask whether this site can access devices on your local network; allow it, or the request is blocked before it is sent.' },
-      { q: 'Is my token saved?', a: 'Only if you tick “Remember the token”. Recent server URLs are kept in this browser so you can reconnect quickly.' },
+      { q: 'Is my token saved?', a: 'Only if you tick “Remember the token”, and then it is filled in for that server only. Recent server URLs are kept in this browser so you can reconnect quickly, without anything after a “?”, because that can hold a token.' },
     ],
   },
   {

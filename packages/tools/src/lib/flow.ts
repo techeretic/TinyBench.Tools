@@ -122,6 +122,18 @@ export function parseRecipe(raw: unknown): Recipe {
   return { v: 1, name: str(r.name, 80, 'Untitled flow').trim() || 'Untitled flow', steps, output: { pattern } };
 }
 
+/**
+ * A recipe from a link or a file. One with steps that would be left out is refused: a flow without
+ * its “Remove photo details” step looks complete, and isn't. Throws a message for the user.
+ */
+export function openRecipe(raw: unknown): Recipe {
+  const r = parseRecipe(raw);
+  const all = (raw as { steps: unknown[] }).steps;
+  if (all.length > MAX_STEPS) throw new Error(`This flow has more than ${MAX_STEPS} steps, so it wasn’t loaded.`);
+  if (all.some((s) => !cleanStep(s))) throw new Error('This flow has a step that this page doesn’t know, so it wasn’t loaded. Reload the page to get the newest version, then try again.');
+  return r;
+}
+
 /** The recipe as saved and shared: no step ids. */
 export function recipeJson(r: Recipe) {
   return { v: 1, name: r.name, steps: r.steps.map(({ kind, options }) => ({ kind, options })), output: r.output };
@@ -148,7 +160,7 @@ export function decodeShare(hash: string): Recipe | null {
   if (!m) return null;
   let raw: unknown;
   try { raw = JSON.parse(new TextDecoder().decode(fromB64url(m[1]))); } catch { throw new Error('This share link is damaged. Ask for it again.'); }
-  return parseRecipe(raw);
+  return openRecipe(raw);
 }
 
 /* ---------------- Output names ---------------- */

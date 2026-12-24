@@ -8,7 +8,7 @@ import { downloadBlob, Dropzone, formatBytes } from '../../components/ui';
 import { Button, Checkbox, ColorInput, ErrorText, Field, Note, Panel, Row, Slider, Stack } from '../../components/ds';
 import {
   DEFAULT_PATTERN, MAX_FILES, MAX_STEPS, MAX_TOTAL_BYTES, ROTATE_ANGLES, STARTERS, STEP_INFO, STEP_KINDS,
-  TO_IMAGE_DPIS, TO_IMAGE_FORMATS, canAdd, chainError, decodeShare, deleteRecipe, encodeShare, flowSummary, loadSaved, makeStep, parseRecipe,
+  TO_IMAGE_DPIS, TO_IMAGE_FORMATS, canAdd, chainError, decodeShare, deleteRecipe, encodeShare, flowSummary, loadSaved, makeStep, openRecipe, parseRecipe,
   recipeJson, saveRecipe, type Recipe, type Step, type StepKind,
 } from '../../lib/pdf-flow';
 import { runBatch, zipResults, type ItemState, type PdfFlowResult } from '../../lib/pdf-flow-run';
@@ -156,7 +156,7 @@ export default function PdfFlows() {
     const fromLink = () => {
       try {
         const shared = decodeShare(location.hash);
-        if (shared) { setRecipe(shared); setError(''); setSay(`Loaded the shared flow “${shared.name}”. Drop PDFs, then press Run.`); }
+        if (shared) { load(shared); setSay(`Loaded the shared flow “${shared.name}”. Drop PDFs, then press Run.`); }
       } catch (e) { setError((e as Error).message); }
     };
     fromLink();
@@ -165,6 +165,8 @@ export default function PdfFlows() {
   }, []);
 
   const edit = (r: Partial<Recipe>) => { setRecipe((cur) => ({ ...cur, ...r })); setItems((cur) => cur.map((i) => ({ ...i, s: { state: 'waiting' } }))); setResults([]); setPassword(''); };
+  /** Another recipe (a link, a file): what an earlier one made, or is still making, must not be offered as its result. */
+  const load = (r: Recipe) => { abort.current?.abort(); abort.current = null; setRunning(false); edit(r); setError(''); };
   const label = (s: Step) => STEP_INFO[s.kind].label;
   const needsPassword = recipe.steps.some((s) => s.kind === 'protect');
 
@@ -190,9 +192,10 @@ export default function PdfFlows() {
     const files = items.map((i) => i.file);
     const states: ItemState[] = files.map(() => ({ state: 'waiting' }));
     try {
-      const out = await runBatch(files, recipe, (i, s) => { states[i] = s; setItems((cur) => cur.map((it, j) => (j === i ? { ...it, s } : it))); }, ctl.signal, password);
-      setResults(out);
-    } catch (e) { setError((e as Error).message); }
+      const out = await runBatch(files, recipe, (i, s) => { if (abort.current !== ctl) return; states[i] = s; setItems((cur) => cur.map((it, j) => (j === i ? { ...it, s } : it))); }, ctl.signal, password);
+      if (abort.current === ctl) setResults(out);
+    } catch (e) { if (abort.current === ctl) setError((e as Error).message); }
+    if (abort.current !== ctl) return; // another recipe was loaded meanwhile
     setPassword(''); // the password lives only for this run
     const done = states.filter((s) => s.state === 'done').length;
     const failed = states.filter((s) => s.state === 'failed').length;
@@ -217,7 +220,7 @@ export default function PdfFlows() {
   };
   const exportJson = () => downloadBlob(new Blob([JSON.stringify(recipeJson(recipe), null, 2)], { type: 'application/json' }), `${recipe.name.replace(/[^\w-]+/g, '-').toLowerCase() || 'flow'}.flow.json`);
   const importJson = async (f: File) => {
-    try { const r = parseRecipe(JSON.parse(await f.text())); setRecipe(r); setResults([]); setPassword(''); setError(''); setSay(`Imported “${r.name}” with ${r.steps.length} step${r.steps.length === 1 ? '' : 's'}.`); }
+    try { const r = openRecipe(JSON.parse(await f.text())); load(r); setSay(`Imported “${r.name}” with ${r.steps.length} step${r.steps.length === 1 ? '' : 's'}.`); }
     catch (e) { setError(e instanceof SyntaxError ? 'This file is not valid JSON.' : (e as Error).message); }
   };
   const share = async () => {
@@ -312,7 +315,7 @@ export default function PdfFlows() {
               ? <Button variant="primary" onClick={() => abort.current?.abort()}>Cancel</Button>
               : <Button variant="primary" disabled={!recipe.steps.length || (needsPassword && !password)} onClick={run}>Run on {items.length} PDF{items.length === 1 ? '' : 's'}</Button>}
             {results.length > 0 && !running && <Button onClick={downloadAll}>{results.length === 1 ? 'Download' : `Download all (ZIP)`}</Button>}
-            <Button variant="ghost" disabled={running} onClick={() => { setItems([]); setResults([]); setSay(''); }}>Clear PDFs</Button>
+            <Button variant="ghost" disabled={running} onClick={() => { setItems([]); setResults([]); setPassword(''); setSay(''); }}>Clear PDFs</Button>
           </Row>
           {(running || finished > 0) && (
             <div>
@@ -336,7 +339,8 @@ export default function PdfFlows() {
                     {it.s.state === 'done' && <span className="muted">Done</span>}
                   </td>
                   <td className="u-ws-nowrap">
-                    <Button variant="ghost" compact disabled={running} onClick={() => setItems((cur) => cur.filter((_, j) => j !== i))} aria-label={`Remove ${it.file.name}`}>✕</Button>
+                    <Button variant="ghost" compact disabled={running} onClick={() => { setItems((cur) => cur.filter((_, j) => j !== i).map((x) => ({ ...x, s: { state: 'waiting' } }))); setResults([]); }} // a merged PDF would still hold it
+                      aria-label={`Remove ${it.file.name}`}>✕</Button>
                   </td>
                 </tr>
               ))}

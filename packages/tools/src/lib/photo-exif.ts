@@ -6,7 +6,7 @@
 // - RAW: LibRaw's decoded metadata (make, model, date, exposure, lens, GPS) is written as a new
 //   EXIF block.
 // Orientation is always written as 1: the decoders have already turned the pixels upright.
-// "Remove location" drops the GPS block entirely.
+// "Remove location" drops the GPS block entirely, and the blocks of other formats that can name a place.
 
 export interface Entry { tag: number; type: number; count: number; bytes: Uint8Array }
 export interface Exif { le: boolean; ifd0: Entry[]; exif: Entry[]; gps: Entry[] }
@@ -15,6 +15,9 @@ const SIZE: Record<number, number> = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 6: 1, 7: 1,
 const EXIF_PTR = 0x8769, GPS_PTR = 0x8825, INTEROP_PTR = 0xa005, MAKER_NOTE = 0x927c, ORIENTATION = 0x0112;
 /** Never copied: pointers (rebuilt), maker notes and thumbnail/strip data. */
 const DROP = new Set([EXIF_PTR, GPS_PTR, INTEROP_PTR, MAKER_NOTE, 0x0201, 0x0202, 0x0111, 0x0117, 0x014a, 0xc612, 0xc634]);
+
+/** Other formats inside EXIF that can hold the location or the name of a place: XMP, IPTC and Photoshop. */
+const PLACE = new Set([0x02bc, 0x83bb, 0x8649]);
 
 /* ---------------- Reading ---------------- */
 
@@ -209,13 +212,14 @@ export function writeTiff(x: Exif, opts: { dropGps: boolean }): Uint8Array {
   const gps = opts.dropGps ? [] : x.gps;
   const orient: Entry = { tag: ORIENTATION, type: 3, count: 1, bytes: new Uint8Array(2) };
   new DataView(orient.bytes.buffer).setUint16(0, 1, le);
-  const ifd0 = [...x.ifd0, orient];
+  const keep = (e: Entry) => !opts.dropGps || !PLACE.has(e.tag);
+  const ifd0 = [...x.ifd0.filter(keep), orient], exif = x.exif.filter(keep);
   // Pointer entries are filled in once offsets are known.
   const ptr = (tag: number): Entry => ({ tag, type: 4, count: 1, bytes: new Uint8Array(4) });
-  const exifPtr = x.exif.length ? ptr(EXIF_PTR) : null, gpsPtr = gps.length ? ptr(GPS_PTR) : null;
+  const exifPtr = exif.length ? ptr(EXIF_PTR) : null, gpsPtr = gps.length ? ptr(GPS_PTR) : null;
   if (exifPtr) ifd0.push(exifPtr);
   if (gpsPtr) ifd0.push(gpsPtr);
-  const lists = [ifd0, x.exif, gps].map((l) => [...l].sort((a, b) => a.tag - b.tag));
+  const lists = [ifd0, exif, gps].map((l) => [...l].sort((a, b) => a.tag - b.tag));
   const extra = (l: Entry[]) => l.reduce((s, e) => s + (e.bytes.length > 4 ? e.bytes.length + (e.bytes.length & 1) : 0), 0);
   const sizeOf = (l: Entry[]) => (l.length ? 2 + l.length * 12 + 4 + extra(l) : 0);
   const offs = [8, 8 + sizeOf(lists[0]), 8 + sizeOf(lists[0]) + sizeOf(lists[1])];
