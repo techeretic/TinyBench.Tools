@@ -1,10 +1,16 @@
 import { useMemo, useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
-import { parseCurl as parse, type Req } from '../../lib/curl';
+import { isFilePart, parseCurl as parse, partFile, type Req } from '../../lib/curl';
+import { keepsNumbers } from '../../lib/json-exact';
 import { Note, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/curl-converter';
+
+const t = messages('curl-converter', en);
 
 const q = (s: string) => JSON.stringify(s);
-const isJsonBody = (r: Req) => { if (r.body === undefined) return false; try { JSON.parse(r.body); return r.headers.some(([k, v]) => /content-type/i.test(k) && /json/i.test(v)); } catch { return false; } };
+/** JSON to write out as an object. Anything else goes into the code as the text it was. */
+const isJsonBody = (r: Req) => { if (r.body === undefined || !keepsNumbers(r.body)) return false; try { JSON.parse(r.body); return r.headers.some(([k, v]) => /content-type/i.test(k) && /json/i.test(v)); } catch { return false; } };
 const pyStr = (s: string) => (s.includes('\n') ? `"""${s.replace(/\\/g, '\\\\').replace(/"""/g, '\\"\\"\\"')}"""` : q(s));
 const toPy = (v: unknown, ind = ''): string => {
   if (v === null) return 'None';
@@ -17,14 +23,16 @@ const toPy = (v: unknown, ind = ''): string => {
 
 function headersWithAuth(r: Req): [string, string][] {
   const h = [...r.headers];
-  if (r.user) h.push(['Authorization', `Basic ${btoa(r.user)}`]);
+  if (r.user) h.push(['Authorization', `Basic ${btoa(String.fromCharCode(...new TextEncoder().encode(r.user)))}`]);
   return h.filter(([k]) => !(r.form.length && /^content-type$/i.test(k)));
 }
+
+const formLines = (r: Req) => r.form.map((f) => (isFilePart(f) ? `form.append(${q(f[0])}, fileInput.files[0]); // ${t('was', { file: f[1].replace(/\s+/g, ' ') })}` : `form.append(${q(f[0])}, ${q(f[1])});`));
 
 function toFetch(r: Req) {
   const h = headersWithAuth(r);
   const lines: string[] = [];
-  if (r.form.length) lines.push('const form = new FormData();', ...r.form.map(([k, v]) => v.startsWith('@') ? `form.append(${q(k)}, fileInput.files[0]); // was ${v}` : `form.append(${q(k)}, ${q(v)});`), '');
+  if (r.form.length) lines.push('const form = new FormData();', ...formLines(r), '');
   const opts: string[] = [];
   if (r.method !== 'GET') opts.push(`  method: ${q(r.method)},`);
   if (h.length) opts.push(`  headers: {\n${h.map(([k, v]) => `    ${q(k)}: ${q(v)},`).join('\n')}\n  },`);
@@ -38,7 +46,7 @@ function toFetch(r: Req) {
 function toAxios(r: Req) {
   const h = headersWithAuth(r).filter(([k]) => !(r.user && k === 'Authorization'));
   const lines = ["import axios from 'axios';", ''];
-  if (r.form.length) lines.push('const form = new FormData();', ...r.form.map(([k, v]) => `form.append(${q(k)}, ${v.startsWith('@') ? `fileInput.files[0]); // was ${v}` : `${q(v)});`}`), '');
+  if (r.form.length) lines.push('const form = new FormData();', ...formLines(r), '');
   const o: string[] = [`  method: ${q(r.method.toLowerCase())},`, `  url: ${q(r.url)},`];
   if (h.length) o.push(`  headers: {\n${h.map(([k, v]) => `    ${q(k)}: ${q(v)},`).join('\n')}\n  },`);
   if (r.user) { const [u, ...p] = r.user.split(':'); o.push(`  auth: { username: ${q(u)}, password: ${q(p.join(':'))} },`); }
@@ -55,10 +63,10 @@ function toPython(r: Req) {
   if (h.length) { lines.push(`headers = {\n${h.map(([k, v]) => `    ${q(k)}: ${q(v)},`).join('\n')}\n}`, ''); args.push('headers=headers'); }
   if (r.user) { const [u, ...p] = r.user.split(':'); args.push(`auth=(${q(u)}, ${q(p.join(':'))})`); }
   if (r.form.length) {
-    const files = r.form.filter(([, v]) => v.startsWith('@'));
-    const fields = r.form.filter(([, v]) => !v.startsWith('@'));
+    const files = r.form.filter(isFilePart);
+    const fields = r.form.filter((f) => !isFilePart(f));
     if (fields.length) { lines.push(`data = {\n${fields.map(([k, v]) => `    ${q(k)}: ${q(v)},`).join('\n')}\n}`, ''); args.push('data=data'); }
-    if (files.length) { lines.push(`files = {\n${files.map(([k, v]) => `    ${q(k)}: open(${q(v.slice(1))}, "rb"),`).join('\n')}\n}`, ''); args.push('files=files'); }
+    if (files.length) { lines.push(`files = {\n${files.map(([k, v]) => `    ${q(k)}: open(${q(partFile(v))}, "rb"),`).join('\n')}\n}`, ''); args.push('files=files'); }
   } else if (r.body !== undefined) {
     if (isJsonBody(r)) { lines.push(`json_data = ${toPy(JSON.parse(r.body))}`, ''); args.push('json=json_data'); }
     else { lines.push(`data = ${pyStr(r.body)}`, ''); args.push('data=data'); }
@@ -91,16 +99,16 @@ export default function CurlConverter() {
   return (
     <Stack>
       <div>
-        <label htmlFor="curl-in">curl command</label>
+        <label htmlFor="curl-in">{t('command')}</label>
         <textarea className="u-minh-140" id="curl-in" value={cmd} onChange={(e) => setCmd(e.target.value)} spellCheck={false} />
       </div>
       <Row align="center">
-        <Segmented<Lang> value={lang} onChange={setLang} options={[{ value: 'fetch', label: 'JavaScript fetch' }, { value: 'axios', label: 'axios' }, { value: 'python', label: 'Python requests' }]} />
+        <Segmented<Lang> value={lang} onChange={setLang} options={[{ value: 'fetch', label: 'JavaScript fetch' }, { value: 'axios', label: 'axios' }, { value: 'python', label: 'Python requests' }] /* text-ok: names of libraries */} />
         <span className="shrink push"><CopyButton text={code} /></span>
       </Row>
-      {error ? <p className="error">{error}</p> : <textarea className="u-minh-280" readOnly value={code} spellCheck={false} aria-label="Generated code" />}
+      {error ? <p className="error">{error}</p> : <textarea className="u-minh-280" readOnly value={code} spellCheck={false} aria-label={t('code')} />}
       {warnings.length > 0 && <Note>{warnings.join(' · ')}</Note>}
-      <Note>Tip: in Chrome or Firefox DevTools, right-click a request in the Network tab and choose Copy › Copy as cURL (bash).</Note>
+      <Note>{t('tip')}</Note>
     </Stack>
   );
 }

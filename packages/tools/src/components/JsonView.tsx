@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { messages } from '../i18n';
+import { isRaw } from '../lib/json-exact';
 import en from '../i18n/en/data-view';
 
 const t = messages('data-view', en);
@@ -17,7 +18,7 @@ export default function JsonView({ value, query = '' }: { value: unknown; query?
 }
 
 function countMatches(v: unknown, q: string): number {
-  if (v && typeof v === 'object') return Object.entries(v).reduce((n, [k, x]) => n + (!Array.isArray(v) && k.toLowerCase().includes(q) ? 1 : 0) + countMatches(x, q), 0);
+  if (v && typeof v === 'object' && !isRaw(v)) return Object.entries(v).reduce((n, [k, x]) => n + (!Array.isArray(v) && k.toLowerCase().includes(q) ? 1 : 0) + countMatches(x, q), 0);
   return String(JSON.stringify(v)).toLowerCase().includes(q) ? 1 : 0;
 }
 
@@ -42,8 +43,8 @@ function Node({ k, value, q, depth, last }: { k?: string; value: unknown; q: str
   const [shown, setShown] = useState(PAGE);
   const comma = last ? '' : ',';
   const key = k !== undefined ? <><span className="jk"><Hl text={JSON.stringify(k)} q={q} /></span>: </> : null;
-  if (value === null || typeof value !== 'object') {
-    const kind = value === null ? 'jn' : typeof value === 'string' ? 'js' : typeof value === 'number' ? 'jnum' : 'jb';
+  if (value === null || typeof value !== 'object' || isRaw(value)) {
+    const kind = value === null ? 'jn' : typeof value === 'string' ? 'js' : typeof value === 'number' || isRaw(value) ? 'jnum' : 'jb';
     return <div className="jrow" role="treeitem">{key}<span className={kind}><Hl text={JSON.stringify(value)} q={q} /></span>{comma}</div>;
   }
   const arr = Array.isArray(value);

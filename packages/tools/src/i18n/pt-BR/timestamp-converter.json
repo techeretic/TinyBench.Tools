@@ -1,0 +1,16 @@
+{
+  "input": "Timestamp ou data",
+  "nowSeconds": "Agora (s)",
+  "nowMilliseconds": "Agora (ms)",
+  "current": "Hora Unix atual: <b>{seconds}</b>",
+  "readSeconds": "lido como <b>segundos</b>",
+  "readMilliseconds": "lido como <b>milissegundos</b>",
+  "readMicroseconds": "lido como <b>microssegundos</b>",
+  "readNanoseconds": "lido como <b>nanossegundos</b>",
+  "outOfRange": "Esse número está fora das datas possíveis.",
+  "badDate": "Não foi possível ler isso como data. Tente {example}, uma data ISO 8601 ou um timestamp Unix.",
+  "unixSeconds": "Segundos Unix",
+  "unixMilliseconds": "Milissegundos Unix",
+  "yourTime": "Seu horário ({zone})",
+  "alsoIn": "Mostrar também no fuso horário"
+}

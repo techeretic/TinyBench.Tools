@@ -1,27 +1,45 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CopyButton } from '../../components/ui';
+import { CopyButton, MARKS } from '../../components/ui';
 import { Button, Panel, Row, Stack } from '../../components/ds';
-import { relativeTime } from '../../i18n';
+import { locale, messages, relativeTime } from '../../i18n';
+import en from '../../i18n/en/timestamp-converter';
+
+const t = messages('timestamp-converter', en);
 
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const zones: string[] = (() => {
-  try { return (Intl as unknown as { supportedValuesOf(k: string): string[] }).supportedValuesOf('timeZone'); }
+  // UTC, and older names of zones, aren't in the browser's list.
+  try { return [...new Set(['UTC', localZone, ...Intl.supportedValuesOf('timeZone')])].sort(); }
   catch { return ['UTC', localZone]; }
 })();
 
+/**
+ * A date with the year last, in the order the page writes dates: 3/12/2026 is 3 December in Spain and
+ * March 12 in the US. The browser would always read it the American way. Null for anything else.
+ */
+function yearLast(s: string): Date | null {
+  const m = /^(\d{1,2})([./-])(\d{1,2})\2(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/.exec(s);
+  if (!m) return null;
+  const order = new Intl.DateTimeFormat(locale()).formatToParts(0).map((p) => p.type).filter((t) => t === 'day' || t === 'month');
+  const [a, b, y, h, min, sec] = [m[1], m[3], m[4], m[5] ?? 0, m[6] ?? 0, m[7] ?? 0].map(Number);
+  const [day, month] = order[0] === 'day' ? [a, b] : [b, a];
+  const d = new Date(y, month - 1, day, h, min, sec);
+  return d.getMonth() === month - 1 && d.getDate() === day && h < 24 && min < 60 && sec < 60 ? d : new Date(NaN);
+}
+
 /** Interpret input as a date. Numbers are seconds, ms, µs or ns depending on magnitude. */
-function parse(input: string): { date: Date; unit?: string } | { error: string } | null {
+function parse(input: string): { date: Date; unit?: 'readSeconds' | 'readMilliseconds' | 'readMicroseconds' | 'readNanoseconds' } | { error: string } | null {
   const s = input.trim();
   if (!s) return null;
-  if (/^-?\d+(\.\d+)?$/.test(s)) {
-    const n = Number(s);
+  if (/^-?\d+([.,]\d+)?$/.test(s)) {
+    const n = Number(s.replace(',', '.'));
     const abs = Math.abs(n);
-    const [ms, unit] = abs < 1e11 ? [n * 1000, 'seconds'] : abs < 1e14 ? [n, 'milliseconds'] : abs < 1e17 ? [n / 1e3, 'microseconds'] : [n / 1e6, 'nanoseconds'];
+    const [ms, unit] = abs < 1e11 ? [n * 1000, 'readSeconds'] as const : abs < 1e14 ? [n, 'readMilliseconds'] as const : abs < 1e17 ? [n / 1e3, 'readMicroseconds'] as const : [n / 1e6, 'readNanoseconds'] as const;
     const date = new Date(ms);
-    return isNaN(date.getTime()) ? { error: 'That number is out of range for a date.' } : { date, unit };
+    return isNaN(date.getTime()) ? { error: t('outOfRange') } : { date, unit };
   }
-  const date = new Date(s);
-  return isNaN(date.getTime()) ? { error: 'Couldn’t read that as a date. Try 2026-12-03 14:30, an ISO 8601 string, or a Unix timestamp.' } : { date };
+  const date = yearLast(s) ?? new Date(s);
+  return isNaN(date.getTime()) ? { error: t('badDate', { example: '2026-12-03 14:30' }) } : { date };
 }
 
 function relative(d: Date, now: number) {
@@ -49,11 +67,11 @@ export default function TimestampConverter() {
     const d = r.date;
     const sec = Math.floor(d.getTime() / 1000);
     return [
-      ['Unix seconds', String(sec)],
-      ['Unix milliseconds', String(d.getTime())],
+      [t('unixSeconds'), String(sec)],
+      [t('unixMilliseconds'), String(d.getTime())],
       ['ISO 8601 (UTC)', d.toISOString()],
       ['UTC', d.toUTCString()],
-      [`Your time (${localZone})`, inZone(d, localZone)],
+      [t('yourTime', { zone: localZone }), inZone(d, localZone)],
       [zone, inZone(d, zone)],
       ['RFC 2822', d.toUTCString().replace('GMT', '+0000')],
     ] as [string, string][];
@@ -63,30 +81,30 @@ export default function TimestampConverter() {
     <Stack>
       <Row>
         <div>
-          <label>Timestamp or date</label>
-          <input type="text" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} className="mono" placeholder="1764770000, 1764770000000, 2026-12-03T14:30:00Z…" />
+          <label htmlFor="ts-in">{t('input')}</label>
+          <input id="ts-in" type="text" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} className="mono" placeholder="1764770000, 1764770000000, 2026-12-03T14:30:00Z…" />
         </div>
-        <Button onClick={() => setInput(String(Math.floor(Date.now() / 1000)))}>Now (s)</Button>
-        <Button onClick={() => setInput(String(Date.now()))}>Now (ms)</Button>
+        <Button onClick={() => setInput(String(Math.floor(Date.now() / 1000)))}>{t('nowSeconds')}</Button>
+        <Button onClick={() => setInput(String(Date.now()))}>{t('nowMilliseconds')}</Button>
       </Row>
       <p className="muted small">
-        Current Unix time: <b className="mono">{Math.floor(now / 1000)}</b>
-        {r && 'date' in r && <> · {r.unit ? <>read as <b>{r.unit}</b> · </> : null}{relative(r.date, now)}</>}
+        {t.rich('current', { b: (c) => <b className="mono">{c}</b> }, { seconds: String(Math.floor(now / 1000)) })}
+        {r && 'date' in r && <> · {r.unit ? <>{t.rich(r.unit, MARKS)} · </> : null}{relative(r.date, now)}</>}
       </p>
       {r && 'error' in r && <p className="error">{r.error}</p>}
       {rows.length > 0 && (
         <Panel>
-          <table className="list"><tbody>
-            {rows.map(([k, v]) => (
-              <tr key={k}><td className="muted u-w-32pc">{k}</td><td className="mono break">{v}</td><td className="u-w-90"><CopyButton text={v} className="btn ghost" /></td></tr>
+          <table className="list named"><tbody>
+            {rows.map(([k, v], i) => (
+              <tr key={i}><td className="muted u-w-32pc">{k}</td><td className="mono break">{v}</td><td className="u-w-90"><CopyButton text={v} className="btn ghost" /></td></tr>
             ))}
           </tbody></table>
         </Panel>
       )}
       <Row>
         <div className="u-maxw-320">
-          <label>Also show in time zone</label>
-          <select value={zone} onChange={(e) => setZone(e.target.value)}>{zones.map((z) => <option key={z}>{z}</option>)}</select>
+          <label htmlFor="ts-zone">{t('alsoIn')}</label>
+          <select id="ts-zone" value={zone} onChange={(e) => setZone(e.target.value)}>{zones.map((z) => <option key={z}>{z}</option>)}</select>
         </div>
       </Row>
     </Stack>

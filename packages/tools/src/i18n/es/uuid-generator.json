@@ -1,0 +1,10 @@
+{
+  "v4": "v4 (aleatorio)",
+  "v7": "v7 (ordenado por tiempo)",
+  "howMany": "Cantidad",
+  "uppercase": "Mayúsculas",
+  "noDashes": "Sin guiones",
+  "generate": "Generar",
+  "copyAll": "Copiar todo",
+  "generated": "UUID generados"
+}

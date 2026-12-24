@@ -39,6 +39,22 @@ test('every token is "not verified" until its signature matches', async ({ page 
   await expect(status).toContainText('can’t check RS256 signatures');
 });
 
+test('long numbers, times that are 0 or no time, and parts that are no object', async ({ page }) => {
+  await openTool(page, 'jwt-decoder');
+  const raw = (payload: string) => page.getByLabel('Token').fill(`${b64({ alg: 'HS256' })}.${Buffer.from(payload).toString('base64url')}.eA`);
+  const root = page.locator('.tool-root');
+  await raw('{"sub":12345678901234567890,"exp":0}');
+  await expect(root).toContainText('"sub": 12345678901234567890');
+  await expect(page.locator('.kv dd').last()).toContainText('expired');
+  await raw('{"exp":"tomorrow","iat":1e30}');
+  await expect(root).toContainText('"exp": "tomorrow"');
+  await expect(page.locator('.kv')).toHaveCount(0);
+  for (const bad of ['null', '[1]', '5']) {
+    await raw(bad);
+    await expect(root).toContainText('Could not decode');
+  }
+});
+
 test('a token with extra parts is not one that can match', async ({ page }) => {
   await openTool(page, 'jwt-decoder');
   await page.getByLabel(/^Verify signature/).fill('right');

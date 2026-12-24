@@ -3,8 +3,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 import { unzipSync } from 'fflate';
 import { test, expect, openTool } from './helpers';
-import { DEFAULT_SHAPE, fromJsonSchema, fromTypeScript, generateRows, render, rng, type Shape } from '../src/lib/fake-data';
+import { errorReply } from '../src/i18n/errors';
+import { errorText } from '../src/i18n/error-text';
+import { DEFAULT_SHAPE, LOCALES, fromJsonSchema, fromTypeScript, generateRows, render, rng, type Shape } from '../src/lib/fake-data';
 
+/** What the page says when `f` can't work. */
+const said = (f: () => unknown) => { try { f(); return ''; } catch (e) { return errorText(errorReply(e)); } };
 const PINNED = 'id,name,email,city,signed_up,plan\r\n1,Richard Gonzalez,richard.gonzalez36@example.com,Burlington,2023-01-22,pro\r\n2,John Johnson,john.johnson@example.com,Springfield,2025-08-17,free\r\n';
 const PINNED_RNG = ['0.561654', '0.856289', '0.826736'];
 const big = (rows: number): Shape => ({ ...DEFAULT_SHAPE, tables: [{ ...DEFAULT_SHAPE.tables[0], rows, fields: [...DEFAULT_SHAPE.tables[0].fields, { name: 'id2', kind: 'uuid' }, { name: 'bio', kind: 'sentence' }, { name: 'score', kind: 'decimal', min: 0, max: 100, decimals: 1, nulls: 0.2 }] }] });
@@ -36,7 +40,57 @@ test('references point at rows that exist; values stay in their ranges; emails m
     expect(String(c[4]) >= '2023-01-01' && String(c[4]) <= '2025-12-31').toBe(true);
   }
   // Tables that refer to each other in a loop are refused.
-  expect(() => generateRows({ ...DEFAULT_SHAPE, tables: [{ name: 'a', rows: 1, fields: [{ name: 'x', kind: 'ref', ref: 'b.y' }] }, { name: 'b', rows: 1, fields: [{ name: 'y', kind: 'ref', ref: 'a.x' }] }] })).toThrow(/loop/);
+  expect(said(() => generateRows({ ...DEFAULT_SHAPE, tables: [{ name: 'a', rows: 1, fields: [{ name: 'x', kind: 'ref', ref: 'b.y' }] }, { name: 'b', rows: 1, fields: [{ name: 'y', kind: 'ref', ref: 'a.x' }] }] }))).toMatch(/loop/);
+});
+
+test('phone numbers are from the ranges for examples, and nothing else changed for a seed', () => {
+  const phones = (locale: string) => generateRows({ seed: 's', locale, tables: [{ name: 'p', rows: 200, fields: [{ name: 'phone', kind: 'phone' }, { name: 'n', kind: 'integer' }] }] }).get('p')!;
+  for (const [locale, range] of [['en-US', /^\(\d{3}\) 555-01\d\d$/], ['en-GB', /^07700 900\d{3}$/], ['de-DE', /^\+49 30 23125\d{3}$/], ['fr-FR', /^\+33 1 99 00 \d\d \d\d$/]] as const) {
+    for (const [p] of phones(locale)) expect(p).toMatch(range);
+  }
+  expect(phones('en-US').slice(0, 3).map((r) => r[1])).toEqual([524, 663, 646]);
+});
+
+test('email domains are only the three that are reserved for examples, in every locale', () => {
+  // example.co.uk, example.in and the like can belong to someone; example.com, .org and .net can't.
+  for (const loc of LOCALES) expect(loc.domains.slice().sort(), loc.id).toEqual(['example.com', 'example.net', 'example.org']);
+  for (const loc of LOCALES) {
+    const rows = generateRows({ seed: 'd', locale: loc.id, tables: [{ name: 'p', rows: 300, fields: [{ name: 'email', kind: 'email' }, { name: 'n', kind: 'integer' }] }] }).get('p')!;
+    const domains = new Set(rows.map(([e]) => String(e).split('@')[1]));
+    expect([...domains].sort(), loc.id).toEqual(['example.com', 'example.net', 'example.org']);
+  }
+});
+
+test('one end of a range is enough, and names can have dots', () => {
+  const one = (f: object) => generateRows({ seed: 's', locale: 'en-US', tables: [{ name: 't', rows: 300, fields: [{ name: 'x', kind: 'integer', ...f }] }] }).get('t')!.map((r) => r[0] as number);
+  expect(Math.min(...one({ min: 5000 }))).toBeGreaterThanOrEqual(5000);
+  expect(Math.max(...one({ max: -5 }))).toBeLessThanOrEqual(-5);
+  const words = generateRows({ seed: 's', locale: 'en-US', tables: [{ name: 't', rows: 50, fields: [{ name: 'x', kind: 'words', min: 10 }] }] }).get('t')!;
+  for (const [w] of words) expect(String(w).split(' ').length).toBeGreaterThanOrEqual(10);
+  const shape: Shape = { seed: 's', locale: 'en-US', tables: [{ name: 'b', rows: 5, fields: [{ name: 'a', kind: 'ref', ref: 'my.a.id' }] }, { name: 'my.a', rows: 5, fields: [{ name: 'id', kind: 'id' }] }] };
+  const rows = generateRows(shape).get('b')!;
+  expect(rows.every((r) => Number(r[0]) > 0)).toBe(true);
+  expect(render(shape.tables[0], rows, 'sql', { createTable: true, tables: shape.tables })).toContain('"a" INTEGER REFERENCES "my.a"("id")');
+});
+
+test('references follow a new name, and what can’t work is said instead of leaving columns empty', async ({ page }) => {
+  await openTool(page, 'fake-data-generator');
+  const generate = page.getByRole('button', { name: 'Generate' }), error = page.locator('.tool-root .error');
+  await page.getByLabel('Table name').first().fill('people');
+  await page.locator('#fd-t0-f0-name').fill('no');
+  await expect(page.locator('#fd-t1-f1-ref')).toHaveValue('people.no');
+  await generate.click();
+  await expect(page.getByTestId('fd-summary')).toContainText('100 people, 300 orders');
+  await page.locator('#fd-t0-f1-name').fill('no');
+  await generate.click();
+  await expect(error).toContainText('Every field in people needs its own name.');
+  await page.locator('#fd-t0-f1-name').fill('name');
+  await page.getByRole('button', { name: 'Remove field no' }).click();
+  await generate.click();
+  await expect(error).toContainText('Choose the field that customer_id in orders refers to.');
+  await page.locator('#fd-t1-f3-min').fill('0,5');
+  await page.locator('#fd-t1-f3-min').blur();
+  await expect(page.locator('#fd-t1-f3-min')).toHaveValue('0.5');
 });
 
 test('CSV quotes where needed, SQL escapes and batches, JSON and NDJSON parse', () => {
@@ -61,7 +115,7 @@ test('shapes from a JSON Schema and from a TypeScript type', () => {
   expect(t.name).toBe('blog_posts');
   expect(t.fields.map((f) => [f.name, f.kind])).toEqual([['id', 'id'], ['title', 'sentence'], ['authorEmail', 'email'], ['status', 'enum'], ['createdAt', 'datetime'], ['tags', 'words'], ['meta', 'words']]);
   expect(t.fields[3].values).toEqual(['draft', 'published']);
-  expect(() => fromJsonSchema('{"type": "string"}')).toThrow(/properties/);
+  expect(said(() => fromJsonSchema('{"type": "string"}'))).toMatch(/properties/);
 });
 
 test('100,000 rows generate in the worker in under 3 s, and the page stays responsive', async ({ page }) => {

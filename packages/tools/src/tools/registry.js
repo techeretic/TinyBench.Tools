@@ -266,7 +266,7 @@ export const tools = [
     faq: [
       { q: 'Will I get the same data again?', a: 'Yes. The data comes from the seed: the same seed, tables and settings always give exactly the same rows, on any device. Press New seed for different data.' },
       { q: 'How do tables refer to each other?', a: 'Give a field the type “Reference to another table” and pick a field, such as customers.id. Each row then gets a value that really exists in that table, so the data works with foreign keys. Referenced tables are generated first.' },
-      { q: 'Are the names and addresses real?', a: 'No. They are combined at random from common first names, surnames, made-up towns and generic street names, with example.com-style email domains and phone numbers from ranges kept for examples where a country has one. Any match with a real person is a coincidence.' },
+      { q: 'Are the names and addresses real?', a: 'No. They are combined at random from common first names, surnames, towns and generic street names, with example.com-style email domains and phone numbers from ranges kept for examples where a country has one. Any match with a real person is a coincidence.' },
       { q: 'How much data can it make?', a: 'Up to 100,000 rows per table. Generation runs in the background, so the page stays responsive; 100,000 rows usually take well under a few seconds.' },
       { q: 'Which SQL does it write?', a: 'Standard INSERT statements in batches of 500 rows, with double-quoted names, and optionally CREATE TABLE with column types and REFERENCES for linked fields. It works with PostgreSQL, SQLite and most other databases.' },
       privacyFaq,

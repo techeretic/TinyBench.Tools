@@ -1,0 +1,7 @@
+{
+  "notCurl": "Beginne mit „{command}“.",
+  "noUrl": "Im Befehl wurde keine URL gefunden.",
+  "ignored": "Ignorierte Option: {option}",
+  "bodyFile": "Der Body kommt aus der Datei {file}, die diese Seite nicht lesen kann: Setze ihren Inhalt anstelle von {value} ein.",
+  "fileParts": "Datei-Uploads ({option}) werden zu Platzhaltern: Wähle die Datei im Code aus."
+}

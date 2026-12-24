@@ -85,7 +85,6 @@
 .u-ml-auto { margin-left: auto !important; }
 .u-ml-auto-d-flex-gap-6-wrap-wrap { margin-left: auto !important; display: flex !important; gap: 6px !important; flex-wrap: wrap !important; }
 .u-mt-0_6rem { margin-top: 0.6rem !important; }
-.u-mt-0_6rem-cols-repeat-5-minmax-0-1fr { margin-top: 0.6rem !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
 .u-mt-0_6rem-items-center { margin-top: 0.6rem !important; align-items: center !important; }
 .u-mt-0_6rem-items-end { margin-top: 0.6rem !important; align-items: end !important; }
 .u-mt-0_75rem { margin-top: 0.75rem !important; }

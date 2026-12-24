@@ -1,0 +1,6 @@
+{
+  "command": "curl-Befehl",
+  "code": "Erzeugter Code",
+  "was": "war {file}",
+  "tip": "Tipp: Klicke in den DevTools von Chrome oder Firefox im Tab „Netzwerk“ mit der rechten Maustaste auf eine Anfrage und wähle Kopieren › Als cURL kopieren (bash)."
+}

@@ -1,0 +1,73 @@
+{
+  "expression": "Expresión cron",
+  "every5Minutes": "Cada 5 minutos",
+  "hourly": "Cada hora",
+  "weekdaysAt9": "De lunes a viernes a las 9:00",
+  "dailyAt230": "Todos los días a las 2:30",
+  "sundays": "Domingos a medianoche",
+  "firstOfMonth": "El primero de mes",
+  "every6Hours": "Cada 6 horas",
+  "minute": "Minuto",
+  "hour": "Hora",
+  "dayOfMonth": "Día del mes",
+  "month": "Mes",
+  "dayOfWeek": "Día de la semana",
+  "fiveFields": "Se esperaban 5 campos (minuto, hora, día, mes y día de la semana) y hay {n}.",
+  "outOfRange": "{field}: «{value}» no está entre {min} y {max}.",
+  "badStep": "{field}: el paso «{step}» no es válido.",
+  "backwards": "{field}: el rango «{range}» va al revés.",
+  "valid": "Expresión válida",
+  "nextRuns": "Próximas ejecuciones",
+  "localTime": "Hora local",
+  "never": "Esta programación no se ejecuta nunca (por ejemplo, el 30 de febrero).",
+  "note": "Si se indican a la vez el día del mes y el día de la semana, cron se ejecuta cuando coincide <em>cualquiera</em> de los dos, o solo cuando coinciden ambos si uno empieza por <code>{star}</code>, como <code>{step}</code>. También funcionan atajos como <code>{daily}</code> y <code>{hourly}</code>.",
+  "at": "a las {times}",
+  "minutesBetween": "cada minuto entre las {from} y las {to}",
+  "everyMinute": "cada minuto",
+  "everyMinutes": {
+    "one": "cada {n} minuto",
+    "other": "cada {n} minutos"
+  },
+  "onTheHour": "a la hora en punto",
+  "minutePast": {
+    "one": "en el minuto {n}",
+    "other": "en el minuto {n}"
+  },
+  "minutesPast": "en los minutos {minutes}",
+  "minuteRange": "del minuto {from} al {to}",
+  "everyHour": "cada hora",
+  "everyHours": {
+    "one": "cada {n} hora",
+    "other": "cada {n} horas"
+  },
+  "hoursBetween": "entre las {from} y las {to}",
+  "atHours": {
+    "one": "a las {times}",
+    "other": "a estas horas: {times}"
+  },
+  "everyDay": "todos los días",
+  "everyDays": "cada {days} días del mes",
+  "daysBetween": "del día {from} al {to} del mes",
+  "onDays": {
+    "one": "el día {days} del mes",
+    "other": "los días {days} del mes"
+  },
+  "through": "de {from} a {to}",
+  "andThrough": "y de {from} a {to}",
+  "onlyOn": {
+    "one": "solo el {weekdays}",
+    "other": "solo estos días: {weekdays}"
+  },
+  "andOn": {
+    "one": "y el {weekdays}",
+    "other": "y estos días: {weekdays}"
+  },
+  "everyWeekdays": "cada {days} días de la semana",
+  "everyMonths": "cada {months} meses",
+  "onlyIn": {
+    "one": "solo en {months}",
+    "other": "solo estos meses: {months}"
+  },
+  "starting": "empezando {when}",
+  "and": "y"
+}

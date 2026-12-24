@@ -1,10 +1,22 @@
 import { useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Checkbox, Fixed, Panel, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/chmod-calculator';
 
-const WHO = ['Owner', 'Group', 'Others'] as const;
-const PERM = [['Read', 4, 'r'], ['Write', 2, 'w'], ['Execute', 1, 'x']] as const;
-const SPECIAL = [['setuid', 4, 'Run as the file’s owner'], ['setgid', 2, 'Run as the group / inherit group in dirs'], ['sticky', 1, 'Only owners can delete (e.g. /tmp)']] as const;
+const t = messages('chmod-calculator', en);
+
+/** A name as the shell needs it: quotes around spaces, and ./ before a dash, which would start an option. */
+function shellPath(p: string) {
+  const s = p.startsWith('-') ? `./${p}` : p;
+  if (/^[\w@%+=:,./~*?[\]{}-]+$/.test(s)) return s;
+  const home = s.startsWith('~/') ? '~/' : ''; // a quoted ~ is just a tilde
+  return `${home}'${s.slice(home.length).replace(/'/g, `'\\''`)}'`;
+}
+
+const WHO = ['owner', 'group', 'others'] as const;
+const PERM = [['read', 4], ['write', 2], ['execute', 1]] as const;
+const SPECIAL = [['setuid', 4], ['setgid', 2], ['sticky', 1]] as const;
 
 function symbolic(bits: number[], sp: number) {
   return bits.map((b, i) => {
@@ -24,7 +36,8 @@ function fromSymbolic(s: string): { bits: number[]; sp: number } | null {
   return { bits, sp };
 }
 
-const PRESETS: [string, string][] = [['644', 'Files'], ['755', 'Scripts, folders'], ['600', 'Private keys'], ['700', 'Private folders'], ['775', 'Shared group'], ['1777', 'Like /tmp']];
+const TMP = '/tmp';
+const PRESETS = [['644', 'files'], ['755', 'scripts'], ['600', 'privateKeys'], ['700', 'privateFolders'], ['775', 'sharedGroup'], ['1777', 'likeTmp']] as const;
 
 export default function ChmodCalculator() {
   const [bits, setBits] = useState([7, 5, 5]);
@@ -35,7 +48,7 @@ export default function ChmodCalculator() {
 
   const octal = (sp ? String(sp) : '') + bits.join('');
   const sym = symbolic(bits, sp);
-  const cmd = `chmod ${recursive ? '-R ' : ''}${octal} ${path || 'file'}`;
+  const cmd = `chmod ${recursive ? '-R ' : ''}${octal} ${shellPath(path.trim() ? path : t('file'))}`;
 
   const applyText = (v: string) => {
     setText(v);
@@ -54,39 +67,39 @@ export default function ChmodCalculator() {
   return (
     <Stack>
       <Row>
-        <div><label htmlFor="ch-in">Type a mode (755, 0644, rwxr-xr-x, -rw-r--r--)</label><input id="ch-in" type="text" className="mono" value={text} onChange={(e) => applyText(e.target.value)} placeholder="755" spellCheck={false} /></div>
+        <div><label htmlFor="ch-in">{t('input', { examples: '755, 0644, rwxr-xr-x, -rw-r--r--' })}</label><input id="ch-in" type="text" className="mono" value={text} onChange={(e) => applyText(e.target.value)} placeholder="755" spellCheck={false} /></div>
       </Row>
-      {!valid && <p className="error">That isn’t a valid octal or symbolic mode.</p>}
+      {!valid && <p className="error">{t('invalid')}</p>}
       <div className="chips flush">
-        {PRESETS.map(([o, l]) => <button key={o} type="button" className="chip" onClick={() => applyText(o)}><b className="mono">{o}</b>&nbsp;{l}</button>)}
+        {PRESETS.map(([o, l]) => <button key={o} type="button" className="chip" onClick={() => applyText(o)}><b className="mono">{o}</b>&nbsp;{t(l, { folder: TMP })}</button>)}
       </div>
       <Panel>
-        <table className="list">
-          <thead><tr><th></th>{WHO.map((w) => <th key={w}>{w}</th>)}</tr></thead>
+        <table className="list chmod-grid">
+          <thead><tr><th></th>{WHO.map((w) => <th key={w}>{t(w)}</th>)}</tr></thead>
           <tbody>
             {PERM.map(([name, v]) => (
               <tr key={name}>
-                <td className="muted">{name}</td>
+                <td className="muted">{t(name)}</td>
                 {WHO.map((w, i) => (
-                  <td key={w}><label className="check"><input type="checkbox" checked={!!(bits[i] & v)} onChange={() => toggle(i, v)} aria-label={`${w} ${name}`} /></label></td>
+                  <td key={w}><label className="check"><input type="checkbox" checked={!!(bits[i] & v)} onChange={() => toggle(i, v)} aria-label={t('box', { who: t(w), permission: t(name) })} /></label></td>
                 ))}
               </tr>
             ))}
-            <tr><td className="muted">Digit</td>{bits.map((b, i) => <td key={i} className="mono"><b>{b}</b></td>)}</tr>
+            <tr><td className="muted">{t('digit')}</td>{bits.map((b, i) => <td key={i} className="mono"><b>{b}</b></td>)}</tr>
           </tbody>
         </table>
         <Row spaced>
-          {SPECIAL.map(([n, v, d]) => <label key={n} className="check shrink" title={d}><input type="checkbox" checked={!!(sp & v)} onChange={() => { setText(''); setSp(sp ^ v); }} /> {n}</label>)}
+          {SPECIAL.map(([n, v]) => <label key={n} className="check shrink" title={t(n, { folder: TMP })}><input type="checkbox" checked={!!(sp & v)} onChange={() => { setText(''); setSp(sp ^ v); }} /> {n}</label>)}
         </Row>
       </Panel>
       <Panel result>
         <div className="stat-grid">
-          <div className="stat"><b className="mono">{octal}</b><span>Octal</span></div>
-          <div className="stat"><b className="mono u-fs-1_1rem">{sym}</b><span>Symbolic (ls -l)</span></div>
+          <div className="stat"><b className="mono">{octal}</b><span>{t('octal')}</span></div>
+          <div className="stat"><b className="mono u-fs-1_1rem">{sym}</b><span>{t('symbolic', { command: 'ls -l' })}</span></div>
         </div>
         <Row className="u-mt-0_6rem-items-end">
-          <Fixed width={200}><label htmlFor="ch-path">File or folder</label><input id="ch-path" type="text" className="mono" value={path} onChange={(e) => setPath(e.target.value)} /></Fixed>
-          <Checkbox atInput label="Recursive (-R)" checked={recursive} onChange={(e) => setRecursive(e.target.checked)} />
+          <Fixed width={200}><label htmlFor="ch-path">{t('path')}</label><input id="ch-path" type="text" className="mono" value={path} onChange={(e) => setPath(e.target.value)} /></Fixed>
+          <Checkbox atInput label={t('recursive', { option: '-R' })} checked={recursive} onChange={(e) => setRecursive(e.target.checked)} />
         </Row>
         <Row className="u-mt-0_6rem-items-center">
           <code className="output u-flex-1">{cmd}</code>

@@ -3601,6 +3601,320 @@
       "faq": [
         "privacy"
       ]
+    },
+    "api-tester": {
+      "name": "API testen",
+      "summary": "Sende HTTP-Anfragen mit Headern, Authentifizierung und Body und sieh dir die Antwort an.",
+      "description": "Teste eine HTTP-API im Browser: Wähle eine Methode, setze Query-Parameter, Header, Authentifizierung und einen JSON-, Formular- oder Multipart-Body, sende die Anfrage und sieh dir Status, Dauer, Header und eine JSON-Antwort an, die du einklappen und durchsuchen kannst. Importiere einen curl-Befehl, kopiere die Anfrage als curl oder fetch, verwende {{variables}} und sende Anfragen aus dem Verlauf erneut.",
+      "keywords": [
+        "api testen",
+        "api tester",
+        "rest client",
+        "http client",
+        "http anfrage senden",
+        "api online testen",
+        "curl online",
+        "json api",
+        "endpunkt testen",
+        "http request"
+      ],
+      "howTo": [
+        "Wähle die Methode und gib die URL ein (oder füge mit „curl importieren“ einen curl-Befehl ein).",
+        "Füge bei Bedarf Query-Parameter, Header, Authentifizierung und einen Body hinzu; {{variables}} werden aus dem Tab „Variablen“ eingesetzt.",
+        "Drücke „Senden“ (oder Ctrl+Enter) und sieh dir die Antwort an. Frühere Anfragen kannst du aus dem Verlauf erneut senden."
+      ],
+      "faq": [
+        "network",
+        {
+          "q": "Warum bekomme ich einen CORS-Fehler?",
+          "a": "Browser lassen eine Seite die Antwort einer anderen Website nur lesen, wenn deren Server es mit einem Access-Control-Allow-Origin-Header erlaubt. Öffentliche APIs tun das oft, private nicht immer. Schalte CORS auf deinem Server ein, teste mit localhost, oder kopiere die Anfrage als curl und führe sie in einem Terminal aus."
+        },
+        {
+          "q": "Warum fehlen manche Header oder werden nicht gesendet?",
+          "a": "Browser erlauben Webseiten nicht, bestimmte Anfrage-Header zu setzen (Host, Cookie, User-Agent und ein paar andere), und zeigen nur die Antwort-Header, die ein Server freigibt. Das Tool markiert Anfrage-Header, die es nicht senden kann."
+        },
+        {
+          "q": "Werden meine Tokens gespeichert?",
+          "a": "Nur, wenn du „Zugangsdaten … speichern“ einschaltest. Standardmäßig bleiben die Authentifizierungsfelder nicht in diesem Browser, und auch keine Werte, die in der URL, den Headern, dem Body und den Variablen geheim aussehen: solche mit einem Namen wie „password“ oder „token“ und bekannte Arten von Schlüsseln. Der Verlauf zeigt sie verdeckt an. Ein Geheimnis mit einem anderen Namen lässt sich nicht erkennen und bleibt gespeichert. Trage es deshalb in ein Authentifizierungsfeld oder in eine Variable namens „token“ ein."
+        }
+      ]
+    },
+    "curl-converter": {
+      "name": "cURL in Code umwandeln",
+      "summary": "Wandle einen curl-Befehl in Code für fetch, axios oder Python um.",
+      "description": "Füge einen curl-Befehl ein und erhalte dieselbe Anfrage als JavaScript-Code mit fetch, axios, Node oder Python requests, samt Headern, Body und Authentifizierung.",
+      "keywords": [
+        "curl",
+        "curl umwandeln",
+        "curl converter",
+        "curl in fetch",
+        "curl in python",
+        "curl in javascript",
+        "curl in axios",
+        "fetch",
+        "axios",
+        "python requests",
+        "http",
+        "api",
+        "curl befehl"
+      ],
+      "howTo": [
+        "Füge einen curl-Befehl ein (zum Beispiel mit „Als cURL kopieren“ aus den DevTools deines Browsers).",
+        "Wähle die Zielsprache.",
+        "Kopiere den Code."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "fake-data-generator": {
+      "name": "Testdaten-Generator",
+      "summary": "Erzeuge realistische erfundene Daten (Namen, E-Mails, Adressen, Daten, Zahlen) als JSON, CSV, NDJSON oder SQL, bis zu 100.000 Zeilen.",
+      "description": "Erzeuge Testdaten, die echt aussehen: Namen, E-Mails, Telefonnummern, Adressen, Firmen, Produkte, UUIDs, Datumsangaben, Zahlen, Wertelisten und Lorem-Text, in sechs Varianten von Sprache und Land. Baue mehrere Tabellen, die über Fremdschlüssel verknüpft sind (Bestellungen, die zu Kunden gehören), oder beginne mit einem JSON Schema oder einem TypeScript-Typ. Mit einem Startwert bekommst du jedes Mal genau dieselben Daten. Lade JSON, CSV, NDJSON oder SQL-INSERT-Anweisungen mit CREATE TABLE herunter oder öffne das Ergebnis in „CSV anzeigen und umwandeln“. Alles entsteht in deinem Browser, es wird also nichts irgendwohin gesendet.",
+      "keywords": [
+        "testdaten generator",
+        "testdaten erzeugen",
+        "fake daten",
+        "beispieldaten",
+        "zufallsdaten",
+        "dummy daten",
+        "mock daten",
+        "fake data",
+        "mock data",
+        "json testdaten",
+        "csv testdaten",
+        "sql insert generator",
+        "zufällige namen",
+        "seed",
+        "json schema daten"
+      ],
+      "howTo": [
+        "Beschreibe jede Tabelle: ihre Felder und deren Typen (Name, E-Mail, Datum, Zahl, eins aus einer Liste, ein Verweis auf eine andere Tabelle …).",
+        "Lege die Zahl der Zeilen, Sprache und Land und einen Startwert fest; oder beginne mit einem JSON Schema oder einem TypeScript-Typ.",
+        "Wähle JSON, CSV, NDJSON oder SQL, drücke „Erzeugen“ und lade das Ergebnis herunter oder kopiere es."
+      ],
+      "faq": [
+        {
+          "q": "Bekomme ich dieselben Daten noch einmal?",
+          "a": "Ja. Die Daten entstehen aus dem Startwert: Gleicher Startwert, gleiche Tabellen und gleiche Einstellungen ergeben immer genau dieselben Zeilen, auf jedem Gerät. Für andere Daten drücke „Neuer Startwert“."
+        },
+        {
+          "q": "Wie verweisen Tabellen aufeinander?",
+          "a": "Gib einem Feld den Typ „Verweis auf eine andere Tabelle“ und wähle ein Feld, zum Beispiel customers.id. Jede Zeile bekommt dann einen Wert, der in dieser Tabelle wirklich vorkommt, sodass die Daten mit Fremdschlüsseln funktionieren. Tabellen, auf die verwiesen wird, werden zuerst erzeugt."
+        },
+        {
+          "q": "Sind die Namen und Adressen echt?",
+          "a": "Nein. Sie werden zufällig aus häufigen Vornamen, Nachnamen und Orten und aus allgemeinen Straßennamen zusammengesetzt, mit E-Mail-Domains nach dem Muster example.com und mit Telefonnummern aus den Bereichen, die für Beispiele reserviert sind, sofern ein Land einen solchen hat. Jede Übereinstimmung mit einer echten Person ist Zufall."
+        },
+        {
+          "q": "Wie viele Daten kann es erzeugen?",
+          "a": "Bis zu 100.000 Zeilen pro Tabelle. Das geschieht im Hintergrund, die Seite bleibt also bedienbar; 100.000 Zeilen dauern meist höchstens ein paar Sekunden."
+        },
+        {
+          "q": "Welches SQL schreibt es?",
+          "a": "Standardmäßige INSERT-Anweisungen in Blöcken von 500 Zeilen, mit Namen in doppelten Anführungszeichen und auf Wunsch CREATE TABLE mit Spaltentypen und REFERENCES für verknüpfte Felder. Das funktioniert mit PostgreSQL, SQLite und den meisten anderen Datenbanken."
+        },
+        "privacy"
+      ]
+    },
+    "jwt-decoder": {
+      "name": "JWT-Decoder",
+      "summary": "JSON Web Tokens decodieren und Claims ansehen.",
+      "description": "Decodiere Header und Inhalt eines JWT, sieh in klaren Worten, wann es ausgestellt wurde und wann es abläuft, und prüfe HMAC-Signaturen. Dass sich ein Token decodieren lässt, beweist nicht, dass es echt ist: Prüfe die Signatur, bevor du ihm vertraust.",
+      "keywords": [
+        "jwt",
+        "json web token",
+        "jwt decodieren",
+        "jwt decoder",
+        "jwt lesen",
+        "jwt prüfen",
+        "claims",
+        "bearer",
+        "hs256",
+        "jwt signatur"
+      ],
+      "howTo": [
+        "Füge ein JWT ein.",
+        "Lies den decodierten Header und Inhalt.",
+        "Um zu prüfen, ob das Token echt ist, gib sein HMAC-Secret ein und prüfe damit die Signatur."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Ist ein Token gültig, wenn es sich decodieren lässt?",
+          "a": "Nein. Jeder kann ein Token mit beliebigem Inhalt schreiben, und es lässt sich genauso decodieren wie ein echtes. Nur die Prüfung der Signatur mit dem richtigen Schlüssel zeigt, wer es erstellt hat und dass es niemand verändert hat. Danach sollte dein Server noch Ablaufzeit, Aussteller und Zielgruppe (Audience) prüfen."
+        },
+        {
+          "q": "Welche Signaturen lassen sich prüfen?",
+          "a": "HS256, HS384 und HS512 (HMAC mit gemeinsamem Secret). Tokens mit Public-Key-Verfahren werden decodiert, aber nicht verifiziert."
+        }
+      ]
+    },
+    "uuid-generator": {
+      "name": "UUID-Generator",
+      "summary": "Erzeuge UUIDs v4 und v7, einzeln oder viele auf einmal.",
+      "description": "Erzeuge zufällige UUIDs v4 oder nach Zeit sortierbare UUIDs v7, eine oder viele auf einmal.",
+      "keywords": [
+        "uuid",
+        "guid",
+        "uuid generator",
+        "uuid erzeugen",
+        "uuid generieren",
+        "uuid v4",
+        "uuid v7",
+        "eindeutige id"
+      ],
+      "howTo": [
+        "Wähle eine Version und die Anzahl.",
+        "Klicke auf „Erzeugen“.",
+        "Kopiere eine oder alle."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "timestamp-converter": {
+      "name": "Timestamp-Umrechner",
+      "summary": "Unix-Timestamps in Datum und Uhrzeit umrechnen und zurück, in jeder Zeitzone.",
+      "description": "Rechne Unix-Sekunden oder -Millisekunden in lesbare Zeitangaben in UTC, deiner Ortszeit und jeder anderen Zeitzone um, und Datumsangaben zurück in Timestamps.",
+      "keywords": [
+        "timestamp",
+        "unix",
+        "epoch",
+        "zeitstempel",
+        "timestamp umrechnen",
+        "timestamp in datum",
+        "datum in timestamp",
+        "unix zeit",
+        "iso 8601",
+        "zeitzone",
+        "utc",
+        "millisekunden"
+      ],
+      "howTo": [
+        "Füge einen Timestamp oder ein Datum ein oder nimm die aktuelle Zeit.",
+        "Sekunden und Millisekunden werden automatisch erkannt.",
+        "Kopiere das gewünschte Format."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "cron-explainer": {
+      "name": "Cron-Ausdrücke erklären",
+      "summary": "Einen Cron-Ausdruck erklären und die nächsten Ausführungen anzeigen.",
+      "description": "Verwandle einen Cron-Ausdruck in einen verständlichen Satz und sieh, wann er als Nächstes ausgeführt wird, in deiner Zeitzone oder in UTC.",
+      "keywords": [
+        "cron",
+        "crontab",
+        "cron ausdruck",
+        "cron erklären",
+        "cron übersetzen",
+        "zeitplan",
+        "aufgabe planen",
+        "nächste ausführung",
+        "cronjob"
+      ],
+      "howTo": [
+        "Gib einen Cron-Ausdruck ein oder wähle einen fertigen.",
+        "Lies die Beschreibung in Worten.",
+        "Sieh dir die nächsten Ausführungen an."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Welche Syntax wird unterstützt?",
+          "a": "Standard-Cron mit 5 Feldern (Minute, Stunde, Tag des Monats, Monat, Wochentag) mit Bereichen, Schrittweiten, Listen, englischen Namen wie MON oder JAN und Kürzeln wie @daily."
+        }
+      ]
+    },
+    "subnet-calculator": {
+      "name": "Subnetz-Rechner",
+      "summary": "IPv4-CIDR-Bereiche, Masken und Anzahl der Hosts.",
+      "description": "Berechne Netzwerk, Broadcast, nutzbaren Host-Bereich, Netzmaske und Wildcard zu jeder IPv4-Adresse mit Präfix, und teile ein Netzwerk in kleinere Subnetze auf.",
+      "keywords": [
+        "subnetz",
+        "subnetzrechner",
+        "subnetz berechnen",
+        "ip rechner",
+        "cidr",
+        "ipv4",
+        "netzmaske",
+        "subnetzmaske",
+        "ip bereich",
+        "subnet",
+        "netzwerk"
+      ],
+      "howTo": [
+        "Gib eine Adresse mit Präfix ein, zum Beispiel 192.168.1.10/24.",
+        "Lies die Angaben zum Netzwerk.",
+        "Teile es bei Bedarf in kleinere Subnetze auf."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "chmod-calculator": {
+      "name": "chmod-Rechner",
+      "summary": "Unix-Dateirechte zwischen 755 und rwxr-xr-x umrechnen.",
+      "description": "Setze Häkchen für Lesen, Schreiben und Ausführen bei Eigentümer, Gruppe und anderen, um die numerischen und symbolischen chmod-Werte zu erhalten, oder gib einen der beiden Werte ein, damit die Häkchen gesetzt werden.",
+      "keywords": [
+        "chmod",
+        "dateirechte",
+        "linux rechte",
+        "zugriffsrechte",
+        "berechtigungen",
+        "unix",
+        "linux",
+        "755",
+        "644",
+        "rwx",
+        "oktal",
+        "chmod rechner"
+      ],
+      "howTo": [
+        "Setze die Häkchen oder gib 755 oder rwxr-xr-x ein.",
+        "Kopiere den chmod-Befehl."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "number-base-converter": {
+      "name": "Zahlensysteme umrechnen",
+      "summary": "Zahlen zwischen Binär, Oktal, Dezimal, Hexadezimal und jeder anderen Basis umrechnen.",
+      "description": "Rechne ganze Zahlen beliebiger Größe zwischen Binär, Oktal, Dezimal, Hexadezimal und jeder Basis von 2 bis 36 um. Wähle eine Größe von 8, 16, 32 oder 64 Bit, um negative Zahlen im Zweierkomplement zu sehen, und lies Bitmuster, Zahl der Bits und Zahl der Bytes ab.",
+      "keywords": [
+        "binär",
+        "hexadezimal",
+        "oktal",
+        "dezimal",
+        "hex",
+        "zahlensysteme",
+        "zahlensystem umrechnen",
+        "binär in dezimal",
+        "dezimal in binär",
+        "dezimal in hex",
+        "binärrechner",
+        "zweierkomplement",
+        "bits"
+      ],
+      "howTo": [
+        "Tippe eine Zahl in ein beliebiges Feld; die anderen werden aktualisiert.",
+        "Wähle eine Größe, um das Zweierkomplement zu sehen und Überläufe zu erkennen.",
+        "Kopiere den Wert, den du brauchst."
+      ],
+      "faq": [
+        {
+          "q": "Wie groß dürfen die Zahlen sein?",
+          "a": "Mit „Beliebige Größe“ gibt es keine Grenze: Die Zahlen werden als Ganzzahlen beliebiger Genauigkeit behandelt, eine Dezimalzahl mit 100 Stellen wird also exakt umgerechnet."
+        },
+        {
+          "q": "Wie werden negative Zahlen angezeigt?",
+          "a": "Mit „Beliebige Größe“ bekommen die anderen Basen ein Minuszeichen. Wählst du eine Größe, werden negative Zahlen als Bitmuster im Zweierkomplement angezeigt, so wie ein Computer sie speichert; gibst du ein Muster ein, dessen höchstes Bit 1 ist, wird es als negativ gelesen, wenn „Mit Vorzeichen“ eingeschaltet ist."
+        },
+        "privacy"
+      ]
     }
   }
 }
