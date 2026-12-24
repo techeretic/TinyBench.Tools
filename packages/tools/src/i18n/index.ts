@@ -103,11 +103,20 @@ export function locale(): string {
   return r;
 }
 
-export const number = (n: number, options?: Intl.NumberFormatOptions) => n.toLocaleString(locale(), options);
+const formats = new Map<string, unknown>();
+/** One formatter per language and format: each takes a lot of memory that the browser is slow to free. */
+function format<F, O>(Kind: new (locale: string, options?: O) => F, options?: O): F {
+  const key = `${Kind.name} ${locale()} ${JSON.stringify(options)}`;
+  let f = formats.get(key) as F | undefined;
+  if (!f) formats.set(key, (f = new Kind(locale(), options)));
+  return f;
+}
+
+export const number = (n: number, options?: Intl.NumberFormatOptions) => format(Intl.NumberFormat, options).format(n);
 /** Every digit and no thousands separators: a number in a text field, or to copy. */
 export const plainNumber = (n: number) => number(n, { useGrouping: false, maximumFractionDigits: 20 });
 /** "." or ",", as the page writes 1.5. */
-export const decimalSign = () => new Intl.NumberFormat(locale()).formatToParts(1.5).find((p) => p.type === 'decimal')?.value ?? '.';
+export const decimalSign = () => format(Intl.NumberFormat).formatToParts(1.5).find((p) => p.type === 'decimal')?.value ?? '.';
 /**
  * A number a person typed, with either decimal sign: "1.5" and "1,5" are the same number on every
  * page. Only "1.234" and "1,234" can mean two things, and there the page's language decides. NaN
@@ -134,13 +143,13 @@ export function parseNumber(text: string): number {
   return Number(`${sign}${whole.replace(/\D/g, '') || '0'}.${fraction || '0'}${exponent}`);
 }
 /** Without options: the short date. */
-export const date = (d: Date | number, options?: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(), options).format(d);
+export const date = (d: Date | number, options?: Intl.DateTimeFormatOptions) => format(Intl.DateTimeFormat, options).format(d);
 /** The short date and the time, to the second. */
 export const dateTime = (d: Date) => d.toLocaleString(locale());
 /** "in 3 days", "yesterday". */
 export const relativeTime = (n: number, unit: Intl.RelativeTimeFormatUnit) => new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }).format(n, unit);
 /** "a, b and c". */
-export const list = (items: string[]) => new Intl.ListFormat(locale()).format(items);
+export const list = (items: string[]) => format(Intl.ListFormat).format(items);
 /** A language's name, in the page's language. */
 export function languageName(code: string): string {
   try { return new Intl.DisplayNames([locale()], { type: 'language' }).of(code) ?? code; } catch { return code; }
