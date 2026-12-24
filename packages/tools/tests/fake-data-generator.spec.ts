@@ -5,7 +5,7 @@ import { unzipSync } from 'fflate';
 import { test, expect, openTool } from './helpers';
 import { errorReply } from '../src/i18n/errors';
 import { errorText } from '../src/i18n/error-text';
-import { DEFAULT_SHAPE, fromJsonSchema, fromTypeScript, generateRows, render, rng, type Shape } from '../src/lib/fake-data';
+import { DEFAULT_SHAPE, LOCALES, fromJsonSchema, fromTypeScript, generateRows, render, rng, type Shape } from '../src/lib/fake-data';
 
 /** What the page says when `f` can't work. */
 const said = (f: () => unknown) => { try { f(); return ''; } catch (e) { return errorText(errorReply(e)); } };
@@ -49,6 +49,16 @@ test('phone numbers are from the ranges for examples, and nothing else changed f
     for (const [p] of phones(locale)) expect(p).toMatch(range);
   }
   expect(phones('en-US').slice(0, 3).map((r) => r[1])).toEqual([524, 663, 646]);
+});
+
+test('email domains are only the three that are reserved for examples, in every locale', () => {
+  // example.co.uk, example.in and the like can belong to someone; example.com, .org and .net can't.
+  for (const loc of LOCALES) expect(loc.domains.slice().sort(), loc.id).toEqual(['example.com', 'example.net', 'example.org']);
+  for (const loc of LOCALES) {
+    const rows = generateRows({ seed: 'd', locale: loc.id, tables: [{ name: 'p', rows: 300, fields: [{ name: 'email', kind: 'email' }, { name: 'n', kind: 'integer' }] }] }).get('p')!;
+    const domains = new Set(rows.map(([e]) => String(e).split('@')[1]));
+    expect([...domains].sort(), loc.id).toEqual(['example.com', 'example.net', 'example.org']);
+  }
 });
 
 test('one end of a range is enough, and names can have dots', () => {

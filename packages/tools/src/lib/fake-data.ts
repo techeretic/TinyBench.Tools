@@ -58,31 +58,31 @@ export const LOCALES: Locale[] = [
     last: ['Smith', 'Jones', 'Taylor', 'Brown', 'Williams', 'Wilson', 'Johnson', 'Davies', 'Patel', 'Robinson', 'Wright', 'Thompson', 'Evans', 'Walker', 'White', 'Roberts', 'Green', 'Hall', 'Wood', 'Jackson', 'Clarke', 'Khan', 'Hughes', 'Edwards', 'Turner', 'Hill', 'Moore', 'Cooper', 'Ward', 'Morris'],
     cities: ['Ashford', 'Bradford', 'Chester', 'Derby', 'Exeter', 'Harrogate', 'Ipswich', 'Kendal', 'Lincoln', 'Norwich', 'Preston', 'Reading', 'Salisbury', 'Truro', 'Wakefield', 'York', 'Bath', 'Durham', 'Carlisle', 'Hereford'],
     streets: ['High Street', 'Station Road', 'Church Lane', 'Victoria Road', 'Green Lane', 'Manor Road', 'Park Road', 'Queens Road', 'The Crescent', 'Mill Lane', 'Kings Road', 'New Road', 'School Lane', 'The Avenue', 'London Road'],
-    postcode: 'AA# #AA', phone: '07700 900###', address: (n, s) => `${n} ${s}`, domains: ['example.co.uk', 'example.com', 'example.org'] },
+    postcode: 'AA# #AA', phone: '07700 900###', address: (n, s) => `${n} ${s}`, domains: ['example.net', 'example.com', 'example.org'] },
   { id: 'en-IN', label: 'English (India)', country: 'India', // text-ok: the language's own name, and sample data
     first: ['Aarav', 'Ananya', 'Vivaan', 'Diya', 'Aditya', 'Saanvi', 'Arjun', 'Aadhya', 'Reyansh', 'Isha', 'Sai', 'Kavya', 'Krishna', 'Meera', 'Ishaan', 'Priya', 'Rohan', 'Neha', 'Kabir', 'Pooja', 'Rahul', 'Sneha', 'Vikram', 'Anjali', 'Arnav', 'Riya', 'Siddharth', 'Tara', 'Dev', 'Nisha'],
     last: ['Sharma', 'Verma', 'Patel', 'Gupta', 'Singh', 'Kumar', 'Reddy', 'Iyer', 'Nair', 'Shetty', 'Joshi', 'Desai', 'Mehta', 'Rao', 'Pillai', 'Menon', 'Chopra', 'Banerjee', 'Das', 'Kulkarni', 'Bose', 'Malhotra', 'Shah', 'Agarwal', 'Mishra', 'Pandey', 'Chatterjee', 'Naidu', 'Kapoor', 'Fernandes'],
     cities: ['Pune', 'Nagpur', 'Indore', 'Jaipur', 'Lucknow', 'Kochi', 'Mysuru', 'Surat', 'Bhopal', 'Coimbatore', 'Vadodara', 'Nashik', 'Mangaluru', 'Chandigarh', 'Dehradun', 'Goa', 'Ranchi', 'Patna', 'Agra', 'Udaipur'],
     streets: ['MG Road', 'Station Road', 'Nehru Nagar', 'Gandhi Marg', 'Lake View Road', 'Temple Street', 'Park Street', 'Hill Road', 'Ring Road', 'Market Road', 'Church Street', 'College Road', 'Main Road', 'Link Road', 'Palace Road'],
-    postcode: '4#####', phone: '+91 98### #####', address: (n, s) => `${n}, ${s}`, domains: ['example.in', 'example.com', 'example.org'] },
+    postcode: '4#####', phone: '+91 98### #####', address: (n, s) => `${n}, ${s}`, domains: ['example.net', 'example.com', 'example.org'] },
   { id: 'de-DE', label: 'Deutsch', country: 'Deutschland', // text-ok: the language's own name, and sample data
     first: ['Lukas', 'Mia', 'Leon', 'Emma', 'Finn', 'Hannah', 'Jonas', 'Sophia', 'Paul', 'Lea', 'Felix', 'Marie', 'Elias', 'Lena', 'Noah', 'Anna', 'Ben', 'Laura', 'Max', 'Lina', 'Moritz', 'Clara', 'Tim', 'Johanna', 'Jan', 'Sarah', 'Emil', 'Ida', 'Anton', 'Greta'],
     last: ['Müller', 'Schmidt', 'Schneider', 'Fischer', 'Weber', 'Meyer', 'Wagner', 'Becker', 'Schulz', 'Hoffmann', 'Schäfer', 'Koch', 'Bauer', 'Richter', 'Klein', 'Wolf', 'Schröder', 'Neumann', 'Schwarz', 'Zimmermann', 'Braun', 'Krüger', 'Hofmann', 'Hartmann', 'Lange', 'Schmitt', 'Werner', 'Krause', 'Meier', 'Lehmann'],
     cities: ['Lindenberg', 'Neustadt', 'Bergheim', 'Waldkirch', 'Rosenheim', 'Bad Homburg', 'Freiberg', 'Weiden', 'Landshut', 'Herford', 'Göttingen', 'Bamberg', 'Konstanz', 'Lüneburg', 'Marburg', 'Passau', 'Ulm', 'Fulda', 'Jena', 'Celle'],
     streets: ['Hauptstraße', 'Schulstraße', 'Gartenstraße', 'Bahnhofstraße', 'Dorfstraße', 'Bergstraße', 'Lindenstraße', 'Kirchstraße', 'Waldstraße', 'Ringstraße', 'Mühlenweg', 'Am Markt', 'Rosenweg', 'Birkenweg', 'Feldstraße'],
-    postcode: '#####', phone: '+49 30 23125____###', address: (n, s) => `${s} ${n}`, domains: ['example.de', 'example.com', 'example.org'] },
+    postcode: '#####', phone: '+49 30 23125____###', address: (n, s) => `${s} ${n}`, domains: ['example.net', 'example.com', 'example.org'] },
   { id: 'fr-FR', label: 'Français', country: 'France', // text-ok: the language's own name, and sample data
     first: ['Gabriel', 'Louise', 'Raphaël', 'Ambre', 'Léo', 'Jade', 'Louis', 'Alice', 'Arthur', 'Emma', 'Jules', 'Rose', 'Adam', 'Anna', 'Maël', 'Mia', 'Lucas', 'Léna', 'Hugo', 'Chloé', 'Noé', 'Inès', 'Paul', 'Juliette', 'Nathan', 'Manon', 'Tom', 'Camille', 'Théo', 'Zoé'],
     last: ['Martin', 'Bernard', 'Thomas', 'Petit', 'Robert', 'Richard', 'Durand', 'Dubois', 'Moreau', 'Laurent', 'Simon', 'Michel', 'Lefebvre', 'Leroy', 'Roux', 'David', 'Bertrand', 'Morel', 'Fournier', 'Girard', 'Bonnet', 'Dupont', 'Lambert', 'Fontaine', 'Rousseau', 'Vincent', 'Muller', 'Lefèvre', 'Faure', 'André'],
     cities: ['Saint-Martin', 'Villeneuve', 'Montreuil', 'Beaumont', 'Annecy', 'Colmar', 'Dijon', 'Nîmes', 'Rennes', 'Tours', 'Angers', 'Brest', 'Limoges', 'Nancy', 'Pau', 'Poitiers', 'Reims', 'Vannes', 'Arles', 'Chartres'],
     streets: ['rue de la Paix', 'rue Victor Hugo', 'avenue Jean Jaurès', 'rue du Moulin', 'place de l’Église', 'rue de la Gare', 'chemin des Vignes', 'rue Pasteur', 'boulevard Gambetta', 'rue des Écoles', 'allée des Tilleuls', 'rue du Château', 'rue de Paris', 'impasse des Lilas', 'rue Nationale'],
-    postcode: '#####', phone: '+33 1 99 00 ____## ##', address: (n, s) => `${n} ${s}`, domains: ['example.fr', 'example.com', 'example.org'] },
+    postcode: '#####', phone: '+33 1 99 00 ____## ##', address: (n, s) => `${n} ${s}`, domains: ['example.net', 'example.com', 'example.org'] },
   { id: 'es-ES', label: 'Español', country: 'España', // text-ok: the language's own name, and sample data
     first: ['Hugo', 'Lucía', 'Martín', 'Sofía', 'Mateo', 'Martina', 'Leo', 'María', 'Pablo', 'Julia', 'Daniel', 'Paula', 'Alejandro', 'Valeria', 'Manuel', 'Emma', 'Álvaro', 'Daniela', 'Adrián', 'Carla', 'Diego', 'Alba', 'Mario', 'Noa', 'Javier', 'Sara', 'Lucas', 'Carmen', 'Marcos', 'Elena'],
     last: ['García', 'Rodríguez', 'González', 'Fernández', 'López', 'Martínez', 'Sánchez', 'Pérez', 'Gómez', 'Martín', 'Jiménez', 'Ruiz', 'Hernández', 'Díaz', 'Moreno', 'Muñoz', 'Álvarez', 'Romero', 'Alonso', 'Gutiérrez', 'Navarro', 'Torres', 'Domínguez', 'Vázquez', 'Ramos', 'Gil', 'Ramírez', 'Serrano', 'Blanco', 'Molina'],
     cities: ['Villanueva', 'San Martín', 'Santa Cruz', 'Alcalá', 'Toledo', 'Segovia', 'Cáceres', 'Logroño', 'Huesca', 'Cuenca', 'Teruel', 'Soria', 'Zamora', 'Lugo', 'Ourense', 'Jaén', 'Almería', 'Burgos', 'León', 'Ávila'],
     streets: ['Calle Mayor', 'Calle Real', 'Avenida de la Constitución', 'Calle del Sol', 'Plaza de España', 'Calle de la Iglesia', 'Calle Nueva', 'Paseo del Prado', 'Calle Ancha', 'Calle del Carmen', 'Avenida de América', 'Calle San Juan', 'Calle Luna', 'Ronda Norte', 'Calle Alta'],
-    postcode: '28###', phone: '+34 91 ### ## ##', address: (n, s) => `${s}, ${n}`, domains: ['example.es', 'example.com', 'example.org'] },
+    postcode: '28###', phone: '+34 91 ### ## ##', address: (n, s) => `${s}, ${n}`, domains: ['example.net', 'example.com', 'example.org'] },
 ];
 export const localeById = (id: string) => LOCALES.find((l) => l.id === id) ?? LOCALES[0];
 
