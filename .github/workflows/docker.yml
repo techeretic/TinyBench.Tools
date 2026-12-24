@@ -149,13 +149,26 @@ jobs:
     permissions:
       contents: read
       packages: write
+    defaults:
+      run:
+        shell: bash # also stops when a command before a pipe fails
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: images*
           merge-multiple: true
           path: images
+      # The two jobs' files expire separately, so a later run of this job alone could find only some.
+      - name: Every image is here
+        run: |
+          languages=$(node scripts/one-language.mjs --list)
+          expected=(tinybench.tar tinybench-ai.tar)
+          for language in $languages; do expected+=("tinybench-$language.tar"); done
+          diff <(printf '%s\n' "${expected[@]}" | sort) <(ls images | sort)
       # tinybench-es.tar is the image whose tags end in -es.
       - name: Run every image on amd64 and arm64
         run: |
@@ -165,7 +178,9 @@ jobs:
             case "$suffix" in ''|-ai) ;; *) page=${suffix#-}/$page ;; esac
             for arch in amd64 arm64; do
               skopeo copy --quiet --override-arch "$arch" "oci-archive:$file" "docker-archive:check.tar:tinybench:check-$arch"
-              docker load --quiet --input check.tar && rm check.tar
+              # On lines of their own: after a failed load, `load && rm` would go on and run the image before.
+              docker load --quiet --input check.tar
+              rm check.tar
               # --platform fails if the image is for another architecture.
               docker run -d --name "tb-$arch" --platform "linux/$arch" --read-only -p 8080:80 "tinybench:check-$arch"
               ok=""
@@ -174,6 +189,7 @@ jobs:
               docker exec "tb-$arch" wget --quiet --spider http://127.0.0.1:80/
               echo "linux/$arch image${suffix} serves /$page"
               docker rm -f "tb-$arch"
+              docker image rm "tinybench:check-$arch"
             done
           done
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
@@ -192,7 +208,7 @@ jobs:
             type=raw,value=latest
       # First every image under its commit's tag (sha-1a2b3c4-es), so that a failed upload leaves the
       # version tags and `latest` as they were. Then those tags, on what is already uploaded. The job
-      # can run again.
+      # can run again for a day, while the files are kept.
       - name: Publish
         env:
           TAGS: ${{ steps.meta.outputs.tags }}
@@ -203,7 +219,8 @@ jobs:
             suffix=$(basename "$file" .tar); suffix=${suffix#tinybench}; suffixes+=("$suffix")
             skopeo copy --all --retry-times 3 "oci-archive:$file" "docker://$commit$suffix"
           done
-          for tag in $(grep -v ':sha-' <<< "$TAGS"); do
+          tags=$(grep -v ':sha-' <<< "$TAGS")
+          for tag in $tags; do
             for suffix in "${suffixes[@]}"; do
               skopeo copy --all --retry-times 3 "docker://$commit$suffix" "docker://$tag$suffix"
             done
