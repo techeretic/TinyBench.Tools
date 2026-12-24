@@ -2,7 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
 import { Button, Checkbox, ErrorText, Field, Grid2, Note, OkText, Panel, Row, Stack } from '../../components/ds';
+import { readText } from '../../lib/decode-text';
 import { takeHandOff } from '../../lib/handoff';
+import { parseExact } from '../../lib/json-exact';
 import { useToolSlug } from '../../lib/tool-context';
 import { declaredDraft, DRAFTS, GEN_DEFAULTS, generate, parseJson, validate, type Draft, type GenOptions, type Problem } from '../../lib/json-schema';
 
@@ -57,7 +59,7 @@ export default function JsonSchemaTool() {
     takeHandOff(slug).then(async (files) => {
       const f = files?.find((x) => x.size < 5 * 1024 * 1024);
       if (!live || !f) return;
-      const text = await f.text();
+      const text = await readText(f);
       if (/^samples\b/i.test(f.name)) { setSamples(text); setMode('generate'); return; }
       let isSchema = /schema/i.test(f.name);
       try { const v = JSON.parse(text); isSchema ||= !!(v && typeof v === 'object' && '$schema' in v); } catch { /* shown as an error */ }
@@ -82,12 +84,12 @@ export default function JsonSchemaTool() {
       if (!d.ok) return setResult({ state: 'error', error: d.error, where: 'data' });
       setResult({ state: 'busy' });
       try {
-        const r = await validate(s.value, d.value, useDraft, { formats }, data, d.tree);
+        const r = await validate(s.value, d.value, useDraft, { formats, asDraft: draft !== 'auto' }, data, d.tree);
         if (live) setResult({ state: 'done', ...r });
       } catch (e) { if (live) setResult({ state: 'error', error: (e as Error).message, where: 'schema' }); }
     }, 250);
     return () => { live = false; clearTimeout(t); };
-  }, [mode, schema, data, useDraft, formats]);
+  }, [mode, schema, data, draft, useDraft, formats]);
 
   const jump = (p: Problem) => {
     const box = dataBox.current;
@@ -175,7 +177,7 @@ export default function JsonSchemaTool() {
           {generated && (
             <Row>
               <CopyButton text={generated} />
-              <Button onClick={() => { setSchema(generated); const v = (parsedSamples as { value: unknown }).value; setData(JSON.stringify(each && Array.isArray(v) ? v[0] : v, null, 2)); setDraft('auto'); setMode('validate'); }}>Validate a sample with it</Button>
+              <Button onClick={() => { setSchema(generated); const v = parseExact(samples); setData(JSON.stringify(each && Array.isArray(v) ? v[0] : v, null, 2)); setDraft('auto'); setMode('validate'); }}>Validate a sample with it</Button>
             </Row>
           )}
         </>

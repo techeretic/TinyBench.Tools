@@ -7,7 +7,7 @@ import { registerSchema, setShouldValidateFormat, unregisterSchema, validate } f
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool } from './helpers';
-import { dialectOf, GEN_DEFAULTS, generate, nodeAt, parseJson, type Draft } from '../src/lib/json-schema';
+import { dialectOf, GEN_DEFAULTS, generate, nodeAt, parseJson, validate as validateTool, type Draft } from '../src/lib/json-schema';
 
 const ROOT = new URL('./assets/json-schema-suite/', import.meta.url).pathname;
 const remotes: [string, never][] = [];
@@ -185,3 +185,25 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
   });
 }
+
+test('a picked draft wins over $schema, and draft 6 is read as draft 7', async () => {
+  const items = { items: [{ type: 'string' }] }; // positions in draft 7, a mistake in 2020-12
+  const latest = { $schema: 'https://json-schema.org/draft/2020-12/schema', ...items };
+  await expect(validateTool(latest, [1], '2020-12')).rejects.toThrow('doesn’t follow the rules of its draft');
+  expect((await validateTool(latest, [1], '07', { formats: true, asDraft: true })).valid).toBe(false);
+  expect((await validateTool({ $schema: 'http://json-schema.org/draft-06/schema#', ...items }, [1], '07')).valid).toBe(false);
+  await expect(validateTool({ $schema: 'http://json-schema.org/draft-04/schema#' }, 1, '2020-12')).rejects.toThrow('draft-04');
+});
+
+test('a generated schema accepts its own samples', async () => {
+  const near = ['09:30:00', '2024-05-01 09:30:00Z', '2024-05-01T09:30Z', '2024-05-01T09:30:00+0530', 'jösé@example.com', 'a b@example.com', 'http://example.com/ä', 'http://example.com/{id}', '25:00:00Z', '1.2.3.4', 'x@y'];
+  const right = ['2024-05-01T09:30:00.5+05:30', '09:30:00Z', 'a.b+c@mail.example.com', 'https://example.com/a%20b?c=d#e', '10.0.0.1', '2024-02-28'];
+  for (const s of [...near, ...right]) expect((await validateTool(generate([s]), s, '2020-12')).problems, s).toEqual([]);
+  for (const s of right) expect(generate([s]), s).toHaveProperty('format');
+  expect(generate([{ constructor: 1 }, {}])).not.toHaveProperty('required'); // every object has one, but not as its own
+});
+
+test('a problem names a key as it is written', async () => {
+  const { problems } = await validateTool({ properties: { 'größe b': { type: 'string' } } }, { 'größe b': 1 }, '2020-12');
+  expect(problems[0]).toMatchObject({ path: '/größe b', schemaPaths: ['#/properties/größe b/type'] });
+});

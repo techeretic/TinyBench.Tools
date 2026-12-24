@@ -32,7 +32,7 @@ export function declaredDraft(schema: unknown): Draft | null {
   if (typeof s !== 'string') return null;
   if (/2020-12/.test(s)) return '2020-12';
   if (/2019-09/.test(s)) return '2019-09';
-  if (/draft-0[67]/.test(s)) return '07';
+  if (/draft-0[67]/.test(s)) return '07'; // everything in draft 6 means the same in draft 7
   return null;
 }
 
@@ -66,6 +66,7 @@ export function lineCol(text: string, offset: number) {
   return { line, col: offset - last };
 }
 
+const readableUri = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
 const unescape = (s: string) => decodeURIComponent(s).replace(/~1/g, '/').replace(/~0/g, '~');
 
 /** The node a JSON pointer points at, or the deepest one that exists on the way. */
@@ -87,22 +88,24 @@ let seq = 0;
 
 /**
  * Validates `data` against `schema`. Throws (with a readable message) when the schema itself is
- * wrong or refers to a schema that isn't included.
+ * wrong or refers to a schema that isn't included. `asDraft`: use `draft` even if $schema says another.
  */
-export async function validate(schema: unknown, data: unknown, draft: Draft, opts: { formats: boolean } = { formats: true }, dataText = '', dataTree?: Node): Promise<Validation> {
+export async function validate(schema: unknown, data: unknown, draft: Draft, opts: { formats: boolean; asDraft?: boolean } = { formats: true }, dataText = '', dataTree?: Node): Promise<Validation> {
   const id = `https://schema.tinybench.invalid/${++seq}/schema.json`;
   setShouldValidateFormat(opts.formats);
   try {
-    try { registerSchema(schema as never, id, dialectOf(draft)); }
+    // The library goes by $schema and not by the draft it is given, and doesn't know draft 6.
+    const named = schema && typeof schema === 'object' && '$schema' in schema && (opts.asDraft || declaredDraft(schema));
+    try { registerSchema((named ? { ...schema, $schema: dialectOf(draft) } : schema) as never, id, dialectOf(draft)); }
     catch (e) { throw new Error(`The schema isn’t valid: ${(e as Error).message}`); }
     let out: { valid: boolean; errors?: { message: string; instanceLocation: string; schemaLocations: string[] }[] };
     try { out = await hjValidate(id, data as never, { outputFormat: JSE } as never) as typeof out; }
     catch (e) { throw new Error(explain(e as Error)); }
     const problems: Problem[] = (out.errors ?? []).map((e) => {
-      const path = e.instanceLocation.replace(/^#/, '');
+      const path = readableUri(e.instanceLocation.replace(/^#/, '')); // a key like "größe" as it is
       const node = nodeAt(dataTree, e.instanceLocation);
       const at = node && dataText ? { offset: node.offset, length: node.length, ...lineCol(dataText, node.offset) } : {};
-      return { path, message: e.message, schemaPaths: e.schemaLocations.map((l) => l.replace(id, '')), ...at };
+      return { path, message: e.message, schemaPaths: e.schemaLocations.map((l) => readableUri(l.replace(id, ''))), ...at };
     });
     return { valid: out.valid, problems, draft };
   } finally {
@@ -137,12 +140,13 @@ export interface GenOptions {
 export const GEN_DEFAULTS: GenOptions = { required: true, formats: true, enums: false, closed: false };
 
 const FORMATS: [string, RegExp][] = [
-  ['date-time', /^\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?([Zz]|[+-]\d{2}:?\d{2})$/],
+  // As strict as the validator: a schema has to accept the samples it was made from.
+  ['date-time', /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])[Tt]([01]\d|2[0-3]):[0-5]\d:[0-5]\d(\.\d+)?([Zz]|[+-]([01]\d|2[0-3]):[0-5]\d)$/],
   ['date', /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/],
-  ['time', /^\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})?$/],
-  ['email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/],
+  ['time', /^([01]\d|2[0-3]):[0-5]\d:[0-5]\d(\.\d+)?([Zz]|[+-]([01]\d|2[0-3]):[0-5]\d)$/],
+  ['email', /^[\w!#$%&'*+/=?^`{|}~-]+(\.[\w!#$%&'*+/=?^`{|}~-]+)*@([a-z\d]([a-z\d-]*[a-z\d])?\.)+[a-z\d]([a-z\d-]*[a-z\d])?$/i],
   ['uuid', /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i],
-  ['uri', /^[a-z][a-z0-9+.-]*:\/\/[^\s]+$/i],
+  ['uri', /^[a-z][a-z0-9+.-]*:\/\/([\w.~:/?#[\]@!$&'()*+,;=-]|%[\da-f]{2})+$/i],
   ['ipv4', /^((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)$/],
 ];
 
@@ -152,7 +156,7 @@ const kind = (v: unknown) => (v === null ? 'null' : Array.isArray(v) ? 'array' :
 function infer(values: unknown[], o: GenOptions): Schema {
   if (!values.length) return {};
   const byKind = new Map<string, unknown[]>();
-  for (const v of values) { const k = kind(v); byKind.set(k, [...(byKind.get(k) ?? []), v]); }
+  for (const v of values) { const k = kind(v); const list = byKind.get(k); if (list) list.push(v); else byKind.set(k, [v]); }
   // An integer field that is sometimes fractional is a number.
   if (byKind.has('integer') && byKind.has('number')) { byKind.set('number', [...byKind.get('number')!, ...byKind.get('integer')!]); byKind.delete('integer'); }
   const parts: Schema[] = [];
@@ -162,9 +166,9 @@ function infer(values: unknown[], o: GenOptions): Schema {
       const keys: string[] = [];
       for (const ob of objs) for (const key of Object.keys(ob)) if (!keys.includes(key)) keys.push(key);
       const properties: Schema = {};
-      for (const key of keys) properties[key] = infer(objs.filter((ob) => key in ob).map((ob) => ob[key]), o);
+      for (const key of keys) properties[key] = infer(objs.filter((ob) => Object.hasOwn(ob, key)).map((ob) => ob[key]), o);
       const s: Schema = { type: 'object', properties };
-      const req = o.required ? keys.filter((key) => objs.every((ob) => key in ob)) : [];
+      const req = o.required ? keys.filter((key) => objs.every((ob) => Object.hasOwn(ob, key))) : [];
       if (req.length) s.required = req;
       if (o.closed) s.additionalProperties = false;
       parts.push(s);
