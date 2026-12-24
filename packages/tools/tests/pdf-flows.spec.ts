@@ -184,3 +184,20 @@ test('cancelling PDF to images keeps none of the cancelled file’s pages (#117)
   await expect(page.getByText('Cancelled', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Download/ })).toHaveCount(0);
 });
+
+test('a page number format of its own, from a link, is the one shown', async ({ page }) => {
+  await viaLink(page, { v: 1, name: 'Own', steps: [{ kind: 'page-numbers', options: { format: 'Annex {n}' } }] });
+  await expect(page.getByLabel('Format').locator('option:checked')).toHaveText('Annex 3');
+  await page.getByLabel('Start at').fill('10000');
+  await expect(page.getByLabel('Start at')).toHaveAttribute('aria-invalid', 'true');
+});
+
+test('results keep their own names next to a file that is called “(2)” already', async ({ page }) => {
+  await viaLink(page, { v: 1, name: 'Same', steps: [{ kind: 'rotate', options: { angle: 90 } }] });
+  const alpha = readFileSync(F + 'alpha.pdf');
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', ['scan.pdf', 'scan.pdf', 'scan (2).pdf'].map((name) => ({ name, mimeType: 'application/pdf', buffer: alpha })));
+  await page.getByRole('button', { name: 'Run on 3 PDFs' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 3 of 3 PDFs.');
+  const zip = await download(page, () => page.getByRole('button', { name: 'Download all (ZIP)' }).click());
+  expect(Object.keys(unzip(zip.path)).sort()).toEqual(['scan (2).pdf', 'scan (3).pdf', 'scan.pdf']);
+});

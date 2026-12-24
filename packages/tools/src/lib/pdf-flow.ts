@@ -149,7 +149,7 @@ function cleanStep(raw: unknown): Step | null {
         v: oneOf(o.v, ['top', 'bottom'] as const, 'bottom'),
         h: oneOf(o.h, ['left', 'center', 'right'] as const, 'center'),
         format: PAGE_NUMBER_FORMATS.includes(o.format as string) ? (o.format as string) : str(o.format, 80, 'Page {n} of {total}'),
-        start: clamp(o.start, 0, 9999, 1),
+        start: clamp(o.start, 0, MAX_START, 1),
         size: clamp(o.size, 6, 24, 11),
         margin: clamp(o.margin, 8, 72, 28),
         skipFirst: bool(o.skipFirst, false),
@@ -166,6 +166,8 @@ function cleanStep(raw: unknown): Step | null {
 }
 
 export const MAX_STEPS = 20;
+/** The highest number the first page can get. */
+export const MAX_START = 9999;
 export const DEFAULT_PATTERN = '{name}';
 /** Batch guards: PDFs are kept in memory, so a batch is capped before any work starts. */
 export const MAX_FILES = 20;
@@ -224,7 +226,7 @@ export function decodeShare(hash: string): Recipe | null {
  */
 export function outputName(pattern: string, original: string, n: number, ext: string, page?: number) {
   const base = original.replace(/\.[^.]+$/, '') || 'document';
-  const name = (pattern || DEFAULT_PATTERN).replace(/\{name\}/g, base).replace(/\{n\}/g, String(n))
+  const name = (pattern || DEFAULT_PATTERN).replace(/\{(name|n)\}/g, (_, k) => (k === 'name' ? base : String(n)))
     .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').trim() || base;
   return `${name}${page ? `-page-${String(page).padStart(3, '0')}` : ''}.${ext}`;
 }
@@ -268,7 +270,7 @@ export function loadSaved(storage: Pick<Storage, 'getItem'> | null): Recipe[] {
   } catch { return []; }
 }
 
-/** Saves `r` under its name, replacing a recipe with the same name. Returns the new list. */
+/** Saves `r` under its name, replacing a recipe with the same name. Returns the new list. Throws when the browser refuses. */
 export function saveRecipe(storage: Pick<Storage, 'getItem' | 'setItem'>, r: Recipe): Recipe[] {
   const list = loadSaved(storage).filter((x) => x.name.toLowerCase() !== r.name.toLowerCase());
   list.unshift(r);

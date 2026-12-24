@@ -92,7 +92,7 @@ function cleanStep(raw: unknown): Step | null {
   const o = r.options && typeof r.options === 'object' ? r.options : {};
   const id = newId();
   switch (r.kind) {
-    case 'resize': return { id, kind: 'resize', options: { w: clamp(o.w, 0, 20000, 2048), h: clamp(o.h, 0, 20000, 2048) } };
+    case 'resize': return { id, kind: 'resize', options: { w: clamp(o.w, 0, MAX_SIDE, 2048), h: clamp(o.h, 0, MAX_SIDE, 2048) } };
     case 'convert': return { id, kind: 'convert', options: { format: oneOf(o.format, FORMATS.map((f) => f.value), 'image/webp') } };
     case 'compress': return { id, kind: 'compress', options: { quality: clamp(o.quality, 10, 100, 80) } };
     case 'watermark': return {
@@ -110,6 +110,8 @@ function cleanStep(raw: unknown): Step | null {
 }
 
 export const MAX_STEPS = 20;
+/** The largest width or height a resize step can ask for. */
+export const MAX_SIDE = 20000;
 export const DEFAULT_PATTERN = '{name}';
 
 /** Checks a recipe from anywhere (a file, a link, storage). Throws a message for the user if it isn't one. */
@@ -158,7 +160,7 @@ export const extFor = (f: Format) => FORMATS.find((x) => x.value === f)!.ext;
 /** `{name}` = the original name without its extension, `{n}` = position in the batch (from 1). */
 export function outputName(pattern: string, original: string, n: number, format: Format) {
   const base = original.replace(/\.[^.]+$/, '') || 'image';
-  const name = (pattern || DEFAULT_PATTERN).replace(/\{name\}/g, base).replace(/\{n\}/g, String(n))
+  const name = (pattern || DEFAULT_PATTERN).replace(/\{(name|n)\}/g, (_, k) => (k === 'name' ? base : String(n)))
     .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').trim() || base;
   return `${name}.${extFor(format)}`;
 }
@@ -202,7 +204,7 @@ export function loadSaved(storage: Pick<Storage, 'getItem'> | null): Recipe[] {
   } catch { return []; }
 }
 
-/** Saves `r` under its name, replacing a recipe with the same name. Returns the new list. */
+/** Saves `r` under its name, replacing a recipe with the same name. Returns the new list. Throws when the browser refuses. */
 export function saveRecipe(storage: Pick<Storage, 'getItem' | 'setItem'>, r: Recipe): Recipe[] {
   const list = loadSaved(storage).filter((x) => x.name.toLowerCase() !== r.name.toLowerCase());
   list.unshift(r);

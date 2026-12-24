@@ -5,9 +5,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import SortableList from '../../components/SortableList';
 import { downloadBlob, Dropzone, formatBytes } from '../../components/ui';
-import { Button, Checkbox, ColorInput, ErrorText, Field, Note, Panel, Row, Slider, Stack } from '../../components/ds';
+import { Button, Checkbox, ColorInput, ErrorText, Field, Note, NumberInput, Panel, Row, Slider, Stack } from '../../components/ds';
 import {
-  DEFAULT_PATTERN, MAX_FILES, MAX_STEPS, MAX_TOTAL_BYTES, ROTATE_ANGLES, STARTERS, STEP_INFO, STEP_KINDS,
+  DEFAULT_PATTERN, MAX_FILES, MAX_START, MAX_STEPS, MAX_TOTAL_BYTES, ROTATE_ANGLES, STARTERS, STEP_INFO, STEP_KINDS,
   TO_IMAGE_DPIS, TO_IMAGE_FORMATS, canAdd, chainError, decodeShare, deleteRecipe, encodeShare, flowSummary, loadSaved, makeStep, parseRecipe,
   recipeJson, saveRecipe, type Recipe, type Step, type StepKind,
 } from '../../lib/pdf-flow';
@@ -31,6 +31,7 @@ function StepOptions({ step, onChange }: { step: Step; onChange: (s: Step) => vo
     case 'watermark': return (
       <Stack>
         <Field label="Watermark text" htmlFor={id('t')}><input id={id('t')} value={step.options.text} maxLength={80} onChange={(e) => set({ text: e.target.value })} /></Field>
+        {!step.options.text.trim() && <Note>Without a text, this step does nothing.</Note>}
         <Row>
           <Field label="Layout" htmlFor={id('layout')}>
             <select id={id('layout')} value={step.options.layout} onChange={(e) => set({ layout: e.target.value })}>
@@ -73,12 +74,13 @@ function StepOptions({ step, onChange }: { step: Step; onChange: (s: Step) => vo
           </Field>
           <Field label="Format" htmlFor={id('f')}>
             <select id={id('f')} value={step.options.format} onChange={(e) => set({ format: e.target.value })}>
-              {PAGE_NUMBER_FORMATS.map((f) => <option key={f} value={f}>{f.replace('{n}', '3').replace('{total}', '12')}</option>)}
+              {/* A recipe from a file or a link can have a format of its own. */}
+              {[...new Set([...PAGE_NUMBER_FORMATS, step.options.format])].map((f) => <option key={f} value={f}>{f.replace('{n}', '3').replace('{total}', '12')}</option>)}
             </select>
           </Field>
         </Row>
         <Row>
-          <Field label="Start at" htmlFor={id('start')}><input id={id('start')} type="number" min={0} value={step.options.start} onChange={(e) => set({ start: Number(e.target.value) || 0 })} /></Field>
+          <Field label="Start at" htmlFor={id('start')}><NumberInput id={id('start')} min={0} max={MAX_START} whole value={step.options.start} onValue={(start) => set({ start })} /></Field>
           <Slider id={id('s')} label="Size" unit="pt" min={6} max={24} step={1} value={step.options.size} onValue={(v) => set({ size: v })} />
           <Slider id={id('m')} label="Margin" unit="pt" min={8} max={72} step={1} value={step.options.margin} onValue={(v) => set({ margin: v })} />
         </Row>
@@ -172,7 +174,8 @@ export default function PdfFlows() {
     const pdfs = files.filter((f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
     if (pdfs.length < files.length) setError(`${files.length - pdfs.length} file${files.length - pdfs.length === 1 ? ' is' : 's are'} not a PDF and ${files.length - pdfs.length === 1 ? 'was' : 'were'} left out.`);
     else setError('');
-    const next = [...items.map((i) => ({ ...i, s: { state: 'waiting' } as ItemState })), ...pdfs.map((file) => ({ file, s: { state: 'waiting' } as ItemState }))];
+    // While a flow runs, the PDFs it is working on keep their state; new ones wait for the next run.
+    const next = [...(running ? items : items.map((i) => ({ ...i, s: { state: 'waiting' } as ItemState }))), ...pdfs.map((file) => ({ file, s: { state: 'waiting' } as ItemState }))];
     if (next.length > MAX_FILES) { setError(`At most ${MAX_FILES} PDFs at a time.`); return; }
     if (next.reduce((t, i) => t + i.file.size, 0) > MAX_TOTAL_BYTES) { setError('These PDFs are over 100 MB in total. Split them into smaller batches.'); return; }
     setItems(next);
@@ -202,7 +205,7 @@ export default function PdfFlows() {
   };
 
   const finished = items.filter((i) => i.s.state !== 'waiting' && i.s.state !== 'running').length;
-  const totalIn = items.reduce((t, i) => t + i.file.size, 0);
+  const totalIn = items.reduce((t, i) => t + (i.s.state === 'done' ? i.file.size : 0), 0); // a file that failed didn't get smaller
   const totalOut = results.reduce((t, r) => t + r.blob.size, 0);
 
   const downloadAll = async () => {
@@ -212,8 +215,12 @@ export default function PdfFlows() {
 
   const save = () => {
     const s = store();
-    if (!s) { setError('This browser is not saving data for this site, so recipes can’t be saved here. Use Export instead.'); return; }
-    setSaved(saveRecipe(s, recipe)); setSay(`Saved “${recipe.name}” on this device.`);
+    const r = copy(recipe); // checked, so an empty name gets one
+    try {
+      if (!s) throw new Error();
+      setSaved(saveRecipe(s, r));
+    } catch { setError('This browser is not saving data for this site, so recipes can’t be saved here. Use Export instead.'); return; } // storage is off or full
+    setRecipe((cur) => ({ ...cur, name: r.name })); setError(''); setSay(`Saved “${r.name}” on this device.`);
   };
   const exportJson = () => downloadBlob(new Blob([JSON.stringify(recipeJson(recipe), null, 2)], { type: 'application/json' }), `${recipe.name.replace(/[^\w-]+/g, '-').toLowerCase() || 'flow'}.flow.json`);
   const importJson = async (f: File) => {
@@ -244,7 +251,7 @@ export default function PdfFlows() {
     <Stack>
       <Panel className="stack">
         <Row>
-          <Field label="Flow name" htmlFor="flow-name"><input id="flow-name" value={recipe.name} maxLength={80} onChange={(e) => edit({ name: e.target.value })} /></Field>
+          <Field label="Flow name" htmlFor="flow-name"><input id="flow-name" value={recipe.name} maxLength={80} disabled={running} onChange={(e) => edit({ name: e.target.value })} /></Field>
           <Field label="Load a flow" htmlFor="flow-load">
             <select id="flow-load" value="" onChange={(e) => pick(e.target.value)} disabled={running}>
               <option value="">Choose…</option>
@@ -270,6 +277,7 @@ export default function PdfFlows() {
           <SortableList
             items={recipe.steps}
             getKey={(s) => s.id}
+            disabled={running}
             label={label}
             onChange={(steps) => edit({ steps })}
             canReorder={(steps) => !chainError(steps)}
@@ -292,7 +300,7 @@ export default function PdfFlows() {
         </Row>
         {last && !choiceOk && <Note>{STEP_INFO[last].label} is the last step, so nothing can be added after it.</Note>}
         <Field label="Output file names" htmlFor="flow-pattern" hint="{name} is the original name, {n} the file’s number. The extension follows the last step. With Merge, the merged file uses the first file’s name.">
-          <input id="flow-pattern" value={recipe.output.pattern} maxLength={100} placeholder={DEFAULT_PATTERN} onChange={(e) => edit({ output: { pattern: e.target.value } })} />
+          <input id="flow-pattern" value={recipe.output.pattern} maxLength={100} disabled={running} placeholder={DEFAULT_PATTERN} onChange={(e) => edit({ output: { pattern: e.target.value } })} />
         </Field>
         {summary && <Note>{summary}</Note>}
       </Panel>

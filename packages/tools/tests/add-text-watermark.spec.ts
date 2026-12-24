@@ -107,6 +107,8 @@ test('helpers: anchors, names, formats', () => {
   expect(outName('scan.heic', '', 'jpg')).toBe('scan.jpg');
   expect([outType('image/png'), outType('image/webp'), outType('image/heic'), outType('')]).toEqual(['image/png', 'image/webp', 'image/jpeg', 'image/jpeg']);
   expect(uniqueNames(['a.jpg', 'A.jpg', 'b.png', 'a.jpg', 'noext'])).toEqual(['a.jpg', 'A (2).jpg', 'b.png', 'a (3).jpg', 'noext']);
+  // Not a name another file has already: that file would be overwritten in the ZIP.
+  expect(uniqueNames(['a.jpg', 'a.jpg', 'A (2).jpg', 'a.jpg'])).toEqual(['a.jpg', 'a (3).jpg', 'A (2).jpg', 'a (4).jpg']);
 });
 
 for (const scheme of ['light', 'dark'] as const) {

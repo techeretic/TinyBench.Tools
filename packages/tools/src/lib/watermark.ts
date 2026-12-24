@@ -217,13 +217,25 @@ export function outType(type: string): 'image/jpeg' | 'image/png' | 'image/webp'
   return type === 'image/png' || type === 'image/webp' ? type : 'image/jpeg';
 }
 
-/** Names unique within a batch: a second "a.jpg" becomes "a (2).jpg". */
+/**
+ * Names unique within a batch: a second "a.jpg" becomes "a (2).jpg", or the next number that no
+ * file in the batch has as its own name.
+ */
 export function uniqueNames(names: string[]): string[] {
-  const seen = new Map<string, number>();
+  const own = new Set(names.map((n) => n.toLowerCase())), used = new Set<string>();
+  const next = new Map<string, number>();
   return names.map((n) => {
     const k = n.toLowerCase();
-    const c = (seen.get(k) ?? 0) + 1;
-    seen.set(k, c);
-    return c === 1 ? n : n.replace(/(\.[^.]+)?$/, ` (${c})$1`);
+    let name = n;
+    if (used.has(k)) {
+      const [, base, ext] = /^(.*?)(\.[^.]+)?$/s.exec(n)!;
+      let c = next.get(k) ?? 2;
+      const numbered = () => `${base} (${c})${ext ?? ''}`;
+      while (used.has(numbered().toLowerCase()) || own.has(numbered().toLowerCase())) c++;
+      name = numbered();
+      next.set(k, c + 1);
+    }
+    used.add(name.toLowerCase());
+    return name;
   });
 }

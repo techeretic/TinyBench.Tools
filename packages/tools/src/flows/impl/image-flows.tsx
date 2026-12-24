@@ -3,9 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import SortableList from '../../components/SortableList';
 import { downloadBlob, Dropzone, formatBytes } from '../../components/ui';
-import { Button, ColorInput, ErrorText, Field, Note, Panel, Row, Slider, Stack } from '../../components/ds';
+import { Button, ColorInput, ErrorText, Field, Note, NumberInput, Panel, Row, Slider, Stack } from '../../components/ds';
 import {
-  DEFAULT_PATTERN, FORMATS, MAX_STEPS, PLACES, STARTERS, STEP_INFO, STEP_KINDS, decodeShare, deleteRecipe, detailsSummary,
+  DEFAULT_PATTERN, FORMATS, MAX_SIDE, MAX_STEPS, PLACES, STARTERS, STEP_INFO, STEP_KINDS, decodeShare, deleteRecipe, detailsSummary,
   encodeShare, fits, loadSaved, makeStep, parseRecipe, recipeJson, saveRecipe, type Recipe, type Step, type StepKind,
 } from '../../lib/flow';
 import { runBatch, zipResults, type ItemState } from '../../lib/flow-run';
@@ -20,8 +20,8 @@ function StepOptions({ step, onChange }: { step: Step; onChange: (s: Step) => vo
   switch (step.kind) {
     case 'resize': return (
       <Row>
-        <Field label="Max width (px, 0 = any)" htmlFor={id('w')}><input id={id('w')} type="number" min={0} step={1} value={step.options.w} onChange={(e) => set({ w: Math.max(0, Number(e.target.value) || 0) })} /></Field>
-        <Field label="Max height (px, 0 = any)" htmlFor={id('h')}><input id={id('h')} type="number" min={0} step={1} value={step.options.h} onChange={(e) => set({ h: Math.max(0, Number(e.target.value) || 0) })} /></Field>
+        <Field label="Max width (px, 0 = any)" htmlFor={id('w')}><NumberInput id={id('w')} min={0} max={MAX_SIDE} whole value={step.options.w} onValue={(w) => set({ w })} /></Field>
+        <Field label="Max height (px, 0 = any)" htmlFor={id('h')}><NumberInput id={id('h')} min={0} max={MAX_SIDE} whole value={step.options.h} onValue={(h) => set({ h })} /></Field>
       </Row>
     );
     case 'convert': return (
@@ -35,6 +35,7 @@ function StepOptions({ step, onChange }: { step: Step; onChange: (s: Step) => vo
     case 'watermark': return (
       <Stack>
         <Field label="Watermark text" htmlFor={id('t')}><input id={id('t')} value={step.options.text} maxLength={200} onChange={(e) => set({ text: e.target.value })} /></Field>
+        {!step.options.text.trim() && <Note>Without a text, this step does nothing.</Note>}
         <Row>
           <Field label="Position" htmlFor={id('p')}>
             <select id={id('p')} value={step.options.place} onChange={(e) => set({ place: e.target.value })}>
@@ -94,7 +95,8 @@ export default function ImageFlows() {
     const imgs = files.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(f.name));
     if (imgs.length < files.length) setError(`${files.length - imgs.length} file${files.length - imgs.length === 1 ? ' is' : 's are'} not an image and ${files.length - imgs.length === 1 ? 'was' : 'were'} left out.`);
     else setError('');
-    setItems((cur) => [...cur.map((i) => ({ ...i, s: { state: 'waiting' } as ItemState })), ...imgs.map((file) => ({ file, s: { state: 'waiting' } as ItemState }))]);
+    // While a flow runs, the photos it is working on keep their results; new ones wait for the next run.
+    setItems((cur) => [...(running ? cur : cur.map((i) => ({ ...i, s: { state: 'waiting' } as ItemState }))), ...imgs.map((file) => ({ file, s: { state: 'waiting' } as ItemState }))]);
   };
 
   const run = async () => {
@@ -119,7 +121,7 @@ export default function ImageFlows() {
     return done.map((r, k) => ({ ...r, name: names[k] }));
   }, [items]);
   const finished = items.filter((i) => i.s.state !== 'waiting' && i.s.state !== 'running').length;
-  const totalIn = items.reduce((t, i) => t + i.file.size, 0);
+  const totalIn = items.reduce((t, i) => t + (i.s.state === 'done' ? i.file.size : 0), 0); // a file that failed didn't get smaller
   const totalOut = results.reduce((t, r) => t + r.blob.size, 0);
   const nameOf = (i: number) => { const k = items.slice(0, i).filter((x) => x.s.state === 'done').length; return results[k]?.name; };
 
@@ -130,8 +132,12 @@ export default function ImageFlows() {
 
   const save = () => {
     const s = store();
-    if (!s) { setError('This browser is not saving data for this site, so recipes can’t be saved here. Use Export instead.'); return; }
-    setSaved(saveRecipe(s, recipe)); setSay(`Saved “${recipe.name}” on this device.`);
+    const r = copy(recipe); // checked, so an empty name gets one
+    try {
+      if (!s) throw new Error();
+      setSaved(saveRecipe(s, r));
+    } catch { setError('This browser is not saving data for this site, so recipes can’t be saved here. Use Export instead.'); return; } // storage is off or full
+    setRecipe((cur) => ({ ...cur, name: r.name })); setError(''); setSay(`Saved “${r.name}” on this device.`);
   };
   const exportJson = () => downloadBlob(new Blob([JSON.stringify(recipeJson(recipe), null, 2)], { type: 'application/json' }), `${recipe.name.replace(/[^\w-]+/g, '-').toLowerCase() || 'flow'}.flow.json`);
   const importJson = async (f: File) => {
@@ -158,7 +164,7 @@ export default function ImageFlows() {
     <Stack>
       <Panel className="stack">
         <Row>
-          <Field label="Flow name" htmlFor="flow-name"><input id="flow-name" value={recipe.name} maxLength={80} onChange={(e) => edit({ name: e.target.value })} /></Field>
+          <Field label="Flow name" htmlFor="flow-name"><input id="flow-name" value={recipe.name} maxLength={80} disabled={running} onChange={(e) => edit({ name: e.target.value })} /></Field>
           <Field label="Load a flow" htmlFor="flow-load">
             <select id="flow-load" value="" onChange={(e) => pick(e.target.value)} disabled={running}>
               <option value="">Choose…</option>
@@ -184,6 +190,7 @@ export default function ImageFlows() {
         <SortableList
           items={recipe.steps}
           getKey={(s) => s.id}
+          disabled={running}
           label={label}
           onChange={(steps) => edit({ steps })}
           onMove={(s, to) => setSay(`${label(s)} moved to step ${to + 1} of ${recipe.steps.length}.`)}
@@ -204,7 +211,7 @@ export default function ImageFlows() {
           <Button disabled={running || recipe.steps.length >= MAX_STEPS} onClick={() => { edit({ steps: [...recipe.steps, makeStep(adding)] }); setSay(`${STEP_INFO[adding].label} added as step ${recipe.steps.length + 1}.`); }}>Add step</Button>
         </Row>
         <Field label="Output file names" htmlFor="flow-pattern" hint="{name} is the original name, {n} the photo’s number. The extension follows the format.">
-          <input id="flow-pattern" value={recipe.output.pattern} maxLength={100} placeholder={DEFAULT_PATTERN} onChange={(e) => edit({ output: { pattern: e.target.value } })} />
+          <input id="flow-pattern" value={recipe.output.pattern} maxLength={100} disabled={running} placeholder={DEFAULT_PATTERN} onChange={(e) => edit({ output: { pattern: e.target.value } })} />
         </Field>
         <Note>{detailsSummary(recipe.steps)}</Note>
       </Panel>
