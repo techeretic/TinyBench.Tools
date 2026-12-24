@@ -253,8 +253,7 @@ export function fromCurl(cmd: string): { req: ApiReq; warnings: string[] } {
 export interface HistoryItem { id: number; at: number; req: ApiReq; status?: number; ms?: number; error?: boolean; /** It had files or secrets in its body, which weren't kept. */ partial?: boolean }
 
 const strip = (name: string, value: string) => (isSecret(name, value) ? '' : value);
-const stripRows = (rows: KV[]) => rows.map((r) => (isSecret(r.k, r.v) ? { ...r, v: '' } : r));
-export const stripEnv = stripRows;
+export const redactRows = (rows: KV[]) => rows.map((r) => (isSecret(r.k, r.v) ? { ...r, v: '' } : r));
 
 /** Applies `f` to the values in a URL: its user name and password, its query, and a fragment like #access_token=… */
 function mapUrl(url: string, f: (name: string, value: string) => string): string {
@@ -306,19 +305,19 @@ function stripBody(s: string): string {
 }
 
 /** A copy without credentials: auth fields, and secret-looking values in the headers, the URL and the body. */
-export function stripSecrets(r: ApiReq): ApiReq {
+export function redact(r: ApiReq): ApiReq {
   return {
     ...r,
     url: mapUrl(r.url, strip),
-    headers: stripRows(r.headers),
+    headers: redactRows(r.headers),
     auth: { ...emptyAuth(), type: r.auth.type },
-    body: stripBody(r.body), form: stripRows(r.form), multipart: stripRows(r.multipart),
+    body: stripBody(r.body), form: redactRows(r.form), multipart: redactRows(r.multipart),
   };
 }
 
 /** A history item as it is kept without credentials. It is `partial` if its body can't be sent again as it was. */
-export function stripItem(h: HistoryItem): HistoryItem {
-  const { bodyType: t } = h.req, req = stripSecrets({ ...emptyReq(), ...h.req });
+export function redactItem(h: HistoryItem): HistoryItem {
+  const { bodyType: t } = h.req, req = redact({ ...emptyReq(), ...h.req });
   const of = (r: ApiReq) => (t === 'none' ? '' : t === 'form' || t === 'multipart' ? JSON.stringify(r[t]) : r.body);
   return { ...h, req, partial: h.partial || of(req) !== of({ ...emptyReq(), ...h.req }) };
 }
