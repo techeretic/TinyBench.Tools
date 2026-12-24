@@ -35,7 +35,7 @@
   "patternHint": "{name} ist der ursprüngliche Name, {n} die Nummer des Fotos. Die Endung richtet sich nach dem Format.",
   "webReady": "Fotos fürs Web",
   "webFile": "{name}-web",
-  "shareSafely": "Sicher teilen",
+  "shareWithoutLocation": "Ohne Standort teilen",
   "drop": "Fotos hier ablegen oder <u>auswählen</u>. Sie bleiben auf deinem Gerät.",
   "dropMore": {
     "one": "{n} Foto: weitere ablegen oder <u>auswählen</u>",

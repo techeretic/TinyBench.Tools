@@ -150,7 +150,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | convert-video | translated and checked by AI |
 | extract-audio | translated and checked by AI |
 | video-to-gif | translated and checked by AI |
-| image-flows | translated and checked by AI |
+| image-flows | translated |
 | pdf-flows | translated and checked by AI |
 
 ## Português (Brasil) (`pt-BR`)
@@ -301,7 +301,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | convert-video | translated and checked by AI |
 | extract-audio | translated and checked by AI |
 | video-to-gif | translated and checked by AI |
-| image-flows | translated and checked by AI |
+| image-flows | translated |
 | pdf-flows | translated and checked by AI |
 
 ## Français (`fr`)
@@ -452,7 +452,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | convert-video | translated and checked by AI |
 | extract-audio | translated and checked by AI |
 | video-to-gif | translated and checked by AI |
-| image-flows | translated and checked by AI |
+| image-flows | translated |
 | pdf-flows | translated and checked by AI |
 
 ## Deutsch (`de`)
@@ -603,5 +603,5 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | convert-video | translated and checked by AI |
 | extract-audio | translated and checked by AI |
 | video-to-gif | translated and checked by AI |
-| image-flows | translated and checked by AI |
+| image-flows | translated |
 | pdf-flows | translated and checked by AI |

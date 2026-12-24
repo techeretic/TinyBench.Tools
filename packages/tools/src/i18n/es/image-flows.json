@@ -35,7 +35,7 @@
   "patternHint": "{name} es el nombre original y {n}, el número de la foto. La extensión depende del formato.",
   "webReady": "Fotos listas para la web",
   "webFile": "{name}-web",
-  "shareSafely": "Compartir con seguridad",
+  "shareWithoutLocation": "Compartir sin ubicación",
   "drop": "Suelta fotos aquí o <u>elígelas</u>. Se quedan en tu dispositivo.",
   "dropMore": {
     "one": "{n} foto: suelta más o <u>elígelas</u>",

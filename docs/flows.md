@@ -76,7 +76,7 @@ step 2 of 4").
   the user drops files and presses Run.
 - Ready-made words (a starter's name, its watermark text, the ending of file names) are saved in English with an id
   (`nameId`, `textId`, `patternId`), and shown in the page's language. See `lib/flow-words.ts`.
-- Starter recipes: "Web-ready photos" and "Share safely".
+- Starter recipes: "Web-ready photos" and "Share without location".
 
 ## Output (#49)
 
