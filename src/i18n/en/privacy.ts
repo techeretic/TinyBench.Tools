@@ -11,7 +11,7 @@ export default {
   network: 'Tools that use the network',
   networkLead: 'Almost every tool works fully on your device. These are the exceptions:',
   networkTools: '{tools} send requests to the address you type in, because that\'s what they\'re for. Requests go straight from your browser to that address. Point them at a server on your own machine and they stay on it, unless that server passes them on.',
-  providerTools: '{tools} run AI on your device. If you choose your own AI provider instead, they send it the text you work on, or your question and the matching passages from your documents. That goes straight from your browser to the provider.',
+  providerTools: '{tools} run AI on your device. If you choose your own AI provider instead, they send it the text you work on, or your question and the matching passages from your documents, with the file names and page or line numbers they come from. That goes straight from your browser to the provider.',
   /** A warning: never make it sound safer than the English. */
   providerReads: 'If you use your own AI provider, in these tools or in {chat}, that provider can read everything you send it, and may keep it or use it to train AI. Check its privacy terms first. TinyBench never receives any of it.',
   modelsSite: 'AI tools download a model the first time you choose one. Small models come from this site itself. Large ones come from TinyBench\'s own copies on a public model-hosting site, and from the original publisher\'s copy only if that download fails. It\'s a download to your device, not an upload, and after that the model runs on your device, even offline. <credits>Credits</credits> names every model and where it comes from.',
