@@ -134,7 +134,7 @@ test('sizes are read as they are typed, and a watermark without a text says so',
   }
   await width.blur();
   await expect(width).toHaveValue('2048');
-  await page.getByLabel('Load a flow').selectOption({ label: 'Share safely' });
+  await page.getByLabel('Load a flow').selectOption({ label: 'Share without location' });
   await expect(page.getByText('this step does nothing')).toHaveCount(0);
   await page.getByLabel('Watermark text').fill(' ');
   await expect(page.getByText('Without a text, this step does nothing.')).toBeVisible();
