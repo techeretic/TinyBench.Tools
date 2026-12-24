@@ -292,3 +292,146 @@ test('an image in a reply is a link, not a request to the site it is on', async 
   await page.waitForTimeout(300);
   expect(asked).toEqual([]);
 });
+
+/** Opens AI Chat with these connections, and answers for every address with "ok" (OpenAI style). */
+async function openWith(page: Page, profiles: object[]) {
+  const sent: { url: string; auth: string | undefined; body: any }[] = [];
+  await page.route(/^https?:\/\/[^/]*\.test[:/]/, (route) => {
+    const r = route.request();
+    if (r.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors() });
+    sent.push({ url: r.url(), auth: r.headers().authorization, body: r.postData() ? JSON.parse(r.postData()!) : null });
+    if (r.url().endsWith('/models')) return route.fulfill({ headers: cors(), json: { data: [{ id: 'm' }] } });
+    return route.fulfill({ headers: { ...cors(), 'content-type': 'text/event-stream' }, body: `data: ${JSON.stringify({ model: 'm', choices: [{ index: 0, delta: { content: 'ok' }, finish_reason: 'stop' }] })}\n\ndata: [DONE]\n\n` });
+  });
+  await page.addInitScript((p) => { if (!localStorage.getItem('pa:ai:profiles')) localStorage.setItem('pa:ai:profiles', JSON.stringify(p)); }, profiles);
+  await openTool(page, 'ai-chat');
+  return sent;
+}
+const conn = (id: string, extra = {}) => ({ id, name: `Server ${id}`, adapter: 'openai', baseUrl: `https://${id}.test/v1`, model: 'm', ...extra });
+
+test('a reply can’t show a form, or cover or restyle the page', async ({ page }) => {
+  const srv = http.createServer((req, res) => {
+    if (req.method === 'OPTIONS') { res.writeHead(204, cors(req)); res.end(); return; }
+    const text = [
+      '<div class="tb-toast md-copy" id="ai-key" style="position:fixed;inset:0;z-index:9999">over the page</div>',
+      '<form action="https://evil.example/"><p>Please sign in again</p><input name="key"><textarea></textarea><select><option>x</option></select><button>Continue</button></form>',
+      '<style>.ai-composer{display:none}</style>', '<dialog open>in a dialog</dialog>', '- [x] done', '```js\nconst a = 1;\n```',
+    ].join('\n\n');
+    res.writeHead(200, { ...cors(req), 'content-type': 'text/event-stream' });
+    res.end(anthropicSse([text]));
+  });
+  await new Promise<void>((r) => srv.listen(0, '127.0.0.1', r));
+  try {
+    await open(page);
+    await setConnection(page, 'anthropic', `http://127.0.0.1:${(srv.address() as AddressInfo).port}`);
+    await say(page, 'hi');
+    const msg = page.getByTestId('msg-assistant');
+    await expect(msg).toContainText('Please sign in again'); // the words stay
+    await expect(msg).toContainText('in a dialog');
+    await expect(msg.locator('form, style, dialog, textarea, select, input:not([type="checkbox"]), [style], [id], .tb-toast')).toHaveCount(0);
+    await expect(msg.getByRole('button', { name: 'Continue' })).toHaveCount(0);
+    await expect(msg.getByRole('checkbox')).toBeDisabled();
+    await expect(msg.locator('.md-code .md-copy')).toBeVisible(); // the tool's own button still works
+    await expect(msg.locator('pre [class^="hljs"]').first()).toBeVisible();
+    await expect(page.locator('#ai-input')).toBeVisible();
+  } finally { srv.close(); }
+});
+
+test('a chat deleted while its reply is coming stays deleted', async ({ page }) => {
+  const srv = await streamingServer();
+  try {
+    await open(page);
+    await setConnection(page, 'anthropic', srv.url);
+    await say(page, 'Secret plans');
+    await expect(page.getByTestId('msg-assistant')).toContainText('First part.');
+    await page.getByRole('button', { name: 'Stop' }).click(); // a chat is listed once it has a reply
+    await say(page, 'More of them');
+    await expect(page.getByTestId('msg-assistant').nth(1)).toContainText('First part.');
+    page.on('dialog', (d) => d.accept());
+    await page.getByRole('button', { name: 'Delete Secret plans' }).click();
+    await expect(page.locator('.ai-conv')).toHaveCount(0);
+    srv.release();
+    await page.waitForTimeout(500);
+    await expect(page.locator('.ai-conv')).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator('#ai-input')).toBeVisible();
+    await expect(page.locator('.ai-side')).toContainText('Your chats are kept in this browser.');
+  } finally { srv.close(); }
+});
+
+test('only addresses on this device are called local', async ({ page }) => {
+  await open(page);
+  await setConnection(page, 'openai', 'http://localhost:1234/v1');
+  const local = await page.getByTestId('provider-warning').innerText();
+  for (const u of ['http://127.0.0.1:1234/v1', 'http://[::1]:1234/v1']) {
+    await page.locator('#ai-p-url').fill(u);
+    await expect(page.getByTestId('provider-warning')).toHaveText(local);
+  }
+  for (const u of ['https://localhost.example.com/v1', 'https://127.evil.example/v1', 'https://localhostess.example/v1']) {
+    await page.locator('#ai-p-url').fill(u);
+    await expect(page.getByTestId('provider-warning')).toContainText('can read everything you send it');
+  }
+});
+
+test('a chat never moves to another provider by itself', async ({ page }) => {
+  const sent = await openWith(page, [conn('one', { keyless: true }), conn('two', { keyless: true })]);
+  await say(page, 'for one only');
+  await expect(page.getByTestId('msg-assistant')).toContainText('ok');
+  await expect(page.getByTestId('network-note')).toContainText('the whole chat');
+  page.on('dialog', (d) => d.accept());
+  await page.getByRole('button', { name: 'Connections' }).click();
+  await page.getByRole('button', { name: 'Delete this connection' }).click();
+
+  for (const reload of [false, true]) {
+    if (reload) await page.reload();
+    await expect(page.getByTestId('ai-moved')).toContainText('Choose one above');
+    await expect(page.getByRole('button', { name: 'Retry' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Edit', exact: true })).toBeDisabled();
+    await say(page, 'more');
+    await expect(page.getByRole('button', { name: 'Send' })).toBeDisabled();
+  }
+  expect(sent.every((s) => s.url.startsWith('https://one.test/'))).toBe(true);
+
+  await page.locator('#ai-profile').selectOption({ label: 'Server two' });
+  await expect(page.getByTestId('ai-moved')).toContainText('sends the whole chat to Server two');
+  await say(page, 'go on');
+  await expect(page.getByTestId('msg-assistant')).toHaveCount(2);
+  await expect(page.getByTestId('ai-moved')).toHaveCount(0);
+  expect(sent.at(-1)!.url).toContain('https://two.test/');
+});
+
+test('the first connection is still the chat’s own after a reload', async ({ page }) => {
+  await mockAnthropic(page);
+  await open(page);
+  await say(page, 'hello');
+  await expect(page.getByTestId('msg-assistant')).toContainText('You said');
+  await page.reload();
+  await expect(page.getByTestId('msg-user')).toContainText('hello');
+  await expect(page.getByTestId('ai-moved')).toHaveCount(0);
+  await expect(page.locator('#ai-key')).toHaveValue('sk-test');
+});
+
+test('a connection that needs no key is sent none', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('pa:ai:key:one', 'sk-old'));
+  const sent = await openWith(page, [conn('one', { keyless: true })]);
+  await page.getByRole('button', { name: 'Load models' }).click();
+  await expect.poll(() => sent.length).toBe(1);
+  await say(page, 'hi');
+  await expect(page.getByTestId('msg-assistant')).toContainText('ok');
+  expect(sent.length).toBeGreaterThan(1);
+  expect(sent.filter((s) => s.auth?.includes('sk-old'))).toEqual([]);
+});
+
+test('“Forget all keys” reaches other open tabs', async ({ page, context }) => {
+  await openWith(page, [conn('one')]);
+  await page.locator('#ai-key').fill('sk-first-tab');
+  const other = await context.newPage();
+  await openTool(other, 'ai-chat');
+  await other.getByRole('button', { name: 'Connections' }).click();
+  await other.getByRole('button', { name: 'Forget all keys' }).click();
+  await expect(page.locator('#ai-key')).toHaveValue('');
+  // Also after a reload, when only the tab's own storage could bring it back.
+  await page.reload();
+  await expect(page.locator('#ai-input')).toBeVisible();
+  await expect(page.locator('#ai-key')).toHaveValue('');
+});
