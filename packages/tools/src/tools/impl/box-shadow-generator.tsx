@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Button, Checkbox, Grid2, Panel, Row, Stack } from '../../components/ds';
-import { SHADOWS as PRESETS, layerCss, type ShadowLayer as Layer } from '../../lib/design-presets';
+import { SHADOWS as PRESETS, presetName, layerCss, type ShadowLayer as Layer } from '../../lib/design-presets';
 
 
 export default function BoxShadowGenerator() {
@@ -27,7 +27,7 @@ export default function BoxShadowGenerator() {
         </Panel>
         <Panel className="stack">
           <div className="chips flush">
-            {PRESETS.map(([n, ls]) => <button key={n} type="button" className="chip" onClick={() => { setLayers(ls); setSel(0); }}>{n}</button>)}
+            {PRESETS.map(([n, ls]) => <button key={n} type="button" className="chip" onClick={() => { setLayers(ls); setSel(0); }}>{presetName(n)}</button>)}
           </div>
           <Row align="center">
             <span className="small muted shrink">Layers:</span>

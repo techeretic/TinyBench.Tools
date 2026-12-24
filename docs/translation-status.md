@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-30 tools are translated.
+36 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -20,6 +20,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | tool | translated |
 | ai-model | translated |
 | crop | translated and checked by AI |
+| design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
@@ -28,6 +29,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated |
+| watermark | translated and checked by AI |
 | categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
@@ -50,8 +52,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated |
+| photo-editor | translated |
+| collage-maker | translated and checked by AI |
 | id-photo | translated |
+| add-text-watermark | translated and checked by AI |
+| image-compare | translated and checked by AI |
+| image-splitter | translated and checked by AI |
 | heic-raw-converter | translated and checked by AI |
+| screenshot-beautifier | translated |
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
@@ -62,7 +70,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Português (Brasil) (`pt-BR`)
 
-30 tools are translated.
+36 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -78,6 +86,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | tool | translated |
 | ai-model | translated |
 | crop | translated and checked by AI |
+| design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
@@ -86,6 +95,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated |
+| watermark | translated and checked by AI |
 | categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated |
@@ -108,8 +118,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated |
+| photo-editor | translated and checked by AI |
+| collage-maker | translated and checked by AI |
 | id-photo | translated and checked by AI |
+| add-text-watermark | translated and checked by AI |
+| image-compare | translated and checked by AI |
+| image-splitter | translated and checked by AI |
 | heic-raw-converter | translated and checked by AI |
+| screenshot-beautifier | translated |
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
@@ -120,7 +136,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Français (`fr`)
 
-30 tools are translated.
+36 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -136,6 +152,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | tool | translated |
 | ai-model | translated |
 | crop | translated and checked by AI |
+| design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
@@ -144,6 +161,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated and checked by AI |
+| watermark | translated and checked by AI |
 | categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
@@ -166,8 +184,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
+| photo-editor | translated and checked by AI |
+| collage-maker | translated and checked by AI |
 | id-photo | translated and checked by AI |
+| add-text-watermark | translated and checked by AI |
+| image-compare | translated and checked by AI |
+| image-splitter | translated and checked by AI |
 | heic-raw-converter | translated and checked by AI |
+| screenshot-beautifier | translated |
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |
@@ -178,7 +202,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Deutsch (`de`)
 
-30 tools are translated.
+36 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -194,6 +218,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | tool | translated |
 | ai-model | translated |
 | crop | translated and checked by AI |
+| design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
@@ -202,6 +227,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ocr | translated and checked by AI |
 | pdf | translated |
 | ui | translated |
+| watermark | translated and checked by AI |
 | categories, shared questions and offline notes | partly translated |
 | merge-pdf | translated |
 | split-pdf | translated and checked by AI |
@@ -224,8 +250,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | unlock-pdf | translated and checked by AI |
 | fit-upload | translated and checked by AI |
 | image-resizer | translated and checked by AI |
+| photo-editor | translated |
+| collage-maker | translated and checked by AI |
 | id-photo | translated |
+| add-text-watermark | translated and checked by AI |
+| image-compare | translated and checked by AI |
+| image-splitter | translated and checked by AI |
 | heic-raw-converter | translated |
+| screenshot-beautifier | translated |
 | image-cropper | translated and checked by AI |
 | image-color-picker | translated and checked by AI |
 | remove-image-metadata | translated and checked by AI |

@@ -1,0 +1,72 @@
+export default {
+  mode: 'Mode',
+  split: 'Split one image',
+  join: 'Join images',
+  // Split
+  drop: 'Drop an image to split, or <u>browse</u>',
+  /** {size} is like "800 × 600". */
+  dropAnother: '{name} ({size}): drop another, or <u>browse</u>',
+  splitInto: 'Split into',
+  grid: 'Grid',
+  sprite: 'Sprite sheet frames',
+  commonGrids: 'Common grids',
+  /** {grid} is rows × columns, like "1 × 3". */
+  carousel: '{grid} (carousel)',
+  slices: '{grid} (slices)',
+  rows: 'Rows',
+  columns: 'Columns',
+  gutter: 'Gutter (px left out)',
+  gutterHelp: 'A gutter leaves out a strip between tiles: use it when the tiles are shown with gaps between them (a profile grid) or printed with a margin, so the picture still lines up across the gaps.',
+  gutterTooWide: 'The gutter is too wide for this many tiles.',
+  frameW: 'Frame width (px)',
+  frameH: 'Frame height (px)',
+  offsetX: 'Offset left (px)',
+  offsetY: 'Offset top (px)',
+  spacingX: 'Spacing across (px)',
+  spacingY: 'Spacing down (px)',
+  skipEmpty: 'Leave out empty (fully transparent) frames',
+  pngExact: 'PNG (exact)',
+  fileNames: 'File names',
+  /** Examples of file names: "image" stands for the name of the person's own file. */
+  byNumber: 'image-01, 02, …',
+  /** The same: r and c are in the names of the files in every language. */
+  byRowCol: 'image-r1-c1, …',
+  preview: '{name}, with the cut lines drawn over it',
+  /** {size} is like "200 × 150 px", or "1333–1334 × 1000 px". */
+  tiles: { one: '{n} tile, {size} each.', other: '{n} tiles, {size} each.' },
+  frames: { one: '{n} frame, {size} each.', other: '{n} frames, {size} each.' },
+  noFrames: '0 frames.',
+  uneven: 'The size doesn’t divide evenly, so some tiles are 1 pixel larger; together they still make up the whole image.',
+  cutting: 'Cutting…',
+  downloadTiles: 'Download tiles (ZIP)',
+  allEmpty: 'Every frame is empty. Check the frame size and offset.',
+  savedTiles: { one: 'Saved {n} tile in a ZIP ({size}).', other: 'Saved {n} tiles in a ZIP ({size}).' },
+  savedFrames: { one: 'Saved {n} frame in a ZIP ({size}).', other: 'Saved {n} frames in a ZIP ({size}).' },
+  leftOut: { one: '{n} empty frame was left out.', other: '{n} empty frames were left out.' },
+  /** {grid} is like "3x3". */
+  tilesFile: '{name}-{grid}.zip',
+  framesFile: '{name}-frames.zip',
+  // Join
+  dropJoin: 'Drop the images to join, or <u>browse</u>',
+  dropMore: { one: '{n} image: drop more, or <u>browse</u>', other: '{n} images: drop more, or <u>browse</u>' },
+  direction: 'Direction',
+  vertical: 'Top to bottom',
+  horizontal: 'Left to right',
+  sizes: 'Sizes',
+  sameWidth: 'Same width',
+  sameHeight: 'Same height',
+  keepSizes: 'Keep sizes',
+  gap: 'Gap (px)',
+  order: 'Images in order',
+  /** Moves an image to an earlier place in the row. {name} is its file name. */
+  moveEarlier: 'Move {name} earlier',
+  moveLater: 'Move {name} later',
+  joinPreview: 'Preview of the joined image',
+  /** {full} and {size} are like "800 × 1200". */
+  joinScaled: 'The joined image would be {full}, more than phone browsers can draw, so it is saved at {size}.',
+  downloadJoined: 'Download joined image ({w} × {h} px)',
+  /** {bytes} is like "1.2 MB". */
+  savedJoined: 'Saved {file}, {w} × {h} px ({bytes}).',
+  verticalFile: 'joined-vertical.{ext}',
+  horizontalFile: 'joined-horizontal.{ext}',
+} as const;

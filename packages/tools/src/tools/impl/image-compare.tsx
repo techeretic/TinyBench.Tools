@@ -4,12 +4,18 @@
 // worked out in two workers at once: one for the pixel diff, one for SSIM.
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../../components/Icon';
-import { downloadBlob, Dropzone, Segmented } from '../../components/ui';
+import { downloadBlob, Dropzone, MARKS, Segmented, tu } from '../../components/ui';
 import { Button, Checkbox, ErrorText, Note, Panel, Row, Slider, Stack, Stat, StatGrid } from '../../components/ds';
 import { fitPixels } from '../../lib/cutout';
 import { frame, verdict, type Align, type DiffStats } from '../../lib/image-compare';
 import type { Reply, Request } from '../../lib/image-compare.worker';
-import { number } from '../../i18n';
+import { fixed } from '../../lib/bytes';
+import { messages, number } from '../../i18n';
+import en from '../../i18n/en/image-compare';
+import imageEn from '../../i18n/en/image';
+
+const t = messages('image-compare', en);
+const ti = messages('image', imageEn);
 
 type View = 'slider' | 'side' | 'onion' | 'diff';
 type DiffStyle = 'marked' | 'heat';
@@ -79,12 +85,12 @@ export default function ImageCompare() {
   const load = async (files: File[], slot: 'a' | 'b') => {
     setError('');
     const imgs = files.filter((f) => f.type.startsWith('image/') || /\.(avif|heic|bmp|gif)$/i.test(f.name));
-    if (!imgs.length) { setError('Those files aren’t images.'); return; }
+    if (!imgs.length) { setError(ti('noImages')); return; }
     try {
       const pics = await Promise.all(imgs.slice(0, 2).map(async (f) => ({ bmp: await createImageBitmap(f, { imageOrientation: 'from-image' }), name: f.name })));
       // Two files at once fill both sides.
       if (pics.length === 2) { setA(pics[0]); setB(pics[1]); } else if (slot === 'a') setA(pics[0]); else setB(pics[0]);
-    } catch { setError('Couldn’t read that image. This browser may not support its format.'); }
+    } catch { setError(ti('unreadable')); }
   };
 
   useEffect(() => {
@@ -104,7 +110,7 @@ export default function ImageCompare() {
     w1.onmessage = (e: MessageEvent<Reply>) => {
       const r = e.data;
       if (r.seq !== seq.current || r.part !== 'diff') return;
-      if ('error' in r) { setError(`Couldn’t compare the images: ${r.error}`); return; }
+      if ('error' in r) { setError(t('compareFailed', { message: r.error })); return; }
       setStats(r.stats);
       setDiffs({ marked: new ImageData(r.marked as Uint8ClampedArray<ArrayBuffer>, framed.w, framed.h), heat: new ImageData(r.heat as Uint8ClampedArray<ArrayBuffer>, framed.w, framed.h) });
     };
@@ -120,7 +126,7 @@ export default function ImageCompare() {
     w2.onmessage = (e: MessageEvent<Reply>) => {
       const r = e.data;
       if (r.part !== 'ssim' || mine !== framedRef.current) return;
-      if ('error' in r) { setError(`Couldn’t work out SSIM: ${r.error}`); return; }
+      if ('error' in r) { setError(t('ssimFailed', { message: r.error })); return; }
       setSsim(r.ssim);
     };
     w2.postMessage({ seq: 0, part: 'ssim', a, b, w: framed.w, h: framed.h, opts: { threshold, includeAA: aa } } satisfies Request, [a.buffer, b.buffer]);
@@ -136,11 +142,11 @@ export default function ImageCompare() {
     draw(c.getContext('2d')!, c);
     downloadBlob(await c.convertToBlob({ type: 'image/png' }), name);
   };
-  const saveDiff = () => diffs && framed && save(`difference-${style === 'heat' ? 'heat-map' : 'marked'}.png`, (ctx) => ctx.putImageData(diffs[style], 0, 0), framed.w, framed.h);
+  const saveDiff = () => diffs && framed && save(t(style === 'heat' ? 'heatFile' : 'markedFile'), (ctx) => ctx.putImageData(diffs[style], 0, 0), framed.w, framed.h);
   const saveSide = () => {
     if (!framed || !A || !B) return;
     const gap = Math.round(framed.w * 0.02), label = Math.max(24, Math.round(framed.w * 0.035));
-    save('side-by-side.png', (ctx) => {
+    save(t('sideFile'), (ctx) => {
       ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, framed.w * 2 + gap, framed.h + label * 2);
       ctx.drawImage(framed.a, 0, 0); ctx.drawImage(framed.b, framed.w + gap, 0);
       ctx.fillStyle = '#222222'; ctx.font = `600 ${Math.round(label * 0.8)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -156,10 +162,10 @@ export default function ImageCompare() {
     <Stack>
       <Row align="start" className="ic-drops">
         <div className="ic-drop">
-          <Dropzone accept="image/*" onFiles={(f) => load(f, 'a')} sample="compare">{A ? <>First: {A.name}. Drop another, or <u>browse</u></> : <>First image (before), or drop both. <u>Browse</u></>}</Dropzone>
+          <Dropzone accept="image/*" onFiles={(f) => load(f, 'a')} sample="compare">{A ? t.rich('dropFirstAnother', MARKS, { name: A.name }) : t.rich('dropFirst', MARKS)}</Dropzone>
         </div>
         <div className="ic-drop">
-          <Dropzone accept="image/*" multiple={false} onFiles={(f) => load(f, 'b')}>{B ? <>Second: {B.name}. Drop another, or <u>browse</u></> : <>Second image (after), or <u>browse</u></>}</Dropzone>
+          <Dropzone accept="image/*" multiple={false} onFiles={(f) => load(f, 'b')}>{B ? t.rich('dropSecondAnother', MARKS, { name: B.name }) : t.rich('dropSecond', MARKS)}</Dropzone>
         </div>
       </Row>
       {error && <ErrorText>{error}</ErrorText>}
@@ -167,64 +173,64 @@ export default function ImageCompare() {
         <>
           <Panel className="stack">
             <Row>
-              <Segmented<View> label="View" value={view} onChange={setView} options={[{ value: 'slider', label: 'Slider' }, { value: 'side', label: 'Side by side' }, { value: 'onion', label: 'Onion skin' }, { value: 'diff', label: 'Difference' }]} />
-              <Button variant="ghost" onClick={swap}>Swap</Button>
+              <Segmented<View> label={t('view')} value={view} onChange={setView} options={(['slider', 'side', 'onion', 'diff'] as const).map((value) => ({ value, label: t(value) }))} />
+              <Button variant="ghost" onClick={swap}>{t('swap')}</Button>
             </Row>
             {sizesDiffer && (
               <Row align="center">
-                <Note>The sizes differ ({A.bmp.width} × {A.bmp.height} and {B.bmp.width} × {B.bmp.height}).</Note>
-                <Segmented<Align> label="Line up" value={mode} onChange={setMode} options={[{ value: 'fit', label: 'Scale the second to fit' }, { value: 'topleft', label: 'Top-left, actual size' }]} />
+                <Note>{t('sizesDiffer', { a: `${A.bmp.width} × ${A.bmp.height}`, b: `${B.bmp.width} × ${B.bmp.height}` })}</Note>
+                <Segmented<Align> label={t('lineUp')} value={mode} onChange={setMode} options={[{ value: 'fit', label: t('fit') }, { value: 'topleft', label: t('topleft') }]} />
               </Row>
             )}
-            {framed?.scaled && <Note>Compared at {framed.w} × {framed.h}, scaled down to 16 megapixels, the most phone browsers can draw.</Note>}
-            {view === 'slider' && <Slider id="ic-split" label="Divider" value={split} unit="%" min={0} max={100} onValue={setSplit} />}
-            {view === 'onion' && <Slider id="ic-onion" label="Second image opacity" value={onion} unit="%" min={0} max={100} onValue={setOnion} />}
+            {framed?.scaled && <Note>{t('scaled', { w: String(framed.w), h: String(framed.h) })}</Note>}
+            {view === 'slider' && <Slider id="ic-split" label={t('divider')} value={split} unit="%" min={0} max={100} onValue={setSplit} />}
+            {view === 'onion' && <Slider id="ic-onion" label={t('secondOpacity')} value={onion} unit="%" min={0} max={100} onValue={setOnion} />}
             {view === 'diff' && (
               <Row>
-                <Segmented<DiffStyle> label="Difference style" value={style} onChange={setStyle} options={[{ value: 'heat', label: 'Heat map' }, { value: 'marked', label: 'Marked pixels' }]} />
-                <Slider id="ic-threshold" label="Threshold" value={threshold} min={0} max={0.5} step={0.01} onValue={setThreshold} />
-                <Checkbox label="Count anti-aliased edges" checked={aa} onChange={(e) => setAa(e.target.checked)} />
+                <Segmented<DiffStyle> label={t('diffStyle')} value={style} onChange={setStyle} options={[{ value: 'heat', label: t('heat') }, { value: 'marked', label: t('marked') }]} />
+                <Slider id="ic-threshold" label={t('threshold')} value={threshold} min={0} max={0.5} step={0.01} onValue={setThreshold} />
+                <Checkbox label={t('countEdges')} checked={aa} onChange={(e) => setAa(e.target.checked)} />
               </Row>
             )}
             <div className={`ic-stage ic-${view}`} data-testid="ic-stage">
               {view === 'diff' ? (
-                <canvas ref={cd} className="ic-canvas" role="img" aria-label={style === 'heat' ? 'Heat map of the differences' : 'Differing pixels marked'} />
+                <canvas ref={cd} className="ic-canvas" role="img" aria-label={t(style === 'heat' ? 'heatPicture' : 'markedPicture')} />
               ) : view === 'side' ? (
                 <>
-                  <figure><canvas ref={ca} className="ic-canvas" role="img" aria-label={`First image: ${A.name}`} /><figcaption className="small muted break">{A.name}</figcaption></figure>
-                  <figure><canvas ref={cb} className="ic-canvas" role="img" aria-label={`Second image: ${B.name}`} /><figcaption className="small muted break">{B.name}</figcaption></figure>
+                  <figure><canvas ref={ca} className="ic-canvas" role="img" aria-label={t('firstImage', { name: A.name })} /><figcaption className="small muted break">{A.name}</figcaption></figure>
+                  <figure><canvas ref={cb} className="ic-canvas" role="img" aria-label={t('secondImage', { name: B.name })} /><figcaption className="small muted break">{B.name}</figcaption></figure>
                 </>
               ) : (
                 <div className="ic-stack">
-                  <canvas ref={ca} className="ic-canvas" role="img" aria-label={`First image: ${A.name}`} />
+                  <canvas ref={ca} className="ic-canvas" role="img" aria-label={t('firstImage', { name: A.name })} />
                   <canvas ref={cb} className="ic-canvas ic-top" aria-hidden="true"
                     style={view === 'slider' ? { clipPath: `inset(0 0 0 ${split}%)` } : { opacity: onion / 100 }} />
                   {view === 'slider' && <div className="ic-divider" style={{ left: `${split}%` }} aria-hidden="true" />}
                   {view === 'slider' && (
-                    <input className="ic-drag" type="range" min={0} max={100} step={0.5} value={split} onChange={(e) => setSplit(Number(e.target.value))} aria-label="Drag to compare: first image on the left, second on the right" />
+                    <input className="ic-drag" type="range" min={0} max={100} step={0.5} value={split} onChange={(e) => setSplit(Number(e.target.value))} aria-label={t('drag')} />
                   )}
                 </div>
               )}
             </div>
-            {view === 'diff' && style === 'heat' && <Note>Grey: unchanged. A faint pink tint: a tiny change, such as compression noise. Red to yellow to white: small to large change.</Note>}
-            {view === 'diff' && style === 'marked' && <Note>Red: pixels that differ (blue where the second image is darker). Yellow: anti-aliased edges, not counted unless you choose to.</Note>}
+            {view === 'diff' && style === 'heat' && <Note>{t('heatLegend')}</Note>}
+            {view === 'diff' && style === 'marked' && <Note>{t('markedLegend')}</Note>}
           </Panel>
           <Panel className="stack" data-testid="ic-stats" aria-live="polite">
             {stats ? (
               <>
-                <p><b>{verdict({ ...stats, ssim: ssim ?? 1 })}</b></p>
+                <p><b>{t(verdict({ ...stats, ssim: ssim ?? 1 }))}</b></p>
                 <StatGrid>
-                  <Stat label="Pixels that differ" value={`${fmt(stats.mismatchPct)}%`} />
-                  <Stat label="Differing pixels" value={number(stats.mismatched)} />
-                  <Stat label="SSIM (1 = same)" value={ssim == null ? '…' : ssim.toFixed(4)} />
-                  <Stat label="PSNR" value={Number.isFinite(stats.psnr) ? `${fmt(stats.psnr)} dB` : '∞ (identical)'} />
+                  <Stat label={t('differingShare')} value={tu('percent', { n: fmt(stats.mismatchPct) })} />
+                  <Stat label={t('differingCount')} value={number(stats.mismatched)} />
+                  <Stat label={t('ssim')} value={ssim == null ? '…' : fixed(ssim, 4)} />
+                  <Stat label="PSNR" value={Number.isFinite(stats.psnr) ? `${fmt(stats.psnr)} dB` : t('infinite')} />
                 </StatGrid>
-                <Note>Compared at {stats.width} × {stats.height} in {Math.round(stats.ms)} ms. SSIM compares structure and brightness the way eyes do (above 0.98 is usually invisible). PSNR measures noise: above 40 dB is excellent, 30 to 40 dB good.</Note>
+                <Note>{t('comparedAt', { w: String(stats.width), h: String(stats.height), ms: String(Math.round(stats.ms)) })} {t('explain')}</Note>
               </>
-            ) : <p className="muted" role="status">Comparing…</p>}
+            ) : <p className="muted" role="status">{t('comparing')}</p>}
             <Row>
-              <Button disabled={!diffs} onClick={saveDiff}><Icon name="download" size={15} />Download difference (PNG)</Button>
-              <Button disabled={!framed} onClick={saveSide}><Icon name="download" size={15} />Download side by side (PNG)</Button>
+              <Button disabled={!diffs} onClick={saveDiff}><Icon name="download" size={15} />{t('downloadDiff')}</Button>
+              <Button disabled={!framed} onClick={saveSide}><Icon name="download" size={15} />{t('downloadSide')}</Button>
             </Row>
           </Panel>
         </>

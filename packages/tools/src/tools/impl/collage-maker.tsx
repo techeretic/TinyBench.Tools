@@ -4,9 +4,17 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as RPointerEvent } from 'react';
 import { Button, Checkbox, ColorInput, Dropzone, ErrorText, Field, IconButton, Note, OkText, Panel, Row, Segmented, Slider, Stack, downloadBlob, formatBytes } from '../../components/ds';
 import {
-  ASPECTS, VIEW, clamp, drawCollage, frameSize, layoutIcon, layoutsFor, panBy, placeCells, type Photo, type View,
+  ASPECTS, VIEW, clamp, drawCollage, frameSize, layoutIcon, layoutName, layoutsFor, panBy, placeCells, type Photo, type View,
 } from '../../lib/collage';
 import { encodeCanvas, type OutType } from '../../lib/image';
+import { fixed } from '../../lib/bytes';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/collage-maker';
+import imageEn from '../../i18n/en/image';
+
+const t = messages('collage-maker', en);
+const ti = messages('image', imageEn);
 
 const MAX = 12;
 const SIZES = [1080, 2048, 4096];
@@ -62,13 +70,13 @@ export default function CollageMaker() {
     setError(''); setResult('');
     const imgs = files.filter((f) => f.type.startsWith('image/') || /\.(avif|heic|heif|bmp)$/i.test(f.name));
     const room = MAX - items.length;
-    if (!imgs.length) { setError('Choose image files.'); return; }
+    if (!imgs.length) { setError(t('chooseImages')); return; }
     const take = imgs.slice(0, room);
     const loaded: Item[] = [];
     for (const f of take) {
-      try { loaded.push(await decode(f)); } catch { setError(`${f.name} couldn’t be opened as an image.`); }
+      try { loaded.push(await decode(f)); } catch { setError(ti('notAnImageNamed', { name: f.name })); }
     }
-    if (imgs.length > room) setError(`A collage holds up to ${MAX} photos; ${imgs.length - room} ${imgs.length - room === 1 ? 'was' : 'were'} left out.`);
+    if (imgs.length > room) setError(t('tooMany', { n: imgs.length - room, max: MAX }));
     const next = [...items, ...loaded];
     setItems(next);
     setOrder(next.map((_, i) => i));
@@ -171,9 +179,9 @@ export default function CollageMaker() {
       drawCollage(c.getContext('2d')!, out.w, out.h, cells, items, order, views, style(out.w, out.h));
       const blob = await encodeCanvas(c, format, 0.92);
       c.width = c.height = 0;
-      downloadBlob(blob, `collage.${format === 'image/png' ? 'png' : 'jpg'}`);
-      setResult(`Saved a ${out.w} × ${out.h} ${format === 'image/png' ? 'PNG' : 'JPEG'} (${formatBytes(blob.size)}) in ${((performance.now() - t0) / 1000).toFixed(1)} s.`);
-    } catch (e) { setError(`Couldn’t save the collage: ${(e as Error).message}`); }
+      downloadBlob(blob, t('collageFile', { ext: format === 'image/png' ? 'png' : 'jpg' }));
+      setResult(t('saved', { w: String(out.w), h: String(out.h), format: format === 'image/png' ? 'PNG' : 'JPEG', size: formatBytes(blob.size), seconds: fixed((performance.now() - t0) / 1000, 1) }));
+    } catch (e) { setError(t('failed', { message: (e as Error).message })); }
     setBusy(false);
   };
 
@@ -183,20 +191,20 @@ export default function CollageMaker() {
   return (
     <Stack>
       <Dropzone sample="photos" accept="image/*,.avif,.heic" onFiles={add}>
-        {n ? <>Add more photos ({n} of {MAX}), or <u>browse</u></> : <>Drop 2 to {MAX} photos, or <u>browse</u></>}
+        {n ? t.rich('dropMore', MARKS, { n, max: MAX }) : t.rich('drop', MARKS, { max: MAX })}
       </Dropzone>
       {error && <ErrorText>{error}</ErrorText>}
-      {n === 1 && <Note>Add at least one more photo to make a collage.</Note>}
+      {n === 1 && <Note>{t('oneMore')}</Note>}
 
       {n >= 2 && (
         <>
           <fieldset className="cm-layouts">
-            <legend>Layout</legend>
-            <div role="radiogroup" aria-label="Layout" className="cm-layout-list">
+            <legend>{t('layout')}</legend>
+            <div role="radiogroup" aria-label={t('layout')} className="cm-layout-list">
               {layouts.map((l) => {
                 const on = l.id === layout.id;
                 return (
-                  <button key={l.id} type="button" role="radio" aria-checked={on} className={`cm-layout${on ? ' on' : ''}`} title={l.name} aria-label={l.name}
+                  <button key={l.id} type="button" role="radio" aria-checked={on} className={`cm-layout${on ? ' on' : ''}`} title={layoutName(l)} aria-label={layoutName(l)}
                     onClick={() => { setLayoutId(l.id); setResult(''); }}>
                     <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" dangerouslySetInnerHTML={{ __html: layoutIcon(l.cells(n, aspects, 1)) }} />
                   </button>
@@ -205,7 +213,7 @@ export default function CollageMaker() {
             </div>
           </fieldset>
           <Row align="end">
-            <Segmented label="Shape" value={aspect} onChange={(v) => { setAspect(v); setResult(''); }} options={ASPECTS.map((a) => ({ value: a.id, label: a.label }))} />
+            <Segmented label={t('shape')} value={aspect} onChange={(v) => { setAspect(v); setResult(''); }} options={ASPECTS.map((a) => ({ value: a.id, label: t(a.name) }))} />
           </Row>
 
           <div className="cm-stage" ref={stage} style={{ aspectRatio: `${ratio}` }}>
@@ -213,47 +221,47 @@ export default function CollageMaker() {
             {shownCells.map((c, i) => (
               <button key={i} type="button" data-cell={i} className={`cm-cell${sel === i ? ' on' : ''}`}
                 style={{ left: `${c.x / 10}%`, top: `${(c.y / (1000 / ratio)) * 100}%`, width: `${c.w / 10}%`, height: `${(c.h / (1000 / ratio)) * 100}%` }}
-                aria-label={`Cell ${i + 1} of ${n}: ${items[order[i]]?.name ?? ''}. Arrow keys move the photo, plus and minus zoom, [ and ] swap it with the previous or next cell.`}
+                aria-label={t('cell', { i: i + 1, total: n, name: items[order[i]]?.name ?? '' })}
                 aria-pressed={sel === i}
                 onFocus={() => setSel(i)} onKeyDown={(e) => onKey(e, i)}
                 onPointerDown={(e) => down(e, i)} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { drag.current = null; }}
                 onWheel={(e) => { if (sel === i) setView(order[i], (v) => ({ ...v, zoom: clamp(v.zoom - e.deltaY / 500, 1, 4) })); }} />
             ))}
           </div>
-          <Note className="muted small">Drag a photo to move it in its cell, or drop it on another cell to swap. With the keyboard: Tab to a cell, then arrows, + and −, [ and ].</Note>
+          <Note className="muted small">{t('howTo')}</Note>
 
           {items[selPhoto] && (
-            <Panel className="stack" aria-label="Selected cell">
+            <Panel className="stack" aria-label={t('selected')}>
               <Row align="end">
-                <Slider id="cm-zoom" label={`Zoom, cell ${sel + 1}`} unit="%" min={100} max={400} step={5} value={Math.round(selView.zoom * 100)}
+                <Slider id="cm-zoom" label={t('zoom', { i: sel + 1 })} unit="%" min={100} max={400} step={5} value={Math.round(selView.zoom * 100)}
                   onValue={(v) => setView(selPhoto, (x) => ({ ...x, zoom: v / 100 }))} />
-                <Button compact onClick={() => swap(sel, sel - 1)} disabled={sel === 0}>Swap with previous</Button>
-                <Button compact onClick={() => swap(sel, sel + 1)} disabled={sel === n - 1}>Swap with next</Button>
-                <Button compact onClick={() => setView(selPhoto, () => VIEW)}>Reset</Button>
+                <Button compact onClick={() => swap(sel, sel - 1)} disabled={sel === 0}>{t('swapPrevious')}</Button>
+                <Button compact onClick={() => swap(sel, sel + 1)} disabled={sel === n - 1}>{t('swapNext')}</Button>
+                <Button compact onClick={() => setView(selPhoto, () => VIEW)}>{tu('reset')}</Button>
               </Row>
             </Panel>
           )}
 
           <Row align="end">
-            <Slider id="cm-gap" label="Spacing" unit="%" min={0} max={6} step={0.1} value={gap} onValue={setGap} />
-            <Slider id="cm-radius" label="Corner radius" unit="%" min={0} max={10} step={0.5} value={radius} onValue={setRadius} />
-            <ColorInput label="Background" value={bg} onValue={setBg} aria-label="Background color" />
-            <Checkbox label="Blur the first photo behind" checked={blurBg} onChange={(e) => setBlurBg(e.target.checked)} />
+            <Slider id="cm-gap" label={t('spacing')} unit="%" min={0} max={6} step={0.1} value={gap} onValue={setGap} />
+            <Slider id="cm-radius" label={t('radius')} unit="%" min={0} max={10} step={0.5} value={radius} onValue={setRadius} />
+            <ColorInput label={ti('background')} value={bg} onValue={setBg} aria-label={t('backgroundColor')} />
+            <Checkbox label={t('blur')} checked={blurBg} onChange={(e) => setBlurBg(e.target.checked)} />
           </Row>
           <Row align="end">
-            <Field label="Size (long side)" htmlFor="cm-size">
+            <Field label={t('longSide')} htmlFor="cm-size">
               <select id="cm-size" value={size} onChange={(e) => setSize(Number(e.target.value))}>
                 {SIZES.map((s) => <option key={s} value={s}>{s} px</option>)}
               </select>
             </Field>
-            <Segmented<OutType> label="Format" value={format} onChange={setFormat} options={[{ value: 'image/jpeg', label: 'JPEG' }, { value: 'image/png', label: 'PNG' }]} />
-            <Button variant="primary" icon="download" onClick={save} disabled={busy}>Download {out.w} × {out.h}</Button>
+            <Segmented<OutType> label={tu('format')} value={format} onChange={setFormat} options={[{ value: 'image/jpeg', label: 'JPEG' }, { value: 'image/png', label: 'PNG' }]} />
+            <Button variant="primary" icon="download" onClick={save} disabled={busy}>{t('download', { w: String(out.w), h: String(out.h) })}</Button>
           </Row>
           {result && <div data-testid="cm-result"><OkText>{result}</OkText></div>}
 
-          <ul className="cm-photos" aria-label="Photos">
+          <ul className="cm-photos" aria-label={t('photos')}>
             {items.map((it, k) => (
-              <li key={k}><span className="cm-name">{it.name}</span> <span className="muted small">{it.w} × {it.h}</span> <IconButton icon="trash" label={`Remove ${it.name}`} onClick={() => remove(k)} /></li>
+              <li key={k}><span className="cm-name">{it.name}</span> <span className="muted small">{it.w} × {it.h}</span> <IconButton icon="trash" label={tu('removeItem', { item: it.name })} onClick={() => remove(k)} /></li>
             ))}
           </ul>
         </>

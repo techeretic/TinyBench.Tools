@@ -1,0 +1,62 @@
+{
+  "drop": "Ein oder mehrere Fotos ablegen oder <u>auswählen</u>",
+  "dropMoreOne": "{name}: weitere ablegen oder <u>auswählen</u>",
+  "dropMore": {
+    "other": "{n} Fotos: weitere ablegen oder <u>auswählen</u>"
+  },
+  "kind": "Art des Wasserzeichens",
+  "text": "Text",
+  "logo": "Logo",
+  "captions": "Text oben und unten",
+  "yourName": "© Dein Name",
+  "newLine": "Ein Zeilenumbruch beginnt eine zweite Zeile.",
+  "topText": "Text oben",
+  "bottomText": "Text unten",
+  "dropLogo": "Dein Logo ablegen (am besten ein PNG mit transparentem Hintergrund) oder <u>auswählen</u>",
+  "dropLogoAnother": "{name}: anderes ablegen oder <u>auswählen</u>",
+  "logoUnreadable": "{name} konnte nicht als Bild gelesen werden.",
+  "fontFailed": "Die Schrift konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
+  "font": "Schriftart",
+  "color": "Farbe",
+  "shadow": "Schatten",
+  "size": "Größe",
+  "opacity": "Deckkraft",
+  "rotation": "Drehung",
+  "position": "Position",
+  "tl": "Oben links",
+  "tc": "Oben mittig",
+  "tr": "Oben rechts",
+  "ml": "Mitte links",
+  "mc": "Mitte",
+  "mr": "Mitte rechts",
+  "bl": "Unten links",
+  "bc": "Unten mittig",
+  "br": "Unten rechts",
+  "tiled": "Über das ganze Foto gekachelt",
+  "spacing": "Abstand",
+  "margin": "Abstand zum Rand",
+  "relative": "Die Größen richten sich nach dem jeweiligen Foto. So sieht das Wasserzeichen auf großen und kleinen Fotos gleich aus.",
+  "preview": "Vorschau von {name} mit Wasserzeichen",
+  "previewFirst": {
+    "other": "Vorschau des ersten Fotos. Die Einstellungen gelten für alle {n}."
+  },
+  "keepNames": "Ursprüngliche Dateinamen behalten (sonst wird „{suffix}“ angehängt)",
+  "suffix": "-wasserzeichen",
+  "working": "Wird bearbeitet …",
+  "workingOn": "Wird bearbeitet … {i} von {total}",
+  "downloadPhoto": "Foto herunterladen",
+  "downloadAll": {
+    "other": "Alle {n} herunterladen (ZIP)"
+  },
+  "saved": "{file} gespeichert ({size}).",
+  "savedZip": {
+    "other": "{n} Fotos in {file} gespeichert ({size})."
+  },
+  "scaledIt": "Es wurde auf 16 Megapixel verkleinert. Mehr können Handy-Browser nicht darstellen.",
+  "scaled": {
+    "one": "{n} wurde auf 16 Megapixel verkleinert. Mehr können Handy-Browser nicht darstellen.",
+    "other": "{n} wurden auf 16 Megapixel verkleinert. Mehr können Handy-Browser nicht darstellen."
+  },
+  "batch": "Fotos in diesem Stapel",
+  "zipFile": "bilder-mit-wasserzeichen.zip"
+}

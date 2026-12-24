@@ -673,6 +673,364 @@ test('heic-raw-converter', async ({ page }) => {
   await clean(page, ...all);
 });
 
+/** A plain picture of any size, made in the page. */
+async function picture(page: Page, name: string, w: number, h: number, box?: string) {
+  const type = name.endsWith('.png') ? 'image/png' : 'image/jpeg';
+  const data = await page.evaluate(([w, h, box, type]) => {
+    const c = document.createElement('canvas');
+    c.width = w as number; c.height = h as number;
+    const g = c.getContext('2d')!;
+    g.fillStyle = '#2050a0'; g.fillRect(0, 0, c.width, c.height);
+    if (box) { g.fillStyle = box as string; g.fillRect(c.width / 4, c.height / 4, c.width / 8, c.height / 8); }
+    return c.toDataURL(type as string).split(',')[1];
+  }, [w, h, box ?? '', type] as const);
+  return { name, mimeType: type, buffer: Buffer.from(data, 'base64') };
+}
+const notAnImage = { name: 'b.txt', mimeType: 'text/plain', buffer: Buffer.from('x') };
+
+test('photo-editor', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'photo-editor');
+  const ok = ['AVIF'];
+  await clean(page, ...ok);
+  await add(page, notAnImage);
+  await expect(page.locator('.error')).toContainText('Çhóósé phótós');
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toContainText('Çóúldñ’t réád broken.png');
+  await clean(page, ...ok);
+  await openInTestLanguage(page, 'photo-editor');
+  await add(page, [file('gps.jpg'), file('blocks.png')]);
+  await expect(page.getByTestId('pe-speed')).toBeVisible({ timeout: 20_000 });
+  await clean(page, ...ok);
+  // Comparing with the original.
+  const hold = button(page, /Hóld tó çómpáré/);
+  await hold.focus();
+  await page.keyboard.down('Space');
+  await expect(page.locator('.pe-badge')).toBeVisible();
+  await clean(page, ...ok);
+  await page.keyboard.up('Space');
+  // Crop & rotate.
+  await page.getByRole('radio').nth(1).click();
+  await expect(page.locator('.crop-box')).toBeVisible();
+  await clean(page, ...ok);
+  await button(page, /Dóñé/).click();
+  // A look of one's own is saved with its name; the ready-made ones have names in the page's language.
+  await button(page, /Ñóír/).click();
+  await expect(button(page, /Ñóír/)).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#pe-preset').fill('Zz');
+  await button(page, /Sávé lóók/).click();
+  await expect(button(page, 'Zz')).toHaveAttribute('aria-pressed', 'true');
+  await expect(button(page, /Délété “Zz”/)).toBeVisible();
+  await clean(page, ...ok);
+  expect(await page.evaluate(() => localStorage.getItem('tb:photo-editor:presets'))).toMatch(/^\[\{"name":"Zz","adjust":\{[a-z":,\d-]+\}\}\]$/);
+  await button(page, /Délété “Zz”/).click();
+  // Color grading files.
+  const cube = async (text: string, said: RegExp | string) => {
+    await page.locator('.pe-file input').setInputFiles({ name: 'zz.cube', mimeType: 'text/plain', buffer: Buffer.from(text) });
+    await expect(page.locator('.tool-root')).toContainText(said);
+    await clean(page, 'LUT', ...ok, '.cube', 'LUT_3D_SIZE');
+  };
+  await cube('LUT_1D_SIZE 4', '1D LÚT');
+  await cube('LUT_3D_SIZE 2\n0 0 zz', '“0 0 zz”');
+  await cube('0 0 0', 'bétwééñ 2 áñd 128');
+  await cube('LUT_3D_SIZE 2\n0 0 0', '8 éñtríés bút hás 1');
+  await cube('LUT_3D_SIZE 2\n' + '0 0 0\n'.repeat(8), 'zz (2³)');
+  // Saving, one and all.
+  expect(await saved(page, /Dówñlóád phótó/)).toMatch(/gps\.édítéd.*jpg/);
+  await expect(page.getByTestId('pe-saved')).toBeVisible();
+  await page.locator('input[type=checkbox]').check();
+  await page.getByRole('radio', { name: 'AVIF' }).click();
+  await clean(page, ...ok);
+  await page.getByRole('radio', { name: 'JPEG' }).click();
+  expect(await saved(page, /Ápplý tó áll 2/)).toMatch(/édítéd-phótós.*zíp/);
+  await expect(page.getByTestId('pe-saved')).toContainText('Sávéd 2');
+  await clean(page, ...ok);
+  // More than 16 megapixels.
+  await openInTestLanguage(page, 'photo-editor');
+  await page.locator('input[type=file]').first().setInputFiles(await picture(page, 'big.jpg', 5000, 3400));
+  await expect(page.getByTestId('pe-speed')).toBeVisible({ timeout: 20_000 });
+  await saved(page, /Dówñlóád phótó/);
+  await expect(page.getByTestId('pe-saved')).toContainText('16 mégápíxéls');
+  await clean(page, ...ok);
+  // A browser without WebGL 2.
+  await openInTestLanguage(page, 'photo-editor');
+  await page.evaluate(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, id: string, ...rest: unknown[]) { return id === 'webgl2' ? null : (get as (...a: unknown[]) => unknown).call(this, id, ...rest); } as typeof get;
+  });
+  await add(page, file('blocks.png'));
+  await expect(page.locator('.error')).toContainText('WébGL 2');
+  await clean(page, ...ok);
+});
+
+test('collage-maker', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'collage-maker');
+  await clean(page);
+  await add(page, notAnImage);
+  await expect(page.locator('.error')).toContainText('Çhóósé ímágé');
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toContainText('broken.png');
+  await clean(page);
+  await add(page, file('blocks.png'));
+  await expect(page.locator('.tool-root')).toContainText('óñé móré phótó');
+  await clean(page);
+  // Every number of photos has layouts of its own.
+  const layouts = page.locator('.cm-layout');
+  for (let n = 2; n <= 12; n++) {
+    await add(page, file(n % 2 ? 'blocks.png' : 'landscape.jpg'));
+    await expect(page.locator('.cm-photos li')).toHaveCount(n);
+    await clean(page);
+  }
+  await layouts.first().click();
+  await add(page, file('blocks.png'));
+  await expect(page.locator('.error')).toContainText('1 wás léft');
+  await clean(page);
+  await add(page, [file('blocks.png'), file('landscape.jpg')]);
+  await expect(page.locator('.error')).toContainText('2 wéré léft');
+  await clean(page);
+  await page.locator('.cm-cell').nth(1).focus();
+  await clean(page);
+  expect(await saved(page, /Dówñlóád 2048/)).toMatch(/çóllágé.*jpg/);
+  await expect(page.getByTestId('cm-result')).toBeVisible();
+  await clean(page);
+});
+
+test('add-text-watermark', async ({ page, errors }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'add-text-watermark');
+  await clean(page);
+  expect(await page.locator('#wm-text').inputValue()).toMatch(/Ýóúr ñámé/);
+  await add(page, notAnImage);
+  await expect(page.locator('.error')).toContainText('ímágés');
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toContainText('broken.png');
+  await clean(page);
+  // It can't be saved either; the browser says why.
+  await button(page, /Dówñlóád phótó/).click();
+  await expect(page.locator('.error')).toContainText('Sóméthíñg wéñt wróñg');
+  await clean(page, 'The source image could not be decoded.');
+  await button(page, /Çléár/).click();
+  await add(page, file('landscape.jpg'));
+  await expect(page.getByTestId('wm-preview')).toBeVisible();
+  await clean(page);
+  expect(await saved(page, /Dówñlóád phótó/)).toMatch(/landscape.*wátérmárkéd.*jpg/);
+  await expect(page.getByTestId('wm-done')).toBeVisible();
+  await clean(page, 'landscape');
+  await page.locator('input[type=checkbox]').nth(1).check(); // tiled
+  await clean(page);
+  const kinds = page.getByRole('radiogroup').first().getByRole('radio');
+  await kinds.nth(1).click(); // a logo
+  await clean(page);
+  const logo = page.locator('input[type=file]').nth(1);
+  await logo.setInputFiles(brokenImage);
+  await expect(page.locator('.error')).toContainText('broken.png');
+  await clean(page);
+  await logo.setInputFiles(file('blocks.png'));
+  await expect(page.locator('.dropzone').nth(1)).toContainText('blocks.png');
+  await clean(page);
+  await kinds.nth(2).click(); // captions
+  await clean(page);
+  // A photo over 16 megapixels, on its own and with others.
+  await button(page, /Çléár/).click();
+  const big = await picture(page, 'big.jpg', 5000, 3400);
+  await page.locator('input[type=file]').first().setInputFiles(big);
+  await saved(page, /Dówñlóád phótó/);
+  await expect(page.getByTestId('wm-done')).toContainText('Ít wás sçáléd');
+  await clean(page, 'big');
+  await add(page, file('blocks.png'));
+  expect(await saved(page, /Dówñlóád áll 2/)).toMatch(/wátérmárkéd-ímágés.*zíp/);
+  await expect(page.getByTestId('wm-done')).toContainText('1 wás sçáléd');
+  await clean(page);
+  await page.locator('input[type=file]').first().setInputFiles(big);
+  await saved(page, /Dówñlóád áll 3/);
+  await expect(page.getByTestId('wm-done')).toContainText('2 wéré sçáléd');
+  await clean(page);
+  // The font can't be downloaded.
+  await page.route('**/vendor/fonts/**', (r) => r.abort());
+  await openInTestLanguage(page, 'add-text-watermark');
+  await expect(page.locator('.error')).toContainText('lóád thé fóñt');
+  await clean(page);
+  allowConsole(errors, /fonts|Failed to load resource/);
+});
+
+test('image-compare', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'image-compare');
+  await clean(page);
+  await add(page, notAnImage);
+  await expect(page.locator('.error')).toContainText('ímágés');
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toContainText('fórmát');
+  await clean(page);
+  const both = async (a: Awaited<ReturnType<typeof picture>>, b: typeof a) => {
+    await page.locator('input[type=file]').first().setInputFiles([a, b]);
+    await expect(page.getByTestId('ic-stats')).toContainText('PSÑR', { timeout: 30_000 });
+    await expect(page.getByTestId('ic-stats')).not.toContainText('…', { timeout: 30_000 });
+  };
+  const plain = await picture(page, 'a.png', 400, 300);
+  const changed = await picture(page, 'b.png', 400, 300, '#ff0000');
+  await both(plain, { ...plain, name: 'c.png' });
+  await expect(page.getByTestId('ic-stats')).toContainText('ídéñtíçál');
+  await clean(page, 'PSNR', 'dB');
+  await both(plain, changed);
+  for (const i of [0, 1, 2, 3]) { await page.getByRole('radiogroup').first().getByRole('radio').nth(i).click(); await clean(page, 'PSNR'); }
+  await expect(page.getByTestId('ic-stats')).toContainText('PSÑR');
+  expect(await saved(page, /Dówñlóád dífféréñçé/)).toMatch(/héát-máp/);
+  await page.getByRole('radiogroup').nth(1).getByRole('radio').nth(1).click();
+  await clean(page, 'PSNR');
+  expect(await saved(page, /Dówñlóád dífféréñçé/)).toMatch(/márkéd/);
+  expect(await saved(page, /Dówñlóád sídé/)).toMatch(/sídé-bý-sídé/);
+  // Two sizes, and more than 16 megapixels.
+  await both(plain, await picture(page, 'd.png', 300, 300));
+  await expect(page.locator('.tool-root')).toContainText('400 × 300 áñd 300 × 300');
+  await clean(page, 'PSNR');
+  const big = await picture(page, 'big.png', 5000, 3400);
+  await both(big, big);
+  await expect(page.locator('.tool-root')).toContainText('16 mégápíxéls');
+  await clean(page, 'PSNR');
+});
+
+test('image-compare: every verdict is in the message file', async () => {
+  const { verdict } = await import('../src/lib/image-compare');
+  const en = (await import('../src/i18n/en/image-compare')).default;
+  const s = { width: 1, height: 1, mismatchPct: 0, psnr: 50, ms: 0 };
+  const said = [[0, 0, 1], [3, 0, 1], [90, 9, 0.99], [90, 9, 0.95], [90, 9, 0.5]].map(([maxDelta, mismatched, ssim]) => en[verdict({ ...s, maxDelta, mismatched, ssim })]);
+  expect(said).toEqual([
+    'The images are identical, pixel for pixel.', 'No visible difference: the pixels differ only slightly, below the threshold.',
+    'Very close: small differences, hard to see.', 'Similar, with some visible differences.', 'Clearly different.',
+  ]);
+});
+
+test('image-splitter', async ({ page }) => {
+  await openInTestLanguage(page, 'image-splitter');
+  await clean(page);
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page);
+  await add(page, file('blocks.png')); // 200 × 100
+  await expect(page.getByTestId('sp-summary')).toContainText('9 tílés');
+  await expect(page.getByTestId('sp-summary')).toContainText('1 píxél lárgér');
+  await clean(page);
+  expect(await saved(page, /Dówñlóád tílés/)).toMatch(/blocks-3x3.*zíp/);
+  await expect(page.getByTestId('sp-done')).toContainText('9 tílés');
+  await clean(page);
+  await page.locator('#sp-gutter').fill('2000');
+  await expect(page.locator('.error')).toContainText('tóó wídé');
+  await clean(page);
+  // Sprites: some empty frames, only empty ones, and none.
+  await page.getByRole('radiogroup').nth(1).getByRole('radio').nth(1).click();
+  const sheet = await page.evaluate(() => {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 64;
+    c.getContext('2d')!.fillRect(0, 0, 64, 64);
+    return c.toDataURL('image/png').split(',')[1];
+  });
+  await page.locator('input[type=file]').first().setInputFiles({ name: 'sheet.png', mimeType: 'image/png', buffer: Buffer.from(sheet, 'base64') });
+  await expect(page.getByTestId('sp-summary')).toContainText('2 frámés');
+  await clean(page);
+  expect(await saved(page, /Dówñlóád tílés/)).toMatch(/sheet-frámés.*zíp/);
+  await expect(page.getByTestId('sp-done')).toContainText('1 émptý frámé wás');
+  await clean(page);
+  await page.locator('#sp-offsetX').fill('64');
+  await button(page, /Dówñlóád tílés/).click();
+  await expect(page.locator('.error')).toContainText('Évérý frámé');
+  await clean(page);
+  await page.locator('#sp-frameW').fill('900');
+  await expect(page.getByTestId('sp-summary')).toContainText('0 frámés');
+  await clean(page);
+  // Join.
+  await page.getByRole('radiogroup').first().getByRole('radio').nth(1).click();
+  await clean(page);
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toContainText('broken.png');
+  await add(page, [file('blocks.png'), file('landscape.jpg')]);
+  await expect(page.locator('.jn-list li')).toHaveCount(2);
+  await clean(page);
+  expect(await saved(page, /Dówñlóád jóíñéd/)).toMatch(/jóíñéd-vértíçál.*png/);
+  await expect(page.getByTestId('jn-done')).toBeVisible();
+  await page.getByRole('radiogroup').nth(1).getByRole('radio').nth(1).click();
+  await clean(page);
+  expect(await saved(page, /Dówñlóád jóíñéd/)).toMatch(/jóíñéd-hórízóñtál.*png/);
+  await clean(page);
+  const wide = await picture(page, 'big.jpg', 5000, 3000);
+  await page.locator('input[type=file]').first().setInputFiles([wide, wide]);
+  await page.getByRole('radiogroup').nth(2).getByRole('radio').nth(1).click(); // keep sizes
+  await expect(page.locator('.tool-root')).toContainText('sávéd át');
+  await clean(page);
+});
+
+test('screenshot-beautifier', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openInTestLanguage(page, 'screenshot-beautifier');
+  const ok = ['example.com'];
+  await clean(page, ...ok);
+  // The clipboard: closed, without an image, and with one.
+  const clipboard = (types: string) => page.evaluate((types) => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      read: async () => { if (types === 'closed') throw new Error('no'); return [{ types: [types], getType: async () => (await new Promise<Blob>((r) => { const c = document.createElement('canvas'); c.width = 1400; c.height = 900; c.toBlob((b) => r(b!)); })) }]; },
+      write: async (items: ClipboardItem[]) => { if (types === 'closed') throw new Error('no'); await items[0].getType('image/png'); },
+    } });
+  }, types);
+  const paste = button(page, /Pásté fróm/);
+  await clipboard('closed');
+  await paste.click();
+  await expect(page.locator('.error')).toContainText('réádíñg');
+  await clean(page, ...ok);
+  await clipboard('text/plain');
+  await paste.click();
+  await expect(page.locator('.error')).toContainText('ñó ímágé');
+  await clean(page, ...ok);
+  await add(page, brokenImage);
+  await expect(page.locator('.error')).toContainText('ópéñéd');
+  await clean(page, ...ok);
+  await clipboard('image/png');
+  await paste.click();
+  const canvas = page.getByTestId('sb-preview');
+  await expect(canvas).toBeVisible();
+  await clean(page, ...ok);
+  await button(page, /Çópý ímágé/).click();
+  await expect(page.getByTestId('sb-status')).toContainText('Çópíéd');
+  await clean(page, ...ok);
+  await clipboard('closed');
+  await button(page, /Çópý ímágé/).click();
+  await expect(page.locator('.error')).toContainText('çópýíñg');
+  await clean(page, ...ok);
+  expect(await saved(page, /Dówñlóád PÑG/)).toMatch(/sçrééñshót.*stýléd@2x.*pñg/);
+  await expect(page.getByTestId('sb-status')).toContainText('Sávéd');
+  await clean(page, ...ok);
+  await page.getByRole('radio', { name: '3×' }).click();
+  // Everything that can be drawn.
+  const tools = page.getByRole('radiogroup').nth(1).getByRole('radio');
+  for (let i = 0; i < 6; i++) {
+    await tools.nth(i).click();
+    await canvas.scrollIntoViewIfNeeded();
+    const b = (await canvas.boundingBox())!;
+    await page.mouse.move(b.x + b.width * 0.3, b.y + b.height * (0.3 + i * 0.08));
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width * 0.5, b.y + b.height * (0.35 + i * 0.08), { steps: 3 });
+    await page.mouse.up();
+    await expect(page.locator('.chips .chip')).toHaveCount(i + 1);
+    await clean(page, ...ok);
+  }
+  await expect(page.locator('.chips .chip').nth(2)).toContainText('Lóók héré');
+  // Backgrounds and frames.
+  const backgrounds = page.getByRole('radiogroup').nth(2).getByRole('radio');
+  for (const i of [1, 3, 2]) { await backgrounds.nth(i).click(); await clean(page, ...ok); }
+  await page.locator('.pe-file input').setInputFiles(brokenImage);
+  await expect(page.locator('.error')).toContainText('báçkgróúñd');
+  await page.locator('.pe-file input').setInputFiles(file('blocks.png'));
+  await expect(page.locator('.pe-file')).toContainText('Çháñgé');
+  await clean(page, ...ok);
+  await page.locator('#sb-shadow').selectOption('Glow'); // saved by id
+  await page.getByRole('radiogroup').nth(3).getByRole('radio').nth(1).click();
+  await clean(page, ...ok);
+  // More than 16 megapixels.
+  await page.locator('input[type=file]').first().setInputFiles(await picture(page, 'big.jpg', 5000, 3400));
+  await expect(page.locator('.tool-root')).toContainText('16 mégápíxéls');
+  await clean(page, ...ok);
+});
+
 test('json-formatter', async ({ page }) => {
   await openInTestLanguage(page, 'json-formatter');
   await clean(page);

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
 import { Button, Fixed, Grid2, Panel, Row, Stack } from '../../components/ds';
-import { GRADIENTS as PRESETS, type GradientKind as Kind } from '../../lib/design-presets';
+import { GRADIENTS as PRESETS, presetName, type GradientKind as Kind } from '../../lib/design-presets';
 
 interface Stop { id: number; color: string; pos: number }
 
@@ -60,7 +60,7 @@ export default function GradientGenerator() {
           )}
           <div className="chips flush">
             {PRESETS.map((p) => <button key={p.name} type="button" className="chip u-p-4px-10px-4px-4px-b-0-cur-pointer" onClick={() => load(p)}>
-              <span style={{ width: 22, height: 22, borderRadius: 6, background: `linear-gradient(135deg, ${p.stops.map(([c, n]) => `${c} ${n}%`).join(', ')})` }} />{p.name}</button>)}
+              <span style={{ width: 22, height: 22, borderRadius: 6, background: `linear-gradient(135deg, ${p.stops.map(([c, n]) => `${c} ${n}%`).join(', ')})` }} />{presetName(p.name)}</button>)}
           </div>
         </Panel>
         <Panel className="stack">

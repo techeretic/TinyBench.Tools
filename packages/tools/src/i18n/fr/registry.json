@@ -1185,6 +1185,285 @@
           "a": "Le HEIC utilise le codec vidéo HEVC, que la plupart des navigateurs n’intègrent pas en dehors des appareils Apple. Cet outil apporte son propre décodeur open source et fonctionne donc dans tout navigateur moderne."
         }
       ]
+    },
+    "photo-editor": {
+      "name": "Retouche photo",
+      "summary": "Retouchez des photos avec des réglages en direct, des styles et un étalonnage des couleurs, puis enregistrez en JPEG, PNG, WebP ou AVIF.",
+      "description": "Un outil de retouche photo gratuit qui fonctionne dans votre navigateur. Réglez l’exposition, le contraste, les hautes lumières, les ombres, la balance des blancs, la saturation, la netteté, la clarté, le vignettage et le grain avec des curseurs qui réagissent en direct, même sur de grandes photos, car c’est votre puce graphique qui fait le travail. Partez d’un des styles fournis ou de ceux que vous avez enregistrés, ajoutez un étalonnage des couleurs avec une LUT .cube, recadrez, pivotez et comparez avec l’original. Appliquez les mêmes retouches à tout un lot et téléchargez un ZIP. Vos photos ne quittent jamais votre appareil.",
+      "keywords": [
+        "retouche photo",
+        "retouche photo en ligne",
+        "retouche photo gratuit",
+        "éditeur photo",
+        "éditeur de photos en ligne",
+        "modifier une photo",
+        "retoucher une photo",
+        "régler luminosité contraste",
+        "filtre photo",
+        "balance des blancs",
+        "appliquer une lut photo",
+        "lut cube",
+        "retoucher plusieurs photos",
+        "exposition photo",
+        "vignettage",
+        "effet argentique",
+        "photo noir et blanc",
+        "convertir en avif"
+      ],
+      "howTo": [
+        "Déposez une ou plusieurs photos.",
+        "Choisissez un style ou déplacez les curseurs ; utilisez « Maintenir pour comparer » pour voir l’original. « Recadrer et pivoter » est un mode situé en haut.",
+        "Choisissez le format et la qualité, puis téléchargez la photo, ou appliquez les mêmes retouches à toutes les photos dans un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Mes photos sont-elles envoyées quelque part ?",
+          "a": "Non. La retouche et l’enregistrement se font dans votre navigateur : les photos restent sur votre appareil. L’outil fonctionne hors connexion une fois la page chargée."
+        },
+        {
+          "q": "Les données de prise de vue sont-elles conservées ?",
+          "a": "Par défaut, la photo enregistrée ne contient ni données de prise de vue ni localisation. Cochez « Conserver les données de prise de vue » pour les copier dans les fichiers JPEG (la miniature intégrée, qui montrerait encore la photo non retouchée, n’est pas reprise)."
+        },
+        {
+          "q": "Qu’est-ce qu’une LUT .cube ?",
+          "a": "Une table de correspondance des couleurs : un fichier qui associe à chaque couleur une nouvelle couleur, utilisé pour l’étalonnage dans les logiciels de vidéo et de photo. Beaucoup de styles gratuits et payants sont fournis sous forme de fichiers .cube. Ajoutez-en un et réglez son intensité."
+        },
+        {
+          "q": "Y a-t-il une limite de taille ?",
+          "a": "Les photos enregistrées sont limitées à environ 16 mégapixels, le maximum que le navigateur d’un iPhone peut dessiner ; les photos plus grandes sont réduites à cette taille, et l’outil vous le signale. L’aperçu est toujours en direct."
+        }
+      ]
+    },
+    "collage-maker": {
+      "name": "Créer un collage photo",
+      "summary": "Faites un collage de 2 à 12 photos : grilles, mosaïques et bandes, jusqu’à 4096 px.",
+      "description": "Déposez de 2 à 12 photos et disposez-les en grille, en mosaïque qui respecte la forme de chaque photo, en bande ou selon l’une des nombreuses dispositions prêtes à l’emploi. Choisissez carré, 4:5, 9:16 pour les stories ou 16:9, puis faites glisser les photos pour les cadrer ou les échanger, zoomez sur chacune et réglez l’espacement, les coins arrondis et un arrière-plan uni ou flouté. Téléchargez un PNG ou un JPEG jusqu’à 4096 pixels sur le côté le plus long. Vos photos ne quittent jamais votre appareil.",
+      "keywords": [
+        "collage photo",
+        "créer un collage photo",
+        "faire un collage photo",
+        "collage photo gratuit",
+        "collage photo en ligne",
+        "montage photo",
+        "pêle-mêle photo",
+        "assembler des photos",
+        "grille de photos",
+        "mosaïque de photos",
+        "collage story",
+        "collage sans filigrane",
+        "bande de photos"
+      ],
+      "howTo": [
+        "Déposez de 2 à 12 photos (vous pourrez en ajouter ensuite).",
+        "Choisissez une disposition et un format. Faites glisser chaque photo pour la cadrer, ou déposez-la sur une autre case pour les échanger ; zoomez avec le curseur, la molette de la souris ou + et −.",
+        "Réglez l’espacement, le rayon des coins et l’arrière-plan, choisissez la taille et le format du fichier, puis téléchargez."
+      ],
+      "faq": [
+        {
+          "q": "Mes photos sont-elles envoyées quelque part ?",
+          "a": "Non. Le collage est dessiné dans votre navigateur et enregistré directement sur votre appareil."
+        },
+        {
+          "q": "Puis-je l’utiliser au clavier ?",
+          "a": "Oui. Allez jusqu’à une case avec Tab, puis utilisez les flèches pour déplacer la photo, + et − pour zoomer, et [ et ] pour l’échanger avec la case précédente ou suivante. Les dispositions, les formats et les réglages sont des boutons et des champs ordinaires."
+        },
+        {
+          "q": "Quelle est la taille du résultat ?",
+          "a": "Vous choisissez 1080, 2048 ou 4096 pixels pour le côté le plus long ; le côté court dépend du format choisi. 4096 est la plus grande taille que certains téléphones peuvent dessiner."
+        },
+        {
+          "q": "Y a-t-il un filigrane ?",
+          "a": "Pas de filigrane et pas d’inscription."
+        },
+        {
+          "q": "Que fait la disposition Mosaïque ?",
+          "a": "Elle place les photos en rangées en gardant leurs proportions, et choisit le nombre de rangées qui remplit le cadre en recadrant le moins possible."
+        }
+      ]
+    },
+    "add-text-watermark": {
+      "name": "Ajouter un filigrane ou du texte à une photo",
+      "summary": "Ajoutez un filigrane (texte ou logo), une mention de copyright ou des textes en haut et en bas, sur une photo ou tout un lot.",
+      "description": "Ajoutez un filigrane à vos photos avant de les partager : votre nom, une mention de copyright, un site web ou votre logo. Placez-le dans un coin, au centre ou répété sur toute la photo, et réglez sa taille, son opacité, sa rotation, sa police, sa couleur et son ombre. Les tailles sont relatives à chaque photo : le filigrane a donc le même aspect sur toutes les photos d’un lot, quelle que soit leur taille. Déposez une photo ou une centaine, puis téléchargez-les toutes dans un ZIP, avec leur nom d’origine ou un suffixe. Un autre mode ajoute un texte blanc en gras en haut et en bas. Toutes les écritures fonctionnent, avec les polices déjà incluses dans ce site. Tout se passe dans votre navigateur : vos photos ne quittent jamais votre appareil.",
+      "keywords": [
+        "filigrane photo",
+        "ajouter un filigrane sur une photo",
+        "mettre un filigrane sur une photo",
+        "filigrane photo gratuit",
+        "filigrane en ligne",
+        "ajouter du texte sur une photo",
+        "écrire sur une photo",
+        "ajouter un logo sur une photo",
+        "copyright photo",
+        "signature photo",
+        "filigraner plusieurs photos",
+        "créer un mème",
+        "watermark photo"
+      ],
+      "howTo": [
+        "Déposez une ou plusieurs photos.",
+        "Choisissez un texte, un logo ou des textes en haut et en bas. Saisissez ensuite le texte ou ajoutez le logo, puis réglez la position (un coin, le centre ou répété), la taille, l’opacité, la rotation, la police et la couleur en regardant l’aperçu.",
+        "Téléchargez la photo, ou toutes les photos dans un ZIP, avec leur nom d’origine ou « -filigrane » en plus."
+      ],
+      "faq": [
+        {
+          "q": "Mes photos sont-elles envoyées quelque part ?",
+          "a": "Non. Le filigrane est dessiné dans votre navigateur et les photos ne quittent jamais votre appareil. Le seul téléchargement est un petit fichier de police lorsque vous écrivez dans une nouvelle écriture."
+        },
+        {
+          "q": "Le filigrane aura-t-il le même aspect sur des photos de tailles différentes ?",
+          "a": "Oui. La taille, la distance du bord et l’espacement sont définis en proportion de chaque photo : un lot de grandes et de petites photos garde donc le même aspect."
+        },
+        {
+          "q": "La qualité et le format de la photo sont-ils conservés ?",
+          "a": "Les photos JPEG, PNG et WebP sont enregistrées dans le même format et en taille réelle (JPEG et WebP avec une qualité de 92 %). Les autres formats, comme HEIC ou AVIF, sont enregistrés en JPEG. Les photos de plus de 16 mégapixels sont réduites à 16, le maximum que les navigateurs de téléphone peuvent dessiner, et l’outil vous le signale."
+        },
+        {
+          "q": "Puis-je utiliser mon logo ?",
+          "a": "Oui. Choisissez « Logo » et déposez-en une image. Un PNG à fond transparent donne le meilleur résultat. Vous pouvez le placer, le redimensionner, le rendre plus transparent, le faire pivoter et le répéter, comme un texte."
+        },
+        {
+          "q": "Combien de photos puis-je traiter à la fois ?",
+          "a": "Autant que vous voulez. Elles sont traitées deux par deux et ajoutées au ZIP dès qu’elles sont prêtes : un lot de 50 grandes photos passe donc sans saturer la mémoire."
+        }
+      ]
+    },
+    "image-compare": {
+      "name": "Comparer deux images",
+      "summary": "Comparez deux images avec un curseur avant/après, côte à côte, superposées ou avec une carte des pixels différents, avec SSIM et PSNR.",
+      "description": "Voyez exactement ce qui a changé entre deux images. Faites glisser un curseur avant/après, affichez-les côte à côte, superposez-les en transparence ou montrez la différence : une carte de chaleur qui indique à quel point chaque pixel a changé, ou les pixels différents marqués comme le font les tests de captures d’écran. Vous obtenez la part de pixels différents, le SSIM (à quel point elles se ressemblent) et le PSNR (la quantité de bruit ajoutée). Vous pouvez ainsi vérifier ce que coûte un réglage de compression, repérer un changement visuel imprévu dans une capture ou voir ce qu’une retouche a modifié. Les images de tailles différentes sont ajustées ou alignées en haut à gauche. Téléchargez la différence ou une image côte à côte à partager. Les deux images restent sur votre appareil.",
+      "keywords": [
+        "comparer deux images",
+        "comparer des images",
+        "comparer deux photos",
+        "différence entre deux images",
+        "avant après photo",
+        "comparateur d’images en ligne",
+        "comparer des images côte à côte",
+        "différence de pixels",
+        "comparer des captures d’écran",
+        "calculer le ssim",
+        "calculer le psnr",
+        "comparer la qualité de compression",
+        "trouver les différences"
+      ],
+      "howTo": [
+        "Déposez la première image (avant) et la seconde (après), ou les deux à la fois.",
+        "Passez du curseur aux vues côte à côte, superposées et différence, et lisez la part de pixels différents, le SSIM et le PSNR.",
+        "Réglez le seuil pour ignorer les changements infimes, puis téléchargez la différence ou un PNG côte à côte."
+      ],
+      "faq": [
+        {
+          "q": "Mes images sont-elles envoyées quelque part ?",
+          "a": "Non. Les images sont comparées dans votre navigateur et ne quittent jamais votre appareil."
+        },
+        {
+          "q": "Que signifient SSIM et PSNR ?",
+          "a": "Le SSIM (similarité structurelle) note la ressemblance entre deux images, de 0 à 1 ; au-dessus de 0,98 environ, la différence est généralement invisible. Le PSNR (rapport signal sur bruit de crête) mesure à quel point les pixels ont changé, en décibels ; au-dessus de 40 dB, c’est excellent, et de 30 à 40 dB, c’est bon. Deux images identiques ont un SSIM de 1 et un PSNR infini."
+        },
+        {
+          "q": "Comment la part de pixels différents est-elle calculée ?",
+          "a": "Avec la même méthode que les outils courants de test de captures d’écran : un pixel compte quand sa différence de couleur dépasse le seuil (0,1 par défaut, sur une échelle où noir contre blanc vaut 1). Les bords lissés, qui varient légèrement d’un logiciel à l’autre, sont ignorés sauf si vous choisissez de les compter."
+        },
+        {
+          "q": "Et si les images n’ont pas la même taille ?",
+          "a": "Choisissez d’ajuster la seconde image à la taille de la première, par exemple pour une copie redimensionnée ou recompressée, ou d’aligner les deux en haut à gauche en taille réelle, par exemple pour deux captures dont une page s’est allongée. Les zones couvertes par une seule image comptent comme différentes."
+        },
+        {
+          "q": "Comment comparer la qualité de compression ?",
+          "a": "Compressez une photo avec Compresser des images, puis déposez ici l’original et la copie compressée. La carte de chaleur montre où des détails ont été perdus, et le SSIM et le PSNR l’expriment en chiffres."
+        }
+      ]
+    },
+    "image-splitter": {
+      "name": "Découper et assembler des images",
+      "summary": "Découpez une image en grille, en vues de carrousel ou en images de planche de sprites, ou assemblez plusieurs images en une seule.",
+      "description": "Découpez une image en grille pour un carrousel continu ou un profil, en bandes égales, ou en morceaux pour imprimer une affiche sur plusieurs pages. L’aperçu montre chaque découpe, et vous pouvez laisser de côté une bande entre les morceaux pour que l’image reste alignée quand ils sont affichés avec des espaces. Découpez une planche de sprites selon la taille des images, le décalage et l’espacement, sans les images vides. Les morceaux sont numérotés dans l’ordre de lecture ou par ligne et colonne, et se téléchargent dans un ZIP de fichiers PNG (exacts au pixel près), JPEG ou WebP. Le second mode fait l’inverse : il assemble des images de haut en bas ou côte à côte en une seule longue image, avec un espace et une couleur de fond. Rien n’est envoyé.",
+      "keywords": [
+        "découper une image",
+        "découper une image en plusieurs parties",
+        "découper une image en grille",
+        "découper une image en 9",
+        "découper une photo pour un carrousel",
+        "carrousel continu",
+        "grille de photos pour profil",
+        "découper une planche de sprites",
+        "imprimer une affiche sur plusieurs feuilles",
+        "assembler des images",
+        "fusionner des images",
+        "coller deux photos ensemble",
+        "assembler des images verticalement",
+        "réunir plusieurs photos en une"
+      ],
+      "howTo": [
+        "Déposez une image et choisissez une grille (3 × 3, 1 × 3 pour un carrousel, ou vos propres lignes et colonnes) ou les images d’une planche de sprites.",
+        "Vérifiez les lignes de découpe dans l’aperçu ; ajoutez une marge si les morceaux seront affichés avec des espaces, puis choisissez le format et les noms des fichiers.",
+        "Téléchargez les morceaux dans un ZIP. Pour faire l’inverse, passez à « Assembler des images », déposez-en plusieurs et téléchargez une seule image."
+      ],
+      "faq": [
+        {
+          "q": "Mes images sont-elles envoyées quelque part ?",
+          "a": "Non. La découpe et l’assemblage se font dans votre navigateur, et vos images ne quittent jamais votre appareil."
+        },
+        {
+          "q": "Les morceaux s’aligneront-ils exactement ?",
+          "a": "Oui. Chaque découpe tombe sur un pixel entier et aucun morceau n’est redimensionné : remis ensemble, les morceaux PNG redonnent l’original au pixel près. Quand la taille ne se divise pas exactement, certains morceaux ont un pixel de plus."
+        },
+        {
+          "q": "À quoi sert la marge entre morceaux ?",
+          "a": "Certaines applications affichent les publications en grille avec un léger espace entre elles, et les morceaux imprimés peuvent perdre une marge. Ce réglage laisse de côté une bande de cette largeur entre les morceaux : l’image se poursuit naturellement d’un morceau à l’autre au lieu de sembler décalée."
+        },
+        {
+          "q": "Comment publier un carrousel continu ?",
+          "a": "Prenez une image large, choisissez 1 × 3 (ou 1 × le nombre de vues voulu), téléchargez, puis publiez les morceaux numérotés dans l’ordre. Pour un carrousel carré, l’image doit être trois fois plus large que haute."
+        },
+        {
+          "q": "Peut-il découper des planches de sprites ?",
+          "a": "Oui. Choisissez « Images d’une planche de sprites » et indiquez la taille d’une image, le décalage de la première et l’espacement éventuel entre elles. Les images vides, entièrement transparentes, peuvent être ignorées."
+        }
+      ]
+    },
+    "screenshot-beautifier": {
+      "name": "Embellir des captures d’écran",
+      "summary": "Collez une capture d’écran, ajoutez un fond, une marge, une ombre et un cadre de fenêtre, puis copiez-la ou téléchargez-la.",
+      "description": "Rendez vos captures d’écran prêtes à partager. Collez-en une avec ⌘V ou Ctrl+V : elle est placée sur un dégradé, avec une marge, des coins arrondis et une ombre douce. Copiez ensuite le résultat directement dans le presse-papiers. Remplacez le fond par une couleur ou votre propre image, ajoutez un cadre de fenêtre clair ou sombre, choisissez une taille pour les réseaux sociaux ou les diapositives, masquez, floutez ou pixelisez ce qui est privé, dessinez des flèches, des cadres et du texte, et ajoutez un filigrane. L’outil enregistre un PNG net en 1×, 2× ou 3×. Tout se passe dans votre navigateur.",
+      "keywords": [
+        "embellir une capture d’écran",
+        "améliorer une capture d’écran",
+        "fond pour capture d’écran",
+        "cadre pour capture d’écran",
+        "mockup capture d’écran",
+        "ombre sur une capture d’écran",
+        "belle capture d’écran",
+        "retoucher une capture d’écran",
+        "flouter une capture d’écran",
+        "pixeliser une capture d’écran",
+        "annoter une capture d’écran",
+        "capture de code avec fond"
+      ],
+      "howTo": [
+        "Collez une capture d’écran (⌘V ou Ctrl+V) ou déposez une image. Elle est mise en forme aussitôt.",
+        "Réglez le fond, la marge, les coins, l’ombre, le cadre et la taille ; faites glisser sur la capture pour masquer, flouter, pixeliser, encadrer, pointer ou écrire.",
+        "Copiez l’image pour la coller où vous voulez, ou téléchargez le PNG."
+      ],
+      "faq": [
+        {
+          "q": "Ma capture d’écran est-elle envoyée quelque part ?",
+          "a": "Non. Elle est mise en forme dans votre navigateur, et la copie utilise votre propre presse-papiers. Rien n’est envoyé nulle part."
+        },
+        {
+          "q": "Le texte de ma capture restera-t-il net ?",
+          "a": "Oui. Les captures des écrans haute densité (la plupart des ordinateurs portables et des téléphones) sont prises en 2× ; enregistrées en 2×, elles conservent chaque pixel à l’identique. Choisissez « Écran standard » pour les captures faites sur un écran 1×."
+        },
+        {
+          "q": "Un texte flouté est-il sûr ?",
+          "a": "Flouter et pixeliser modifient les pixels de l’image enregistrée, et les pixels d’origine n’y sont pas conservés. Il reste toutefois des traces des formes, à partir desquelles on peut parfois retrouver un texte court, comme un numéro. Pour toute donnée sensible, utilisez « Cadre opaque » : rien de ce qui se trouvait dessous ne figure dans l’image enregistrée."
+        },
+        {
+          "q": "Quelles tailles puis-je obtenir ?",
+          "a": "Ajustée (seulement la marge choisie), carrée, portrait 4:5, 16:9 pour les diapositives et la vidéo, 9:16 pour les stories, 4:3, et une forme large de carte de lien. La capture est centrée et le fond remplit le reste."
+        }
+      ]
     }
   }
 }

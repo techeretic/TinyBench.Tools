@@ -1139,6 +1139,285 @@
           "a": "HEIC verwendet den Video-Codec HEVC, den die meisten Browser außerhalb von Apple-Geräten nicht enthalten. Dieses Tool bringt einen eigenen Open-Source-Decoder mit und funktioniert deshalb in jedem modernen Browser."
         }
       ]
+    },
+    "photo-editor": {
+      "name": "Fotos bearbeiten",
+      "summary": "Bearbeite Fotos mit Live-Reglern, Looks und Farblooks und speichere sie als JPEG, PNG, WebP oder AVIF.",
+      "description": "Eine kostenlose Fotobearbeitung, die in deinem Browser läuft. Passe Belichtung, Kontrast, Lichter, Tiefen, Weißabgleich, Sättigung, Schärfe, Klarheit, Vignette und Körnung mit Reglern an, die sofort wirken, auch bei großen Fotos, denn die Arbeit übernimmt dein Grafikchip. Beginne mit einem der fertigen Looks oder einem selbst gespeicherten, gib dem Foto mit einer .cube-LUT einen Farblook, schneide zu, drehe und vergleiche mit dem Original. Wende dieselbe Bearbeitung auf viele Fotos an und lade ein ZIP herunter. Deine Fotos verlassen nie dein Gerät.",
+      "keywords": [
+        "fotos bearbeiten",
+        "fotobearbeitung online",
+        "bilder bearbeiten",
+        "bildbearbeitung online",
+        "bildbearbeitung kostenlos",
+        "fotobearbeitung kostenlos",
+        "helligkeit und kontrast ändern",
+        "fotofilter",
+        "weißabgleich",
+        "lut auf foto anwenden",
+        "cube lut",
+        "mehrere fotos bearbeiten",
+        "belichtung korrigieren",
+        "vignette",
+        "filmkorn",
+        "foto schwarz weiß",
+        "in avif umwandeln"
+      ],
+      "howTo": [
+        "Lege ein oder mehrere Fotos ab.",
+        "Wähle einen Look oder bewege die Regler. Mit „Zum Vergleichen gedrückt halten“ siehst du das Original. „Zuschneiden und drehen“ ist ein eigener Modus ganz oben.",
+        "Wähle Format und Qualität und lade das Foto herunter, oder wende dieselbe Bearbeitung auf alle Fotos an und lade sie als ZIP herunter."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Fotos hochgeladen?",
+          "a": "Nein. Bearbeiten und Speichern passieren in deinem Browser, die Fotos bleiben also auf deinem Gerät. Sobald die Seite geladen ist, funktioniert es auch offline."
+        },
+        {
+          "q": "Bleiben die Kameradaten erhalten?",
+          "a": "Normalerweise enthält das gespeicherte Foto weder Kameradaten noch Standort. Setze ein Häkchen bei „Kameradaten behalten“, um sie in JPEG-Dateien zu übernehmen (die eingebettete Miniaturansicht, die noch das unbearbeitete Foto zeigen würde, wird weggelassen)."
+        },
+        {
+          "q": "Was ist eine .cube-LUT?",
+          "a": "Eine Farbtabelle: eine Datei, die jeder Farbe eine neue zuordnet. Video- und Fotoprogramme erzeugen damit Farblooks. Viele kostenlose und kostenpflichtige Looks gibt es als .cube-Dateien. Füge eine hinzu und stelle ihre Stärke ein."
+        },
+        {
+          "q": "Gibt es eine Größengrenze?",
+          "a": "Gespeicherte Fotos haben höchstens etwa 16 Megapixel, mehr kann der Browser eines iPhones nicht darstellen. Größere Fotos werden darauf verkleinert, und das Tool sagt es dir. Die Vorschau ist immer live."
+        }
+      ]
+    },
+    "collage-maker": {
+      "name": "Fotocollage erstellen",
+      "summary": "Erstelle eine Collage aus 2 bis 12 Fotos: Raster, Mosaik oder Fotostreifen, bis 4096 px.",
+      "description": "Lege 2 bis 12 Fotos ab und ordne sie als Raster, als Mosaik, das die Form jedes Fotos beibehält, als Fotostreifen oder in einem der vielen festen Layouts an. Wähle Quadrat, 4:5, 9:16 für Storys oder 16:9. Ziehe die Fotos dann zurecht oder tausche sie, zoome in jedes einzelne und stelle Abstand, runde Ecken und einen farbigen oder unscharfen Hintergrund ein. Lade ein PNG oder JPEG mit bis zu 4096 Pixeln auf der langen Seite herunter. Deine Fotos verlassen nie dein Gerät.",
+      "keywords": [
+        "fotocollage erstellen",
+        "collage erstellen",
+        "fotocollage",
+        "collage maker",
+        "fotocollage kostenlos",
+        "collage online erstellen",
+        "bilder zusammenfügen",
+        "fotos zusammenfügen",
+        "fotoraster",
+        "fotomosaik",
+        "collage für story",
+        "bildercollage",
+        "collage ohne wasserzeichen",
+        "fotostreifen"
+      ],
+      "howTo": [
+        "Lege 2 bis 12 Fotos ab (weitere kannst du später hinzufügen).",
+        "Wähle ein Layout und eine Form. Ziehe jedes Foto zurecht oder lege es auf einem anderen Feld ab, um beide zu tauschen. Zoome mit dem Regler, dem Mausrad oder + und −.",
+        "Stelle Abstand, Eckenradius und Hintergrund ein, wähle Größe und Format und lade die Collage herunter."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Fotos hochgeladen?",
+          "a": "Nein. Die Collage wird in deinem Browser gezeichnet und direkt auf deinem Gerät gespeichert."
+        },
+        {
+          "q": "Kann ich es mit der Tastatur bedienen?",
+          "a": "Ja. Gehe mit Tab zu einem Feld, bewege das Foto darin mit den Pfeiltasten, zoome mit + und − und tausche es mit [ und ] mit dem vorherigen oder nächsten Feld. Layouts, Formen und Einstellungen sind gewöhnliche Schaltflächen und Felder."
+        },
+        {
+          "q": "Wie groß ist das Ergebnis?",
+          "a": "Du wählst 1080, 2048 oder 4096 Pixel für die lange Seite, die kurze richtet sich nach der Form. 4096 ist die größte Fläche, die manche Handys darstellen können."
+        },
+        {
+          "q": "Gibt es ein Wasserzeichen?",
+          "a": "Kein Wasserzeichen und keine Anmeldung."
+        },
+        {
+          "q": "Was macht das Mosaik?",
+          "a": "Es ordnet die Fotos in Zeilen mit ihren eigenen Seitenverhältnissen an und wählt so viele Zeilen, dass der Rahmen mit möglichst wenig Beschnitt gefüllt ist."
+        }
+      ]
+    },
+    "add-text-watermark": {
+      "name": "Text und Wasserzeichen in Bilder einfügen",
+      "summary": "Setze ein Wasserzeichen aus Text oder Logo, einen Copyright-Vermerk oder Text oben und unten auf ein Foto oder viele auf einmal.",
+      "description": "Versieh deine Fotos mit einem Wasserzeichen, bevor du sie teilst: mit deinem Namen, einem Copyright-Vermerk, einer Website oder deinem Logo. Setze es in eine Ecke, in die Mitte oder gekachelt über das ganze Foto und stelle Größe, Deckkraft, Drehung, Schriftart, Farbe und Schatten ein. Die Größen richten sich nach dem jeweiligen Foto. So sieht das Wasserzeichen auf jedem Foto gleich aus, egal wie groß es ist. Lege ein Foto oder hundert ab und lade alle als ZIP herunter, mit den ursprünglichen Dateinamen oder einem Zusatz. Ein weiterer Modus setzt fetten weißen Text oben und unten ins Bild. Text in jeder Schrift funktioniert, mit den Schriftarten, die diese Website schon mitbringt. Alles passiert in deinem Browser: Deine Fotos verlassen nie dein Gerät.",
+      "keywords": [
+        "wasserzeichen in bild einfügen",
+        "wasserzeichen foto",
+        "wasserzeichen erstellen",
+        "bilder mit wasserzeichen versehen",
+        "wasserzeichen kostenlos",
+        "text in bild einfügen",
+        "text auf foto schreiben",
+        "bild beschriften",
+        "logo in bild einfügen",
+        "copyright auf foto",
+        "mehrere bilder wasserzeichen",
+        "foto signieren",
+        "meme erstellen"
+      ],
+      "howTo": [
+        "Lege ein oder mehrere Fotos ab.",
+        "Wähle Text, Logo oder Text oben und unten. Gib dann den Text ein oder füge das Logo hinzu und stelle Position (Ecke, Mitte oder gekachelt), Größe, Deckkraft, Drehung, Schriftart und Farbe ein, während du die Vorschau siehst.",
+        "Lade das Foto herunter oder alle als ZIP, mit den ursprünglichen Namen oder mit dem Zusatz „-wasserzeichen“."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Fotos hochgeladen?",
+          "a": "Nein. Das Wasserzeichen wird in deinem Browser gezeichnet, und die Fotos verlassen nie dein Gerät. Heruntergeladen wird nur eine kleine Schriftdatei, wenn du in einem neuen Schriftsystem schreibst."
+        },
+        {
+          "q": "Sieht das Wasserzeichen auf verschieden großen Fotos gleich aus?",
+          "a": "Ja. Größe, Abstand zum Rand und Abstand der Kacheln werden im Verhältnis zum jeweiligen Foto berechnet. Große und kleine Fotos bekommen so das gleiche Aussehen."
+        },
+        {
+          "q": "Bleiben Qualität und Format des Fotos erhalten?",
+          "a": "JPEG-, PNG- und WebP-Fotos werden im selben Format und in voller Größe gespeichert (JPEG und WebP mit 92 % Qualität). Andere Formate wie HEIC oder AVIF werden als JPEG gespeichert. Fotos mit mehr als 16 Megapixeln werden auf 16 verkleinert, mehr können Handy-Browser nicht darstellen. Das Tool sagt es dir."
+        },
+        {
+          "q": "Kann ich mein Logo verwenden?",
+          "a": "Ja. Wähle „Logo“ und lege ein Bild davon ab. Am besten sieht ein PNG mit transparentem Hintergrund aus. Du kannst es wie Text platzieren, in der Größe ändern, durchscheinender machen, drehen und kacheln."
+        },
+        {
+          "q": "Wie viele Fotos gehen auf einmal?",
+          "a": "So viele du willst. Immer zwei werden gleichzeitig bearbeitet und kommen ins ZIP, sobald sie fertig sind. So funktionieren auch 50 große Fotos, ohne dass der Speicher ausgeht."
+        }
+      ]
+    },
+    "image-compare": {
+      "name": "Bilder vergleichen",
+      "summary": "Vergleiche zwei Bilder mit einem Vorher-Nachher-Regler, nebeneinander, überlagert oder als Karte der Pixelunterschiede, mit SSIM und PSNR.",
+      "description": "Sieh genau, was sich zwischen zwei Bildern geändert hat. Zieh einen Vorher-Nachher-Regler, zeige die Bilder nebeneinander, blende eins über das andere oder lass dir den Unterschied anzeigen: als Heatmap, die zeigt, wie stark sich jedes Pixel geändert hat, oder mit markierten Pixeln, wie es Screenshot-Tests machen. Du bekommst den Anteil abweichender Pixel, SSIM (wie ähnlich sie aussehen) und PSNR (wie viel Rauschen dazukam). So kannst du prüfen, was eine Kompressionseinstellung kostet, eine ungewollte Änderung in einem Screenshot finden oder sehen, was eine Bearbeitung verändert hat. Verschieden große Bilder werden angepasst oder oben links ausgerichtet. Lade den Unterschied oder ein Bild mit beiden nebeneinander zum Teilen herunter. Beide Bilder bleiben auf deinem Gerät.",
+      "keywords": [
+        "bilder vergleichen",
+        "zwei bilder vergleichen",
+        "fotos vergleichen",
+        "bildvergleich online",
+        "unterschied zwischen zwei bildern",
+        "vorher nachher bild",
+        "bilder nebeneinander vergleichen",
+        "pixel vergleich",
+        "screenshots vergleichen",
+        "ssim berechnen",
+        "psnr berechnen",
+        "kompression qualität vergleichen",
+        "bildunterschiede finden"
+      ],
+      "howTo": [
+        "Lege das erste Bild (vorher) und das zweite (nachher) ab oder beide auf einmal.",
+        "Wechsle zwischen den Ansichten Schieberegler, Nebeneinander, Überlagert und Unterschied und lies den Anteil abweichender Pixel, SSIM und PSNR ab.",
+        "Stelle den Schwellenwert ein, um winzige Änderungen zu ignorieren, und lade dann den Unterschied oder ein PNG mit beiden nebeneinander herunter."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Bilder hochgeladen?",
+          "a": "Nein. Die Bilder werden in deinem Browser verglichen und verlassen nie dein Gerät."
+        },
+        {
+          "q": "Was bedeuten SSIM und PSNR?",
+          "a": "SSIM (strukturelle Ähnlichkeit) bewertet von 0 bis 1, wie ähnlich zwei Bilder aussehen. Über etwa 0,98 ist der Unterschied meist unsichtbar. PSNR (Spitzen-Signal-Rausch-Verhältnis) misst in Dezibel, wie stark sich die Pixel geändert haben. Über 40 dB ist ausgezeichnet, 30 bis 40 dB sind gut. Identische Bilder haben einen SSIM von 1 und einen unendlichen PSNR."
+        },
+        {
+          "q": "Wie wird der Anteil abweichender Pixel gezählt?",
+          "a": "Mit derselben Methode wie bei gängigen Werkzeugen für Screenshot-Tests: Ein Pixel zählt, wenn sein Farbunterschied über dem Schwellenwert liegt (standardmäßig 0,1 auf einer Skala, auf der Schwarz gegen Weiß 1 ist). Geglättete Kanten, die je nach Programm leicht abweichen, werden ignoriert, außer du lässt sie mitzählen."
+        },
+        {
+          "q": "Was ist, wenn die Bilder verschieden groß sind?",
+          "a": "Wähle, ob das zweite Bild an die Größe des ersten angepasst wird, etwa bei einer verkleinerten oder neu komprimierten Kopie, oder ob beide in Originalgröße oben links ausgerichtet werden, etwa bei zwei Screenshots, wenn eine Seite länger geworden ist. Bereiche, die nur ein Bild abdeckt, zählen als verschieden."
+        },
+        {
+          "q": "Wie vergleiche ich die Qualität einer Kompression?",
+          "a": "Komprimiere ein Foto mit „Bilder komprimieren“ und lege dann das Original und die komprimierte Kopie hier ab. Die Heatmap zeigt, wo Details verloren gegangen sind, und SSIM und PSNR drücken es in Zahlen aus."
+        }
+      ]
+    },
+    "image-splitter": {
+      "name": "Bild aufteilen und zusammenfügen",
+      "summary": "Teile ein Bild in ein Raster, in Karussell-Teile oder in die Einzelbilder eines Spritesheets, oder füge mehrere Bilder zu einem zusammen.",
+      "description": "Teile ein Bild in ein Raster für ein nahtloses Karussell oder dein Profil, in gleiche Streifen oder in Teile, um ein Poster auf mehreren Seiten zu drucken. Die Vorschau zeigt jeden Schnitt. Mit einem Steg lässt du zwischen den Teilen einen Streifen weg, damit das Bild auch mit Lücken zusammenpasst. Schneide ein Spritesheet nach Größe, Versatz und Abstand in seine Einzelbilder und lass leere Einzelbilder weg. Die Teile werden in Leserichtung oder nach Zeile und Spalte nummeriert und als ZIP mit PNG- (pixelgenau), JPEG- oder WebP-Dateien heruntergeladen. Der zweite Modus macht das Gegenteil: Er fügt Bilder untereinander oder nebeneinander zu einem langen Bild zusammen, mit Abstand und Hintergrundfarbe. Nichts wird hochgeladen.",
+      "keywords": [
+        "bild teilen",
+        "bild in teile schneiden",
+        "bild aufteilen",
+        "bild in raster aufteilen",
+        "bild in 9 teile teilen",
+        "bild für karussell teilen",
+        "nahtloses karussell",
+        "profilraster erstellen",
+        "spritesheet zerschneiden",
+        "poster auf mehrere seiten drucken",
+        "bilder zusammenfügen",
+        "bilder verbinden",
+        "zwei bilder nebeneinander",
+        "bilder untereinander zusammenfügen"
+      ],
+      "howTo": [
+        "Lege ein Bild ab und wähle ein Raster (3 × 3, 1 × 3 für ein Karussell oder eigene Zeilen und Spalten) oder die Einzelbilder eines Spritesheets.",
+        "Prüfe die Schnittlinien in der Vorschau. Füge einen Steg hinzu, wenn die Teile mit Lücken angezeigt werden, und wähle Format und Dateinamen.",
+        "Lade die Teile als ZIP herunter. Für den umgekehrten Weg wechsle zu „Bilder zusammenfügen“, lege mehrere Bilder ab und lade ein einziges Bild herunter."
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Bilder hochgeladen?",
+          "a": "Nein. Das Aufteilen und Zusammenfügen passiert in deinem Browser, und deine Bilder verlassen nie dein Gerät."
+        },
+        {
+          "q": "Passen die Teile genau zusammen?",
+          "a": "Ja. Jeder Schnitt liegt auf einem ganzen Pixel, und kein Teil wird in der Größe verändert. Wieder zusammengesetzt ergeben PNG-Teile deshalb Pixel für Pixel das Original. Wenn sich die Größe nicht glatt teilen lässt, sind manche Teile ein Pixel größer."
+        },
+        {
+          "q": "Wofür ist der Steg?",
+          "a": "Manche Apps zeigen Beiträge im Raster mit einer schmalen Lücke dazwischen, und gedruckte Teile können einen Rand verlieren. Ein Steg lässt zwischen den Teilen einen Streifen dieser Breite weg. So läuft das Bild natürlich über die Lücken weiter, statt verschoben auszusehen."
+        },
+        {
+          "q": "Wie poste ich ein nahtloses Karussell?",
+          "a": "Nimm ein breites Bild, wähle 1 × 3 (oder 1 × so viele Teile, wie du willst), lade es herunter und poste die nummerierten Teile der Reihe nach. Für ein quadratisches Karussell sollte das Bild dreimal so breit wie hoch sein."
+        },
+        {
+          "q": "Kann es Spritesheets zerschneiden?",
+          "a": "Ja. Wähle „Einzelbilder eines Spritesheets“ und gib die Größe der Einzelbilder, den Versatz des ersten und den Abstand zwischen ihnen an, falls es einen gibt. Leere, ganz transparente Einzelbilder kannst du weglassen."
+        }
+      ]
+    },
+    "screenshot-beautifier": {
+      "name": "Screenshots verschönern",
+      "summary": "Füge einen Screenshot ein, gib ihm Hintergrund, Innenabstand, Schatten und Fensterrahmen und kopiere ihn oder lade ihn herunter.",
+      "description": "Mach deine Screenshots bereit zum Teilen. Füge einen mit ⌘V oder Strg+V ein, und er steht auf einem Verlauf, mit Innenabstand, runden Ecken und weichem Schatten. Kopiere das Ergebnis direkt zurück in die Zwischenablage. Ändere den Hintergrund in eine Farbe oder dein eigenes Bild, füge einen hellen oder dunklen Fensterrahmen hinzu, wähle eine Größe für soziale Netzwerke oder Folien, verdecke Privates, zeichne es weich oder verpixle es, zeichne Pfeile, Rahmen und Text ein und setze ein Wasserzeichen. Gespeichert wird ein scharfes PNG in 1×, 2× oder 3×. Alles passiert in deinem Browser.",
+      "keywords": [
+        "screenshots verschönern",
+        "screenshot bearbeiten",
+        "screenshot hintergrund",
+        "screenshot rahmen",
+        "screenshot mockup",
+        "schatten für screenshot",
+        "schöne screenshots erstellen",
+        "screenshot verpixeln",
+        "screenshot unkenntlich machen",
+        "screenshot beschriften",
+        "pfeil in screenshot einfügen",
+        "code screenshot mit hintergrund"
+      ],
+      "howTo": [
+        "Füge einen Screenshot ein (⌘V oder Strg+V) oder lege ein Bild ab. Es wird sofort gestaltet.",
+        "Stelle Hintergrund, Innenabstand, Ecken, Schatten, Rahmen und Größe ein. Zieh auf dem Screenshot, um etwas zu verdecken, weichzuzeichnen, zu verpixeln, einzurahmen, zu zeigen oder zu beschriften.",
+        "Kopiere das Bild, um es überall einzufügen, oder lade das PNG herunter."
+      ],
+      "faq": [
+        {
+          "q": "Wird mein Screenshot hochgeladen?",
+          "a": "Nein. Er wird in deinem Browser gestaltet, und beim Kopieren wird deine eigene Zwischenablage benutzt. Nichts wird irgendwohin gesendet."
+        },
+        {
+          "q": "Bleibt der Text in meinem Screenshot scharf?",
+          "a": "Ja. Screenshots von hochauflösenden Bildschirmen (die meisten Laptops und Handys) werden mit 2× aufgenommen. Mit 2× gespeichert, bleibt jedes Pixel exakt erhalten. Wähle „Standardbildschirm“ für Screenshots von einem Bildschirm mit 1×."
+        },
+        {
+          "q": "Ist weichgezeichneter Text sicher?",
+          "a": "Weichzeichnen und Verpixeln verändern die Pixel des gespeicherten Bildes, und die ursprünglichen Pixel bleiben darin nicht erhalten. Spuren der Formen bleiben aber, und kurzer Text wie eine Nummer lässt sich daraus manchmal erschließen. Für alles Heikle nimm „Deckender Kasten“: Nichts von dem, was darunter lag, ist im gespeicherten Bild enthalten."
+        },
+        {
+          "q": "Welche Größen kann ich machen?",
+          "a": "Angepasst (nur der gewählte Innenabstand), quadratisch, 4:5 im Hochformat, 16:9 für Folien und Videos, 9:16 für Stories, 4:3 und ein breites Format als Linkkarte. Der Screenshot steht in der Mitte, und der Hintergrund füllt den Rest."
+        }
+      ]
     }
   }
 }

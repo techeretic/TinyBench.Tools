@@ -1096,6 +1096,285 @@
           "a": "O HEIC usa o codec de vídeo HEVC, que a maioria dos navegadores fora dos dispositivos Apple não inclui. Esta ferramenta traz seu próprio decodificador de código aberto, então funciona em qualquer navegador moderno."
         }
       ]
+    },
+    "photo-editor": {
+      "name": "Editor de fotos",
+      "summary": "Edite fotos com ajustes ao vivo, estilos e gradação de cores, e salve em JPEG, PNG, WebP ou AVIF.",
+      "description": "Um editor de fotos grátis que funciona no seu navegador. Ajuste exposição, contraste, realces, sombras, balanço de branco, saturação, nitidez, claridade, vinheta e granulação com controles que respondem na hora, mesmo em fotos grandes, porque o trabalho é feito pelo seu chip gráfico. Comece por um dos estilos prontos ou pelos que você salvou, adicione gradação de cores com uma LUT .cube, corte e gire, e compare com o original. Aplique as mesmas edições a várias fotos de uma vez e baixe um ZIP. Suas fotos nunca saem do seu dispositivo.",
+      "keywords": [
+        "editor de fotos",
+        "editar fotos",
+        "editor de fotos online",
+        "editar fotos grátis",
+        "editar foto online",
+        "ajustar brilho e contraste",
+        "filtros para fotos",
+        "balanço de branco",
+        "aplicar lut em foto",
+        "lut cube",
+        "editar várias fotos de uma vez",
+        "exposição da foto",
+        "vinheta",
+        "efeito de filme",
+        "foto preto e branco",
+        "converter para avif"
+      ],
+      "howTo": [
+        "Solte uma ou mais fotos.",
+        "Escolha um estilo ou mova os controles; use “Segure para comparar” para ver o original. “Cortar e girar” é um modo que fica no topo.",
+        "Escolha o formato e a qualidade, e baixe a foto ou aplique as mesmas edições a todas as fotos em um ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Minhas fotos são enviadas?",
+          "a": "Não. A edição e o salvamento acontecem no seu navegador, então as fotos ficam no seu dispositivo. Funciona sem conexão depois que a página é carregada."
+        },
+        {
+          "q": "Os dados da câmera são mantidos?",
+          "a": "Por padrão, a foto salva não tem dados da câmera nem localização. Marque “Manter os dados da câmera” para copiá-los para os arquivos JPEG (a miniatura embutida, que ainda mostraria a foto sem edição, fica de fora)."
+        },
+        {
+          "q": "O que é uma LUT .cube?",
+          "a": "Uma tabela de cores: um arquivo que transforma cada cor em outra, usado para gradação de cores em programas de vídeo e foto. Muitos estilos gratuitos e pagos vêm como arquivos .cube. Adicione um e defina a intensidade."
+        },
+        {
+          "q": "Existe limite de tamanho?",
+          "a": "As fotos são salvas com no máximo cerca de 16 megapixels, o limite do que o navegador de um iPhone consegue desenhar; fotos maiores são reduzidas a esse tamanho, e a ferramenta avisa. A prévia é sempre ao vivo."
+        }
+      ]
+    },
+    "collage-maker": {
+      "name": "Fazer colagem de fotos",
+      "summary": "Faça uma colagem com 2 a 12 fotos: grades, mosaicos e tiras, com até 4096 px.",
+      "description": "Solte de 2 a 12 fotos e organize-as em uma grade, em um mosaico que mantém a forma de cada foto, em uma tira ou em um dos muitos layouts fixos. Escolha quadrado, 4:5, 9:16 para stories ou 16:9; depois arraste as fotos para enquadrá-las ou trocá-las de célula, ajuste o zoom de cada uma e defina o espaçamento, os cantos arredondados e um fundo colorido ou desfocado. Baixe um PNG ou JPEG com até 4096 pixels no lado maior. Suas fotos nunca saem do seu dispositivo.",
+      "keywords": [
+        "colagem de fotos",
+        "montagem de fotos",
+        "fazer montagem de fotos",
+        "fazer colagem",
+        "colagem online",
+        "montagem de fotos grátis",
+        "colagem sem marca d’água",
+        "juntar fotos",
+        "juntar fotos em uma só",
+        "grade de fotos",
+        "mosaico de fotos",
+        "colagem para stories",
+        "tira de fotos"
+      ],
+      "howTo": [
+        "Solte de 2 a 12 fotos (você pode adicionar mais depois).",
+        "Escolha um layout e um formato. Arraste cada foto para enquadrá-la ou solte-a em outra célula para trocar as duas; ajuste o zoom com o controle, a roda do mouse ou + e −.",
+        "Defina o espaçamento, o raio dos cantos e o fundo, escolha o tamanho e o formato do arquivo, e baixe."
+      ],
+      "faq": [
+        {
+          "q": "Minhas fotos são enviadas?",
+          "a": "Não. A colagem é desenhada no seu navegador e salva direto no seu dispositivo."
+        },
+        {
+          "q": "Posso usar com o teclado?",
+          "a": "Sim. Vá com Tab até uma célula e use as setas para mover a foto dentro dela, + e − para o zoom, e [ e ] para trocá-la com a da célula anterior ou seguinte. Layouts, formatos e configurações são botões e campos comuns."
+        },
+        {
+          "q": "Qual é o tamanho do resultado?",
+          "a": "Você escolhe 1080, 2048 ou 4096 pixels no lado maior; o lado menor depende do formato. 4096 é o maior tamanho que alguns celulares conseguem desenhar."
+        },
+        {
+          "q": "Tem marca d’água?",
+          "a": "Não tem marca d’água e não precisa de cadastro."
+        },
+        {
+          "q": "O que o Mosaico faz?",
+          "a": "Ele organiza as fotos em linhas, com as proporções de cada uma, e escolhe o número de linhas que preenche o quadro cortando o mínimo possível."
+        }
+      ]
+    },
+    "add-text-watermark": {
+      "name": "Colocar texto e marca d’água em fotos",
+      "summary": "Coloque um texto ou logo como marca d’água, uma linha de direitos autorais ou textos em cima e embaixo, em uma foto ou em várias de uma vez.",
+      "description": "Coloque uma marca d’água nas suas fotos antes de compartilhar: seu nome, uma linha de direitos autorais, um site ou seu logo. Posicione em um canto, no centro ou repetida em toda a foto, e ajuste o tamanho, a opacidade, a rotação, a fonte, a cor e a sombra. Os tamanhos são relativos a cada foto, então a marca d’água fica igual em todas as fotos de um lote, seja qual for o tamanho delas. Solte uma foto ou cem e baixe todas em um ZIP, com os nomes originais ou com um sufixo. Há também um modo para colocar texto branco em negrito em cima e embaixo. Funciona com qualquer sistema de escrita, com as fontes que este site já inclui. Tudo acontece no seu navegador: suas fotos nunca saem do seu dispositivo.",
+      "keywords": [
+        "colocar marca d’água em foto",
+        "marca d’água em fotos",
+        "marca dagua em foto",
+        "colocar texto em foto",
+        "escrever em foto",
+        "adicionar texto em imagem",
+        "colocar logo em foto",
+        "marca d’água grátis",
+        "marca d’água em várias fotos",
+        "assinatura em fotos",
+        "direitos autorais em fotos",
+        "criar meme",
+        "foto com legenda"
+      ],
+      "howTo": [
+        "Solte uma ou várias fotos.",
+        "Escolha texto, logo ou textos em cima e embaixo. Depois digite o texto ou escolha o logo e ajuste a posição (um canto, o centro ou repetida), o tamanho, a opacidade, a rotação, a fonte e a cor, acompanhando a prévia.",
+        "Baixe a foto, ou todas em um ZIP, com os nomes originais ou com “-marca-dagua” adicionado."
+      ],
+      "faq": [
+        {
+          "q": "Minhas fotos são enviadas?",
+          "a": "Não. A marca d’água é desenhada no seu navegador, e as fotos nunca saem do seu dispositivo. O único download é um pequeno arquivo de fonte quando você digita em um novo sistema de escrita."
+        },
+        {
+          "q": "A marca d’água fica igual em fotos de tamanhos diferentes?",
+          "a": "Sim. O tamanho, a distância da borda e o espaçamento são proporcionais a cada foto, então um lote de fotos grandes e pequenas fica com a mesma aparência."
+        },
+        {
+          "q": "A qualidade e o formato da foto são mantidos?",
+          "a": "Fotos JPEG, PNG e WebP são salvas no mesmo formato e em tamanho completo (JPEG e WebP com 92% de qualidade). Outros formatos, como HEIC ou AVIF, são salvos em JPEG. Fotos com mais de 16 megapixels são reduzidas para 16, o máximo que os navegadores de celular conseguem desenhar, e a ferramenta avisa."
+        },
+        {
+          "q": "Posso usar meu logo?",
+          "a": "Sim. Escolha “Logo” e solte uma imagem dele. O melhor resultado é com um PNG de fundo transparente. Ele pode ser posicionado, redimensionado, deixado mais transparente, girado e repetido, igual ao texto."
+        },
+        {
+          "q": "Quantas fotos posso fazer de uma vez?",
+          "a": "Quantas você quiser. Elas são processadas de duas em duas e adicionadas ao ZIP conforme ficam prontas, então um lote de 50 fotos grandes funciona sem esgotar a memória."
+        }
+      ]
+    },
+    "image-compare": {
+      "name": "Comparar imagens",
+      "summary": "Compare duas imagens com um controle de antes e depois, lado a lado, sobrepostas ou com um mapa de diferença de pixels, com SSIM e PSNR.",
+      "description": "Veja exatamente o que mudou entre duas imagens. Arraste um controle de antes e depois, veja as duas lado a lado, sobreponha uma à outra com transparência ou mostre a diferença: um mapa de calor de quanto cada pixel mudou, ou os pixels diferentes marcados como fazem os testes de captura de tela. Você recebe a porcentagem de pixels diferentes, o SSIM (o quanto elas se parecem) e o PSNR (quanto ruído foi adicionado). Assim dá para conferir quanto uma configuração de compressão custa em qualidade, perceber uma mudança visual inesperada em uma captura ou ver o que uma edição alterou. Imagens de tamanhos diferentes são ajustadas ou alinhadas no canto superior esquerdo. Baixe a diferença ou uma imagem lado a lado para compartilhar. As duas imagens ficam no seu dispositivo.",
+      "keywords": [
+        "comparar imagens",
+        "comparar duas imagens",
+        "comparar fotos",
+        "diferença entre duas imagens",
+        "antes e depois",
+        "comparador de imagens online",
+        "comparar imagens lado a lado",
+        "diferença de pixels",
+        "comparar capturas de tela",
+        "comparar prints",
+        "calcular ssim",
+        "calcular psnr",
+        "comparar qualidade de compressão",
+        "encontrar diferenças"
+      ],
+      "howTo": [
+        "Solte a primeira imagem (antes) e a segunda (depois), ou as duas de uma vez.",
+        "Alterne entre as visualizações com controle deslizante, lado a lado, sobrepostas e diferença, e veja a porcentagem de pixels diferentes, o SSIM e o PSNR.",
+        "Ajuste o limiar para ignorar mudanças mínimas e depois baixe a diferença ou um PNG lado a lado."
+      ],
+      "faq": [
+        {
+          "q": "Minhas imagens são enviadas?",
+          "a": "Não. As imagens são comparadas no seu navegador e nunca saem do seu dispositivo."
+        },
+        {
+          "q": "O que significam SSIM e PSNR?",
+          "a": "O SSIM (similaridade estrutural) mede o quanto duas imagens se parecem, de 0 a 1; acima de cerca de 0,98, a diferença costuma ser invisível. O PSNR (relação sinal-ruído de pico) mede o quanto os pixels mudaram, em decibéis; acima de 40 dB é excelente, e de 30 a 40 dB é bom. Imagens idênticas têm SSIM 1 e PSNR infinito."
+        },
+        {
+          "q": "Como é calculada a porcentagem de pixels diferentes?",
+          "a": "Com o mesmo método das ferramentas comuns de teste de captura de tela: um pixel conta quando a diferença de cor dele passa do limiar (0,1 por padrão, em uma escala em que preto contra branco é 1). Bordas suavizadas, que mudam um pouco de um programa para outro, são ignoradas, a menos que você escolha contá-las."
+        },
+        {
+          "q": "E se as imagens tiverem tamanhos diferentes?",
+          "a": "Escolha entre ajustar a segunda imagem ao tamanho da primeira (por exemplo, uma cópia redimensionada ou recomprimida) ou alinhar as duas no canto superior esquerdo em tamanho real (por exemplo, duas capturas em que uma página cresceu). As áreas cobertas por só uma imagem contam como diferentes."
+        },
+        {
+          "q": "Como comparo a qualidade da compressão?",
+          "a": "Comprima uma foto com Comprimir imagens e solte aqui o original e a cópia comprimida. O mapa de calor mostra onde se perdeu detalhe, e o SSIM e o PSNR colocam isso em números."
+        }
+      ]
+    },
+    "image-splitter": {
+      "name": "Dividir e juntar imagens",
+      "summary": "Corte uma imagem em grade, em partes de um carrossel ou nos quadros de uma folha de sprites, ou junte várias imagens em uma só.",
+      "description": "Divida uma imagem em grade para um carrossel contínuo ou para o seu perfil, em faixas iguais ou em partes para imprimir um pôster em várias páginas. A prévia mostra cada corte, e você pode deixar de fora uma faixa entre as partes para a imagem continuar alinhada quando elas aparecem com espaços. Corte uma folha de sprites em quadros pelo tamanho, início e espaço entre eles, sem os quadros vazios. As partes são numeradas na ordem de leitura ou por linha e coluna, e baixadas em um ZIP de arquivos PNG (exatos em cada pixel), JPEG ou WebP. O segundo modo faz o contrário: junta imagens de cima para baixo ou lado a lado em uma única imagem longa, com espaço entre elas e cor de fundo. Nada é enviado.",
+      "keywords": [
+        "dividir imagem",
+        "dividir imagem em partes",
+        "cortar imagem em grade",
+        "dividir imagem em 9",
+        "dividir foto para carrossel",
+        "carrossel contínuo",
+        "grade de fotos para perfil",
+        "cortar folha de sprites",
+        "imprimir pôster em várias folhas",
+        "juntar imagens",
+        "unir imagens",
+        "juntar fotos em uma só",
+        "combinar imagens na vertical",
+        "juntar duas fotos"
+      ],
+      "howTo": [
+        "Solte uma imagem e escolha uma grade (3 × 3, 1 × 3 para um carrossel ou as linhas e colunas que quiser) ou os quadros de uma folha de sprites.",
+        "Confira as linhas de corte na prévia; adicione uma margem se as partes forem mostradas com espaços e escolha o formato e os nomes dos arquivos.",
+        "Baixe as partes em um ZIP. Para fazer o contrário, mude para “Juntar imagens”, solte várias e baixe uma única imagem combinada."
+      ],
+      "faq": [
+        {
+          "q": "Minhas imagens são enviadas?",
+          "a": "Não. O corte e a junção acontecem no seu navegador, e suas imagens nunca saem do seu dispositivo."
+        },
+        {
+          "q": "As partes vão se encaixar com exatidão?",
+          "a": "Sim. Cada corte cai em um pixel inteiro e nenhuma parte é redimensionada, então as partes em PNG, colocadas juntas de novo, formam o original pixel por pixel. Quando o tamanho não se divide de forma exata, algumas partes ficam um pixel maiores."
+        },
+        {
+          "q": "Para que serve a margem entre partes?",
+          "a": "Alguns aplicativos mostram as publicações em grade com um pequeno espaço entre elas, e partes impressas podem perder uma margem. Esse ajuste deixa de fora uma faixa dessa largura entre as partes, para a imagem continuar naturalmente através dos espaços em vez de parecer deslocada."
+        },
+        {
+          "q": "Como publico um carrossel contínuo?",
+          "a": "Use uma imagem larga, escolha 1 × 3 (ou 1 × quantas partes quiser), baixe e publique as partes numeradas em ordem. Para um carrossel quadrado, faça a imagem com largura igual a três vezes a altura."
+        },
+        {
+          "q": "Dá para cortar folhas de sprites?",
+          "a": "Sim. Escolha “Quadros de uma folha de sprites” e defina o tamanho do quadro, onde começa o primeiro e o espaço entre eles, se houver. Quadros vazios, totalmente transparentes, podem ser ignorados."
+        }
+      ]
+    },
+    "screenshot-beautifier": {
+      "name": "Embelezar capturas de tela",
+      "summary": "Cole uma captura de tela, adicione fundo, margem, sombra e moldura de janela, e copie ou baixe.",
+      "description": "Deixe suas capturas de tela prontas para compartilhar. Cole uma com ⌘V ou Ctrl+V e ela é colocada sobre um gradiente, com margem, cantos arredondados e uma sombra suave; copie o resultado direto para a área de transferência. Troque o fundo por uma cor ou pela sua própria imagem, adicione uma moldura de janela clara ou escura, escolha um tamanho para redes sociais ou slides, cubra, desfoque ou pixele o que for privado, desenhe setas, caixas e texto, e adicione uma marca d’água. Salva um PNG nítido em 1×, 2× ou 3×. Tudo acontece no seu navegador.",
+      "keywords": [
+        "embelezar captura de tela",
+        "melhorar print de tela",
+        "fundo para captura de tela",
+        "fundo para print",
+        "moldura para captura de tela",
+        "print bonito",
+        "mockup de captura de tela",
+        "sombra em captura de tela",
+        "editar print",
+        "borrar parte do print",
+        "pixelar captura de tela",
+        "anotar captura de tela",
+        "print de código com fundo"
+      ],
+      "howTo": [
+        "Cole uma captura de tela (⌘V ou Ctrl+V) ou solte uma imagem. O estilo é aplicado na hora.",
+        "Ajuste o fundo, a margem, os cantos, a sombra, a moldura e o tamanho; arraste sobre a captura para cobrir, desfocar, pixelar, destacar com uma caixa, apontar ou escrever.",
+        "Copie a imagem para colar onde quiser ou baixe o PNG."
+      ],
+      "faq": [
+        {
+          "q": "Minha captura de tela é enviada?",
+          "a": "Não. O estilo é aplicado no seu navegador, e a cópia usa a sua própria área de transferência. Nada é enviado para lugar nenhum."
+        },
+        {
+          "q": "O texto da minha captura continua nítido?",
+          "a": "Sim. Capturas de telas de alta densidade (a maioria dos notebooks e celulares) são feitas em 2×; salvas em 2×, cada pixel é mantido exatamente. Escolha “Tela padrão” para capturas feitas em uma tela de 1×."
+        },
+        {
+          "q": "Texto desfocado é seguro?",
+          "a": "Desfocar e pixelar mudam os pixels da imagem salva, e os pixels originais não são mantidos nela. Mesmo assim, restam traços das formas, e às vezes dá para deduzir deles um texto curto, como um número. Para qualquer coisa sensível, use “Caixa opaca”: nada do que estava embaixo dela fica na imagem salva."
+        },
+        {
+          "q": "Que tamanhos posso fazer?",
+          "a": "Ajustado (só a margem que você escolher), quadrado, retrato 4:5, 16:9 para slides e vídeo, 9:16 para stories, 4:3 e um formato largo de cartão de link. A captura fica centralizada, e o fundo preenche o resto."
+        }
+      ]
     }
   }
 }

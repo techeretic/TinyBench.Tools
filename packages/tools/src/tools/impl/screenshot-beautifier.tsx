@@ -1,25 +1,34 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { Button, Chip, Chips, ColorInput, Dropzone, ErrorText, Field, Fixed, Note, Panel, Row, Segmented, Stack, downloadBlob, formatBytes } from '../../components/ds';
-import { GRADIENTS, SHADOWS, gradientCss } from '../../lib/design-presets';
+import { GRADIENTS, SHADOWS, gradientCss, presetName, type PresetName } from '../../lib/design-presets';
 import { compose, fitScale, layout, type Background, type Frame, type Mark, type Options } from '../../lib/beautify';
-import { renameExt } from '../../lib/image';
+import { MARKS, tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/screenshot-beautifier';
+import imageEn from '../../i18n/en/image';
+
+const t = messages('screenshot-beautifier', en);
+const ti = messages('image', imageEn);
 
 const MAX_PIXELS = 16_000_000;
-const ASPECTS: [string, string, number][] = [['auto', 'Fit', 0], ['1', '1:1', 1], ['0.8', '4:5', 4 / 5], ['1.7778', '16:9', 16 / 9], ['0.5625', '9:16', 9 / 16], ['1.91', 'Link card', 1.91], ['1.3333', '4:3', 4 / 3]];
-const TOOLS = [['box', 'Box'], ['arrow', 'Arrow'], ['text', 'Text'], ['cover', 'Solid box'], ['blur', 'Blur'], ['pixelate', 'Pixelate']] as const;
-type Tool = (typeof TOOLS)[number][0];
+/** [saved value, shape, ratio]: the first and "Link card" have names in the message file. */
+const ASPECTS: [string, 'fit' | 'linkCard' | `${number}:${number}`, number][] = [['auto', 'fit', 0], ['1', '1:1', 1], ['0.8', '4:5', 4 / 5], ['1.7778', '16:9', 16 / 9], ['0.5625', '9:16', 9 / 16], ['1.91', 'linkCard', 1.91], ['1.3333', '4:3', 4 / 3]];
+const TOOLS = ['box', 'arrow', 'text', 'cover', 'blur', 'pixelate'] as const;
+type Tool = (typeof TOOLS)[number];
 type BgKind = 'gradient' | 'solid' | 'image' | 'none';
 const SHADOW_CHOICES = SHADOWS.filter(([, l]) => !l.some((x) => x.inset));
 
-const markLabel = (m: Mark, i: number) => `${{ box: 'Box', arrow: 'Arrow', text: 'Text', cover: 'Solid box', blur: 'Blurred area', pixelate: 'Pixelated area' }[m.type]} ${i + 1}${m.type === 'text' ? `: “${m.text}”` : ''}`;
+/** The name of a screenshot that was pasted, so has none. */
+const pasted = () => `${t('pastedName')}.png`;
+const markLabel = (m: Mark, i: number) => (m.type === 'text' ? t('textMark', { i: i + 1, text: m.text }) : t(`${m.type}Mark`, { i: i + 1 }));
 
 export default function ScreenshotBeautifier() {
   const [img, setImg] = useState<ImageBitmap | null>(null);
-  const [name, setName] = useState('screenshot.png');
+  const [name, setName] = useState(pasted);
   const [density, setDensity] = useState(2);
   const [padding, setPadding] = useState(64);
   const [radius, setRadius] = useState(12);
-  const [shadow, setShadow] = useState('Soft lift');
+  const [shadow, setShadow] = useState<PresetName | ''>('Soft lift');
   const [bgKind, setBgKind] = useState<BgKind>('gradient');
   const [gradient, setGradient] = useState(0);
   const [solid, setSolid] = useState('#e8e9f3');
@@ -32,7 +41,7 @@ export default function ScreenshotBeautifier() {
   const [marks, setMarks] = useState<Mark[]>([]);
   const [tool, setTool] = useState<Tool>('box');
   const [color, setColor] = useState('#e11d48');
-  const [text, setText] = useState('Look here');
+  const [text, setText] = useState(() => t('lookHere'));
   const [watermark, setWatermark] = useState('');
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
@@ -53,16 +62,16 @@ export default function ScreenshotBeautifier() {
       setScale(b.width >= 1200 ? 2 : 1);
       setImg((old) => { old?.close(); return b; });
       setMarks([]);
-      setName(fileName ?? 'screenshot.png');
+      setName(fileName ?? pasted());
       setError(''); setStatus('');
-    } catch { setError('That file couldn’t be opened as an image.'); }
+    } catch { setError(ti('notAnImage')); }
   }, []);
 
   // Paste a screenshot anywhere on the page.
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const f = [...(e.clipboardData?.files ?? [])].find((x) => x.type.startsWith('image/'));
-      if (f) { e.preventDefault(); void load(f, 'screenshot.png'); }
+      if (f) { e.preventDefault(); void load(f, pasted()); }
     };
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
@@ -71,11 +80,11 @@ export default function ScreenshotBeautifier() {
   const pasteButton = async () => {
     try {
       for (const item of await navigator.clipboard.read()) {
-        const t = item.types.find((x) => x.startsWith('image/'));
-        if (t) { await load(await item.getType(t), 'screenshot.png'); return; }
+        const type = item.types.find((x) => x.startsWith('image/'));
+        if (type) { await load(await item.getType(type), pasted()); return; }
       }
-      setError('There’s no image on the clipboard. Take a screenshot first, or drop a file.');
-    } catch { setError('This browser didn’t allow reading the clipboard. Press ⌘V or Ctrl+V instead.'); }
+      setError(t('noImage'));
+    } catch { setError(t('pasteBlocked')); }
   };
 
   const background: Background = bgKind === 'gradient' ? { kind: 'gradient', gradient: GRADIENTS[gradient] }
@@ -137,116 +146,116 @@ export default function ScreenshotBeautifier() {
   const render = async () => {
     const { canvas } = compose(img!, opts, outScale);
     const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
-    if (!blob) throw new Error('This browser couldn’t save the image.');
+    if (!blob) throw new Error(t('saveFailed'));
     return blob;
   };
   const save = async () => {
     try {
       const blob = await render();
-      const file = renameExt(name, `styled${scale > 1 ? `@${scale}x` : ''}.png`);
+      const file = t('styledFile', { name: name.replace(/\.[^.]+$/, ''), scale: scale > 1 ? `@${scale}x` : '' });
       downloadBlob(blob, file);
-      setStatus(`Saved ${file}: ${outW} × ${outH}, ${formatBytes(blob.size)}.`);
+      setStatus(t('saved', { file, w: String(outW), h: String(outH), size: formatBytes(blob.size) }));
     } catch (e) { setError((e as Error).message); }
   };
   const copy = async () => {
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': render() })]);
-      setStatus(`Copied a ${outW} × ${outH} image. Paste it anywhere.`);
-    } catch { setError('This browser didn’t allow copying images. Use Download instead.'); }
+      setStatus(t('copied', { w: String(outW), h: String(outH) }));
+    } catch { setError(t('copyBlocked')); }
   };
 
   const pickBg = async (files: FileList | null) => {
     const f = files?.[0];
     if (!f) return;
-    try { const b = await createImageBitmap(f); setBgImage((old) => { old?.close(); return b; }); setBgKind('image'); } catch { setError('That background couldn’t be opened as an image.'); }
+    try { const b = await createImageBitmap(f); setBgImage((old) => { old?.close(); return b; }); setBgKind('image'); } catch { setError(t('imageUnreadable')); }
   };
 
   return (
     <Stack>
       <Dropzone sample="photo" accept="image/*" multiple={false} onFiles={(f) => f[0] && void load(f[0], f[0].name)}>
-        {img ? <>Drop or paste another screenshot to replace this one</> : <>Paste a screenshot (⌘V or Ctrl+V), drop one here, or <u>browse</u></>}
+        {img ? t('dropAnother') : t.rich('drop', MARKS)}
       </Dropzone>
-      {!img && <Row><Button onClick={pasteButton} icon="copy">Paste from clipboard</Button></Row>}
+      {!img && <Row><Button onClick={pasteButton} icon="copy">{t('paste')}</Button></Row>}
       {error && <ErrorText>{error}</ErrorText>}
 
       {img && lay && (
         <>
           <Row>
-            <Button variant="primary" icon="copy" onClick={copy}>Copy image</Button>
-            <Button icon="download" onClick={save}>Download PNG</Button>
-            <Segmented label="Output size" value={String(scale)} onChange={(v) => setScale(Number(v))} options={[{ value: '1', label: '1×' }, { value: '2', label: '2×' }, { value: '3', label: '3×' }]} />
+            <Button variant="primary" icon="copy" onClick={copy}>{t('copy')}</Button>
+            <Button icon="download" onClick={save}>{t('download')}</Button>
+            <Segmented label={t('outputSize')} value={String(scale)} onChange={(v) => setScale(Number(v))} options={[{ value: '1', label: '1×' }, { value: '2', label: '2×' }, { value: '3', label: '3×' }]} />
             <span className="mono small shrink muted" data-testid="sb-size">{outW} × {outH}</span>
           </Row>
           {status && <Note aria-live="polite" data-testid="sb-status">{status}</Note>}
-          {outScale < scale && <Note>Scaled down to about 16 megapixels, the most phones can display.</Note>}
+          {outScale < scale && <Note>{t('scaled')}</Note>}
 
           <div className="sb-stage">
-            <canvas ref={preview} className="sb-canvas" role="img" aria-label="Styled screenshot preview" data-testid="sb-preview"
+            <canvas ref={preview} className="sb-canvas" role="img" aria-label={t('preview')} data-testid="sb-preview"
               onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
           </div>
 
           <Panel className="stack">
             <Row align="center">
-              <Segmented<Tool> label="Draw on the screenshot" value={tool} onChange={setTool} options={TOOLS.map(([value, label]) => ({ value, label }))} />
-              <ColorInput label="Color" value={color} onValue={setColor} />
+              <Segmented<Tool> label={t('draw')} value={tool} onChange={setTool} options={TOOLS.map((value) => ({ value, label: t(value) }))} />
+              <ColorInput label={tu('color')} value={color} onValue={setColor} />
               {tool === 'text' && (
-                <Fixed width={220}><Field label="Text to place" htmlFor="sb-text"><input id="sb-text" type="text" value={text} onChange={(e) => setText(e.target.value)} /></Field></Fixed>
+                <Fixed width={220}><Field label={t('textToPlace')} htmlFor="sb-text"><input id="sb-text" type="text" value={text} onChange={(e) => setText(e.target.value)} /></Field></Fixed>
               )}
             </Row>
-            <Note className="muted small">{tool === 'text' ? 'Click the screenshot to place the text.' : tool === 'cover' ? 'Drag over anything private. Nothing of what is under the box is in the saved image.' : tool === 'blur' || tool === 'pixelate' ? 'Drag over the area. The pixels are changed, so it can’t be undone in the saved image. For passwords, account numbers and the like, use Solid box.' : 'Drag on the screenshot to draw.'}</Note>
+            <Note className="muted small">{t(tool === 'text' ? 'placeText' : tool === 'cover' ? 'coverHint' : tool === 'blur' || tool === 'pixelate' ? 'hide' : 'dragToDraw')}</Note>
             {marks.length > 0 && (
               <Chips>
-                {marks.map((m, i) => <Chip key={i} onClick={() => setMarks(marks.filter((_, j) => j !== i))} aria-label={`Remove ${markLabel(m, i)}`}>{markLabel(m, i)} ✕</Chip>)}
+                {marks.map((m, i) => <Chip key={i} onClick={() => setMarks(marks.filter((_, j) => j !== i))} aria-label={tu('removeItem', { item: markLabel(m, i) })}>{markLabel(m, i)} ✕</Chip>)}
               </Chips>
             )}
           </Panel>
 
           <Panel className="stack">
-            <Segmented<BgKind> label="Background" value={bgKind} onChange={setBgKind} options={[{ value: 'gradient', label: 'Gradient' }, { value: 'solid', label: 'Color' }, { value: 'image', label: 'Image' }, { value: 'none', label: 'Transparent' }]} />
+            <Segmented<BgKind> label={ti('background')} value={bgKind} onChange={setBgKind} options={[{ value: 'gradient', label: t('gradient') }, { value: 'solid', label: tu('color') }, { value: 'image', label: t('image') }, { value: 'none', label: t('none') }]} />
             {bgKind === 'gradient' && (
-              <div className="sb-swatches" role="radiogroup" aria-label="Gradient">
+              <div className="sb-swatches" role="radiogroup" aria-label={t('gradient')}>
                 {GRADIENTS.map((g, i) => (
-                  <button key={g.name} type="button" role="radio" aria-checked={gradient === i} aria-label={g.name} title={g.name} className="sb-swatch" style={{ background: gradientCss(g) }} onClick={() => setGradient(i)} />
+                  <button key={g.name} type="button" role="radio" aria-checked={gradient === i} aria-label={presetName(g.name)} title={presetName(g.name)} className="sb-swatch" style={{ background: gradientCss(g) }} onClick={() => setGradient(i)} />
                 ))}
               </div>
             )}
-            {bgKind === 'solid' && <ColorInput label="Background color" value={solid} onValue={setSolid} />}
+            {bgKind === 'solid' && <ColorInput label={t('backgroundColor')} value={solid} onValue={setSolid} />}
             {bgKind === 'image' && (
               <Row align="center">
                 <label className="btn shrink pe-file">
                   <input type="file" accept="image/*" className="pe-file-input" onChange={(e) => { void pickBg(e.target.files); e.target.value = ''; }} />
-                  {bgImage ? 'Change background image…' : 'Choose a background image…'}
+                  {t(bgImage ? 'changeImage' : 'chooseImage')}
                 </label>
                 <Fixed width={200}>
-                  <label htmlFor="sb-bgblur">Background blur: {bgBlur}</label>
+                  <label htmlFor="sb-bgblur">{tu('setting', { label: t('backgroundBlur'), value: bgBlur })}</label>
                   <input id="sb-bgblur" type="range" min={0} max={40} value={bgBlur} onChange={(e) => setBgBlur(Number(e.target.value))} />
                 </Fixed>
               </Row>
             )}
             <div className="sb-grid">
-              <div><label htmlFor="sb-pad">Padding: {padding}</label><input id="sb-pad" type="range" min={0} max={200} value={padding} onChange={(e) => setPadding(Number(e.target.value))} /></div>
-              <div><label htmlFor="sb-rad">Corner radius: {radius}</label><input id="sb-rad" type="range" min={0} max={40} value={radius} onChange={(e) => setRadius(Number(e.target.value))} /></div>
-              <Field label="Shadow" htmlFor="sb-shadow">
-                <select id="sb-shadow" value={shadow} onChange={(e) => setShadow(e.target.value)}>
-                  <option value="">None</option>
-                  {SHADOW_CHOICES.map(([n]) => <option key={n} value={n}>{n}</option>)}
+              <div><label htmlFor="sb-pad">{tu('setting', { label: t('padding'), value: padding })}</label><input id="sb-pad" type="range" min={0} max={200} value={padding} onChange={(e) => setPadding(Number(e.target.value))} /></div>
+              <div><label htmlFor="sb-rad">{tu('setting', { label: t('radius'), value: radius })}</label><input id="sb-rad" type="range" min={0} max={40} value={radius} onChange={(e) => setRadius(Number(e.target.value))} /></div>
+              <Field label={t('shadow')} htmlFor="sb-shadow">
+                <select id="sb-shadow" value={shadow} onChange={(e) => setShadow(e.target.value as PresetName | '')}>
+                  <option value="">{t('noShadow')}</option>
+                  {SHADOW_CHOICES.map(([n]) => <option key={n} value={n}>{presetName(n)}</option>)}
                 </select>
               </Field>
-              <Field label="Shape" htmlFor="sb-aspect">
+              <Field label={t('shape')} htmlFor="sb-aspect">
                 <select id="sb-aspect" value={aspect} onChange={(e) => setAspect(e.target.value)}>
-                  {ASPECTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  {ASPECTS.map(([v, l]) => <option key={v} value={v}>{l === 'fit' || l === 'linkCard' ? t(l) : l}</option>)}
                 </select>
               </Field>
             </div>
             <Row align="center">
-              <Segmented<Frame> label="Window frame" value={frame} onChange={setFrame} options={[{ value: 'none', label: 'No frame' }, { value: 'light', label: 'Light window' }, { value: 'dark', label: 'Dark window' }]} />
-              {frame !== 'none' && <Fixed width={240}><Field label="Address bar text (optional)" htmlFor="sb-addr"><input id="sb-addr" type="text" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="example.com" /></Field></Fixed>}
+              <Segmented<Frame> label={t('frame')} value={frame} onChange={setFrame} options={[{ value: 'none', label: t('noFrame') }, { value: 'light', label: t('lightWindow') }, { value: 'dark', label: t('darkWindow') }]} />
+              {frame !== 'none' && <Fixed width={240}><Field label={t('address')} htmlFor="sb-addr"><input id="sb-addr" type="text" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="example.com" /* text-ok: an address */ /></Field></Fixed>}
             </Row>
             <Row align="center">
-              <Fixed width={240}><Field label="Watermark or handle (optional)" htmlFor="sb-wm"><input id="sb-wm" type="text" value={watermark} onChange={(e) => setWatermark(e.target.value)} placeholder="@you" /></Field></Fixed>
-              <Segmented label="Screenshot taken on" value={String(density)} onChange={(v) => setDensity(Number(v))} options={[{ value: '1', label: 'Standard screen' }, { value: '2', label: 'High-density screen' }]} />
+              <Fixed width={240}><Field label={t('watermark')} htmlFor="sb-wm"><input id="sb-wm" type="text" value={watermark} onChange={(e) => setWatermark(e.target.value)} placeholder={t('you')} /></Field></Fixed>
+              <Segmented label={t('takenOn')} value={String(density)} onChange={(v) => setDensity(Number(v))} options={[{ value: '1', label: t('standard') }, { value: '2', label: t('highDensity') }]} />
             </Row>
-            <Note className="muted small">At {density}× output the screenshot keeps every pixel exactly.</Note>
+            <Note className="muted small">{t('exact', { density })}</Note>
           </Panel>
         </>
       )}

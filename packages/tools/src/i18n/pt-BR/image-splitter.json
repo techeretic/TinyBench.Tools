@@ -1,0 +1,79 @@
+{
+  "mode": "Modo",
+  "split": "Dividir uma imagem",
+  "join": "Juntar imagens",
+  "drop": "Solte a imagem que você quer dividir ou <u>escolha</u>",
+  "dropAnother": "{name} ({size}): solte outra ou <u>escolha</u>",
+  "splitInto": "Dividir em",
+  "grid": "Grade",
+  "sprite": "Quadros de uma folha de sprites",
+  "commonGrids": "Grades comuns",
+  "carousel": "{grid} (carrossel)",
+  "slices": "{grid} (faixas)",
+  "rows": "Linhas",
+  "columns": "Colunas",
+  "gutter": "Margem entre partes (px)",
+  "gutterHelp": "A margem deixa de fora uma faixa entre as partes: use quando elas forem mostradas com espaços entre si (a grade de um perfil) ou impressas com margem, para a imagem continuar alinhada através dos espaços.",
+  "gutterTooWide": "A margem é larga demais para tantas partes.",
+  "frameW": "Largura do quadro (px)",
+  "frameH": "Altura do quadro (px)",
+  "offsetX": "Início a partir da esquerda (px)",
+  "offsetY": "Início a partir do topo (px)",
+  "spacingX": "Espaço horizontal (px)",
+  "spacingY": "Espaço vertical (px)",
+  "skipEmpty": "Ignorar quadros vazios (totalmente transparentes)",
+  "pngExact": "PNG (exato)",
+  "fileNames": "Nomes dos arquivos",
+  "byNumber": "imagem-01, 02, …",
+  "byRowCol": "imagem-r1-c1, …",
+  "preview": "{name}, com as linhas de corte desenhadas por cima",
+  "tiles": {
+    "one": "{n} parte de {size}.",
+    "other": "{n} partes de {size} cada."
+  },
+  "frames": {
+    "one": "{n} quadro de {size}.",
+    "other": "{n} quadros de {size} cada."
+  },
+  "noFrames": "0 quadros.",
+  "uneven": "O tamanho não se divide de forma exata, então algumas partes ficam 1 pixel maiores; juntas, elas ainda formam a imagem inteira.",
+  "cutting": "Cortando…",
+  "downloadTiles": "Baixar as partes (ZIP)",
+  "allEmpty": "Todos os quadros estão vazios. Confira o tamanho do quadro e o início.",
+  "savedTiles": {
+    "one": "{n} parte salva em um ZIP ({size}).",
+    "other": "{n} partes salvas em um ZIP ({size})."
+  },
+  "savedFrames": {
+    "one": "{n} quadro salvo em um ZIP ({size}).",
+    "other": "{n} quadros salvos em um ZIP ({size})."
+  },
+  "leftOut": {
+    "one": "{n} quadro vazio foi ignorado.",
+    "other": "{n} quadros vazios foram ignorados."
+  },
+  "tilesFile": "{name}-{grid}.zip",
+  "framesFile": "{name}-quadros.zip",
+  "dropJoin": "Solte as imagens que você quer juntar ou <u>escolha</u>",
+  "dropMore": {
+    "one": "{n} imagem: solte mais ou <u>escolha</u>",
+    "other": "{n} imagens: solte mais ou <u>escolha</u>"
+  },
+  "direction": "Direção",
+  "vertical": "De cima para baixo",
+  "horizontal": "Da esquerda para a direita",
+  "sizes": "Tamanhos",
+  "sameWidth": "Mesma largura",
+  "sameHeight": "Mesma altura",
+  "keepSizes": "Manter tamanhos",
+  "gap": "Espaço (px)",
+  "order": "Imagens em ordem",
+  "moveEarlier": "Mover {name} para antes",
+  "moveLater": "Mover {name} para depois",
+  "joinPreview": "Prévia da imagem unida",
+  "joinScaled": "A imagem unida teria {full}, mais do que os navegadores de celular conseguem desenhar, então ela é salva em {size}.",
+  "downloadJoined": "Baixar a imagem unida ({w} × {h} px)",
+  "savedJoined": "{file} salvo, {w} × {h} px ({bytes}).",
+  "verticalFile": "uniao-vertical.{ext}",
+  "horizontalFile": "uniao-horizontal.{ext}"
+}

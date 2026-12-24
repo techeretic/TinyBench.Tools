@@ -86,7 +86,7 @@ test('sprite sheet: frames by size, offset and spacing; empty frames left out', 
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download tiles (ZIP)' }).click()]);
   expect(dl.suggestedFilename()).toBe('hero-frames.zip');
   expect(Object.keys(unzipSync(new Uint8Array(await readFile((await dl.path())!))))).toEqual(['hero-1.png', 'hero-2.png', 'hero-3.png', 'hero-4.png', 'hero-5.png', 'hero-6.png']);
-  await expect(page.getByTestId('sp-done')).toContainText('leaving out 2 empty frames');
+  await expect(page.getByTestId('sp-done')).toContainText('2 empty frames were left out');
 });
 
 test('join: top to bottom at the same width, reorder, gap and background', async ({ page }) => {

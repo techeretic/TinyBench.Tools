@@ -1,0 +1,62 @@
+{
+  "drop": "Suelta una o varias fotos o <u>elígelas</u>",
+  "dropMoreOne": "{name}: suelta más o <u>elígelas</u>",
+  "dropMore": {
+    "other": "{n} fotos: suelta más o <u>elígelas</u>"
+  },
+  "kind": "Tipo de marca de agua",
+  "text": "Texto",
+  "logo": "Logo",
+  "captions": "Textos arriba y abajo",
+  "yourName": "© Tu nombre",
+  "newLine": "Salta de línea para escribir una segunda línea.",
+  "topText": "Texto de arriba",
+  "bottomText": "Texto de abajo",
+  "dropLogo": "Suelta tu logo (lo mejor es un PNG con fondo transparente) o <u>elígelo</u>",
+  "dropLogoAnother": "{name}: suelta otro o <u>elígelo</u>",
+  "logoUnreadable": "No se pudo leer {name} como imagen.",
+  "fontFailed": "No se pudo cargar la fuente. Comprueba tu conexión e inténtalo de nuevo.",
+  "font": "Fuente",
+  "color": "Color",
+  "shadow": "Sombra",
+  "size": "Tamaño",
+  "opacity": "Opacidad",
+  "rotation": "Rotación",
+  "position": "Posición",
+  "tl": "Arriba a la izquierda",
+  "tc": "Arriba en el centro",
+  "tr": "Arriba a la derecha",
+  "ml": "En medio a la izquierda",
+  "mc": "Centro",
+  "mr": "En medio a la derecha",
+  "bl": "Abajo a la izquierda",
+  "bc": "Abajo en el centro",
+  "br": "Abajo a la derecha",
+  "tiled": "Repetida en toda la foto",
+  "spacing": "Separación",
+  "margin": "Distancia al borde",
+  "relative": "Los tamaños son relativos a cada foto, así que la marca de agua se ve igual en fotos grandes y pequeñas.",
+  "preview": "Vista previa de {name} con la marca de agua",
+  "previewFirst": {
+    "other": "Vista previa de la primera foto. Los mismos ajustes se aplican a las {n}."
+  },
+  "keepNames": "Conservar los nombres originales (si no, se añade «{suffix}»)",
+  "suffix": "-marca-de-agua",
+  "working": "Procesando…",
+  "workingOn": "Procesando… {i} de {total}",
+  "downloadPhoto": "Descargar la foto",
+  "downloadAll": {
+    "other": "Descargar las {n} (ZIP)"
+  },
+  "saved": "Se guardó {file} ({size}).",
+  "savedZip": {
+    "other": "Se guardaron {n} fotos en {file} ({size})."
+  },
+  "scaledIt": "Se redujo a 16 megapíxeles, lo máximo que pueden dibujar los navegadores de teléfonos.",
+  "scaled": {
+    "one": "{n} se redujo a 16 megapíxeles, lo máximo que pueden dibujar los navegadores de teléfonos.",
+    "other": "{n} se redujeron a 16 megapíxeles, lo máximo que pueden dibujar los navegadores de teléfonos."
+  },
+  "batch": "Fotos de este lote",
+  "zipFile": "imagenes-con-marca-de-agua.zip"
+}

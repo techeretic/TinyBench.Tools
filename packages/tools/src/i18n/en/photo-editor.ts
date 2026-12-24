@@ -1,0 +1,96 @@
+/** The photo editor and its settings (src/lib/photo-edit.ts). */
+export default {
+  drop: 'Drop photos here, or <u>browse</u>',
+  dropMore: { one: '{n} photo: drop more, or <u>browse</u>', other: '{n} photos: drop more, or <u>browse</u>' },
+  choosePhotos: 'Choose photos (JPEG, PNG, WebP or AVIF).',
+  /** The row of small pictures, for screen readers. */
+  photos: 'Photos',
+  // The two modes
+  mode: 'Mode',
+  adjust: 'Adjust',
+  crop: 'Crop & rotate',
+  /** Shows the original while the button is held down. */
+  hold: 'Hold to compare',
+  size: '{w} × {h}px <muted>of {W} × {H}</muted>',
+  resetCrop: 'Reset crop',
+  done: 'Done',
+  // The picture
+  originalPhoto: 'The original photo',
+  editedPhoto: 'The edited photo',
+  /** No changes: on the picture while comparing, and as a look. */
+  original: 'Original',
+  histogram: 'Histogram of the edited photo',
+  speed: 'Live preview: about {fps} frames a second',
+  // The sliders
+  light: 'Light',
+  exposure: 'Exposure',
+  brightness: 'Brightness',
+  contrast: 'Contrast',
+  highlights: 'Highlights',
+  shadows: 'Shadows',
+  whites: 'Whites',
+  blacks: 'Blacks',
+  color: 'Color',
+  temperature: 'Temperature',
+  tint: 'Tint',
+  saturation: 'Saturation',
+  vibrance: 'Vibrance',
+  detail: 'Detail and effects',
+  sharpness: 'Sharpness',
+  clarity: 'Clarity',
+  vignette: 'Vignette',
+  grain: 'Grain',
+  // Looks: ready-made settings
+  looks: 'Looks',
+  natural: 'Natural',
+  vivid: 'Vivid',
+  warm: 'Warm',
+  cool: 'Cool',
+  matte: 'Matte',
+  faded: 'Faded',
+  film: 'Film',
+  golden: 'Golden',
+  dramatic: 'Dramatic',
+  soft: 'Soft',
+  blackWhite: 'Black & white',
+  noir: 'Noir',
+  saveAsLook: 'Save these settings as a look',
+  /** An example of a name for a look. */
+  myLook: 'My look',
+  saveLook: 'Save look',
+  /** {name} is a look the person saved. */
+  deleteLook: 'Delete “{name}”',
+  // Color grading with a file (a color lookup table)
+  addLut: 'Add a color grading LUT (.cube)…',
+  replaceLut: 'Replace LUT…',
+  /** {size} is like "33³". */
+  lutOpen: 'Color grading: <b>{name}</b> ({size})',
+  lutStrength: 'LUT strength',
+  removeLut: 'Remove LUT',
+  lut1d: 'This is a 1D LUT. Choose a 3D .cube file.',
+  lutLine: 'Couldn’t read this line of the LUT: “{line}”',
+  /** LUT_3D_SIZE is a word in the file. */
+  lutNoSize: 'No LUT_3D_SIZE in this file (it should be between 2 and 128).',
+  lutCount: 'The LUT should have {expected} entries but has {found}.',
+  // Saving
+  sameFormat: 'Same format',
+  quality: 'Quality: {quality}',
+  keepExif: 'Keep camera info (EXIF) in JPEG files',
+  exifKept: 'Keeps the camera, date and settings, and any location in the photo. The old thumbnail is left out.',
+  exifRemoved: 'Camera info and location are removed.',
+  avifSlow: 'AVIF is encoded on this device and can take a few seconds for a large photo.',
+  downloadPhoto: 'Download photo',
+  /** There are always two or more. */
+  applyAll: { other: 'Apply to all {n} photos (ZIP)' },
+  applyAllNote: '“Apply to all” uses these adjustments, look and LUT on every photo, each with its own crop.',
+  savingPhoto: 'Saving photo {i} of {total}…',
+  progress: 'Progress',
+  saved: '{file}: {w} × {h}, {size}',
+  savedScaled: '{file}: {w} × {h}, {size}. Scaled to about 16 megapixels, the most phones can handle.',
+  savedAll: { other: 'Saved {n} photos with the same edits: {size}.' },
+  editedFile: '{name}.edited.{ext}',
+  zipFile: 'edited-photos.zip',
+  // This browser
+  noWebgl: 'This browser can’t run the photo editor: it needs WebGL 2.',
+  shaderError: 'Shader error',
+} as const;

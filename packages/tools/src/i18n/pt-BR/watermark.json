@@ -1,0 +1,8 @@
+{
+  "sans": "Sem serifa",
+  "sans-bold": "Sem serifa, negrito",
+  "script": "Manuscrita",
+  "serif": "Com serifa (a deste dispositivo)",
+  "mono": "Monoespaçada (a deste dispositivo)",
+  "noFontList": "Não foi possível carregar a lista de fontes."
+}
