@@ -1,0 +1,15 @@
+{
+  "title": "Abläufe: Tools verketten und auf viele Dateien anwenden · TinyBench.Tools",
+  "blurb": "Verkette Tools zu einem Ablauf und wende ihn auf viele Dateien gleichzeitig an. Jeder Schritt läuft auf deinem Gerät, funktioniert offline und auch in selbst gehosteten Kopien.",
+  "flows": "Abläufe",
+  "count": {
+    "one": "{n} Ablauf, weitere folgen",
+    "other": "{n} Abläufe, weitere folgen"
+  },
+  "comingSoon": "Kommt bald",
+  "follow": "Fortschritt auf GitHub verfolgen (öffnet eine andere Website)",
+  "loading": "Ablauf wird geladen …",
+  "offline": "Funktioniert offline. Die Website speichert sich bei deinem ersten Besuch für die Offline-Nutzung, und gespeicherte Abläufe bleiben auf diesem Gerät.",
+  "moreFlows": "Weitere Abläufe",
+  "allFlows": "Alle Abläufe"
+}

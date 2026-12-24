@@ -3848,5 +3848,106 @@
         "privacy"
       ]
     }
+  },
+  "flows": {
+    "image-flows": {
+      "name": "Flujos de imágenes",
+      "summary": "Encadena pasos para redimensionar, convertir, comprimir, poner marca de agua y quitar datos de la foto, y aplícalos a muchas fotos a la vez.",
+      "description": "Crea en tu dispositivo un flujo de trabajo para imágenes que puedes reutilizar: redimensiona, convierte a WebP, JPEG o PNG, comprime, pon una marca de agua y quita los datos de la foto, en cualquier orden. Aplícalo a un lote, descarga un ZIP y guarda o comparte el flujo.",
+      "keywords": [
+        "procesar imágenes por lotes",
+        "editar fotos por lotes",
+        "redimensionar fotos por lotes",
+        "convertir imágenes a webp por lotes",
+        "marca de agua por lotes",
+        "comprimir varias fotos a la vez",
+        "quitar exif de varias fotos",
+        "flujo de trabajo de fotos",
+        "automatizar imágenes",
+        "lote de imágenes"
+      ],
+      "howTo": [
+        "Elige un flujo de «Para empezar» o añade pasos, y ordénalos arrastrándolos o con los botones de flecha.",
+        "Suelta tus fotos y pulsa «Ejecutar».",
+        "Descarga los resultados en un ZIP y guarda, exporta o comparte el flujo para usarlo otra vez."
+      ],
+      "steps": [
+        "Redimensionar",
+        "Convertir formato",
+        "Comprimir",
+        "Poner marca de agua",
+        "Quitar datos de la foto"
+      ],
+      "faq": [
+        {
+          "q": "¿Se suben mis datos a algún sitio?",
+          "a": "No. Cada paso se ejecuta en tu navegador, en tu dispositivo. Tus archivos nunca se suben, y el flujo funciona sin conexión una vez cargada la página."
+        },
+        {
+          "q": "¿Se envía a algún sitio el flujo de un enlace para compartir?",
+          "a": "No. El flujo se guarda después del # del enlace, una parte que los navegadores nunca envían a un servidor. Al abrir el enlace solo se cargan los pasos; no se ejecuta nada hasta que sueltas fotos."
+        },
+        {
+          "q": "¿Qué pasa con los datos de la foto (EXIF)?",
+          "a": "Sin el paso «Quitar datos de la foto», los datos de la cámara se copian en los resultados, con la orientación corregida y sin miniatura. Ese paso quita todos los datos, o solo la ubicación."
+        }
+      ]
+    },
+    "pdf-flows": {
+      "name": "Flujos de PDF",
+      "summary": "Encadena pasos para girar, poner marca de agua, numerar páginas, comprimir, unir, pasar a imágenes y proteger, y aplícalos a muchos PDF a la vez.",
+      "description": "Crea en tu dispositivo un flujo de trabajo para PDF que puedes reutilizar: gira, pon marcas de agua y numera páginas, comprime, une archivos en un solo PDF, convierte páginas en imágenes o pon una contraseña, en cualquier orden que encaje. Aplícalo a un lote, descarga los resultados y guarda o comparte el flujo.",
+      "keywords": [
+        "procesar pdf por lotes",
+        "pdf por lotes",
+        "flujo de trabajo pdf",
+        "unir varios pdf",
+        "marca de agua en varios pdf",
+        "comprimir varios pdf a la vez",
+        "pdf a imágenes por lotes",
+        "proteger varios pdf",
+        "automatizar pdf",
+        "numerar varios pdf"
+      ],
+      "howTo": [
+        "Elige un flujo de «Para empezar» o añade pasos, y ordénalos arrastrándolos o con los botones de flecha.",
+        "Suelta tus archivos PDF y pulsa «Ejecutar». Si hay un paso «Proteger», escribe antes la contraseña.",
+        "Descarga los resultados, o guarda, exporta o comparte el flujo para usarlo otra vez."
+      ],
+      "steps": [
+        "Girar",
+        "Poner marca de agua",
+        "Numerar páginas",
+        "Comprimir",
+        "Unir",
+        "Convertir PDF a imágenes",
+        "Proteger"
+      ],
+      "faq": [
+        {
+          "q": "¿Se suben mis datos a algún sitio?",
+          "a": "No. Cada paso se ejecuta en tu navegador, en tu dispositivo. Tus archivos nunca se suben, y el flujo funciona sin conexión una vez cargada la página."
+        },
+        {
+          "q": "¿Se envía a algún sitio el flujo de un enlace para compartir?",
+          "a": "No. El flujo se guarda después del # del enlace, una parte que los navegadores nunca envían a un servidor. Al abrir el enlace solo se cargan los pasos; no se ejecuta nada hasta que sueltas archivos PDF."
+        },
+        {
+          "q": "¿Adónde va la contraseña del paso «Proteger»?",
+          "a": "A ningún sitio. Se escribe al ejecutar el flujo y no se guarda en él, ni en los flujos guardados ni en un enlace para compartir. La contraseña solo protege los archivos que descargas."
+        },
+        {
+          "q": "¿Cuántos archivos puedo procesar a la vez?",
+          "a": "Hasta 20 PDF y 100 MB en total, porque los archivos se mantienen en la memoria mientras se procesan. La compresión y la conversión de páginas en imágenes trabajan con un archivo cada vez, y las páginas muy grandes se procesan con menos resolución."
+        }
+      ]
+    },
+    "make-your-own": {
+      "name": "Crea tu propio flujo",
+      "summary": "Combina cualquier herramienta que funcione sin conexión en un flujo propio, guardado en tu dispositivo. También funciona en copias en un servidor propio.",
+      "steps": [
+        "Cualquier herramienta sin conexión"
+      ]
+    }
   }
 }

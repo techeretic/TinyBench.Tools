@@ -45,6 +45,18 @@
     "oneFile": "checked:991a29be",
     "manyFile": "checked:c164b14e"
   },
+  "flows": {
+    "title": "draft:24883df0",
+    "blurb": "draft:c5e3ea1d",
+    "flows": "draft:97ed3689",
+    "count": "draft:eb8f98ea",
+    "comingSoon": "draft:dea484ab",
+    "follow": "draft:1a8a5fe3",
+    "loading": "draft:1a4695e5",
+    "offline": "draft:13bc59b1",
+    "moreFlows": "draft:de623b3d",
+    "allFlows": "draft:9885f9b7"
+  },
   "home": {
     "title": "checked:f13e7a1b",
     "description": "checked:169fa0ea",

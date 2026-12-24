@@ -3916,5 +3916,106 @@
         "privacy"
       ]
     }
+  },
+  "flows": {
+    "image-flows": {
+      "name": "Bild-Abläufe",
+      "summary": "Verkette Schritte wie Größe ändern, umwandeln, komprimieren, Wasserzeichen einfügen und Fotodaten entfernen und wende sie auf viele Fotos gleichzeitig an.",
+      "description": "Stelle auf deinem Gerät einen wiederverwendbaren Ablauf für Bilder zusammen: Größe ändern, in WebP, JPEG oder PNG umwandeln, komprimieren, Wasserzeichen einfügen und Fotodaten entfernen, in beliebiger Reihenfolge. Wende ihn auf einen ganzen Stapel an, lade ein ZIP herunter und speichere oder teile den Ablauf.",
+      "keywords": [
+        "stapelverarbeitung bilder",
+        "bilder stapelverarbeitung",
+        "mehrere bilder verkleinern",
+        "bilder in webp umwandeln stapel",
+        "wasserzeichen mehrere bilder",
+        "mehrere fotos komprimieren",
+        "exif entfernen mehrere bilder",
+        "foto workflow",
+        "bilder automatisch bearbeiten",
+        "batch bildbearbeitung"
+      ],
+      "howTo": [
+        "Wähle einen Ablauf unter „Zum Einstieg“ oder füge Schritte hinzu. Ordne sie durch Ziehen oder mit den Pfeil-Buttons.",
+        "Lege deine Fotos ab und klicke auf „Starten“.",
+        "Lade die Ergebnisse als ZIP herunter und speichere, exportiere oder teile den Ablauf, um ihn wieder zu verwenden."
+      ],
+      "steps": [
+        "Größe ändern",
+        "Format umwandeln",
+        "Komprimieren",
+        "Wasserzeichen einfügen",
+        "Fotodaten entfernen"
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Daten irgendwohin hochgeladen?",
+          "a": "Nein. Jeder Schritt läuft in deinem Browser, auf deinem Gerät. Deine Dateien werden nie hochgeladen, und der Ablauf funktioniert offline, sobald die Seite geladen ist."
+        },
+        {
+          "q": "Wird der Ablauf in einem Link zum Teilen irgendwohin gesendet?",
+          "a": "Nein. Der Ablauf steht im Link hinter dem #. Diesen Teil senden Browser nie an einen Server. Beim Öffnen des Links werden nur die Schritte geladen. Nichts wird ausgeführt, bis du Fotos ablegst."
+        },
+        {
+          "q": "Was passiert mit den Fotodaten (EXIF)?",
+          "a": "Ohne den Schritt „Fotodaten entfernen“ werden die Kameradaten in die Ergebnisse kopiert, mit korrigierter Ausrichtung und ohne Vorschaubild. Dieser Schritt entfernt alle Daten oder nur den Standort."
+        }
+      ]
+    },
+    "pdf-flows": {
+      "name": "PDF-Abläufe",
+      "summary": "Verkette Schritte wie Drehen, Wasserzeichen, Seitenzahlen, Komprimieren, Zusammenfügen, Umwandeln in Bilder und Schützen und wende sie auf viele PDFs gleichzeitig an.",
+      "description": "Stelle auf deinem Gerät einen wiederverwendbaren Ablauf für PDFs zusammen: Seiten drehen, mit Wasserzeichen und Seitenzahlen versehen, komprimieren, Dateien zu einem PDF zusammenfügen, Seiten in Bilder umwandeln oder ein Passwort hinzufügen, in jeder Reihenfolge, die passt. Wende ihn auf einen ganzen Stapel an, lade die Ergebnisse herunter und speichere oder teile den Ablauf.",
+      "keywords": [
+        "pdf stapelverarbeitung",
+        "stapelverarbeitung pdf",
+        "pdf workflow",
+        "mehrere pdfs zusammenfügen",
+        "wasserzeichen mehrere pdf",
+        "mehrere pdfs komprimieren",
+        "pdf in bilder umwandeln stapel",
+        "mehrere pdfs schützen",
+        "pdf automatisch bearbeiten",
+        "mehrere pdfs nummerieren"
+      ],
+      "howTo": [
+        "Wähle einen Ablauf unter „Zum Einstieg“ oder füge Schritte hinzu. Ordne sie durch Ziehen oder mit den Pfeil-Buttons.",
+        "Lege deine PDFs ab und klicke auf „Starten“. Gibt es einen Schritt „Schützen“, gib zuerst das Passwort ein.",
+        "Lade die Ergebnisse herunter oder speichere, exportiere oder teile den Ablauf, um ihn wieder zu verwenden."
+      ],
+      "steps": [
+        "Drehen",
+        "Wasserzeichen einfügen",
+        "Seitenzahlen einfügen",
+        "Komprimieren",
+        "Zusammenfügen",
+        "PDF in Bilder umwandeln",
+        "Schützen"
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Daten irgendwohin hochgeladen?",
+          "a": "Nein. Jeder Schritt läuft in deinem Browser, auf deinem Gerät. Deine Dateien werden nie hochgeladen, und der Ablauf funktioniert offline, sobald die Seite geladen ist."
+        },
+        {
+          "q": "Wird der Ablauf in einem Link zum Teilen irgendwohin gesendet?",
+          "a": "Nein. Der Ablauf steht im Link hinter dem #. Diesen Teil senden Browser nie an einen Server. Beim Öffnen des Links werden nur die Schritte geladen. Nichts wird ausgeführt, bis du PDFs ablegst."
+        },
+        {
+          "q": "Wohin geht das Passwort für „Schützen“?",
+          "a": "Nirgendwohin. Du gibst es beim Starten des Ablaufs ein. Es wird weder im Ablauf noch in gespeicherten Abläufen oder in einem Link zum Teilen gespeichert. Das Passwort schützt nur die Dateien, die du herunterlädst."
+        },
+        {
+          "q": "Wie viele Dateien kann ich auf einmal verarbeiten?",
+          "a": "Bis zu 20 PDFs und insgesamt 100 MB, weil die Dateien während der Verarbeitung im Arbeitsspeicher bleiben. Komprimieren und das Umwandeln von Seiten in Bilder bearbeiten immer nur eine Datei gleichzeitig, und sehr große Seiten werden in niedrigerer Auflösung erstellt."
+        }
+      ]
+    },
+    "make-your-own": {
+      "name": "Eigener Ablauf",
+      "summary": "Kombiniere beliebige Offline-Tools zu deinem eigenen Ablauf, gespeichert auf deinem Gerät. Funktioniert auch in selbst gehosteten Kopien.",
+      "steps": [
+        "Beliebiges Offline-Tool"
+      ]
+    }
   }
 }
