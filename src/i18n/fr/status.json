@@ -192,9 +192,9 @@
     "apps": "checked:3d221e56",
     "appsTruenas": "checked:d9d4dfc3",
     "appsUnraid": "checked:18162581",
-    "language": "draft:95b1bbd2",
-    "languageText": "draft:26f457b3",
-    "languageTags": "draft:ece31f0d",
+    "language": "checked:95b1bbd2",
+    "languageText": "checked:26f457b3",
+    "languageTags": "checked:ece31f0d",
     "ai": "checked:5f51f356",
     "aiText": "checked:0e48fe8d",
     "https": "checked:ff41e891",
@@ -205,7 +205,7 @@
     "offlineText": "checked:6ba22258",
     "build": "checked:b2becb71",
     "buildModels": "checked:38a7981e",
-    "buildLanguage": "draft:9788ca97",
+    "buildLanguage": "checked:9788ca97",
     "license": "checked:60c9718c"
   },
   "settings": {
