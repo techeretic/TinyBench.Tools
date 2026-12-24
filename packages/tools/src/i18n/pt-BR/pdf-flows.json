@@ -64,7 +64,7 @@
   "smaller": "Cópias menores",
   "smallFile": "{name}-comprimido",
   "mergeAll": "Juntar em um único PDF",
-  "mergedFile": "{name}-unido",
+  "mergedFile": "{name}-juntado",
   "pageFile": "{name}-pagina-{page}",
   "drop": "Solte PDFs aqui ou <u>escolha</u>. Eles ficam no seu dispositivo.",
   "dropMore": {

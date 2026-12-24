@@ -4224,7 +4224,7 @@ test('a flow saved in one language opens in another, and keeps what the person w
   const words = {
     en: { ready: 'Web-ready photos', mark: '© Your name', merged: '{name}-merged', stamp: 'CONFIDENTIAL' },
     es: { ready: 'Fotos listas para la web', mark: '© Tu nombre', merged: '{name}-unido', stamp: 'CONFIDENCIAL' },
-    'pt-BR': { ready: 'Fotos prontas para a web', mark: '© Seu nome', merged: '{name}-unido', stamp: 'CONFIDENCIAL' },
+    'pt-BR': { ready: 'Fotos prontas para a web', mark: '© Seu nome', merged: '{name}-juntado', stamp: 'CONFIDENCIAL' },
     fr: { ready: 'Photos prêtes pour le web', mark: '© Votre nom', merged: '{name}-fusionne', stamp: 'CONFIDENTIEL' },
     de: { ready: 'Fotos fürs Web', mark: '© Dein Name', merged: '{name}-zusammengefuegt', stamp: 'VERTRAULICH' },
   };
