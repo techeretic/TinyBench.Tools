@@ -69,6 +69,8 @@ step 2 of 4").
 - Saved in `localStorage` (`tb-flows-recipes`). Recipes are small, so IndexedDB is not needed.
 - Export and import as `.json`. `parseRecipe` checks the version, drops unknown steps and
   options, and clamps values, so an edited or old file cannot break the page.
+- A link or file with steps that would be dropped is refused (`openRecipe`): without its details or
+  Protect step, a flow would look complete and not be. Loading any recipe stops a run and clears its results.
 - Share link: the recipe is base64url JSON in the URL **fragment** (`#r=…`). The fragment is
   never sent to a server. Opening the link loads the recipe into the builder; nothing runs until
   the user drops files and presses Run.

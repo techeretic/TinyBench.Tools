@@ -41,6 +41,9 @@ export default {
   cannotSave: 'This browser is not saving data for this site, so recipes can’t be saved here. Use Export instead.',
   notJson: 'This file is not valid JSON.',
   damagedLink: 'This share link is damaged. Ask for it again.',
+  /** From a link or a file. A flow without one of its steps could look safe and not be, so it isn't opened at all. */
+  unknownStep: 'This flow has a step that this page doesn’t know, so it wasn’t loaded. Reload the page to get the newest version, then try again.',
+  tooManySteps: 'This flow has more than {max} steps, so it wasn’t loaded.',
   cannotProcess: 'Could not process this file.',
   // The files
   progress: '{done} of {total} finished',

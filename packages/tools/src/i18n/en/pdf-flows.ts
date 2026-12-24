@@ -67,6 +67,8 @@ export default {
   mustBeLast: '{step} must be the last step.',
   isLast: '{step} is the last step, so nothing can be added after it.',
   mergeOnce: 'A flow can only merge once.',
+  /** The two names are steps: use the names above. */
+  imagesOrProtect: 'This flow has both PDF to images and Protect. Only one of them can be the last step, so it wasn’t loaded.',
   // What the flow will do
   willMerge: 'All files are merged into one PDF.',
   willBeImages: 'The result is images, one per page.',

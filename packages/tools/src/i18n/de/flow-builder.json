@@ -32,6 +32,8 @@
   "cannotSave": "Dieser Browser speichert keine Daten für diese Website. Abläufe lassen sich hier deshalb nicht speichern. Nutze stattdessen „JSON exportieren“.",
   "notJson": "Diese Datei ist kein gültiges JSON.",
   "damagedLink": "Dieser Link zum Teilen ist beschädigt. Lass ihn dir noch einmal schicken.",
+  "unknownStep": "Dieser Ablauf enthält einen Schritt, den diese Seite nicht kennt. Er wurde deshalb nicht geöffnet. Lade die Seite neu, um die neueste Version zu bekommen, und versuche es noch einmal.",
+  "tooManySteps": "Dieser Ablauf hat mehr als {max} Schritte. Er wurde deshalb nicht geöffnet.",
   "cannotProcess": "Diese Datei konnte nicht verarbeitet werden.",
   "progress": "{done} von {total} fertig",
   "before": "Vorher",

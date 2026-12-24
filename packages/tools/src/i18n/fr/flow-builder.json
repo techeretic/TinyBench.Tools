@@ -32,6 +32,8 @@
   "cannotSave": "Ce navigateur n’enregistre pas de données pour ce site : impossible d’y enregistrer des enchaînements. Utilisez plutôt « Exporter en JSON ».",
   "notJson": "Ce fichier n’est pas un JSON valide.",
   "damagedLink": "Ce lien de partage est endommagé. Demandez-le à nouveau.",
+  "unknownStep": "Cet enchaînement contient une étape que cette page ne connaît pas : il n’a pas été ouvert. Rechargez la page pour obtenir la version la plus récente, puis réessayez.",
+  "tooManySteps": "Cet enchaînement compte plus de {max} étapes : il n’a pas été ouvert.",
   "cannotProcess": "Impossible de traiter ce fichier.",
   "progress": "Terminé : {done} sur {total}",
   "before": "Avant",

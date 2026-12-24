@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { test, expect, openFlow, download, pdfPages, imageSize, unzip, FIXTURES as F } from './helpers';
-import { canAdd, chainError, decodeShare, encodeShare, fits, makeStep, outputName, parseRecipe, starters } from '../src/lib/pdf-flow';
+import { canAdd, chainError, decodeShare, encodeShare, fits, makeStep, openRecipe, outputName, parseRecipe, starters } from '../src/lib/pdf-flow';
 
 const viaLink = async (page: import('@playwright/test').Page, recipe: Record<string, unknown>) => {
   await page.goto('/flows/pdf-flows/#' + encodeShare(parseRecipe(recipe)), { waitUntil: 'networkidle' });
@@ -214,4 +214,47 @@ test('compressing keeps text only in stamps that come after it, as the page says
     expect(!!doc.getPages()[0].node.normalizedEntries().Font?.keys().length).toBe(fonts);
     await page.goto('about:blank');
   }
+});
+
+const TURN = { v: 1, name: 'Turn', output: { pattern: '{name}' }, steps: [{ kind: 'rotate', options: { angle: 90 } }] };
+const LOCK = { ...TURN, name: 'Locked', steps: [{ kind: 'protect', options: { print: true, copy: false, edit: false } }] };
+
+test('a flow loaded from a link doesn’t offer the results of the one before it, nor keep a password', async ({ page }) => {
+  await viaLink(page, TURN);
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', F + 'alpha.pdf');
+  await page.getByRole('button', { name: 'Run on 1 PDF' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 1 of 1 PDFs.');
+  await page.evaluate((h) => { location.hash = h; }, encodeShare(parseRecipe(LOCK)));
+  await expect(page.getByLabel('Flow name')).toHaveValue('Locked');
+  await expect(page.getByRole('button', { name: /^Download/ })).toHaveCount(0);
+  await expect(page.getByText('Waiting')).toBeVisible();
+
+  const password = page.getByLabel(/Password for the Protect step/);
+  await password.fill('correct horse');
+  await page.evaluate((h) => { location.hash = h; }, encodeShare(parseRecipe({ ...LOCK, name: 'Locked too' })));
+  await expect(page.getByLabel('Flow name')).toHaveValue('Locked too');
+  await expect(password).toHaveValue('');
+  await password.fill('correct horse');
+  await page.getByRole('button', { name: 'Clear PDFs' }).click();
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', F + 'alpha.pdf');
+  await expect(password).toHaveValue('');
+});
+
+test('a PDF that is removed from the list is not in the results any more', async ({ page }) => {
+  await viaLink(page, TURN);
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', [F + 'alpha.pdf', F + 'beta.pdf']);
+  await page.getByRole('button', { name: 'Run on 2 PDFs' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 2 of 2 PDFs.');
+  await page.getByRole('button', { name: 'Remove beta.pdf' }).click();
+  await expect(page.getByRole('button', { name: /^Download/ })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Run on 1 PDF' }).click();
+  const { name } = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).first().click());
+  expect(name).toBe('alpha.pdf');
+});
+
+test('a link or file that would lose a step is refused', () => {
+  const steps = (...k: string[]) => ({ ...TURN, steps: k.map((kind) => ({ kind })) });
+  expect(() => openRecipe(steps('rotate', 'lock'))).toThrow(/doesn’t know/);
+  expect(() => openRecipe(steps('to-images', 'protect'))).toThrow(/both PDF to images and Protect/);
+  expect(openRecipe(steps('protect', 'rotate')).steps.map((s) => s.kind)).toEqual(['rotate', 'protect']);
 });

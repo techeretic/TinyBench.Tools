@@ -199,6 +199,19 @@ export function parseRecipe(raw: unknown): Recipe {
 }
 
 /**
+ * A recipe from a link or a file. One with steps that would be left out is refused: a flow without
+ * its Protect step looks complete, and isn't. Throws a message for the user.
+ */
+export function openRecipe(raw: unknown): Recipe {
+  const r = parseRecipe(raw);
+  const all = (raw as { steps: unknown[] }).steps;
+  if (all.length > MAX_STEPS) throw new Error(tf('tooManySteps', { max: MAX_STEPS }));
+  if (all.some((s) => !cleanStep(s))) throw new Error(tf('unknownStep'));
+  if (all.some((s) => cleanStep(s)?.kind === 'protect') && !r.steps.some((s) => s.kind === 'protect')) throw new Error(t('imagesOrProtect'));
+  return r;
+}
+
+/**
  * The recipe as saved and shared: no step ids, ready-made words in English with their id, and
  * never a password (there is none in a recipe).
  */
@@ -236,7 +249,7 @@ export function decodeShare(hash: string): Recipe | null {
   if (!m) return null;
   let raw: unknown;
   try { raw = JSON.parse(new TextDecoder().decode(fromB64url(m[1]))); } catch { throw new Error(tf('damagedLink')); }
-  return parseRecipe(raw);
+  return openRecipe(raw);
 }
 
 /* ---------------- Output names ---------------- */

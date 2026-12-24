@@ -55,6 +55,7 @@
   "mustBeLast": "{step} : doit être la dernière étape.",
   "isLast": "La dernière étape est « {step} » : rien ne peut être ajouté après.",
   "mergeOnce": "Un enchaînement ne peut fusionner qu’une seule fois.",
+  "imagesOrProtect": "Cet enchaînement contient à la fois « Convertir un PDF en images » et « Protéger ». Une seule de ces étapes peut être la dernière : il n’a pas été ouvert.",
   "willMerge": "Tous les fichiers sont réunis en un seul PDF.",
   "willBeImages": "Le résultat : des images, une par page.",
   "willProtect": "Vous saisirez un mot de passe au moment de le lancer. Il n’est pas enregistré dans l’enchaînement.",

@@ -32,6 +32,8 @@
   "cannotSave": "Este navegador não salva dados deste site, então não é possível salvar fluxos aqui. Use “Exportar JSON” no lugar.",
   "notJson": "Este arquivo não é um JSON válido.",
   "damagedLink": "Este link de compartilhamento está danificado. Peça outro.",
+  "unknownStep": "Este fluxo tem uma etapa que esta página não conhece, então não foi aberto. Recarregue a página para ter a versão mais nova e tente de novo.",
+  "tooManySteps": "Este fluxo tem mais de {max} etapas, então não foi aberto.",
   "cannotProcess": "Não foi possível processar este arquivo.",
   "progress": "Concluído: {done} de {total}",
   "before": "Antes",

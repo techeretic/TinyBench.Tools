@@ -45,8 +45,8 @@ export async function openTool(page: Page, slug: string) {
 }
 
 /** Opens a flow page (src/flows) and waits for it to mount. */
-export async function openFlow(page: Page, slug: string) {
-  await page.goto(`/flows/${slug}/`, { waitUntil: 'networkidle' });
+export async function openFlow(page: Page, slug: string, hash = '') {
+  await page.goto(`/flows/${slug}/${hash}`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => !document.querySelector('.tool-loading'));
 }
 

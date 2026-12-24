@@ -131,6 +131,18 @@ export function parseRecipe(raw: unknown): Recipe {
   return { v: 1, name: openWords(NAMES, name, r.nameId), steps, output: { pattern: openWords(PATTERNS, pattern, r.output?.patternId) } };
 }
 
+/**
+ * A recipe from a link or a file. One with steps that would be left out is refused: a flow without
+ * its “Remove photo details” step looks complete, and isn't. Throws a message for the user.
+ */
+export function openRecipe(raw: unknown): Recipe {
+  const r = parseRecipe(raw);
+  const all = (raw as { steps: unknown[] }).steps;
+  if (all.length > MAX_STEPS) throw new Error(tf('tooManySteps', { max: MAX_STEPS }));
+  if (all.some((s) => !cleanStep(s))) throw new Error(tf('unknownStep'));
+  return r;
+}
+
 /** The recipe as saved and shared: no step ids, and ready-made words in English with their id. */
 export function recipeJson(r: Recipe) {
   const name = saveWords(NAMES, r.name), pattern = saveWords(PATTERNS, r.output.pattern);
@@ -166,7 +178,7 @@ export function decodeShare(hash: string): Recipe | null {
   if (!m) return null;
   let raw: unknown;
   try { raw = JSON.parse(new TextDecoder().decode(fromB64url(m[1]))); } catch { throw new Error(tf('damagedLink')); }
-  return parseRecipe(raw);
+  return openRecipe(raw);
 }
 
 /* ---------------- Output names ---------------- */

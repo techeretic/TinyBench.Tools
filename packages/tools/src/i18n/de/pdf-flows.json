@@ -55,6 +55,7 @@
   "mustBeLast": "{step}: Das muss der letzte Schritt sein.",
   "isLast": "Der letzte Schritt ist „{step}“. Danach kann nichts mehr hinzugefügt werden.",
   "mergeOnce": "Ein Ablauf kann nur einmal zusammenfügen.",
+  "imagesOrProtect": "Dieser Ablauf enthält sowohl „PDF in Bilder umwandeln“ als auch „Schützen“. Nur einer der beiden kann der letzte Schritt sein. Der Ablauf wurde deshalb nicht geöffnet.",
   "willMerge": "Alle Dateien werden zu einem PDF zusammengefügt.",
   "willBeImages": "Das Ergebnis sind Bilder, eines pro Seite.",
   "willProtect": "Beim Starten gibst du ein Passwort ein. Es wird nicht im Ablauf gespeichert.",

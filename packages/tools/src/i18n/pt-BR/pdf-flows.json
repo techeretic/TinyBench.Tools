@@ -55,6 +55,7 @@
   "mustBeLast": "{step}: precisa ser a última etapa.",
   "isLast": "A última etapa é “{step}”, então nada pode ser adicionado depois dela.",
   "mergeOnce": "Um fluxo só pode juntar uma vez.",
+  "imagesOrProtect": "Este fluxo tem ao mesmo tempo “Converter PDF em imagens” e “Proteger”. Só uma das duas pode ser a última etapa, então ele não foi aberto.",
   "willMerge": "Todos os arquivos são juntados em um único PDF.",
   "willBeImages": "O resultado são imagens, uma por página.",
   "willProtect": "Você vai digitar uma senha ao executar o fluxo. Ela não é salva nele.",
