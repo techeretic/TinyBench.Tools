@@ -72,7 +72,8 @@ export const PRESETS: { label: () => string; profile: Omit<Profile, 'id'> }[] = 
 
 export const uid = () => (crypto.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`);
 const trimUrl = (u: string) => u.trim().replace(/\/+$/, '');
-export const isLocal = (u: string) => { try { return /^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(new URL(u).hostname); } catch { return false; } };
+/** On this device. The whole name counts: localhost.example.com is someone else's server. */
+export const isLocal = (u: string) => { try { return /^((.+\.)?localhost|127\.\d+\.\d+\.\d+|\[::1\]|0\.0\.0\.0)$/.test(new URL(u).hostname); } catch { return false; } };
 
 /* ---------- Profiles and keys ---------- */
 
@@ -85,16 +86,40 @@ export function loadProfiles(): Profile[] {
 }
 export const saveProfiles = (p: Profile[]) => localStorage.setItem(PROFILES, JSON.stringify(p));
 
-export const getKey = (id: string) => localStorage.getItem(keyName(id)) ?? sessionStorage.getItem(keyName(id)) ?? '';
+/**
+ * Session-only keys live in each tab's own sessionStorage, which other tabs can't clear. So each
+ * tab notes which "session" its keys belong to, and forgetting all keys ends that session for every
+ * tab, also for one the browser reopens later.
+ */
+const SESSION = 'pa:ai:session';
+const sessionLive = () => { const s = sessionStorage.getItem(SESSION); return !!s && s === localStorage.getItem(SESSION); };
+
+export const getKey = (id: string) => localStorage.getItem(keyName(id)) ?? (sessionLive() ? sessionStorage.getItem(keyName(id)) : null) ?? '';
+/** The key to send: none for a connection that needs none, even if one was entered before. */
+export const keyFor = (p: Profile) => (p.keyless ? '' : getKey(p.id));
 export function setKey(p: Profile, key: string) {
   localStorage.removeItem(keyName(p.id));
   sessionStorage.removeItem(keyName(p.id));
   if (!key) return;
-  (p.saveKey ? localStorage : sessionStorage).setItem(keyName(p.id), key);
+  if (p.saveKey) { localStorage.setItem(keyName(p.id), key); return; }
+  if (!sessionLive()) {
+    clearKeys(sessionStorage); // keys of a session that was ended
+    let s = localStorage.getItem(SESSION);
+    if (!s) localStorage.setItem(SESSION, (s = uid()));
+    sessionStorage.setItem(SESSION, s);
+  }
+  sessionStorage.setItem(keyName(p.id), key);
 }
-/** Remove every stored key, saved or session-only. */
+const clearKeys = (s: Storage) => { for (const k of Object.keys(s)) if (k.startsWith('pa:ai:key:')) s.removeItem(k); };
+/** Remove every stored key, saved or session-only, in every tab. */
 export function forgetAllKeys() {
-  for (const s of [localStorage, sessionStorage]) for (const k of Object.keys(s)) if (k.startsWith('pa:ai:key:')) s.removeItem(k);
+  for (const s of [localStorage, sessionStorage]) { clearKeys(s); s.removeItem(SESSION); }
+}
+/** Calls `fn` when another tab changed or forgot keys. Returns the unsubscribe function. */
+export function onKeysChange(fn: () => void) {
+  const on = (e: StorageEvent) => { if (!e.key || e.key === SESSION || e.key.startsWith('pa:ai:key:')) fn(); };
+  window.addEventListener('storage', on);
+  return () => window.removeEventListener('storage', on);
 }
 
 /* ---------- The conversation tree ---------- */

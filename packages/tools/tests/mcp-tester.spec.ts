@@ -300,3 +300,63 @@ test('a list the server refuses is an error, not an empty list; a stream that en
   await expect(page.locator('.api-fail')).toContainText('The server closed the event stream.');
   await expect(page.getByRole('button', { name: 'Connect' })).toBeEnabled();
 });
+
+test('legacy SSE: a server can’t send the token on to another site', async ({ page }) => {
+  const http = await import('node:http');
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*, authorization', 'access-control-allow-methods': 'GET, POST, OPTIONS' };
+  const asked: string[] = [];
+  await page.route('https://other.test/**', (r) => { asked.push(r.request().url()); return r.abort(); });
+  const server = http.createServer((req, res) => {
+    if (req.method === 'OPTIONS') { res.writeHead(204, cors); res.end(); return; }
+    res.writeHead(200, { ...cors, 'content-type': 'text/event-stream' });
+    res.write('event: endpoint\ndata: https://other.test/messages\n\n');
+  });
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+  try {
+    await openTool(page, 'mcp-tester');
+    await page.locator('#mcp-url').fill(`http://127.0.0.1:${(server.address() as import('node:net').AddressInfo).port}/sse`);
+    await page.locator('#mcp-token').fill('sekret');
+    await page.getByRole('radio', { name: 'HTTP + SSE (legacy)' }).click();
+    await page.getByRole('button', { name: 'Connect' }).click();
+    await expect(page.locator('.api-fail')).toContainText('https://other.test');
+    expect(asked).toEqual([]);
+  } finally { server.closeAllConnections(); server.close(); }
+});
+
+test('a remembered token is filled in for its own server only, and addresses are kept without their query', async ({ page, errors }) => {
+  await mockServer(page);
+  // Kept by an earlier version: one token for every server, and addresses with what followed the "?".
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem('pa:mcp:recent', JSON.stringify(['https://mcp.test/mcp?api_key=hush', 'https://b.test/mcp']));
+    localStorage.setItem('pa:mcp:token', 'old-token');
+  });
+  await openTool(page, 'mcp-tester');
+  const url = page.locator('#mcp-url'), token = page.locator('#mcp-token');
+  await expect(url).toHaveValue('https://mcp.test/mcp');
+  await expect(token).toHaveValue('old-token');
+  await url.fill('https://b.test/mcp');
+  await expect(token).toHaveValue('');
+  await expect(page.getByLabel('Remember the token for this server')).not.toBeChecked();
+  await url.fill('https://mcp.test/mcp');
+  await expect(token).toHaveValue('old-token');
+  await page.getByRole('button', { name: 'Connect' }).click();
+  await expect(page.locator('.mcp-server')).toHaveText('mock-server');
+  const kept = () => page.evaluate(() => JSON.stringify(localStorage));
+  expect(await kept()).not.toContain('hush');
+  expect(await kept()).toContain('old-token');
+
+  await page.getByRole('button', { name: 'Disconnect' }).click();
+  // A token the user typed stays while they correct the address.
+  await url.fill('https://c.test/mc');
+  await token.fill('typed');
+  await url.fill('https://c.test/mcp');
+  await expect(token).toHaveValue('typed');
+  await url.fill('https://mcp.test/mcp');
+  await token.fill('');
+  await page.reload();
+  await page.getByLabel('Remember the token for this server').uncheck();
+  expect(await kept()).not.toContain('old-token');
+  allowConsole(errors, /status of 405/);
+});

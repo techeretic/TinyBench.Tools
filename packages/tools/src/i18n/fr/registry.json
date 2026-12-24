@@ -3236,7 +3236,7 @@
         },
         {
           "q": "Où ma clé d’API est-elle conservée ?",
-          "a": "Uniquement dans ce navigateur. Par défaut, elle est conservée pour cette session et oubliée quand vous fermez le navigateur ; cochez « Enregistrer la clé dans ce navigateur » pour la garder. Toute personne pouvant utiliser ce profil du navigateur pourrait lire une clé enregistrée : préférez donc des clés avec un plafond de dépenses. « Oublier toutes les clés » les supprime toutes d’un coup."
+          "a": "Uniquement dans ce navigateur. Par défaut, elle est conservée uniquement pour l’onglet ouvert ; cochez « Enregistrer la clé dans ce navigateur » pour la garder. Un navigateur qui rouvre vos onglets peut faire réapparaître une clé que vous n’avez pas enregistrée. Toute personne pouvant utiliser ce profil du navigateur pourrait lire une clé enregistrée : préférez donc des clés avec un plafond de dépenses. « Oublier toutes les clés » les supprime toutes d’un coup, dans tous les onglets."
         },
         {
           "q": "Pourquoi un fournisseur échoue-t-il avec une erreur CORS ?",
@@ -3291,7 +3291,7 @@
         },
         {
           "q": "Mon jeton est-il enregistré ?",
-          "a": "Seulement si vous cochez « Mémoriser le jeton ». Les URL des serveurs récents sont conservées dans ce navigateur pour que vous puissiez vous reconnecter rapidement."
+          "a": "Seulement si vous cochez « Mémoriser le jeton pour ce serveur », et il n’est alors rempli que pour ce serveur. Les URL des serveurs récents sont conservées dans ce navigateur pour que vous puissiez vous reconnecter rapidement, sans ce qui suit un « ? », car cela peut contenir un jeton."
         }
       ]
     }

@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-83 tools are translated.
+86 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -15,10 +15,10 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated |
 | scripts | translated and checked by AI |
-| settings | translated and checked by AI |
+| settings | translated |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated and checked by AI |
 | crop | translated and checked by AI |
 | data-view | translated and checked by AI |
@@ -26,7 +26,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| llm | translated and checked by AI |
+| llm | translated |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
@@ -68,9 +68,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
 | alt-text | translated and checked by AI |
+| token-counter | translated |
 | text-to-speech | translated and checked by AI |
-| summarize-rewrite | translated and checked by AI |
-| ask-documents | translated and checked by AI |
+| summarize-rewrite | translated |
+| ask-documents | translated |
+| ai-chat | translated |
+| mcp-tester | translated |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -122,7 +125,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Português (Brasil) (`pt-BR`)
 
-83 tools are translated.
+86 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -133,10 +136,10 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated |
 | scripts | translated and checked by AI |
-| settings | translated and checked by AI |
+| settings | translated |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated and checked by AI |
 | crop | translated and checked by AI |
 | data-view | translated and checked by AI |
@@ -144,7 +147,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| llm | translated and checked by AI |
+| llm | translated |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
@@ -186,9 +189,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
 | alt-text | translated and checked by AI |
+| token-counter | translated |
 | text-to-speech | translated and checked by AI |
-| summarize-rewrite | translated and checked by AI |
-| ask-documents | translated and checked by AI |
+| summarize-rewrite | translated |
+| ask-documents | translated |
+| ai-chat | translated |
+| mcp-tester | translated |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -240,7 +246,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Français (`fr`)
 
-83 tools are translated.
+86 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -251,10 +257,10 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated |
 | scripts | translated and checked by AI |
-| settings | translated and checked by AI |
+| settings | translated |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated and checked by AI |
 | crop | translated and checked by AI |
 | data-view | translated and checked by AI |
@@ -262,7 +268,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| llm | translated and checked by AI |
+| llm | translated |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
@@ -304,9 +310,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
 | alt-text | translated and checked by AI |
+| token-counter | translated |
 | text-to-speech | translated and checked by AI |
-| summarize-rewrite | translated and checked by AI |
-| ask-documents | translated and checked by AI |
+| summarize-rewrite | translated |
+| ask-documents | translated |
+| ai-chat | translated |
+| mcp-tester | translated |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -358,7 +367,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Deutsch (`de`)
 
-83 tools are translated.
+86 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -369,10 +378,10 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | not-found | translated and checked by AI |
 | privacy | translated |
 | scripts | translated and checked by AI |
-| settings | translated and checked by AI |
+| settings | translated |
 | shell | translated and checked by AI |
 | tool | translated and checked by AI |
-| ai-model | translated and checked by AI |
+| ai-model | translated |
 | cities | translated and checked by AI |
 | crop | translated and checked by AI |
 | data-view | translated and checked by AI |
@@ -380,7 +389,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| llm | translated and checked by AI |
+| llm | translated |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
@@ -422,9 +431,12 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | object-eraser | translated and checked by AI |
 | portrait-blur | translated and checked by AI |
 | alt-text | translated and checked by AI |
+| token-counter | translated |
 | text-to-speech | translated and checked by AI |
-| summarize-rewrite | translated and checked by AI |
-| ask-documents | translated and checked by AI |
+| summarize-rewrite | translated |
+| ask-documents | translated |
+| ai-chat | translated |
+| mcp-tester | translated |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |

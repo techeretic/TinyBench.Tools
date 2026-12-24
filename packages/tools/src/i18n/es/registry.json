@@ -3139,7 +3139,7 @@
         },
         {
           "q": "¿Dónde se guarda mi clave de API?",
-          "a": "Solo en este navegador. De forma predeterminada se conserva durante esta sesión y se olvida al cerrar el navegador; marca «Guardar la clave en este navegador» para conservarla. Cualquiera que pueda usar este perfil del navegador podría leer una clave guardada, así que es mejor usar claves con un límite de gasto. «Olvidar todas las claves» las elimina todas a la vez."
+          "a": "Solo en este navegador. De forma predeterminada se conserva solo en la pestaña abierta; marca «Guardar la clave en este navegador» para conservarla. Un navegador que vuelve a abrir tus pestañas puede recuperar una clave que no guardaste. Cualquiera que pueda usar este perfil del navegador podría leer una clave guardada, así que es mejor usar claves con un límite de gasto. «Olvidar todas las claves» las elimina todas a la vez, en todas las pestañas."
         },
         {
           "q": "¿Por qué un proveedor falla con un error de CORS?",
@@ -3194,7 +3194,7 @@
         },
         {
           "q": "¿Se guarda mi token?",
-          "a": "Solo si marcas «Recordar el token». Las URL de servidores recientes se guardan en este navegador para que puedas volver a conectarte rápidamente."
+          "a": "Solo si marcas «Recordar el token para este servidor», y entonces solo se rellena para ese servidor. Las URL de servidores recientes se guardan en este navegador para que puedas volver a conectarte rápidamente, sin nada de lo que va después de un «?», porque puede contener un token."
         }
       ]
     }

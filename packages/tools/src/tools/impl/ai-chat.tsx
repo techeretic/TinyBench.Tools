@@ -4,8 +4,8 @@ import ChatMarkdown from '../../components/ChatMarkdown';
 import NetworkNote from '../../components/NetworkNote';
 import ProviderWarning from '../../components/ProviderWarning';
 import {
-  DEFAULT_MODEL, PRESETS, addNode, allConversations, chatTitle, deepest, deleteConversation, explainError, exportJson, faultOf, faultText, forgetAllKeys, getKey, isLocal,
-  listModels, loadProfiles, newConversation, parseImport, path, putConversation, saveProfiles, setKey, siblings, streamChat,
+  DEFAULT_MODEL, PRESETS, addNode, allConversations, chatTitle, deepest, deleteConversation, explainError, exportJson, faultOf, faultText, forgetAllKeys, getKey, isLocal, keyFor,
+  listModels, loadProfiles, newConversation, onKeysChange, parseImport, path, putConversation, saveProfiles, setKey, siblings, streamChat,
   titleFrom, toMarkdown, uid, type Attachment, type ChatNode, type Conversation, type Profile,
 } from '../../lib/ai-chat';
 import { tu } from '../../components/ui';
@@ -54,6 +54,10 @@ export default function AiChat() {
   const [editing, setEditing] = useState<{ id: string; text: string } | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [manage, setManage] = useState(false);
+  /** A chat moved to another connection, and the one it came from, until the next message. */
+  const [moved, setMoved] = useState<{ chat: string; from: string } | null>(null);
+  /** Deleted chats, so a reply that ends later doesn't save one again. */
+  const deleted = useRef(new Set<string>());
   const abort = useRef<AbortController | null>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -69,12 +73,17 @@ export default function AiChat() {
 
   const profile = profiles.find((p) => p.id === conv?.profileId) ?? profiles[0];
   useEffect(() => { if (profile) { setKeyText(getKey(profile.id)); setModels([]); setModelErr([]); } }, [profile?.id]);
+  useEffect(() => (profile ? onKeysChange(() => setKeyText(getKey(profile.id))) : undefined), [profile?.id]);
 
   const msgs = useMemo(() => (conv ? path(conv) : []), [conv]);
+  // The chat's connection was deleted, or it was imported. It never moves to another one by itself:
+  // what was said to a local server would go to a provider.
+  const adrift = !!conv && msgs.length > 0 && !profiles.some((p) => p.id === conv.profileId);
   useEffect(() => { endRef.current?.scrollIntoView?.({ block: 'nearest' }); }, [msgs.length, live?.text.length]);
 
   const updateProfile = (p: Profile) => { const ps = profiles.map((x) => (x.id === p.id ? p : x)); setProfiles(ps); saveProfiles(ps); };
   const save = async (c: Conversation) => {
+    if (deleted.current.has(c.id)) return c;
     const next = { ...c, updated: Date.now() };
     setConv(next);
     if (Object.keys(next.nodes).length) {
@@ -88,9 +97,12 @@ export default function AiChat() {
   /* ---------- Sending ---------- */
 
   const generate = async (base: Conversation) => {
-    if (!profile) return;
-    const key = keyText || getKey(profile.id);
+    if (!profile || adrift) return;
+    const key = keyFor(profile);
     const c: Conversation = structuredClone(base);
+    c.profileId = profile.id;
+    saveProfiles(profiles); // the chat names its connection, so that must still exist next time
+    setMoved(null);
     const history = path(c);
     const node = addNode(c, { parent: c.leaf, role: 'assistant', text: '', model: c.model });
     setConv(c);
@@ -127,7 +139,7 @@ export default function AiChat() {
   };
 
   const send = async () => {
-    if (!conv || busy || (!input.trim() && !files.length)) return;
+    if (!conv || busy || adrift || (!input.trim() && !files.length)) return;
     const c: Conversation = structuredClone(conv);
     if (!Object.keys(c.nodes).length) c.title = titleFrom(input || files[0]?.name || '');
     addNode(c, { parent: c.leaf, role: 'user', text: input, attachments: files.length ? files : undefined });
@@ -138,7 +150,7 @@ export default function AiChat() {
   const stop = () => abort.current?.abort();
 
   const saveEdit = async () => {
-    if (!conv || !editing || busy) return;
+    if (!conv || !editing || busy || adrift) return;
     const old = conv.nodes[editing.id];
     const c: Conversation = structuredClone(conv);
     addNode(c, { parent: old.parent, role: 'user', text: editing.text, attachments: old.attachments });
@@ -173,7 +185,7 @@ export default function AiChat() {
     if (!profile) return;
     setLoadingModels(true); setModelErr([]);
     try {
-      const ms = await listModels(profile, keyText);
+      const ms = await listModels(profile, keyFor(profile));
       setModels(ms);
       if (conv && (!conv.model || !ms.includes(conv.model))) {
         const pick = ms.includes(profile.model) ? profile.model : ms.includes(DEFAULT_MODEL) ? DEFAULT_MODEL : ms[0] ?? conv.model;
@@ -188,20 +200,26 @@ export default function AiChat() {
 
   const pickProfile = (id: string) => {
     const p = profiles.find((x) => x.id === id);
-    if (p && conv) setConvField({ profileId: p.id, model: p.model });
+    if (p) moveTo(p);
+  };
+  const moveTo = (p: Profile) => {
+    if (!conv) return;
+    const from = moved?.chat === conv.id ? moved.from : conv.profileId;
+    setMoved(msgs.length && from !== p.id ? { chat: conv.id, from } : null);
+    setConvField({ profileId: p.id, model: p.model });
   };
   const addPreset = (i: number) => {
     const p: Profile = { id: uid(), ...PRESETS[i].profile };
     const ps = [...profiles, p];
     setProfiles(ps); saveProfiles(ps);
-    if (conv) setConvField({ profileId: p.id, model: p.model });
+    moveTo(p);
   };
   const removeProfile = () => {
     if (!profile || profiles.length < 2 || !confirm(t('confirmConnection', { name: profile.name }))) return;
     setKey(profile, '');
     const ps = profiles.filter((p) => p.id !== profile.id);
     setProfiles(ps); saveProfiles(ps);
-    if (conv) setConvField({ profileId: ps[0].id, model: ps[0].model });
+    if (conv && !msgs.length) setConvField({ profileId: ps[0].id, model: ps[0].model }); // one with messages asks which to use
   };
   const changeKey = (k: string) => { setKeyText(k); if (profile) setKey(profile, k); };
   const toggleSaveKey = (on: boolean) => { if (!profile) return; const p = { ...profile, saveKey: on }; updateProfile(p); setKey(p, keyText); };
@@ -212,6 +230,8 @@ export default function AiChat() {
   const openChat = (c: Conversation) => { if (busy) return; setConv(c); setFailure([]); setEditing(null); };
   const removeChat = async (c: Conversation) => {
     if (!confirm(t('confirmDelete', { name: chatTitle(c) }))) return;
+    deleted.current.add(c.id);
+    if (conv?.id === c.id) abort.current?.abort();
     await deleteConversation(c.id);
     const rest = convs.filter((x) => x.id !== c.id);
     setConvs(rest);
@@ -250,17 +270,18 @@ export default function AiChat() {
         <Stack>
           <Row align="end">
             <Field label={t('connection')} htmlFor="ai-profile">
-              <select id="ai-profile" value={profile.id} disabled={busy} onChange={(e) => pickProfile(e.target.value)}>
+              <select id="ai-profile" value={adrift ? '' : profile.id} disabled={busy} onChange={(e) => pickProfile(e.target.value)}>
+                {adrift && <option value="" disabled>{t('chooseConnection')}</option>}
                 {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
             </Field>
             <Field label={t('model')} htmlFor="ai-model">
-              <input id="ai-model" list="ai-models" spellCheck={false} autoComplete="off" value={conv.model} disabled={busy}
+              <input id="ai-model" list="ai-models" spellCheck={false} autoComplete="off" value={conv.model} disabled={busy || adrift}
                 placeholder={profile.adapter === 'anthropic' ? DEFAULT_MODEL : t('modelPlaceholder')}
                 onChange={(e) => { setConvField({ model: e.target.value }); updateProfile({ ...profile, model: e.target.value }); }} />
               <datalist id="ai-models">{models.map((m) => <option key={m} value={m} />)}</datalist>
             </Field>
-            <Fixed><Button onClick={loadModelList} disabled={loadingModels || busy}>{loadingModels ? t('loading') : t('loadModels')}</Button></Fixed>
+            <Fixed><Button onClick={loadModelList} disabled={loadingModels || busy || adrift}>{loadingModels ? t('loading') : t('loadModels')}</Button></Fixed>
             <Fixed><Button variant={manage ? 'primary' : 'default'} aria-expanded={manage} onClick={() => setManage(!manage)}>{t('connections')}</Button></Fixed>
           </Row>
           {!profile.keyless && (
@@ -271,7 +292,9 @@ export default function AiChat() {
               <Checkbox atInput label={t('saveKey')} checked={!!profile.saveKey} onChange={(e) => toggleSaveKey(e.target.checked)} />
             </Row>
           )}
-          <NetworkNote what={t('yourMessages')} />
+          {adrift && <Note role="status" data-testid="ai-moved">{t('connectionGone')}</Note>}
+          {!adrift && moved?.chat === conv.id && <Note role="status" data-testid="ai-moved">{t('connectionChanged', { name: profile.name })}</Note>}
+          <NetworkNote what={t('wholeChat')} />
           <ProviderWarning baseUrl={profile.baseUrl} />
           {modelErr.length > 0 && <div className="api-fail" role="alert"><ErrorText>{modelErr[0]}</ErrorText><ul>{modelErr.slice(1).map((m) => <li key={m}>{m}</li>)}</ul></div>}
           {manage && (
@@ -389,8 +412,8 @@ export default function AiChat() {
                           <IconButton icon="chevronRight" label={t('nextVersion')} className="ghost compact" disabled={idx === sibs.length - 1 || busy} onClick={() => showSibling(m, 1)} />
                         </span>
                       )}
-                      {m.role === 'user' && <Button compact className="ghost" disabled={busy} onClick={() => setEditing({ id: m.id, text: m.text })}>{t('edit')}</Button>}
-                      {m.role === 'assistant' && m.id === lastAssistant?.id && <Button compact className="ghost" disabled={busy} onClick={() => retry(m)}>{t('retry')}</Button>}
+                      {m.role === 'user' && <Button compact className="ghost" disabled={busy || adrift} onClick={() => setEditing({ id: m.id, text: m.text })}>{t('edit')}</Button>}
+                      {m.role === 'assistant' && m.id === lastAssistant?.id && <Button compact className="ghost" disabled={busy || adrift} onClick={() => retry(m)}>{t('retry')}</Button>}
                       {m.role === 'assistant' && m.text && <CopyText text={m.text} />}
                       {m.usage && (m.usage.input !== undefined || m.usage.output !== undefined) && (
                         <span className="note ai-usage">{t('usage', { input: m.usage.input ?? '?', output: m.usage.output ?? '?' })}</span>
@@ -435,7 +458,7 @@ export default function AiChat() {
               }} /></label>
               <Fixed push>
                 {busy ? <Button onClick={stop} icon="stop">{tu('stop')}</Button>
-                  : <Button variant="primary" icon="send" disabled={!input.trim() && !files.length} onClick={send}>{t('send')}</Button>}
+                  : <Button variant="primary" icon="send" disabled={adrift || (!input.trim() && !files.length)} onClick={send}>{t('send')}</Button>}
               </Fixed>
             </Row>
           </div>

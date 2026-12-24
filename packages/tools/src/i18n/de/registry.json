@@ -3198,7 +3198,7 @@
         },
         {
           "q": "Wo wird mein API-Schlüssel aufbewahrt?",
-          "a": "Nur in diesem Browser. Standardmäßig bleibt er für diese Sitzung erhalten und wird vergessen, wenn du den Browser schließt; setze das Häkchen bei „Schlüssel in diesem Browser speichern“, um ihn zu behalten. Jeder, der dieses Browserprofil benutzen kann, könnte einen gespeicherten Schlüssel lesen. Nimm deshalb lieber Schlüssel mit einem Ausgabenlimit. „Alle Schlüssel vergessen“ entfernt alle auf einmal."
+          "a": "Nur in diesem Browser. Standardmäßig bleibt er nur für den geöffneten Tab erhalten; setze das Häkchen bei „Schlüssel in diesem Browser speichern“, um ihn zu behalten. Ein Browser, der deine Tabs wieder öffnet, kann einen nicht gespeicherten Schlüssel zurückbringen. Jeder, der dieses Browserprofil benutzen kann, könnte einen gespeicherten Schlüssel lesen. Nimm deshalb lieber Schlüssel mit einem Ausgabenlimit. „Alle Schlüssel vergessen“ entfernt alle auf einmal, in jedem Tab."
         },
         {
           "q": "Warum scheitert ein Anbieter mit einem CORS-Fehler?",
@@ -3252,7 +3252,7 @@
         },
         {
           "q": "Wird mein Token gespeichert?",
-          "a": "Nur, wenn du „Token in diesem Browser merken“ ankreuzt. Zuletzt verwendete Server-URLs bleiben in diesem Browser, damit du dich schnell wieder verbinden kannst."
+          "a": "Nur, wenn du „Token für diesen Server merken“ ankreuzt, und dann wird es nur für diesen Server ausgefüllt. Zuletzt verwendete Server-URLs bleiben in diesem Browser, damit du dich schnell wieder verbinden kannst, aber ohne alles, was nach einem „?“ steht, denn das kann ein Token enthalten."
         }
       ]
     }

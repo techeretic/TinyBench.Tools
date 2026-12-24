@@ -1,10 +1,15 @@
 /** Names of products and APIs (Anthropic Messages API, OpenAI-compatible, Ollama, LM Studio) stay as they are. */
 export default {
   /** Given to the note about the network: "Sends your messages straight from your browser to …". */
-  yourMessages: 'your messages',
+  wholeChat: 'the whole chat up to that point, with its attachments, their file names and the system prompt,',
   loading: 'Loading…',
   // Connections: which server answers, with which key
   connection: 'Connection',
+  chooseConnection: 'Choose a connection',
+  /** Shown for a chat whose connection was deleted, or that was imported. */
+  connectionGone: 'This chat’s connection isn’t in this browser. Choose one above to go on. Your next message sends it the whole chat.',
+  /** {name} is the connection's name. */
+  connectionChanged: 'This chat was started with another connection. Your next message sends the whole chat to {name}.',
   model: 'Model',
   modelPlaceholder: 'Load models, or type a name',
   loadModels: 'Load models',
@@ -12,7 +17,7 @@ export default {
   connections: 'Connections',
   /** {name} is the connection's name. */
   apiKey: 'API key for {name}',
-  keyPlaceholder: 'Kept for this browser session',
+  keyPlaceholder: 'Kept for this tab only',
   saveKey: 'Save the key in this browser',
   settings: 'Connection settings',
   name: 'Name',
@@ -31,7 +36,7 @@ export default {
   forgetKeys: 'Forget all keys',
   keysForgotten: 'All keys forgotten.',
   /** A warning about keys: never make it sound safer than the English. */
-  keyNote: 'Keys stay in this browser. Unless you choose to save one, it is forgotten when you close the browser. A saved key can be read by anyone who can use this browser profile, so prefer keys with a spending limit.',
+  keyNote: 'Keys stay in this browser. Unless you choose to save one, it is kept for this tab only. A browser that reopens your tabs can bring it back, so on a shared computer use “Forget all keys”. A saved key can be read by anyone who can use this browser profile, so prefer keys with a spending limit.',
   /** {setting} is code. “Enable CORS” is what LM Studio calls it. */
   localNote: 'Local servers must allow this site (CORS). Ollama: set {setting} and restart it. LM Studio: turn on “Enable CORS” in the server settings.',
   // The list of chats

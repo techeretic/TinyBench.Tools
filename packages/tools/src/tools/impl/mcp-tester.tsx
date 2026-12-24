@@ -16,7 +16,10 @@ import en from '../../i18n/en/mcp-tester';
 const t = messages('mcp-tester', en);
 
 const RECENT = 'pa:mcp:recent';
-const TOKEN = 'pa:mcp:token';
+/** Remembered tokens, each under the server it is for. */
+const TOKENS = 'pa:mcp:tokens';
+/** Before: one token, filled in for every server. */
+const OLD_TOKEN = 'pa:mcp:token';
 /** The transports' names in the MCP specification. */
 const HTTP = 'Streamable HTTP', SSE = 'HTTP + SSE';
 const EXAMPLE = 'http://localhost:3000/mcp';
@@ -32,6 +35,24 @@ type Listed = 'tools' | 'resources' | 'prompts';
 interface Outcome { busy?: boolean; progress?: { progress: number; total?: number; message?: string }; result?: unknown; error?: string; ms?: number }
 
 const read = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+
+/** The address without what can hold a secret: a user name, a password, and anything after "?" or "#". */
+function bare(u: string) {
+  try {
+    const x = new URL(u);
+    if (!x.search && !x.hash && !x.username && !x.password) return u;
+    x.search = ''; x.hash = ''; x.username = ''; x.password = '';
+    return x.href;
+  } catch { return u; }
+}
+/** Which server a token is for. */
+const server = (u: string) => { try { const x = new URL(u.trim()); return x.origin + x.pathname; } catch { return ''; } };
+const tokens = () => read<Record<string, string>>(TOKENS, {});
+function keepToken(u: string, token: string) {
+  const all = tokens();
+  if (token) all[server(u)] = token; else delete all[server(u)];
+  if (Object.keys(all).length) localStorage.setItem(TOKENS, JSON.stringify(all)); else localStorage.removeItem(TOKENS);
+}
 
 export default function McpTester() {
   const [url, setUrl] = useState('');
@@ -59,13 +80,29 @@ export default function McpTester() {
   const client = useRef<McpClient | null>(null);
 
   useEffect(() => {
-    const r = read<string[]>(RECENT, []);
+    const before = read<string[]>(RECENT, []);
+    const r = [...new Set(before.map(bare))];
+    if (r.join() !== before.join()) localStorage.setItem(RECENT, JSON.stringify(r));
     setRecent(r);
-    if (r[0]) setUrl(r[0]);
-    const kept = localStorage.getItem(TOKEN);
-    if (kept) { setToken(kept); setRemember(true); }
+    // The old single token was saved together with the server at the top of the list, so it is that one's.
+    const old = localStorage.getItem(OLD_TOKEN);
+    if (old && r[0]) keepToken(r[0], old);
+    localStorage.removeItem(OLD_TOKEN);
+    if (r[0]) changeUrl(r[0]);
     return () => client.current?.close();
   }, []);
+
+  /** The token that was filled in from storage, as opposed to typed. */
+  const filled = useRef('');
+  /** A remembered token follows its server: it is filled in for that one and cleared for any other. */
+  function changeUrl(u: string) {
+    setUrl(u);
+    if (token && token !== filled.current) return; // typed by the user
+    const kept = tokens()[server(u)] ?? '';
+    if (!kept && !filled.current) return;
+    filled.current = kept;
+    setToken(kept); setRemember(!!kept);
+  }
 
   const caps = (info?.capabilities ?? {}) as Record<string, Record<string, unknown> | undefined>;
 
@@ -104,9 +141,10 @@ export default function McpTester() {
       setInfo(init); setState('connected');
       const name = init.serverInfo?.title || init.serverInfo?.name;
       setAnnounce(name ? t('connectedTo', { name }) : t('connectedUnnamed'));
-      const r = [url.trim(), ...recent.filter((u) => u !== url.trim())].slice(0, 8);
+      const r = [bare(url.trim()), ...recent.filter((u) => u !== bare(url.trim()))].slice(0, 8);
       setRecent(r); localStorage.setItem(RECENT, JSON.stringify(r));
-      if (remember && token) localStorage.setItem(TOKEN, token); else localStorage.removeItem(TOKEN);
+      keepToken(url, remember ? token : '');
+      filled.current = remember ? token : '';
       await refresh(c);
       const cap = init.capabilities ?? {};
       setTab(cap.tools ? 'tools' : cap.resources ? 'resources' : cap.prompts ? 'prompts' : 'log');
@@ -139,7 +177,7 @@ export default function McpTester() {
         <Stack>
           <Row align="end">
             <Field label={t('serverUrl')} htmlFor="mcp-url" className="mcp-url">
-              <input id="mcp-url" type="url" list="mcp-recent" spellCheck={false} autoComplete="off" placeholder={EXAMPLE} value={url} disabled={state !== 'idle'} onChange={(e) => setUrl(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && state === 'idle' && url.trim() && connect()} />
+              <input id="mcp-url" type="url" list="mcp-recent" spellCheck={false} autoComplete="off" placeholder={EXAMPLE} value={url} disabled={state !== 'idle'} onChange={(e) => changeUrl(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && state === 'idle' && url.trim() && connect()} />
               <datalist id="mcp-recent">{recent.map((u) => <option key={u} value={u} />)}</datalist>
             </Field>
             <Fixed>
@@ -147,7 +185,7 @@ export default function McpTester() {
                 : <Button variant="primary" disabled={!url.trim() || state === 'connecting'} onClick={connect}>{state === 'connecting' ? t('connecting') : t('connect')}</Button>}
             </Fixed>
           </Row>
-          <NetworkNote what={t('messages')} />
+          <NetworkNote what={t('whatIsSent')} />
           {state === 'idle' && (
             <>
               <Row align="center">
@@ -155,7 +193,7 @@ export default function McpTester() {
               </Row>
               <Row>
                 <Field label={t('token')} htmlFor="mcp-token"><input id="mcp-token" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} /></Field>
-                <Checkbox atInput label={t('remember')} checked={remember} onChange={(e) => { setRemember(e.target.checked); if (!e.target.checked) localStorage.removeItem(TOKEN); }} />
+                <Checkbox atInput label={t('remember')} checked={remember} onChange={(e) => { setRemember(e.target.checked); if (!e.target.checked) keepToken(url, ''); }} />
               </Row>
               <details className="mcp-more">
                 <summary>{t('customHeaders')}</summary>

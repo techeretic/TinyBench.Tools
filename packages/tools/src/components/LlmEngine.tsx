@@ -8,7 +8,7 @@ import ProviderWarning from './ProviderWarning';
 import { Field, Fixed, Note, Row, Segmented } from './ds';
 import { checkModel, deviceInfo, useModel, type ModelState } from '../lib/ai-runtime';
 import { isModelSaved, modelSpec } from '../lib/ai-models';
-import { explainError, getKey, loadProfiles, streamChat, uid, type Profile } from '../lib/ai-chat';
+import { explainError, getKey, keyFor, loadProfiles, streamChat, uid, type Profile } from '../lib/ai-chat';
 import { chatPrompt } from '../lib/llm';
 import { LocalModel } from '../lib/local-llm';
 import { toolsConfig } from '../config';
@@ -80,7 +80,7 @@ export function useLlm(initial: Engine = 'local'): Llm {
   const setLocal = (l: Local) => { setLocalS(l); remember({ local: l }); };
   const setProfileId = (id: string) => { setProfileIdS(id); remember({ profile: id }); };
 
-  const key = profile ? getKey(profile.id) : '';
+  const key = profile ? keyFor(profile) : '';
   const ready = engine === 'local' ? model.status === 'ready' : !!profile && (profile.keyless || !!key);
   const host = (() => { try { return profile ? new URL(profile.baseUrl).host : ''; } catch { return profile?.baseUrl ?? ''; } })();
 
@@ -100,7 +100,7 @@ export function useLlm(initial: Engine = 'local'): Llm {
     let text = '';
     try {
       await streamChat({
-        profile, key, model: profile.model, system, params: { maxTokens, temperature },
+        profile, key: keyFor(profile), model: profile.model, system, params: { maxTokens, temperature },
         messages: [{ id: uid(), parent: null, role: 'user', text: user, at: Date.now() }],
         signal: abort.current.signal, onText: (d) => { text += d; onText(text); },
       });

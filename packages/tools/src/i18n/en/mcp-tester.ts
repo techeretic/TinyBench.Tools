@@ -1,14 +1,14 @@
 /** MCP Server Tester, and the messages of src/lib/mcp.ts. Words of the protocol (message and capability names, log levels, content types) are not here. */
 export default {
   /** After "Sends", in the note about where requests go. */
-  messages: 'messages',
+  whatIsSent: 'your messages, token and custom headers',
   serverUrl: 'Server URL',
   connect: 'Connect',
   connecting: 'Connecting…',
   disconnect: 'Disconnect',
   legacy: '{transport} (legacy)',
   token: 'Bearer token (optional)',
-  remember: 'Remember the token in this browser',
+  remember: 'Remember the token for this server',
   customHeaders: 'Custom headers',
   header: 'Header',
   stdioNote: 'Servers that run over stdio can’t be reached from a browser. Put them behind a local HTTP bridge that speaks Streamable HTTP, then connect to its URL.',
@@ -84,6 +84,8 @@ export default {
   error: 'Error',
   noStream: 'The server answered {status} to the event-stream request.',
   noEndpoint: 'The server didn’t send its “endpoint” event. Is this an HTTP + SSE server?',
+  /** {site} is an address like https://example.com. */
+  otherSite: 'The server asked for messages to go to another address ({site}). Your token and headers are only sent to the address you entered, so the connection was stopped.',
   streamClosed: 'The server closed the event stream.',
   cancelled: 'Cancelled.',
   notJson: 'The server sent something that isn’t JSON: {text}',

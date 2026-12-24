@@ -3136,7 +3136,7 @@
         },
         {
           "q": "Onde fica guardada minha chave de API?",
-          "a": "Só neste navegador. Por padrão, ela é mantida durante esta sessão e esquecida quando você fecha o navegador; marque “Salvar a chave neste navegador” para mantê-la. Qualquer pessoa que possa usar este perfil do navegador poderia ler uma chave salva, então prefira chaves com limite de gastos. “Esquecer todas as chaves” remove todas de uma vez."
+          "a": "Só neste navegador. Por padrão, ela é mantida só na aba aberta; marque “Salvar a chave neste navegador” para mantê-la. Um navegador que reabre suas abas pode trazer de volta uma chave que você não salvou. Qualquer pessoa que possa usar este perfil do navegador poderia ler uma chave salva, então prefira chaves com limite de gastos. “Esquecer todas as chaves” remove todas de uma vez, em todas as abas."
         },
         {
           "q": "Por que um provedor falha com um erro de CORS?",
@@ -3191,7 +3191,7 @@
         },
         {
           "q": "Meu token fica salvo?",
-          "a": "Só se você marcar “Lembrar o token”. As URLs dos servidores recentes ficam neste navegador para você se reconectar rapidamente."
+          "a": "Só se você marcar “Lembrar o token para este servidor”, e aí ele é preenchido só para esse servidor. As URLs dos servidores recentes ficam neste navegador para você se reconectar rapidamente, sem nada do que vem depois de um “?”, porque isso pode conter um token."
         }
       ]
     }

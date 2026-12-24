@@ -118,7 +118,17 @@ export class McpClient {
       const none = () => reject(new McpError(t('noEndpoint'), undefined, undefined, 'http'));
       const late = setTimeout(none, 10000);
       this.readSse(res, (event, data) => {
-        if (event === 'endpoint') { clearTimeout(late); this.postUrl = new URL(data.trim(), this.o.url).href; resolve(); }
+        if (event !== 'endpoint') return;
+        clearTimeout(late);
+        const to = new URL(data.trim(), this.o.url);
+        // Every message goes there with the token and headers, so it must be the server the user named.
+        if (to.origin !== new URL(this.o.url).origin) {
+          reject(new McpError(t('otherSite', { site: to.origin }), undefined, undefined, 'http'));
+          ctrl.abort();
+          return;
+        }
+        this.postUrl = to.href;
+        resolve();
       }).then(() => {
         if (this.closed) return;
         if (!this.postUrl) { clearTimeout(late); return none(); }
