@@ -9,5 +9,5 @@
   "html": "HTML com entidades",
   "encoded": "Codificado",
   "decoded": "Decodificado",
-  "note": "Ao alternar entre Codificar e Decodificar, o resultado passa a ser a entrada. Escapar só <code>{signs}</code> basta para deixar um texto seguro dentro de HTML; os outros níveis são para sistemas que não aceitam UTF-8."
+  "note": "Ao alternar entre Codificar e Decodificar, o resultado passa a ser a entrada. Escapar só <code>{signs}</code> deixa um texto seguro dentro do texto HTML e de valores de atributo entre aspas. Não basta dentro de scripts, estilos, URLs ou atributos sem aspas. Os outros níveis são para sistemas que não aceitam UTF-8."
 }

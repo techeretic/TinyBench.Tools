@@ -3467,7 +3467,7 @@
     "html-entities": {
       "name": "Entidades HTML",
       "summary": "Codifica y decodifica entidades HTML.",
-      "description": "Codifica texto para poder ponerlo en HTML con seguridad, o decodifica entidades como &amp; y &#x1F600; para recuperar los caracteres.",
+      "description": "Codifica texto para poder ponerlo en el texto HTML o en atributos entre comillas, o decodifica entidades como &amp; y &#x1F600; para recuperar los caracteres. Escapar no basta dentro de scripts, estilos, URL ni atributos sin comillas.",
       "keywords": [
         "entidades html",
         "escapar html",

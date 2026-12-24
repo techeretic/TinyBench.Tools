@@ -3531,7 +3531,7 @@
     "html-entities": {
       "name": "HTML-Entitäten",
       "summary": "HTML-Entitäten codieren und decodieren.",
-      "description": "Codiere Text, damit er sicher in HTML stehen kann, oder decodiere Entitäten wie &amp; und &#x1F600; zurück in Zeichen.",
+      "description": "Codiere Text, damit er in HTML-Text oder in Attributen mit Anführungszeichen stehen kann, oder decodiere Entitäten wie &amp; und &#x1F600; zurück in Zeichen. In Skripten, CSS, URLs und Attributen ohne Anführungszeichen reicht das Maskieren nicht.",
       "keywords": [
         "html entitäten",
         "html entities",

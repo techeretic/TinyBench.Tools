@@ -3571,7 +3571,7 @@
     "html-entities": {
       "name": "Entités HTML",
       "summary": "Encodez et décodez des entités HTML.",
-      "description": "Encodez un texte pour le placer sans risque dans du HTML, ou décodez des entités comme &amp; et &#x1F600; pour retrouver les caractères.",
+      "description": "Encodez un texte pour le placer dans le texte HTML ou dans des attributs entre guillemets, ou décodez des entités comme &amp; et &#x1F600; pour retrouver les caractères. L’échappement ne suffit pas dans les scripts, les styles, les URL ni les attributs sans guillemets.",
       "keywords": [
         "entités html",
         "échapper html",

@@ -11,5 +11,5 @@ export default {
   html: 'HTML with entities',
   encoded: 'Encoded',
   decoded: 'Decoded',
-  note: 'Switching between Encode and Decode carries the output over. Escaping just <code>{signs}</code> is enough to make text safe inside HTML; the other levels are for systems that can’t handle UTF-8.',
+  note: 'Switching between Encode and Decode carries the output over. Escaping just <code>{signs}</code> makes text safe in HTML text and in quoted attribute values. It is not enough inside scripts, styles, URLs or unquoted attributes. The other levels are for systems that can’t handle UTF-8.',
 } as const;

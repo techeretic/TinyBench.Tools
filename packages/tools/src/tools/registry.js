@@ -1337,7 +1337,7 @@ export const tools = [
     icon: 'ampersand',
     category: 'developer',
     summary: 'Escape and unescape HTML entities.',
-    description: 'Encode text so it’s safe to put in HTML, or decode entities like &amp; and &#x1F600; back into characters.',
+    description: 'Escape text so it can go in HTML text or in quoted attributes, or decode entities like &amp; and &#x1F600; back into characters. Escaping is not enough inside scripts, styles, URLs or unquoted attributes.',
     keywords: ['html entities', 'escape', 'unescape', 'encode', 'decode', 'amp', 'nbsp'],
     howTo: ['Choose Encode or Decode.', 'Paste your text.', 'Copy the result.'],
     faq: [privacyFaq],
