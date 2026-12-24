@@ -1,0 +1,93 @@
+export default {
+  drop: 'Drop an SVG here, or <u>browse</u>',
+  /** The file that is open. */
+  dropAnother: '<b>{name}</b> · drop another to replace',
+  paste: 'Or paste SVG code',
+  sample: 'Try a sample',
+  chooseSvg: 'Choose an .svg file.',
+  /** The file name for code that was pasted, without its ending. */
+  pastedName: 'image',
+  // Settings
+  precision: 'Number precision',
+  /** How many digits numbers keep after the decimal point. */
+  decimals: { one: '{n} decimal', other: '{n} decimals' },
+  /** Runs the optimizer several times, until the file gets no smaller. */
+  multipass: 'Multipass',
+  /** Code with line breaks and indents, easier to read. */
+  pretty: 'Pretty print',
+  choose: 'Choose optimizations',
+  hide: 'Hide optimizations',
+  resetAll: 'Reset to defaults',
+  /** Safe for the drawing: they don't change how it looks. It says nothing about scripts, which stay unless they are removed below. */
+  safeDefaults: 'Using the safe defaults.',
+  changes: { one: '{n} change from the defaults.', other: '{n} changes from the defaults.' },
+  defaults: 'Default optimizations',
+  extras: 'Extra (off by default)',
+  /** An optimization and what it means. */
+  withHint: '{label} <note>— {hint}</note>',
+  // The result
+  optimizing: 'Optimizing…',
+  /** {error} comes from the optimizer, in English. */
+  invalid: 'Not a valid SVG: {error}',
+  notLoaded: 'The optimizer failed to load.',
+  original: 'Original SVG',
+  optimized: 'Optimized SVG',
+  before: 'Before · {size}',
+  after: 'After · {size}',
+  dataUri: 'Data URI',
+  base64Uri: 'Base64 URI',
+  /** {css} and {html} are code. */
+  use: 'Paste it into CSS as <code>{css}</code> or into an <code>{html}</code>.',
+  smaller: 'The plain data URI is usually smaller than base64.',
+
+  // Optimizations that are on by default. Names in <…> and attributes are code.
+  removeDoctype: 'Remove doctype',
+  removeXMLProcInst: 'Remove XML declaration',
+  removeComments: 'Remove comments',
+  removeDeprecatedAttrs: 'Remove deprecated attributes',
+  removeMetadata: 'Remove <metadata>',
+  removeEditorsNSData: 'Remove editor data',
+  removeEditorsNSDataHint: 'Namespaces and attributes added by drawing apps',
+  cleanupAttrs: 'Tidy attribute whitespace',
+  mergeStyles: 'Merge <style> elements',
+  inlineStyles: 'Inline styles',
+  minifyStyles: 'Minify styles',
+  cleanupIds: 'Shorten and remove unused IDs',
+  removeUselessDefs: 'Remove unused <defs>',
+  cleanupNumericValues: 'Round numbers',
+  convertColors: 'Shorten colors',
+  removeUnknownsAndDefaults: 'Remove unknown and default values',
+  removeNonInheritableGroupAttrs: 'Remove non-inheritable group attributes',
+  removeUselessStrokeAndFill: 'Remove useless stroke and fill',
+  cleanupEnableBackground: 'Remove enable-background',
+  removeHiddenElems: 'Remove hidden elements',
+  removeEmptyText: 'Remove empty text',
+  convertShapeToPath: 'Convert shapes to paths',
+  convertEllipseToCircle: 'Convert ellipses to circles',
+  moveElemsAttrsToGroup: 'Move shared attributes to the group',
+  moveGroupAttrsToElems: 'Move group attributes to elements',
+  collapseGroups: 'Collapse useless groups',
+  convertPathData: 'Optimize path data',
+  convertTransform: 'Optimize transforms',
+  removeEmptyAttrs: 'Remove empty attributes',
+  removeEmptyContainers: 'Remove empty containers',
+  mergePaths: 'Merge paths',
+  removeUnusedNS: 'Remove unused namespaces',
+  sortAttrs: 'Sort attributes',
+  sortAttrsHint: 'Compresses better with gzip',
+  sortDefsChildren: 'Sort <defs> children',
+  removeDesc: 'Remove <desc>',
+
+  // Optimizations that are off by default
+  removeDimensions: 'Remove width and height',
+  removeDimensionsHint: 'Keeps the viewBox, so the SVG scales to its container',
+  removeTitle: 'Remove <title>',
+  removeTitleHint: 'Screen readers use the title; keep it for meaningful images',
+  removeScripts: 'Remove scripts and event handlers',
+  removeXlink: 'Replace xlink:href with href',
+  removeRasterImages: 'Remove embedded bitmap images',
+  removeOffCanvasPaths: 'Remove paths outside the viewBox',
+  reusePaths: 'Reuse duplicate paths with <use>',
+  removeViewBox: 'Remove viewBox',
+  removeViewBoxHint: 'Stops the SVG from scaling. Rarely what you want',
+} as const;

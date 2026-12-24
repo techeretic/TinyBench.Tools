@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Checkbox, CopyButton, Dropzone, ErrorText, Field, Fixed, Grid2, Note, Panel, Row, Segmented, SizeResult, Slider, Stack, downloadBlob, formatBytes } from '../../components/ds';
-import { DEFAULT_OPTIONS, DEFAULT_PLUGINS, EXTRA_PLUGINS, byteLength, isOn, svgBase64Uri, svgDataUri, svgoConfig, type OptimizeOptions, type SvgPlugin } from '../../lib/svg-optimize';
+import { MARKS, tu } from '../../components/ui';
+import { DEFAULT_OPTIONS, DEFAULT_PLUGINS, EXTRA_PLUGINS, byteLength, changeCount, isOn, svgBase64Uri, svgDataUri, svgoConfig, type OptimizeOptions, type SvgPlugin } from '../../lib/svg-optimize';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/svg-optimizer';
+
+const t = messages('svg-optimizer', en);
 
 const SAMPLE = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Drawn in a vector editor and saved with all its extras -->
@@ -26,11 +31,14 @@ const SAMPLE = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 </svg>
 `;
 
+/** What an optimization does or is for, where its name doesn't say enough. */
+const hint = (p: SvgPlugin) => { const key = `${p}Hint`; return key in en ? t(key as 'sortAttrsHint') : ''; };
+
 type Copy = 'svg' | 'uri' | 'base64';
 
 export default function SvgOptimizer() {
   const [input, setInput] = useState('');
-  const [name, setName] = useState('image.svg');
+  const [name, setName] = useState(''); // empty for pasted code
   const [opts, setOpts] = useState<OptimizeOptions>(DEFAULT_OPTIONS);
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
@@ -46,24 +54,24 @@ export default function SvgOptimizer() {
   useEffect(() => {
     if (!input.trim()) { setOutput(''); setError(''); return; }
     const id = ++seq.current;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       if (!worker.current) worker.current = new Worker(new URL('../../lib/svgo.worker.ts', import.meta.url), { type: 'module' });
       const w = worker.current;
       setBusy(true);
       w.onmessage = (e) => {
         if (id !== seq.current) return;
         setBusy(false);
-        if (e.data.ok) { setOutput(e.data.data); setError(''); } else { setOutput(''); setError(`Not a valid SVG: ${e.data.error}`); }
+        if (e.data.ok) { setOutput(e.data.data); setError(''); } else { setOutput(''); setError(t('invalid', { error: e.data.error })); }
       };
-      w.onerror = (e) => { if (id === seq.current) { setBusy(false); setError(e.message || 'The optimizer failed to load.'); } };
+      w.onerror = (e) => { if (id === seq.current) { setBusy(false); setError(e.message || t('notLoaded')); } };
       w.postMessage({ svg: input, config: svgoConfig(opts) });
     }, 250);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [input, opts]);
 
   const load = async (files: File[]) => {
     const f = files.find((x) => x.type === 'image/svg+xml' || /\.svg$/i.test(x.name));
-    if (!f) { setError('Choose an .svg file.'); return; }
+    if (!f) { setError(t('chooseSvg')); return; }
     setName(f.name); setInput(await f.text());
   };
 
@@ -73,46 +81,46 @@ export default function SvgOptimizer() {
   const previews = useMemo(() => output ? [svgBase64Uri(input), svgBase64Uri(output)] : [], [input, output]);
 
   const toggle = (p: SvgPlugin, extra: boolean) => (
-    <Checkbox key={p.id} label={<>{p.label}{p.hint && <span className="note"> — {p.hint}</span>}</>}
-      checked={isOn(opts, p, extra)} onChange={(e) => setOpts({ ...opts, plugins: { ...opts.plugins, [p.id]: e.target.checked } })} />
+    <Checkbox key={p} label={<span>{hint(p) ? t.rich('withHint', { note: (c) => <span className="note">{c}</span> }, { label: t(p), hint: hint(p) }) : t(p)}</span>}
+      checked={isOn(opts, p, extra)} onChange={(e) => setOpts({ ...opts, plugins: { ...opts.plugins, [p]: e.target.checked } })} />
   );
-  const offCount = DEFAULT_PLUGINS.filter((p) => !isOn(opts, p, false)).length + EXTRA_PLUGINS.filter((p) => isOn(opts, p, true)).length;
+  const offCount = changeCount(opts);
 
   return (
     <Stack>
       <Dropzone accept="image/svg+xml,.svg" multiple={false} onFiles={load}>
-        {input && name !== 'image.svg' ? <><b>{name}</b> · drop another to replace</> : <>Drop an SVG here, or <u>browse</u></>}
+        {input && name ? t.rich('dropAnother', { b: MARKS.b }, { name }) : t.rich('drop', { u: MARKS.u })}
       </Dropzone>
-      <Field label="Or paste SVG code" htmlFor="svg-in">
-        <textarea id="svg-in" className="mono" spellCheck={false} value={input} placeholder="<svg …>…</svg>" onChange={(e) => { setInput(e.target.value); setName('image.svg'); }} />
+      <Field label={t('paste')} htmlFor="svg-in">
+        <textarea id="svg-in" className="mono" spellCheck={false} value={input} placeholder="<svg …>…</svg>" /* text-ok: code */ onChange={(e) => { setInput(e.target.value); setName(''); }} />
       </Field>
       <Row align="center">
-        <Button compact onClick={() => { setInput(SAMPLE); setName('sun.svg'); }}>Try a sample</Button>
-        {input && <Button compact variant="ghost" icon="trash" onClick={() => { setInput(''); setName('image.svg'); }}>Clear</Button>}
+        <Button compact onClick={() => { setInput(SAMPLE); setName('sun.svg'); }}>{t('sample')}</Button>
+        {input && <Button compact variant="ghost" icon="trash" onClick={() => { setInput(''); setName(''); }}>{tu('clear')}</Button>}
       </Row>
 
       <Panel>
         <Stack>
           <Row align="center">
-            <Slider id="svg-prec" label="Number precision" value={opts.precision} min={0} max={8} onValue={(v) => setOpts({ ...opts, precision: v })} unit=" decimals" />
-            <Checkbox atInput label="Multipass" checked={opts.multipass} onChange={(e) => setOpts({ ...opts, multipass: e.target.checked })} />
-            <Checkbox atInput label="Pretty print" checked={opts.pretty} onChange={(e) => setOpts({ ...opts, pretty: e.target.checked })} />
+            <Slider id="svg-prec" label={t('precision')} value={opts.precision} min={0} max={8} onValue={(v) => setOpts({ ...opts, precision: v })} shown={t('decimals', { n: opts.precision })} />
+            <Checkbox atInput label={t('multipass')} checked={opts.multipass} onChange={(e) => setOpts({ ...opts, multipass: e.target.checked })} />
+            <Checkbox atInput label={t('pretty')} checked={opts.pretty} onChange={(e) => setOpts({ ...opts, pretty: e.target.checked })} />
           </Row>
           <Row align="center">
             <Button compact aria-expanded={showPlugins} onClick={() => setShowPlugins(!showPlugins)}>
-              {showPlugins ? 'Hide optimizations' : 'Choose optimizations'}
+              {t(showPlugins ? 'hide' : 'choose')}
             </Button>
-            {offCount > 0 && <Button compact variant="ghost" onClick={() => setOpts({ ...opts, plugins: {} })}>Reset to defaults</Button>}
-            <Note>{offCount === 0 ? 'Using the safe defaults.' : `${offCount} change${offCount === 1 ? '' : 's'} from the defaults.`}</Note>
+            {offCount > 0 && <Button compact variant="ghost" onClick={() => setOpts(DEFAULT_OPTIONS)}>{t('resetAll')}</Button>}
+            <Note>{offCount === 0 ? t('safeDefaults') : t('changes', { n: offCount })}</Note>
           </Row>
           {showPlugins && (
             <Grid2 top>
               <fieldset className="stack svg-opt-set">
-                <legend>Default optimizations</legend>
+                <legend>{t('defaults')}</legend>
                 {DEFAULT_PLUGINS.map((p) => toggle(p, false))}
               </fieldset>
               <fieldset className="stack svg-opt-set">
-                <legend>Extra (off by default)</legend>
+                <legend>{t('extras')}</legend>
                 {EXTRA_PLUGINS.map((p) => toggle(p, true))}
               </fieldset>
             </Grid2>
@@ -121,29 +129,29 @@ export default function SvgOptimizer() {
       </Panel>
 
       <ErrorText>{error}</ErrorText>
-      {busy && !output && <Note>Optimizing…</Note>}
+      {busy && !output && <Note>{t('optimizing')}</Note>}
       {output && !error && (
         <>
           <SizeResult before={before} after={after} />
           <Grid2>
             <figure className="svg-fig">
-              <div className="svg-preview checker"><img src={previews[0]} alt="Original SVG" /></div>
-              <figcaption>Before · {formatBytes(before)}</figcaption>
+              <div className="svg-preview checker"><img src={previews[0]} alt={t('original')} /></div>
+              <figcaption>{t('before', { size: formatBytes(before) })}</figcaption>
             </figure>
             <figure className="svg-fig">
-              <div className="svg-preview checker"><img src={previews[1]} alt="Optimized SVG" /></div>
-              <figcaption>After · {formatBytes(after)}</figcaption>
+              <div className="svg-preview checker"><img src={previews[1]} alt={t('optimized')} /></div>
+              <figcaption>{t('after', { size: formatBytes(after) })}</figcaption>
             </figure>
           </Grid2>
-          <Field label="Optimized SVG" htmlFor="svg-out">
+          <Field label={t('optimized')} htmlFor="svg-out">
             <textarea id="svg-out" className="mono" readOnly spellCheck={false} value={copyText} />
           </Field>
           <Row align="center">
-            <Fixed><Segmented value={copyAs} onChange={setCopyAs} options={[{ value: 'svg', label: 'SVG' }, { value: 'uri', label: 'Data URI' }, { value: 'base64', label: 'Base64 URI' }]} /></Fixed>
+            <Fixed><Segmented value={copyAs} onChange={setCopyAs} options={[{ value: 'svg', label: 'SVG' }, { value: 'uri', label: t('dataUri') }, { value: 'base64', label: t('base64Uri') }]} /></Fixed>
             <CopyButton text={copyText} />
-            <Button icon="download" variant="primary" onClick={() => downloadBlob(new Blob([output], { type: 'image/svg+xml' }), name.replace(/(\.min)?\.svg$/i, '') + '.min.svg')}>Download .svg</Button>
+            <Button icon="download" variant="primary" onClick={() => downloadBlob(new Blob([output], { type: 'image/svg+xml' }), (name || t('pastedName')).replace(/(\.min)?\.svg$/i, '') + '.min.svg')}>{tu('downloadAs', { format: '.svg' })}</Button>
           </Row>
-          {copyAs !== 'svg' && <Note>Paste it into CSS as <code>background-image: url("…")</code> or into an <code>&lt;img src&gt;</code>. {copyAs === 'uri' ? 'The plain data URI is usually smaller than base64.' : ''}</Note>}
+          {copyAs !== 'svg' && <Note>{t.rich('use', { code: (c) => <code>{c}</code> }, { css: 'background-image: url("…")', html: '<img src>' })}{copyAs === 'uri' && ` ${t('smaller')}`}</Note>}
         </>
       )}
     </Stack>

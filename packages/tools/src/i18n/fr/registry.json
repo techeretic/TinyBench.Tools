@@ -1940,6 +1940,164 @@
       "faq": [
         "privacy"
       ]
+    },
+    "color-converter": {
+      "name": "Convertisseur de couleurs",
+      "summary": "Choisissez des couleurs et convertissez-les entre HEX, RGB, HSL et OKLCH.",
+      "description": "Choisissez une couleur ou saisissez n’importe quelle couleur CSS pour obtenir ses valeurs HEX, RGB, HSL et OKLCH, ainsi que des nuances plus claires et plus foncées.",
+      "keywords": [
+        "convertisseur de couleurs",
+        "convertir hex en rgb",
+        "rgb en hex",
+        "rvb en hexadécimal",
+        "hex en hsl",
+        "code couleur",
+        "code couleur html",
+        "sélecteur de couleur",
+        "couleurs css",
+        "oklch"
+      ],
+      "howTo": [
+        "Choisissez une couleur ou saisissez une valeur.",
+        "Copiez le format voulu."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "contrast-checker": {
+      "name": "Vérificateur de contraste",
+      "summary": "Vérifiez le contraste des couleurs du texte selon les WCAG.",
+      "description": "Vérifiez le rapport de contraste défini par les WCAG 2 entre la couleur du texte et celle du fond, avec les résultats pour AA et AAA.",
+      "keywords": [
+        "vérificateur de contraste",
+        "contraste couleurs",
+        "tester contraste",
+        "rapport de contraste",
+        "ratio de contraste",
+        "wcag",
+        "rgaa",
+        "accessibilité web",
+        "aa",
+        "aaa",
+        "a11y"
+      ],
+      "howTo": [
+        "Choisissez la couleur du texte et celle du fond.",
+        "Lisez le rapport de contraste et le résultat, conforme ou non, pour chaque critère."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "svg-optimizer": {
+      "name": "Optimiseur de SVG",
+      "summary": "Allégez vos fichiers SVG : retirez les restes de l’éditeur, arrondissez les nombres, simplifiez les tracés.",
+      "description": "Optimisez des fichiers SVG dans votre navigateur avec SVGO. Retirez les métadonnées de l’éditeur, les commentaires et les éléments masqués, arrondissez les nombres et simplifiez les tracés ; chaque optimisation peut être activée ou désactivée. Comparez avant et après, puis copiez le code ou un URI de données, ou téléchargez le fichier.",
+      "keywords": [
+        "optimiser svg",
+        "compresser svg",
+        "réduire svg",
+        "minifier svg",
+        "nettoyer svg",
+        "svgo",
+        "svg en data uri",
+        "svg en base64",
+        "svg",
+        "vectoriel"
+      ],
+      "howTo": [
+        "Déposez un fichier SVG ou collez son code.",
+        "Réglez la précision des nombres, ou activez et désactivez les optimisations une par une.",
+        "Vérifiez l’aperçu avant et après, puis copiez le résultat ou téléchargez le fichier optimisé."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "L’apparence de mon SVG va-t-elle changer ?",
+          "a": "Les réglages par défaut sont ceux que SVGO juge sans risque pour le dessin : il reste identique. Si vous réduisez trop la précision des nombres, de petits détails peuvent se décaler ; comparez les deux aperçus avant d’enregistrer."
+        },
+        {
+          "q": "Faut-il retirer la largeur et la hauteur ?",
+          "a": "Si vous les retirez (en gardant le viewBox), le SVG s’adapte à la taille de la boîte où vous le placez, ce qui est généralement souhaité pour des icônes en CSS. Cette option est désactivée par défaut, car elle change la taille à laquelle un SVG s’affiche seul."
+        },
+        {
+          "q": "URI de données ou Base64 ?",
+          "a": "Pour un SVG, un URI de données sans Base64, où seuls les caractères nécessaires sont échappés, est généralement plus court qu’en Base64. Les deux fonctionnent en CSS et dans les balises img."
+        }
+      ]
+    },
+    "gradient-generator": {
+      "name": "Générateur de dégradés",
+      "summary": "Créez des dégradés CSS linéaires, radiaux et coniques.",
+      "description": "Composez des dégradés CSS avec les points de couleur, les angles et les formes de votre choix, avec un aperçu en direct et le CSS prêt à copier.",
+      "keywords": [
+        "générateur de dégradé",
+        "dégradé css",
+        "css gradient",
+        "linear-gradient",
+        "radial-gradient",
+        "conic-gradient",
+        "fond dégradé",
+        "dégradé de couleurs"
+      ],
+      "howTo": [
+        "Choisissez un type et un angle.",
+        "Ajoutez des points de couleur, déplacez-les et changez leurs couleurs.",
+        "Copiez le CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "palette-generator": {
+      "name": "Générateur de palettes de couleurs",
+      "summary": "Harmonies et nuances claires et foncées à partir d’une couleur.",
+      "description": "Générez des palettes complémentaires, analogues, triadiques et autres à partir d’une couleur de base, avec une échelle complète de nuances de 50 à 950, à exporter en variables CSS ou en configuration Tailwind.",
+      "keywords": [
+        "générateur de palette de couleurs",
+        "palette de couleurs",
+        "associer des couleurs",
+        "harmonie des couleurs",
+        "couleurs complémentaires",
+        "couleurs analogues",
+        "cercle chromatique",
+        "nuancier",
+        "tailwind",
+        "variables css"
+      ],
+      "howTo": [
+        "Choisissez une couleur de base.",
+        "Choisissez une harmonie.",
+        "Copiez les couleurs, les variables CSS ou une échelle Tailwind."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "box-shadow-generator": {
+      "name": "Générateur d’ombres CSS",
+      "summary": "Des ombres CSS box-shadow superposées, avec un aperçu en direct.",
+      "description": "Créez des ombres CSS (box-shadow) douces et superposées en réglant le décalage, le flou, l’étalement, la couleur et l’ombre intérieure, ou partez d’une ombre toute prête.",
+      "keywords": [
+        "générateur ombre css",
+        "générateur box shadow",
+        "box-shadow",
+        "ombre css",
+        "ombre portée css",
+        "ombre intérieure css",
+        "ombre douce",
+        "élévation",
+        "drop shadow"
+      ],
+      "howTo": [
+        "Choisissez une ombre toute prête ou déplacez les curseurs.",
+        "Ajoutez des couches pour des ombres plus douces.",
+        "Copiez le CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
     }
   }
 }

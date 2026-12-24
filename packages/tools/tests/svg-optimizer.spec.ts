@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { test, expect, openTool, download } from './helpers';
+import { svgDataUri } from '../src/lib/svg-optimize';
 
 test('sample: optimizes, previews, toggles plugins, copies a data URI, downloads', async ({ page }) => {
   await openTool(page, 'svg-optimizer');
@@ -54,4 +55,43 @@ test('pretty print, precision, file input and invalid SVG', async ({ page }) => 
 
   await page.locator('#svg-in').fill('<svg><g></svg');
   await expect(page.getByRole('alert')).toContainText('Not a valid SVG');
+});
+
+test('data URI: quotes inside attributes stay valid and decode to the same SVG', async ({ page }) => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><text font-family="\'My Font\', serif" x="1">A &amp; B "q"</text></svg>';
+  const uri = svgDataUri(svg);
+  const prefix = 'data:image/svg+xml,';
+  expect(uri.startsWith(prefix)).toBe(true);
+  const body = uri.slice(prefix.length);
+  // Nothing in it can end a url("…") or src="…", or start an HTML entity.
+  expect(body).not.toMatch(/["&<>]/);
+  expect(decodeURIComponent(body)).toBe(svg);
+  // And it is still XML, as the browser reads it.
+  await page.goto('/');
+  const family = await page.evaluate((x) => {
+    const d = new DOMParser().parseFromString(x, 'image/svg+xml');
+    return d.querySelector('parsererror') ? 'ERROR' : d.querySelector('text')!.getAttribute('font-family');
+  }, decodeURIComponent(body));
+  expect(family).toBe("'My Font', serif");
+});
+
+test('"safe defaults" is only said when nothing was changed, and Reset puts everything back', async ({ page }) => {
+  await openTool(page, 'svg-optimizer');
+  await page.getByRole('button', { name: 'Try a sample' }).click();
+  await expect(page.getByText('Using the safe defaults.')).toBeVisible();
+  await page.getByLabel(/Number precision/).fill('1');
+  await expect(page.getByText('1 change from the defaults.')).toBeVisible();
+  await expect(page.getByText('Using the safe defaults.')).toHaveCount(0);
+  await page.getByLabel('Multipass').uncheck();
+  await expect(page.getByText('2 changes from the defaults.')).toBeVisible();
+  await page.getByLabel('Pretty print').check();
+  await expect(page.getByText('3 changes from the defaults.')).toBeVisible();
+  await page.getByRole('button', { name: 'Reset to defaults' }).click();
+  await expect(page.getByText('Using the safe defaults.')).toBeVisible();
+  await expect(page.getByLabel(/Number precision/)).toHaveValue('3');
+  await expect(page.getByLabel('Multipass')).toBeChecked();
+  await expect(page.getByLabel('Pretty print')).not.toBeChecked();
+  // Each one alone, too.
+  await page.getByLabel('Pretty print').check();
+  await expect(page.getByText('1 change from the defaults.')).toBeVisible();
 });

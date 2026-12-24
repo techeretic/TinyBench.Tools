@@ -12,7 +12,6 @@
 .u-d-flex-items-center-gap-0_75rem { display: flex !important; align-items: center !important; gap: 0.75rem !important; }
 .u-d-flex-items-end-gap-18-wrap-wrap-p-0_5rem-0 { display: flex !important; align-items: end !important; gap: 18px !important; flex-wrap: wrap !important; padding: 0.5rem 0 !important; }
 .u-d-grid-cols-64px-repeat-11-minmax-0-1fr-gap-3-items-stretch { display: grid !important; grid-template-columns: 64px repeat(11, minmax(0, 1fr)) !important; gap: 3px !important; align-items: stretch !important; }
-.u-d-grid-cols-repeat-9-1fr-r-radius-lg-of-hidden-b-1px-solid-color-border { display: grid !important; grid-template-columns: repeat(9, 1fr) !important; border-radius: var(--radius-lg) !important; overflow: hidden !important; border: 1px solid var(--color-border) !important; }
 .u-d-grid-cols-repeat-auto-fill-minmax-160px-1fr-gap-0_75rem { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important; gap: 0.75rem !important; }
 .u-d-grid-cols-repeat-auto-fill-minmax-190px-1fr-gap-0_75rem { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important; gap: 0.75rem !important; }
 .u-d-grid-cols-repeat-auto-fit-minmax-200px-1fr-gap-0_75rem { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important; gap: 0.75rem !important; }

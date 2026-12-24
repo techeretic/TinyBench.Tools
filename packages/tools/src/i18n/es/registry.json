@@ -1367,7 +1367,7 @@
         },
         {
           "q": "¿El texto de mi captura seguirá nítido?",
-          "a": "Sí. Las capturas de pantallas de alta densidad (la mayoría de los portátiles y teléfonos) se hacen a 2×; guardadas a 2×, cada píxel se conserva con exactitud. Elige «Pantalla estándar» para las capturas hechas en una pantalla de 1×."
+          "a": "Sí. Las capturas de pantalla de alta densidad (la mayoría de los portátiles y teléfonos) se hacen a 2×; guardadas a 2×, cada píxel se conserva con exactitud. Elige «Pantalla estándar» para las capturas hechas en una pantalla de 1×."
         },
         {
           "q": "¿Es seguro el texto desenfocado?",
@@ -1843,6 +1843,163 @@
         "Pega uno o más títulos, uno por línea.",
         "Elige el separador y las opciones.",
         "Copia los slugs."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "color-converter": {
+      "name": "Conversor de colores",
+      "summary": "Elige colores y conviértelos entre HEX, RGB, HSL y OKLCH.",
+      "description": "Elige un color o escribe cualquier color CSS y obtén sus valores HEX, RGB, HSL y OKLCH, además de tonos más claros y más oscuros.",
+      "keywords": [
+        "conversor de colores",
+        "convertir hex a rgb",
+        "rgb a hex",
+        "hex a hsl",
+        "código de color",
+        "códigos de colores html",
+        "selector de color",
+        "colores css",
+        "oklch"
+      ],
+      "howTo": [
+        "Elige un color o escribe su valor.",
+        "Copia el formato que necesites."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "contrast-checker": {
+      "name": "Comprobador de contraste",
+      "summary": "Comprueba el contraste de color del texto según las WCAG.",
+      "description": "Comprueba la relación de contraste de las WCAG 2 entre el color del texto y el del fondo, con los resultados para AA y AAA.",
+      "keywords": [
+        "comprobador de contraste",
+        "contraste de colores",
+        "verificar contraste",
+        "relación de contraste",
+        "ratio de contraste",
+        "wcag",
+        "accesibilidad web",
+        "aa",
+        "aaa",
+        "a11y"
+      ],
+      "howTo": [
+        "Elige los colores del texto y del fondo.",
+        "Mira la relación de contraste y qué requisitos cumple o no."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "svg-optimizer": {
+      "name": "Optimizador de SVG",
+      "summary": "Reduce archivos SVG: quita los restos del editor, redondea números y simplifica trazados.",
+      "description": "Optimiza archivos SVG en tu navegador con SVGO. Quita los metadatos del editor, los comentarios y los elementos ocultos, redondea los números y simplifica los trazados; cada optimización se puede activar o desactivar. Compara el antes y el después, y luego copia el código o un URI de datos, o descarga el archivo.",
+      "keywords": [
+        "optimizar svg",
+        "comprimir svg",
+        "reducir svg",
+        "minificar svg",
+        "limpiar svg",
+        "svgo",
+        "svg a data uri",
+        "svg a base64",
+        "svg",
+        "vector"
+      ],
+      "howTo": [
+        "Suelta un archivo SVG o pega su código.",
+        "Ajusta la precisión de los números, o activa y desactiva optimizaciones una por una.",
+        "Mira la vista previa del antes y el después, y luego copia el resultado o descarga el archivo optimizado."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "¿Cambiará el aspecto de mi SVG?",
+          "a": "Los ajustes predeterminados son los que SVGO considera seguros para el dibujo: lo dejan igual. Si bajas demasiado la precisión de los números, los detalles pequeños pueden moverse; compara las dos vistas previas antes de guardar."
+        },
+        {
+          "q": "¿Conviene quitar el ancho y el alto?",
+          "a": "Si los quitas (y conservas el viewBox), el SVG se adapta al tamaño de la caja donde lo pongas, que suele ser lo que se busca para los iconos en CSS. Está desactivado de forma predeterminada porque cambia el tamaño con el que se ve un SVG por sí solo."
+        },
+        {
+          "q": "¿URI de datos o Base64?",
+          "a": "Para SVG, un URI de datos sin Base64, en el que solo se escapan los caracteres necesarios, suele ocupar menos que en Base64. Los dos funcionan en CSS y en etiquetas img."
+        }
+      ]
+    },
+    "gradient-generator": {
+      "name": "Generador de degradados",
+      "summary": "Crea degradados CSS lineales, radiales y cónicos.",
+      "description": "Diseña degradados CSS con los puntos de color, los ángulos y las formas que quieras, con vista previa en vivo y el CSS listo para copiar.",
+      "keywords": [
+        "generador de degradados",
+        "degradado css",
+        "degradados css",
+        "gradiente css",
+        "linear-gradient",
+        "radial-gradient",
+        "conic-gradient",
+        "fondo degradado",
+        "degradado de colores"
+      ],
+      "howTo": [
+        "Elige el tipo y el ángulo.",
+        "Añade puntos de color, muévelos y cambia sus colores.",
+        "Copia el CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "palette-generator": {
+      "name": "Generador de paletas de colores",
+      "summary": "Armonías y tonos claros y oscuros a partir de un color.",
+      "description": "Genera paletas complementarias, análogas, triádicas y de otros tipos a partir de un color base, además de una escala completa de tonos de 50 a 950, y expórtalas como variables CSS o configuración de Tailwind.",
+      "keywords": [
+        "generador de paletas de colores",
+        "paleta de colores",
+        "combinar colores",
+        "combinación de colores",
+        "colores complementarios",
+        "colores análogos",
+        "círculo cromático",
+        "escala de tonos",
+        "tailwind",
+        "variables css"
+      ],
+      "howTo": [
+        "Elige un color base.",
+        "Elige una armonía.",
+        "Copia los colores, las variables CSS o una escala de Tailwind."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "box-shadow-generator": {
+      "name": "Generador de sombras CSS",
+      "summary": "Sombras box-shadow de CSS por capas, con vista previa en vivo.",
+      "description": "Crea sombras CSS (box-shadow) suaves y por capas, con controles de desplazamiento, desenfoque, expansión, color y sombra interior, o empieza con una de las sombras ya preparadas.",
+      "keywords": [
+        "generador de sombras css",
+        "box-shadow",
+        "box shadow css",
+        "sombra css",
+        "sombras css",
+        "sombra interior css",
+        "sombra suave",
+        "elevación",
+        "drop shadow"
+      ],
+      "howTo": [
+        "Elige una sombra preparada o mueve los controles.",
+        "Añade capas para conseguir sombras más suaves.",
+        "Copia el CSS."
       ],
       "faq": [
         "privacy"

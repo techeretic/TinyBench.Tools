@@ -1,0 +1,15 @@
+{
+  "preview": "Vorschau des Verlaufs",
+  "stopAt": "Farbstopp bei {pos} %",
+  "linear": "Linear",
+  "radial": "Radial",
+  "conic": "Konisch",
+  "angle": "Winkel",
+  "circle": "Kreis",
+  "ellipse": "Ellipse",
+  "stopColor": "Farbe des Stopps",
+  "position": "Position",
+  "add": "+ Farbstopp",
+  "remove": "Stopp entfernen",
+  "reverse": "⇄ Umkehren"
+}

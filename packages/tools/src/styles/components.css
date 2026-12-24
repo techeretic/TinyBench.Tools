@@ -71,6 +71,7 @@ input, select, textarea { max-width: 100%; }
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.6rem; }
 .stat { background: var(--color-surface-sunken); border-radius: var(--radius-md); padding: 0.6rem 0.75rem; }
 .stat b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 340px) { .stat b { font-size: 1.1rem; } } /* a long word ("Aprovado") stays in its box */
 .stat span { color: var(--color-text-muted); font-size: 0.78rem; }
 .segmented { align-self: flex-start; display: inline-flex; max-width: 100%; border: var(--control-border-w) solid var(--color-control-border); border-radius: var(--radius-md); overflow-x: auto; scrollbar-width: none; }
 .segmented::-webkit-scrollbar { display: none; }
@@ -585,6 +586,16 @@ textarea.sf-json { min-height: 5rem; }
 /* Links inside tool text are underlined, so they don't rely on color alone (WCAG 1.4.1). */
 .tool-body :is(p, li, .note, .prose) a:not(.btn) { text-decoration: underline; text-underline-offset: 0.15em; }
 /* A button drawn on a color swatch takes the swatch's own text color (palette generator). */
+/* A palette's colors, side by side, and one below the other on a phone, where the codes and buttons don't fit. */
+.swatches { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-height: 150px; }
+.swatches > div { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 0.75rem; }
+/* The tints and shades of a color, from light to dark. */
+.tints { display: grid; grid-template-columns: repeat(9, 1fr); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border); }
+@media (max-width: 560px) {
+  .swatches { grid-auto-flow: row; min-height: 0; }
+  .swatches > div { flex-direction: row; justify-content: space-between; align-items: center; }
+  .tints { grid-template-columns: repeat(3, 1fr); }
+}
 .btn.on-swatch, .btn.on-swatch:hover { color: inherit; border-color: currentColor; background: transparent; }
 
 /* Background remover (TOOL-107): photo strip, and the result over a checkerboard with a before/after split. */

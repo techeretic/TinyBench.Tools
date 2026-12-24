@@ -1,0 +1,15 @@
+{
+  "preview": "Prévia do gradiente",
+  "stopAt": "Ponto de cor em {pos}%",
+  "linear": "Linear",
+  "radial": "Radial",
+  "conic": "Cônico",
+  "angle": "Ângulo",
+  "circle": "Círculo",
+  "ellipse": "Elipse",
+  "stopColor": "Cor do ponto",
+  "position": "Posição",
+  "add": "+ Adicionar ponto",
+  "remove": "Remover ponto",
+  "reverse": "⇄ Inverter"
+}

@@ -1564,6 +1564,109 @@ test('slug-generator', async ({ page }) => {
   await clean(page, ...styles);
 });
 
+const hexes = /#[0-9a-f]{6}\b/;
+
+test('color-converter', async ({ page }) => {
+  await openInTestLanguage(page, 'color-converter');
+  const code = ['#fff, rgb(…), hsl(…), oklch(…), tomato', hexes, 'HEX', 'OKLCH', /(rgb|hsl|oklch)\([\d ,.%]+\)/];
+  await clean(page, ...code);
+  await page.locator('input[type=text]').fill('tomato');
+  await expect(page.locator('td.mono').first()).toHaveText('#ff6347');
+  await clean(page, ...code);
+  await page.locator('input[type=text]').fill('zz');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...code);
+});
+
+test('contrast-checker', async ({ page }) => {
+  await openInTestLanguage(page, 'contrast-checker');
+  await clean(page);
+  await expect(page.locator('.stat').first()).toContainText('14.04:1'); // 14.0467, cut down, not rounded up
+  await page.locator('input[type=text]').first().fill('#999');
+  await expect(page.locator('.stat .error').first()).toHaveText(/Fáíl/);
+  await clean(page);
+  await page.locator('input[type=text]').first().fill('zz');
+  await expect(page.locator('p.error')).toBeVisible();
+  await clean(page);
+});
+
+test('svg-optimizer', async ({ page, context }) => {
+  await openInTestLanguage(page, 'svg-optimizer');
+  const code = ['<svg …>…</svg>', 'SVG', 'sun.svg', 'zz.svg', /<\w+>/];
+  await clean(page, ...code);
+  await add(page, broken);
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...code);
+  await button(page, /Trý á sámplé/).click();
+  await expect(page.locator('#svg-out')).toHaveValue(/^<svg/);
+  await clean(page, ...code);
+  await button(page, /Çhóósé óptímízátíóñs/).click();
+  await page.locator('fieldset').nth(1).locator('input').first().check();
+  await expect(page.locator('.tool-root')).toContainText('1 çháñgé ');
+  await page.locator('fieldset').first().locator('input').first().uncheck();
+  await expect(page.locator('.tool-root')).toContainText('2 çháñgés ');
+  await page.locator('#svg-prec').fill('1');
+  await expect(page.locator('.tool-root')).toContainText('1 déçímál ');
+  await clean(page, ...code);
+  for (const i of [1, 2]) { await page.getByRole('radio').nth(i).click(); await clean(page, ...code); }
+  await add(page, { name: 'zz.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path d="M1 1h7v7z"/></svg>') });
+  await expect(page.locator('.dz-title')).toContainText('zz.svg');
+  expect(await saved(page, /Dówñlóád/)).toBe('zz.min.svg');
+  await page.locator('#svg-in').fill(await page.locator('#svg-in').inputValue() + ' ');
+  await expect(page.locator('.dz-title')).not.toContainText('zz.svg');
+  expect(await saved(page, /Dówñlóád/)).toMatch(/ímágé.*\.min\.svg/);
+  await page.locator('#svg-in').fill('<svg><g></svg');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...code, /: .*/s); // what the optimizer says is in English
+  // The optimizer can't be loaded.
+  await context.route(/svgo\.worker/, (r) => r.fulfill({ status: 404, body: '' }));
+  await openInTestLanguage(page, 'svg-optimizer');
+  await button(page, /Trý á sámplé/).click();
+  await expect(page.locator('.error')).toHaveText(/fáíléd tó lóád/);
+  await clean(page, ...code);
+});
+
+test('gradient-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'gradient-generator');
+  await clean(page);
+  await button(page, /Ádd stóp/).click();
+  await expect(page.locator('code.output')).toHaveText(/^background: linear-gradient\(135deg, #4f46e5 0%, #9537ae 50%, #db2777 100%\);$/);
+  await page.locator('.segmented').first().getByRole('radio').nth(1).click();
+  await clean(page);
+  await page.locator('.segmented').first().getByRole('radio').nth(2).click();
+  await clean(page);
+  await button(page, /Émbér/).click();
+  await button(page, /Révérsé/).click();
+  await button(page, /Rémóvé stóp/).click();
+  await clean(page);
+});
+
+test('palette-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'palette-generator');
+  const code = [hexes, 'Tailwind', 'brand', 'accent', 'support', 'extra', /^(:root|colors:) \{.*\}$/s]; // the code people copy, and names in it
+  await clean(page, ...code);
+  for (const i of [0, 1, 3, 4, 5]) { await page.locator('.segmented').first().getByRole('radio').nth(i).click(); await clean(page, ...code); }
+  await expect(page.locator('pre.output')).toContainText('--brand-500: #');
+  await page.locator('.segmented').nth(1).getByRole('radio').nth(1).click();
+  await expect(page.locator('pre.output')).toContainText('"brand": {');
+  await page.locator('#pg-t').fill('zz');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...code);
+});
+
+test('box-shadow-generator', async ({ page }) => {
+  await openInTestLanguage(page, 'box-shadow-generator');
+  const code = ['CSS', /^box-shadow: .*;$/s];
+  await clean(page, ...code);
+  await button(page, /Shárp/).click();
+  await expect(page.locator('pre.output')).toHaveText('box-shadow: 6px 6px 0px 0px rgb(22 22 29 / 1);');
+  await button(page, /\+ Ádd/).click();
+  await button(page, /Rémóvé/).click();
+  await page.locator('.check input[type=checkbox]').check();
+  await expect(page.locator('pre.output')).toContainText('inset');
+  await clean(page, ...code);
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;

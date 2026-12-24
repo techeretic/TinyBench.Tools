@@ -1,0 +1,18 @@
+{
+  "textColor": "Textfarbe",
+  "backgroundColor": "Hintergrundfarbe",
+  "pick": "{label}: Farbe auswählen",
+  "swap": "Tauschen",
+  "large": "Großer Text als Überschrift",
+  "body": "So sieht normaler Text aus. Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich.",
+  "invalid": "Gib zwei gültige Farben ein.",
+  "ratio": "Kontrastverhältnis",
+  "pass": "Erfüllt",
+  "fail": "Nicht erfüllt",
+  "aaNormal": "AA · normaler Text ({ratio})",
+  "aaLarge": "AA · großer Text ({ratio})",
+  "aaaNormal": "AAA · normaler Text ({ratio})",
+  "aaaLarge": "AAA · großer Text ({ratio})",
+  "ui": "UI-Komponenten ({ratio})",
+  "note": "Großer Text ist mindestens {regular} px groß, in Fettschrift mindestens {bold} px. Transparenz wird nicht berücksichtigt."
+}

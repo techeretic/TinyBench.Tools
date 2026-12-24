@@ -1,0 +1,15 @@
+{
+  "preview": "Aperçu du dégradé",
+  "stopAt": "Point de couleur à {pos} %",
+  "linear": "Linéaire",
+  "radial": "Radial",
+  "conic": "Conique",
+  "angle": "Angle",
+  "circle": "Cercle",
+  "ellipse": "Ellipse",
+  "stopColor": "Couleur du point",
+  "position": "Position",
+  "add": "+ Ajouter un point",
+  "remove": "Retirer le point",
+  "reverse": "⇄ Inverser"
+}

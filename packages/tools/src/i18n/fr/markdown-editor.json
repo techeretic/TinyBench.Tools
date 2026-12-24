@@ -11,7 +11,7 @@
   "confirmClear": "Effacer le contenu de l’éditeur ? Votre brouillon enregistré sera supprimé.",
   "placeholder": "Écrivez en Markdown ici…",
   "empty": "Rien à afficher pour le moment.",
-  "blocked": "Les images d’autres sites ne sont pas chargées, car cela indiquerait à ces sites que vous consultez ce texte. Elles sont affichées sous forme de liens.",
+  "blocked": "Les images d’autres sites ne sont pas chargées, car cela indique à ces sites que vous consultez ce texte. Elles sont affichées sous forme de liens.",
   "loadImages": "Charger les images",
   "task": "Tâche",
   "untitled": "document"

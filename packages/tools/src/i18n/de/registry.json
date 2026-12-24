@@ -1380,7 +1380,7 @@
     "screenshot-beautifier": {
       "name": "Screenshots verschönern",
       "summary": "Füge einen Screenshot ein, gib ihm Hintergrund, Innenabstand, Schatten und Fensterrahmen und kopiere ihn oder lade ihn herunter.",
-      "description": "Mach deine Screenshots bereit zum Teilen. Füge einen mit ⌘V oder Strg+V ein, und er steht auf einem Verlauf, mit Innenabstand, runden Ecken und weichem Schatten. Kopiere das Ergebnis direkt zurück in die Zwischenablage. Ändere den Hintergrund in eine Farbe oder dein eigenes Bild, füge einen hellen oder dunklen Fensterrahmen hinzu, wähle eine Größe für soziale Netzwerke oder Folien, verdecke Privates, zeichne es weich oder verpixle es, zeichne Pfeile, Rahmen und Text ein und setze ein Wasserzeichen. Gespeichert wird ein scharfes PNG in 1×, 2× oder 3×. Alles passiert in deinem Browser.",
+      "description": "Mach deine Screenshots bereit zum Teilen. Füge einen mit ⌘V oder Strg+V ein, und er steht auf einem Verlauf, mit Innenabstand, runden Ecken und weichem Schatten. Kopiere das Ergebnis direkt zurück in die Zwischenablage. Ändere den Hintergrund in eine Farbe oder dein eigenes Bild, füge einen hellen oder dunklen Fensterrahmen hinzu, wähle eine Größe für soziale Netzwerke oder Folien, verdecke, zeichne weich oder verpixle Privates, zeichne Pfeile, Rahmen und Text ein und setze ein Wasserzeichen. Gespeichert wird ein scharfes PNG in 1×, 2× oder 3×. Alles passiert in deinem Browser.",
       "keywords": [
         "screenshots verschönern",
         "screenshot bearbeiten",
@@ -1890,6 +1890,166 @@
         "Füge einen oder mehrere Titel ein, einen pro Zeile.",
         "Wähle Trennzeichen und Optionen.",
         "Kopiere die Slugs."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "color-converter": {
+      "name": "Farbcode-Umrechner",
+      "summary": "Wähle Farben aus und rechne sie zwischen HEX, RGB, HSL und OKLCH um.",
+      "description": "Wähle eine Farbe aus oder gib eine beliebige CSS-Farbe ein. Du bekommst ihre HEX-, RGB-, HSL- und OKLCH-Werte sowie hellere und dunklere Töne.",
+      "keywords": [
+        "farbcode umrechner",
+        "farben umrechnen",
+        "hex in rgb umrechnen",
+        "rgb in hex",
+        "hex in hsl",
+        "farbcodes html",
+        "farbwähler",
+        "color picker",
+        "css farben",
+        "oklch"
+      ],
+      "howTo": [
+        "Wähle eine Farbe aus oder gib einen Wert ein.",
+        "Kopiere das Format, das du brauchst."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "contrast-checker": {
+      "name": "Kontrastprüfer",
+      "summary": "Prüfe den Farbkontrast von Text nach WCAG.",
+      "description": "Prüfe das Kontrastverhältnis nach WCAG 2 zwischen Text- und Hintergrundfarbe, mit Ergebnissen für AA und AAA.",
+      "keywords": [
+        "kontrastprüfer",
+        "kontrast checker",
+        "farbkontrast prüfen",
+        "kontrastverhältnis",
+        "kontrastrechner",
+        "wcag",
+        "barrierefreiheit",
+        "barrierefreie farben",
+        "aa",
+        "aaa",
+        "a11y"
+      ],
+      "howTo": [
+        "Wähle Text- und Hintergrundfarbe aus.",
+        "Sieh dir das Kontrastverhältnis und die Ergebnisse an: erfüllt oder nicht erfüllt."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "svg-optimizer": {
+      "name": "SVG-Optimierer",
+      "summary": "SVG-Dateien verkleinern: Editor-Reste entfernen, Zahlen runden, Pfade vereinfachen.",
+      "description": "Optimiere SVG-Dateien in deinem Browser mit SVGO. Entferne Editor-Metadaten, Kommentare und verborgene Elemente, runde Zahlen und vereinfache Pfade. Jede Optimierung lässt sich ein- und ausschalten. Vergleiche vorher und nachher und kopiere dann den Code oder eine Data-URI, oder lade die Datei herunter.",
+      "keywords": [
+        "svg optimieren",
+        "svg komprimieren",
+        "svg verkleinern",
+        "svg minifizieren",
+        "svg bereinigen",
+        "svgo",
+        "svg in data uri",
+        "svg in base64",
+        "svg",
+        "vektorgrafik"
+      ],
+      "howTo": [
+        "Lege eine SVG-Datei ab oder füge ihren Code ein.",
+        "Passe die Genauigkeit der Zahlen an oder schalte einzelne Optimierungen ein oder aus.",
+        "Prüfe die Vorschau vorher und nachher. Kopiere dann das Ergebnis oder lade die optimierte Datei herunter."
+      ],
+      "faq": [
+        "privacy",
+        {
+          "q": "Sieht mein SVG danach anders aus?",
+          "a": "Die Standardeinstellungen sind die vorsichtigen Einstellungen von SVGO: Sie lassen die Zeichnung unverändert. Wenn du die Genauigkeit der Zahlen zu stark verringerst, können sich kleine Details verschieben. Vergleiche vor dem Speichern die beiden Vorschauen."
+        },
+        {
+          "q": "Soll ich Breite und Höhe entfernen?",
+          "a": "Ohne sie (und mit der viewBox) passt sich das SVG an die Box an, in die du es setzt. Das ist bei Icons in CSS meist erwünscht. Standardmäßig ist es aus, weil es die Größe ändert, in der ein SVG für sich allein angezeigt wird."
+        },
+        {
+          "q": "Data-URI oder Base64?",
+          "a": "Bei SVG ist eine Data-URI ohne Base64, in der nur die nötigen Zeichen maskiert sind, meist kürzer als eine mit Base64. Beide funktionieren in CSS und in img-Tags."
+        }
+      ]
+    },
+    "gradient-generator": {
+      "name": "Farbverlauf-Generator",
+      "summary": "Erstelle lineare, radiale und konische CSS-Verläufe.",
+      "description": "Gestalte CSS-Verläufe mit Farbstopps, Winkeln und Formen deiner Wahl, mit Live-Vorschau und fertigem CSS zum Kopieren.",
+      "keywords": [
+        "farbverlauf generator",
+        "css verlauf",
+        "css farbverlauf",
+        "css gradient",
+        "gradient generator",
+        "linear-gradient",
+        "radial-gradient",
+        "conic-gradient",
+        "hintergrund verlauf"
+      ],
+      "howTo": [
+        "Wähle Art und Winkel aus.",
+        "Füge Farbstopps hinzu, verschiebe sie und ändere ihre Farben.",
+        "Kopiere das CSS."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "palette-generator": {
+      "name": "Farbpaletten-Generator",
+      "summary": "Farbharmonien und hellere und dunklere Töne aus einer Farbe.",
+      "description": "Erzeuge komplementäre, analoge, triadische und andere Paletten aus einer Grundfarbe, dazu eine vollständige Skala von Abstufungen von 50 bis 950. Exportiere sie als CSS-Variablen oder Tailwind-Konfiguration.",
+      "keywords": [
+        "farbpaletten generator",
+        "farbpalette erstellen",
+        "farbpalette",
+        "farbschema",
+        "farbharmonie",
+        "farben kombinieren",
+        "komplementärfarben",
+        "farbkreis",
+        "farbabstufungen",
+        "tailwind",
+        "css variablen"
+      ],
+      "howTo": [
+        "Wähle eine Grundfarbe aus.",
+        "Wähle eine Harmonie aus.",
+        "Kopiere Farben, CSS-Variablen oder eine Tailwind-Skala."
+      ],
+      "faq": [
+        "privacy"
+      ]
+    },
+    "box-shadow-generator": {
+      "name": "Box-Shadow-Generator",
+      "summary": "Mehrschichtige CSS-Schatten mit Live-Vorschau.",
+      "description": "Erstelle weiche, mehrschichtige CSS-Schatten (box-shadow) mit Reglern für Versatz, Unschärfe, Ausbreitung und Farbe und mit Schatten nach innen, oder starte mit einer Vorlage.",
+      "keywords": [
+        "box shadow generator",
+        "css schatten",
+        "css schatten generator",
+        "schatten generator",
+        "box-shadow",
+        "innerer schatten css",
+        "weicher schatten",
+        "schlagschatten css",
+        "drop shadow"
+      ],
+      "howTo": [
+        "Wähle eine Vorlage aus oder stelle die Regler ein.",
+        "Füge Ebenen hinzu, um weichere Schatten zu bekommen.",
+        "Kopiere das CSS."
       ],
       "faq": [
         "privacy"
