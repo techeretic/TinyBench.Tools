@@ -23,22 +23,22 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | crop | translated and checked by AI |
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
-| errors | translated |
+| errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| json-schema-errors | translated |
-| json-schema | translated |
-| jsonpath | translated |
+| json-schema-errors | translated and checked by AI |
+| json-schema | translated and checked by AI |
+| jsonpath | translated and checked by AI |
 | llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated and checked by AI |
-| ui | translated |
+| ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| xml | translated |
+| xml | translated and checked by AI |
 | categories, shared questions and offline notes | translated and checked by AI |
 | merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
@@ -46,14 +46,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | compress-pdf | translated and checked by AI |
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
-| json-formatter | translated |
-| json-query | translated |
-| json-schema-validator | translated |
-| xml-formatter | translated |
+| json-formatter | translated and checked by AI |
+| json-query | translated and checked by AI |
+| json-schema-validator | translated and checked by AI |
+| xml-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
-| url-encoder | translated |
-| regex-tester | translated |
-| diff-checker | translated |
+| url-encoder | translated and checked by AI |
+| regex-tester | translated and checked by AI |
+| diff-checker | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
@@ -73,7 +73,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| csv-viewer | translated |
+| csv-viewer | translated and checked by AI |
 | transcribe-audio | translated and checked by AI |
 | translate | translated and checked by AI |
 | object-eraser | translated and checked by AI |
@@ -85,8 +85,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ask-documents | translated and checked by AI |
 | ai-chat | translated and checked by AI |
 | mcp-tester | translated and checked by AI |
-| yaml-json | translated |
-| sql-formatter | translated |
+| yaml-json | translated and checked by AI |
+| sql-formatter | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -113,8 +113,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
-| html-entities | translated |
-| json-to-typescript | translated |
+| html-entities | translated and checked by AI |
+| json-to-typescript | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
@@ -159,22 +159,22 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | crop | translated and checked by AI |
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
-| errors | translated |
+| errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| json-schema-errors | translated |
-| json-schema | translated |
-| jsonpath | translated |
+| json-schema-errors | translated and checked by AI |
+| json-schema | translated and checked by AI |
+| jsonpath | translated and checked by AI |
 | llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated and checked by AI |
-| ui | translated |
+| ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| xml | translated |
+| xml | translated and checked by AI |
 | categories, shared questions and offline notes | translated and checked by AI |
 | merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
@@ -182,14 +182,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | compress-pdf | translated and checked by AI |
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
-| json-formatter | translated |
-| json-query | translated |
-| json-schema-validator | translated |
-| xml-formatter | translated |
+| json-formatter | translated and checked by AI |
+| json-query | translated and checked by AI |
+| json-schema-validator | translated and checked by AI |
+| xml-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
-| url-encoder | translated |
-| regex-tester | translated |
-| diff-checker | translated |
+| url-encoder | translated and checked by AI |
+| regex-tester | translated and checked by AI |
+| diff-checker | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
@@ -209,7 +209,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| csv-viewer | translated |
+| csv-viewer | translated and checked by AI |
 | transcribe-audio | translated and checked by AI |
 | translate | translated and checked by AI |
 | object-eraser | translated and checked by AI |
@@ -221,8 +221,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ask-documents | translated and checked by AI |
 | ai-chat | translated and checked by AI |
 | mcp-tester | translated and checked by AI |
-| yaml-json | translated |
-| sql-formatter | translated |
+| yaml-json | translated and checked by AI |
+| sql-formatter | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -249,8 +249,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
-| html-entities | translated |
-| json-to-typescript | translated |
+| html-entities | translated and checked by AI |
+| json-to-typescript | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
@@ -295,22 +295,22 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | crop | translated and checked by AI |
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
-| errors | translated |
+| errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| json-schema-errors | translated |
-| json-schema | translated |
-| jsonpath | translated |
+| json-schema-errors | translated and checked by AI |
+| json-schema | translated and checked by AI |
+| jsonpath | translated and checked by AI |
 | llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated and checked by AI |
-| ui | translated |
+| ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| xml | translated |
+| xml | translated and checked by AI |
 | categories, shared questions and offline notes | translated and checked by AI |
 | merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
@@ -318,14 +318,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | compress-pdf | translated and checked by AI |
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
-| json-formatter | translated |
-| json-query | translated |
-| json-schema-validator | translated |
-| xml-formatter | translated |
+| json-formatter | translated and checked by AI |
+| json-query | translated and checked by AI |
+| json-schema-validator | translated and checked by AI |
+| xml-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
-| url-encoder | translated |
-| regex-tester | translated |
-| diff-checker | translated |
+| url-encoder | translated and checked by AI |
+| regex-tester | translated and checked by AI |
+| diff-checker | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
@@ -345,7 +345,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| csv-viewer | translated |
+| csv-viewer | translated and checked by AI |
 | transcribe-audio | translated and checked by AI |
 | translate | translated and checked by AI |
 | object-eraser | translated and checked by AI |
@@ -357,8 +357,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ask-documents | translated and checked by AI |
 | ai-chat | translated and checked by AI |
 | mcp-tester | translated and checked by AI |
-| yaml-json | translated |
-| sql-formatter | translated |
+| yaml-json | translated and checked by AI |
+| sql-formatter | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -385,8 +385,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
-| html-entities | translated |
-| json-to-typescript | translated |
+| html-entities | translated and checked by AI |
+| json-to-typescript | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
@@ -431,22 +431,22 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | crop | translated and checked by AI |
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
-| errors | translated |
+| errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
-| json-schema-errors | translated |
-| json-schema | translated |
-| jsonpath | translated |
+| json-schema-errors | translated and checked by AI |
+| json-schema | translated and checked by AI |
+| jsonpath | translated and checked by AI |
 | llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
 | model-names | translated and checked by AI |
 | ocr | translated and checked by AI |
 | pdf | translated and checked by AI |
-| ui | translated |
+| ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
-| xml | translated |
+| xml | translated and checked by AI |
 | categories, shared questions and offline notes | translated and checked by AI |
 | merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
@@ -454,14 +454,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | compress-pdf | translated and checked by AI |
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
-| json-formatter | translated |
-| json-query | translated |
-| json-schema-validator | translated |
-| xml-formatter | translated |
+| json-formatter | translated and checked by AI |
+| json-query | translated and checked by AI |
+| json-schema-validator | translated and checked by AI |
+| xml-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
-| url-encoder | translated |
-| regex-tester | translated |
-| diff-checker | translated |
+| url-encoder | translated and checked by AI |
+| regex-tester | translated and checked by AI |
+| diff-checker | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
@@ -481,7 +481,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
-| csv-viewer | translated |
+| csv-viewer | translated and checked by AI |
 | transcribe-audio | translated and checked by AI |
 | translate | translated and checked by AI |
 | object-eraser | translated and checked by AI |
@@ -493,8 +493,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ask-documents | translated and checked by AI |
 | ai-chat | translated and checked by AI |
 | mcp-tester | translated and checked by AI |
-| yaml-json | translated |
-| sql-formatter | translated |
+| yaml-json | translated and checked by AI |
+| sql-formatter | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -521,8 +521,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
-| html-entities | translated |
-| json-to-typescript | translated |
+| html-entities | translated and checked by AI |
+| json-to-typescript | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
