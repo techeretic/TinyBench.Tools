@@ -8,6 +8,9 @@
   "apps": "Sur TrueNAS ou Unraid",
   "appsTruenas": "<b>TrueNAS :</b> TinyBench.Tools est dans le catalogue d’applications de la communauté. Allez dans <b>Apps</b>, puis <b>Discover Apps</b>, cherchez <b>TinyBench</b> et cliquez sur <b>Install</b>. S’il n’apparaît pas encore, cliquez d’abord sur <b>Refresh Catalog</b>. L’application utilise l’image par défaut, sans les modèles d’IA. <truenas>Voir l’application</truenas>.",
   "appsUnraid": "<b>Unraid :</b> cherchez <b>TinyBench</b> dans l’onglet <b>Apps</b> (Community Applications) et installez-le. <unraid>Voir le modèle d’installation</unraid>.",
+  "language": "Une image dans une seule langue",
+  "languageText": "L’image par défaut contient toutes les langues et s’ouvre en anglais. À partir de la 1.8.0, chacune des autres langues a aussi sa propre image. Elle contient cette langue et l’anglais, s’ouvre dans cette langue et n’inclut pas les modèles d’IA : c’est un téléchargement d’environ 45 Mo. Voici celle en espagnol :",
+  "languageTags": "Les tags de version se terminent de la même façon : <code>X.Y.Z-es</code> et <code>X.Y-es</code>. Vous pouvez passer à l’anglais en haut de chaque page. Ce navigateur ouvre alors aussi votre copie en anglais, jusqu’à ce que vous changiez à nouveau de langue.",
   "ai": "Modèles d’IA",
   "aiText": "L’image par défaut ne contient pas les modèles d’IA. Un outil d’IA télécharge son modèle la première fois que vous le décidez, depuis la copie de TinyBench sur un site public d’hébergement de modèles, et le conserve dans votre navigateur. Pour que le conteneur fournisse lui-même les plus petits modèles, utilisez plutôt <code>{image}:latest-ai</code>, un téléchargement d’environ 200 Mo. Cette image couvre la reconnaissance de texte (OCR) en 35 langues, la transcription de base, la suppression d’arrière-plan, l’agrandissement d’images, la recherche dans les documents et d’autres tâches. Les plus grands modèles, pour la traduction, la synthèse vocale, la rédaction de texte et quelques autres tâches, se téléchargent toujours depuis ce site la première fois que vous choisissez d’en utiliser un. Ensuite, ils fonctionnent aussi hors connexion.",
   "https": "Depuis d’autres appareils, utilisez HTTPS",
@@ -18,5 +21,6 @@
   "offlineText": "Une fois que votre navigateur a chargé le site en HTTPS ou sur <code>localhost</code>, la plupart des outils continuent de fonctionner sans Internet, comme sur tinybench.tools. Les outils d’IA et quelques autres demandent d’abord un téléchargement unique, et ceux qui communiquent avec un serveur que vous choisissez ont besoin d’une connexion à ce serveur.",
   "build": "Construire l’image vous-même",
   "buildModels": "Ajoutez <code>--build-arg MODELS=1</code> pour inclure les modèles d’IA.",
+  "buildLanguage": "Ou ajoutez <code>--build-arg SITE_LANGUAGE=es</code> pour avoir une seule langue et l’anglais, à partir de la 1.8.0.",
   "license": "Le <repo>code</repo> est public sous la licence Functional Source License (FSL-1.1-ALv2), et chaque version passe sous licence Apache-2.0 deux ans après sa publication. La page <credits>Crédits</credits> énumère les logiciels et les modèles inclus."
 }

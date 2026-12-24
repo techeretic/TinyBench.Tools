@@ -20,6 +20,8 @@ import { LANGUAGES, prefixOf } from '../packages/tools/src/i18n/languages.js';
 // TB_DIST=dist-langs is the copy with the test language (npm run build:langs).
 const RELEASE = !process.env.TB_DIST;
 const DIST = new URL(`../${process.env.TB_DIST ?? 'dist'}/`, import.meta.url).pathname;
+// Saved for everyone, whatever page they open first: the language of a one-language copy (scripts/one-language.mjs).
+const START = process.env.TB_START_LANGUAGE;
 const PREFIXES = [...LANGUAGES.map((l) => prefixOf(l.code).slice(1)).filter(Boolean), 'en-xa'];
 /** 'es' for es/about/index.html and _astro/i18n.es.merge-pdf.x1y2.js, 'all' for what every other language needs. */
 const languageOf = (rel) => {
@@ -139,7 +141,7 @@ async function fill(urls) {
 /** Languages an earlier version had saved, so an update keeps them. */
 async function savedLanguages() {
   const out = [];
-  for (const l of Object.keys(LANGUAGES)) if (await caches.match('/' + l + '/')) out.push(l);
+  for (const l of Object.keys(LANGUAGES)) if (${START ? `l === '${START}' || ` : ''}await caches.match('/' + l + '/')) out.push(l);
   return out;
 }
 

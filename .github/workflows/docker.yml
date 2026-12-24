@@ -1,7 +1,10 @@
-# Self-hosted image (TOOL-153): build, start the container and test it, then publish
+# Self-hosted images (TOOL-153): build, start the containers and test them, then publish
 # amd64 + arm64 to ghcr.io/techeretic/tinybench on release tags (v*) and manual runs.
-# Two variants (#57): the default image without the AI models (X.Y.Z, X.Y, latest), and the
-# -ai image that serves them itself (X.Y.Z-ai, X.Y-ai, latest-ai).
+# The default image without the AI models (X.Y.Z, X.Y, latest), the -ai image that serves them
+# itself (X.Y.Z-ai, X.Y-ai, latest-ai; #57), and one image per live language next to English
+# (X.Y.Z-es, X.Y-es, latest-es; #73). The languages come from packages/tools/src/i18n/languages.js.
+# Nothing is published until every image has passed: `publish` waits for both `image` jobs, and
+# uploads the files they built and tested.
 # Pushes to main that change the Docker files only build and test.
 name: Docker
 
@@ -9,12 +12,11 @@ on:
   push:
     tags: ['v*']
     branches: [main]
-    paths: [Dockerfile, .dockerignore, docker/**, docker-compose.yml, .github/workflows/docker.yml]
+    paths: [Dockerfile, .dockerignore, docker/**, docker-compose.yml, .github/workflows/docker.yml, scripts/one-language.mjs, 'tests/selfhost/**']
   workflow_dispatch:
 
 permissions:
   contents: read
-  packages: write
 
 env:
   IMAGE: ghcr.io/techeretic/tinybench
@@ -36,10 +38,25 @@ jobs:
         with:
           fetch-depth: 0 # the build reads git history
           persist-credentials: false # .git goes into the build, and its layers into the cache
-      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - run: mkdir -p "$RUNNER_TEMP/images"
+      - id: meta
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
+        with:
+          images: ${{ env.IMAGE }}
+          flavor: suffix=${{ matrix.suffix }},onlatest=true
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,format=short
+            type=raw,value=latest
 
-      # Test the amd64 image before anything is published.
+      # The amd64 image to test, then both architectures in one file, from the same build.
+      # Every image is built before anything else touches the checkout, so the site is built once.
       - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
         with:
           context: .
@@ -48,6 +65,30 @@ jobs:
           build-args: MODELS=${{ matrix.models }}
           cache-from: type=gha,scope=image${{ matrix.suffix }}
           cache-to: type=gha,scope=image${{ matrix.suffix }},mode=max
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          outputs: type=oci,dest=${{ runner.temp }}/images/tinybench${{ matrix.suffix }}.tar
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: MODELS=${{ matrix.models }}
+      - name: Build the image for each language
+        if: matrix.models == '0'
+        env:
+          LABELS: ${{ steps.meta.outputs.labels }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          labels=()
+          while read -r label; do [ -z "$label" ] || labels+=(--label "$label"); done <<< "$LABELS"
+          languages=$(node scripts/one-language.mjs --list)
+          for language in $languages; do
+            build=(docker buildx build --build-arg MODELS=0 --build-arg "SITE_LANGUAGE=$language")
+            "${build[@]}" --load -t "tinybench:test-$language" .
+            "${build[@]}" --platform linux/amd64,linux/arm64 "${labels[@]}" \
+              --label "org.opencontainers.image.version=$VERSION-$language" \
+              --output "type=oci,dest=$RUNNER_TEMP/images/tinybench-$language.tar" .
+          done
+
       - name: Start the container
         run: |
           docker run -d --name tinybench --read-only -p 8080:80 tinybench:test
@@ -63,10 +104,6 @@ jobs:
           ! docker exec tinybench-port wget --quiet --spider http://127.0.0.1:80/ || { echo "health check passed on a closed port"; exit 1; }
           docker rm -f tinybench-port
           echo "Image size (unpacked; the download is smaller): $(docker image inspect tinybench:test --format '{{.Size}}' | awk '{printf "%.1f MB", $1/1048576}')"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-          cache: npm
       - run: npm ci
       # The test browser and its system packages, cached between runs (#20, scripts/ci-browser.sh).
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -82,56 +119,117 @@ jobs:
           CI: true
           TB_BASE_URL: http://localhost:8080
           TB_SITE_MODELS: ${{ matrix.models }}
+      - name: Short check of each language image
+        if: matrix.models == '0'
+        run: |
+          languages=$(node scripts/one-language.mjs --list)
+          for language in $languages; do docker/check-language.sh "tinybench:test-$language" "$language"; done
+        env:
+          CI: true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
-          name: docker-playwright-report
+          name: docker-playwright-report${{ matrix.suffix }}
           path: |
             playwright-report/
             test-results/
           retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')
+        with:
+          name: images${{ matrix.suffix }}
+          path: ${{ runner.temp }}/images/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
 
-      # Publish both architectures.
-      - if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')
-        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+  publish:
+    needs: image
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    defaults:
+      run:
+        shell: bash # also stops when a command before a pipe fails
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: images*
+          merge-multiple: true
+          path: images
+      # The two jobs' files expire separately, so a later run of this job alone could find only some.
+      - name: Every image is here
+        run: |
+          languages=$(node scripts/one-language.mjs --list)
+          expected=(tinybench.tar tinybench-ai.tar)
+          for language in $languages; do expected+=("tinybench-$language.tar"); done
+          diff <(printf '%s\n' "${expected[@]}" | sort) <(ls images | sort)
+      # tinybench-es.tar is the image whose tags end in -es.
+      - name: Run every image on amd64 and arm64
+        run: |
+          for file in images/*.tar; do
+            suffix=$(basename "$file" .tar); suffix=${suffix#tinybench}
+            page=tools/merge-pdf/
+            case "$suffix" in ''|-ai) ;; *) page=${suffix#-}/$page ;; esac
+            for arch in amd64 arm64; do
+              skopeo copy --quiet --override-arch "$arch" "oci-archive:$file" "docker-archive:check.tar:tinybench:check-$arch"
+              # On lines of their own: after a failed load, `load && rm` would go on and run the image before.
+              docker load --quiet --input check.tar
+              rm check.tar
+              # --platform fails if the image is for another architecture.
+              docker run -d --name "tb-$arch" --platform "linux/$arch" --read-only -p 8080:80 "tinybench:check-$arch"
+              ok=""
+              for _ in $(seq 1 30); do curl -fsS "http://localhost:8080/$page" | grep '<h1' > /dev/null && ok=1 && break; sleep 1; done
+              [ -n "$ok" ] || { docker logs "tb-$arch"; exit 1; }
+              docker exec "tb-$arch" wget --quiet --spider http://127.0.0.1:80/
+              echo "linux/$arch image${suffix} serves /$page"
+              docker rm -f "tb-$arch"
+              docker image rm "tinybench:check-$arch"
+            done
+          done
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')
-        id: meta
+      - id: meta
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
         with:
           images: ${{ env.IMAGE }}
-          flavor: suffix=${{ matrix.suffix }},onlatest=true
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=sha,format=short
             type=raw,value=latest
-      - if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')
-        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
-        with:
-          context: .
-          platforms: linux/amd64,linux/arm64
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          build-args: MODELS=${{ matrix.models }}
-          cache-from: type=gha,scope=image${{ matrix.suffix }}
-      # The published image works as the README says: docker run -p 8080:80 ghcr.io/techeretic/tinybench[:latest-ai]
-      - if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/')
-        name: Run the published image (amd64 and arm64)
+      # First every image under its commit's tag (sha-1a2b3c4-es), so that a failed upload leaves the
+      # version tags and `latest` as they were. Then those tags, on what is already uploaded. The job
+      # can run again for a day, while the files are kept.
+      - name: Publish
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
         run: |
-          docker rm -f tinybench
-          docker buildx imagetools inspect ${{ env.IMAGE }}:latest${{ matrix.suffix }} | grep 'Platform:'
-          # --platform fails if the image has no variant for it, so each run proves that variant.
-          for arch in amd64 arm64; do
-            docker run -d --name tb-$arch --platform linux/$arch --pull always -p 8080:80 ${{ env.IMAGE }}:latest${{ matrix.suffix }}
-            ok=""
-            for i in $(seq 1 30); do curl -fsS http://localhost:8080/tools/merge-pdf/ | grep -q 'Merge PDF' && ok=1 && break; sleep 1; done
-            [ -n "$ok" ] || { docker logs tb-$arch; exit 1; }
-            docker exec tb-$arch wget --quiet --spider http://127.0.0.1:80/
-            echo "linux/$arch image serves the site"
-            docker rm -f tb-$arch
+          commit=$(grep ':sha-' <<< "$TAGS")
+          suffixes=()
+          for file in images/*.tar; do
+            suffix=$(basename "$file" .tar); suffix=${suffix#tinybench}; suffixes+=("$suffix")
+            skopeo copy --all --retry-times 3 "oci-archive:$file" "docker://$commit$suffix"
+          done
+          tags=$(grep -v ':sha-' <<< "$TAGS")
+          for tag in $tags; do
+            for suffix in "${suffixes[@]}"; do
+              skopeo copy --all --retry-times 3 "docker://$commit$suffix" "docker://$tag$suffix"
+            done
+          done
+      - name: What is published
+        run: |
+          for file in images/*.tar; do
+            suffix=$(basename "$file" .tar); suffix=${suffix#tinybench}
+            echo "$IMAGE:latest$suffix"
+            docker buildx imagetools inspect "$IMAGE:latest$suffix" | grep 'Platform: *linux/'
           done

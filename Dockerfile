@@ -1,6 +1,7 @@
 # Self-hosted TinyBench (TOOL-153): build the static site, serve it with static-web-server.
 #   docker build -t tinybench .                           the default image, without the AI models
 #   docker build --build-arg MODELS=1 -t tinybench:ai .   with them, served by the container (#57)
+#   docker build --build-arg SITE_LANGUAGE=es -t tinybench:es .   Spanish and English only, opens in Spanish (#73)
 #   docker run -p 8080:80 tinybench
 # The build stage runs on the builder's own platform (the output is plain files), so the
 # amd64 and arm64 images share it and only the small server stage differs.
@@ -21,6 +22,10 @@ ENV PUBLIC_TB_REPO_PUBLIC=1
 ARG MODELS=0
 RUN if [ "$MODELS" = 1 ]; then export PUBLIC_TB_SITE_MODELS=1 TOOLS_NO_MODELS=0; \
     else export PUBLIC_TB_SITE_MODELS=0 TOOLS_NO_MODELS=1; fi && npm run build:selfhost
+# One language plus English, made from the finished site: every image shares the build above.
+FROM build AS site
+ARG SITE_LANGUAGE=
+RUN if [ -n "$SITE_LANGUAGE" ]; then node scripts/one-language.mjs "$SITE_LANGUAGE"; fi
 
 FROM joseluisq/static-web-server:2
 LABEL org.opencontainers.image.title="TinyBench.Tools" \
@@ -32,5 +37,5 @@ COPY docker/sws.toml /etc/sws.toml
 # For health checks: one static binary, so the image still has no shell. No HEALTHCHECK here,
 # because without a shell it can't follow SERVER_PORT; compose files and app catalogs set their own.
 COPY --from=busybox:stable-musl /bin/wget /bin/wget
-COPY --from=build /src/dist /public
+COPY --from=site /src/dist /public
 EXPOSE 80

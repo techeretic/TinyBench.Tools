@@ -4,6 +4,8 @@ services:
     image: ghcr.io/techeretic/tinybench:latest
     # With the AI models served by the container (about 200 MB instead of 50 MB, #57):
     # image: ghcr.io/techeretic/tinybench:latest-ai
+    # One language and English, opening in that language (from 1.8.0; also latest-pt-br, latest-fr, latest-de):
+    # image: ghcr.io/techeretic/tinybench:latest-es
     # Or build it from this repo instead:
     # build: .
     ports:

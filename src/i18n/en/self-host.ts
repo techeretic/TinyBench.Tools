@@ -12,6 +12,10 @@ export default {
   appsTruenas: '<b>TrueNAS:</b> TinyBench.Tools is in the community app catalog. Go to <b>Apps</b>, then <b>Discover Apps</b>, search for <b>TinyBench</b> and press <b>Install</b>. If it isn\'t listed yet, press <b>Refresh Catalog</b> first. The app uses the default image, without the AI models. <truenas>See the app</truenas>.',
   appsUnraid: '<b>Unraid:</b> search for <b>TinyBench</b> in the <b>Apps</b> tab (Community Applications) and install it. <unraid>See the template</unraid>.',
 
+  language: 'An image in one language',
+  languageText: 'The default image has every language and opens in English. From 1.8.0 on, each other language also has an image of its own. It has that language and English, opens in that language, and leaves out the AI models: about a 45 MB download. This one is in Spanish:',
+  languageTags: 'Version tags end the same way: <code>X.Y.Z-es</code> and <code>X.Y-es</code>. You can switch to English at the top of every page. This browser then opens your copy in English too, until you switch back.',
+
   ai: 'AI models',
   aiText: 'The default image leaves out the AI models. An AI tool downloads its model the first time you choose to, from TinyBench\'s copy on a public model-hosting site, and keeps it in your browser. To have the container serve the smaller models itself, use <code>{image}:latest-ai</code> instead: about a 200 MB download. It covers text recognition (OCR) in 35 languages, basic transcription, background removal, upscaling, document search and more. The largest models, for translation, text to speech, writing text and a few others, still download from that site the first time you choose to use one. After that they work offline too.',
 
@@ -26,5 +30,6 @@ export default {
 
   build: 'Build it yourself',
   buildModels: 'Add <code>--build-arg MODELS=1</code> to include the AI models.',
+  buildLanguage: 'Or add <code>--build-arg SITE_LANGUAGE=es</code> for one language and English, from 1.8.0 on.',
   license: 'The <repo>code</repo> is public under the Functional Source License (FSL-1.1-ALv2), and each release becomes Apache-2.0 two years after it ships. <credits>Credits</credits> lists the software and models it includes.',
 } as const;

@@ -81,18 +81,19 @@
 
 ## 🏠 Self-host
 
-The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. It has every tool in English, Spanish, Brazilian Portuguese, French and German; versions before 1.8.0 have fewer tools in the languages other than English. It comes in two versions, both for amd64 and arm64 (sizes are the download):
+The Docker image serves the same site from your own machine. It has no visit counter and makes no requests to other sites on its own. It has every tool in English, Spanish, Brazilian Portuguese, French and German; versions before 1.8.0 have fewer tools in the languages other than English. Every image is for amd64 and arm64 (sizes are the download):
 
 | Image | Size | AI models |
 |---|---|---|
 | `ghcr.io/techeretic/tinybench` (default) | about 50 MB | Not included. An AI tool downloads its model the first time you choose to, from TinyBench's copy on a public model-hosting site, and keeps it in your browser. |
 | `ghcr.io/techeretic/tinybench:latest-ai` | about 200 MB | The smaller ones are included and served by the container: text recognition (OCR) in 35 languages, basic transcription, background removal, upscaling, document search and more. The largest (translation, text to speech, the language models and a few others, 3.9 GB in all) still download from the model-hosting site the first time you choose to use one. |
+| `ghcr.io/techeretic/tinybench:latest-es`, `latest-pt-br`, `latest-fr`, `latest-de` (from 1.8.0) | about 45 MB each | Not included, as in the default. One language (Spanish, Brazilian Portuguese, French or German) and English, and it opens in that language. |
 
 ```sh
 docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
 ```
 
-Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build it yourself: `docker build -t tinybench .` (add `--build-arg MODELS=1` to include the models).
+Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build it yourself: `docker build -t tinybench .` (add `--build-arg MODELS=1` to include the models, or, from 1.8.0, `--build-arg SITE_LANGUAGE=es` for one language and English).
 
 ### On TrueNAS
 
@@ -110,10 +111,11 @@ Search for **TinyBench** in the **Apps** tab (Community Applications). The templ
 
 - **Offline:** the offline service worker, like the AI tools' model storage, needs `localhost` or HTTPS (see above).
 - **Server:** [static-web-server](https://static-web-server.net) with the settings in `docker/sws.toml`: correct types for `.wasm` and workers, long caching for hashed files, `no-cache` for everything else. No tool needs cross-origin isolation headers.
+- **An image in one language:** it opens in that language at `/`. Choose English at the top of any page, and your browser opens English at `/` from then on, until you switch back. To check one yourself: `docker/check-language.sh tinybench:es es` (needs `npm ci` and the test browser).
 - **Port:** the server listens on port 80 inside the container. To change that, set `SERVER_PORT`, for example `-e SERVER_PORT=8080 -p 8080:8080` (from 1.1.2).
 - **Health check:** the image has no shell, but it includes `wget` for this (from 1.1.2): `["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:80/"]`. If you set `SERVER_PORT`, use that port.
-- **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`, and with the models as `X.Y.Z-ai`, `X.Y-ai` and `latest-ai` (starting with 1.1.1; 1.1.0 and earlier all include the models). Pull and restart to update. To stay on one version, use its tag, like `ghcr.io/techeretic/tinybench:1.0.0`; [Releases](https://github.com/techeretic/TinyBench.Tools/releases) lists them.
-- CI (`.github/workflows/docker.yml`) builds both images, starts each and runs the browser tests against it before publishing.
+- **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`, and with the models as `X.Y.Z-ai`, `X.Y-ai` and `latest-ai` (starting with 1.1.1; 1.1.0 and earlier all include the models). From 1.8.0, each language has `X.Y.Z-es`, `X.Y-es` and `latest-es`, and the same for `pt-br`, `fr` and `de`. Pull and restart to update. To stay on one version, use its tag, like `ghcr.io/techeretic/tinybench:1.0.0`; [Releases](https://github.com/techeretic/TinyBench.Tools/releases) lists them.
+- CI (`.github/workflows/docker.yml`) builds every image, starts each and tests it in a browser. If one fails, none is published.
 
 </details>
 
