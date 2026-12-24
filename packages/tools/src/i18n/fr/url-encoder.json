@@ -2,7 +2,7 @@
   "encode": "Encoder",
   "decode": "Décoder",
   "whole": "URL entière (garder {signs})",
-  "plus": "Lire + comme une espace",
+  "plus": "Lire + comme un espace",
   "input": "Entrée",
   "output": "Sortie",
   "malformed": "L’encodage avec % est incorrect.",
