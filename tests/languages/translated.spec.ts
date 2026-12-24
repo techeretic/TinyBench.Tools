@@ -35,6 +35,18 @@ for (const l of LANGUAGES) test.describe(l.code, () => {
     await expect(page.getByTestId('by-ai').getByRole('link')).toHaveCount(2);
   });
 
+  test('every site page is there, and Self-host has the same commands, tags and addresses as in English', async ({ page }) => {
+    for (const p of ['', 'flows/', 'settings/', 'privacy/', 'about/', 'self-host/']) expect(existsSync(`dist-langs${base}/${p}index.html`), p).toBe(true);
+    const code = async (path: string) => { await page.goto(path); return page.locator('main code').allTextContents(); };
+    const english = await code('/self-host/');
+    expect(english.length).toBeGreaterThan(15);
+    expect(await code(`${base}/self-host/`)).toEqual(english);
+    const sizes = (s: string) => [...s.replace(/\s/g, ' ').matchAll(/(\d+) M[Bo]\b/g)].map((m) => m[1]);
+    const own = sizes(await page.locator('main').innerText());
+    await page.goto('/self-host/');
+    expect(own).toEqual(sizes(await page.locator('main').innerText()));
+  });
+
   test('merge-pdf joins two files', async ({ page }) => {
     const pdf = async () => { const d = await PDFDocument.create(); d.addPage(); return Buffer.from(await d.save()); };
     await page.goto(`${base}/tools/merge-pdf/`);

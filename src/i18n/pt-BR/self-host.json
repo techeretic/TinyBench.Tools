@@ -1,0 +1,22 @@
+{
+  "title": "TinyBench no seu servidor · TinyBench.Tools",
+  "description": "Use as {n} ferramentas do TinyBench no seu próprio servidor: uma imagem de contêiner pequena para amd64 e arm64, sem contador de visitas e que não faz requisições a outros sites por conta própria.",
+  "heading": "TinyBench no seu servidor",
+  "lead": "Rode o site inteiro na sua própria máquina. A imagem do contêiner é um download de cerca de 50 MB, funciona em amd64 e arm64, não tem contador de visitas e não faz requisições a outros sites por conta própria. Ela traz todas as ferramentas em inglês, espanhol, português do Brasil, francês e alemão. As versões anteriores à 1.8.0 têm menos ferramentas nos idiomas que não são o inglês.",
+  "start": "Para começar",
+  "startText": "Depois, abra <code>http://localhost:8080</code>. Ou use <compose>o arquivo do Compose</compose> do repositório:",
+  "apps": "No TrueNAS ou no Unraid",
+  "appsTruenas": "<b>TrueNAS:</b> o TinyBench.Tools está no catálogo de apps da comunidade. Vá em <b>Apps</b> e depois em <b>Discover Apps</b>, busque <b>TinyBench</b> e clique em <b>Install</b>. Se ele ainda não aparecer, clique antes em <b>Refresh Catalog</b>. O app usa a imagem padrão, sem os modelos de IA. <truenas>Ver o app</truenas>.",
+  "appsUnraid": "<b>Unraid:</b> busque <b>TinyBench</b> na aba <b>Apps</b> (Community Applications) e instale. <unraid>Ver o modelo do app</unraid>.",
+  "ai": "Modelos de IA",
+  "aiText": "A imagem padrão não traz os modelos de IA. Uma ferramenta de IA baixa o modelo dela na primeira vez que você decide fazer isso, da cópia do TinyBench em um site público que hospeda modelos, e o guarda no seu navegador. Para que o próprio contêiner forneça os modelos menores, use <code>{image}:latest-ai</code>: é um download de cerca de 200 MB. Ela inclui reconhecimento de texto (OCR) em 35 idiomas, transcrição básica, remoção de fundo, ampliação de imagens, busca em documentos e mais. Os modelos maiores, para traduzir, converter texto em voz, escrever texto e fazer algumas outras coisas, continuam sendo baixados desse site na primeira vez que você escolhe usar um. Depois disso, eles também funcionam sem conexão.",
+  "https": "Em outros dispositivos, use HTTPS",
+  "httpsText": "Os navegadores só permitem o uso sem conexão, guardar modelos de IA no dispositivo e alguns outros recursos em <code>https://</code> ou <code>localhost</code>. Em um endereço de rede <code>http://</code> comum, como <code>http://192.168.1.20:8080</code>, a maioria das ferramentas funciona, mas as de IA não, nem a gravação de voz e de tela, a compressão de vídeo, a criptografia de textos e arquivos, os hashes e algumas outras. Coloque o contêiner atrás do seu proxy reverso com HTTPS; qualquer domínio ou porta serve.",
+  "updates": "Versões e atualizações",
+  "updatesText": "Cada versão é publicada como <code>X.Y.Z</code>, <code>X.Y</code> e <code>latest</code> e, a partir da 1.1.1, também com os modelos de IA, como <code>X.Y.Z-ai</code>, <code>X.Y-ai</code> e <code>latest-ai</code>. Para atualizar, baixe a imagem e reinicie o contêiner. Para ficar em uma versão, use a tag dela, como <code>{image}:1.0.0</code>, e para voltar atrás, rode a tag que você tinha antes. A <releases>lista de versões</releases> mostra todas.",
+  "offline": "Sem conexão",
+  "offlineText": "Depois que seu navegador carrega o site por HTTPS ou em <code>localhost</code>, a maioria das ferramentas continua funcionando sem internet, assim como em tinybench.tools. As de IA e algumas outras precisam antes de um único download, e as que se comunicam com um servidor escolhido por você precisam de conexão com ele.",
+  "build": "Gere você mesmo a imagem",
+  "buildModels": "Adicione <code>--build-arg MODELS=1</code> para incluir os modelos de IA.",
+  "license": "O <repo>código</repo> é público sob a Functional Source License (FSL-1.1-ALv2), e cada versão passa para a licença Apache-2.0 dois anos depois de publicada. A página de <credits>Créditos</credits> lista os programas e modelos incluídos."
+}

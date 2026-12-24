@@ -23,6 +23,7 @@
   "madeBy": "Erstellt von Prathamesh Shetye",
   "footer": "{n} Tools, die in deinem Browser laufen. Deine Dateien bleiben auf deinem Gerät, außer du entscheidest dich, sie zu senden. Nichts muss installiert werden, und die meisten Tools funktionieren auch offline.",
   "language": "Sprache",
+  "languageIs": "Sprache:",
   "offer": "Diese Seite gibt es auch auf {language}.",
   "offerOpen": "Auf {language} lesen",
   "offerClose": "Nicht jetzt",

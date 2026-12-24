@@ -23,6 +23,7 @@
   "madeBy": "Hecho por Prathamesh Shetye",
   "footer": "{n} herramientas que funcionan en tu navegador. Tus archivos se quedan en tu dispositivo, salvo que tú decidas enviarlos. No hay nada que instalar y la mayoría de las herramientas funciona sin conexión.",
   "language": "Idioma",
+  "languageIs": "Idioma:",
   "offer": "Esta página también está en {language}.",
   "offerOpen": "Leer en {language}",
   "offerClose": "Ahora no",
