@@ -766,7 +766,7 @@
         "Kopiere das Ergebnis. Bei Fehlern siehst du Zeile und Spalte."
       ],
       "about": [
-        "Dieses Tool macht JSON lesbar. Füge es ein, und es wird mit 2 Leerzeichen, 4 Leerzeichen oder Tabs eingerückt oder auf eine Zeile minimiert. Das JSON wird schon beim Tippen geprüft: Wenn etwas nicht stimmt, sagt dir das Tool, was und wo, mit Zeile und Spalte. So findest du das fehlende Komma oder Anführungszeichen.",
+        "Dieses Tool macht JSON lesbar. Füge es ein, und es wird mit 2 Leerzeichen, 4 Leerzeichen oder Tabs eingerückt oder auf eine Zeile minimiert. Das JSON wird schon beim Tippen geprüft: Wenn etwas nicht stimmt, sagt dir das Tool, was und wo, mit Zeile und Spalte. So findest du das fehlende Komma oder das fehlende Anführungszeichen.",
         "„Schlüssel sortieren“ bringt die Schlüssel jedes Objekts in alphabetische Reihenfolge. Das macht es leichter, zwei Versionen zu vergleichen. Wenn das JSON gültig ist, kannst du das Ergebnis kopieren oder das eingefügte JSON in „JSON Schema prüfen und erzeugen“ öffnen, um es mit einem Schema zu prüfen. Die Eingabe folgt dem JSON-Standard: Kommentare und Kommas am Ende sind Fehler, wie in den meisten Programmen, die JSON lesen.",
         "API-Antworten und Konfigurationsdateien enthalten oft Tokens, Schlüssel und persönliche Daten. Viele Online-Formatierer senden das, was du einfügst, an ihren Server. Dieser hier formatiert es in deinem Browser. Nichts, was du einfügst, verlässt dein Gerät, und der Zähler auf der Seite zeigt 0 gesendete Bytes."
       ],
@@ -3580,7 +3580,7 @@
     "regex-tester": {
       "name": "Reguläre Ausdrücke testen",
       "summary": "Reguläre Ausdrücke für JavaScript testen, mit sofortiger Markierung.",
-      "description": "Schreib einen regulären Ausdruck und sieh sofort, was er in deinem Testtext trifft, mit den Erfassungsgruppen in einer Tabelle.",
+      "description": "Schreibe einen regulären Ausdruck und sieh sofort, was er in deinem Testtext trifft, mit den Erfassungsgruppen in einer Tabelle.",
       "keywords": [
         "regex",
         "regexp",

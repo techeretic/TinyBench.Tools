@@ -68,8 +68,8 @@
     "other": "{n} células com dados não são números e não entram nestes valores."
   },
   "cover": {
-    "one": "As estatísticas são da {n} linha encontrada.",
-    "other": "As estatísticas são das {n} linhas encontradas."
+    "one": "As estatísticas se referem a {n} linha encontrada.",
+    "other": "As estatísticas se referem a {n} linhas encontradas."
   },
   "exportView": "Exportar esta visualização como",
   "exportAll": "Exportar todas as linhas como",

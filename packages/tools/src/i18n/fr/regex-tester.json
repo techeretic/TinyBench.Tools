@@ -1,7 +1,7 @@
 {
   "sample": "Écrivez à {first} ou à {second} pour en savoir plus.",
   "pattern": "Motif",
-  "flags": "Drapeaux",
+  "flags": "Indicateurs",
   "g": "global",
   "i": "ignorer la casse",
   "m": "multiligne",

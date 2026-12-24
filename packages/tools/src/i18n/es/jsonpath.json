@@ -1,18 +1,18 @@
 {
-  "expected": "Falta «{what}».",
-  "expectedEither": "Falta «{a}» o «{b}».",
+  "expected": "Se esperaba «{what}».",
+  "expectedEither": "Se esperaba «{a}» o «{b}».",
   "spaceBefore": "No puede haber espacios antes de $.",
   "start": "Una consulta JSONPath empieza por $.",
   "spaceAfter": "No puede haber espacios al final.",
-  "unexpected": "«{what}» no va aquí.",
+  "unexpected": "No se esperaba «{what}».",
   "afterDots": "Después de «..» debe ir un nombre, * o [.",
   "afterDot": "Después de «.» debe ir un nombre o *.",
-  "selector": "Falta un nombre, un índice, un segmento, * o un filtro con ?.",
+  "selector": "Se esperaba un nombre, un índice, un segmento, * o un filtro con ?.",
   "indexZeros": "Los índices no pueden empezar por cero ni ser -0.",
   "indexRange": "El índice está fuera de rango.",
   "openString": "Cadena sin cerrar.",
   "badEscape": "Secuencia de escape {escape} incorrecta.",
-  "surrogate": "La secuencia de escape {escape} contiene un sustituto sin pareja.",
+  "surrogate": "La secuencia de escape {escape} contiene un surrogate sin pareja.",
   "unknownEscape": "Secuencia de escape desconocida: {escape}.",
   "controlChar": "Los caracteres de control deben ir con una secuencia de escape dentro de las cadenas.",
   "notWhat": "Después de «!» debe ir una consulta, una función o (…).",
@@ -28,6 +28,6 @@
     "one": "{call} necesita {n} argumento.",
     "other": "{call} necesita {n} argumentos."
   },
-  "inFilter": "«{what}» no va aquí, dentro del filtro.",
+  "inFilter": "No se esperaba «{what}» dentro del filtro.",
   "filterEnd": "El filtro termina antes de tiempo."
 }

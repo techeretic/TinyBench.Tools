@@ -3456,8 +3456,8 @@
           "a": "Des fichiers de plusieurs centaines de milliers de lignes fonctionnent : la lecture se fait en arrière-plan et le tableau ne dessine que les lignes visibles à l’écran. La limite est la mémoire de votre appareil."
         },
         {
-          "q": "Comment le JSON devient-il un tableau ?",
-          "a": "Un tableau d’objets devient une ligne par objet, avec une colonne pour chaque clé. Les objets imbriqués deviennent des colonnes avec des points, comme address.city ; les tableaux restent sous forme de texte JSON."
+          "q": "Comment du JSON devient-il un tableau de données ?",
+          "a": "Un tableau JSON d’objets devient une ligne par objet, avec une colonne pour chaque clé. Les objets imbriqués deviennent des colonnes avec des points, comme address.city ; les tableaux JSON imbriqués restent sous forme de texte JSON."
         },
         {
           "q": "À quoi sert « Sécuriser l’ouverture dans un tableur » ?",
@@ -3633,7 +3633,7 @@
         "groupe de capture"
       ],
       "howTo": [
-        "Saisissez un motif et choisissez les drapeaux.",
+        "Saisissez un motif et choisissez les indicateurs.",
         "Collez un texte de test.",
         "Les correspondances sont surlignées en direct ; les groupes sont listés en dessous."
       ],

@@ -68,8 +68,8 @@
     "other": "{n} cellules remplies ne sont pas des nombres et ne sont pas prises en compte dans ces chiffres."
   },
   "cover": {
-    "one": "Les statistiques portent sur la {n} ligne trouvée.",
-    "other": "Les statistiques portent sur les {n} lignes trouvées."
+    "one": "Les statistiques portent sur {n} ligne trouvée.",
+    "other": "Les statistiques portent sur {n} lignes trouvées."
   },
   "exportView": "Exporter cette vue en",
   "exportAll": "Exporter toutes les lignes en",

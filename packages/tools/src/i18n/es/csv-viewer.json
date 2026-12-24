@@ -68,8 +68,8 @@
     "other": "{n} celdas con datos no son números y no se incluyen en estas cifras."
   },
   "cover": {
-    "one": "Las estadísticas son de la {n} fila que coincide.",
-    "other": "Las estadísticas son de las {n} filas que coinciden."
+    "one": "Las estadísticas corresponden a {n} fila que coincide.",
+    "other": "Las estadísticas corresponden a {n} filas que coinciden."
   },
   "exportView": "Exportar esta vista como",
   "exportAll": "Exportar todas las filas como",

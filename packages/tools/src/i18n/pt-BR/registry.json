@@ -3236,7 +3236,7 @@
     "json-schema-validator": {
       "name": "Validar e gerar JSON Schema",
       "summary": "Valide um JSON com um esquema (2020-12, 2019-09, draft 7) e veja a linha exata de cada erro, ou gere um esquema a partir de um JSON de exemplo.",
-      "description": "Verifique um JSON com um JSON Schema e veja cada problema explicado em palavras simples, com a linha e a coluna do valor em questão: clique em um deles para ir até lá. Aceita as versões 2020-12, 2019-09 e 7, incluindo $ref, $defs, $dynamicRef, unevaluatedProperties e formatos como email, date-time e URI. Ou cole documentos de exemplo para gerar um esquema: tipos, campos obrigatórios, formatos e enums são deduzidos dos exemplos. Tudo roda no seu navegador, e nenhum esquema é baixado.",
+      "description": "Verifique um JSON com um JSON Schema e veja cada problema explicado em palavras simples, com a linha e a coluna do valor em questão: clique em um deles para ir até lá. Aceita as versões 2020-12, 2019-09 e 7, incluindo $ref, $defs, $dynamicRef, unevaluatedProperties e formatos como email, date-time e URI. Ou cole documentos de exemplo para gerar um esquema: tipos, campos obrigatórios, formatos e enums são deduzidos dos exemplos. Tudo roda no seu navegador, e nenhum esquema é jamais baixado.",
       "keywords": [
         "json schema",
         "validar json schema",

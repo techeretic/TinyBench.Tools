@@ -55,8 +55,8 @@
     "other": "{n} leer"
   },
   "unique": {
-    "one": "{n} verschiedener",
-    "other": "{n} verschiedene"
+    "one": "{n} verschieden",
+    "other": "{n} verschieden"
   },
   "minMax": "Min. / Max.",
   "meanMedian": "Mittelwert / Median",
