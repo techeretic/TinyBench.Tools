@@ -9,7 +9,7 @@ export const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyz';
 const PREFIX: Record<string, number> = { '0x': 16, '0b': 2, '0o': 8 };
 
 /** Parse an integer written in `base`. Accepts a sign, a matching 0x/0b/0o prefix, and separators: _ and spaces, and in a
- *  decimal number a point or comma between thousands. 12,5 is refused, because it isn't 125. */
+ *  decimal number a point or comma between thousands. 12,5 is refused, because it isn't 125; in other bases a comma is refused too. */
 export function parseInBase(input: string, base: number): bigint {
   let s = input.trim().toLowerCase().replace(/[\s_]/g, '');
   const signs = s.match(/[.,]/g) ?? [];
@@ -18,7 +18,7 @@ export function parseInBase(input: string, base: number): bigint {
     // A single sign is what this page writes 1.5 with, or it's the other one.
     if (!groups || (signs.length === 1 && signs[0] === decimalSign())) throw new Error(t('notWhole', { number: input.trim() }));
     s = s.replace(/[.,]/g, '');
-  } else s = s.replace(/,/g, '');
+  } else if (s.includes(',')) throw new Error(t('notWhole', { number: input.trim() })); // in hex, "1,5" is not 0x15
   if (!s) throw new Error(t('empty'));
   let neg = false;
   if (s[0] === '-' || s[0] === '+') { neg = s[0] === '-'; s = s.slice(1); }

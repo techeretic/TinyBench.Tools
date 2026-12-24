@@ -703,6 +703,12 @@ test('number base converter: a decimal comma isn’t dropped, and the base can b
     await expect(error).toContainText(`“${bad}” isn’t one`);
     await expect(hex).toHaveValue('');
   }
+  // Another base has no thousands separator: a comma there is a decimal comma, not something to drop (0x1,5 is not 0x15).
+  for (const [box, bad] of [[hex, '1,5'], [page.locator('#nb-bin'), '1,1']] as const) {
+    await box.fill(bad);
+    await expect(error).toContainText(`“${bad}” isn’t one`);
+    await expect(dec).toHaveValue('');
+  }
   for (const [ok, is] of [['1,234', '4d2'], ['1,234,567', '12d687'], ['1.234.567', '12d687'], ['12,34,567', '12d687'], ['1 234_567', '12d687']]) {
     await dec.fill(ok);
     await expect(hex).toHaveValue(is);
