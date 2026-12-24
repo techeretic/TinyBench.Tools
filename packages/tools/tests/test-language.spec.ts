@@ -1042,6 +1042,237 @@ test('json-formatter', async ({ page }) => {
   }
 });
 
+test('json-query', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await openInTestLanguage(page, 'json-query');
+  const query = page.locator('#jq-q');
+  // The examples are queries, shown whole when pointed at.
+  const own = ['JSON', /^\$.*/, /^\[\s[^]*\]$/]; // and the result
+  await clean(page, ...own);
+  await page.locator('.jq-row').first().click();
+  await expect(page.locator('.jq-copied').first()).toContainText('Páth çópíéd');
+  await clean(page, ...own);
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, ...own);
+  await query.fill('$.zz');
+  await expect(page.getByTestId('jq-count')).toContainText('Ñó mátçhés');
+  await clean(page, ...own);
+  for (const bad of ['x', ' $', '$ ', '$x', '$..', '$.', '$[', '$[01]', '$[99999999999999999]', '$["x', '$["\\u12"]', '$["\\ud800"]', '$["\\q"]', '$["\t"]', '$[?!1]', '$[?!@.x == 1]', '$[?length(@.x)]', '$[?1]', '$[?@.* == 1]', '$[?match(@.x, "x") == true]', '$[?@.x == 01]', '$[?zz(@.x)]', '$[?count(1) > 1]', '$[?length(@.x, 1) > 1]', '$[?length() > 1]', '$[?@.x ==', '$[?@.x == )]', '$[0:1:x]', '$[0 1]']) {
+    await query.fill(bad);
+    if (bad.trim() !== '$') await expect(page.locator('.error'), bad).toBeVisible();
+    // The query itself is repeated above the caret.
+    await clean(page, ...own, bad, '!(a == b)', '\\u', 'length(…)', 'length()', 'match()', 'count()', 'zz()', /length, count, match, search, value/);
+  }
+  await query.fill('$[*]');
+  await page.locator('#jq-json').fill(JSON.stringify(Array.from({ length: 501 }, () => 1)));
+  await expect(page.locator('.jq-list li')).toHaveCount(500);
+  await clean(page, ...own);
+  await page.locator('#jq-json').fill('{"x" 1}');
+  await expect(page.locator('.error')).toContainText('líñé 1, çólúmñ');
+  await clean(page, ...own);
+  await page.locator('#jq-json').fill('');
+  await clean(page, ...own);
+});
+
+test('json-schema-validator', async ({ page }) => {
+  await openInTestLanguage(page, 'json-schema-validator');
+  const [schema, data, result] = [page.locator('#js-schema'), page.locator('#js-data'), page.getByTestId('js-result')];
+  const own = ['JSON', '$ref', 'URI']; // names; places in the data and the schema are below
+  const paths = [/#\/[\w/$-]*/];
+  await expect(result.locator('li')).toHaveCount(3);
+  await clean(page, ...own, ...paths, /'email'|\binteger\b|\bstring\b/);
+  await data.fill('{"name":"x","email":"x@x.xx"}');
+  await expect(result).toContainText('Válíd:');
+  await clean(page, ...own);
+  await page.getByRole('radio').filter({ hasText: '7' }).click();
+  await clean(page, ...own);
+  await page.getByRole('radio', { name: /Áútó/ }).click();
+
+  // Options under a message, which is about the whole document
+  await schema.fill('{"oneOf":[{"required":["x"]},{"minProperties":2},{"properties":{"z":{"enum":[1,"x"]}},"required":["z"]}],"not":{"maxProperties":0}}');
+  await data.fill('{}');
+  await expect(result).toContainText('óptíóñs');
+  await clean(page, ...own, ...paths);
+  for (const [s, d] of [['{"contains":{"type":"string"},"minItems":3}', '[1]'], ['{"uniqueItems":true,"items":{"multipleOf":2}}', '[1,1]'], ['{"additionalProperties":false,"propertyNames":{"pattern":"z"},"dependentRequired":{"x":["zz"]}}', '{"x":1}'], ['{"const":1}', '2'], ['false', '1']]) {
+    await schema.fill(s); await data.fill(d);
+    await expect(result.locator('li').first(), s).toBeVisible();
+    await clean(page, ...own, ...paths, /'contains'|\bstring\b/);
+  }
+
+  // What can't be checked at all
+  for (const s of ['', '{', '{"$schema":"x:zz"}', '{"type":1}', '{"type":"zz"}', '{"$ref":"x:zz"}', `{"$ref":"x:${'z'.repeat(80)}"}`, '{"$ref":"#/zz"}', '{"pattern":"("}']) {
+    await schema.fill(s);
+    await expect(result.locator('.error'), s).toBeVisible();
+    // A pattern's error is the browser's own text.
+    await clean(page, ...own, '$defs', /Invalid regular expression.*/);
+  }
+  await schema.fill('{}');
+  for (const d of ['', '[1,]']) { await data.fill(d); await expect(result.locator('.error')).toBeVisible(); await clean(page, ...own); }
+
+  await page.getByRole('radio', { name: /Géñéráté/ }).click();
+  await clean(page, ...own);
+  for (const samples of ['[]', '', '{x', '{"x":1}']) { await page.locator('#js-samples').fill(samples); await clean(page, ...own); }
+  await expect(page.getByTestId('js-generated')).toHaveValue(/"type": "object"/);
+});
+
+test('xml-formatter', async ({ page }) => {
+  await openInTestLanguage(page, 'xml-formatter');
+  const names = ['XPath', 'XML', 'JSON', '.json'];
+  const mode = (i: number) => page.getByRole('radio').nth(i).click();
+  await clean(page, ...names);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Dówñlóád/).click()]);
+  expect(d.suggestedFilename()).toMatch(/fórmáttéd.*\.xml/);
+  for (const bad of ['', '<x>', '<x><z></x>']) {
+    await page.locator('#xf-in').fill(bad);
+    await expect(page.locator('.error')).toBeVisible();
+    await clean(page, ...names, /: [^:]*(Opening and ending|Premature end|Extra content|Document is empty|Start tag expected).*/); // the browser's own words
+  }
+  await page.locator('#xf-in').fill(`<r xmlns:z="x:z">${'<x z:k="1">z</x>'.repeat(501)}</r>`);
+  await mode(1);
+  const expression = page.locator('#xf-expr');
+  const out = page.getByTestId('xf-xpath');
+  for (const [xpath, says] of [['//x', '501 mátçhés'], ['//x[1]', '1 mátçh'], ['//zz', '0 mátçhés'], ['count(//x)', 'ñúmbér'], ['string(//x)', 'stríñg'], ['1=1', 'bóóléáñ'], ['//q:x', 'Úñkñówñ'], ['//[', 'válíd']]) {
+    await expression.fill(xpath);
+    await expect(out, xpath).toContainText(new RegExp(says));
+    await clean(page, ...names, /<[^>]*>/, ...(xpath === '1=1' ? ['true'] : []));
+  }
+  await page.locator('#xf-in').fill('<x/>');
+  await expression.fill('//q:x');
+  await expect(out.locator('.error')).toBeVisible(); // no prefixes at all
+  await clean(page, ...names);
+  await mode(2);
+  await page.locator('#xf-ap').fill('');
+  await clean(page, ...names, 'true/false');
+  await mode(3);
+  await clean(page, ...names);
+  await page.locator('#xf-json').fill('{x');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...names);
+});
+
+test('csv-viewer', async ({ page }) => {
+  await openInTestLanguage(page, 'csv-viewer');
+  const names = ['CSV', 'TSV', 'JSON', 'Markdown', /name,age\s+Ada,36/];
+  await clean(page, ...names);
+  const table = (text: string, name = 'x.csv') => ({ name, mimeType: 'text/csv', buffer: Buffer.from(text) });
+  await add(page, table('x,,z,q\n1,2024-01-01,true,z\n2,2024-01-02,false,zz\nz,,,\n'));
+  await expect(page.locator('tbody tr')).toHaveCount(3);
+  const data = [...names, 'x.csv', '.csv', '.tsv', '.json', 'x.json', 'true', 'false'];
+  await clean(page, ...data);
+  await expect(page.locator('.csv-table')).toContainText('[Çólúmñ 2');
+  for (const c of ['1', '2', '3', '0']) { await page.locator('#csv-sc').selectOption(c); await clean(page, ...data); }
+  await page.locator('#csv-q').fill('zzz');
+  await expect(page.locator('.csv-empty')).toBeVisible();
+  await clean(page, ...data);
+  await page.locator('#csv-q').fill('z');
+  await clean(page, ...data);
+  await page.locator('input[type=checkbox]').first().uncheck();
+  for (const f of ['TSV', 'JSON', 'Markdown']) { await page.getByRole('radio', { name: f, exact: true }).click(); await clean(page, ...data); }
+  // Quotes that don't fit, and every sign between columns
+  for (const text of ['x;z\n1;"2', 'x\tz\n1\t2', 'x|z\n1|2', 'x,z\n1,"2"3\n']) {
+    await add(page, table(text));
+    await expect(page.getByText('dróp áñóthér', { exact: false })).toBeVisible();
+    await expect(page.locator('tbody tr').first()).toBeVisible();
+    await clean(page, ...data);
+  }
+  await expect(page.locator('.tool-root')).toContainText('Tráílíñg qúóté');
+  for (const [json, says] of [['[]', 'Éxpéçtéd á JSÓÑ'], ['[1,[2]]', 'Éxpéçtéd évérý'], ['[1', 'JSÓÑ']]) {
+    await add(page, table(json, 'x.json'));
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...data);
+  }
+  await add(page, table('[{"x":1}]', 'x.json'));
+  await expect(page.locator('.tool-root')).toContainText('sóúrçé');
+  await clean(page, ...data);
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, ...data);
+});
+
+test('yaml-json', async ({ page }) => {
+  await openInTestLanguage(page, 'yaml-json');
+  const names = ['YAML', 'JSON'];
+  await clean(page, ...names);
+  const input = page.locator('textarea').first();
+  await input.fill('x: [1');
+  await expect(page.locator('pre.error')).toBeVisible();
+  const said = await page.locator('pre.error').innerText(); // the parser's own words
+  await clean(page, ...names, said);
+  await input.fill('x: 1');
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, ...names);
+  await input.fill('{"x" 1}');
+  await expect(page.locator('pre.error')).toBeVisible();
+  await clean(page, ...names);
+  await input.fill('');
+  await clean(page, ...names);
+});
+
+test('json-to-typescript', async ({ page }) => {
+  await openInTestLanguage(page, 'json-to-typescript');
+  const names = ['JSON', 'TypeScript', 'interface', 'type', 'readonly'];
+  await clean(page, ...names);
+  await page.locator('#j2t-in').fill('{"x":');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page, ...names);
+});
+
+test('sql-formatter', async ({ page }) => {
+  await openInTestLanguage(page, 'sql-formatter');
+  const names = ['PostgreSQL', 'MySQL', 'MariaDB', 'SQLite', 'SQL Server (T-SQL)', 'Oracle PL/SQL', 'BigQuery', 'Snowflake', 'Redshift', 'Spark SQL', 'Trino / Presto', 'DuckDB'];
+  await clean(page, ...names, 'SQL');
+  await page.locator('textarea').first().fill('select )');
+  await expect(page.locator('pre.error')).toBeVisible();
+  await clean(page, await page.locator('pre.error').innerText(), ...names, 'SQL');
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, ...names, 'SQL');
+});
+
+test('url-encoder', async ({ page }) => {
+  await openInTestLanguage(page, 'url-encoder');
+  const parts = ['https:', 'example.com', '/search', /hello.world/, /^lang$/, '#top', 'URL'];
+  await expect(page.locator('.kv')).toBeVisible();
+  await clean(page, ...parts, /^en$/);
+  await page.getByRole('radio').nth(1).click();
+  await clean(page, ...parts, /^en$/);
+  await page.locator('textarea').first().fill('%zz');
+  await expect(page.locator('.error')).toBeVisible();
+  await clean(page);
+});
+
+test('html-entities', async ({ page }) => {
+  await openInTestLanguage(page, 'html-entities');
+  await clean(page, '&copy;');
+  await page.getByRole('radio').nth(1).click();
+  await clean(page);
+});
+
+test('diff-checker', async ({ page }) => {
+  await openInTestLanguage(page, 'diff-checker');
+  await expect(page.locator('.ok')).toHaveText('+3');
+  await clean(page); // the sample is a message too, and its last line is longer here
+  await page.locator('textarea').evaluateAll((boxes) => boxes.forEach((box, i) => {
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(box, Array.from({ length: 6000 }, (_, k) => `${i}-${k}`).join('\n'));
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+  }));
+  await expect(page.locator('p.error')).toBeVisible();
+  await clean(page);
+});
+
+test('regex-tester', async ({ page }) => {
+  await openInTestLanguage(page, 'regex-tester');
+  const data = [/\w+@\w+\.com/, /^(alice|example|bob|test|[gimsuy])$/, '$<name>'];
+  await clean(page, ...data);
+  await page.locator('input').last().fill('$2');
+  await clean(page, ...data, /example|test/);
+  const [pattern, text] = [page.locator('input').first(), page.locator('textarea')];
+  await pattern.fill('(');
+  await expect(page.locator('.error').first()).toBeVisible();
+  await clean(page, /Invalid regular expression.*/, ...data); // the browser's own words
+  await pattern.fill('(?<z>x)');
+  for (const n of [1, 101, 1001]) { await text.fill('x'.repeat(n)); await clean(page, ...data); }
+  await expect(page.locator('.tool-root')).toContainText('Móré tháñ 1,000 mátçhés');
+});
+
 test('password-generator', async ({ page }) => {
   await openInTestLanguage(page, 'password-generator');
   for (const length of ['6', '10', '14', '60']) { await page.locator('input[type=range]').fill(length); await clean(page, 'a–z', 'A–Z', 'Il1O0o'); }

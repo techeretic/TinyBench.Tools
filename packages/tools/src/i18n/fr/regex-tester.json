@@ -1,0 +1,34 @@
+{
+  "sample": "Écrivez à {first} ou à {second} pour en savoir plus.",
+  "pattern": "Motif",
+  "flags": "Indicateurs",
+  "g": "global",
+  "i": "ignorer la casse",
+  "m": "multiligne",
+  "s": "dotAll",
+  "u": "unicode",
+  "y": "sticky",
+  "bad": "Cette expression régulière n’est pas valide. Le navigateur indique :",
+  "text": "Texte de test",
+  "matches": {
+    "one": "{n} correspondance",
+    "other": "{n} correspondances"
+  },
+  "moreThan": {
+    "one": "Plus de {n} correspondance",
+    "other": "Plus de {n} correspondances"
+  },
+  "index": "Index",
+  "match": "Correspondance",
+  "groups": "Groupes",
+  "firstRows": {
+    "one": "Le tableau contient la première correspondance.",
+    "other": "Le tableau contient les {n} premières correspondances."
+  },
+  "firstMarked": {
+    "one": "La première correspondance est surlignée dans le texte.",
+    "other": "Les {n} premières correspondances sont surlignées dans le texte."
+  },
+  "replace": "Remplacer par (accepte {codes})",
+  "result": "Résultat"
+}

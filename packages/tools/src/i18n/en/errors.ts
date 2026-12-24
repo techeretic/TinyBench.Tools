@@ -15,4 +15,9 @@ export default {
   modelNotOpen: 'The model is not open.',
   speechNotOpen: 'The speech model is not open.',
   captionNotOpen: 'The image description model is not open.',
+  // CSV Viewer
+  tableNotStarted: 'Could not parse the file.',
+  jsonNotList: 'Expected a JSON array of objects (or arrays).',
+  jsonMixedList: 'Expected every item to be an object (or every item to be an array).',
+  jsonBroken: 'This file isn’t valid JSON. JSON Formatter shows where the mistake is.',
 } as const;

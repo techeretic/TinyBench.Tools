@@ -1,0 +1,9 @@
+{
+  "sampleBefore": "A ligeira raposa marrom\nsalta sobre\no cão preguiçoso.\nFim.",
+  "sampleAfter": "A ligeira raposa marrom\npula sobre\no cão preguiçoso.\nFim.\nP.S.: olá",
+  "original": "Original",
+  "changed": "Alterado",
+  "whitespace": "Ignorar espaços",
+  "case": "Ignorar maiúsculas e minúsculas",
+  "tooLong": "Estes textos são longos demais para comparar no navegador. Tente em partes de alguns milhares de linhas."
+}

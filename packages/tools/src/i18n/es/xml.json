@@ -1,0 +1,7 @@
+{
+  "empty": "No hay XML que leer.",
+  "notWellFormed": "El XML no está bien formado.",
+  "unknownPrefix": "Prefijo de espacio de nombres desconocido en «{expression}». Prefijos de este documento: {prefixes}.",
+  "unknownPrefixNone": "Prefijo de espacio de nombres desconocido en «{expression}». Prefijos de este documento: ninguno.",
+  "badXPath": "No es una expresión XPath válida."
+}

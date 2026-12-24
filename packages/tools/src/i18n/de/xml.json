@@ -1,0 +1,7 @@
+{
+  "empty": "Es ist kein XML zum Lesen da.",
+  "notWellFormed": "Das XML ist nicht wohlgeformt.",
+  "unknownPrefix": "Unbekanntes Namensraum-Präfix in „{expression}“. Präfixe in diesem Dokument: {prefixes}.",
+  "unknownPrefixNone": "Unbekanntes Namensraum-Präfix in „{expression}“. Präfixe in diesem Dokument: keine.",
+  "badXPath": "Das ist kein gültiger XPath-Ausdruck."
+}

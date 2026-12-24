@@ -13,5 +13,9 @@
   "downloadChecksum": "La somme de contrôle du fichier téléchargé ne correspondait pas à celle publiée. Le contenu du fichier a été effacé. Réessayez.",
   "modelNotOpen": "Le modèle n’est pas ouvert.",
   "speechNotOpen": "Le modèle vocal n’est pas ouvert.",
-  "captionNotOpen": "Le modèle de description d’images n’est pas ouvert."
+  "captionNotOpen": "Le modèle de description d’images n’est pas ouvert.",
+  "tableNotStarted": "Impossible de lire le fichier.",
+  "jsonNotList": "Un tableau JSON d’objets (ou de tableaux) est attendu.",
+  "jsonMixedList": "Tous les éléments doivent être des objets (ou tous des tableaux).",
+  "jsonBroken": "Ce fichier n’est pas du JSON valide. « Formater du JSON » montre où se trouve l’erreur."
 }

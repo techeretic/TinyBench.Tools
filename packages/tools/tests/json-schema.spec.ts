@@ -7,7 +7,7 @@ import { registerSchema, setShouldValidateFormat, unregisterSchema, validate } f
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool } from './helpers';
-import { dialectOf, GEN_DEFAULTS, generate, nodeAt, parseJson, type Draft } from '../src/lib/json-schema';
+import { dialectOf, GEN_DEFAULTS, generate, nodeAt, parseJson, validate as validateTool, type Draft } from '../src/lib/json-schema';
 
 const ROOT = new URL('./assets/json-schema-suite/', import.meta.url).pathname;
 const remotes: [string, never][] = [];
@@ -144,7 +144,7 @@ test('generated schemas: types, required, formats, nullable and enums', () => {
 
 test('positions: a JSON pointer finds its value, even with escapes', () => {
   const text = '{\n  "a/b": [10, {"~k": true}]\n}';
-  const p = parseJson(text, 'x');
+  const p = parseJson(text, 'data');
   if (!p.ok) throw new Error('parse');
   const n = nodeAt(p.tree, '#/a~1b/1/~0k')!;
   expect(text.slice(n.offset, n.offset + n.length)).toBe('true');
@@ -185,3 +185,62 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
   });
 }
+
+test('a picked draft wins over $schema, and draft 6 is read as draft 7', async () => {
+  const items = { items: [{ type: 'string' }] }; // positions in draft 7, a mistake in 2020-12
+  const latest = { $schema: 'https://json-schema.org/draft/2020-12/schema', ...items };
+  await expect(validateTool(latest, [1], '2020-12')).rejects.toThrow('doesn’t follow the rules of its draft');
+  expect((await validateTool(latest, [1], '07', { formats: true, asDraft: true })).valid).toBe(false);
+  expect((await validateTool({ $schema: 'http://json-schema.org/draft-06/schema#', ...items }, [1], '07')).valid).toBe(false);
+  await expect(validateTool({ $schema: 'http://json-schema.org/draft-04/schema#' }, 1, '2020-12')).rejects.toThrow('draft-04');
+});
+
+test('a generated schema accepts its own samples', async () => {
+  const near = ['09:30:00', '2024-05-01 09:30:00Z', '2024-05-01T09:30Z', '2024-05-01T09:30:00+0530', 'jösé@example.com', 'a b@example.com', 'http://example.com/ä', 'http://example.com/{id}', '25:00:00Z', '1.2.3.4', 'x@y'];
+  const right = ['2024-05-01T09:30:00.5+05:30', '09:30:00Z', 'a.b+c@mail.example.com', 'https://example.com/a%20b?c=d#e', '10.0.0.1', '2024-02-28'];
+  for (const s of [...near, ...right]) expect((await validateTool(generate([s]), s, '2020-12')).problems, s).toEqual([]);
+  for (const s of right) expect(generate([s]), s).toHaveProperty('format');
+  expect(generate([{ constructor: 1 }, {}])).not.toHaveProperty('required'); // every object has one, but not as its own
+});
+
+test('a problem names a key as it is written', async () => {
+  const { problems } = await validateTool({ properties: { 'größe b': { type: 'string' } } }, { 'größe b': 1 }, '2020-12');
+  expect(problems[0]).toMatchObject({ path: '/größe b', schemaPaths: ['#/properties/größe b/type'] });
+});
+
+test('the validator’s own words are the library’s, for every message', async () => {
+  const { FluentBundle, FluentResource } = await import('@fluent/bundle');
+  const { SAY, textOf } = await import('../src/lib/json-schema-errors');
+  const { default: ftl } = await import(new URL('../../../node_modules/@hyperjump/json-schema-errors/src/translations/en-US.js', import.meta.url).href) as { default: string };
+  const own = new FluentBundle('en-US', { useIsolating: false });
+  own.addResource(new FluentResource(ftl));
+  expect([...ftl.matchAll(/^([\w-]+) = /gm)].map((m) => m[1]).sort()).toEqual([...Object.keys(SAY), 'property-name'].sort());
+  const samples: Record<string, (string | number)[]> = {
+    type: ['string', 'array', 'integer', 'null'], scope: ['all', 'names', 'patterns', 'both'], kind: ['exactly', 'atMost', 'between', 'atLeast'], quantifier: ['one', 'all', 'some'],
+    ...Object.fromEntries(['types', 'expectedTypes', 'expected', 'format', 'keyword', 'pattern', 'patterns', 'properties', 'property', 'required'].map((k) => [k, [`<${k}>`]])),
+  };
+  for (const [id, [values]] of Object.entries(SAY)) {
+    let cases: Record<string, string | number>[] = [{}];
+    for (const v of values.split(' ').filter(Boolean)) cases = cases.flatMap((c) => (samples[v] ?? [0, 1, 2, 1234.5]).map((x) => ({ ...c, [v]: x })));
+    for (const c of cases) {
+      const want = own.formatPattern(own.getMessage(id)!.value!, c);
+      expect(textOf(id + Object.entries(c).map(([k, x]) => `\uE000${k}\uE001${x}`).join('')), `${id} ${JSON.stringify(c)}`).toBe(want);
+    }
+  }
+});
+
+test('a problem shows its options, and small limits keep their digits', async ({ page }) => {
+  const problems = async (schema: unknown, data: unknown) => (await validateTool(schema, data, '2020-12')).problems;
+  expect((await problems({ minimum: 0.0005, multipleOf: 0.00001 }, 1e-7)).map((p) => p.message)).toEqual(['Expected a number greater than or equal to 0.0005', 'Expected a number that is a multiple of 0.00001']);
+  expect((await problems({ enum: ['a', 1, null] }, 2))[0].message).toBe('Expected one of "a", 1, or null');
+  expect((await problems({ not: { type: 'object', required: ['a'] } }, { a: 1 }))[0]).toMatchObject({
+    message: 'Expected at least one of the following to be true', options: [[{ message: 'The value is not an object' }], [{ message: 'The value is an object without property \'a\'' }]],
+  });
+  // Conditions inside a "not" are counted, with only some of the values given.
+  await problems({ not: { oneOf: [{ minLength: 1 }, { maxLength: 0 }, { type: 'number' }] } }, 'x');
+  await problems({ not: { anyOf: [{ minLength: 1 }, { type: 'number' }] } }, 'x');
+  await openTool(page, 'json-schema-validator');
+  await fill(page, 'Schema', '{"oneOf": [{"type": "string"}, {"minLength": 3}]}');
+  await fill(page, 'JSON data', '"abcd"');
+  await expect(page.locator('.js-problems')).toContainText('Expected the value to satisfy only one of the following optionsThe value is a stringThe value is either not a string or has at least 3 characters'.replace('options', 'options (schema #/oneOf)'));
+});

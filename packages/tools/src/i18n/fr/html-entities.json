@@ -1,0 +1,13 @@
+{
+  "encode": "Encoder",
+  "decode": "Décoder",
+  "minimal": "{signs} seulement",
+  "nonAscii": "+ non-ASCII",
+  "all": "Tous les symboles",
+  "named": "Utiliser des noms comme {example}",
+  "text": "Texte",
+  "html": "HTML avec entités",
+  "encoded": "Encodé",
+  "decoded": "Décodé",
+  "note": "Quand vous passez d’« Encoder » à « Décoder » ou inversement, la sortie devient l’entrée. Échapper seulement <code>{signs}</code> rend un texte sûr dans le texte HTML et dans les valeurs d’attribut entre guillemets. Cela ne suffit pas dans les scripts, les styles, les URL ni les attributs sans guillemets. Les autres niveaux servent aux systèmes qui ne gèrent pas l’UTF-8."
+}

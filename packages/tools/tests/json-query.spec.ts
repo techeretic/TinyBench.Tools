@@ -145,3 +145,25 @@ test('json error locator: finds where JSON breaks', async () => {
   }
   for (const ok of ['{}', '[]', '0', '"x"', '{"a":[1,-2.5e3,true,false,null,"\\u00e9\\n"]}']) expect(jsonErrorAt(ok), ok).toBeNull();
 });
+
+test('json query: a list of 200,000 items, and numbers with more digits than JavaScript has', async () => {
+  expect(query(Array.from({ length: 200_000 }, (_, i) => i), '$[*]')).toHaveLength(200_000);
+  const { parseExact } = await import('../src/lib/json-exact');
+  const doc = parseExact('[{"id": 12345678901234567890, "n": 1.50}, {"id": 2, "n": 1e400}]');
+  expect(JSON.stringify(vals(doc, '$[*].id'))).toBe('[12345678901234567890,2]');
+  expect(JSON.stringify(vals(doc, '$..n'))).toBe('[1.5,1e400]');
+  expect(vals(doc, '$[?@.id > 1000].n')).toEqual([1.5]); // compared as a number
+  expect(vals(doc, '$[?@.id.x]')).toEqual([]);
+  expect(vals(doc, '$[0].id.*')).toEqual([]);
+});
+
+test('json formatter and json query keep long numbers', async ({ page }) => {
+  await openTool(page, 'json-formatter');
+  await page.locator('textarea').first().fill('{"b": 12345678901234567890, "a": 0.12345678901234567890123}');
+  await page.getByRole('checkbox', { name: 'Sort keys' }).check();
+  await expect(page.locator('textarea').last()).toHaveValue('{\n  "a": 0.12345678901234567890123,\n  "b": 12345678901234567890\n}');
+  await openTool(page, 'json-query');
+  await page.locator('#jq-json').fill('{"id": 12345678901234567890}');
+  await page.locator('#jq-q').fill('$.id');
+  await expect(page.getByTestId('jq-out')).toHaveText('[\n  12345678901234567890\n]');
+});

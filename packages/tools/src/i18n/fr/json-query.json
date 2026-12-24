@@ -1,0 +1,21 @@
+{
+  "query": "Requête JSONPath",
+  "authors": "Tous les auteurs",
+  "prices": "Tous les prix",
+  "cheap": "Titres bon marché",
+  "isbn": "Livres avec un ISBN",
+  "last": "Dernier livre",
+  "firstTwo": "Les deux premiers",
+  "regex": "Filtre par regex",
+  "everything": "Tout le magasin",
+  "paste": "Collez du JSON ici, ou déposez un fichier .json",
+  "badJsonAt": "Ce JSON n’est pas valide. {reason} (ligne {line}, colonne {column}).",
+  "badJson": "Ce JSON n’est pas valide.",
+  "noMatches": "Aucun résultat",
+  "values": "Valeurs",
+  "paths": "Chemins",
+  "copyJson": "Copier le JSON",
+  "copyPath": "Copier ce chemin",
+  "pathCopied": "Chemin copié",
+  "first": "La liste affiche les {shown} premiers résultats ; le JSON ci-dessous contient les {total}."
+}

@@ -1,0 +1,33 @@
+{
+  "expected": "« {what} » attendu.",
+  "expectedEither": "« {a} » ou « {b} » attendu.",
+  "spaceBefore": "Aucun espace n’est autorisé avant $.",
+  "start": "Une requête JSONPath commence par $.",
+  "spaceAfter": "Aucun espace n’est autorisé à la fin.",
+  "unexpected": "« {what} » inattendu.",
+  "afterDots": "Un nom, * ou [ est attendu après « .. ».",
+  "afterDot": "Un nom ou * est attendu après « . ».",
+  "selector": "Un nom, un index, une tranche, * ou un filtre « ? » est attendu.",
+  "indexZeros": "Un index ne peut pas commencer par un zéro ni être -0.",
+  "indexRange": "Index hors limites.",
+  "openString": "Chaîne non fermée.",
+  "badEscape": "Séquence d’échappement {escape} incorrecte.",
+  "surrogate": "La séquence d’échappement {escape} contient un surrogate isolé.",
+  "unknownEscape": "Séquence d’échappement inconnue : {escape}.",
+  "controlChar": "Dans une chaîne, les caractères de contrôle doivent être échappés.",
+  "notWhat": "« ! » doit être suivi d’une requête, d’une fonction ou de (…).",
+  "notCompare": "« ! » ne peut pas nier une comparaison ; mettez-la entre parenthèses : {example}.",
+  "returnsValue": "{call} renvoie une valeur ; comparez-la, par exemple : {example}.",
+  "literalAlone": "Un littéral seul n’est pas une condition ; comparez-le à quelque chose.",
+  "notSingular": "Seule une requête singulière (un seul nom ou index à chaque étape) peut être comparée.",
+  "isTest": "{call} est une condition, pas une valeur : impossible de la comparer.",
+  "numberZeros": "Un nombre ne peut pas commencer par un zéro.",
+  "unknownFunction": "Fonction inconnue : {call}. Fonctions disponibles : {names}.",
+  "takesQuery": "{call} attend une requête.",
+  "arguments": {
+    "one": "{call} attend {n} argument.",
+    "other": "{call} attend {n} arguments."
+  },
+  "inFilter": "« {what} » inattendu dans le filtre.",
+  "filterEnd": "Le filtre se termine trop tôt."
+}

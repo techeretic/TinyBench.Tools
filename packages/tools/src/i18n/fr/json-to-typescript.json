@@ -1,0 +1,6 @@
+{
+  "rootName": "Nom du type racine",
+  "nullOptional": "Traiter null comme facultatif",
+  "makeSchema": "Créer un JSON Schema",
+  "note": "Les champs absents de certains éléments d’un tableau deviennent facultatifs ; ceux qui ont plusieurs types deviennent des unions. Les structures identiques partagent un même type."
+}

@@ -3,6 +3,11 @@ import { CopyButton, Segmented } from '../../components/ui';
 import { Button, Checkbox, Fixed, Grid2, Note, Row, Stack } from '../../components/ds';
 import { openInTool } from '../../lib/handoff';
 import { toolsConfig } from '../../config';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/json-to-typescript';
+import { jsonProblem } from '../../lib/json-error';
+
+const t = messages('json-to-typescript', en);
 
 type T =
   | { k: 'prim'; n: 'string' | 'number' | 'boolean' | 'null' }
@@ -36,16 +41,19 @@ function merge(a: T, b: T): T {
   return ts.length === 1 ? ts[0] : { k: 'union', ts };
 }
 
-const pascal = (s: string) => (s.replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./, (c) => c.toUpperCase()).replace(/^(\d)/, '_$1') || 'Item');
+/** "dirección" is a name in TypeScript too, so letters of every language stay. */
+const pascal = (s: string) => (s.normalize('NFC').replace(/[^\p{L}\p{Nd}]+(.)?/gu, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./u, (c) => c.toUpperCase()).replace(/^(\p{Nd})/u, '_$1') || 'Item');
 const singular = (s: string) => (/ies$/i.test(s) ? s.slice(0, -3) + 'y' : /(ss|us)$/i.test(s) ? s : /s$/i.test(s) ? s.slice(0, -1) : s + 'Item');
 const key = (k: string) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k));
 
 function generate(root: T, rootName: string, style: 'interface' | 'type', readonly: boolean, nullOpt: boolean) {
   const decls: string[] = [];
   const bySig = new Map<string, string>();
-  const used = new Set<string>();
+  // The root gets the name the person typed, also when a field has the same one.
+  const main = pascal(rootName);
+  const used = new Set<string>([root.k === 'arr' ? `${main}List` : main]);
   const ro = readonly ? 'readonly ' : '';
-  const emit = (t: T | null, hint: string): string => {
+  const emit = (t: T | null, hint: string, isRoot = false): string => {
     if (!t) return 'unknown';
     if (t.k === 'prim') return t.n;
     if (t.k === 'arr') { const inner = emit(t.of, singular(hint)); return /[|&]/.test(inner) ? `(${inner})[]` : `${inner}[]`; }
@@ -59,16 +67,16 @@ function generate(root: T, rootName: string, style: 'interface' | 'type', readon
     });
     const body = lines.join('\n');
     const known = bySig.get(body);
-    if (known) return known;
+    if (known && !isRoot) return known;
     let name = pascal(hint);
-    for (let i = 2; used.has(name); i++) name = pascal(hint) + i;
+    if (!isRoot) for (let i = 2; used.has(name); i++) name = pascal(hint) + i;
     used.add(name);
     bySig.set(body, name);
     decls.push(style === 'interface' ? `export interface ${name} {\n${body}\n}` : `export type ${name} = {\n${body}\n};`);
     return name;
   };
-  const top = emit(root, rootName);
-  if (root.k !== 'obj') decls.push(`export type ${pascal(rootName)}${root.k === 'arr' ? 'List' : ''} = ${top};`);
+  const top = emit(root, rootName, root.k === 'obj');
+  if (root.k !== 'obj') decls.push(`export type ${main}${root.k === 'arr' ? 'List' : ''} = ${top};`);
   return decls.reverse().join('\n\n');
 }
 
@@ -95,23 +103,23 @@ export default function JsonToTypescript() {
   const { out, error } = useMemo(() => {
     if (!input.trim()) return { out: '', error: '' };
     try { return { out: generate(infer(JSON.parse(input)), name || 'Root', style, readonly, nullOpt), error: '' }; }
-    catch (e) { return { out: '', error: (e as Error).message }; }
+    catch (e) { return { out: '', error: jsonProblem(input, (e as Error).message) }; }
   }, [input, name, style, readonly, nullOpt]);
 
   return (
     <Stack>
       <Row align="center">
-        <Fixed width={160}><input type="text" value={name} onChange={(e) => setName(e.target.value)} aria-label="Root type name" placeholder="Root type name" /></Fixed>
-        <Segmented value={style} onChange={setStyle} options={[{ value: 'interface', label: 'interface' }, { value: 'type', label: 'type' }]} />
-        <Checkbox label="readonly" checked={readonly} onChange={(e) => setReadonly(e.target.checked)} />
-        <Checkbox label="Treat null as optional" checked={nullOpt} onChange={(e) => setNullOpt(e.target.checked)} />
-        <span className="shrink push"><Row><Button compact disabled={!!error || !input.trim()} onClick={() => openInTool('json-schema-validator', toolsConfig().href({ tool: 'json-schema-validator' }), [new File([input], 'samples.json', { type: 'application/json' })])}>Make a JSON Schema</Button><CopyButton text={out} /></Row></span>
+        <Fixed width={160}><input type="text" value={name} onChange={(e) => setName(e.target.value)} aria-label={t('rootName')} placeholder={t('rootName')} /></Fixed>
+        <Segmented value={style} onChange={setStyle} options={[{ value: 'interface', label: 'interface' }, { value: 'type', label: 'type' }]} /> {/* text-ok: keywords */}
+        <Checkbox label="readonly" checked={readonly} onChange={(e) => setReadonly(e.target.checked)} /> {/* text-ok: a keyword */}
+        <Checkbox label={t('nullOptional')} checked={nullOpt} onChange={(e) => setNullOpt(e.target.checked)} />
+        <span className="shrink push"><Row><Button compact disabled={!!error || !input.trim()} onClick={() => openInTool('json-schema-validator', toolsConfig().href({ tool: 'json-schema-validator' }), [new File([input], 'samples.json', { type: 'application/json' })])}>{t('makeSchema')}</Button><CopyButton text={out} /></Row></span>
       </Row>
       <Grid2>
         <div><label htmlFor="j2t-in">JSON</label><textarea className="u-minh-400" id="j2t-in" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} /></div>
-        <div><label htmlFor="j2t-out">TypeScript</label>{error ? <p className="error output">{error}</p> : <textarea className="u-minh-400" id="j2t-out" readOnly value={out} spellCheck={false} />}</div>
+        <div><label htmlFor="j2t-out">{'TypeScript' /* text-ok: a name */}</label>{error ? <p className="error output">{error}</p> : <textarea className="u-minh-400" id="j2t-out" readOnly value={out} spellCheck={false} />}</div>
       </Grid2>
-      <Note>Fields missing from some array items become optional; fields with different types become unions. Identical shapes share one type.</Note>
+      <Note>{t('note')}</Note>
     </Stack>
   );
 }

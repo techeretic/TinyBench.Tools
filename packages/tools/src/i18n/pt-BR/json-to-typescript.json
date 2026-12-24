@@ -1,0 +1,6 @@
+{
+  "rootName": "Nome do tipo raiz",
+  "nullOptional": "Tratar null como opcional",
+  "makeSchema": "Criar um JSON Schema",
+  "note": "Campos que faltam em alguns itens de um array viram opcionais; campos com tipos diferentes viram uniões. Estruturas idênticas usam o mesmo tipo."
+}

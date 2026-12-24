@@ -1,0 +1,9 @@
+{
+  "sampleBefore": "Der flinke braune Fuchs\nspringt über\nden faulen Hund.\nEnde.",
+  "sampleAfter": "Der flinke braune Fuchs\nhüpft über\nden faulen Hund.\nEnde.\nPS: hallo",
+  "original": "Original",
+  "changed": "Geändert",
+  "whitespace": "Leerraum ignorieren",
+  "case": "Groß-/Kleinschreibung ignorieren",
+  "tooLong": "Diese Texte sind zu lang, um sie im Browser zu vergleichen. Versuche es in Teilen von einigen Tausend Zeilen."
+}

@@ -1,0 +1,13 @@
+{
+  "encode": "Codieren",
+  "decode": "Decodieren",
+  "minimal": "Nur {signs}",
+  "nonAscii": "+ Nicht-ASCII",
+  "all": "Alle Symbole",
+  "named": "Namen wie {example} verwenden",
+  "text": "Text",
+  "html": "HTML mit Entitäten",
+  "encoded": "Codiert",
+  "decoded": "Decodiert",
+  "note": "Beim Wechsel zwischen „Codieren“ und „Decodieren“ wird die Ausgabe zur Eingabe. Nur <code>{signs}</code> zu maskieren macht Text im HTML-Text und in Attributwerten mit Anführungszeichen sicher. In Skripten, CSS, URLs und Attributen ohne Anführungszeichen reicht das nicht. Die anderen Stufen sind für Systeme, die kein UTF-8 verarbeiten können."
+}

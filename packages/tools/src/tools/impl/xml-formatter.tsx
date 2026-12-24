@@ -1,15 +1,22 @@
 // XML Formatter & XPath (TOOL-133): format, minify and check XML, run XPath queries with the
 // browser's own engine, and convert XML ⇄ JSON. See lib/xml.ts.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { CopyButton, downloadBlob, Dropzone, Segmented } from '../../components/ui';
+import { CopyButton, downloadBlob, Dropzone, MARKS, Segmented, tu } from '../../components/ui';
 import { Button, Checkbox, ErrorText, Field, Note, OkText, Panel, Row, Stack } from '../../components/ds';
+import { readText } from '../../lib/decode-text';
 import { takeHandOff } from '../../lib/handoff';
 import { useToolSlug } from '../../lib/tool-context';
 import {
-  declaration, FORMAT_DEFAULTS, formatXml, jsonToXml, parseXml, pathOf, TO_JSON_DEFAULTS, xmlToJson, xpath,
+  declaration, declaredEncoding, doctype, FORMAT_DEFAULTS, formatXml, jsonToXml, parseXml, pathOf, TO_JSON_DEFAULTS, xmlToJson, xpath,
   type FormatOptions, type Spans, type ToJsonOptions, type XPathOut,
 } from '../../lib/xml';
-import { number } from '../../i18n';
+import { jsonProblem } from '../../lib/json-error';
+import { messages, number } from '../../i18n';
+import shared from '../../i18n/en/data-view';
+import en from '../../i18n/en/xml-formatter';
+
+const t = messages('xml-formatter', en);
+const td = messages('data-view', shared);
 
 type Mode = 'format' | 'xpath' | 'to-json' | 'from-json';
 type Indent = '2' | '4' | 'tab' | 'min';
@@ -55,12 +62,12 @@ export default function XmlFormatter() {
   const [jopts, setJopts] = useState<ToJsonOptions>(TO_JSON_DEFAULTS);
   const [root, setRoot] = useState('root');
   const [expr, setExpr] = useState('//book[price > 10]/dc:title');
-  const [name, setName] = useState('formatted');
+  const [name, setName] = useState(''); // of the file that was opened
   const box = useRef<HTMLTextAreaElement>(null);
   const slug = useToolSlug();
 
   const load = async (f: File) => {
-    const text = await f.text();
+    const text = await readText(f, declaredEncoding);
     setName(f.name.replace(/\.[^.]+$/, ''));
     if (/\.json$/i.test(f.name) || /json$/i.test(f.type)) { setJson(text); setMode('from-json'); }
     else { setXml(text); if (mode === 'from-json') setMode('format'); }
@@ -80,7 +87,7 @@ export default function XmlFormatter() {
 
   const formatted = useMemo(() => {
     if (!doc || mode !== 'format') return '';
-    const o = { ...opts, indent: INDENT[indent] };
+    const o = { ...opts, indent: INDENT[indent], doctype: doctype(xml) };
     const decl = declaration(xml);
     return (decl ? decl + (o.indent ? '\n' : '') : '') + formatXml(doc, o);
   }, [doc, mode, opts, indent, xml]);
@@ -100,7 +107,7 @@ export default function XmlFormatter() {
   const fromJson = useMemo(() => {
     if (mode !== 'from-json') return { out: '' };
     try { return { out: jsonToXml(json, { ...jopts, root: root.trim() || 'root', indent: INDENT[indent] || '  ' }) }; }
-    catch (e) { return { out: '', error: `That isn’t valid JSON: ${(e as Error).message}` }; }
+    catch (e) { return { out: '', error: t('badJson', { message: jsonProblem(json, (e as Error).message) }) }; }
   }, [json, mode, jopts, root, indent]);
 
   const jumpToError = () => {
@@ -130,13 +137,13 @@ export default function XmlFormatter() {
 
   return (
     <Stack>
-      <Segmented<Mode> label="Mode" value={mode} onChange={setMode} options={[
-        { value: 'format', label: 'Format' }, { value: 'xpath', label: 'XPath' },
+      <Segmented<Mode> label={t('mode')} value={mode} onChange={setMode} options={[
+        { value: 'format', label: t('format') }, { value: 'xpath', label: 'XPath' }, // text-ok: a name
         { value: 'to-json', label: 'XML → JSON' }, { value: 'from-json', label: 'JSON → XML' },
       ]} />
 
       <Dropzone accept=".xml,.xsd,.xsl,.xslt,.rss,.atom,.svg,.gpx,.kml,.plist,.xhtml,.json,application/xml,text/xml,application/json" multiple={false} onFiles={(fs) => fs[0] && void load(fs[0])}>
-        Drop an XML or JSON file here, or <u>browse</u>
+        {t.rich('drop', MARKS)}
       </Dropzone>
 
       {mode === 'from-json' ? (
@@ -152,10 +159,10 @@ export default function XmlFormatter() {
 
       {parsed && (
         <div id="xf-status" role="status" aria-live="polite" data-testid="xf-status">
-          {parsed.ok ? <OkText>Well-formed XML.</OkText> : (
+          {parsed.ok ? <OkText>{t('ok')}</OkText> : (
             <Row>
-              <ErrorText>Not well-formed{parsed.line != null ? ` (line ${parsed.line}, column ${parsed.col})` : ''}: {parsed.error}</ErrorText>
-              {parsed.line != null && <Button compact onClick={jumpToError}>Show it</Button>}
+              <ErrorText>{parsed.line != null ? t('badAt', { line: String(parsed.line), column: String(parsed.col), message: parsed.error }) : t('bad', { message: parsed.error })}</ErrorText>
+              {parsed.line != null && <Button compact onClick={jumpToError}>{t('show')}</Button>}
             </Row>
           )}
         </div>
@@ -163,25 +170,25 @@ export default function XmlFormatter() {
 
       {mode === 'format' && (
         <Row>
-          <Field label="Indent">
-            <Segmented<Indent> label="Indent" value={indent} onChange={setIndent} options={[
-              { value: '2', label: '2 spaces' }, { value: '4', label: '4 spaces' }, { value: 'tab', label: 'Tab' }, { value: 'min', label: 'Minify' },
+          <Field label={t('indent')}>
+            <Segmented<Indent> label={t('indent')} value={indent} onChange={setIndent} options={[
+              { value: '2', label: tu('spaces', { n: 2 }) }, { value: '4', label: tu('spaces', { n: 4 }) }, { value: 'tab', label: tu('tab') }, { value: 'min', label: tu('minify') },
             ]} />
           </Field>
-          <Checkbox label="Keep comments" checked={opts.comments} onChange={(e) => setOpts({ ...opts, comments: e.target.checked })} />
-          <Checkbox label="One attribute per line (3 or more)" checked={opts.wrapAttrs > 0} disabled={indent === 'min'} onChange={(e) => setOpts({ ...opts, wrapAttrs: e.target.checked ? 2 : 0 })} />
+          <Checkbox label={t('comments')} checked={opts.comments} onChange={(e) => setOpts({ ...opts, comments: e.target.checked })} />
+          <Checkbox label={t('wrap')} checked={opts.wrapAttrs > 0} disabled={indent === 'min'} onChange={(e) => setOpts({ ...opts, wrapAttrs: e.target.checked ? 2 : 0 })} />
         </Row>
       )}
 
       {mode === 'xpath' && (
         <>
-          <Field label="XPath expression" htmlFor="xf-expr" hint="XPath 1.0, run by your browser. Namespace prefixes declared in the document work; the default namespace is d:.">
+          <Field label={t('expression')} htmlFor="xf-expr" hint={t('expressionHint', { prefix: 'd:' })}>
             <input id="xf-expr" className="mono" spellCheck={false} value={expr} onChange={(e) => setExpr(e.target.value)} aria-invalid={!!query.error} />
           </Field>
           <div role="status" aria-live="polite" data-testid="xf-xpath">
             {query.error && <ErrorText>{query.error}</ErrorText>}
-            {query.out && query.out.kind !== 'nodes' && <OkText>Result ({query.out.kind}): <code>{String(query.out.value)}</code></OkText>}
-            {query.out?.kind === 'nodes' && <p><b>{nodes.length === 1 ? '1 match' : `${number(nodes.length)} matches`}</b></p>}
+            {query.out && query.out.kind !== 'nodes' && <OkText>{t.rich(query.out.kind, { value: (c) => <code>{c}</code> }, { value: String(query.out.value) })}</OkText>}
+            {query.out?.kind === 'nodes' && <p><b>{td('matches', { n: nodes.length })}</b></p>}
           </div>
           {nodes.length > 0 && (
             <Panel className="stack">
@@ -190,11 +197,11 @@ export default function XmlFormatter() {
                   <li key={i}><code className="xf-path">{pathOf(n)}</code> <span className="mono small">{preview(n)}</span></li>
                 ))}
               </ol>
-              {nodes.length > LIST_MAX && <Note>Showing the first {number(LIST_MAX)}.</Note>}
+              {nodes.length > LIST_MAX && <Note>{t('first', { n: number(LIST_MAX) })}</Note>}
             </Panel>
           )}
           {highlighted && nodes.length > 0 && (
-            <Field label="Matches in the document">
+            <Field label={t('marked')}>
               <pre className="mono xf-pre" tabIndex={0} data-testid="xf-highlight">{highlighted}</pre>
             </Field>
           )}
@@ -203,15 +210,15 @@ export default function XmlFormatter() {
 
       {(mode === 'to-json' || mode === 'from-json') && (
         <Row>
-          <Field label="Attribute prefix" htmlFor="xf-ap"><input id="xf-ap" className="mono xf-short" value={jopts.attrPrefix} onChange={(e) => setJopts({ ...jopts, attrPrefix: e.target.value })} /></Field>
-          <Field label="Text key" htmlFor="xf-tk"><input id="xf-tk" className="mono xf-short" value={jopts.textKey} onChange={(e) => setJopts({ ...jopts, textKey: e.target.value || '#text' })} /></Field>
+          <Field label={t('attrPrefix')} htmlFor="xf-ap" hint={mode === 'to-json' && !jopts.attrPrefix && t('attrPrefixHint')}><input id="xf-ap" className="mono xf-short" value={jopts.attrPrefix} onChange={(e) => setJopts({ ...jopts, attrPrefix: e.target.value })} /></Field>
+          <Field label={t('textKey')} htmlFor="xf-tk"><input id="xf-tk" className="mono xf-short" value={jopts.textKey} onChange={(e) => setJopts({ ...jopts, textKey: e.target.value || '#text' })} /></Field>
           {mode === 'to-json' ? (
             <>
-              <Checkbox label="Keep namespace prefixes" checked={jopts.prefixes} onChange={(e) => setJopts({ ...jopts, prefixes: e.target.checked })} />
-              <Checkbox label="Numbers and true/false as JSON values" checked={jopts.typed} onChange={(e) => setJopts({ ...jopts, typed: e.target.checked })} />
+              <Checkbox label={t('keepPrefixes')} checked={jopts.prefixes} onChange={(e) => setJopts({ ...jopts, prefixes: e.target.checked })} />
+              <Checkbox label={t('typed')} checked={jopts.typed} onChange={(e) => setJopts({ ...jopts, typed: e.target.checked })} />
             </>
           ) : (
-            <Field label="Root element (when needed)" htmlFor="xf-root"><input id="xf-root" className="mono xf-short" value={root} onChange={(e) => setRoot(e.target.value)} /></Field>
+            <Field label={t('root')} htmlFor="xf-root"><input id="xf-root" className="mono xf-short" value={root} onChange={(e) => setRoot(e.target.value)} /></Field>
           )}
         </Row>
       )}
@@ -219,16 +226,16 @@ export default function XmlFormatter() {
 
       {output && (
         <>
-          <Field label={mode === 'to-json' ? 'JSON' : 'Result'} htmlFor="xf-out">
+          <Field label={mode === 'to-json' ? 'JSON' : t('result')} htmlFor="xf-out">
             <textarea id="xf-out" className="mono xf-box" readOnly value={output} data-testid="xf-out" />
           </Field>
           <Row>
             {output.length < 2_000_000 && <CopyButton text={output} />}
-            <Button onClick={() => downloadBlob(new Blob([output], { type: ext === 'json' ? 'application/json' : 'application/xml' }), `${name || 'result'}.${ext}`)}>Download .{ext}</Button>
+            <Button onClick={() => downloadBlob(new Blob([output], { type: ext === 'json' ? 'application/json' : 'application/xml' }), `${name || t('fileName')}.${ext}`)}>{tu('downloadAs', { format: `.${ext}` })}</Button>
           </Row>
         </>
       )}
-      <Note>Uses your browser’s own XML parser and XPath engine; nothing is uploaded. External entities and DTDs aren’t loaded.</Note>
+      <Note>{t('note')}</Note>
     </Stack>
   );
 }

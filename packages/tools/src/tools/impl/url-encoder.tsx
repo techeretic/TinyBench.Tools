@@ -1,6 +1,10 @@
 import { Fragment, useMemo, useState } from 'react';
 import { CopyButton, Segmented } from '../../components/ui';
 import { Checkbox, Grid2, Panel, Row, Stack } from '../../components/ds';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/url-encoder';
+
+const t = messages('url-encoder', en);
 
 function displayPath(pathname: string) {
   try {
@@ -13,16 +17,17 @@ function displayPath(pathname: string) {
 export default function UrlEncoder() {
   const [mode, setMode] = useState<'enc' | 'dec'>('enc');
   const [whole, setWhole] = useState(false);
+  const [plus, setPlus] = useState(true);
   const [input, setInput] = useState('https://example.com/search?q=hello world&lang=en#top');
 
   const { out, err } = useMemo(() => {
     try {
       if (mode === 'enc') return { out: whole ? encodeURI(input) : encodeURIComponent(input), err: '' };
-      return { out: decodeURIComponent(input.replace(/\+/g, ' ')), err: '' };
+      return { out: decodeURIComponent(plus ? input.replace(/\+/g, ' ') : input), err: '' };
     } catch {
-      return { out: '', err: 'Malformed percent-encoding.' };
+      return { out: '', err: t('malformed') };
     }
-  }, [input, mode, whole]);
+  }, [input, mode, whole, plus]);
 
   const parsed = useMemo(() => {
     for (const candidate of [input, out]) {
@@ -34,22 +39,23 @@ export default function UrlEncoder() {
   return (
     <Stack>
       <Row>
-        <Segmented value={mode} onChange={setMode} options={[{ value: 'enc', label: 'Encode' }, { value: 'dec', label: 'Decode' }]} />
-        {mode === 'enc' && <Checkbox label="Whole URL (keep :/?&=#)" checked={whole} onChange={(e) => setWhole(e.target.checked)} />}
+        <Segmented value={mode} onChange={setMode} options={[{ value: 'enc', label: t('encode') }, { value: 'dec', label: t('decode') }]} />
+        {mode === 'enc' && <Checkbox label={t('whole', { signs: ':/?&=#' })} checked={whole} onChange={(e) => setWhole(e.target.checked)} />}
+        {mode === 'dec' && <Checkbox label={t('plus')} checked={plus} onChange={(e) => setPlus(e.target.checked)} />}
         <span className="shrink push"><CopyButton text={out} /></span>
       </Row>
       <Grid2>
-        <div><label>Input</label><textarea className="u-minh-140" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} /></div>
-        <div><label>Output</label>{err ? <p className="error output">{err}</p> : <textarea className="u-minh-140" readOnly value={out} />}</div>
+        <div><label>{t('input')}</label><textarea className="u-minh-140" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} /></div>
+        <div><label>{t('output')}</label>{err ? <p className="error output">{err}</p> : <textarea className="u-minh-140" readOnly value={out} />}</div>
       </Grid2>
       {parsed && (
         <Panel>
-          <h3>URL parts</h3>
+          <h3>{t('parts')}</h3>
           <dl className="kv">
-            <dt>Protocol</dt><dd>{parsed.protocol}</dd>
-            <dt>Host</dt><dd>{parsed.host}</dd>
-            <dt>Path</dt><dd>{displayPath(parsed.pathname)}</dd>
-            {parsed.hash && (<><dt>Hash</dt><dd>{parsed.hash}</dd></>)}
+            <dt>{t('protocol')}</dt><dd>{parsed.protocol}</dd>
+            <dt>{t('host')}</dt><dd>{parsed.host}</dd>
+            <dt>{t('path')}</dt><dd>{displayPath(parsed.pathname)}</dd>
+            {parsed.hash && (<><dt>{t('hash')}</dt><dd>{parsed.hash}</dd></>)}
             {[...parsed.searchParams].map(([k, v], i) => (<Fragment key={i}><dt>?{k}</dt><dd>{v}</dd></Fragment>))}
           </dl>
         </Panel>

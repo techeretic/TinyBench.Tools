@@ -51,6 +51,12 @@
   "format": "Formato",
   "resolution": "Resolución",
   "dpi": "{dpi} DPI",
+  "spaces": {
+    "one": "{n} espacio",
+    "other": "{n} espacios"
+  },
+  "tab": "Tabulación",
+  "minify": "Minificar",
   "bold": "Negrita",
   "color": "Color",
   "sizePt": "Tamaño: {size} pt",

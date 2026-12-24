@@ -1,13 +1,21 @@
 // JSON Schema Validator & Generator (TOOL-131). See lib/json-schema.ts.
 import { useEffect, useRef, useState } from 'react';
-import { CopyButton, Segmented } from '../../components/ui';
+import { CopyButton, MARKS, Segmented } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/json-schema-validator';
 import { Button, Checkbox, ErrorText, Field, Grid2, Note, OkText, Panel, Row, Stack } from '../../components/ds';
+import { readText } from '../../lib/decode-text';
 import { takeHandOff } from '../../lib/handoff';
+import { parseExact } from '../../lib/json-exact';
 import { useToolSlug } from '../../lib/tool-context';
-import { declaredDraft, DRAFTS, GEN_DEFAULTS, generate, parseJson, validate, type Draft, type GenOptions, type Problem } from '../../lib/json-schema';
+import { declaredDraft, DRAFTS, GEN_DEFAULTS, generate, parseJson, validate, type Draft, type GenOptions, type Problem, type Reason } from '../../lib/json-schema';
+
+const t = messages('json-schema-validator', en);
 
 type Mode = 'validate' | 'generate';
-const draftName = (d: Draft) => (d === '07' ? 'draft 7' : `draft ${d}`);
+/** For a choice, and inside a sentence. */
+const draftLabel = (d: Draft) => (d === '07' ? t('draft7') : d);
+const draftNumber = (d: Draft) => (d === '07' ? '7' : d);
 type DraftChoice = 'auto' | Draft;
 
 const SAMPLE_SCHEMA = `{
@@ -36,6 +44,21 @@ const SAMPLE_GEN = `[
 
 type Result = { state: 'idle' } | { state: 'busy' } | { state: 'error'; error: string; where: 'schema' | 'data' } | { state: 'done'; valid: boolean; problems: Problem[]; draft: Draft };
 
+/** What "one of the following" is about, below it. A group with several parts needs all of them. */
+function Options({ of }: { of: Reason }) {
+  return (
+    <ul>
+      {of.options!.map((group, i) => (
+        <li key={i}>
+          {group.map((r, j) => (
+            <div key={j}>{r.path !== of.path && <><code>{r.path || '/'}</code> </>}{r.message}{r.options && <Options of={r} />}</div>
+          ))}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function JsonSchemaTool() {
   const [mode, setMode] = useState<Mode>('validate');
   const [schema, setSchema] = useState(SAMPLE_SCHEMA);
@@ -57,7 +80,7 @@ export default function JsonSchemaTool() {
     takeHandOff(slug).then(async (files) => {
       const f = files?.find((x) => x.size < 5 * 1024 * 1024);
       if (!live || !f) return;
-      const text = await f.text();
+      const text = await readText(f);
       if (/^samples\b/i.test(f.name)) { setSamples(text); setMode('generate'); return; }
       let isSchema = /schema/i.test(f.name);
       try { const v = JSON.parse(text); isSchema ||= !!(v && typeof v === 'object' && '$schema' in v); } catch { /* shown as an error */ }
@@ -75,19 +98,19 @@ export default function JsonSchemaTool() {
   useEffect(() => {
     if (mode !== 'validate') return;
     let live = true;
-    const t = setTimeout(async () => {
+    const timer = setTimeout(async () => {
       const s = parseJson(schema, 'schema');
       if (!s.ok) return setResult({ state: 'error', error: s.error, where: 'schema' });
-      const d = parseJson(data, 'JSON data');
+      const d = parseJson(data, 'data');
       if (!d.ok) return setResult({ state: 'error', error: d.error, where: 'data' });
       setResult({ state: 'busy' });
       try {
-        const r = await validate(s.value, d.value, useDraft, { formats }, data, d.tree);
+        const r = await validate(s.value, d.value, useDraft, { formats, asDraft: draft !== 'auto' }, data, d.tree);
         if (live) setResult({ state: 'done', ...r });
       } catch (e) { if (live) setResult({ state: 'error', error: (e as Error).message, where: 'schema' }); }
     }, 250);
-    return () => { live = false; clearTimeout(t); };
-  }, [mode, schema, data, useDraft, formats]);
+    return () => { live = false; clearTimeout(timer); };
+  }, [mode, schema, data, draft, useDraft, formats]);
 
   const jump = (p: Problem) => {
     const box = dataBox.current;
@@ -100,7 +123,7 @@ export default function JsonSchemaTool() {
   };
 
   // Generate.
-  const parsedSamples = mode === 'generate' ? parseJson(samples, 'sample JSON') : null;
+  const parsedSamples = mode === 'generate' ? parseJson(samples, 'samples') : null;
   let generated = '', genError = '';
   if (parsedSamples) {
     if (!parsedSamples.ok) genError = parsedSamples.error;
@@ -108,74 +131,76 @@ export default function JsonSchemaTool() {
       const v = parsedSamples.value;
       const list = each && Array.isArray(v) ? v : [v];
       generated = list.length ? JSON.stringify(generate(list, gen, title.trim()), null, 2) : '';
-      if (!list.length) genError = 'The array is empty: there are no samples to learn from.';
+      if (!list.length) genError = t('noSamples');
     }
   }
   const isArray = parsedSamples?.ok && Array.isArray(parsedSamples.value);
 
   return (
     <Stack>
-      <Segmented<Mode> label="Mode" value={mode} onChange={setMode} options={[{ value: 'validate', label: 'Validate JSON' }, { value: 'generate', label: 'Generate a schema' }]} />
+      <Segmented<Mode> label={t('mode')} value={mode} onChange={setMode} options={[{ value: 'validate', label: t('validate') }, { value: 'generate', label: t('generate') }]} />
       {mode === 'validate' ? (
         <>
           <Row>
-            <Field label="Draft">
-              <Segmented<DraftChoice> label="Draft" value={draft} onChange={setDraft} options={[{ value: 'auto', label: detected ? `Auto (${DRAFTS.find((d) => d.id === detected)!.label})` : 'Auto (2020-12)' }, ...DRAFTS.map((d) => ({ value: d.id, label: d.label }))]} />
+            <Field label={t('draft')}>
+              <Segmented<DraftChoice> label={t('draft')} value={draft} onChange={setDraft} options={[{ value: 'auto', label: t('auto', { draft: draftLabel(detected ?? '2020-12') }) }, ...DRAFTS.map((d) => ({ value: d.id, label: draftLabel(d.id) }))]} />
             </Field>
-            <Checkbox label="Check formats (email, date, URI…)" checked={formats} onChange={(e) => setFormats(e.target.checked)} />
+            <Checkbox label={t('formats')} checked={formats} onChange={(e) => setFormats(e.target.checked)} />
           </Row>
           <Grid2>
-            <Field label="Schema" htmlFor="js-schema">
+            <Field label={t('schema')} htmlFor="js-schema">
               <textarea id="js-schema" className="mono js-box" spellCheck={false} value={schema} onChange={(e) => setSchema(e.target.value)} aria-invalid={result.state === 'error' && result.where === 'schema'} />
             </Field>
-            <Field label="JSON data" htmlFor="js-data">
+            <Field label={t('data')} htmlFor="js-data">
               <textarea id="js-data" ref={dataBox} className="mono js-box" spellCheck={false} value={data} onChange={(e) => setData(e.target.value)} aria-invalid={result.state === 'error' && result.where === 'data'} />
             </Field>
           </Grid2>
           <div role="status" aria-live="polite" data-testid="js-result">
             {result.state === 'error' && <ErrorText>{result.error}</ErrorText>}
-            {result.state === 'done' && result.valid && <OkText>Valid: the JSON matches the schema ({draftName(result.draft)}).</OkText>}
+            {result.state === 'done' && result.valid && <OkText>{t('valid', { version: draftNumber(result.draft) })}</OkText>}
             {result.state === 'done' && !result.valid && (
               <Panel className="stack">
-                <p className="js-bad"><b>Not valid:</b> {result.problems.length} {result.problems.length === 1 ? 'problem' : 'problems'} ({draftName(result.draft)}).</p>
+                <p className="js-bad">{t.rich('invalid', MARKS, { n: result.problems.length, version: draftNumber(result.draft) })}</p>
                 <ol className="js-problems">
                   {result.problems.map((p, i) => (
                     <li key={i}>
-                      <button type="button" className="js-at" onClick={() => jump(p)} disabled={p.offset == null} title="Show it in the data">
-                        {p.line != null ? `Line ${p.line}:${p.col}` : 'Document'}
+                      <button type="button" className="js-at" onClick={() => jump(p)} disabled={p.offset == null} title={t('show')}>
+                        {p.line != null ? t('at', { line: String(p.line), column: String(p.col) }) : t('document')}
                       </button>
-                      <span><code>{p.path || '/'}</code> {p.message}{p.schemaPaths[0] ? <span className="muted small"> (schema {p.schemaPaths[0]})</span> : null}</span>
+                      <span><code>{p.path || '/'}</code> {p.message}{p.schemaPaths[0] ? <span className="muted small"> {t('inSchema', { path: p.schemaPaths[0] })}</span> : null}
+                        {p.options && <Options of={p} />}
+                      </span>
                     </li>
                   ))}
                 </ol>
               </Panel>
             )}
           </div>
-          <Note>Schemas are checked against the official JSON Schema test suite. A $ref to another schema works when it points inside the pasted schema; nothing is downloaded.</Note>
+          <Note>{t('note')}</Note>
         </>
       ) : (
         <>
-          <Field label="Sample JSON" htmlFor="js-samples" hint="One document, or an array of example documents.">
+          <Field label={t('samples')} htmlFor="js-samples" hint={t('samplesHint')}>
             <textarea id="js-samples" className="mono js-box" spellCheck={false} value={samples} onChange={(e) => setSamples(e.target.value)} />
           </Field>
           <Row>
-            <Checkbox label="Each item of the top-level array is a sample" checked={each} disabled={!isArray} onChange={(e) => setEach(e.target.checked)} />
-            <Checkbox label="Required: fields in every sample" checked={gen.required} onChange={(e) => setGen({ ...gen, required: e.target.checked })} />
-            <Checkbox label="Detect formats" checked={gen.formats} onChange={(e) => setGen({ ...gen, formats: e.target.checked })} />
-            <Checkbox label="Enums for repeated values" checked={gen.enums} onChange={(e) => setGen({ ...gen, enums: e.target.checked })} />
-            <Checkbox label="No extra properties" checked={gen.closed} onChange={(e) => setGen({ ...gen, closed: e.target.checked })} />
+            <Checkbox label={t('each')} checked={each} disabled={!isArray} onChange={(e) => setEach(e.target.checked)} />
+            <Checkbox label={t('required')} checked={gen.required} onChange={(e) => setGen({ ...gen, required: e.target.checked })} />
+            <Checkbox label={t('detectFormats')} checked={gen.formats} onChange={(e) => setGen({ ...gen, formats: e.target.checked })} />
+            <Checkbox label={t('enums')} checked={gen.enums} onChange={(e) => setGen({ ...gen, enums: e.target.checked })} />
+            <Checkbox label={t('closed')} checked={gen.closed} onChange={(e) => setGen({ ...gen, closed: e.target.checked })} />
           </Row>
-          <Field label="Title (optional)" htmlFor="js-title"><input id="js-title" value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
+          <Field label={t('title')} htmlFor="js-title"><input id="js-title" value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
           {genError && <ErrorText>{genError}</ErrorText>}
           {generated && (
-            <Field label="Schema (2020-12)" htmlFor="js-out">
+            <Field label={t('output')} htmlFor="js-out">
               <textarea id="js-out" className="mono js-box" readOnly value={generated} data-testid="js-generated" />
             </Field>
           )}
           {generated && (
             <Row>
               <CopyButton text={generated} />
-              <Button onClick={() => { setSchema(generated); const v = (parsedSamples as { value: unknown }).value; setData(JSON.stringify(each && Array.isArray(v) ? v[0] : v, null, 2)); setDraft('auto'); setMode('validate'); }}>Validate a sample with it</Button>
+              <Button onClick={() => { setSchema(generated); const v = parseExact(samples); setData(JSON.stringify(each && Array.isArray(v) ? v[0] : v, null, 2)); setDraft('auto'); setMode('validate'); }}>{t('tryIt')}</Button>
             </Row>
           )}
         </>

@@ -51,6 +51,12 @@
   "format": "Format",
   "resolution": "Auflösung",
   "dpi": "{dpi} DPI",
+  "spaces": {
+    "one": "{n} Leerzeichen",
+    "other": "{n} Leerzeichen"
+  },
+  "tab": "Tab",
+  "minify": "Minimieren",
   "bold": "Fett",
   "color": "Farbe",
   "sizePt": "Größe: {size} pt",

@@ -1,0 +1,11 @@
+{
+  "format": "Formater",
+  "dialect": "Dialecte",
+  "standard": "SQL standard",
+  "upper": "MAJUSCULES",
+  "lower": "minuscules",
+  "keep": "Conserver",
+  "formatted": "Formaté",
+  "minified": "Minifié",
+  "bad": "Impossible de lire ce SQL. Vérifiez que le dialecte est le bon. L’analyseur indique (en anglais) :"
+}

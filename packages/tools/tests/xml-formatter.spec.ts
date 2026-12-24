@@ -9,8 +9,8 @@ import { test, expect, openTool } from './helpers';
 const out = (page: Page) => page.getByTestId('xf-out');
 const setXml = (page: Page, xml: string) => page.getByLabel('XML', { exact: true }).fill(xml);
 
-/** lib/xml.ts as a browser module (it has no imports), so tests can time it on big inputs. */
-const LIB = ts.transpileModule(readFileSync(fileURLToPath(new URL('../src/lib/xml.ts', import.meta.url)), 'utf8'), {
+/** lib/xml.ts as a browser module, together with the one file it imports, so tests can time it on big inputs. */
+const LIB = ts.transpileModule(['json-exact', 'xml'].map((f) => readFileSync(fileURLToPath(new URL(`../src/lib/${f}.ts`, import.meta.url)), 'utf8').replace(/^import .*$/gm, '')).join('\n').replace(/^/, 'const en = {}; const messages = () => (key) => key;\n'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
 }).outputText;
 
@@ -160,3 +160,55 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(b.violations.map((v) => v.id)).toEqual([]);
   });
 }
+
+test('formatting changes no text: no-break spaces, spaces alone, comments, xml:space and line ends', async ({ page }) => {
+  await openTool(page, 'xml-formatter');
+  const same = [
+    '<a>\n  <b>\u00a0</b>\n</a>\n', '<a>\n  <sep> </sep>\n</a>\n', '<a>one <!--c-->two</a>\n', '<a>x&#13;</a>\n',
+    '<a xml:space="preserve"> <b>x</b> </a>\n', '<a>\n  <?go?>\n</a>\n',
+  ];
+  for (const xml of same) { await setXml(page, xml); await expect(out(page), xml).toHaveValue(xml); }
+  await setXml(page, '<a>\n</a>');
+  await expect(out(page)).toHaveValue('<a/>\n');
+});
+
+test('keeps the entities of a document type', async ({ page }) => {
+  await openTool(page, 'xml-formatter');
+  const type = '<!DOCTYPE note [<!ELEMENT note (#PCDATA)> <!-- it\'s ] here --> <!ENTITY me "Ada > Bob">]>';
+  await setXml(page, `<!-- first -->${type}<note a="1">x</note>`);
+  await expect(out(page)).toHaveValue(`<!-- first -->\n${type}\n<note a="1">x</note>\n`);
+});
+
+test('many comments and instructions before the first element don\'t freeze the page', async ({ page }) => {
+  await openTool(page, 'xml-formatter');
+  const start = '<!-- a -->\n<?go now?>\n'.repeat(200);
+  const type = '<!DOCTYPE note SYSTEM "a>b.dtd" [<?go it\'s fine?> <!ENTITY me "Ada">]>';
+  for (const xml of [`${start}<note>x</note>\n`, `${start}${type}\n<note>x</note>\n`]) {
+    await setXml(page, xml);
+    await expect(out(page)).toHaveValue(xml, { timeout: 5000 });
+  }
+});
+
+test('a file in Latin-1 is read as such, and its declaration says what the result is', async ({ page }) => {
+  await openTool(page, 'xml-formatter');
+  const xml = '<?xml version="1.0" encoding="ISO-8859-1"?><a>Señor Müller</a>';
+  await page.locator('.dropzone input[type=file]').setInputFiles({ name: 'a.xml', mimeType: 'text/xml', buffer: Buffer.from(xml, 'latin1') });
+  await expect(out(page)).toHaveValue('<?xml version="1.0" encoding="UTF-8"?>\n<a>Señor Müller</a>\n');
+});
+
+test('names and numbers survive between XML and JSON', async ({ page }) => {
+  await openTool(page, 'xml-formatter');
+  await page.getByRole('radio', { name: 'JSON → XML' }).click();
+  await page.getByLabel('JSON', { exact: true }).fill('{"dirección": {"@número": 12345678901234567890, "größe": 1e400, "1a": []}}');
+  await expect(out(page)).toHaveValue('<?xml version="1.0" encoding="UTF-8"?>\n<dirección número="12345678901234567890">\n  <größe>1e400</größe>\n</dirección>\n');
+  await page.getByRole('radio', { name: 'XML → JSON' }).click();
+  await setXml(page, '<a><constructor>1</constructor></a>');
+  await expect(out(page)).toHaveValue('{\n  "a": {\n    "constructor": "1"\n  }\n}\n');
+});
+
+test('a name with an accent written as a separate mark keeps it', async ({ page }) => {
+  await openTool(page, 'xml-formatter');
+  await page.getByRole('radio', { name: 'JSON → XML' }).click();
+  await page.getByLabel('JSON', { exact: true }).fill(JSON.stringify({ 'direccio\u0301n': 'x' }));
+  await expect(out(page)).toHaveValue('<?xml version="1.0" encoding="UTF-8"?>\n<direccio\u0301n>x</direccio\u0301n>\n');
+});

@@ -1,0 +1,33 @@
+{
+  "expected": "„{what}“ erwartet.",
+  "expectedEither": "„{a}“ oder „{b}“ erwartet.",
+  "spaceBefore": "Vor $ sind keine Leerzeichen erlaubt.",
+  "start": "Eine JSONPath-Abfrage beginnt mit $.",
+  "spaceAfter": "Am Ende sind keine Leerzeichen erlaubt.",
+  "unexpected": "Unerwartetes Zeichen „{what}“.",
+  "afterDots": "Nach „..“ wird ein Name, * oder [ erwartet.",
+  "afterDot": "Nach „.“ wird ein Name oder * erwartet.",
+  "selector": "Ein Name, ein Index, ein Slice, * oder ein Filter mit ? wird erwartet.",
+  "indexZeros": "Ein Index darf nicht mit einer Null beginnen und nicht -0 sein.",
+  "indexRange": "Der Index liegt außerhalb des erlaubten Bereichs.",
+  "openString": "Zeichenkette nicht abgeschlossen.",
+  "badEscape": "Ungültige {escape}-Escapesequenz.",
+  "surrogate": "Einzelnes Surrogat in einer {escape}-Escapesequenz.",
+  "unknownEscape": "Unbekannte Escapesequenz {escape}.",
+  "controlChar": "Steuerzeichen müssen in Zeichenketten als Escapesequenz stehen.",
+  "notWhat": "Auf „!“ muss eine Abfrage, eine Funktion oder (…) folgen.",
+  "notCompare": "„!“ kann keinen Vergleich verneinen; setze ihn in Klammern: {example}.",
+  "returnsValue": "{call} gibt einen Wert zurück; vergleiche ihn, zum Beispiel: {example}.",
+  "literalAlone": "Ein Literal allein ist keine Bedingung; vergleiche es mit etwas.",
+  "notSingular": "Nur eine Einzelwert-Abfrage (ein Name oder Index pro Schritt) lässt sich vergleichen.",
+  "isTest": "{call} ist eine Bedingung, kein Wert, und lässt sich deshalb nicht vergleichen.",
+  "numberZeros": "Zahlen dürfen nicht mit einer Null beginnen.",
+  "unknownFunction": "Unbekannte Funktion {call}. Verfügbar: {names}.",
+  "takesQuery": "{call} braucht eine Abfrage.",
+  "arguments": {
+    "one": "{call} braucht {n} Argument.",
+    "other": "{call} braucht {n} Argumente."
+  },
+  "inFilter": "Unerwartetes Zeichen „{what}“ im Filter.",
+  "filterEnd": "Der Filter endet zu früh."
+}

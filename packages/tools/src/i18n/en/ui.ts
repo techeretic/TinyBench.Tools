@@ -61,6 +61,13 @@ export default {
   resolution: 'Resolution',
   /** A resolution to choose, like "150 DPI". */
   dpi: '{dpi} DPI',
+  // How code is laid out
+  /** An indent of {n} spaces. */
+  spaces: { one: '{n} space', other: '{n} spaces' },
+  /** An indent with the Tab key's character. */
+  tab: 'Tab',
+  /** Makes code as short as it can be. */
+  minify: 'Minify',
   bold: 'Bold',
   color: 'Color',
   /** The size of text that goes on a page, in points. */

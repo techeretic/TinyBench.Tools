@@ -1,0 +1,14 @@
+{
+  "emptySchema": "O esquema está vazio.",
+  "emptyData": "Os dados JSON estão vazios.",
+  "emptySamples": "O JSON de exemplo está vazio.",
+  "badSchema": "O esquema não é um JSON válido: {reason} (linha {line}, coluna {column}).",
+  "badData": "Os dados não são um JSON válido: {reason} (linha {line}, coluna {column}).",
+  "badSamples": "O exemplo não é um JSON válido: {reason} (linha {line}, coluna {column}).",
+  "unknownDraft": "O esquema diz que segue {uri}, que esta ferramenta não conhece. Escolha uma versão acima para verificá-lo com ela.",
+  "invalid": "O esquema não é válido: {reason}",
+  "notIncluded": "O esquema faz referência a outro esquema que não está incluído. Esquemas nunca são baixados: copie a parte de que você precisa para este esquema, dentro de $defs.",
+  "notIncludedUri": "O esquema faz referência a outro esquema que não está incluído ({uri}). Esquemas nunca são baixados: copie a parte de que você precisa para este esquema, dentro de $defs.",
+  "rules": "O esquema não segue as regras da sua versão. Confira as palavras-chave e os valores delas.",
+  "unusable": "Não foi possível usar o esquema: {reason}"
+}

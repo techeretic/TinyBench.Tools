@@ -1,0 +1,14 @@
+{
+  "encode": "Codificar",
+  "decode": "Decodificar",
+  "whole": "URL completa (conservar {signs})",
+  "plus": "Leer + como un espacio",
+  "input": "Entrada",
+  "output": "Salida",
+  "malformed": "La codificación con % no es correcta.",
+  "parts": "Partes de la URL",
+  "protocol": "Protocolo",
+  "host": "Host",
+  "path": "Ruta",
+  "hash": "Fragmento"
+}

@@ -1,0 +1,11 @@
+{
+  "format": "Formatieren",
+  "dialect": "Dialekt",
+  "standard": "Standard-SQL",
+  "upper": "GROSS",
+  "lower": "klein",
+  "keep": "Beibehalten",
+  "formatted": "Formatiert",
+  "minified": "Minimiert",
+  "bad": "Dieses SQL lässt sich nicht lesen. Prüfe, ob der Dialekt stimmt. Der Parser meldet (auf Englisch):"
+}

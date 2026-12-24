@@ -4,7 +4,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-86 tools are translated.
+97 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -26,6 +26,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| json-schema-errors | translated and checked by AI |
+| json-schema | translated and checked by AI |
+| jsonpath | translated and checked by AI |
 | llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
@@ -35,6 +38,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
+| xml | translated and checked by AI |
 | categories, shared questions and offline notes | translated and checked by AI |
 | merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
@@ -43,7 +47,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
+| json-query | translated and checked by AI |
+| json-schema-validator | translated and checked by AI |
+| xml-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
+| url-encoder | translated and checked by AI |
+| regex-tester | translated and checked by AI |
+| diff-checker | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
@@ -63,6 +73,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| csv-viewer | translated and checked by AI |
 | transcribe-audio | translated and checked by AI |
 | translate | translated and checked by AI |
 | object-eraser | translated and checked by AI |
@@ -74,6 +85,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ask-documents | translated and checked by AI |
 | ai-chat | translated and checked by AI |
 | mcp-tester | translated and checked by AI |
+| yaml-json | translated and checked by AI |
+| sql-formatter | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -100,6 +113,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
+| html-entities | translated and checked by AI |
+| json-to-typescript | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
@@ -125,7 +140,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Português (Brasil) (`pt-BR`)
 
-86 tools are translated.
+97 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -147,6 +162,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| json-schema-errors | translated and checked by AI |
+| json-schema | translated and checked by AI |
+| jsonpath | translated and checked by AI |
 | llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
@@ -156,6 +174,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
+| xml | translated and checked by AI |
 | categories, shared questions and offline notes | translated and checked by AI |
 | merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
@@ -164,7 +183,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
+| json-query | translated and checked by AI |
+| json-schema-validator | translated and checked by AI |
+| xml-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
+| url-encoder | translated and checked by AI |
+| regex-tester | translated and checked by AI |
+| diff-checker | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
@@ -184,6 +209,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| csv-viewer | translated and checked by AI |
 | transcribe-audio | translated and checked by AI |
 | translate | translated and checked by AI |
 | object-eraser | translated and checked by AI |
@@ -195,6 +221,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ask-documents | translated and checked by AI |
 | ai-chat | translated and checked by AI |
 | mcp-tester | translated and checked by AI |
+| yaml-json | translated and checked by AI |
+| sql-formatter | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -221,6 +249,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
+| html-entities | translated and checked by AI |
+| json-to-typescript | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
@@ -246,7 +276,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Français (`fr`)
 
-86 tools are translated.
+97 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -268,6 +298,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| json-schema-errors | translated and checked by AI |
+| json-schema | translated and checked by AI |
+| jsonpath | translated and checked by AI |
 | llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
@@ -277,6 +310,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
+| xml | translated and checked by AI |
 | categories, shared questions and offline notes | translated and checked by AI |
 | merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
@@ -285,7 +319,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
+| json-query | translated and checked by AI |
+| json-schema-validator | translated and checked by AI |
+| xml-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
+| url-encoder | translated and checked by AI |
+| regex-tester | translated and checked by AI |
+| diff-checker | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
@@ -305,6 +345,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| csv-viewer | translated and checked by AI |
 | transcribe-audio | translated and checked by AI |
 | translate | translated and checked by AI |
 | object-eraser | translated and checked by AI |
@@ -316,6 +357,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ask-documents | translated and checked by AI |
 | ai-chat | translated and checked by AI |
 | mcp-tester | translated and checked by AI |
+| yaml-json | translated and checked by AI |
+| sql-formatter | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -342,6 +385,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
+| html-entities | translated and checked by AI |
+| json-to-typescript | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |
@@ -367,7 +412,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Deutsch (`de`)
 
-86 tools are translated.
+97 tools are translated.
 
 | Page or tool | |
 | --- | --- |
@@ -389,6 +434,9 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | errors | translated and checked by AI |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
+| json-schema-errors | translated and checked by AI |
+| json-schema | translated and checked by AI |
+| jsonpath | translated and checked by AI |
 | llm | translated and checked by AI |
 | media | translated and checked by AI |
 | metadata | translated and checked by AI |
@@ -398,6 +446,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ui | translated and checked by AI |
 | video | translated and checked by AI |
 | watermark | translated and checked by AI |
+| xml | translated and checked by AI |
 | categories, shared questions and offline notes | translated and checked by AI |
 | merge-pdf | translated and checked by AI |
 | split-pdf | translated and checked by AI |
@@ -406,7 +455,13 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | images-to-pdf | translated and checked by AI |
 | pdf-to-images | translated and checked by AI |
 | json-formatter | translated and checked by AI |
+| json-query | translated and checked by AI |
+| json-schema-validator | translated and checked by AI |
+| xml-formatter | translated and checked by AI |
 | base64 | translated and checked by AI |
+| url-encoder | translated and checked by AI |
+| regex-tester | translated and checked by AI |
+| diff-checker | translated and checked by AI |
 | word-counter | translated and checked by AI |
 | case-converter | translated and checked by AI |
 | color-converter | translated and checked by AI |
@@ -426,6 +481,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | redact-pdf | translated and checked by AI |
 | protect-pdf | translated and checked by AI |
 | unlock-pdf | translated and checked by AI |
+| csv-viewer | translated and checked by AI |
 | transcribe-audio | translated and checked by AI |
 | translate | translated and checked by AI |
 | object-eraser | translated and checked by AI |
@@ -437,6 +493,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | ask-documents | translated and checked by AI |
 | ai-chat | translated and checked by AI |
 | mcp-tester | translated and checked by AI |
+| yaml-json | translated and checked by AI |
+| sql-formatter | translated and checked by AI |
 | text-cleaner | translated and checked by AI |
 | find-replace | translated and checked by AI |
 | markdown-editor | translated and checked by AI |
@@ -463,6 +521,8 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | searchable-pdf | translated and checked by AI |
 | pdf-to-text | translated and checked by AI |
 | pdf-metadata | translated and checked by AI |
+| html-entities | translated and checked by AI |
+| json-to-typescript | translated and checked by AI |
 | lorem-ipsum | translated and checked by AI |
 | slug-generator | translated and checked by AI |
 | favicon-generator | translated and checked by AI |

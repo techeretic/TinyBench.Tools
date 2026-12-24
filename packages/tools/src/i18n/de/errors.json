@@ -13,5 +13,9 @@
   "downloadChecksum": "Die heruntergeladene Datei passte nicht zu ihrer veröffentlichten Prüfsumme und wurde deshalb verworfen. Versuch es noch einmal.",
   "modelNotOpen": "Das Modell ist nicht geöffnet.",
   "speechNotOpen": "Das Sprachmodell für Audio ist nicht geöffnet.",
-  "captionNotOpen": "Das Modell für Bildbeschreibungen ist nicht geöffnet."
+  "captionNotOpen": "Das Modell für Bildbeschreibungen ist nicht geöffnet.",
+  "tableNotStarted": "Die Datei konnte nicht gelesen werden.",
+  "jsonNotList": "Erwartet wird ein JSON-Array aus Objekten (oder aus Arrays).",
+  "jsonMixedList": "Erwartet wird, dass alle Elemente Objekte sind (oder alle Arrays).",
+  "jsonBroken": "Diese Datei ist kein gültiges JSON. „JSON formatieren“ zeigt, wo der Fehler steckt."
 }

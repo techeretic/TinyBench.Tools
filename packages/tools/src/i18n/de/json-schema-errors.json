@@ -1,0 +1,253 @@
+{
+  "notAllowed": "Hier ist kein Wert erlaubt",
+  "type": "Ein Wert vom Typ {type} wird erwartet",
+  "typeAn": "Ein Wert vom Typ {type} wird erwartet",
+  "typeNull": "null wird erwartet",
+  "typeOf": "Ein Wert vom Typ {types} wird erwartet",
+  "isType": "Der Wert ist vom Typ {type}",
+  "isTypeAn": "Der Wert ist vom Typ {type}",
+  "isNull": "Der Wert ist null",
+  "isTypeOf": "Der Wert ist vom Typ {types}",
+  "notType": "Der Wert ist nicht vom Typ {type}",
+  "notTypeAn": "Der Wert ist nicht vom Typ {type}",
+  "notNull": "Der Wert ist nicht null",
+  "notTypeOf": "Der Wert ist nicht vom Typ {types}",
+  "exactly": "Genau {value} wird erwartet",
+  "isExactly": "Der Wert ist genau {value}",
+  "notExactly": "Der Wert ist nicht {value}",
+  "oneOfValues": "Einer dieser Werte wird erwartet: {values}",
+  "isOneOfValues": "Der Wert ist einer von diesen: {values}",
+  "notOneOfValues": "Der Wert ist keiner von diesen: {values}",
+  "format": "Ein Wert im Format „{format}“ wird erwartet",
+  "isFormat": "Der Wert ist keine Zeichenkette oder hat das Format „{format}“",
+  "notFormat": "Der Wert ist eine Zeichenkette, die nicht das Format „{format}“ hat",
+  "isFormatIf": "Der Wert ist keine Zeichenkette oder hat das Format „{format}“ (falls Formate geprüft werden)",
+  "notFormatIf": "Der Wert ist eine Zeichenkette, die nicht das Format „{format}“ hat (falls Formate geprüft werden)",
+  "failed": "„{keyword}“ ist nicht erfüllt",
+  "less": "Eine Zahl kleiner als {limit} wird erwartet",
+  "isLess": "Der Wert ist keine Zahl oder kleiner als {limit}",
+  "notLess": "Der Wert ist eine Zahl größer oder gleich {limit}",
+  "greater": "Eine Zahl größer als {limit} wird erwartet",
+  "isGreater": "Der Wert ist keine Zahl oder größer als {limit}",
+  "notGreater": "Der Wert ist eine Zahl kleiner oder gleich {limit}",
+  "atMost": "Eine Zahl kleiner oder gleich {limit} wird erwartet",
+  "isAtMost": "Der Wert ist keine Zahl oder kleiner oder gleich {limit}",
+  "notAtMost": "Der Wert ist eine Zahl größer als {limit}",
+  "atLeast": "Eine Zahl größer oder gleich {limit} wird erwartet",
+  "isAtLeast": "Der Wert ist keine Zahl oder größer oder gleich {limit}",
+  "notAtLeast": "Der Wert ist eine Zahl kleiner als {limit}",
+  "multiple": "Ein Vielfaches von {step} wird erwartet",
+  "isMultiple": "Der Wert ist keine Zahl oder ein Vielfaches von {step}",
+  "notMultiple": "Der Wert ist eine Zahl, aber kein Vielfaches von {step}",
+  "stringEmpty": "Eine leere Zeichenkette wird erwartet",
+  "stringMax": {
+    "one": "Eine Zeichenkette mit höchstens einem Zeichen wird erwartet",
+    "other": "Eine Zeichenkette mit höchstens {n} Zeichen wird erwartet"
+  },
+  "isStringEmpty": "Der Wert ist keine Zeichenkette oder leer",
+  "isStringMax": {
+    "one": "Der Wert ist keine Zeichenkette oder hat höchstens ein Zeichen",
+    "other": "Der Wert ist keine Zeichenkette oder hat höchstens {n} Zeichen"
+  },
+  "notStringEmpty": "Der Wert ist eine nicht leere Zeichenkette",
+  "notStringMax": {
+    "one": "Der Wert ist eine Zeichenkette mit mehr als einem Zeichen",
+    "other": "Der Wert ist eine Zeichenkette mit mehr als {n} Zeichen"
+  },
+  "stringSome": "Eine nicht leere Zeichenkette wird erwartet",
+  "stringMin": {
+    "one": "Eine Zeichenkette mit mindestens einem Zeichen wird erwartet",
+    "other": "Eine Zeichenkette mit mindestens {n} Zeichen wird erwartet"
+  },
+  "isStringSome": "Der Wert ist keine leere Zeichenkette",
+  "isStringMin": {
+    "one": "Der Wert ist keine Zeichenkette oder hat mindestens ein Zeichen",
+    "other": "Der Wert ist keine Zeichenkette oder hat mindestens {n} Zeichen"
+  },
+  "notStringSome": "Der Wert ist eine leere Zeichenkette",
+  "notStringMin": {
+    "one": "Der Wert ist eine Zeichenkette mit weniger als einem Zeichen",
+    "other": "Der Wert ist eine Zeichenkette mit weniger als {n} Zeichen"
+  },
+  "pattern": "Eine Zeichenkette, die zum regulären Ausdruck {pattern} passt, wird erwartet",
+  "isPattern": "Der Wert ist keine Zeichenkette oder passt zum regulären Ausdruck {pattern}",
+  "notPattern": "Der Wert ist eine Zeichenkette, die nicht zum regulären Ausdruck {pattern} passt",
+  "eachItem": "Jedes Element erfüllt Folgendes",
+  "eachItemFrom": "Jedes Element ab Index {index} erfüllt Folgendes",
+  "someItem": "Ein Element erfüllt Folgendes",
+  "someItemAny": "Ein Element erfüllt mindestens eine dieser Bedingungen",
+  "someItemFrom": "Ein Element ab Index {index} erfüllt Folgendes",
+  "someItemFromAny": "Ein Element ab Index {index} erfüllt mindestens eine dieser Bedingungen",
+  "hasItem": "Der Wert ist ein Array mit einem Element an Index {index}",
+  "noItem": "Der Wert ist kein Array oder hat kein Element an Index {index}",
+  "arrayEmpty": "Ein leeres Array wird erwartet",
+  "arrayMax": {
+    "one": "Ein Array mit höchstens einem Element wird erwartet",
+    "other": "Ein Array mit höchstens {n} Elementen wird erwartet"
+  },
+  "isArrayEmpty": "Der Wert ist kein Array oder leer",
+  "isArrayMax": {
+    "one": "Der Wert ist kein Array oder hat höchstens ein Element",
+    "other": "Der Wert ist kein Array oder hat höchstens {n} Elemente"
+  },
+  "notArrayEmpty": "Der Wert ist ein nicht leeres Array",
+  "notArrayMax": {
+    "one": "Der Wert ist ein Array mit mehr als einem Element",
+    "other": "Der Wert ist ein Array mit mehr als {n} Elementen"
+  },
+  "arraySome": "Ein nicht leeres Array wird erwartet",
+  "arrayMin": {
+    "one": "Ein Array mit mindestens einem Element wird erwartet",
+    "other": "Ein Array mit mindestens {n} Elementen wird erwartet"
+  },
+  "isArraySome": "Der Wert ist kein leeres Array",
+  "isArrayMin": {
+    "one": "Der Wert ist kein Array oder hat mindestens ein Element",
+    "other": "Der Wert ist kein Array oder hat mindestens {n} Elemente"
+  },
+  "notArraySome": "Der Wert ist ein leeres Array",
+  "notArrayMin": {
+    "one": "Der Wert ist ein Array mit weniger als einem Element",
+    "other": "Der Wert ist ein Array mit weniger als {n} Elementen"
+  },
+  "contains": {
+    "one": "Das Array muss mindestens ein Element wie das folgende enthalten",
+    "other": "Das Array muss mindestens {n} Elemente wie das folgende enthalten"
+  },
+  "containsRange": "Das Array muss zwischen {min} und {max} Elemente wie das folgende enthalten",
+  "containsExactly": {
+    "one": "Das Array muss genau ein Element wie das folgende enthalten",
+    "other": "Das Array muss genau {n} Elemente wie das folgende enthalten"
+  },
+  "containsNone": "Das Array darf kein Element wie das folgende enthalten",
+  "containsMax": {
+    "one": "Das Array darf höchstens ein Element wie das folgende enthalten",
+    "other": "Das Array darf höchstens {n} Elemente wie das folgende enthalten"
+  },
+  "containsSchema": {
+    "one": "Ein Array mit mindestens einem Element, das dem Schema „{keyword}“ entspricht, wird erwartet",
+    "other": "Ein Array mit mindestens {n} Elementen, die dem Schema „{keyword}“ entsprechen, wird erwartet"
+  },
+  "containsSchemaRange": "Ein Array mit {min} bis {max} Elementen, die dem Schema „{keyword}“ entsprechen, wird erwartet",
+  "containsSchemaExactly": {
+    "one": "Ein Array mit genau einem Element, das dem Schema „{keyword}“ entspricht, wird erwartet",
+    "other": "Ein Array mit genau {n} Elementen, die dem Schema „{keyword}“ entsprechen, wird erwartet"
+  },
+  "unique": "Elemente im Array dürfen nicht doppelt vorkommen",
+  "isUnique": "Der Wert ist kein Array oder hat keine doppelten Elemente",
+  "notUnique": "Der Wert ist ein Array mit doppelten Elementen",
+  "objectEmpty": "Ein leeres Objekt wird erwartet",
+  "objectMax": {
+    "one": "Ein Objekt mit höchstens einer Eigenschaft wird erwartet",
+    "other": "Ein Objekt mit höchstens {n} Eigenschaften wird erwartet"
+  },
+  "isObjectEmpty": "Der Wert ist kein Objekt oder leer",
+  "isObjectMax": {
+    "one": "Der Wert ist kein Objekt oder hat höchstens eine Eigenschaft",
+    "other": "Der Wert ist kein Objekt oder hat höchstens {n} Eigenschaften"
+  },
+  "notObjectEmpty": "Der Wert ist ein nicht leeres Objekt",
+  "notObjectMax": {
+    "one": "Der Wert ist ein Objekt mit mehr als einer Eigenschaft",
+    "other": "Der Wert ist ein Objekt mit mehr als {n} Eigenschaften"
+  },
+  "objectSome": "Ein nicht leeres Objekt wird erwartet",
+  "objectMin": {
+    "one": "Ein Objekt mit mindestens einer Eigenschaft wird erwartet",
+    "other": "Ein Objekt mit mindestens {n} Eigenschaften wird erwartet"
+  },
+  "isObjectSome": "Der Wert ist kein leeres Objekt",
+  "isObjectMin": {
+    "one": "Der Wert ist kein Objekt oder hat mindestens eine Eigenschaft",
+    "other": "Der Wert ist kein Objekt oder hat mindestens {n} Eigenschaften"
+  },
+  "notObjectSome": "Der Wert ist ein leeres Objekt",
+  "notObjectMin": {
+    "one": "Der Wert ist ein Objekt mit weniger als einer Eigenschaft",
+    "other": "Der Wert ist ein Objekt mit weniger als {n} Eigenschaften"
+  },
+  "eachMatching": "Jede Eigenschaft, deren Name zu {pattern} passt, erfüllt Folgendes",
+  "someMatching": "Eine Eigenschaft, deren Name zu {pattern} passt, erfüllt Folgendes",
+  "someMatchingAny": "Eine Eigenschaft, deren Name zu {pattern} passt, erfüllt mindestens eine dieser Bedingungen",
+  "noMatching": "Der Wert ist kein Objekt oder hat keine Eigenschaften, deren Name zum regulären Ausdruck {pattern} passt",
+  "hasMatching": "Der Wert ist ein Objekt mit einer Eigenschaft, deren Name zum regulären Ausdruck {pattern} passt",
+  "eachProperty": "Jede Eigenschaft erfüllt Folgendes",
+  "eachOther": "Jede Eigenschaft außer {names} erfüllt Folgendes",
+  "eachUnmatched": "Jede Eigenschaft, deren Name nicht zu {patterns} passt, erfüllt Folgendes",
+  "eachOtherUnmatched": "Jede Eigenschaft außer {names}, deren Name nicht zu {patterns} passt, erfüllt Folgendes",
+  "someProperty": "Eine Eigenschaft erfüllt Folgendes",
+  "someOther": "Eine Eigenschaft außer {names} erfüllt Folgendes",
+  "someUnmatched": "Eine Eigenschaft, deren Name nicht zu {patterns} passt, erfüllt Folgendes",
+  "someOtherUnmatched": "Eine Eigenschaft außer {names}, deren Name nicht zu {patterns} passt, erfüllt Folgendes",
+  "somePropertyAny": "Eine Eigenschaft erfüllt mindestens eine dieser Bedingungen",
+  "someOtherAny": "Eine Eigenschaft außer {names} erfüllt mindestens eine dieser Bedingungen",
+  "someUnmatchedAny": "Eine Eigenschaft, deren Name nicht zu {patterns} passt, erfüllt mindestens eine dieser Bedingungen",
+  "someOtherUnmatchedAny": "Eine Eigenschaft außer {names}, deren Name nicht zu {patterns} passt, erfüllt mindestens eine dieser Bedingungen",
+  "noProperty": "Der Wert ist kein Objekt oder hat keine Eigenschaften",
+  "noOther": "Der Wert ist kein Objekt oder hat keine Eigenschaften außer {names}",
+  "noUnmatched": "Der Wert ist kein Objekt oder alle seine Eigenschaften haben Namen, die zu {patterns} passen",
+  "noOtherUnmatched": "Der Wert ist kein Objekt oder alle seine Eigenschaften außer {names} haben Namen, die zu {patterns} passen",
+  "hasProperty": "Der Wert ist ein Objekt mit mindestens einer Eigenschaft",
+  "hasOther": "Der Wert ist ein Objekt mit einer weiteren Eigenschaft außer {names}",
+  "hasUnmatched": "Der Wert ist ein Objekt mit einer Eigenschaft, deren Name nicht zu {patterns} passt",
+  "hasOtherUnmatched": "Der Wert ist ein Objekt mit einer weiteren Eigenschaft außer {names}, deren Name nicht zu {patterns} passt",
+  "eachName": "Jeder Eigenschaftsname erfüllt Folgendes",
+  "someName": "Ein Eigenschaftsname erfüllt Folgendes",
+  "someNameAny": "Ein Eigenschaftsname erfüllt mindestens eine dieser Bedingungen",
+  "missing": {
+    "one": "Pflichteigenschaft fehlt: {names}",
+    "other": "Pflichteigenschaften fehlen: {names}"
+  },
+  "hasRequired": {
+    "one": "Der Wert ist kein Objekt oder hat die Eigenschaft {names}",
+    "other": "Der Wert ist kein Objekt oder hat die Eigenschaften {names}"
+  },
+  "lacksRequired": {
+    "one": "Der Wert ist ein Objekt ohne die Eigenschaft {names}",
+    "other": "Der Wert ist ein Objekt, dem mindestens eine der Eigenschaften {names} fehlt"
+  },
+  "hasNamed": {
+    "one": "Der Wert ist ein Objekt mit der Eigenschaft {names}",
+    "other": "Der Wert ist ein Objekt mit mindestens einer der Eigenschaften {names}"
+  },
+  "hasNotNamed": {
+    "one": "Der Wert ist kein Objekt oder hat die Eigenschaft {names} nicht",
+    "other": "Der Wert ist kein Objekt oder hat keine der Eigenschaften {names}"
+  },
+  "needs": {
+    "one": "Der Wert ist kein Objekt oder hat die Eigenschaft {names}, wenn er die Eigenschaft {name} hat",
+    "other": "Der Wert ist kein Objekt oder hat die Eigenschaften {names}, wenn er die Eigenschaft {name} hat"
+  },
+  "needsNot": {
+    "one": "Der Wert ist ein Objekt, das die Eigenschaft {name} hat, aber nicht die Eigenschaft {names}",
+    "other": "Der Wert ist ein Objekt, das die Eigenschaft {name} hat, dem aber mindestens eine der Eigenschaften {names} fehlt"
+  },
+  "anyOf": "Der Wert muss mindestens eine dieser Möglichkeiten erfüllen",
+  "oneOf": "Der Wert muss genau eine dieser Möglichkeiten erfüllen",
+  "onlyOneOf": "Der Wert darf nur eine dieser Möglichkeiten erfüllen",
+  "tooManyOf": "Der Wert darf nur eine Möglichkeit erfüllen, erfüllt aber mehrere",
+  "expectOne": "Folgendes muss zutreffen",
+  "expectAll": "Alles Folgende muss zutreffen",
+  "expectSome": "Mindestens eine dieser Bedingungen muss zutreffen",
+  "anyValue": "Jeder Wert ist erlaubt",
+  "trueNone": "Keine dieser Bedingungen trifft zu",
+  "trueExactly": {
+    "one": "Genau eine dieser Bedingungen trifft zu",
+    "other": "Genau {n} dieser Bedingungen treffen zu"
+  },
+  "trueMax": {
+    "one": "Höchstens eine dieser Bedingungen trifft zu",
+    "other": "Höchstens {n} dieser Bedingungen treffen zu"
+  },
+  "trueMin": {
+    "one": "Mindestens eine dieser Bedingungen trifft zu",
+    "other": "Mindestens {n} dieser Bedingungen treffen zu"
+  },
+  "trueRange": "Zwischen {min} und {max} dieser Bedingungen treffen zu",
+  "trueAll": "Alle diese Bedingungen treffen zu",
+  "more": {
+    "one": "Eine weitere wird nicht angezeigt",
+    "other": "{n} weitere werden nicht angezeigt"
+  },
+  "noDetails": "Weitere Einzelheiten werden nicht angezeigt"
+}

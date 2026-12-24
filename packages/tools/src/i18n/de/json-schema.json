@@ -1,0 +1,14 @@
+{
+  "emptySchema": "Das Schema ist leer.",
+  "emptyData": "Die JSON-Daten sind leer.",
+  "emptySamples": "Das Beispiel-JSON ist leer.",
+  "badSchema": "Das Schema ist kein gültiges JSON: {reason} (Zeile {line}, Spalte {column}).",
+  "badData": "Die Daten sind kein gültiges JSON: {reason} (Zeile {line}, Spalte {column}).",
+  "badSamples": "Das Beispiel ist kein gültiges JSON: {reason} (Zeile {line}, Spalte {column}).",
+  "unknownDraft": "Das Schema folgt laut eigener Angabe {uri}, und das kennt dieses Tool nicht. Wähle oben eine Version, um es damit zu prüfen.",
+  "invalid": "Das Schema ist ungültig: {reason}",
+  "notIncluded": "Das Schema verweist auf ein anderes Schema, das nicht enthalten ist. Schemas werden nie heruntergeladen: Kopiere den Teil, den du brauchst, in dieses Schema unter $defs.",
+  "notIncludedUri": "Das Schema verweist auf ein anderes Schema, das nicht enthalten ist ({uri}). Schemas werden nie heruntergeladen: Kopiere den Teil, den du brauchst, in dieses Schema unter $defs.",
+  "rules": "Das Schema hält sich nicht an die Regeln seiner Version. Prüfe die Schlüsselwörter und ihre Werte.",
+  "unusable": "Das Schema konnte nicht verwendet werden: {reason}"
+}

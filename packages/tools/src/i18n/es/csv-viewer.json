@@ -1,0 +1,79 @@
+{
+  "open": "Abrir un archivo",
+  "paste": "Pegar datos",
+  "drop": "Suelta aquí un archivo CSV, TSV o JSON, o <u>elígelo</u>",
+  "dropReplace": "<b>{name}</b> · {size} · suelta otro para reemplazarlo",
+  "pasteLabel": "CSV, TSV o JSON",
+  "delimiter": "Separador",
+  "auto": "Automático",
+  "comma": "Coma",
+  "semicolon": "Punto y coma",
+  "tab": "Tabulación",
+  "pipe": "Barra vertical",
+  "header": "La primera fila es el encabezado",
+  "sample": "Probar con un ejemplo",
+  "parsing": "Leyendo…",
+  "rows": "filas",
+  "columns": "columnas",
+  "isDelimiter": "separador",
+  "source": "origen",
+  "matching": "coinciden",
+  "isComma": "coma",
+  "isSemicolon": "punto y coma",
+  "isTab": "tabulación",
+  "isPipe": "barra vertical",
+  "unclean": {
+    "one": "{n} fila no se pudo leer bien (se muestra lo mejor posible): {problems}",
+    "other": "{n} filas no se pudieron leer bien (se muestran lo mejor posible): {problems}"
+  },
+  "inRow": "Fila {row}: {problem}",
+  "openQuote": "Campo entre comillas sin cerrar",
+  "strayQuote": "Hay texto después de las comillas de cierre de un campo",
+  "filter": "Filtrar filas",
+  "contains": "Contiene…",
+  "inColumn": "En la columna",
+  "allColumns": "Todas las columnas",
+  "table": "Tabla de datos",
+  "sortBy": "Ordenar por {column}",
+  "noRows": "Ninguna fila coincide.",
+  "sortNote": "Haz clic en el nombre de una columna para ordenar (otra vez para invertir el orden y una tercera para restablecerlo). Los números se ordenan como números.",
+  "column": "Columna {number}",
+  "stats": "Estadísticas de la columna",
+  "type": "Tipo",
+  "number": "número",
+  "date": "fecha",
+  "boolean": "booleano",
+  "text": "texto",
+  "empty": "vacía",
+  "values": "Valores",
+  "filled": {
+    "one": "{n} con datos",
+    "other": "{n} con datos"
+  },
+  "blank": {
+    "one": "{n} vacío",
+    "other": "{n} vacíos"
+  },
+  "unique": {
+    "one": "{n} distinto",
+    "other": "{n} distintos"
+  },
+  "minMax": "Mín. / máx.",
+  "meanMedian": "Media / mediana",
+  "sum": "Suma",
+  "earliestLatest": "Primera / última",
+  "common": "Más frecuentes",
+  "notNumbers": {
+    "one": "{n} celda con datos no es un número y no se incluye en estas cifras.",
+    "other": "{n} celdas con datos no son números y no se incluyen en estas cifras."
+  },
+  "cover": {
+    "one": "Las estadísticas corresponden a {n} fila que coincide.",
+    "other": "Las estadísticas corresponden a {n} filas que coinciden."
+  },
+  "exportView": "Exportar esta vista como",
+  "exportAll": "Exportar todas las filas como",
+  "guard": "Hacer que sea seguro abrirlo en hojas de cálculo (las celdas que empiezan por {signs} no se ejecutarán como fórmulas)",
+  "arrays": "Sin fila de encabezado, el JSON se exporta como un array de arrays.",
+  "fileName": "datos"
+}

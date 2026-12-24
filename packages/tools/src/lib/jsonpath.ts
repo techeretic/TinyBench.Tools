@@ -1,4 +1,9 @@
 // JSONPath (RFC 9535): a hand-written parser and evaluator. Filters are parsed, never eval'd.
+import { isRaw, plain } from './json-exact';
+import { messages } from '../i18n';
+import en from '../i18n/en/jsonpath';
+
+const t = messages('jsonpath', en);
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 export type PathPart = string | number;
@@ -48,14 +53,14 @@ class Parser {
   constructor(s: string) { this.s = s; }
   err(msg: string, at = this.p): never { throw new JsonPathError(msg, at); }
   peek(n = 0) { return this.s[this.p + n] ?? ''; }
-  eat(t: string) { if (this.s.startsWith(t, this.p)) { this.p += t.length; return true; } return false; }
-  expect(t: string, what = `“${t}”`) { if (!this.eat(t)) this.err(`Expected ${what}.`); }
+  eat(sign: string) { if (this.s.startsWith(sign, this.p)) { this.p += sign.length; return true; } return false; }
+  expect(sign: string) { if (!this.eat(sign)) this.err(t('expected', { what: sign })); }
   ws() { while (/[ \t\n\r]/.test(this.peek())) this.p++; }
 
   query(): Query {
-    if (!this.eat('$')) this.err(/^[ \t\n\r]/.test(this.s) ? 'No spaces are allowed before $.' : 'A JSONPath query starts with $.');
+    if (!this.eat('$')) this.err(/^[ \t\n\r]/.test(this.s) ? t('spaceBefore') : t('start'));
     const q = this.segments('$');
-    if (this.p < this.s.length) this.err(/^[ \t\n\r]+$/.test(this.s.slice(this.p)) ? 'No spaces are allowed at the end.' : `Unexpected “${this.peek()}”.`);
+    if (this.p < this.s.length) this.err(/^[ \t\n\r]+$/.test(this.s.slice(this.p)) ? t('spaceAfter') : t('unexpected', { what: this.peek() }));
     return q;
   }
 
@@ -77,7 +82,7 @@ class Parser {
     if (this.eat('*')) return [{ k: 'wild' }];
     if (desc && this.peek() === '[') return this.bracket();
     const m = /^[A-Za-z_\u0080-\uffff][A-Za-z0-9_\u0080-\uffff]*/.exec(this.s.slice(this.p));
-    if (!m) this.err(desc ? 'Expected a name, * or [ after “..”.' : 'Expected a name or * after “.”.');
+    if (!m) this.err(desc ? t('afterDots') : t('afterDot'));
     this.p += m[0].length;
     return [{ k: 'name', name: m[0] }];
   }
@@ -90,7 +95,7 @@ class Parser {
       sels.push(this.selector());
       this.ws();
       if (this.eat(']')) return sels;
-      if (!this.eat(',')) this.err('Expected “,” or “]”.');
+      if (!this.eat(',')) this.err(t('expectedEither', { a: ',', b: ']' }));
     }
   }
 
@@ -99,25 +104,25 @@ class Parser {
     if (c === "'" || c === '"') return { k: 'name', name: this.string() };
     if (this.eat('*')) return { k: 'wild' };
     if (this.eat('?')) { this.ws(); return { k: 'filter', e: this.or() }; }
-    const start = this.int(true);
+    const start = this.int();
     this.ws();
     if (this.peek() !== ':') {
-      if (start === undefined) this.err('Expected a name, index, slice, * or ? filter.');
+      if (start === undefined) this.err(t('selector'));
       return { k: 'index', i: start };
     }
     this.p++; this.ws();
-    const end = this.int(true);
+    const end = this.int();
     this.ws();
     let step: number | undefined;
-    if (this.eat(':')) { this.ws(); step = this.int(true); }
+    if (this.eat(':')) { this.ws(); step = this.int(); }
     return { k: 'slice', start, end, step };
   }
 
-  int(optional: boolean): number | undefined {
+  int(): number | undefined {
     const m = /^(0|-?[1-9][0-9]*)/.exec(this.s.slice(this.p));
-    if (!m) { if (/^-?0[0-9]|^-0/.test(this.s.slice(this.p))) this.err('Indexes can’t have leading zeros or be -0.'); if (optional) return undefined; this.err('Expected an integer.'); }
+    if (!m) { if (/^-?0[0-9]|^-0/.test(this.s.slice(this.p))) this.err(t('indexZeros')); return undefined; }
     const n = Number(m[0]);
-    if (Math.abs(n) > MAX_INT) this.err('Index out of range.');
+    if (Math.abs(n) > MAX_INT) this.err(t('indexRange'));
     this.p += m[0].length;
     return n;
   }
@@ -127,7 +132,7 @@ class Parser {
     let out = '';
     for (;;) {
       const c = this.peek();
-      if (c === '') this.err('Unterminated string.', at);
+      if (c === '') this.err(t('openString'), at);
       this.p++;
       if (c === q) return out;
       if (c === '\\') {
@@ -136,17 +141,17 @@ class Parser {
         if (e in simple) out += simple[e];
         else if (e === q) out += q;
         else if (e === 'u') {
-          const hex = () => { const h = this.s.slice(this.p, this.p + 4); if (!/^[0-9a-fA-F]{4}$/.test(h)) this.err('Bad \\u escape.'); this.p += 4; return parseInt(h, 16); };
+          const hex = () => { const h = this.s.slice(this.p, this.p + 4); if (!/^[0-9a-fA-F]{4}$/.test(h)) this.err(t('badEscape', { escape: '\\u' })); this.p += 4; return parseInt(h, 16); };
           const hi = hex();
           if (hi >= 0xd800 && hi <= 0xdbff) {
-            if (!this.eat('\\u')) this.err('Unpaired surrogate in \\u escape.');
-            const lo = hex(); if (lo < 0xdc00 || lo > 0xdfff) this.err('Unpaired surrogate in \\u escape.');
+            if (!this.eat('\\u')) this.err(t('surrogate', { escape: '\\u' }));
+            const lo = hex(); if (lo < 0xdc00 || lo > 0xdfff) this.err(t('surrogate', { escape: '\\u' }));
             out += String.fromCharCode(hi, lo);
-          } else if (hi >= 0xdc00 && hi <= 0xdfff) this.err('Unpaired surrogate in \\u escape.');
+          } else if (hi >= 0xdc00 && hi <= 0xdfff) this.err(t('surrogate', { escape: '\\u' }));
           else out += String.fromCharCode(hi);
-        } else this.err(`Unknown escape \\${e}.`);
+        } else this.err(t('unknownEscape', { escape: `\\${e}` }));
       } else {
-        if (c < ' ') this.err('Control characters must be escaped in strings.');
+        if (c < ' ') this.err(t('controlChar'));
         out += c;
       }
     }
@@ -169,9 +174,9 @@ class Parser {
       this.ws();
       if (this.eat('(')) { this.ws(); const e = this.or(); this.ws(); this.expect(')'); return { k: 'not', e }; }
       const e = this.primary();
-      if (e.k === 'lit') this.err('“!” must be followed by a query, function or (…).', at);
+      if (e.k === 'lit') this.err(t('notWhat'), at);
       const save = this.p; this.ws();
-      if (/^(==|!=|<=|>=|<|>)/.test(this.s.slice(this.p))) this.err('“!” can’t negate a comparison; wrap it in parentheses: !(a == b).', at);
+      if (/^(==|!=|<=|>=|<|>)/.test(this.s.slice(this.p))) this.err(t('notCompare', { example: '!(a == b)' }), at);
       this.p = save;
       return { k: 'not', e: this.asTest(e, at) };
     }
@@ -188,13 +193,13 @@ class Parser {
 
   asTest(e: Comparable, at: number): Expr {
     if (e.k === 'q') return { k: 'exists', q: e.q };
-    if (e.k === 'fn') { if (FN[e.name].ret === 'value') this.err(`${e.name}() returns a value; compare it, e.g. ${e.name}(…) > 0.`, at); return { k: 'fntest', f: e }; }
-    this.err('A literal on its own isn’t a test; compare it with something.', at);
+    if (e.k === 'fn') { if (FN[e.name].ret === 'value') this.err(t('returnsValue', { call: `${e.name}()`, example: `${e.name}(…) > 0` }), at); return { k: 'fntest', f: e }; }
+    this.err(t('literalAlone'), at);
   }
 
   comparable(e: Comparable, at: number): Comparable {
-    if (e.k === 'q' && !singular(e.q)) this.err('Only a singular query (one name or index per step) can be compared.', at);
-    if (e.k === 'fn' && FN[e.name].ret !== 'value') this.err(`${e.name}() is a test, not a value, so it can’t be compared.`, at);
+    if (e.k === 'q' && !singular(e.q)) this.err(t('notSingular'), at);
+    if (e.k === 'fn' && FN[e.name].ret !== 'value') this.err(t('isTest', { call: `${e.name}()` }), at);
     return e;
   }
 
@@ -204,7 +209,7 @@ class Parser {
     if (c === "'" || c === '"') return { k: 'lit', v: this.string() };
     const num = /^-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][-+]?[0-9]+)?/.exec(this.s.slice(this.p));
     if (num && (c === '-' || /[0-9]/.test(c))) {
-      if (/^-?0[0-9]/.test(this.s.slice(this.p))) this.err('Numbers can’t have leading zeros.');
+      if (/^-?0[0-9]/.test(this.s.slice(this.p))) this.err(t('numberZeros'));
       this.p += num[0].length; return { k: 'lit', v: Number(num[0]) };
     }
     for (const [w, v] of [['true', true], ['false', false], ['null', null]] as const) {
@@ -213,7 +218,7 @@ class Parser {
     const fn = /^[a-z][a-z0-9_]*/.exec(this.s.slice(this.p));
     if (fn && this.s[this.p + fn[0].length] === '(') {
       const at = this.p;
-      if (!(fn[0] in FN)) this.err(`Unknown function ${fn[0]}(). Available: length, count, match, search, value.`);
+      if (!(fn[0] in FN)) this.err(t('unknownFunction', { call: `${fn[0]}()`, names: Object.keys(FN).join(', ') }));
       const name = fn[0] as FnName;
       this.p += fn[0].length + 1;
       const args: Arg[] = [];
@@ -224,18 +229,18 @@ class Parser {
           const aAt = this.p;
           const want = FN[name].args[args.length];
           const a = this.primary();
-          if (want === 'nodes') { if (a.k !== 'q') this.err(`${name}() takes a query.`, aAt); args.push({ k: 'nodes', q: a.q }); }
+          if (want === 'nodes') { if (a.k !== 'q') this.err(t('takesQuery', { call: `${name}()` }), aAt); args.push({ k: 'nodes', q: a.q }); }
           else if (want === 'value') args.push(this.comparable(a, aAt));
-          else this.err(`${name}() takes ${FN[name].args.length} argument${FN[name].args.length > 1 ? 's' : ''}.`, aAt);
+          else this.err(t('arguments', { call: `${name}()`, n: FN[name].args.length }), aAt);
           this.ws();
           if (this.eat(')')) break;
-          this.expect(',', '“,” or “)”');
+          if (!this.eat(',')) this.err(t('expectedEither', { a: ',', b: ')' }));
         }
       }
-      if (args.length !== FN[name].args.length) this.err(`${name}() takes ${FN[name].args.length} argument${FN[name].args.length > 1 ? 's' : ''}.`, at);
+      if (args.length !== FN[name].args.length) this.err(t('arguments', { call: `${name}()`, n: FN[name].args.length }), at);
       return { k: 'fn', name, args };
     }
-    this.err(c ? `Unexpected “${c}” in filter.` : 'Filter ended early.');
+    this.err(c ? t('inFilter', { what: c }) : t('filterEnd'));
   }
 }
 
@@ -248,7 +253,7 @@ export function parse(query: string): Query { return new Parser(query).query(); 
 const NOTHING = Symbol('nothing');
 type Val = Json | typeof NOTHING;
 
-const isObj = (v: Json): v is { [k: string]: Json } => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isObj = (v: Json): v is { [k: string]: Json } => typeof v === 'object' && v !== null && !Array.isArray(v) && !isRaw(v);
 
 function children(n: Match): Match[] {
   if (Array.isArray(n.value)) return n.value.map((v, i) => ({ value: v, path: [...n.path, i] }));
@@ -289,15 +294,16 @@ function run(q: Query, current: Json, root: Json): Match[] {
   let nodes: Match[] = [{ value: q.root === '$' ? root : current, path: [] }];
   for (const seg of q.segs) {
     const next: Match[] = [];
-    for (const n of nodes) for (const d of seg.desc ? descendants(n) : [n]) for (const s of seg.sels) next.push(...select(s, d, root));
+    for (const n of nodes) for (const d of seg.desc ? descendants(n) : [n]) for (const s of seg.sels) for (const m of select(s, d, root)) next.push(m); // not push(...): a long list is too many arguments
     nodes = next;
   }
   return nodes;
 }
 
-function deepEq(a: Json, b: Json): boolean {
+function deepEq(x: Json, y: Json): boolean {
+  const a = plain(x), b = plain(y);
   if (a === b) return true;
-  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => deepEq(x, b[i]));
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => deepEq(v, b[i]));
   if (isObj(a) && isObj(b)) { const ka = Object.keys(a); return ka.length === Object.keys(b).length && ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && deepEq(a[k], b[k])); }
   return false;
 }
@@ -324,7 +330,7 @@ function iregexp(src: string, whole: boolean): RegExp | null {
 
 function valueOf(c: Comparable, cur: Json, root: Json): Val {
   if (c.k === 'lit') return c.v;
-  if (c.k === 'q') { const r = run(c.q, cur, root); return r.length === 1 ? r[0].value : NOTHING; }
+  if (c.k === 'q') { const r = run(c.q, cur, root); return r.length === 1 ? plain(r[0].value) : NOTHING; }
   return call(c, cur, root) as Val;
 }
 
@@ -334,7 +340,7 @@ function call(f: Comparable & { k: 'fn' }, cur: Json, root: Json): Val | boolean
   switch (f.name) {
     case 'length': { const v = arg(0); if (typeof v === 'string') return [...v].length; if (Array.isArray(v)) return v.length; if (v !== NOTHING && isObj(v)) return Object.keys(v).length; return NOTHING; }
     case 'count': return nodes(0).length;
-    case 'value': { const n = nodes(0); return n.length === 1 ? n[0].value : NOTHING; }
+    case 'value': { const n = nodes(0); return n.length === 1 ? plain(n[0].value) : NOTHING; }
     case 'match': case 'search': {
       const s = arg(0), re = arg(1);
       if (typeof s !== 'string' || typeof re !== 'string') return false;
