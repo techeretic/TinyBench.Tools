@@ -243,7 +243,7 @@ export function xmlToJson(doc: Document, o: ToJsonOptions = TO_JSON_DEFAULTS): s
 }
 
 const validName = (k: string) => {
-  let s = k.replace(/[^\p{L}\p{N}_.:-]/gu, '_'); // "dirección" is a name in XML too
+  let s = k.replace(/[^\p{L}\p{N}\p{M}_.:-]/gu, '_'); // "dirección" is a name in XML too, also written with its accent as a separate mark
   if (!/^[\p{L}_:]/u.test(s)) s = '_' + s;
   return s;
 };

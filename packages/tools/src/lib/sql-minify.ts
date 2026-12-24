@@ -4,6 +4,10 @@
 const BACKSLASH = new Set(['mysql', 'mariadb', 'bigquery', 'spark', 'snowflake']);
 const HASH = new Set(['mysql', 'mariadb', 'bigquery']);
 const BRACKETS = new Set(['transactsql', 'sqlite']);
+/** MySQL and MariaDB read "--" as a comment only when white space follows: 5--3 is 5 + 3. */
+const DASH_SPACE = new Set(['mysql', 'mariadb']);
+/** Snowflake also starts a comment with //. */
+const SLASHES = new Set(['snowflake']);
 
 export function minifySql(sql: string, dialect = 'sql'): string {
   let out = '';
@@ -11,7 +15,8 @@ export function minifySql(sql: string, dialect = 'sql'): string {
   let space = false;
   while (i < sql.length) {
     const c = sql[i];
-    if ((c === '-' && sql[i + 1] === '-') || (c === '#' && HASH.has(dialect))) { while (i < sql.length && sql[i] !== '\n') i++; space = true; continue; }
+    const dash = c === '-' && sql[i + 1] === '-' && (!DASH_SPACE.has(dialect) || i + 2 >= sql.length || /[\s\x00-\x1f]/.test(sql[i + 2]));
+    if (dash || (c === '/' && sql[i + 1] === '/' && SLASHES.has(dialect)) || (c === '#' && HASH.has(dialect))) { while (i < sql.length && sql[i] !== '\n') i++; space = true; continue; }
     // A comment, but not a hint: the database reads those ("/*+ INDEX(t) */", and "/*!40101 … */" in MySQL).
     if (c === '/' && sql[i + 1] === '*' && !/[+!]/.test(sql[i + 2] ?? '')) { const end = sql.indexOf('*/', i + 2); i = end < 0 ? sql.length : end + 2; space = true; continue; }
     if (/\s/.test(c)) { space = true; i++; continue; }

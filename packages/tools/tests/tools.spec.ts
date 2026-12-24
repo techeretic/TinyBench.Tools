@@ -75,6 +75,11 @@ test('SQL minify knows the dialect’s comments and quotes', async () => {
   expect(minifySql('select $1 , $2', 'postgresql')).toBe('select $1,$2');
   expect(minifySql('select [a  b]\nfrom t', 'transactsql')).toBe('select [a  b] from t');
   expect(minifySql('select /*+ FULL(t) */ a /* no */ from t', 'plsql')).toBe('select /*+ FULL(t) */ a from t');
+  // MySQL needs white space after "--", so 5--3 is 5 + 3; Snowflake has // comments; elsewhere // is two slashes.
+  expect(minifySql('select 5--3 from t -- why\n, 2', 'mysql')).toBe('select 5--3 from t,2');
+  expect(minifySql('select 5--3 from t', 'postgresql')).toBe('select 5');
+  expect(minifySql('select 1 // one\nfrom t', 'snowflake')).toBe('select 1 from t');
+  expect(minifySql('select 4 // 2 from t', 'postgresql')).toBe('select 4 // 2 from t');
 });
 
 test('HTML entities: line breaks and spaces written as entities are kept', async ({ page }) => {

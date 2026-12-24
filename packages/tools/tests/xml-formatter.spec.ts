@@ -195,3 +195,10 @@ test('names and numbers survive between XML and JSON', async ({ page }) => {
   await setXml(page, '<a><constructor>1</constructor></a>');
   await expect(out(page)).toHaveValue('{\n  "a": {\n    "constructor": "1"\n  }\n}\n');
 });
+
+test('a name with an accent written as a separate mark keeps it', async ({ page }) => {
+  await openTool(page, 'xml-formatter');
+  await page.getByRole('radio', { name: 'JSON → XML' }).click();
+  await page.getByLabel('JSON', { exact: true }).fill(JSON.stringify({ 'direccio\u0301n': 'x' }));
+  await expect(out(page)).toHaveValue('<?xml version="1.0" encoding="UTF-8"?>\n<direccio\u0301n>x</direccio\u0301n>\n');
+});
