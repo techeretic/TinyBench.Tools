@@ -3013,7 +3013,7 @@ test('ai-chat', async ({ page, errors }) => {
     await clean(page, ...ok, ...more);
   };
   await expect(input).toHaveAttribute('placeholder', /Ádd áñ ÁPÍ kéý ábóvé/);
-  await expect(page.getByTestId('network-note')).toContainText('ýóúr mésságés');
+  await expect(page.getByTestId('network-note')).toContainText('thé whólé çhát úp tó thát póíñt');
   await expect(tool).toContainText('Ýóúr çháts áré képt íñ thís brówsér');
   await check();
   await page.locator('.ai-settings summary').click();
@@ -3112,6 +3112,13 @@ test('ai-chat', async ({ page, errors }) => {
   await page.evaluate(() => localStorage.removeItem('pa:ai:profiles'));
   await page.addInitScript(() => localStorage.removeItem('pa:ai:profiles'));
   await openInTestLanguage(page, 'ai-chat');
+  // The open chat's connection is gone with them: it says so, and the next message needs a choice and a key again.
+  await expect(page.getByTestId('ai-moved')).toContainText('Çhóósé óñé ábóvé');
+  await check();
+  await page.locator('#ai-profile').selectOption({ label: 'Anthropic' });
+  await page.locator('#ai-key').fill('k');
+  await expect(page.getByTestId('ai-moved')).toContainText('Thís çhát wás stártéd wíth áñóthér çóññéçtíóñ');
+  await check();
   await say();
   await expect(failed).toContainText('áççépts brówsér çálls');
   await check();
