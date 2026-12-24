@@ -3,7 +3,6 @@
 // Counts come from the registry or git (src/lib/added.ts), never typed in.
 import { categories } from '@pshetye/tools/registry';
 import { launchTools, LAUNCHED } from '../lib/added';
-import { GAMES_COUNT } from '../lib/games';
 
 export interface Entry {
   /** ISO date-time, from the commit that shipped it. */
@@ -322,7 +321,8 @@ const list: Entry[] = [
   {
     date: '2026-12-08T03:41:51Z',
     title: 'Games on prathamesh.tools',
-    text: `The home page and footer link to ${GAMES_COUNT} quick games by the same maker, including a daily word puzzle and a daily Sudoku.`,
+    // 12 is how many there were that day.
+    text: 'The home page and footer link to 12 quick games by the same maker, including a daily word puzzle and a daily Sudoku.',
   },
   {
     date: '2026-12-08T03:38:04Z',
