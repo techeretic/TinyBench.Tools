@@ -39,6 +39,23 @@ test('every token is "not verified" until its signature matches', async ({ page 
   await expect(status).toContainText('can’t check RS256 signatures');
 });
 
+test('a token with extra parts is not one that can match', async ({ page }) => {
+  await openTool(page, 'jwt-decoder');
+  await page.getByLabel(/^Verify signature/).fill('right');
+  await page.getByLabel('Token').fill(`${sign(unsigned('HS256'), 'right')}.extra`);
+  await expect(page.locator('.tool-root .error')).toContainText('three parts');
+  await expect(page.getByTestId('jwt-status')).toHaveCount(0);
+});
+
+test('without a secure page, a signature is called unchecked, not wrong', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(Crypto.prototype, 'subtle', { get: () => undefined }));
+  await openTool(page, 'jwt-decoder');
+  await page.getByLabel('Token').fill(sign(unsigned('HS256'), 'right'));
+  await expect(page.getByTestId('jwt-status')).toContainText('Decoded, not verified.');
+  await expect(page.getByTestId('jwt-status')).toContainText('can’t be checked here');
+  await expect(page.getByLabel(/^Verify signature/)).toBeDisabled();
+});
+
 for (const scheme of ['light', 'dark'] as const) {
   test(`accessibility (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });

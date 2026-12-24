@@ -6,7 +6,7 @@ import { downloadBlob, Dropzone, formatBytes } from '../../components/ui';
 import { Button, ColorInput, ErrorText, Field, Note, Panel, Row, Slider, Stack } from '../../components/ds';
 import {
   DEFAULT_PATTERN, FORMATS, MAX_STEPS, PLACES, STARTERS, STEP_INFO, STEP_KINDS, decodeShare, deleteRecipe, detailsSummary,
-  encodeShare, fits, loadSaved, makeStep, parseRecipe, recipeJson, saveRecipe, type Recipe, type Step, type StepKind,
+  encodeShare, fits, loadSaved, makeStep, openRecipe, parseRecipe, recipeJson, saveRecipe, type Recipe, type Step, type StepKind,
 } from '../../lib/flow';
 import { runBatch, zipResults, type ItemState } from '../../lib/flow-run';
 import { uniqueNames } from '../../lib/watermark';
@@ -79,7 +79,7 @@ export default function ImageFlows() {
     const fromLink = () => {
       try {
         const shared = decodeShare(location.hash);
-        if (shared) { setRecipe(shared); setError(''); setSay(`Loaded the shared flow “${shared.name}”. Drop photos, then press Run.`); }
+        if (shared) { load(shared); setSay(`Loaded the shared flow “${shared.name}”. Drop photos, then press Run.`); }
       } catch (e) { setError((e as Error).message); }
     };
     fromLink();
@@ -88,6 +88,8 @@ export default function ImageFlows() {
   }, []);
 
   const edit = (r: Partial<Recipe>) => { setRecipe((cur) => ({ ...cur, ...r })); setItems((cur) => cur.map((i) => ({ ...i, s: { state: 'waiting' } }))); };
+  /** Another recipe (a link, a file): what an earlier one made, or is still making, must not be offered as its result. */
+  const load = (r: Recipe) => { abort.current?.abort(); abort.current = null; setRunning(false); edit(r); setError(''); };
   const label = (s: Step) => STEP_INFO[s.kind].label;
 
   const addFiles = (files: File[]) => {
@@ -106,7 +108,8 @@ export default function ImageFlows() {
     setSay(`Running ${recipe.name} on ${items.length} photo${items.length === 1 ? '' : 's'}…`);
     const files = items.map((i) => i.file);
     const states: ItemState[] = files.map(() => ({ state: 'waiting' }));
-    await runBatch(files, recipe, (i, s) => { states[i] = s; setItems((cur) => cur.map((it, j) => (j === i ? { ...it, s } : it))); }, ctl.signal);
+    await runBatch(files, recipe, (i, s) => { if (abort.current !== ctl) return; states[i] = s; setItems((cur) => cur.map((it, j) => (j === i ? { ...it, s } : it))); }, ctl.signal);
+    if (abort.current !== ctl) return; // another recipe was loaded meanwhile
     const done = states.filter((s) => s.state === 'done').length, failed = states.filter((s) => s.state === 'failed').length;
     setSay(ctl.signal.aborted ? `Cancelled. ${done} of ${files.length} finished.` : `Done: ${done} of ${files.length} photos${failed ? `, ${failed} failed` : ''}.`);
     setRunning(false);
@@ -135,7 +138,7 @@ export default function ImageFlows() {
   };
   const exportJson = () => downloadBlob(new Blob([JSON.stringify(recipeJson(recipe), null, 2)], { type: 'application/json' }), `${recipe.name.replace(/[^\w-]+/g, '-').toLowerCase() || 'flow'}.flow.json`);
   const importJson = async (f: File) => {
-    try { const r = parseRecipe(JSON.parse(await f.text())); setRecipe(r); setError(''); setSay(`Imported “${r.name}” with ${r.steps.length} step${r.steps.length === 1 ? '' : 's'}.`); }
+    try { const r = openRecipe(JSON.parse(await f.text())); load(r); setSay(`Imported “${r.name}” with ${r.steps.length} step${r.steps.length === 1 ? '' : 's'}.`); }
     catch (e) { setError(e instanceof SyntaxError ? 'This file is not valid JSON.' : (e as Error).message); }
   };
   const share = async () => {

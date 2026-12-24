@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { test, expect, openFlow, FIXTURES, download, imageSize, jpegMarkers, unzip } from './helpers';
 import { imageExif } from '../src/lib/photo-denoise';
-import { hasGps, readTiff } from '../src/lib/photo-exif';
-import { decodeShare, encodeShare, outputName, parseRecipe, STARTERS } from '../src/lib/flow';
+import { hasGps, readTiff, writeTiff } from '../src/lib/photo-exif';
+import { decodeShare, encodeShare, openRecipe, outputName, parseRecipe, STARTERS } from '../src/lib/flow';
 
 const hasExif = (b: Uint8Array) => Buffer.from(b).includes('Exif\0\0', 0, 'latin1');
 const gpsIn = (b: Uint8Array) => { const t = imageExif(b); return hasGps(t ? readTiff(t) : null); };
@@ -103,4 +103,64 @@ test('keeps going past a broken file', async ({ page }) => {
   await page.getByRole('button', { name: 'Run on 2 photos' }).click();
   await expect(page.getByRole('status')).toHaveText('Done: 1 of 2 photos, 1 failed.');
   await expect(page.getByText('can’t open this file as an image')).toBeVisible();
+});
+
+const RESIZE = { v: 1, name: 'Only resize', output: { pattern: '{name}-out' }, steps: [{ kind: 'resize', options: { w: 400, h: 0 } }] };
+const STRIP = { ...RESIZE, name: 'Remove details', steps: [...RESIZE.steps, { kind: 'strip', options: { what: 'all' } }] };
+
+for (const how of ['link', 'file'] as const) {
+  test(`a flow loaded from a ${how} doesn’t offer the results of the one before it`, async ({ page }) => {
+    await openFlow(page, 'image-flows', '#' + encodeShare(parseRecipe(RESIZE)));
+    await page.locator('input[type=file][accept="image/*"]').setInputFiles(FIXTURES + 'gps.jpg');
+    await page.getByRole('button', { name: 'Run on 1 photo' }).click();
+    await expect(page.getByRole('button', { name: 'Download', exact: true })).toBeVisible();
+    if (how === 'link') await page.evaluate((h) => { location.hash = h; }, encodeShare(parseRecipe(STRIP)));
+    else await page.getByLabel('Import a flow (JSON)').setInputFiles({ name: 'f.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(STRIP)) });
+    await expect(page.getByLabel('Flow name')).toHaveValue('Remove details');
+    await expect(page.getByText('Photo details (camera, date, location) are removed.')).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Download/ })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Run on 1 photo' }).click();
+    const out = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).click());
+    expect(hasExif(new Uint8Array(readFileSync(out.path)))).toBe(false);
+  });
+}
+
+test('a link opened during a run stops it, and nothing it made is offered', async ({ page }) => {
+  await openFlow(page, 'image-flows', '#' + encodeShare(parseRecipe(RESIZE)));
+  // Hold the photo open until the other flow is there.
+  await page.evaluate(() => {
+    const real = window.createImageBitmap.bind(window) as (...a: unknown[]) => Promise<ImageBitmap>;
+    const w = window as unknown as { go: () => void; createImageBitmap: unknown };
+    const gate = new Promise<void>((r) => { w.go = r; });
+    w.createImageBitmap = async (...a: unknown[]) => { await gate; return real(...a); };
+  });
+  await page.locator('input[type=file][accept="image/*"]').setInputFiles(FIXTURES + 'gps.jpg');
+  await page.getByRole('button', { name: 'Run on 1 photo' }).click();
+  await expect(page.getByText('Working…')).toBeVisible();
+  await page.evaluate((h) => { location.hash = h; }, encodeShare(parseRecipe(STRIP)));
+  await expect(page.getByLabel('Flow name')).toHaveValue('Remove details');
+  await page.evaluate(() => (window as unknown as { go: () => void }).go());
+  await expect(page.getByRole('button', { name: 'Run on 1 photo' })).toBeEnabled();
+  await page.waitForTimeout(1000); // time for the old run to finish, if it were still going
+  await expect(page.getByRole('button', { name: /^Download/ })).toHaveCount(0);
+  await expect(page.getByText('Waiting')).toBeVisible();
+});
+
+test('a link or file with a step that would be left out is refused', async ({ page }) => {
+  const odd = { ...RESIZE, name: 'Odd', steps: [...RESIZE.steps, { kind: 'strip-everything' }] };
+  expect(() => openRecipe(odd)).toThrow(/doesn’t know/);
+  expect(() => openRecipe({ ...RESIZE, steps: Array(21).fill(RESIZE.steps[0]) })).toThrow(/more than 20 steps/);
+  await openFlow(page, 'image-flows', '#r=' + Buffer.from(JSON.stringify(odd)).toString('base64url'));
+  await expect(page.getByText(/has a step that this page doesn’t know, so it wasn’t loaded/)).toBeVisible();
+  await expect(page.getByLabel('Flow name')).toHaveValue('Web-ready photos');
+});
+
+test('removing only the location also removes the blocks inside EXIF that can name a place', () => {
+  const text = (tag: number, s: string) => ({ tag, type: 1, count: s.length, bytes: new TextEncoder().encode(s) });
+  const exif = { le: true, ifd0: [text(0x010f, 'Maker'), text(0x02bc, '<exif:GPSLatitude>48,51N'), text(0x83bb, 'City: Paris'), text(0x8649, 'Paris too')], exif: [text(0x02bc, 'also Paris')], gps: [] };
+  const latin = (b: Uint8Array) => Buffer.from(b).toString('latin1');
+  const without = writeTiff(exif, { dropGps: true });
+  expect(latin(without)).not.toMatch(/GPS|Paris/);
+  expect(readTiff(without)!.ifd0.map((e) => e.tag)).toEqual([0x010f]);
+  expect(latin(writeTiff(exif, { dropGps: false }))).toMatch(/GPSLatitude[\s\S]*Paris/);
 });
