@@ -3843,7 +3843,7 @@
         },
         {
           "q": "¿Cómo se muestran los números negativos?",
-          "a": "Con «Cualquier tamaño», las demás bases llevan un signo menos. Si eliges un tamaño, los números negativos se muestran con su patrón de bits en complemento a dos, tal como los guarda un ordenador; si escribes un patrón con el bit más alto a 1, se lee como negativo cuando está activado «Con signo»."
+          "a": "Con «Cualquier tamaño», las demás bases llevan un signo menos. Si eliges un tamaño, los números negativos se muestran con su patrón de bits en complemento a dos, tal como los guarda un dispositivo; si escribes un patrón con el bit más alto a 1, se lee como negativo cuando está activado «Con signo»."
         },
         "privacy"
       ]

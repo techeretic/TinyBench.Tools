@@ -52,7 +52,7 @@
   "onlyHttp": "Seules les URL {http} et {https} peuvent être demandées.",
   "badUrl": "Cette URL n’est pas valide.",
   "noUrl": "Saisissez une URL.",
-  "emptySecret": "{name} : la valeur est vide (les identifiants ne sont pas enregistrés, sauf si vous l’activez), rien n’est donc envoyé.",
+  "emptySecret": "{name} : la valeur est vide (les identifiants ne sont pas enregistrés, sauf si vous l’activez), cet en-tête est donc omis.",
   "badHeader": "« {name} » n’est pas un nom d’en-tête valide.",
   "forbiddenLeftOut": "Les navigateurs ne laissent pas les pages définir {name} ; il est ignoré.",
   "bodyLeftOut": "Dans un navigateur, les requêtes {method} ne peuvent pas avoir de corps ; il est ignoré.",

@@ -28,7 +28,7 @@
     "one": "a cada {n} minuto",
     "other": "a cada {n} minutos"
   },
-  "onTheHour": "em ponto",
+  "onTheHour": "no início da hora",
   "minutePast": {
     "one": "no minuto {n}",
     "other": "no minuto {n}"

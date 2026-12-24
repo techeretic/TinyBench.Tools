@@ -3,5 +3,5 @@
   "noUrl": "Aucune URL trouvée dans la commande.",
   "ignored": "Option ignorée : {option}",
   "bodyFile": "Le corps vient du fichier {file}, que cette page ne peut pas lire : mettez son contenu à la place de {value}.",
-  "fileParts": "Les fichiers envoyés ({option}) sont remplacés par des repères : choisissez le fichier dans le code."
+  "fileParts": "Les fichiers envoyés ({option}) sont remplacés par des espaces réservés : choisissez le fichier dans le code."
 }

@@ -50,7 +50,7 @@ function SAID(): Record<string, Record<string, string>> {
     },
     'pt-BR': {
       '0 9 * * 1-5': 'Às 09:00, de segunda-feira a sexta-feira',
-      '0 */6 * * *': 'Em ponto, a cada 6 horas, todos os dias',
+      '0 */6 * * *': 'No início da hora, a cada 6 horas, todos os dias',
       '5 */3 1-7 2 1-5': 'No minuto 5, a cada 3 horas, do dia 1 ao 7 do mês e de segunda-feira a sexta-feira, somente em fevereiro',
       '0 9,12 1,15 4,8 1,3': 'Às 09:00 e 12:00, nos dias 1 e 15 do mês e nestes dias: segunda-feira e quarta-feira, somente nestes meses: abril e agosto',
       '10 9-11,15 1 * 1': 'No minuto 10, nestes horários: de 09:00 a 11:59 e 15:00, no dia 1 do mês e a cada segunda-feira',
