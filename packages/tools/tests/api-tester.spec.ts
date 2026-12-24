@@ -1,5 +1,6 @@
 import type { Page, Request } from '@playwright/test';
 import { test, expect, openTool } from './helpers';
+import { build, emptyReq, fromCurl, toCurl, toFetchCode, type ApiReq } from '../src/lib/api-request';
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': 'x-request-id' };
 
@@ -148,4 +149,32 @@ test('fits a phone', async ({ page }) => {
   await openTool(page, 'api-tester');
   await expect(page.getByTestId('network-note')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('copied and imported requests are the request: variables in form fields, an @, long numbers', () => {
+  const row = (k: string, v: string) => ({ on: true, k, v });
+  const code = (r: Partial<ApiReq>, env = [row('who', 'Ana')]) => { const req = { ...emptyReq(), method: 'POST' as const, url: 'https://a.test', ...r }, b = build(req, env); return { curl: toCurl(b, req), fetch: toFetchCode(b, req) }; };
+  const form = code({ bodyType: 'multipart', multipart: [row('name', '{{who}}'), row('to', '@ana')] });
+  expect(form.curl).toBe("curl \\\n  -X POST 'https://a.test' \\\n  -F 'name=Ana' \\\n  --form-string 'to=@ana'");
+  expect(form.fetch).toContain('form.append("name", "Ana");');
+  // Text that looks like an option stays as it was, and so does a long number.
+  expect(code({ bodyType: 'text', body: 'use -H or -X here' }).curl).toContain("--data-raw 'use -H or -X here'");
+  expect(code({ bodyType: 'json', body: '{"id":12345678901234567890}' }).fetch).toContain('body: "{\\"id\\":12345678901234567890}"');
+  expect(fromCurl(`curl https://a.test -H 'Content-Type: application/json' -d '{"id":12345678901234567890}'`).req.body).toContain('12345678901234567890');
+  const dav = fromCurl('curl -X PROPFIND https://a.test');
+  expect([dav.req.method, dav.warnings[0]]).toEqual(['GET', expect.stringContaining('PROPFIND')]);
+  expect(fromCurl('curl https://a.test -F a=@b.png').warnings).toHaveLength(1);
+});
+
+test('long numbers in a response are shown and copied as the server sent them', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.route('https://api.test/**', (r) => r.fulfill({ headers: { ...CORS, 'content-type': 'application/json' }, body: '{"id":12345678901234567890,"n":[1]}' }));
+  await openTool(page, 'api-tester');
+  await page.locator('#api-url').fill('https://api.test/x');
+  await page.getByRole('button', { name: 'Send' }).click();
+  await expect(page.locator('.json-view')).toContainText('"id": 12345678901234567890');
+  await page.locator('#api-search').fill('34567');
+  await expect(page.locator('.json-count')).toHaveText('1 match');
+  await page.getByRole('button', { name: 'Copy body' }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('"id": 12345678901234567890');
 });

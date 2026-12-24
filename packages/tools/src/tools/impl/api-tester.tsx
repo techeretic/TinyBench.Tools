@@ -3,6 +3,7 @@ import { Button, Checkbox, CopyButton, ErrorText, Field, Fixed, IconButton, Note
 import JsonView from '../../components/JsonView';
 import KVTable from '../../components/KVTable';
 import NetworkNote from '../../components/NetworkNote';
+import { parseExact } from '../../lib/json-exact';
 import {
   METHODS, STATUS_TEXT, build, emptyAuth, emptyReq, explainFailure, fromCurl, isForbiddenHeader, isSecretName, joinUrl, mask, maskedUrl, splitUrl, stripSecrets, toCurl, toFetchCode,
   type ApiReq, type AuthType, type BodyType, type FetchProblem, type HistoryItem, type KV, type Method, type MultipartFile,
@@ -83,7 +84,7 @@ export default function ApiTester() {
         text = new TextDecoder().decode(buf);
         const looksBinary = /[\x00-\x08\x0e-\x1f]/.test(text.slice(0, 2000)) && !/json|text|xml/i.test(type);
         if (looksBinary) text = undefined;
-        else if (/json/i.test(type) || /^\s*[[{]/.test(text)) { try { json = JSON.parse(text); isJson = true; } catch { /* not JSON */ } }
+        else if (/json/i.test(type) || /^\s*[[{]/.test(text)) { try { json = parseExact(text); isJson = true; } catch { /* not JSON */ } }
       }
       const r2: Res = { status: response.status, statusText: response.statusText || STATUS_TEXT[response.status] || '', ms, size: buf.byteLength, url: response.url, redirected: response.redirected, headers: [...response.headers], type, text, json, isJson, blob, image };
       setRes(r2);
@@ -200,7 +201,7 @@ export default function ApiTester() {
                     <Field label={`${req.bodyType.toUpperCase()} body`} htmlFor="api-body"><textarea id="api-body" className="mono" spellCheck={false} value={req.body} onChange={(e) => set({ body: e.target.value })} /></Field>
                     {req.bodyType === 'json' && (
                       <Row align="center">
-                        <Button compact onClick={() => { try { set({ body: JSON.stringify(JSON.parse(req.body), null, 2) }); } catch { /* shown below */ } }}>Format JSON</Button>
+                        <Button compact onClick={() => { try { set({ body: JSON.stringify(parseExact(req.body), null, 2) }); } catch { /* shown below */ } }}>Format JSON</Button>
                         {req.body.trim() && !built.problems.some((p) => p.startsWith('The JSON')) && <span className="ok">✓ Valid JSON</span>}
                       </Row>
                     )}

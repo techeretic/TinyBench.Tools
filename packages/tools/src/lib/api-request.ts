@@ -1,5 +1,6 @@
 // API Tester (TOOL-56): the request model and everything that isn't UI.
-import { parseCurl } from './curl';
+import { isFilePart, parseCurl } from './curl';
+import { keepsNumbers, parseExact } from './json-exact';
 
 export const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'] as const;
 export type Method = (typeof METHODS)[number];
@@ -85,6 +86,8 @@ export interface Built {
   body?: BodyInit;
   /** A printable version of the body, for curl and fetch code. */
   bodyText?: string;
+  /** The text fields of a multipart body, with the variables filled in. */
+  parts?: [string, string][];
   problems: string[];
   warnings: string[];
 }
@@ -126,6 +129,7 @@ export function build(r: ApiReq, env: KV[], files: MultipartFile[] = []): Built 
 
   let body: BodyInit | undefined;
   let bodyText: string | undefined;
+  let parts: [string, string][] | undefined;
   const canHaveBody = r.method !== 'GET' && r.method !== 'HEAD';
   if (r.bodyType !== 'none') {
     if (!canHaveBody) warnings.push(`${r.method} requests can’t have a body in a browser; it is left out.`);
@@ -136,10 +140,11 @@ export function build(r: ApiReq, env: KV[], files: MultipartFile[] = []): Built 
       if (!has('content-type')) headers.push(['Content-Type', 'application/x-www-form-urlencoded']);
     } else if (r.bodyType === 'multipart') {
       const fd = new FormData();
-      r.multipart.filter((f) => f.on && f.k).forEach((f) => fd.append(v(f.k), v(f.v)));
+      parts = r.multipart.filter((f) => f.on && f.k).map((f) => [v(f.k), v(f.v)]);
+      parts.forEach(([k, x]) => fd.append(k, x));
       files.forEach((f) => fd.append(f.k, f.file, f.file.name));
       body = fd;
-      bodyText = [...r.multipart.filter((f) => f.on && f.k).map((f) => `${v(f.k)}=${v(f.v)}`), ...files.map((f) => `${f.k}=@${f.file.name}`)].join('\n');
+      bodyText = [...parts.map((p) => p.join('=')), ...files.map((f) => `${f.k}=@${f.file.name}`)].join('\n');
       // The browser sets multipart Content-Type with its boundary; a hand-written one would break it.
       for (let i = headers.length - 1; i >= 0; i--) if (headers[i][0].toLowerCase() === 'content-type') { headers.splice(i, 1); warnings.push('Content-Type is set by the browser for multipart bodies.'); }
     } else {
@@ -151,7 +156,7 @@ export function build(r: ApiReq, env: KV[], files: MultipartFile[] = []): Built 
     }
   }
   if (missing.size) warnings.push(`Not defined: ${[...missing].map((m) => `{{${m}}}`).join(', ')}. Add them under Variables.`);
-  return { url, method: r.method, headers, body, bodyText, problems, warnings };
+  return { url, method: r.method, headers, body, bodyText, parts, problems, warnings };
 }
 
 /* ---------- Code export ---------- */
@@ -159,16 +164,16 @@ export function build(r: ApiReq, env: KV[], files: MultipartFile[] = []): Built 
 const sh = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
 
 export function toCurl(b: Built, r: ApiReq, files: MultipartFile[] = []): string {
-  const parts = ['curl'];
-  if (b.method !== 'GET' || (r.bodyType !== 'none' && b.method === 'GET')) parts.push('-X', b.method);
-  if (b.method === 'HEAD') parts.splice(1, 2, '-I');
-  parts.push(sh(b.url));
-  for (const [k, v] of b.headers) parts.push('-H', sh(`${k}: ${v}`));
-  if (r.bodyType === 'multipart') {
-    r.multipart.filter((f) => f.on && f.k).forEach((f) => parts.push('-F', sh(`${f.k}=${f.v}`)));
-    files.forEach((f) => parts.push('-F', sh(`${f.k}=@${f.file.name}`)));
-  } else if (b.bodyText !== undefined && b.body !== undefined) parts.push('--data-raw', sh(b.bodyText));
-  return parts.join(' ').replace(/ (-[HXIF]|--data-raw) /g, ' \\\n  $1 ');
+  const get = b.method === 'GET' && r.bodyType === 'none';
+  const lines = [get ? `curl ${sh(b.url)}` : 'curl'];
+  if (!get) lines.push(`${b.method === 'HEAD' ? '-I' : `-X ${b.method}`} ${sh(b.url)}`);
+  for (const [k, v] of b.headers) lines.push(`-H ${sh(`${k}: ${v}`)}`);
+  if (b.parts) {
+    // -F reads a value that starts with @ or < from a file.
+    b.parts.forEach(([k, v]) => lines.push(`${/^[@<]/.test(v) ? '--form-string' : '-F'} ${sh(`${k}=${v}`)}`));
+    files.forEach((f) => lines.push(`-F ${sh(`${f.k}=@${f.file.name}`)}`));
+  } else if (b.bodyText !== undefined && b.body !== undefined) lines.push(`--data-raw ${sh(b.bodyText)}`);
+  return lines.join(' \\\n  ');
 }
 
 export function toFetchCode(b: Built, r: ApiReq, files: MultipartFile[] = []): string {
@@ -177,15 +182,15 @@ export function toFetchCode(b: Built, r: ApiReq, files: MultipartFile[] = []): s
   const opts: string[] = [];
   if (b.method !== 'GET') opts.push(`  method: ${q(b.method)},`);
   if (b.headers.length) opts.push(`  headers: {\n${b.headers.map(([k, v]) => `    ${q(k)}: ${q(v)},`).join('\n')}\n  },`);
-  if (r.bodyType === 'multipart' && b.body !== undefined) {
+  if (b.parts) {
     lines.push('const form = new FormData();');
-    r.multipart.filter((f) => f.on && f.k).forEach((f) => lines.push(`form.append(${q(f.k)}, ${q(f.v)});`));
+    b.parts.forEach(([k, v]) => lines.push(`form.append(${q(k)}, ${q(v)});`));
     files.forEach((f) => lines.push(`form.append(${q(f.k)}, fileInput.files[0]); // ${f.file.name}`));
     lines.push('');
     opts.push('  body: form,');
   } else if (b.bodyText !== undefined && b.body !== undefined) {
     let json: unknown;
-    try { json = r.bodyType === 'json' ? JSON.parse(b.bodyText) : undefined; } catch { /* not JSON */ }
+    try { json = r.bodyType === 'json' && keepsNumbers(b.bodyText) ? JSON.parse(b.bodyText) : undefined; } catch { /* not JSON */ }
     opts.push(json !== undefined ? `  body: JSON.stringify(${JSON.stringify(json, null, 2).replace(/\n/g, '\n  ')}),` : `  body: ${q(b.bodyText)},`);
   }
   lines.push(`const res = await fetch(${q(b.url)}${opts.length ? `, {\n${opts.join('\n')}\n}` : ''});`);
@@ -206,7 +211,7 @@ export function fromCurl(cmd: string): { req: ApiReq; warnings: string[] } {
   }
   if (c.form.length) {
     req.bodyType = 'multipart';
-    req.multipart = c.form.filter(([, v]) => !v.startsWith('@')).map(([k, v]) => ({ on: true, k, v }));
+    req.multipart = c.form.filter((f) => !isFilePart(f)).map(([k, v]) => ({ on: true, k, v }));
     req.headers = req.headers.filter((h) => h.k.toLowerCase() !== 'content-type');
   } else if (c.body !== undefined) {
     const ct = c.headers.find(([k]) => k.toLowerCase() === 'content-type')?.[1] ?? '';
@@ -217,11 +222,14 @@ export function fromCurl(cmd: string): { req: ApiReq; warnings: string[] } {
     } else {
       req.bodyType = /json/i.test(ct) || /^\s*[[{]/.test(c.body) ? 'json' : /xml/i.test(ct) ? 'xml' : 'text';
       req.body = c.body;
-      if (req.bodyType === 'json') { try { req.body = JSON.stringify(JSON.parse(c.body), null, 2); } catch { /* keep as is */ } }
+      if (req.bodyType === 'json') { try { req.body = JSON.stringify(parseExact(c.body), null, 2); } catch { /* keep as is */ } }
     }
   }
-  const warnings = [...c.warnings];
-  if (c.form.some(([, v]) => v.startsWith('@'))) warnings.push('File fields (-F name=@file) were skipped: add the files under Body.');
+  const files = c.form.some(isFilePart);
+  // The last warning is about files in code, which there is none of here.
+  const warnings = files ? c.warnings.slice(0, -1) : [...c.warnings];
+  if (c.method !== req.method) warnings.push(`${c.method} requests can’t be sent from here, so the method is now GET.`);
+  if (files) warnings.push('File fields (-F name=@file) were skipped: add the files under Body.');
   return { req, warnings };
 }
 

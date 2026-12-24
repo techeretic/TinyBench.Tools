@@ -34,3 +34,7 @@ export function parseExact(text: string): unknown {
   return JSON.parse(text, ((_key: string, v: unknown, at?: { source?: string }) =>
     (typeof v === 'number' && at?.source && !same(at.source, String(v)) ? J.rawJSON!(at.source) : v)) as (k: string, v: unknown) => unknown);
 }
+
+/** Is every number in the JSON the same after JavaScript has read it? 12345678901234567890 isn't. */
+export const keepsNumbers = (json: string) =>
+  !json.replace(/"(?:[^"\\]|\\.)*"/g, '').match(/-?\d[\d.eE+-]*/g)?.some((n) => String(Number(n)) !== n);

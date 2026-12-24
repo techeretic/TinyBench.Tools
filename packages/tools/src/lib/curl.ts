@@ -1,6 +1,13 @@
 // curl command parsing, shared by the cURL Converter and the API Tester.
 
-export interface Req { method: string; url: string; headers: [string, string][]; body?: string; json: boolean; form: [string, string][]; user?: string; warnings: string[] }
+/** A name and a value, and whether an @ at the start of the value is only text (--form-string). */
+export type FormPart = [name: string, value: string, text?: boolean];
+/** -F 'photo=@cat.png' sends a file. */
+export const isFilePart = ([, value, text]: FormPart) => !text && value.startsWith('@');
+/** The name in '@cat.png;type=image/png'. */
+export const partFile = (value: string) => value.slice(1).split(';')[0];
+
+export interface Req { method: string; url: string; headers: [string, string][]; body?: string; json: boolean; form: FormPart[]; user?: string; warnings: string[] }
 
 /** Split a shell command into words, honouring '…', "…", $'…' and backslash escapes. */
 export function shellWords(src: string): string[] {
@@ -16,7 +23,10 @@ export function shellWords(src: string): string[] {
     if (c === '$' && s[i + 1] === "'") {
       let j = i + 2;
       for (; j < s.length && s[j] !== "'"; j++) {
-        if (s[j] === '\\') { j++; const e = s[j]; cur += e === 'n' ? '\n' : e === 't' ? '\t' : e === 'r' ? '\r' : e; } else cur += s[j];
+        // Browsers copy requests this way: 'Hello\u0021' is "Hello!".
+        const code = /^\\(?:u([0-9a-f]{1,4})|x([0-9a-f]{1,2}))/i.exec(s.slice(j, j + 6));
+        if (code) { cur += String.fromCharCode(parseInt(code[1] ?? code[2], 16)); j += code[0].length - 1; }
+        else if (s[j] === '\\') { j++; const e = s[j]; cur += e === 'n' ? '\n' : e === 't' ? '\t' : e === 'r' ? '\r' : e ?? ''; } else cur += s[j];
       }
       i = j; continue;
     }
@@ -32,6 +42,13 @@ export function shellWords(src: string): string[] {
   return out;
 }
 
+/** One-letter options without a value, which can stand together: -sSL, -skX POST. */
+const FLAGS = /^-[sSLkivfgN#OJjnlpqaBMRZ012346]$/;
+/** Options that mean nothing in code but have a value, which must not be taken for the URL. */
+const WITH_VALUE = /^(-[xEcwTUKDrCYyzPQtom]|--(output|connect-timeout|max-time|retry|retry-delay|retry-max-time|proxy|proxy-user|proxy-header|preproxy|cacert|capath|cert|cert-type|key|key-type|pass|pinnedpubkey|cookie-jar|write-out|upload-file|resolve|connect-to|max-redirs|config|dump-header|limit-rate|interface|range|ciphers|continue-at|speed-limit|speed-time|noproxy|unix-socket|tls-max|proto|proto-default|proto-redir|dns-servers|aws-sigv4|oauth2-bearer|stderr|trace|trace-ascii|output-dir|max-filesize|local-port|keepalive-time|expect100-timeout|happy-eyeballs-timeout-ms|time-cond|socks4|socks4a|socks5|socks5-hostname))$/;
+/** The ones that change nothing about the request, so nobody needs to be told. */
+const QUIET = /^(-[sSLkivfgN#omO]|--(compressed|location|insecure|silent|show-error|verbose|fail|include|globoff|http1\.1|http2|output|connect-timeout|max-time|retry))$/;
+
 export function parseCurl(cmd: string): Req {
   const w = shellWords(cmd.trim());
   if (w[0] !== 'curl') throw new Error('Start with “curl”.');
@@ -44,15 +61,20 @@ export function parseCurl(cmd: string): Req {
     const eq = a.startsWith('--') ? a.indexOf('=') : -1;
     if (eq > 0) { v = a.slice(eq + 1); a = a.slice(0, eq); }
     const next = () => v ?? w[++i] ?? '';
-    // short flags may carry their value attached: -XPOST, -HAccept:…
-    if (/^-[XHdubAeF]./.test(a) && !a.startsWith('--')) { v = a.slice(2); a = a.slice(0, 2); }
+    // Short options can stand together (-sSX POST), and carry their value: -XPOST, -HAccept:…
+    if (/^-[^-]./.test(a)) {
+      const rest = a.slice(2);
+      a = a.slice(0, 2);
+      if (FLAGS.test(a) || /^-[GI]$/.test(a)) w.splice(i + 1, 0, `-${rest}`);
+      else v = rest;
+    }
     switch (a) {
       case '-X': case '--request': r.method = next().toUpperCase(); break;
       case '-H': case '--header': { const h = next(); const k = h.indexOf(':'); if (k > 0) r.headers.push([h.slice(0, k).trim(), h.slice(k + 1).trim()]); break; }
-      case '-d': case '--data': case '--data-raw': case '--data-binary': case '--data-ascii': data.push(next()); break;
-      case '--data-urlencode': { const d = next(); const k = d.indexOf('='); data.push(k >= 0 ? d.slice(0, k + 1) + encodeURIComponent(d.slice(k + 1)) : encodeURIComponent(d)); break; }
-      case '--json': data.push(next()); r.json = true; break;
-      case '-F': case '--form': { const f = next(); const k = f.indexOf('='); r.form.push([f.slice(0, k), f.slice(k + 1)]); break; }
+      case '-d': case '--data': case '--data-binary': case '--data-ascii': case '--json': { const d = next(); data.push(d); r.json ||= a === '--json'; if (d.startsWith('@')) r.warnings.push(`The body comes from the file ${d.slice(1)}, which this page can’t read: put its contents in place of ${d}.`); break; }
+      case '--data-raw': data.push(next()); break;
+      case '--data-urlencode': { const d = next(); const k = d.indexOf('='); data.push(k >= 0 ? (k ? d.slice(0, k + 1) : '') + encodeURIComponent(d.slice(k + 1)) : encodeURIComponent(d)); break; }
+      case '-F': case '--form': case '--form-string': { const f = next(); const k = f.indexOf('='); r.form.push([f.slice(0, k), f.slice(k + 1), a === '--form-string']); break; }
       case '-u': case '--user': r.user = next(); break;
       case '-b': case '--cookie': r.headers.push(['Cookie', next()]); break;
       case '-A': case '--user-agent': r.headers.push(['User-Agent', next()]); break;
@@ -60,9 +82,8 @@ export function parseCurl(cmd: string): Req {
       case '-G': case '--get': get = true; break;
       case '-I': case '--head': r.method = 'HEAD'; break;
       case '--url': r.url = next(); break;
-      case '-o': case '--output': case '--connect-timeout': case '-m': case '--max-time': case '--retry': next(); break;
       default:
-        if (a.startsWith('-')) { if (!/^(-[sSLkivfgN#]+|--(compressed|location|insecure|silent|show-error|verbose|fail|include|globoff|http1\.1|http2))$/.test(a)) r.warnings.push(`Ignored option ${a}`); }
+        if (a.startsWith('-')) { if (WITH_VALUE.test(a)) next(); if (!QUIET.test(a)) r.warnings.push(`Ignored option ${a}`); }
         else if (!r.url) r.url = a;
     }
   }
@@ -79,6 +100,6 @@ export function parseCurl(cmd: string): Req {
   }
   if (r.body !== undefined && !r.json && !r.headers.some(([k]) => /^content-type$/i.test(k))) r.headers.push(['Content-Type', 'application/x-www-form-urlencoded']);
   r.method ||= r.body !== undefined || r.form.length ? 'POST' : 'GET';
-  if (r.form.some(([, v]) => v.startsWith('@'))) r.warnings.push('File uploads (-F name=@file) become placeholders: pick the file in code.');
+  if (r.form.some(isFilePart)) r.warnings.push('File uploads (-F name=@file) become placeholders: pick the file in code.');
   return r;
 }
