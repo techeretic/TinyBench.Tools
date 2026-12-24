@@ -236,19 +236,19 @@ export function fromCurl(cmd: string): { req: ApiReq; warnings: string[] } {
 
 export interface HistoryItem { id: number; at: number; req: ApiReq; status?: number; ms?: number; error?: boolean; /** It had files or secrets in its body, which weren't kept. */ partial?: boolean }
 
-const strip = (name: string, value: string) => (isSecret(name, value) ? '' : value);
 export const redactRows = (rows: KV[]) => rows.map((r) => (isSecret(r.k, r.v) ? { ...r, v: '' } : r));
 
-/** Applies `f` to the values in a URL: its user name and password, its query, and a fragment like #access_token=… */
-function mapUrl(url: string, f: (name: string, value: string) => string): string {
+/** A URL with `hidden` in place of its credentials: user name and password, secret-looking query values, and a fragment like #access_token=… */
+function hideInUrl(url: string, hidden: '' | '••••'): string {
   const { base, params, hash } = splitUrl(url);
   const [, scheme, user, rest] = /^([a-z][a-z0-9+.-]*:\/\/)?(?:([^/@]*)@)?(.*)$/is.exec(base)!;
   let changed = false;
+  const hideIf = (hide: boolean, value: string) => { if (hide) changed = true; return hide ? hidden : value; };
   // "code" is a sign-in code in an address; in a body it is mostly something else.
-  const g = (name: string, value: string) => { const x = f(name === 'code' ? 'password' : name, value); changed ||= x !== value; return x; };
-  const kept = user === undefined ? '' : g('password', user);
-  const query = params.map(([k, v]) => [k, g(k, v)] as [string, string]);
-  const inHash = hash.includes('=') ? splitUrl(`?${hash.slice(1)}`).params.map(([k, v]) => [k, g(k, v)] as [string, string]) : null;
+  const row = ([k, v]: [string, string]): [string, string] => [k, hideIf(isSecret(k, v) || (k === 'code' && !!v && !onlyVariables(v)), v)];
+  const kept = user && hideIf(!onlyVariables(user), user);
+  const query = params.map(row);
+  const inHash = hash.includes('=') ? splitUrl(`?${hash.slice(1)}`).params.map(row) : null;
   if (!changed) return url;
   return joinUrl(`${scheme ?? ''}${kept ? `${kept}@` : ''}${rest}`, query, inHash ? `#${joinUrl('', inHash).slice(1)}` : hash);
 }
@@ -292,7 +292,7 @@ function stripBody(s: string): string {
 export function redact(r: ApiReq): ApiReq {
   return {
     ...r,
-    url: mapUrl(r.url, strip),
+    url: hideInUrl(r.url, ''),
     headers: redactRows(r.headers),
     auth: { ...emptyAuth(), type: r.auth.type },
     body: stripBody(r.body), form: redactRows(r.form), multipart: redactRows(r.multipart),
@@ -308,7 +308,7 @@ export function redactItem(h: HistoryItem): HistoryItem {
 
 /** For display: secret-looking values shown as •••• (variables stay visible). */
 export const mask = (name: string, value: string) => (isSecret(name, value) ? '••••' : value);
-export const maskedUrl = (url: string) => mapUrl(url, mask).replace(/%E2%80%A2/g, '•');
+export const maskedUrl = (url: string) => hideInUrl(url, '••••').replace(/%E2%80%A2/g, '•');
 
 /* ---------- Errors ---------- */
 
