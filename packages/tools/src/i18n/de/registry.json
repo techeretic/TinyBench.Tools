@@ -3213,6 +3213,48 @@
           "a": "In der IndexedDB dieses Browsers. Exportiere sie als JSON, um sie zu sichern oder umzuziehen, und importiere diese Datei anderswo."
         }
       ]
+    },
+    "mcp-tester": {
+      "name": "MCP-Server testen",
+      "summary": "Verbinde dich mit einem Model-Context-Protocol-Server, sieh dir seine Tools, Ressourcen und Prompts an und rufe sie auf.",
+      "description": "Teste einen Server für das Model Context Protocol (MCP) in deinem Browser. Verbinde dich über Streamable HTTP oder den älteren Transport HTTP + SSE, sieh dir seine Fähigkeiten an, rufe Tools über Formulare auf, die aus ihren Eingabeschemas entstehen, lies Ressourcen und Vorlagen, rufe Prompts ab und untersuche jede JSON-RPC-Nachricht in einem Protokoll, das du exportieren kannst.",
+      "keywords": [
+        "mcp-server testen",
+        "mcp tester",
+        "mcp inspector",
+        "mcp server test",
+        "model context protocol",
+        "mcp-client",
+        "mcp client online",
+        "mcp-tools",
+        "json-rpc",
+        "streamable http",
+        "mcp-server debuggen"
+      ],
+      "howTo": [
+        "Gib die Server-URL ein (sie endet oft auf /mcp), füge ein Token oder Header hinzu, falls der Server sie braucht, und verbinde dich.",
+        "Wähle ein Tool, fülle das Formular aus, das aus seinem Schema entsteht (oder wechsle zu rohem JSON), und rufe es auf. Ressourcen liest du und Prompts rufst du genauso ab.",
+        "Verfolge im Nachrichtenprotokoll jede Nachricht mit ihren Zeiten und exportiere es als JSON."
+      ],
+      "faq": [
+        "network",
+        {
+          "q": "Kann es sich mit stdio-Servern verbinden?",
+          "a": "Nein. Eine Webseite kann keine Programme auf deinem Computer starten. Betreibe den stdio-Server hinter einer lokalen HTTP-Brücke, die Streamable HTTP spricht, und verbinde dich mit ihr."
+        },
+        {
+          "q": "Kann ich damit Sandy testen?",
+          "a": "Ja, ohne Brücke. Sandy (sandy.prathamesh.dev), ein Assistent in einer Sandbox, der nur mit angegebenen MCP-Servern spricht, kann MCP über HTTP auf deinem eigenen Rechner anbieten: Führe in deiner Sandbox sandy-mcp sandy.json --http 127.0.0.1:7801 --allow-origin gefolgt von der Adresse dieser Website aus, verbinde dich dann hier mit http://127.0.0.1:7801/mcp und rufe zuerst sandy.status auf. Die Schritte stehen auf der Seite unter „Sandy oder einen anderen stdio-Server testen“."
+        },
+        {
+          "q": "Warum schlägt die Verbindung mit einem CORS-Fehler fehl?",
+          "a": "Der Server muss diese Website zulassen: Access-Control-Allow-Origin senden, die Anfrage-Header Mcp-Session-Id, MCP-Protocol-Version, Content-Type und Authorization annehmen und Mcp-Session-Id in Access-Control-Expose-Headers aufführen, damit die Sitzung weiterlaufen kann. Bei einem Server auf deinem eigenen Rechner (localhost oder 127.0.0.1) fragt dein Browser vielleicht auch, ob diese Website auf Geräte in deinem lokalen Netzwerk zugreifen darf; erlaube es, sonst wird die Anfrage blockiert, bevor sie gesendet wird."
+        },
+        {
+          "q": "Wird mein Token gespeichert?",
+          "a": "Nur, wenn du „Token in diesem Browser merken“ ankreuzt. Zuletzt verwendete Server-URLs bleiben in diesem Browser, damit du dich schnell wieder verbinden kannst."
+        }
+      ]
     }
   }
 }

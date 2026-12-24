@@ -5,11 +5,21 @@ import KVTable from '../../components/KVTable';
 import NetworkNote from '../../components/NetworkNote';
 import SchemaForm, { clean, initialValue, missingRequired, type Schema } from '../../components/SchemaForm';
 import type { KV } from '../../lib/api-request';
-import { McpClient, McpError, explainConnect, expandTemplate, templateVars, type InitResult, type LogEntry, type RpcMessage, type Transport } from '../../lib/mcp';
+import { McpClient, McpError, explainConnect, noteText, expandTemplate, templateVars, type InitResult, type LogEntry, type RpcMessage, type Transport } from '../../lib/mcp';
 import { toolsConfig } from '../../config';
+import { fixed } from '../../lib/bytes';
+import { jsonErrorAt, jsonErrorText } from '../../lib/json-error';
+import { tu } from '../../components/ui';
+import { messages } from '../../i18n';
+import en from '../../i18n/en/mcp-tester';
+
+const t = messages('mcp-tester', en);
 
 const RECENT = 'pa:mcp:recent';
 const TOKEN = 'pa:mcp:token';
+/** The transports' names in the MCP specification. */
+const HTTP = 'Streamable HTTP', SSE = 'HTTP + SSE';
+const EXAMPLE = 'http://localhost:3000/mcp';
 const LEVELS = ['debug', 'info', 'notice', 'warning', 'error', 'critical', 'alert', 'emergency'];
 
 interface Tool { name: string; title?: string; description?: string; inputSchema?: Schema; annotations?: Record<string, unknown> }
@@ -47,8 +57,8 @@ export default function McpTester() {
     const r = read<string[]>(RECENT, []);
     setRecent(r);
     if (r[0]) setUrl(r[0]);
-    const t = localStorage.getItem(TOKEN);
-    if (t) { setToken(t); setRemember(true); }
+    const kept = localStorage.getItem(TOKEN);
+    if (kept) { setToken(kept); setRemember(true); }
     return () => client.current?.close();
   }, []);
 
@@ -85,7 +95,8 @@ export default function McpTester() {
     try {
       const init = await c.connect();
       setInfo(init); setState('connected');
-      setAnnounce(`Connected to ${init.serverInfo?.title || init.serverInfo?.name || 'the server'}.`);
+      const name = init.serverInfo?.title || init.serverInfo?.name;
+      setAnnounce(name ? t('connectedTo', { name }) : t('connectedUnnamed'));
       const r = [url.trim(), ...recent.filter((u) => u !== url.trim())].slice(0, 8);
       setRecent(r); localStorage.setItem(RECENT, JSON.stringify(r));
       if (remember && token) localStorage.setItem(TOKEN, token); else localStorage.removeItem(TOKEN);
@@ -96,11 +107,11 @@ export default function McpTester() {
       c.close();
       setState('idle');
       setConnectErr(explainConnect(e, url.trim()));
-      setAnnounce('Could not connect.');
+      setAnnounce(t('couldNotConnect'));
     }
   };
 
-  const disconnect = () => { client.current?.close(); client.current = null; setState('idle'); setInfo(null); setAnnounce('Disconnected.'); };
+  const disconnect = () => { client.current?.close(); client.current = null; setState('idle'); setInfo(null); setAnnounce(t('disconnected')); };
 
   const setLogLevel = async (l: string) => {
     setLevel(l);
@@ -108,11 +119,11 @@ export default function McpTester() {
   };
 
   const tabs: { value: Tab; label: string }[] = [
-    ...(caps.tools ? [{ value: 'tools' as Tab, label: `Tools (${tools.length})` }] : []),
-    ...(caps.resources ? [{ value: 'resources' as Tab, label: `Resources (${resources.length + templates.length})` }] : []),
-    ...(caps.prompts ? [{ value: 'prompts' as Tab, label: `Prompts (${prompts.length})` }] : []),
-    { value: 'activity', label: `Activity${activity.length ? ` (${activity.length})` : ''}` },
-    { value: 'log', label: `Protocol log (${log.length})` },
+    ...(caps.tools ? [{ value: 'tools' as Tab, label: t('toolsTab', { n: tools.length }) }] : []),
+    ...(caps.resources ? [{ value: 'resources' as Tab, label: t('resourcesTab', { n: resources.length + templates.length }) }] : []),
+    ...(caps.prompts ? [{ value: 'prompts' as Tab, label: t('promptsTab', { n: prompts.length }) }] : []),
+    { value: 'activity', label: activity.length ? t('activityTab', { n: activity.length }) : t('activity') },
+    { value: 'log', label: t('logTab', { n: log.length }) },
   ];
 
   return (
@@ -120,30 +131,30 @@ export default function McpTester() {
       <Panel>
         <Stack>
           <Row align="end">
-            <Field label="Server URL" htmlFor="mcp-url" className="mcp-url">
-              <input id="mcp-url" type="url" list="mcp-recent" spellCheck={false} autoComplete="off" placeholder="http://localhost:3000/mcp" value={url} disabled={state !== 'idle'} onChange={(e) => setUrl(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && state === 'idle' && url.trim() && connect()} />
+            <Field label={t('serverUrl')} htmlFor="mcp-url" className="mcp-url">
+              <input id="mcp-url" type="url" list="mcp-recent" spellCheck={false} autoComplete="off" placeholder={EXAMPLE} value={url} disabled={state !== 'idle'} onChange={(e) => setUrl(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && state === 'idle' && url.trim() && connect()} />
               <datalist id="mcp-recent">{recent.map((u) => <option key={u} value={u} />)}</datalist>
             </Field>
             <Fixed>
-              {state === 'connected' ? <Button onClick={disconnect}>Disconnect</Button>
-                : <Button variant="primary" disabled={!url.trim() || state === 'connecting'} onClick={connect}>{state === 'connecting' ? 'Connecting…' : 'Connect'}</Button>}
+              {state === 'connected' ? <Button onClick={disconnect}>{t('disconnect')}</Button>
+                : <Button variant="primary" disabled={!url.trim() || state === 'connecting'} onClick={connect}>{state === 'connecting' ? t('connecting') : t('connect')}</Button>}
             </Fixed>
           </Row>
-          <NetworkNote what="messages" />
+          <NetworkNote what={t('messages')} />
           {state === 'idle' && (
             <>
               <Row align="center">
-                <Fixed><Segmented value={transport} onChange={setTransport} options={[{ value: 'http', label: 'Streamable HTTP' }, { value: 'sse', label: 'HTTP + SSE (legacy)' }]} /></Fixed>
+                <Fixed><Segmented value={transport} onChange={setTransport} options={[{ value: 'http', label: HTTP }, { value: 'sse', label: t('legacy', { transport: SSE }) }]} /></Fixed>
               </Row>
               <Row>
-                <Field label="Bearer token (optional)" htmlFor="mcp-token"><input id="mcp-token" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} /></Field>
-                <Checkbox atInput label="Remember the token in this browser" checked={remember} onChange={(e) => { setRemember(e.target.checked); if (!e.target.checked) localStorage.removeItem(TOKEN); }} />
+                <Field label={t('token')} htmlFor="mcp-token"><input id="mcp-token" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} /></Field>
+                <Checkbox atInput label={t('remember')} checked={remember} onChange={(e) => { setRemember(e.target.checked); if (!e.target.checked) localStorage.removeItem(TOKEN); }} />
               </Row>
               <details className="mcp-more">
-                <summary>Custom headers</summary>
-                <KVTable label="Header" rows={headers} onChange={setHeaders} />
+                <summary>{t('customHeaders')}</summary>
+                <KVTable label={t('header')} rows={headers} onChange={setHeaders} />
               </details>
-              <Note>Servers that run over stdio can’t be reached from a browser. Put them behind a local HTTP bridge that speaks Streamable HTTP, then connect to its URL.</Note>
+              <Note>{t('stdioNote')}</Note>
               <SandyHelp />
             </>
           )}
@@ -153,7 +164,7 @@ export default function McpTester() {
 
       {connectErr.length > 0 && (
         <Panel result className="api-fail">
-          <p className="error">Could not connect.</p>
+          <p className="error">{t('couldNotConnect')}</p>
           <ul>{connectErr.map((p) => <li key={p}>{p}</li>)}</ul>
         </Panel>
       )}
@@ -162,12 +173,12 @@ export default function McpTester() {
         <Panel result>
           <Stack>
             <div className="mcp-head">
-              <b className="mcp-server">{info.serverInfo?.title || info.serverInfo?.name || 'Server'}</b>
+              <b className="mcp-server">{info.serverInfo?.title || info.serverInfo?.name || t('server')}</b>
               {info.serverInfo?.version && <span className="note">v{info.serverInfo.version}</span>}
-              <span className="note">protocol {info.protocolVersion}</span>
+              <span className="note">{t('protocol', { version: info.protocolVersion })}</span>
             </div>
             <div className="chips flush">{Object.keys(info.capabilities ?? {}).map((c) => <span key={c} className="chip static">{c}</span>)}</div>
-            {info.instructions && <details><summary>Server instructions</summary><p className="mcp-instr">{info.instructions}</p></details>}
+            {info.instructions && <details><summary>{t('instructions')}</summary><p className="mcp-instr">{info.instructions}</p></details>}
           </Stack>
         </Panel>
       )}
@@ -182,11 +193,11 @@ export default function McpTester() {
             <Panel>
               <Stack>
                 {caps.logging && (
-                  <Field label="Server log level" htmlFor="mcp-level">
+                  <Field label={t('logLevel')} htmlFor="mcp-level">
                     <select id="mcp-level" value={level} onChange={(e) => setLogLevel(e.target.value)}>{LEVELS.map((l) => <option key={l}>{l}</option>)}</select>
                   </Field>
                 )}
-                {activity.length === 0 ? <Note>Notifications from the server (log messages, progress, list changes) show up here.</Note> : (
+                {activity.length === 0 ? <Note>{t('noActivity')}</Note> : (
                   <ul className="mcp-activity">
                     {activity.map((m, i) => (
                       <li key={i}>
@@ -213,14 +224,14 @@ export default function McpTester() {
 
 function ToolsPane({ tools, client }: { tools: Tool[]; client: McpClient }) {
   const [sel, setSel] = useState(tools[0]?.name ?? '');
-  const tool = tools.find((t) => t.name === sel) ?? tools[0];
-  if (!tools.length) return <Note>The server lists no tools.</Note>;
+  const tool = tools.find((x) => x.name === sel) ?? tools[0];
+  if (!tools.length) return <Note>{t('noTools')}</Note>;
   return (
     <div className="mcp-split">
-      <ul className="mcp-list" aria-label="Tools">
-        {tools.map((t) => (
-          <li key={t.name}><button type="button" className={t.name === tool?.name ? 'on' : ''} aria-current={t.name === tool?.name} onClick={() => setSel(t.name)}>
-            <b>{t.title || t.name}</b>{t.description && <span>{t.description}</span>}
+      <ul className="mcp-list" aria-label={t('tools')}>
+        {tools.map((x) => (
+          <li key={x.name}><button type="button" className={x.name === tool?.name ? 'on' : ''} aria-current={x.name === tool?.name} onClick={() => setSel(x.name)}>
+            <b>{x.title || x.name}</b>{x.description && <span>{x.description}</span>}
           </button></li>
         ))}
       </ul>
@@ -242,7 +253,7 @@ function ToolCall({ tool, client }: { tool: Tool; client: McpClient }) {
 
   const call = async () => {
     let a: unknown;
-    if (raw) { try { a = JSON.parse(rawText || '{}'); setRawErr(''); } catch (e) { setRawErr((e as Error).message); return; } }
+    if (raw) { try { a = JSON.parse(rawText || '{}'); setRawErr(''); } catch (e) { const at = jsonErrorAt(rawText); setRawErr(at ? jsonErrorText(at) : (e as Error).message); return; } }
     else a = clean(schema, args);
     const ctrl = new AbortController();
     abort.current = ctrl;
@@ -252,7 +263,7 @@ function ToolCall({ tool, client }: { tool: Tool; client: McpClient }) {
       const result = await client.request('tools/call', { name: tool.name, arguments: a }, { signal: ctrl.signal, onProgress: (p) => setOut((o) => ({ ...o, progress: p })) });
       setOut({ result, ms: Math.round(performance.now() - t0) });
     } catch (e) {
-      setOut({ error: e instanceof McpError && e.code !== undefined ? `${e.message} (code ${e.code})` : (e as Error).message, ms: Math.round(performance.now() - t0) });
+      setOut({ error: e instanceof McpError && e.code !== undefined ? t('withCode', { message: e.message, code: String(e.code) }) : (e as Error).message, ms: Math.round(performance.now() - t0) });
     }
   };
 
@@ -268,38 +279,40 @@ function ToolCall({ tool, client }: { tool: Tool; client: McpClient }) {
           )}
         </div>
         <Row align="center">
-          <Fixed><Segmented value={raw ? 'raw' : 'form'} onChange={(v) => { if (v === 'raw') setRawText(JSON.stringify(clean(schema, args) ?? {}, null, 2)); setRaw(v === 'raw'); }} options={[{ value: 'form', label: 'Form' }, { value: 'raw', label: 'Raw JSON' }]} /></Fixed>
+          <Fixed><Segmented value={raw ? 'raw' : 'form'} onChange={(v) => { if (v === 'raw') setRawText(JSON.stringify(clean(schema, args) ?? {}, null, 2)); setRaw(v === 'raw'); }} options={[{ value: 'form', label: t('form') }, { value: 'raw', label: t('rawJson') }]} /></Fixed>
         </Row>
         {raw
-          ? <Field label="Arguments (JSON)" htmlFor="mcp-raw"><textarea id="mcp-raw" className="mono" value={rawText} onChange={(e) => setRawText(e.target.value)} /></Field>
+          ? <Field label={t('arguments')} htmlFor="mcp-raw"><textarea id="mcp-raw" className="mono" value={rawText} onChange={(e) => setRawText(e.target.value)} /></Field>
           : <SchemaForm schema={schema} value={args} onChange={setArgs} idPrefix={`arg-${tool.name}`} />}
         <ErrorText>{rawErr}</ErrorText>
-        {missing.length > 0 && <Note>Required: {missing.join(', ')}</Note>}
+        {missing.length > 0 && <Note>{t('required', { names: missing.join(', ') })}</Note>}
         <Row align="center">
           {out.busy
-            ? <Button onClick={() => abort.current?.abort()}>Cancel</Button>
-            : <Button variant="primary" icon="play" disabled={missing.length > 0} onClick={call}>Call {tool.name}</Button>}
+            ? <Button onClick={() => abort.current?.abort()}>{tu('cancel')}</Button>
+            : <Button variant="primary" icon="play" disabled={missing.length > 0} onClick={call}>{t('call', { tool: tool.name })}</Button>}
           {out.busy && out.progress && (
-            <div className="vg-progress"><Meter value={out.progress.total ? out.progress.progress / out.progress.total : 0} label="Progress" /><Note>{out.progress.message ?? `Progress: ${out.progress.progress}${out.progress.total ? ` of ${out.progress.total}` : ''}`}</Note></div>
+            <div className="vg-progress"><Meter value={out.progress.total ? out.progress.progress / out.progress.total : 0} label={t('progress')} /><Note>{out.progress.message ?? (out.progress.total ? t('progressOf', { done: out.progress.progress, total: out.progress.total }) : t('progressAt', { done: out.progress.progress }))}</Note></div>
           )}
-          {out.busy && !out.progress && <Note>Waiting for the server…</Note>}
+          {out.busy && !out.progress && <Note>{t('waiting')}</Note>}
         </Row>
-        {out.error && <div className="mcp-result is-error" role="alert"><b>Request failed</b> · {out.ms} ms<p>{out.error}</p></div>}
+        {out.error && <div className="mcp-result is-error" role="alert"><b>{t('requestFailed')}</b> · {ms(out.ms)}<p>{out.error}</p></div>}
         {out.result !== undefined && <ToolResult result={out.result as Record<string, unknown>} ms={out.ms} />}
       </Stack>
     </Panel>
   );
 }
 
-function ToolResult({ result, ms }: { result: Record<string, unknown>; ms?: number }) {
+const ms = (time = 0) => t('ms', { time: String(time) });
+
+function ToolResult({ result, ms: time }: { result: Record<string, unknown>; ms?: number }) {
   const isError = result.isError === true;
   const content = (result.content as Content[]) ?? [];
   return (
     <div className={`mcp-result${isError ? ' is-error' : ''}`} role={isError ? 'alert' : 'status'}>
-      <p className="mcp-rhead"><b>{isError ? 'The tool reported an error' : 'Result'}</b> · {ms} ms · {content.length} content block{content.length === 1 ? '' : 's'}</p>
+      <p className="mcp-rhead"><b>{isError ? t('toolError') : t('result')}</b> · {ms(time)} · {t('blocks', { n: content.length })}</p>
       <Blocks content={content} />
-      {result.structuredContent !== undefined && (<><Note>Structured content</Note><JsonView value={result.structuredContent} /></>)}
-      <details><summary>Raw result</summary><JsonView value={result} /></details>
+      {result.structuredContent !== undefined && (<><Note>{t('structured')}</Note><JsonView value={result.structuredContent} /></>)}
+      <details><summary>{t('rawResult')}</summary><JsonView value={result} /></details>
     </div>
   );
 }
@@ -313,7 +326,7 @@ function Blocks({ content }: { content: Content[] }) {
       {content.map((c, i) => {
         let body: ReactNode;
         if (c.type === 'text') body = <TextBlock text={c.text ?? ''} />;
-        else if (c.type === 'image') body = <img className="api-img checker" src={dataUrl(c.mimeType, c.data)} alt={`Image from the server (${c.mimeType})`} />;
+        else if (c.type === 'image') body = <img className="api-img checker" src={dataUrl(c.mimeType, c.data)} alt={t('imageAlt', { type: c.mimeType ?? '' })} />;
         else if (c.type === 'audio') body = <audio controls src={dataUrl(c.mimeType, c.data)} />;
         else if (c.type === 'resource' && c.resource) body = <ResourceContents items={[c.resource]} />;
         else if (c.type === 'resource_link') body = <p><code>{c.uri}</code>{c.name ? ` · ${c.name}` : ''}{c.mimeType ? ` · ${c.mimeType}` : ''}</p>;
@@ -337,9 +350,9 @@ function ResourceContents({ items }: { items: { uri: string; text?: string; blob
         <div key={i} className="mcp-res">
           <Note><code>{r.uri}</code>{r.mimeType ? ` · ${r.mimeType}` : ''}</Note>
           {r.text !== undefined ? <TextBlock text={r.text} />
-            : r.blob && /^image\//.test(r.mimeType ?? '') ? <img className="api-img checker" src={dataUrl(r.mimeType, r.blob)} alt={`Resource ${r.uri}`} />
-            : r.blob ? <Button compact icon="download" onClick={() => downloadBlob(b64Blob(r.blob!, r.mimeType), r.uri.split('/').pop() || 'resource.bin')}>Download ({Math.round((r.blob.length * 3) / 4)} bytes)</Button>
-            : <Note>Empty.</Note>}
+            : r.blob && /^image\//.test(r.mimeType ?? '') ? <img className="api-img checker" src={dataUrl(r.mimeType, r.blob)} alt={t('resourceAlt', { address: r.uri })} />
+            : r.blob ? <Button compact icon="download" onClick={() => downloadBlob(b64Blob(r.blob!, r.mimeType), r.uri.split('/').pop() || 'resource.bin')}>{t('download', { n: Math.round((r.blob.length * 3) / 4) })}</Button>
+            : <Note>{t('empty')}</Note>}
         </div>
       ))}
     </>
@@ -361,39 +374,39 @@ function ResourcesPane({ resources, templates, client }: { resources: Resource[]
     <Stack>
       <Panel>
         <Stack>
-          {resources.length === 0 && templates.length === 0 && <Note>The server lists no resources.</Note>}
+          {resources.length === 0 && templates.length === 0 && <Note>{t('noResources')}</Note>}
           {resources.length > 0 && (
-            <ul className="mcp-rlist" aria-label="Resources">
+            <ul className="mcp-rlist" aria-label={t('resources')}>
               {resources.map((r) => (
                 <li key={r.uri}>
                   <div><b>{r.title || r.name || r.uri}</b> <code className="note">{r.uri}</code>{r.mimeType && <span className="note"> · {r.mimeType}</span>}{r.description && <Note>{r.description}</Note>}</div>
-                  <Button compact onClick={() => readUri(r.uri)} aria-label={`Read ${r.uri}`}>Read</Button>
+                  <Button compact onClick={() => readUri(r.uri)} aria-label={t('readThis', { address: r.uri })}>{t('read')}</Button>
                 </li>
               ))}
             </ul>
           )}
-          {templates.map((t) => {
-            const names = templateVars(t.uriTemplate);
-            const v = vars[t.uriTemplate] ?? {};
+          {templates.map((tpl) => {
+            const names = templateVars(tpl.uriTemplate);
+            const v = vars[tpl.uriTemplate] ?? {};
             return (
-              <fieldset key={t.uriTemplate} className="sf-object">
-                <legend>{t.title || t.name || 'Template'} <code className="note">{t.uriTemplate}</code></legend>
-                {t.description && <Note>{t.description}</Note>}
+              <fieldset key={tpl.uriTemplate} className="sf-object">
+                <legend>{tpl.title || tpl.name || t('template')} <code className="note">{tpl.uriTemplate}</code></legend>
+                {tpl.description && <Note>{tpl.description}</Note>}
                 <Row>
-                  {names.map((n) => <Field key={n} label={n} htmlFor={`tpl-${t.uriTemplate}-${n}`}><input id={`tpl-${t.uriTemplate}-${n}`} value={v[n] ?? ''} onChange={(e) => setVars({ ...vars, [t.uriTemplate]: { ...v, [n]: e.target.value } })} /></Field>)}
-                  <Fixed><Button onClick={() => readUri(expandTemplate(t.uriTemplate, v))} disabled={names.some((n) => !v[n])}>Read</Button></Fixed>
+                  {names.map((n) => <Field key={n} label={n} htmlFor={`tpl-${tpl.uriTemplate}-${n}`}><input id={`tpl-${tpl.uriTemplate}-${n}`} value={v[n] ?? ''} onChange={(e) => setVars({ ...vars, [tpl.uriTemplate]: { ...v, [n]: e.target.value } })} /></Field>)}
+                  <Fixed><Button onClick={() => readUri(expandTemplate(tpl.uriTemplate, v))} disabled={names.some((n) => !v[n])}>{t('read')}</Button></Fixed>
                 </Row>
               </fieldset>
             );
           })}
         </Stack>
       </Panel>
-      {out.busy && <Note>Reading {out.uri}…</Note>}
+      {out.busy && <Note>{t('reading', { address: out.uri ?? '' })}</Note>}
       {out.error && <ErrorText>{out.error}</ErrorText>}
       {out.result !== undefined && (
         <Panel result>
           <Stack>
-            <p className="mcp-rhead"><b>{out.uri}</b> · {out.ms} ms</p>
+            <p className="mcp-rhead"><b>{out.uri}</b> · {ms(out.ms)}</p>
             <ResourceContents items={((out.result as { contents?: [] }).contents ?? [])} />
           </Stack>
         </Panel>
@@ -409,7 +422,7 @@ function PromptsPane({ prompts, client }: { prompts: Prompt[]; client: McpClient
   const [args, setArgs] = useState<Record<string, string>>({});
   const [out, setOut] = useState<Outcome>({});
   const p = prompts.find((x) => x.name === sel) ?? prompts[0];
-  if (!prompts.length) return <Note>The server lists no prompts.</Note>;
+  if (!prompts.length) return <Note>{t('noPrompts')}</Note>;
   const missing = (p?.arguments ?? []).filter((a) => a.required && !args[a.name]);
   const get = async () => {
     const t0 = performance.now();
@@ -418,10 +431,10 @@ function PromptsPane({ prompts, client }: { prompts: Prompt[]; client: McpClient
     try { setOut({ result: await client.request('prompts/get', { name: p.name, arguments: a }), ms: Math.round(performance.now() - t0) }); }
     catch (e) { setOut({ error: (e as Error).message }); }
   };
-  const messages = ((out.result as { messages?: { role: string; content: Content }[] })?.messages) ?? [];
+  const list = ((out.result as { messages?: { role: string; content: Content }[] })?.messages) ?? [];
   return (
     <div className="mcp-split">
-      <ul className="mcp-list" aria-label="Prompts">
+      <ul className="mcp-list" aria-label={t('prompts')}>
         {prompts.map((x) => <li key={x.name}><button type="button" className={x.name === p?.name ? 'on' : ''} aria-current={x.name === p?.name} onClick={() => { setSel(x.name); setOut({}); }}><b>{x.title || x.name}</b>{x.description && <span>{x.description}</span>}</button></li>)}
       </ul>
       {p && (
@@ -434,11 +447,11 @@ function PromptsPane({ prompts, client }: { prompts: Prompt[]; client: McpClient
                 <input id={`pa-${p.name}-${a.name}`} value={args[a.name] ?? ''} onChange={(e) => setArgs({ ...args, [a.name]: e.target.value })} />
               </Field>
             ))}
-            <Row align="center"><Button variant="primary" disabled={missing.length > 0 || out.busy} onClick={get}>Get prompt</Button></Row>
+            <Row align="center"><Button variant="primary" disabled={missing.length > 0 || out.busy} onClick={get}>{t('getPrompt')}</Button></Row>
             {out.error && <ErrorText>{out.error}</ErrorText>}
-            {messages.length > 0 && (
+            {list.length > 0 && (
               <ol className="mcp-msgs">
-                {messages.map((m, i) => <li key={i}><span className="mcp-btype">{m.role}</span><Blocks content={[m.content]} /></li>)}
+                {list.map((m, i) => <li key={i}><span className="mcp-btype">{m.role}</span><Blocks content={[m.content]} /></li>)}
               </ol>
             )}
           </Stack>
@@ -452,22 +465,22 @@ function PromptsPane({ prompts, client }: { prompts: Prompt[]; client: McpClient
 
 function LogPane({ log }: { log: LogEntry[] }) {
   const t0 = log[0]?.at ?? 0;
-  const label = (e: LogEntry) => e.note ? e.note : e.msg.method ? `${e.msg.method}${e.msg.id !== undefined ? ` #${e.msg.id}` : ''}` : `${e.msg.error ? 'error' : 'result'} #${e.msg.id}`;
+  const label = (e: LogEntry) => e.note ? noteText(e.note) : e.msg.method ? `${e.msg.method}${e.msg.id !== undefined ? ` #${e.msg.id}` : ''}` : `${e.msg.error ? 'error' : 'result'} #${e.msg.id}`;
   return (
     <Panel>
       <Stack>
         <Row align="center">
-          <Note>Every JSON-RPC message, in order. Expand one to see it in full.</Note>
-          <Fixed push><Button compact icon="download" disabled={!log.length} onClick={() => downloadBlob(new Blob([JSON.stringify(log, null, 2)], { type: 'application/json' }), `mcp-log-${new Date().toISOString().slice(0, 19).replace(/:/g, '')}.json`)}>Export JSON</Button></Fixed>
+          <Note>{t('logNote')}</Note>
+          <Fixed push><Button compact icon="download" disabled={!log.length} onClick={() => downloadBlob(new Blob([JSON.stringify(log.map((e) => (e.note ? { ...e, note: noteText(e.note) } : e)), null, 2)], { type: 'application/json' }), `mcp-log-${new Date().toISOString().slice(0, 19).replace(/:/g, '')}.json`)}>{t('exportJson')}</Button></Fixed>
         </Row>
-        <ol className="mcp-log" aria-label="Protocol log">
+        <ol className="mcp-log" aria-label={t('log')}>
           {log.map((e) => (
             <li key={e.n} className={`dir-${e.dir}${e.msg.error ? ' err' : ''}`}>
               <details>
                 <summary>
-                  <span className="mcp-dir" aria-label={e.dir === 'out' ? 'sent' : 'received'}>{e.dir === 'out' ? '→' : '←'}</span>
+                  <span className="mcp-dir" aria-label={e.dir === 'out' ? t('sent') : t('received')}>{e.dir === 'out' ? '→' : '←'}</span>
                   <span className="mcp-lbl">{label(e)}</span>
-                  <span className="note">+{((e.at - t0) / 1000).toFixed(2)}s{e.ms !== undefined ? ` · ${e.ms} ms` : ''}</span>
+                  <span className="note">{t('after', { seconds: fixed((e.at - t0) / 1000, 2) })}{e.ms !== undefined ? ` · ${ms(e.ms)}` : ''}</span>
                 </summary>
                 <JsonView value={e.msg} />
                 <CopyButton text={JSON.stringify(e.msg, null, 2)} />
@@ -486,20 +499,20 @@ const SANDY_URL = 'https://sandy.prathamesh.dev/';
 
 /** How to try the tester against Sandy, a sandboxed assistant that runs as a stdio MCP server. */
 function SandyHelp() {
+  const code = (c: string) => <code>{c}</code>;
+  const link = (c: string) => <a href={SANDY_URL} target="_blank" rel="noopener noreferrer">{c}</a>;
+  const config = 'sandy.json';
   return (
     <details className="mcp-more mcp-sandy">
-      <summary>Testing Sandy, or another stdio server</summary>
+      <summary>{t('sandyTitle')}</summary>
       <div className="mcp-sandy-body">
-        <p>
-          <a href={SANDY_URL} target="_blank" rel="noopener noreferrer">Sandy</a> is a sandboxed AI assistant that gathers data only through the MCP servers you declare, and it is itself an MCP server: its <code>sandy.*</code> tools (gather, report, status, files…) are what a host model calls.
-          This tester is useful in both directions. Sandy gives you a real server with typed tools to try the tester on, and the tester shows you exactly which tools Sandy exposes and every message it sends back, which helps when you are writing or debugging a Sandy configuration.
-        </p>
+        <p>{t.rich('sandyWhat', { link, code }, { tools: 'sandy.*' })}</p>
         <ol>
-          <li>Install Sandy: <code>npm install -g @pshetye/sandy</code>. That gives you the <code>sandy</code> and <code>sandy-mcp</code> commands, and <code>sandy init</code> writes a starter <code>sandy.json</code> with a demo server. (In Claude Code, Sandy also installs as a plugin that runs in Docker; this tester needs the HTTP mode below.)</li>
-          <li>Inside your sandbox, with <code>sandy.json</code> in the working directory, start its MCP server over HTTP and let this site connect: <code>sandy-mcp sandy.json --http 127.0.0.1:7801 --allow-origin {toolsConfig().origin}</code>. Sandy refuses to start outside a sandbox, so run <code>sandy check --config sandy.json</code> first if it exits straight away.</li>
-          <li>Connect here to <code>http://127.0.0.1:7801/mcp</code>. If your browser asks whether this site may access devices on your local network, allow it: without that, the browser blocks the connection. Call <code>sandy.status</code> first to see the sandbox and server health, then try <code>sandy.gather</code> or <code>sandy.report</code>. Writes stay refused unless an approval is granted in Sandy.</li>
+          <li>{t.rich('sandyInstall', { code }, { install: 'npm install -g @pshetye/sandy', sandy: 'sandy', sandyMcp: 'sandy-mcp', init: 'sandy init', config })}</li>
+          <li>{t.rich('sandyStart', { code }, { config, start: `sandy-mcp sandy.json --http 127.0.0.1:7801 --allow-origin ${toolsConfig().origin}`, check: 'sandy check --config sandy.json' })}</li>
+          <li>{t.rich('sandyConnect', { code }, { address: 'http://127.0.0.1:7801/mcp', status: 'sandy.status', gather: 'sandy.gather', report: 'sandy.report' })}</li>
         </ol>
-        <p className="note">Sandy listens only on loopback, so run it on the same machine as this browser. A sandbox that shares the machine’s network works as is; in a container, use host networking, because a published port does not reach the container’s loopback. Add <code>--token-env VAR</code> to require a token, then paste the token above. Other stdio servers still need a stdio-to-Streamable-HTTP bridge: start the server through the bridge and connect to the bridge.</p>
+        <p className="note">{t.rich('sandyNote', { code }, { tokenOption: '--token-env VAR' })}</p>
       </div>
     </details>
   );

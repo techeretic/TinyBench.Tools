@@ -3215,6 +3215,167 @@ test('token-counter', async ({ page }) => {
   await clean(page, ...ok, /"\w+"/);
 });
 
+// The server is made up, and everything it says is X's and Z's, so any other plain English is ours. Its names of
+// messages, capabilities, log levels and content types belong to the protocol. Not here: the
+// progress of a slow tool, because a made-up answer arrives all at once.
+test('mcp-tester', async ({ page, errors }) => {
+  test.setTimeout(90_000);
+  const PNG = (await png(2, 2)).buffer.toString('base64');
+  const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-expose-headers': '*' };
+  let caps: object = { tools: {}, resources: {}, prompts: {}, logging: {} }, info: object = {};
+  let lists: Record<string, object> = {}, expire = false, answer: { status?: number; type?: string; body: string } | null = null;
+  let release = () => {};
+  const sse = (...l: object[]) => l.map((m) => `data: ${JSON.stringify({ jsonrpc: '2.0', ...m })}\n\n`).join('');
+  await page.route('https://mcp.test/**', async (route) => {
+    const r = route.request();
+    if (r.method() === 'OPTIONS' || r.method() === 'DELETE') return route.fulfill({ status: 204, headers });
+    if (answer) return route.fulfill({ status: answer.status ?? 200, headers: { ...headers, 'content-type': answer.type ?? 'text/event-stream' }, body: answer.body });
+    if (r.method() === 'GET') return route.fulfill({ status: 405, headers });
+    const { id, method, params } = r.postDataJSON() as { id?: number; method: string; params?: { name: string; uri: string; _meta?: { progressToken: string } } };
+    if (id === undefined) return route.fulfill({ status: 202, headers });
+    const send = (body: object, extra = {}) => route.fulfill({ headers: { ...headers, ...extra }, json: { jsonrpc: '2.0', id, ...body } });
+    if (method === 'initialize') return send({ result: { protocolVersion: '2025-06-18', capabilities: caps, serverInfo: info, instructions: 'XX' } }, { 'mcp-session-id': 'S' });
+    if (expire) { expire = false; return route.fulfill({ status: 404, headers }); }
+    if (method in lists) return send({ result: lists[method] });
+    if (method === 'resources/read') return send({ result: { contents: params!.uri.includes('zz') ? [{ uri: 'x:zz', blob: 'WFhY' }, { uri: 'x:z' }] : [{ uri: 'x:x', mimeType: 'image/png', blob: PNG }] } });
+    if (method === 'prompts/get') return send({ result: { messages: [{ role: 'user', content: { type: 'text', text: 'XX' } }] } });
+    if (method !== 'tools/call') return send({ result: {} });
+    const token = params!._meta!.progressToken;
+    if (params!.name === 'xx') return send({ result: { content: [{ type: 'text', text: 'XX' }, { type: 'image', data: PNG, mimeType: 'image/png' }], structuredContent: { x: 1 } } });
+    if (params!.name === 'zz') return send({ result: { isError: true, content: [{ type: 'text', text: 'XX' }] } });
+    if (params!.name === 'xz') return send({ error: { code: -32602, message: 'XX' } });
+    // The last one keeps the caller waiting: a real server's stream stays open, this one's answer comes late.
+    await new Promise<void>((done) => { release = done; });
+    return route.fulfill({ headers: { ...headers, 'content-type': 'text/event-stream' }, body: sse({ method: 'notifications/message', params: { level: 'info', data: 'XX' } }, { method: 'notifications/progress', params: { progressToken: token, progress: 1, total: 2 } }, { id: 999, result: {} }, { id, result: { content: [] } }) }).catch(() => {});
+  });
+  const tool = page.locator('.tool-root'), failed = page.locator('.api-fail');
+  const ok = [/(notifications|tools|resources|prompts|logging)\/[\w/]+/, 'Streamable HTTP', 'HTTP + SSE', 'JSON-RPC', 'JSON', /https?:\/\/[\w.:/]+/, 'image/png', /\b(text|image|user|tools|resources|prompts|logging|info)\b/, /\b(initialize|(result|error) #\d+)/];
+  const headersOfHttp = [/Access-Control-[\w-]+/, /Content-Type, Accept, Authorization, Mcp-Session-Id/, 'MCP-Protocol-Version', 'Mcp-Session-Id', '/mcp', '/sse', 'stdio'];
+  const check = async (...more: (string | RegExp)[]) => {
+    // The messages themselves, in the log and in raw results.
+    await page.locator('.jk, .js, .jnum, .jb').evaluateAll((l) => l.forEach((e) => e.setAttribute('data-no-i18n', '')));
+    await clean(page, ...ok, ...more);
+  };
+  const connect = async () => { await button(page, /^\[Çóññéçt ~*\]$/).click(); };
+  await openInTestLanguage(page, 'mcp-tester');
+  await expect(page.getByTestId('network-note')).toContainText('mésságés');
+  await check();
+  await tool.getByText(/Çústóm héádérs/).click();
+  await expect(tool.getByLabel(/Héádér/).first()).toBeVisible();
+  await tool.getByText(/Téstíñg Sáñdý/).click();
+  await expect(tool).toContainText('Íñstáll Sáñdý');
+  await check();
+
+  // What can go wrong while connecting.
+  await page.locator('#mcp-url').fill('https://mcp.test/mcp');
+  const wrong = async (says: string, ...more: (string | RegExp)[]) => {
+    await connect();
+    await expect(failed).toContainText(says);
+    await check(...more);
+  };
+  answer = { body: 'XX', type: 'text/html' };
+  await wrong('sóméthíñg thát ísñ’t JSÓÑ: XX');
+  answer = { status: 500, body: 'XX', type: 'text/html' };
+  await wrong('HTTP 500', /HTTP 500 [\w ]+: XX/);
+  await page.getByRole('radio', { name: /HTTP \+ SSE \(légáçý\)|HTTP/ }).nth(1).click();
+  await wrong('áñswéréd 500', 'Internal Server Error');
+  answer = { body: 'event: endpoint\ndata: /mcp\n\n' };
+  await wrong('Thé sérvér çlóséd thé évéñt stréám');
+  answer = { body: ': \n\n' };
+  await connect();
+  await expect(failed).toContainText('dídñ’t séñd íts “éñdpóíñt” évéñt', { timeout: 15_000 });
+  await check();
+  await page.getByRole('radio').first().click();
+  await page.route('https://down.test/**', (r) => r.abort('failed'));
+  await page.route('http://127.0.0.1:7899/**', (r) => r.abort('failed'));
+  for (const [url, says] of [['https://down.test/mcp', 'Çhéçk thé ÚRL'], ['http://127.0.0.1:7899/mcp', 'lóçál ñétwórk']]) {
+    await page.locator('#mcp-url').fill(url);
+    await wrong(says, ...headersOfHttp);
+  }
+  answer = null;
+
+  // A server with nothing in it, and no name.
+  await page.locator('#mcp-url').fill('https://mcp.test/mcp');
+  lists = { 'tools/list': { tools: [] }, 'resources/list': { resources: [] }, 'resources/templates/list': {}, 'prompts/list': { prompts: [] } };
+  await connect();
+  await expect(page.getByRole('status').first()).toContainText('Çóññéçtéd tó thé sérvér');
+  for (const [tab, says] of [[/^\[Tóóls/, 'lísts ñó tóóls'], [/^\[Résóúrçés/, 'lísts ñó résóúrçés'], [/^\[Prómpts/, 'lísts ñó prómpts'], [/^\[Áçtívítý/, 'shów úp héré']] as const) {
+    await page.getByRole('radio', { name: tab }).click();
+    await expect(tool).toContainText(says);
+    await check(...(says.includes('héré') ? [/^(debug|notice|warning|error|critical|alert|emergency)$/] : []));
+  }
+  await button(page, /Dísçóññéçt/).click();
+  await expect(page.getByRole('status').first()).toContainText('Dísçóññéçtéd');
+
+  // One with everything.
+  info = { name: 'XZ', version: '1' };
+  const schema = { type: 'object', properties: { x: { type: 'string' } } };
+  lists = {
+    'tools/list': { tools: [{ name: 'xx', description: 'XX', inputSchema: { ...schema, required: ['x'] } }, { name: 'zz' }, { name: 'xz' }, { name: 'zx' }] },
+    'resources/list': { resources: [{ uri: 'x:x' }, { uri: 'x:zz' }] }, 'resources/templates/list': { resourceTemplates: [{ uriTemplate: 'x:{z}' }] },
+    'prompts/list': { prompts: [{ name: 'xx', arguments: [{ name: 'z', required: true }] }] },
+  };
+  await connect();
+  await expect(page.getByRole('status').first()).toContainText('Çóññéçtéd tó XZ');
+  await expect(tool).toContainText('Réqúíréd: x');
+  await check();
+  await page.locator('#arg-xx-x').fill('XX');
+  await button(page, /^\[Çáll xx/).click();
+  await expect(page.locator('.mcp-result')).toContainText(/2 çóñtéñt blóçks/);
+  await check();
+  await page.getByRole('radio', { name: /Ráw JSÓÑ/ }).click();
+  await page.locator('#mcp-raw').fill('{x');
+  await button(page, /^\[Çáll xx/).click();
+  await expect(tool.locator('.error')).toContainText('Éxpéçtéd');
+  await check();
+  for (const [name, says] of [['zz', 'Thé tóól répórtéd áñ érrór'], ['xz', 'XX (çódé -32602)']]) {
+    await page.locator('.mcp-list button', { hasText: name }).click();
+    await button(page, new RegExp(`^\\[Çáll ${name}`)).click();
+    await expect(page.locator('.mcp-result')).toContainText(says);
+    await check();
+  }
+  await page.locator('.mcp-list button', { hasText: 'zx' }).click();
+  await button(page, /^\[Çáll zx/).click();
+  await expect(tool).toContainText('Wáítíñg fór thé sérvér…');
+  await check();
+  await button(page, /^\[Çáñçél/).click();
+  await expect(page.locator('.mcp-result')).toContainText('Çáñçélléd.');
+  release();
+  await button(page, /^\[Çáll zx/).click();
+  await expect(tool).toContainText('Wáítíñg fór thé sérvér…');
+  release();
+  await expect(page.locator('.mcp-result')).toContainText('0 çóñtéñt blóçks');
+
+  await page.getByRole('radio', { name: /^\[Résóúrçés/ }).click();
+  await check('x:zz');
+  await button(page, /^\[Réád x:x/).click();
+  await expect(page.getByAltText(/^\[Résóúrçé x:x/)).toBeVisible();
+  await page.getByLabel('z', { exact: true }).fill('zz');
+  await page.locator('fieldset .btn').click();
+  await expect(tool).toContainText('Dówñlóád (3 býtés');
+  await expect(tool).toContainText('Émptý.');
+  await check();
+  await page.getByRole('radio', { name: /^\[Prómpts/ }).click();
+  await page.getByLabel('z').fill('X');
+  await button(page, /Gét prómpt/).click();
+  await expect(page.locator('.mcp-msgs')).toContainText('XX');
+  await check();
+  await page.getByRole('radio', { name: /^\[Áçtívítý \(\d/ }).click();
+  await expect(page.locator('.mcp-activity')).toContainText('XX');
+
+  // The log: the messages are the protocol's, the notes are ours.
+  expire = true;
+  await page.locator('#mcp-level').selectOption('debug');
+  await page.getByRole('radio', { name: /^\[Prótóçól lóg/ }).click();
+  await expect(page.locator('.mcp-log')).toContainText('Séssíóñ éxpíréd (404)');
+  await expect(page.locator('.mcp-log')).toContainText('Réspóñsé tó áñ úñkñówñ');
+  await check();
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Éxpórt JSÓÑ/).click()]);
+  const notes = (JSON.parse(readFileSync(await d.path(), 'utf8')) as { note?: string }[]).flatMap((e) => e.note ?? []);
+  expect(notes[0]).toContain('úñkñówñ');
+  allowConsole(errors, /status of (404|405|500)|ERR_FAILED/);
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;
