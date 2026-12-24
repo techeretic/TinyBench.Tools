@@ -1,0 +1,75 @@
+{
+  "resize": "Redimensionner",
+  "resizeAbout": "Ajuste la photo à un cadre. Ne l’agrandit jamais.",
+  "convert": "Convertir le format",
+  "convertAbout": "Enregistre en JPEG, PNG ou WebP.",
+  "compress": "Compresser",
+  "compressAbout": "Moins de qualité pour des fichiers JPEG et WebP plus légers.",
+  "watermark": "Ajouter un filigrane",
+  "watermarkAbout": "Écrit un texte sur chaque photo.",
+  "strip": "Retirer les données de la photo",
+  "stripAbout": "Retire les données de l’appareil et la localisation, ou seulement la localisation.",
+  "maxWidth": "Largeur maximale (px, 0 = libre)",
+  "maxHeight": "Hauteur maximale (px, 0 = libre)",
+  "quality": "Qualité",
+  "text": "Texte du filigrane",
+  "yourName": "© Votre nom",
+  "position": "Position",
+  "color": "Couleur",
+  "size": "Taille",
+  "opacity": "Opacité",
+  "br": "En bas à droite",
+  "bl": "En bas à gauche",
+  "bc": "En bas au centre",
+  "tr": "En haut à droite",
+  "tl": "En haut à gauche",
+  "tc": "En haut au centre",
+  "mc": "Au centre",
+  "tile": "Répété sur toute la photo",
+  "remove": "Retirer",
+  "removeAll": "Toutes les données de la photo (appareil, date, localisation)",
+  "removeLocation": "Seulement la localisation",
+  "detailsRemoved": "Les données de la photo (appareil, date, localisation) sont retirées.",
+  "locationRemoved": "La localisation est retirée. Les autres données de l’appareil sont conservées.",
+  "detailsKept": "Les données de l’appareil, y compris la localisation, sont conservées si le format le permet. Ajoutez « Retirer les données de la photo » pour les retirer.",
+  "patternHint": "{name} est le nom d’origine, {n} le numéro de la photo. L’extension dépend du format.",
+  "webReady": "Photos prêtes pour le web",
+  "webFile": "{name}-web",
+  "shareSafely": "Partager en sécurité",
+  "drop": "Déposez des photos ici, ou <u>parcourez</u> vos fichiers. Elles restent sur votre appareil.",
+  "dropMore": {
+    "one": "{n} photo : déposez-en d’autres, ou <u>parcourez</u> vos fichiers",
+    "other": "{n} photos : déposez-en d’autres, ou <u>parcourez</u> vos fichiers"
+  },
+  "leftOut": {
+    "one": "{n} fichier n’est pas une image et a été laissé de côté.",
+    "other": "{n} fichiers ne sont pas des images et ont été laissés de côté."
+  },
+  "run": {
+    "one": "Lancer sur {n} photo",
+    "other": "Lancer sur {n} photos"
+  },
+  "clear": "Retirer les photos",
+  "photo": "Photo",
+  "sizes": {
+    "one": "{before} → <b>{after}</b> pour {n} photo",
+    "other": "{before} → <b>{after}</b> pour {n} photos"
+  },
+  "zipFile": "enchainement-images",
+  "loadedShared": "L’enchaînement partagé « {name} » est ouvert. Déposez des photos, puis cliquez sur « Lancer ».",
+  "running": {
+    "one": "« {name} » en cours sur {n} photo…",
+    "other": "« {name} » en cours sur {n} photos…"
+  },
+  "finished": {
+    "one": "Terminé : {done} sur {n} photo.",
+    "other": "Terminé : {done} sur {n} photos."
+  },
+  "finishedFailed": {
+    "one": "Terminé : {done} sur {n} photo. Échecs : {failed}.",
+    "other": "Terminé : {done} sur {n} photos. Échecs : {failed}."
+  },
+  "notRecipe": "Ceci n’est pas un enchaînement pour images.",
+  "newerRecipe": "Cet enchaînement a été créé avec une version plus récente de la page « Enchaînements d’images ».",
+  "cannotOpen": "Ce navigateur ne peut pas ouvrir ce fichier comme image."
+}

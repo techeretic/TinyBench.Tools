@@ -72,6 +72,8 @@ step 2 of 4").
 - Share link: the recipe is base64url JSON in the URL **fragment** (`#r=…`). The fragment is
   never sent to a server. Opening the link loads the recipe into the builder; nothing runs until
   the user drops files and presses Run.
+- Ready-made words (a starter's name, its watermark text, the ending of file names) are saved in English with an id
+  (`nameId`, `textId`, `patternId`), and shown in the page's language. See `lib/flow-words.ts`.
 - Starter recipes: "Web-ready photos" and "Share safely".
 
 ## Output (#49)

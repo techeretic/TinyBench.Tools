@@ -1,0 +1,75 @@
+{
+  "resize": "Größe ändern",
+  "resizeAbout": "Passt das Foto in einen Rahmen ein. Vergrößert es nie.",
+  "convert": "Format umwandeln",
+  "convertAbout": "Speichert als JPEG, PNG oder WebP.",
+  "compress": "Komprimieren",
+  "compressAbout": "Weniger Qualität für kleinere JPEG- und WebP-Dateien.",
+  "watermark": "Wasserzeichen einfügen",
+  "watermarkAbout": "Schreibt einen Text auf jedes Foto.",
+  "strip": "Fotodaten entfernen",
+  "stripAbout": "Entfernt die Kameradaten und den Standort oder nur den Standort.",
+  "maxWidth": "Maximale Breite (px, 0 = beliebig)",
+  "maxHeight": "Maximale Höhe (px, 0 = beliebig)",
+  "quality": "Qualität",
+  "text": "Text des Wasserzeichens",
+  "yourName": "© Dein Name",
+  "position": "Position",
+  "color": "Farbe",
+  "size": "Größe",
+  "opacity": "Deckkraft",
+  "br": "Unten rechts",
+  "bl": "Unten links",
+  "bc": "Unten mittig",
+  "tr": "Oben rechts",
+  "tl": "Oben links",
+  "tc": "Oben mittig",
+  "mc": "Mitte",
+  "tile": "Über das ganze Foto gekachelt",
+  "remove": "Entfernen",
+  "removeAll": "Alle Fotodaten (Kamera, Datum, Standort)",
+  "removeLocation": "Nur den Standort",
+  "detailsRemoved": "Die Fotodaten (Kamera, Datum, Standort) werden entfernt.",
+  "locationRemoved": "Der Standort wird entfernt. Andere Kameradaten bleiben erhalten.",
+  "detailsKept": "Kameradaten, auch der Standort, bleiben erhalten, wenn das Format es zulässt. Füge „Fotodaten entfernen“ hinzu, um sie zu entfernen.",
+  "patternHint": "{name} ist der ursprüngliche Name, {n} die Nummer des Fotos. Die Endung richtet sich nach dem Format.",
+  "webReady": "Fotos fürs Web",
+  "webFile": "{name}-web",
+  "shareSafely": "Sicher teilen",
+  "drop": "Fotos hier ablegen oder <u>auswählen</u>. Sie bleiben auf deinem Gerät.",
+  "dropMore": {
+    "one": "{n} Foto: weitere ablegen oder <u>auswählen</u>",
+    "other": "{n} Fotos: weitere ablegen oder <u>auswählen</u>"
+  },
+  "leftOut": {
+    "one": "{n} Datei ist kein Bild und wurde weggelassen.",
+    "other": "{n} Dateien sind keine Bilder und wurden weggelassen."
+  },
+  "run": {
+    "one": "Mit {n} Foto starten",
+    "other": "Mit {n} Fotos starten"
+  },
+  "clear": "Fotos entfernen",
+  "photo": "Foto",
+  "sizes": {
+    "one": "{before} → <b>{after}</b> bei {n} Foto",
+    "other": "{before} → <b>{after}</b> bei {n} Fotos"
+  },
+  "zipFile": "bild-ablauf",
+  "loadedShared": "Der geteilte Ablauf „{name}“ ist geöffnet. Lege Fotos ab und klicke dann auf „Starten“.",
+  "running": {
+    "one": "„{name}“ läuft mit {n} Foto …",
+    "other": "„{name}“ läuft mit {n} Fotos …"
+  },
+  "finished": {
+    "one": "Fertig: {done} von {n} Foto.",
+    "other": "Fertig: {done} von {n} Fotos."
+  },
+  "finishedFailed": {
+    "one": "Fertig: {done} von {n} Foto, {failed} fehlgeschlagen.",
+    "other": "Fertig: {done} von {n} Fotos, {failed} fehlgeschlagen."
+  },
+  "notRecipe": "Das ist kein Bild-Ablauf.",
+  "newerRecipe": "Dieser Ablauf wurde mit einer neueren Version von „Bild-Abläufe“ erstellt.",
+  "cannotOpen": "Dieser Browser kann diese Datei nicht als Bild öffnen."
+}

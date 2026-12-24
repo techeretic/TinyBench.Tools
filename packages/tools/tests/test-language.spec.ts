@@ -4220,6 +4220,84 @@ test('pdf-flows', async ({ page, context }) => {
   }
 });
 
+test('a flow saved in one language opens in another, and keeps what the person wrote', async ({ page }) => {
+  const words = {
+    en: { ready: 'Web-ready photos', mark: '© Your name', merged: '{name}-merged', stamp: 'CONFIDENTIAL' },
+    es: { ready: 'Fotos listas para la web', mark: '© Tu nombre', merged: '{name}-unido', stamp: 'CONFIDENCIAL' },
+    'pt-BR': { ready: 'Fotos prontas para a web', mark: '© Seu nome', merged: '{name}-unido', stamp: 'CONFIDENCIAL' },
+    fr: { ready: 'Photos prêtes pour le web', mark: '© Votre nom', merged: '{name}-fusionne', stamp: 'CONFIDENTIEL' },
+    de: { ready: 'Fotos fürs Web', mark: '© Dein Name', merged: '{name}-zusammengefuegt', stamp: 'VERTRAULICH' },
+  };
+  const codes = Object.keys(words) as (keyof typeof words)[];
+  const open = async (slug: string, code: string) => {
+    await page.goto(`/flows/${slug}/?lang=${code}`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  };
+  const save = page.locator('.tool-root .panel').first().locator('button').first();
+  const load = (name: string) => page.locator('#flow-load').selectOption({ label: name });
+  for (const [i, code] of codes.entries()) {
+    const own = words[code], other = words[codes[(i + 1) % codes.length]], next = codes[(i + 1) % codes.length];
+    await open('image-flows', code);
+    await page.evaluate(() => localStorage.clear());
+    await expect(page.locator('#flow-name')).toHaveValue(own.ready);
+    await save.click(); // a ready-made flow, as it is
+    await page.locator('#flow-load').selectOption('starter:1');
+    await page.locator('#flow-name').fill('Ma vitrine 2');
+    await save.click();
+    await page.locator('.flow-step input').first().fill('© Ada');
+    await page.locator('#flow-name').fill('Ada');
+    await save.click();
+    const saved = await page.evaluate(() => localStorage.getItem('tb-flows-recipes')!);
+    if (code !== 'en') for (const w of [own.ready, own.mark]) expect(saved).not.toContain(w); // no translated text
+    await open('image-flows', next);
+    await expect(page.locator('#flow-load optgroup').last().locator('option')).toHaveText(['Ada', 'Ma vitrine 2', other.ready]);
+    await load('Ma vitrine 2');
+    await expect(page.locator('.flow-step input').first()).toHaveValue(other.mark);
+    await load('Ada');
+    await expect(page.locator('.flow-step input').first()).toHaveValue('© Ada');
+
+    // The same for a share link, and the words on the pages of a PDF.
+    await open('pdf-flows', code);
+    await expect(page.locator('.flow-step input').first()).toHaveValue(own.stamp);
+    await page.locator('#flow-load').selectOption('starter:2');
+    await expect(page.locator('#flow-pattern')).toHaveValue(own.merged);
+    await page.evaluate(() => { navigator.clipboard.writeText = (x) => { document.body.dataset.link = x; return Promise.resolve(); }; });
+    await page.locator('.tool-root .panel').first().locator('button').last().click();
+    const hash = new URL((await page.evaluate(() => document.body.dataset.link))!).hash;
+    await page.goto(`/flows/pdf-flows/?lang=${next}${hash}`, { waitUntil: 'networkidle' });
+    await expect(page.locator('#flow-pattern')).toHaveValue(other.merged);
+    await expect(page.locator('.flow-step')).toHaveCount(1);
+  }
+  // A flow from before the ids is as it was saved, and one that was typed isn't taken for a ready-made one.
+  await page.evaluate(() => localStorage.setItem('tb-pdf-flows-recipes', JSON.stringify([
+    { v: 1, name: 'Smaller copies', steps: [{ kind: 'watermark', options: { text: 'CONFIDENTIAL' } }], output: { pattern: '{name}-small' } },
+    { v: 1, name: 'Merge into one PDF', nameId: 'mergeAll', steps: [], output: { pattern: '{name}' } },
+    { v: 1, name: 'Zu einem PDF zusammenfügen', steps: [{ kind: 'rotate' }], output: { pattern: '{name}' } },
+  ])));
+  await open('pdf-flows', 'de');
+  // Two flows would have one name: both are there, and each can be opened and deleted by its own.
+  await expect(page.locator('#flow-load optgroup').last().locator('option')).toHaveText(['Smaller copies', 'Merge into one PDF', 'Zu einem PDF zusammenfügen']);
+  await load('Smaller copies');
+  await expect(page.locator('.flow-step input').first()).toHaveValue('CONFIDENTIAL');
+  await expect(page.locator('#flow-pattern')).toHaveValue('{name}-small');
+});
+
+test('flows: results with the same name are all kept, in every language', async ({ page }) => {
+  const { unzip, download } = await import('./helpers');
+  for (const code of ['es', 'pt-BR', 'fr', 'de']) {
+    await page.goto(`/flows/pdf-flows/?lang=${code}`, { waitUntil: 'networkidle' });
+    await page.locator('#flow-load').selectOption('starter:1');
+    await page.locator('.flow-step select').first().selectOption('lossless');
+    await page.locator('input[accept*=pdf]').setInputFiles(['a.pdf', 'a.pdf', 'a (2).pdf'].map((name) => ({ name, mimeType: 'application/pdf', buffer: readFileSync(file('beta.pdf')) })));
+    await page.locator('.tool-root .btn.primary').click();
+    await expect(page.locator('ul.list li')).toHaveCount(3);
+    const pattern = await page.locator('#flow-pattern').inputValue();
+    const zip = await download(page, () => page.locator('.tool-root .btn.primary + button').click());
+    const name = (n: string) => `${pattern.replace('{name}', n)}`;
+    expect(Object.keys(unzip(zip.path)).sort()).toEqual([`${name('a')}.pdf`, `${name('a')} (2).pdf`, `${name('a (2)')}.pdf`].sort());
+  }
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;
