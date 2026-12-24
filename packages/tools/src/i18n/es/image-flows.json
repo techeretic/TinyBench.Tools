@@ -1,0 +1,75 @@
+{
+  "resize": "Redimensionar",
+  "resizeAbout": "Ajusta la foto a un recuadro. Nunca la agranda.",
+  "convert": "Convertir formato",
+  "convertAbout": "Guarda en JPEG, PNG o WebP.",
+  "compress": "Comprimir",
+  "compressAbout": "Menos calidad para que los archivos JPEG y WebP ocupen menos.",
+  "watermark": "Poner marca de agua",
+  "watermarkAbout": "Escribe un texto en cada foto.",
+  "strip": "Quitar datos de la foto",
+  "stripAbout": "Quita los datos de la cámara y la ubicación, o solo la ubicación.",
+  "maxWidth": "Ancho máximo (px, 0 = cualquiera)",
+  "maxHeight": "Alto máximo (px, 0 = cualquiera)",
+  "quality": "Calidad",
+  "text": "Texto de la marca de agua",
+  "yourName": "© Tu nombre",
+  "position": "Posición",
+  "color": "Color",
+  "size": "Tamaño",
+  "opacity": "Opacidad",
+  "br": "Abajo a la derecha",
+  "bl": "Abajo a la izquierda",
+  "bc": "Abajo en el centro",
+  "tr": "Arriba a la derecha",
+  "tl": "Arriba a la izquierda",
+  "tc": "Arriba en el centro",
+  "mc": "Centro",
+  "tile": "Repetida en toda la foto",
+  "remove": "Quitar",
+  "removeAll": "Todos los datos de la foto (cámara, fecha, ubicación)",
+  "removeLocation": "Solo la ubicación",
+  "detailsRemoved": "Los datos de la foto (cámara, fecha, ubicación) se quitan.",
+  "locationRemoved": "La ubicación se quita. Los demás datos de la cámara se conservan.",
+  "detailsKept": "Los datos de la cámara, incluida la ubicación, se conservan si el formato lo permite. Añade «Quitar datos de la foto» para quitarlos.",
+  "patternHint": "{name} es el nombre original y {n}, el número de la foto. La extensión depende del formato.",
+  "webReady": "Fotos listas para la web",
+  "webFile": "{name}-web",
+  "shareSafely": "Compartir con seguridad",
+  "drop": "Suelta fotos aquí o <u>elígelas</u>. Se quedan en tu dispositivo.",
+  "dropMore": {
+    "one": "{n} foto: suelta más o <u>elígelas</u>",
+    "other": "{n} fotos: suelta más o <u>elígelas</u>"
+  },
+  "leftOut": {
+    "one": "{n} archivo no es una imagen y se dejó fuera.",
+    "other": "{n} archivos no son imágenes y se dejaron fuera."
+  },
+  "run": {
+    "one": "Ejecutar con {n} foto",
+    "other": "Ejecutar con {n} fotos"
+  },
+  "clear": "Quitar las fotos",
+  "photo": "Foto",
+  "sizes": {
+    "one": "{before} → <b>{after}</b> en {n} foto",
+    "other": "{before} → <b>{after}</b> en {n} fotos"
+  },
+  "zipFile": "flujo-de-imagenes",
+  "loadedShared": "Se abrió el flujo compartido «{name}». Suelta fotos y pulsa «Ejecutar».",
+  "running": {
+    "one": "Ejecutando «{name}» con {n} foto…",
+    "other": "Ejecutando «{name}» con {n} fotos…"
+  },
+  "finished": {
+    "one": "Listo: {done} de {n} foto.",
+    "other": "Listo: {done} de {n} fotos."
+  },
+  "finishedFailed": {
+    "one": "Listo: {done} de {n} foto. Con errores: {failed}.",
+    "other": "Listo: {done} de {n} fotos. Con errores: {failed}."
+  },
+  "notRecipe": "Esto no es un flujo de imágenes.",
+  "newerRecipe": "Este flujo se hizo con una versión más reciente de Flujos de imágenes.",
+  "cannotOpen": "Este navegador no puede abrir este archivo como imagen."
+}

@@ -4,6 +4,11 @@
 // and recipes live under their own storage key. Design note: docs/flows.md.
 import type { CompressLevel, ImageFormat, PageNumbersOpts, WatermarkOpts } from './pdf-steps';
 import { PAGE_NUMBER_FORMATS } from './pdf-steps';
+import { messages } from '../i18n';
+import en from '../i18n/en/pdf-flows';
+import { openSaved, openWords, saveWords, tf, type Words } from './flow-words';
+
+const t = messages('pdf-flows', en);
 
 export type RotateAngle = -90 | 90 | 180 | 270;
 export interface RotateOpts { angle: RotateAngle }
@@ -48,26 +53,29 @@ export const STEP_IO: Record<StepKind, { in: Data; out: Data }> = {
   protect: { in: 'pdf', out: 'protected' },
 };
 
-export const STEP_INFO: Record<StepKind, { label: string; blurb: string }> = {
-  rotate: { label: 'Rotate', blurb: 'Turn every page by the same amount.' },
-  watermark: { label: 'Add watermark', blurb: 'Draw text on every page.' },
-  'page-numbers': { label: 'Page numbers', blurb: 'Number the pages, in any position and format.' },
-  compress: { label: 'Compress', blurb: 'Make smaller copies. Lossy levels flatten pages to images.' },
-  merge: { label: 'Merge', blurb: 'Combine all the files, in order, into one PDF.' },
-  'to-images': { label: 'PDF to images', blurb: 'Render every page as an image. Must be the last step.' },
-  protect: { label: 'Protect', blurb: 'Add a password. Must be the last step; the password is typed at Run time.' },
-};
-export const STEP_KINDS = Object.keys(STEP_INFO) as StepKind[];
+export const STEP_KINDS = Object.keys(STEP_IO) as StepKind[];
+export const stepName = (kind: StepKind) => t(kind);
+export const stepAbout = (kind: StepKind) => t(`${kind}About`);
 
-export const ROTATE_ANGLES: { value: RotateAngle; label: string }[] = [
-  { value: -90, label: '−90° (left)' }, { value: 90, label: '90° (right)' }, { value: 180, label: '180°' }, { value: 270, label: '270°' },
+export const ROTATE_ANGLES: RotateAngle[] = [-90, 90, 180, 270];
+export const angleName = (a: RotateAngle) => (a === -90 ? t('turnLeft') : a === 90 ? t('turnRight') : `${a}°`);
+export const TO_IMAGE_FORMATS: { value: ImageFormat; name: string }[] = [
+  { value: 'png', name: 'PNG' }, { value: 'jpg', name: 'JPG' },
 ];
-export const TO_IMAGE_FORMATS: { value: ImageFormat; label: string }[] = [
-  { value: 'png', label: 'PNG' }, { value: 'jpg', label: 'JPG' },
-];
-export const TO_IMAGE_DPIS: { value: ToImagesOpts['dpi']; label: string }[] = [
-  { value: 72, label: '72 DPI' }, { value: 150, label: '150 DPI' }, { value: 300, label: '300 DPI' },
-];
+export const TO_IMAGE_DPIS: ToImagesOpts['dpi'][] = [72, 150, 300];
+
+/** Words of the ready-made flows, saved in English with their id (./flow-words). */
+const NAMES: Words = {
+  untitled: { en: 'Untitled flow', own: () => tf('untitled') },
+  numbered: { en: 'Numbered and watermarked', own: () => t('numbered') },
+  smaller: { en: 'Smaller copies', own: () => t('smaller') },
+  mergeAll: { en: 'Merge into one PDF', own: () => t('mergeAll') },
+};
+const PATTERNS: Words = {
+  small: { en: '{name}-small', own: () => t('smallFile', { name: '{name}' }) },
+  merged: { en: '{name}-merged', own: () => t('mergedFile', { name: '{name}' }) },
+};
+const TEXTS: Words = { confidential: { en: 'CONFIDENTIAL', own: () => t('confidential') } };
 
 let seq = 0;
 export const newId = () => `s${Date.now().toString(36)}${(seq++).toString(36)}`;
@@ -75,7 +83,7 @@ export const newId = () => `s${Date.now().toString(36)}${(seq++).toString(36)}`;
 export function defaultOptions(kind: StepKind): Step['options'] {
   switch (kind) {
     case 'rotate': return { angle: 90 };
-    case 'watermark': return { text: 'CONFIDENTIAL', size: 60, color: '#d63031', opacity: 0.25, angle: 45, layout: 'center', bold: true };
+    case 'watermark': return { text: t('confidential'), size: 60, color: '#d63031', opacity: 0.25, angle: 45, layout: 'center', bold: true };
     case 'page-numbers': return { v: 'bottom', h: 'center', format: 'Page {n} of {total}', start: 1, size: 11, margin: 28, skipFirst: false, color: '#333333', bold: false };
     case 'compress': return { level: 'balanced', gray: false };
     case 'merge': return {};
@@ -104,8 +112,8 @@ export function chainError(steps: Step[]): string | null {
   let prev: StepKind | null = null;
   let merges = 0;
   for (const s of steps) {
-    if (s.kind === 'merge' && ++merges > 1) return 'A flow can only merge once.';
-    if (prev && !fits(prev, s.kind)) return `${STEP_INFO[prev].label} must be the last step.`;
+    if (s.kind === 'merge' && ++merges > 1) return t('mergeOnce');
+    if (prev && !fits(prev, s.kind)) return t('mustBeLast', { step: stepName(prev) });
     prev = s.kind;
   }
   return null;
@@ -132,10 +140,10 @@ function cleanStep(raw: unknown): Step | null {
   const o = r.options && typeof r.options === 'object' ? r.options : {};
   const id = newId();
   switch (r.kind) {
-    case 'rotate': return { id, kind: 'rotate', options: { angle: oneOf(o.angle, ROTATE_ANGLES.map((a) => a.value), 90) } };
+    case 'rotate': return { id, kind: 'rotate', options: { angle: oneOf(o.angle, ROTATE_ANGLES, 90) } };
     case 'watermark': return {
       id, kind: 'watermark', options: {
-        text: str(o.text, 80, 'CONFIDENTIAL'),
+        text: openWords(TEXTS, str(o.text, 80, t('confidential')), o.textId),
         size: clamp(o.size, 12, 140, 60),
         color: hex(o.color, '#d63031'),
         opacity: clampFloat(o.opacity, 0.05, 1, 0.25),
@@ -149,7 +157,7 @@ function cleanStep(raw: unknown): Step | null {
         v: oneOf(o.v, ['top', 'bottom'] as const, 'bottom'),
         h: oneOf(o.h, ['left', 'center', 'right'] as const, 'center'),
         format: PAGE_NUMBER_FORMATS.includes(o.format as string) ? (o.format as string) : str(o.format, 80, 'Page {n} of {total}'),
-        start: clamp(o.start, 0, 9999, 1),
+        start: clamp(o.start, 0, MAX_START, 1),
         size: clamp(o.size, 6, 24, 11),
         margin: clamp(o.margin, 8, 72, 28),
         skipFirst: bool(o.skipFirst, false),
@@ -159,13 +167,15 @@ function cleanStep(raw: unknown): Step | null {
     };
     case 'compress': return { id, kind: 'compress', options: { level: oneOf(o.level, ['lossless', 'balanced', 'strong', 'extreme'] as const, 'balanced'), gray: bool(o.gray, false) } };
     case 'merge': return { id, kind: 'merge', options: {} };
-    case 'to-images': return { id, kind: 'to-images', options: { format: oneOf(o.format, ['png', 'jpg'] as const, 'png'), dpi: oneOf(o.dpi, [72, 150, 300], 150) } };
+    case 'to-images': return { id, kind: 'to-images', options: { format: oneOf(o.format, ['png', 'jpg'] as const, 'png'), dpi: oneOf(o.dpi, TO_IMAGE_DPIS, 150) } };
     case 'protect': return { id, kind: 'protect', options: { print: bool(o.print, true), copy: bool(o.copy, false), edit: bool(o.edit, false) } };
     default: return null; // an unknown step (from a newer version) is left out
   }
 }
 
 export const MAX_STEPS = 20;
+/** The highest number the first page can get. */
+export const MAX_START = 9999;
 export const DEFAULT_PATTERN = '{name}';
 /** Batch guards: PDFs are kept in memory, so a batch is capped before any work starts. */
 export const MAX_FILES = 20;
@@ -173,9 +183,9 @@ export const MAX_TOTAL_BYTES = 100 * 1024 * 1024; // 100 MB
 
 /** Checks a recipe from anywhere (a file, a link, storage). Throws a message for the user if it isn't one. */
 export function parseRecipe(raw: unknown): Recipe {
-  if (!raw || typeof raw !== 'object' || !Array.isArray((raw as Recipe).steps)) throw new Error('This is not a PDF Flows recipe.');
-  const r = raw as Partial<Recipe> & { v?: unknown };
-  if (typeof r.v === 'number' && r.v > 1) throw new Error('This recipe was made by a newer version of PDF Flows.');
+  if (!raw || typeof raw !== 'object' || !Array.isArray((raw as Recipe).steps)) throw new Error(t('notRecipe'));
+  const r = raw as Partial<Recipe> & { v?: unknown; nameId?: unknown; output?: { patternId?: unknown } };
+  if (typeof r.v === 'number' && r.v > 1) throw new Error(t('newerRecipe'));
   const cleaned = (r.steps as unknown[]).slice(0, MAX_STEPS).map(cleanStep).filter((s): s is Step => s !== null);
   // Make the order one that can run (#115): only the first Merge (after one, the batch is already
   // a single document), and the first terminal step moved to the end; any other terminal is dropped.
@@ -184,7 +194,8 @@ export function parseRecipe(raw: unknown): Recipe {
   const end = cleaned.find((s) => isTerminal(s.kind));
   if (end) steps.push(end);
   const pattern = str(r.output?.pattern, 100, DEFAULT_PATTERN).trim() || DEFAULT_PATTERN;
-  return { v: 1, name: str(r.name, 80, 'Untitled flow').trim() || 'Untitled flow', steps, output: { pattern } };
+  const name = str(r.name, 80, '').trim() || tf('untitled');
+  return { v: 1, name: openWords(NAMES, name, r.nameId), steps, output: { pattern: openWords(PATTERNS, pattern, r.output?.patternId) } };
 }
 
 /**
@@ -194,15 +205,27 @@ export function parseRecipe(raw: unknown): Recipe {
 export function openRecipe(raw: unknown): Recipe {
   const r = parseRecipe(raw);
   const all = (raw as { steps: unknown[] }).steps;
-  if (all.length > MAX_STEPS) throw new Error(`This flow has more than ${MAX_STEPS} steps, so it wasn’t loaded.`);
-  if (all.some((s) => !cleanStep(s))) throw new Error('This flow has a step that this page doesn’t know, so it wasn’t loaded. Reload the page to get the newest version, then try again.');
-  if (all.some((s) => cleanStep(s)?.kind === 'protect') && !r.steps.some((s) => s.kind === 'protect')) throw new Error('This flow has both PDF to images and Protect. Only one of them can be the last step, so it wasn’t loaded.');
+  if (all.length > MAX_STEPS) throw new Error(tf('tooManySteps', { max: MAX_STEPS }));
+  if (all.some((s) => !cleanStep(s))) throw new Error(tf('unknownStep'));
+  if (all.some((s) => cleanStep(s)?.kind === 'protect') && !r.steps.some((s) => s.kind === 'protect')) throw new Error(t('imagesOrProtect'));
   return r;
 }
 
-/** The recipe as saved and shared: no step ids, and never a password (there is none in a recipe). */
+/**
+ * The recipe as saved and shared: no step ids, ready-made words in English with their id, and
+ * never a password (there is none in a recipe).
+ */
 export function recipeJson(r: Recipe) {
-  return { v: 1, name: r.name, steps: r.steps.map(({ kind, options }) => ({ kind, options })), output: r.output };
+  const name = saveWords(NAMES, r.name), pattern = saveWords(PATTERNS, r.output.pattern);
+  return {
+    v: 1, name: name.text, nameId: name.id,
+    steps: r.steps.map(({ kind, options }) => {
+      if (kind !== 'watermark') return { kind, options };
+      const { text, id } = saveWords(TEXTS, options.text);
+      return { kind, options: { ...options, text, textId: id } };
+    }),
+    output: { pattern: pattern.text, patternId: pattern.id },
+  };
 }
 
 /* ---------------- Share links: the recipe in the URL fragment ---------------- */
@@ -225,7 +248,7 @@ export function decodeShare(hash: string): Recipe | null {
   const m = hash.replace(/^#/, '').match(/(?:^|&)r=([A-Za-z0-9_-]+)/);
   if (!m) return null;
   let raw: unknown;
-  try { raw = JSON.parse(new TextDecoder().decode(fromB64url(m[1]))); } catch { throw new Error('This share link is damaged. Ask for it again.'); }
+  try { raw = JSON.parse(new TextDecoder().decode(fromB64url(m[1]))); } catch { throw new Error(tf('damagedLink')); }
   return openRecipe(raw);
 }
 
@@ -233,55 +256,55 @@ export function decodeShare(hash: string): Recipe | null {
 
 /**
  * `{name}` = the original name without its extension, `{n}` = position in the batch (from 1).
- * With `page`, a `-page-NNN` suffix is added before the extension (PDF to images).
+ * With `page`, its number is added ("-page-003") before the extension (PDF to images).
  */
 export function outputName(pattern: string, original: string, n: number, ext: string, page?: number) {
   const base = original.replace(/\.[^.]+$/, '') || 'document';
-  const name = (pattern || DEFAULT_PATTERN).replace(/\{name\}/g, base).replace(/\{n\}/g, String(n))
+  const name = (pattern || DEFAULT_PATTERN).replace(/\{(name|n)\}/g, (_, k) => (k === 'name' ? base : String(n)))
     .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').trim() || base;
-  return `${name}${page ? `-page-${String(page).padStart(3, '0')}` : ''}.${ext}`;
+  return `${page ? t('pageFile', { name, page: String(page).padStart(3, '0') }) : name}.${ext}`;
 }
 
 /** What a recipe will do, in words, for the page. */
 export function flowSummary(steps: Step[]) {
   const parts: string[] = [];
-  if (steps.some((s) => s.kind === 'merge')) parts.push('All files are merged into one PDF.');
-  if (steps.some((s) => s.kind === 'to-images')) parts.push('The result is images, one per page.');
-  if (steps.some((s) => s.kind === 'protect')) parts.push('You will type a password when you run it. It is not saved in the flow.');
+  if (steps.some((s) => s.kind === 'merge')) parts.push(t('willMerge'));
+  if (steps.some((s) => s.kind === 'to-images')) parts.push(t('willBeImages'));
+  if (steps.some((s) => s.kind === 'protect')) parts.push(t('willProtect'));
   return parts.join(' ');
 }
 
 /* ---------------- Starter recipes and storage ---------------- */
 
-export const STARTERS: Recipe[] = [
-  parseRecipe({
-    v: 1, name: 'Numbered and watermarked', output: { pattern: '{name}' }, steps: [
-      { kind: 'watermark', options: { text: 'CONFIDENTIAL', size: 60, color: '#d63031', opacity: 0.25, angle: 45, layout: 'center', bold: true } },
+/** Ready-made flows, as they are saved. */
+const STARTERS = [
+  {
+    v: 1, name: 'Numbered and watermarked', nameId: 'numbered', output: { pattern: '{name}' }, steps: [
+      { kind: 'watermark', options: { text: 'CONFIDENTIAL', textId: 'confidential', size: 60, color: '#d63031', opacity: 0.25, angle: 45, layout: 'center', bold: true } }, // text-ok: how it is saved, with its id
       { kind: 'page-numbers', options: { v: 'bottom', h: 'center', format: 'Page {n} of {total}', start: 1, size: 11, margin: 28, skipFirst: false, color: '#333333', bold: false } },
     ],
-  }),
-  parseRecipe({
-    v: 1, name: 'Smaller copies', output: { pattern: '{name}-small' }, steps: [
+  },
+  {
+    v: 1, name: 'Smaller copies', nameId: 'smaller', output: { pattern: '{name}-small', patternId: 'small' }, steps: [
       { kind: 'compress', options: { level: 'balanced', gray: false } },
     ],
-  }),
-  parseRecipe({
-    v: 1, name: 'Merge into one PDF', output: { pattern: '{name}-merged' }, steps: [
+  },
+  {
+    v: 1, name: 'Merge into one PDF', nameId: 'mergeAll', output: { pattern: '{name}-merged', patternId: 'merged' }, steps: [
       { kind: 'merge', options: {} },
     ],
-  }),
+  },
 ];
+/** The ready-made flows, in the page's language. */
+export const starters = (): Recipe[] => STARTERS.map(parseRecipe);
 
 export const STORAGE_KEY = 'tb-pdf-flows-recipes';
 
 export function loadSaved(storage: Pick<Storage, 'getItem'> | null): Recipe[] {
-  try {
-    const list = JSON.parse(storage?.getItem(STORAGE_KEY) ?? '[]');
-    return Array.isArray(list) ? list.flatMap((r) => { try { return [parseRecipe(r)]; } catch { return []; } }) : [];
-  } catch { return []; }
+  try { return openSaved(JSON.parse(storage?.getItem(STORAGE_KEY) ?? '[]'), parseRecipe); } catch { return []; }
 }
 
-/** Saves `r` under its name, replacing a recipe with the same name. Returns the new list. */
+/** Saves `r` under its name, replacing a recipe with the same name. Returns the new list. Throws when the browser refuses. */
 export function saveRecipe(storage: Pick<Storage, 'getItem' | 'setItem'>, r: Recipe): Recipe[] {
   const list = loadSaved(storage).filter((x) => x.name.toLowerCase() !== r.name.toLowerCase());
   list.unshift(r);

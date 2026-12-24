@@ -1,6 +1,11 @@
 // Image Flows (#44–#49): recipes, steps and their options. Pure data and checks, with no DOM, so
 // tests can import it in Node. Running a recipe on a file is in flow-run.ts.
 // Design note: docs/flows.md in the TinyBench.Tools repo.
+import { messages } from '../i18n';
+import en from '../i18n/en/image-flows';
+import { openSaved, openWords, saveWords, tf, type Words } from './flow-words';
+
+const t = messages('image-flows', en);
 
 export type Format = 'image/jpeg' | 'image/png' | 'image/webp';
 export type Place = 'tl' | 'tc' | 'tr' | 'ml' | 'mc' | 'mr' | 'bl' | 'bc' | 'br' | 'tile';
@@ -39,25 +44,26 @@ export const STEP_IO: Record<StepKind, { in: Data; out: Data }> = {
   strip: { in: 'image', out: 'image' },
 };
 
-export const STEP_INFO: Record<StepKind, { label: string; blurb: string }> = {
-  resize: { label: 'Resize', blurb: 'Fit inside a box. Never makes a photo bigger.' },
-  convert: { label: 'Convert format', blurb: 'Save as JPEG, PNG or WebP.' },
-  compress: { label: 'Compress', blurb: 'Lower quality for smaller JPEG and WebP files.' },
-  watermark: { label: 'Add watermark', blurb: 'Draw text on every photo.' },
-  strip: { label: 'Remove photo details', blurb: 'Remove the camera details and location, or only the location.' },
-};
-export const STEP_KINDS = Object.keys(STEP_INFO) as StepKind[];
+export const STEP_KINDS = Object.keys(STEP_IO) as StepKind[];
+export const stepName = (kind: StepKind) => t(kind);
+export const stepAbout = (kind: StepKind) => t(`${kind}About`);
 
-export const FORMATS: { value: Format; label: string; ext: string }[] = [
-  { value: 'image/jpeg', label: 'JPEG', ext: 'jpg' },
-  { value: 'image/png', label: 'PNG', ext: 'png' },
-  { value: 'image/webp', label: 'WebP', ext: 'webp' },
+export const FORMATS: { value: Format; name: string; ext: string }[] = [
+  { value: 'image/jpeg', name: 'JPEG', ext: 'jpg' },
+  { value: 'image/png', name: 'PNG', ext: 'png' },
+  { value: 'image/webp', name: 'WebP', ext: 'webp' },
 ];
-export const PLACES: { value: Place; label: string }[] = [
-  { value: 'br', label: 'Bottom right' }, { value: 'bl', label: 'Bottom left' }, { value: 'bc', label: 'Bottom centre' },
-  { value: 'tr', label: 'Top right' }, { value: 'tl', label: 'Top left' }, { value: 'tc', label: 'Top centre' },
-  { value: 'mc', label: 'Centre' }, { value: 'tile', label: 'Tiled across the photo' },
-];
+/** The places offered for a watermark. Their names are messages. */
+export const PLACES = ['br', 'bl', 'bc', 'tr', 'tl', 'tc', 'mc', 'tile'] as const satisfies Place[];
+
+/** Words of the ready-made flows, saved in English with their id (./flow-words). */
+const NAMES: Words = {
+  untitled: { en: 'Untitled flow', own: () => tf('untitled') },
+  webReady: { en: 'Web-ready photos', own: () => t('webReady') },
+  shareSafely: { en: 'Share safely', own: () => t('shareSafely') },
+};
+const PATTERNS: Words = { web: { en: '{name}-web', own: () => t('webFile', { name: '{name}' }) } };
+const TEXTS: Words = { yourName: { en: '© Your name', own: () => t('yourName') } };
 
 let seq = 0;
 export const newId = () => `s${Date.now().toString(36)}${(seq++).toString(36)}`;
@@ -67,7 +73,7 @@ export function defaultOptions(kind: StepKind): Step['options'] {
     case 'resize': return { w: 2048, h: 2048 };
     case 'convert': return { format: 'image/webp' };
     case 'compress': return { quality: 80 };
-    case 'watermark': return { text: '© Your name', place: 'br', size: 4, opacity: 70, color: '#ffffff' };
+    case 'watermark': return { text: t('yourName'), place: 'br', size: 4, opacity: 70, color: '#ffffff' };
     case 'strip': return { what: 'all' };
   }
 }
@@ -92,13 +98,13 @@ function cleanStep(raw: unknown): Step | null {
   const o = r.options && typeof r.options === 'object' ? r.options : {};
   const id = newId();
   switch (r.kind) {
-    case 'resize': return { id, kind: 'resize', options: { w: clamp(o.w, 0, 20000, 2048), h: clamp(o.h, 0, 20000, 2048) } };
+    case 'resize': return { id, kind: 'resize', options: { w: clamp(o.w, 0, MAX_SIDE, 2048), h: clamp(o.h, 0, MAX_SIDE, 2048) } };
     case 'convert': return { id, kind: 'convert', options: { format: oneOf(o.format, FORMATS.map((f) => f.value), 'image/webp') } };
     case 'compress': return { id, kind: 'compress', options: { quality: clamp(o.quality, 10, 100, 80) } };
     case 'watermark': return {
       id, kind: 'watermark', options: {
-        text: str(o.text, 200, '© Your name'),
-        place: oneOf(o.place, PLACES.map((p) => p.value), 'br'),
+        text: openWords(TEXTS, str(o.text, 200, t('yourName')), o.textId),
+        place: oneOf(o.place, PLACES, 'br'),
         size: clamp(o.size, 1, 20, 4),
         opacity: clamp(o.opacity, 5, 100, 70),
         color: typeof o.color === 'string' && /^#[0-9a-f]{6}$/i.test(o.color) ? o.color : '#ffffff',
@@ -110,16 +116,19 @@ function cleanStep(raw: unknown): Step | null {
 }
 
 export const MAX_STEPS = 20;
+/** The largest width or height a resize step can ask for. */
+export const MAX_SIDE = 20000;
 export const DEFAULT_PATTERN = '{name}';
 
 /** Checks a recipe from anywhere (a file, a link, storage). Throws a message for the user if it isn't one. */
 export function parseRecipe(raw: unknown): Recipe {
-  if (!raw || typeof raw !== 'object' || !Array.isArray((raw as Recipe).steps)) throw new Error('This is not an Image Flows recipe.');
-  const r = raw as Partial<Recipe> & { v?: unknown };
-  if (typeof r.v === 'number' && r.v > 1) throw new Error('This recipe was made by a newer version of Image Flows.');
+  if (!raw || typeof raw !== 'object' || !Array.isArray((raw as Recipe).steps)) throw new Error(t('notRecipe'));
+  const r = raw as Partial<Recipe> & { v?: unknown; nameId?: unknown; output?: { patternId?: unknown } };
+  if (typeof r.v === 'number' && r.v > 1) throw new Error(t('newerRecipe'));
   const steps = (r.steps as unknown[]).slice(0, MAX_STEPS).map(cleanStep).filter((s): s is Step => s !== null);
   const pattern = str(r.output?.pattern, 100, DEFAULT_PATTERN).trim() || DEFAULT_PATTERN;
-  return { v: 1, name: str(r.name, 80, 'Untitled flow').trim() || 'Untitled flow', steps, output: { pattern } };
+  const name = str(r.name, 80, '').trim() || tf('untitled');
+  return { v: 1, name: openWords(NAMES, name, r.nameId), steps, output: { pattern: openWords(PATTERNS, pattern, r.output?.patternId) } };
 }
 
 /**
@@ -129,14 +138,23 @@ export function parseRecipe(raw: unknown): Recipe {
 export function openRecipe(raw: unknown): Recipe {
   const r = parseRecipe(raw);
   const all = (raw as { steps: unknown[] }).steps;
-  if (all.length > MAX_STEPS) throw new Error(`This flow has more than ${MAX_STEPS} steps, so it wasn’t loaded.`);
-  if (all.some((s) => !cleanStep(s))) throw new Error('This flow has a step that this page doesn’t know, so it wasn’t loaded. Reload the page to get the newest version, then try again.');
+  if (all.length > MAX_STEPS) throw new Error(tf('tooManySteps', { max: MAX_STEPS }));
+  if (all.some((s) => !cleanStep(s))) throw new Error(tf('unknownStep'));
   return r;
 }
 
-/** The recipe as saved and shared: no step ids. */
+/** The recipe as saved and shared: no step ids, and ready-made words in English with their id. */
 export function recipeJson(r: Recipe) {
-  return { v: 1, name: r.name, steps: r.steps.map(({ kind, options }) => ({ kind, options })), output: r.output };
+  const name = saveWords(NAMES, r.name), pattern = saveWords(PATTERNS, r.output.pattern);
+  return {
+    v: 1, name: name.text, nameId: name.id,
+    steps: r.steps.map(({ kind, options }) => {
+      if (kind !== 'watermark') return { kind, options };
+      const { text, id } = saveWords(TEXTS, options.text);
+      return { kind, options: { ...options, text, textId: id } };
+    }),
+    output: { pattern: pattern.text, patternId: pattern.id },
+  };
 }
 
 /* ---------------- Share links: the recipe in the URL fragment ---------------- */
@@ -159,7 +177,7 @@ export function decodeShare(hash: string): Recipe | null {
   const m = hash.replace(/^#/, '').match(/(?:^|&)r=([A-Za-z0-9_-]+)/);
   if (!m) return null;
   let raw: unknown;
-  try { raw = JSON.parse(new TextDecoder().decode(fromB64url(m[1]))); } catch { throw new Error('This share link is damaged. Ask for it again.'); }
+  try { raw = JSON.parse(new TextDecoder().decode(fromB64url(m[1]))); } catch { throw new Error(tf('damagedLink')); }
   return openRecipe(raw);
 }
 
@@ -170,7 +188,7 @@ export const extFor = (f: Format) => FORMATS.find((x) => x.value === f)!.ext;
 /** `{name}` = the original name without its extension, `{n}` = position in the batch (from 1). */
 export function outputName(pattern: string, original: string, n: number, format: Format) {
   const base = original.replace(/\.[^.]+$/, '') || 'image';
-  const name = (pattern || DEFAULT_PATTERN).replace(/\{name\}/g, base).replace(/\{n\}/g, String(n))
+  const name = (pattern || DEFAULT_PATTERN).replace(/\{(name|n)\}/g, (_, k) => (k === 'name' ? base : String(n)))
     .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').trim() || base;
   return `${name}.${extFor(format)}`;
 }
@@ -181,40 +199,40 @@ export const formatFor = (type: string): Format => (type === 'image/png' || type
 /** What a recipe will do to the photo details, in words, for the page. */
 export function detailsSummary(steps: Step[]) {
   const s = steps.filter((x): x is Extract<Step, { kind: 'strip' }> => x.kind === 'strip');
-  if (s.some((x) => x.options.what === 'all')) return 'Photo details (camera, date, location) are removed.';
-  if (s.length) return 'The location is removed. Other camera details are kept.';
-  return 'Camera details, including the location, are kept where the format allows. Add “Remove photo details” to remove them.';
+  if (s.some((x) => x.options.what === 'all')) return t('detailsRemoved');
+  if (s.length) return t('locationRemoved');
+  return t('detailsKept');
 }
 
 /* ---------------- Starter recipes and storage ---------------- */
 
-export const STARTERS: Recipe[] = [
-  parseRecipe({
-    v: 1, name: 'Web-ready photos', output: { pattern: '{name}-web' }, steps: [
+/** Ready-made flows, as they are saved. */
+const STARTERS = [
+  {
+    v: 1, name: 'Web-ready photos', nameId: 'webReady', output: { pattern: '{name}-web', patternId: 'web' }, steps: [
       { kind: 'strip', options: { what: 'all' } },
       { kind: 'resize', options: { w: 2048, h: 2048 } },
       { kind: 'convert', options: { format: 'image/webp' } },
       { kind: 'compress', options: { quality: 80 } },
     ],
-  }),
-  parseRecipe({
-    v: 1, name: 'Share safely', output: { pattern: '{name}' }, steps: [
+  },
+  {
+    v: 1, name: 'Share safely', nameId: 'shareSafely', output: { pattern: '{name}' }, steps: [
       { kind: 'strip', options: { what: 'location' } },
-      { kind: 'watermark', options: { text: '© Your name', place: 'br', size: 4, opacity: 70, color: '#ffffff' } },
+      { kind: 'watermark', options: { text: '© Your name', textId: 'yourName', place: 'br', size: 4, opacity: 70, color: '#ffffff' } }, // text-ok: how it is saved, with its id
     ],
-  }),
+  },
 ];
+/** The ready-made flows, in the page's language. */
+export const starters = (): Recipe[] => STARTERS.map(parseRecipe);
 
 export const STORAGE_KEY = 'tb-flows-recipes';
 
 export function loadSaved(storage: Pick<Storage, 'getItem'> | null): Recipe[] {
-  try {
-    const list = JSON.parse(storage?.getItem(STORAGE_KEY) ?? '[]');
-    return Array.isArray(list) ? list.flatMap((r) => { try { return [parseRecipe(r)]; } catch { return []; } }) : [];
-  } catch { return []; }
+  try { return openSaved(JSON.parse(storage?.getItem(STORAGE_KEY) ?? '[]'), parseRecipe); } catch { return []; }
 }
 
-/** Saves `r` under its name, replacing a recipe with the same name. Returns the new list. */
+/** Saves `r` under its name, replacing a recipe with the same name. Returns the new list. Throws when the browser refuses. */
 export function saveRecipe(storage: Pick<Storage, 'getItem' | 'setItem'>, r: Recipe): Recipe[] {
   const list = loadSaved(storage).filter((x) => x.name.toLowerCase() !== r.name.toLowerCase());
   list.unshift(r);

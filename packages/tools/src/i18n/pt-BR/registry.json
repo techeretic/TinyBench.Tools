@@ -3845,5 +3845,106 @@
         "privacy"
       ]
     }
+  },
+  "flows": {
+    "image-flows": {
+      "name": "Fluxos de imagens",
+      "summary": "Encadeie etapas para redimensionar, converter, comprimir, colocar marca d’água e remover dados da foto, e aplique-as a muitas fotos de uma vez.",
+      "description": "Crie no seu dispositivo um fluxo de trabalho reutilizável para imagens: redimensione, converta para WebP, JPEG ou PNG, comprima, coloque uma marca d’água e remova os dados da foto, em qualquer ordem. Aplique-o a um lote, baixe um ZIP e salve ou compartilhe o fluxo.",
+      "keywords": [
+        "processar imagens em lote",
+        "editar fotos em lote",
+        "redimensionar fotos em lote",
+        "converter imagens para webp em lote",
+        "marca d’água em lote",
+        "comprimir várias fotos de uma vez",
+        "remover exif em lote",
+        "fluxo de trabalho de fotos",
+        "automatizar imagens",
+        "lote de imagens"
+      ],
+      "howTo": [
+        "Escolha um fluxo em “Para começar” ou adicione etapas e coloque-as em ordem, arrastando ou com os botões de seta.",
+        "Solte suas fotos e clique em “Executar”.",
+        "Baixe os resultados em um ZIP e salve, exporte ou compartilhe o fluxo para usar de novo."
+      ],
+      "steps": [
+        "Redimensionar",
+        "Converter formato",
+        "Comprimir",
+        "Colocar marca d’água",
+        "Remover dados da foto"
+      ],
+      "faq": [
+        {
+          "q": "Meus dados são enviados para algum lugar?",
+          "a": "Não. Cada etapa roda no seu navegador, no seu dispositivo. Seus arquivos nunca são enviados, e o fluxo funciona sem conexão depois que a página é carregada."
+        },
+        {
+          "q": "O fluxo de um link de compartilhamento é enviado para algum lugar?",
+          "a": "Não. O fluxo fica depois do # no link, uma parte que os navegadores nunca enviam para um servidor. Abrir o link só carrega as etapas; nada é executado até você soltar fotos."
+        },
+        {
+          "q": "O que acontece com os dados da foto (EXIF)?",
+          "a": "Sem a etapa “Remover dados da foto”, os dados da câmera são copiados para os resultados, com a orientação corrigida e sem miniatura. Essa etapa remove todos os dados, ou só a localização."
+        }
+      ]
+    },
+    "pdf-flows": {
+      "name": "Fluxos de PDF",
+      "summary": "Encadeie etapas para girar, colocar marca d’água, numerar páginas, comprimir, juntar, converter em imagens e proteger, e aplique-as a muitos PDFs de uma vez.",
+      "description": "Crie no seu dispositivo um fluxo de trabalho reutilizável para PDF: gire, coloque marca d’água e numere páginas, comprima, junte arquivos em um único PDF, transforme páginas em imagens ou coloque uma senha, em qualquer ordem que funcione. Aplique-o a um lote, baixe os resultados e salve ou compartilhe o fluxo.",
+      "keywords": [
+        "processar pdf em lote",
+        "pdf em lote",
+        "fluxo de trabalho pdf",
+        "juntar vários pdf",
+        "marca d’água em vários pdf",
+        "comprimir vários pdf de uma vez",
+        "pdf para imagens em lote",
+        "proteger vários pdf",
+        "automatizar pdf",
+        "numerar vários pdf"
+      ],
+      "howTo": [
+        "Escolha um fluxo em “Para começar” ou adicione etapas e coloque-as em ordem, arrastando ou com os botões de seta.",
+        "Solte seus PDFs e clique em “Executar”. Se houver uma etapa “Proteger”, digite antes a senha.",
+        "Baixe os resultados, ou salve, exporte ou compartilhe o fluxo para usar de novo."
+      ],
+      "steps": [
+        "Girar",
+        "Colocar marca d’água",
+        "Numerar páginas",
+        "Comprimir",
+        "Juntar",
+        "Converter PDF em imagens",
+        "Proteger"
+      ],
+      "faq": [
+        {
+          "q": "Meus dados são enviados para algum lugar?",
+          "a": "Não. Cada etapa roda no seu navegador, no seu dispositivo. Seus arquivos nunca são enviados, e o fluxo funciona sem conexão depois que a página é carregada."
+        },
+        {
+          "q": "O fluxo de um link de compartilhamento é enviado para algum lugar?",
+          "a": "Não. O fluxo fica depois do # no link, uma parte que os navegadores nunca enviam para um servidor. Abrir o link só carrega as etapas; nada é executado até você soltar PDFs."
+        },
+        {
+          "q": "Para onde vai a senha da etapa “Proteger”?",
+          "a": "Para lugar nenhum. Ela é digitada quando você executa o fluxo e não é salva nele, nos fluxos salvos nem em um link de compartilhamento. A senha só protege os arquivos que você baixa."
+        },
+        {
+          "q": "Quantos arquivos posso processar de uma vez?",
+          "a": "Até 20 PDFs e 100 MB no total, porque os arquivos ficam na memória enquanto são processados. A compressão e a conversão de páginas em imagens trabalham com um arquivo por vez, e páginas muito grandes são processadas com uma resolução menor."
+        }
+      ]
+    },
+    "make-your-own": {
+      "name": "Crie seu próprio fluxo",
+      "summary": "Combine qualquer ferramenta que funcione sem conexão em um fluxo só seu, salvo no seu dispositivo. Funciona também em cópias em servidor próprio.",
+      "steps": [
+        "Qualquer ferramenta sem conexão"
+      ]
+    }
   }
 }

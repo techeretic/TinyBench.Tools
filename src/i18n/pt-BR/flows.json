@@ -1,0 +1,15 @@
+{
+  "title": "Fluxos: encadeie ferramentas e use-as em muitos arquivos · TinyBench.Tools",
+  "blurb": "Encadeie ferramentas em um fluxo e aplique-o a muitos arquivos de uma vez. Cada etapa roda no seu dispositivo, funciona sem conexão e também em cópias em servidor próprio.",
+  "flows": "Fluxos",
+  "count": {
+    "one": "{n} fluxo, e vêm mais por aí",
+    "other": "{n} fluxos, e vêm mais por aí"
+  },
+  "comingSoon": "Em breve",
+  "follow": "Acompanhe o andamento no GitHub (abre outro site)",
+  "loading": "Carregando o fluxo…",
+  "offline": "Funciona sem conexão. O site se salva para uso sem conexão na sua primeira visita, e os fluxos salvos ficam neste dispositivo.",
+  "moreFlows": "Mais fluxos",
+  "allFlows": "Todos os fluxos"
+}

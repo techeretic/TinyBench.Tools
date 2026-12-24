@@ -3955,5 +3955,106 @@
         "privacy"
       ]
     }
+  },
+  "flows": {
+    "image-flows": {
+      "name": "Enchaînements d’images",
+      "summary": "Enchaînez des étapes pour redimensionner, convertir, compresser, ajouter un filigrane et retirer les données de la photo, puis appliquez-les à de nombreuses photos à la fois.",
+      "description": "Créez sur votre appareil un traitement d’images réutilisable : redimensionnez, convertissez en WebP, JPEG ou PNG, compressez, ajoutez un filigrane et retirez les données de la photo, dans n’importe quel ordre. Appliquez-le à un lot, téléchargez un ZIP, puis enregistrez ou partagez l’enchaînement.",
+      "keywords": [
+        "traitement par lot images",
+        "traitement par lots photos",
+        "redimensionner plusieurs photos",
+        "convertir en webp par lot",
+        "filigrane par lot",
+        "compresser plusieurs photos",
+        "supprimer exif par lot",
+        "automatiser images",
+        "lot de photos",
+        "workflow photo"
+      ],
+      "howTo": [
+        "Choisissez un enchaînement sous « Pour commencer » ou ajoutez des étapes, puis mettez-les dans l’ordre en les faisant glisser ou avec les flèches.",
+        "Déposez vos photos et cliquez sur « Lancer ».",
+        "Téléchargez les résultats dans un ZIP, puis enregistrez, exportez ou partagez l’enchaînement pour le réutiliser."
+      ],
+      "steps": [
+        "Redimensionner",
+        "Convertir le format",
+        "Compresser",
+        "Ajouter un filigrane",
+        "Retirer les données de la photo"
+      ],
+      "faq": [
+        {
+          "q": "Mes données sont-elles envoyées quelque part ?",
+          "a": "Non. Chaque étape s’exécute dans votre navigateur, sur votre appareil. Vos fichiers ne sont jamais envoyés, et l’enchaînement fonctionne hors connexion une fois la page chargée."
+        },
+        {
+          "q": "L’enchaînement d’un lien de partage est-il envoyé quelque part ?",
+          "a": "Non. L’enchaînement est placé après le # du lien, une partie que les navigateurs n’envoient jamais à un serveur. Ouvrir le lien ne fait que charger les étapes ; rien ne s’exécute tant que vous n’avez pas déposé de photos."
+        },
+        {
+          "q": "Que deviennent les données de la photo (EXIF) ?",
+          "a": "Sans l’étape « Retirer les données de la photo », les données de l’appareil sont copiées dans les résultats, avec l’orientation corrigée et sans miniature. Cette étape retire toutes les données, ou seulement la localisation."
+        }
+      ]
+    },
+    "pdf-flows": {
+      "name": "Enchaînements de PDF",
+      "summary": "Enchaînez des étapes pour faire pivoter, ajouter un filigrane, numéroter, compresser, fusionner, convertir en images et protéger, puis appliquez-les à de nombreux PDF à la fois.",
+      "description": "Créez sur votre appareil un traitement de PDF réutilisable : faites pivoter, ajoutez un filigrane et numérotez les pages, compressez, fusionnez des fichiers en un seul PDF, transformez les pages en images ou ajoutez un mot de passe, dans tout ordre qui convient. Appliquez-le à un lot, téléchargez les résultats, puis enregistrez ou partagez l’enchaînement.",
+      "keywords": [
+        "traitement par lot pdf",
+        "pdf par lot",
+        "workflow pdf",
+        "fusionner plusieurs pdf",
+        "filigrane sur plusieurs pdf",
+        "compresser plusieurs pdf",
+        "pdf en images par lot",
+        "protéger plusieurs pdf",
+        "automatiser pdf",
+        "numéroter plusieurs pdf"
+      ],
+      "howTo": [
+        "Choisissez un enchaînement sous « Pour commencer » ou ajoutez des étapes, puis mettez-les dans l’ordre en les faisant glisser ou avec les flèches.",
+        "Déposez vos PDF et cliquez sur « Lancer ». S’il y a une étape « Protéger », saisissez d’abord le mot de passe.",
+        "Téléchargez les résultats, ou enregistrez, exportez ou partagez l’enchaînement pour le réutiliser."
+      ],
+      "steps": [
+        "Faire pivoter",
+        "Ajouter un filigrane",
+        "Numéroter les pages",
+        "Compresser",
+        "Fusionner",
+        "Convertir un PDF en images",
+        "Protéger"
+      ],
+      "faq": [
+        {
+          "q": "Mes données sont-elles envoyées quelque part ?",
+          "a": "Non. Chaque étape s’exécute dans votre navigateur, sur votre appareil. Vos fichiers ne sont jamais envoyés, et l’enchaînement fonctionne hors connexion une fois la page chargée."
+        },
+        {
+          "q": "L’enchaînement d’un lien de partage est-il envoyé quelque part ?",
+          "a": "Non. L’enchaînement est placé après le # du lien, une partie que les navigateurs n’envoient jamais à un serveur. Ouvrir le lien ne fait que charger les étapes ; rien ne s’exécute tant que vous n’avez pas déposé de PDF."
+        },
+        {
+          "q": "Où va le mot de passe de l’étape « Protéger » ?",
+          "a": "Nulle part. Il se saisit au moment de lancer l’enchaînement et n’est enregistré ni dans celui-ci, ni dans les enchaînements enregistrés, ni dans un lien de partage. Le mot de passe protège seulement les fichiers que vous téléchargez."
+        },
+        {
+          "q": "Combien de fichiers puis-je traiter à la fois ?",
+          "a": "Jusqu’à 20 PDF et 100 Mo au total, car les fichiers restent en mémoire pendant leur traitement. La compression et la conversion des pages en images traitent un fichier à la fois, et les très grandes pages sont rendues dans une résolution plus basse."
+        }
+      ]
+    },
+    "make-your-own": {
+      "name": "Créez votre propre enchaînement",
+      "summary": "Combinez tous les outils qui fonctionnent hors connexion dans votre propre enchaînement, enregistré sur votre appareil. Fonctionne aussi dans les copies auto-hébergées.",
+      "steps": [
+        "Tout outil hors connexion"
+      ]
+    }
   }
 }

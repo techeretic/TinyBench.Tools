@@ -1,0 +1,15 @@
+{
+  "title": "Enchaînements : des outils appliqués à de nombreux fichiers · TinyBench.Tools",
+  "blurb": "Enchaînez des outils et appliquez l’ensemble à de nombreux fichiers à la fois. Chaque étape s’exécute sur votre appareil, fonctionne hors connexion et aussi dans les copies auto-hébergées.",
+  "flows": "Enchaînements",
+  "count": {
+    "one": "{n} enchaînement, d’autres à venir",
+    "other": "{n} enchaînements, d’autres à venir"
+  },
+  "comingSoon": "Bientôt",
+  "follow": "Suivez son avancement sur GitHub (ouvre un autre site)",
+  "loading": "Chargement de l’enchaînement…",
+  "offline": "Fonctionne hors connexion. Le site s’enregistre pour cela lors de votre première visite, et les enchaînements enregistrés restent sur cet appareil.",
+  "moreFlows": "Autres enchaînements",
+  "allFlows": "Tous les enchaînements"
+}

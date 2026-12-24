@@ -5,8 +5,13 @@
 import { encrypt } from './qpdf';
 import { uniqueNames } from './watermark';
 import { pdfBlob } from './pdf';
-import { compressPdf, mergePdfs, pageNumbersPdf, pdfToImages, rotatePdf, watermarkPdf } from './pdf-steps';
+import { compressPdf, mergePdfs, pageNumberFormat, pageNumbersPdf, pdfToImages, rotatePdf, watermarkPdf } from './pdf-steps';
+import { messages } from '../i18n';
+import en from '../i18n/en/pdf-flows';
+import { tf } from './flow-words';
 import { chainError, outputName, type Recipe, type Step } from './pdf-flow';
+
+const t = messages('pdf-flows', en);
 
 export interface PdfFlowResult { blob: Blob; name: string }
 
@@ -31,10 +36,10 @@ async function applyStep(data: ArrayBuffer, step: Step, signal?: AbortSignal, pa
   switch (step.kind) {
     case 'rotate': return rotatePdf(data, step.options.angle);
     case 'watermark': return watermarkPdf(data, step.options);
-    case 'page-numbers': return pageNumbersPdf(data, step.options);
+    case 'page-numbers': return pageNumbersPdf(data, { ...step.options, format: pageNumberFormat(step.options.format) });
     case 'compress': return compressPdf(data, step.options.level, step.options.gray);
     case 'protect': return encrypt(new Uint8Array(data), password, step.options);
-    case 'merge': case 'to-images': throw new Error(`Step ${step.kind} is handled by the batch, not per file.`);
+    case 'merge': case 'to-images': throw new Error(`Step ${step.kind} is handled by the batch, not per file.`); // text-ok: a mistake in the code, which nobody sees
   }
 }
 
@@ -55,9 +60,9 @@ async function applySteps(data: ArrayBuffer, steps: Step[], signal?: AbortSignal
 export async function runBatch(files: File[], recipe: Recipe, onItem: (i: number, s: ItemState) => void, signal?: AbortSignal, password = ''): Promise<PdfFlowResult[]> {
   const bad = chainError(recipe.steps);
   if (bad) throw new Error(bad);
-  if (recipe.steps.some((s) => s.kind === 'protect') && !password) throw new Error('Enter a password for the Protect step first. It is used for this run only and is not saved.');
+  if (recipe.steps.some((s) => s.kind === 'protect') && !password) throw new Error(t('needsPasswordLong'));
   const results: PdfFlowResult[] = [];
-  const fail = (i: number, e: unknown) => onItem(i, (e as Error).name === 'AbortError' ? { state: 'cancelled' } : { state: 'failed', error: (e as Error).message || 'Could not process this file.' });
+  const fail = (i: number, e: unknown) => onItem(i, (e as Error).name === 'AbortError' ? { state: 'cancelled' } : { state: 'failed', error: (e as Error).message || tf('cannotProcess') });
   const mergeAt = recipe.steps.findIndex((s) => s.kind === 'merge');
 
   if (mergeAt === -1) {

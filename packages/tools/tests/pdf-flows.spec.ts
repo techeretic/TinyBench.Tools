@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { test, expect, openFlow, download, pdfPages, imageSize, unzip, FIXTURES as F } from './helpers';
-import { canAdd, chainError, decodeShare, encodeShare, fits, makeStep, openRecipe, outputName, parseRecipe, STARTERS } from '../src/lib/pdf-flow';
+import { canAdd, chainError, decodeShare, encodeShare, fits, makeStep, openRecipe, outputName, parseRecipe, starters } from '../src/lib/pdf-flow';
 
 const viaLink = async (page: import('@playwright/test').Page, recipe: Record<string, unknown>) => {
   await page.goto('/flows/pdf-flows/#' + encodeShare(parseRecipe(recipe)), { waitUntil: 'networkidle' });
@@ -33,7 +33,7 @@ test('recipes: checking, terminals, share links and names', () => {
   expect(fits('protect', 'rotate')).toBe(false);
   expect(fits('merge', 'page-numbers')).toBe(true);
 
-  const back = decodeShare('#' + encodeShare(STARTERS[0]))!;
+  const back = decodeShare('#' + encodeShare(starters()[0]))!;
   expect(back.name).toBe('Numbered and watermarked');
   expect(decodeShare('#other=1')).toBeNull();
   expect(() => decodeShare('#r=bm90IGpzb24')).toThrow(/damaged/);
@@ -183,6 +183,37 @@ test('cancelling PDF to images keeps none of the cancelled file’s pages (#117)
   await expect(page.getByRole('status')).toHaveText('Cancelled. 0 of 1 finished.', { timeout: 30_000 });
   await expect(page.getByText('Cancelled', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Download/ })).toHaveCount(0);
+});
+
+test('a page number format of its own, from a link, is the one shown', async ({ page }) => {
+  await viaLink(page, { v: 1, name: 'Own', steps: [{ kind: 'page-numbers', options: { format: 'Annex {n}' } }] });
+  await expect(page.getByLabel('Format').locator('option:checked')).toHaveText('Annex 3');
+  await page.getByLabel('Start at').fill('10000');
+  await expect(page.getByLabel('Start at')).toHaveAttribute('aria-invalid', 'true');
+});
+
+test('results keep their own names next to a file that is called “(2)” already', async ({ page }) => {
+  await viaLink(page, { v: 1, name: 'Same', steps: [{ kind: 'rotate', options: { angle: 90 } }] });
+  const alpha = readFileSync(F + 'alpha.pdf');
+  await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', ['scan.pdf', 'scan.pdf', 'scan (2).pdf'].map((name) => ({ name, mimeType: 'application/pdf', buffer: alpha })));
+  await page.getByRole('button', { name: 'Run on 3 PDFs' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 3 of 3 PDFs.');
+  const zip = await download(page, () => page.getByRole('button', { name: 'Download all (ZIP)' }).click());
+  expect(Object.keys(unzip(zip.path)).sort()).toEqual(['scan (2).pdf', 'scan (3).pdf', 'scan.pdf']);
+});
+
+test('compressing keeps text only in stamps that come after it, as the page says', async ({ page }) => {
+  const number = { kind: 'page-numbers', options: { format: '{n}' } }, small = { kind: 'compress', options: { level: 'strong' } };
+  for (const [steps, fonts] of [[[small, number], true], [[number, small], false]] as const) {
+    await viaLink(page, { v: 1, name: 'Order', steps: [...steps] });
+    await expect(page.getByText('Put this step before stamps if you want them crisp.')).toBeVisible();
+    await page.setInputFiles('input[type=file][accept="application/pdf,.pdf"]', F + 'beta.pdf');
+    await page.getByRole('button', { name: 'Run on 1 PDF' }).click();
+    const { path } = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).first().click());
+    const doc = await PDFDocument.load(readFileSync(path));
+    expect(!!doc.getPages()[0].node.normalizedEntries().Font?.keys().length).toBe(fonts);
+    await page.goto('about:blank');
+  }
 });
 
 const TURN = { v: 1, name: 'Turn', output: { pattern: '{name}' }, steps: [{ kind: 'rotate', options: { angle: 90 } }] };

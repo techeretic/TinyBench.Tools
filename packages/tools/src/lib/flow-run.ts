@@ -5,7 +5,12 @@ import { encodeCanvas, scaleToCanvas } from './image';
 import { DEFAULT_MARK, drawMark, loadFont, type Mark } from './watermark';
 import { imageExif } from './photo-denoise';
 import { jpegWithExif, pngWithExif, readTiff, webpWithExif, writeTiff } from './photo-exif';
+import { messages } from '../i18n';
+import en from '../i18n/en/image-flows';
+import { tf } from './flow-words';
 import { formatFor, outputName, type Format, type Recipe } from './flow';
+
+const t = messages('image-flows', en);
 
 export interface FlowResult { blob: Blob; name: string; width: number; height: number }
 
@@ -22,7 +27,7 @@ function toCanvas(src: CanvasImageSource & { width: number; height: number }) {
 export async function runFile(file: File, recipe: Recipe, n = 1, signal?: AbortSignal): Promise<FlowResult> {
   let bmp: ImageBitmap;
   try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
-  catch { throw new Error('This browser can’t open this file as an image.'); }
+  catch { throw new Error(t('cannotOpen')); }
   let canvas: HTMLCanvasElement;
   try { canvas = toCanvas(bmp); } finally { bmp.close(); }
 
@@ -59,8 +64,8 @@ export async function runFile(file: File, recipe: Recipe, n = 1, signal?: AbortS
   // The canvas drops all photo details. Put the camera details back unless a step removed them.
   if (strip !== 'all') {
     try {
-      const t = imageExif(new Uint8Array(await file.arrayBuffer()));
-      const exif = t ? readTiff(t) : null;
+      const block = imageExif(new Uint8Array(await file.arrayBuffer()));
+      const exif = block ? readTiff(block) : null;
       if (exif) {
         const tiff = writeTiff(exif, { dropGps: strip === 'location' });
         const b = new Uint8Array(await blob.arrayBuffer());
@@ -90,7 +95,7 @@ export async function runBatch(files: File[], recipe: Recipe, onItem: (i: number
       try { onItem(i, { state: 'done', result: await runFile(files[i], recipe, i + 1, signal) }); }
       catch (e) {
         if ((e as Error).name === 'AbortError') onItem(i, { state: 'cancelled' });
-        else onItem(i, { state: 'failed', error: (e as Error).message || 'Could not process this file.' });
+        else onItem(i, { state: 'failed', error: (e as Error).message || tf('cannotProcess') });
       }
     }
   };

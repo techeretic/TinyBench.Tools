@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect, openFlow, FIXTURES, download, imageSize, jpegMarkers, unzip } from './helpers';
 import { imageExif } from '../src/lib/photo-denoise';
 import { hasGps, readTiff, writeTiff } from '../src/lib/photo-exif';
-import { decodeShare, encodeShare, openRecipe, outputName, parseRecipe, STARTERS } from '../src/lib/flow';
+import { decodeShare, encodeShare, openRecipe, outputName, parseRecipe, starters } from '../src/lib/flow';
 
 const hasExif = (b: Uint8Array) => Buffer.from(b).includes('Exif\0\0', 0, 'latin1');
 const gpsIn = (b: Uint8Array) => { const t = imageExif(b); return hasGps(t ? readTiff(t) : null); };
@@ -19,15 +19,16 @@ test('recipes: checking, share links and names', () => {
   expect(() => parseRecipe({ v: 2, steps: [] })).toThrow(/newer version/);
   expect(() => parseRecipe('nope')).toThrow(/not an Image Flows recipe/);
 
-  const back = decodeShare('#' + encodeShare(STARTERS[0]))!;
+  const back = decodeShare('#' + encodeShare(starters()[0]))!;
   expect(back.name).toBe('Web-ready photos');
-  expect(back.steps.map((s) => s.kind)).toEqual(STARTERS[0].steps.map((s) => s.kind));
+  expect(back.steps.map((s) => s.kind)).toEqual(starters()[0].steps.map((s) => s.kind));
   expect(decodeShare('#other=1')).toBeNull();
   expect(() => decodeShare('#r=%%%')).not.toThrow(); // not base64url: no recipe in it
   expect(() => decodeShare('#r=bm90IGpzb24')).toThrow(/damaged/);
 
   expect(outputName('{name}-{n}', 'IMG 1.JPG', 3, 'image/webp')).toBe('IMG 1-3.webp');
   expect(outputName('a/b:{name}', 'x.png', 1, 'image/jpeg')).toBe('a-b-x.jpg');
+  expect(outputName('{name}-{n}', 'cost $& {n}.png', 2, 'image/png')).toBe('cost $& {n}-2.png'); // a name is only text
 });
 
 test('runs the web-ready starter on a batch and downloads a ZIP', async ({ page }) => {
@@ -103,6 +104,52 @@ test('keeps going past a broken file', async ({ page }) => {
   await page.getByRole('button', { name: 'Run on 2 photos' }).click();
   await expect(page.getByRole('status')).toHaveText('Done: 1 of 2 photos, 1 failed.');
   await expect(page.getByText('can’t open this file as an image')).toBeVisible();
+});
+
+test('while a flow runs, nothing changes under it, and photos that are added wait', async ({ page }) => {
+  await openFlow(page, 'image-flows');
+  const photo = { mimeType: 'image/jpeg', buffer: readFileSync(FIXTURES + 'landscape.jpg') };
+  const input = page.locator('input[type=file][accept="image/*"]');
+  await input.setInputFiles(Array.from({ length: 24 }, (_, i) => ({ name: `p${i}.jpg`, ...photo })));
+  await page.getByRole('button', { name: 'Run on 24 photos' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Resize' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Move Resize up' })).toBeDisabled();
+  await expect(page.getByLabel('Flow name')).toBeDisabled();
+  await expect(page.getByLabel('Output file names')).toBeDisabled();
+  await expect.poll(() => page.locator('#flow-progress').evaluate((p: HTMLProgressElement) => p.value)).toBeGreaterThan(1);
+  await input.setInputFiles({ name: 'late.jpg', ...photo });
+  await expect(page.getByRole('status')).toHaveText('Done: 24 of 24 photos.', { timeout: 30_000 });
+  await expect(page.getByText('24 of 25 finished')).toBeVisible();
+  await expect(page.getByRole('row', { name: /late\.jpg/ })).toContainText('Waiting');
+  const zip = await download(page, () => page.getByRole('button', { name: 'Download all (ZIP)' }).click());
+  expect(Object.keys(unzip(zip.path))).toHaveLength(24);
+});
+
+test('sizes are read as they are typed, and a watermark without a text says so', async ({ page }) => {
+  await openFlow(page, 'image-flows');
+  const width = page.getByLabel('Max width (px, 0 = any)');
+  for (const bad of ['12.5', '-3', '20001']) {
+    await width.fill(bad);
+    await expect(width).toHaveAttribute('aria-invalid', 'true');
+  }
+  await width.blur();
+  await expect(width).toHaveValue('2048');
+  await page.getByLabel('Load a flow').selectOption({ label: 'Share safely' });
+  await expect(page.getByText('this step does nothing')).toHaveCount(0);
+  await page.getByLabel('Watermark text').fill(' ');
+  await expect(page.getByText('Without a text, this step does nothing.')).toBeVisible();
+});
+
+test('a browser that refuses to save says so, and an empty name gets one', async ({ page }) => {
+  await openFlow(page, 'image-flows');
+  await page.getByLabel('Flow name').fill('');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('status')).toHaveText('Saved “Untitled flow” on this device.');
+  await expect(page.getByRole('button', { name: 'Delete saved' })).toBeVisible();
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+  await page.getByLabel('Flow name').fill('Other');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('.error')).toContainText('can’t be saved here');
 });
 
 const RESIZE = { v: 1, name: 'Only resize', output: { pattern: '{name}-out' }, steps: [{ kind: 'resize', options: { w: 400, h: 0 } }] };

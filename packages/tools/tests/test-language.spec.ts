@@ -4020,6 +4020,284 @@ test('number-base-converter', async ({ page }) => {
   await clean(page);
 });
 
+/** One of the test files, to add next to files that are made here. */
+const fixture = (name: string, mimeType: string) => ({ name, mimeType, buffer: readFileSync(file(name)) });
+
+test('image-flows', async ({ page, context }) => {
+  await openInTestLanguage(page, 'image-flows');
+  const say = page.getByRole('status'), own = ['JSON', 'ZIP', '{name}', '{n}'];
+  const photos = page.locator('input[accept="image/*"]'), json = page.locator('input[accept*=json]');
+  const steps = page.locator('.flow-step');
+  await clean(page, ...own);
+  await expect(page.locator('#flow-name')).toHaveValue(/Wéb-réádý phótós/);
+  await expect(page.locator('#flow-pattern')).toHaveValue(/^\[\{name\}-wéb/);
+  await page.locator('#flow-load').selectOption('starter:1');
+  await expect(say).toContainText('Lóádéd “[Sháré sáfélý');
+  await expect(steps.nth(1).locator('input').first()).toHaveValue(/© Ýóúr ñámé/); // goes on the photo in the page's language
+  await expect(page.locator('.tool-root')).toContainText('Óthér çámérá détáíls áré képt.');
+  await clean(page, ...own);
+  await steps.nth(1).locator('input').first().fill('');
+  await expect(steps.nth(1)).toContainText('thís stép dóés ñóthíñg');
+  for (let i = 0; i < 2; i++) await page.locator('.flow-steps li').first().getByRole('button').last().click();
+  await expect(page.locator('.tool-root')).toContainText('Ñó stéps ýét');
+  await expect(page.locator('.tool-root')).toContainText('íñçlúdíñg thé lóçátíóñ, áré képt');
+  await clean(page, ...own);
+  for (const kind of ['resize', 'convert', 'compress', 'watermark', 'strip']) {
+    await page.locator('#flow-add').selectOption(kind);
+    await button(page, /Ádd stép/).click();
+    await expect(say).toContainText('áddéd ás stép');
+    await clean(page, ...own);
+  }
+  await page.locator('.flow-steps li').nth(1).getByRole('button', { name: /Móvé .* úp/ }).click();
+  await expect(say).toContainText('móvéd tó stép 1 óf 5');
+  await clean(page, ...own);
+  // Keep, delete, export, share
+  await button(page, /^\[Sávé/).click();
+  await expect(say).toContainText('Sávéd “');
+  await clean(page, ...own);
+  await button(page, /Délété sávéd/).click();
+  await expect(say).toContainText('Délétéd “');
+  await clean(page, ...own);
+  const [d] = await Promise.all([page.waitForEvent('download'), button(page, /Éxpórt/).click()]);
+  expect(d.suggestedFilename()).toBe('share-safely.flow.json');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await button(page, /Çópý sháré líñk/).click();
+  await expect(say).toContainText('ñévér séñt tó á sérvér');
+  await clean(page, ...own);
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('no')); });
+  await button(page, /Çópý sháré líñk/).click();
+  await expect(say).toContainText('Sháré líñk: http');
+  await clean(page, ...own, /http\S+/);
+  // Files and links that aren't a flow
+  await json.setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: readFileSync(await d.path()) });
+  await expect(say).toContainText('Ímpórtéd “[Sháré sáfélý');
+  await clean(page, ...own);
+  for (const [text, says] of [['nope', 'ñót válíd JSÓÑ'], ['{}', 'ñót áñ Ímágé Flóws réçípé'], ['{"v":2,"steps":[]}', 'ñéwér vérsíóñ']]) {
+    await json.setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...own);
+  }
+  await page.evaluate(() => { location.hash = 'r=bm90IGpzb24'; });
+  await expect(page.locator('.error')).toContainText('sháré líñk ís dámágéd');
+  await clean(page, ...own);
+  await page.evaluate((hash) => { location.hash = hash; }, new URL(link).hash);
+  await expect(say).toContainText('Lóádéd thé sháréd flów');
+  await clean(page, ...own);
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+  await button(page, /^\[Sávé/).click();
+  await expect(page.locator('.error')).toContainText('réçípés çáñ’t bé sávéd héré');
+  await clean(page, ...own);
+  // Photos
+  await photos.setInputFiles([fixture('gps.jpg', 'image/jpeg'), { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('x') }]);
+  await expect(page.locator('.error')).toContainText('1 fílé ís ñót áñ ímágé');
+  await clean(page, ...own);
+  await photos.setInputFiles({ name: 'broken.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('x') });
+  const heard = await listen(page);
+  await button(page, /Rúñ óñ 2 phótós/).click();
+  await expect(say).toContainText('Dóñé: 1 óf 2 phótós, 1 fáíléd.');
+  expect(await heard()).toMatch(/Rúññíñg .* óñ 2 phótós/);
+  await expect(page.locator('td .error')).toContainText('çáñ’t ópéñ thís fílé');
+  await clean(page, ...own);
+  const [one] = await Promise.all([page.waitForEvent('download'), page.locator('td').getByRole('button', { name: /Dówñlóád/ }).click()]);
+  expect(one.suggestedFilename()).toBe('gps.webp');
+  await button(page, /Rémóvé broken\.jpg/).click();
+  await photos.setInputFiles(Array.from({ length: 12 }, (_, i) => ({ name: `p${i}.jpg`, mimeType: 'image/jpeg', buffer: readFileSync(file('landscape.jpg')) })));
+  await button(page, /Rúñ óñ 13 phótós/).click();
+  await button(page, /Çáñçél/).click();
+  await expect(say).toContainText(/Çáñçélléd\. \d+ óf 13 fíñíshéd/);
+  await clean(page, ...own);
+  await button(page, /Çléár phótós/).click();
+  await expect(page.locator('table')).toHaveCount(0);
+});
+
+test('pdf-flows', async ({ page, context }) => {
+  await openInTestLanguage(page, 'pdf-flows');
+  const say = page.getByRole('status'), own = ['JSON', 'ZIP', '{name}', '{n}', 'JPG', '100 MB', 'alpha', 'Images', /this\.program: .*startxref/]; // the last is the PDF engine's own text
+  const pdfs = page.locator('input[accept*=pdf]'), json = page.locator('input[accept*=json]');
+  const open = async (steps: { kind: string; options?: object }[], name = '') => {
+    await page.evaluate((hash) => { location.hash = hash; }, `r=${Buffer.from(JSON.stringify({ v: 1, name, steps })).toString('base64url')}`);
+    await expect(page.locator('.flow-step')).toHaveCount(steps.length);
+    await expect(say).toContainText('Lóádéd thé sháréd flów');
+  };
+  const run = async (n: number) => {
+    await button(page, new RegExp(`Rúñ óñ ${n} PDF`)).click();
+    await expect(say).toContainText('Dóñé: ', { timeout: 30_000 });
+    await clean(page, ...own);
+  };
+  await clean(page, ...own);
+  // What goes on the pages is in the page's language.
+  await expect(page.locator('.flow-step input').first()).toHaveValue(/ÇÓÑFÍDÉÑTÍÁL/);
+  await expect(page.getByLabel(/Fórmát/).locator('option').nth(2)).toHaveText(/Págé 3 óf 12/);
+  await pdfs.setInputFiles([fixture('alpha.pdf', 'application/pdf'), { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('x') }]);
+  await expect(page.locator('.error')).toContainText('ñót á PDF');
+  await clean(page, ...own);
+  await run(1);
+  await expect(page.locator('td')).toContainText(['alpha.pdf', '', 'Dóñé', '']);
+  for (const i of [1, 2]) {
+    await page.locator('#flow-load').selectOption(`starter:${i}`);
+    await expect(say).toContainText('Lóádéd “');
+    await clean(page, ...own);
+  }
+  await expect(page.locator('#flow-pattern')).toHaveValue(/^\[\{name\}-mérgéd/);
+  // Every kind of step. The last one is the last.
+  await page.locator('.flow-steps li').first().getByRole('button').last().click();
+  await expect(page.locator('.tool-root')).toContainText('Ñó stéps ýét');
+  for (const kind of ['rotate', 'watermark', 'page-numbers', 'compress', 'merge', 'to-images']) {
+    await page.locator('#flow-add').selectOption(kind);
+    await button(page, /Ádd stép/).click();
+    await expect(say).toContainText('áddéd ás stép');
+    await clean(page, ...own);
+  }
+  await expect(page.locator('.tool-root')).toContainText('ís thé lást stép');
+  await expect(page.locator('.tool-root')).toContainText('ímágés, óñé pér págé');
+  await page.locator('.flow-step').nth(3).locator('select').selectOption('lossless');
+  await page.locator('.flow-step').nth(1).locator('input').first().fill('');
+  await clean(page, ...own);
+  await page.locator('.flow-steps li').nth(1).getByRole('button', { name: /Móvé .* úp/ }).click();
+  await expect(say).toContainText('móvéd tó stép 1 óf 6');
+  await clean(page, ...own);
+  // A page as an image
+  await open([{ kind: 'to-images', options: { dpi: 72 } }], 'Images');
+  await run(1);
+  await expect(page.locator('ul.list li').first()).toContainText('alpha-págé-001');
+  const [zip] = await Promise.all([page.waitForEvent('download'), button(page, /Dówñlóád áll/).click()]);
+  expect(zip.suggestedFilename()).toBe('images.zip');
+  // Protect
+  await open([{ kind: 'protect' }]);
+  await expect(page.locator('#flow-name')).toHaveValue(/Úñtítléd flów/);
+  await expect(page.locator('.tool-root')).toContainText('ñót á lóçk');
+  await clean(page, ...own);
+  await page.locator('#flow-password').fill('open');
+  await run(1);
+  // Files that can't be read
+  await pdfs.setInputFiles([fixture('locked.pdf', 'application/pdf'), broken]);
+  await page.locator('#flow-password').fill('open');
+  const heard = await listen(page);
+  await run(3);
+  expect(await heard()).toMatch(/Rúññíñg .* óñ 3 PDFs/);
+  await expect(say).toContainText('1 óf 3 PDFs, 2 fáíléd.');
+  await expect(page.locator('td .error')).toHaveCount(2);
+  await pdfs.setInputFiles(Array.from({ length: 18 }, () => file('beta.pdf')));
+  await expect(page.locator('.error').first()).toContainText('Át móst 20 PDFs');
+  await clean(page, ...own);
+  await page.evaluate(() => {
+    const data = new DataTransfer();
+    const big = new File(['x'], 'big.pdf', { type: 'application/pdf' });
+    Object.defineProperty(big, 'size', { value: 101 * 1024 * 1024 }); // without making 100 MB
+    data.items.add(big);
+    const drop = new DragEvent('drop', { bubbles: true, cancelable: true });
+    Object.defineProperty(drop, 'dataTransfer', { value: { files: [big] } });
+    document.querySelector('.dropzone')!.dispatchEvent(drop);
+  });
+  await expect(page.locator('.error').first()).toContainText('óvér 100 MB');
+  await clean(page, ...own);
+  await button(page, /Çléár PDFs/).click();
+  // Cancelling
+  await open([{ kind: 'to-images', options: { dpi: 300 } }], 'Images');
+  await pdfs.setInputFiles([file('alpha.pdf'), file('beta.pdf')]);
+  await button(page, /Rúñ óñ 2 PDFs/).click();
+  await button(page, /Çáñçél/).click();
+  await expect(say).toContainText('Çáñçélléd. 0 óf 2');
+  await clean(page, ...own);
+  // Keep, delete, export, share
+  await button(page, /^\[Sávé/).click();
+  await expect(say).toContainText('Sávéd “Images”');
+  await clean(page, ...own);
+  await button(page, /Délété sávéd/).click();
+  await expect(say).toContainText('Délétéd “');
+  await clean(page, ...own);
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await button(page, /Çópý sháré líñk/).click();
+  await expect(say).toContainText('ñévér séñt tó á sérvér');
+  await json.setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from('{"steps":[{"kind":"rotate"}]}') });
+  await expect(say).toContainText('wíth 1 stép.');
+  await clean(page, ...own);
+  for (const [text, says] of [['nope', 'ñót válíd JSÓÑ'], ['{}', 'ñót á PDF Flóws réçípé'], ['{"v":2,"steps":[]}', 'ñéwér vérsíóñ']]) {
+    await json.setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...own);
+  }
+});
+
+test('a flow saved in one language opens in another, and keeps what the person wrote', async ({ page }) => {
+  const words = {
+    en: { ready: 'Web-ready photos', mark: '© Your name', merged: '{name}-merged', stamp: 'CONFIDENTIAL' },
+    es: { ready: 'Fotos listas para la web', mark: '© Tu nombre', merged: '{name}-unido', stamp: 'CONFIDENCIAL' },
+    'pt-BR': { ready: 'Fotos prontas para a web', mark: '© Seu nome', merged: '{name}-juntado', stamp: 'CONFIDENCIAL' },
+    fr: { ready: 'Photos prêtes pour le web', mark: '© Votre nom', merged: '{name}-fusionne', stamp: 'CONFIDENTIEL' },
+    de: { ready: 'Fotos fürs Web', mark: '© Dein Name', merged: '{name}-zusammengefuegt', stamp: 'VERTRAULICH' },
+  };
+  const codes = Object.keys(words) as (keyof typeof words)[];
+  const open = async (slug: string, code: string) => {
+    await page.goto(`/flows/${slug}/?lang=${code}`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  };
+  const save = page.locator('.tool-root .panel').first().locator('button').first();
+  const load = (name: string) => page.locator('#flow-load').selectOption({ label: name });
+  for (const [i, code] of codes.entries()) {
+    const own = words[code], other = words[codes[(i + 1) % codes.length]], next = codes[(i + 1) % codes.length];
+    await open('image-flows', code);
+    await page.evaluate(() => localStorage.clear());
+    await expect(page.locator('#flow-name')).toHaveValue(own.ready);
+    await save.click(); // a ready-made flow, as it is
+    await page.locator('#flow-load').selectOption('starter:1');
+    await page.locator('#flow-name').fill('Ma vitrine 2');
+    await save.click();
+    await page.locator('.flow-step input').first().fill('© Ada');
+    await page.locator('#flow-name').fill('Ada');
+    await save.click();
+    const saved = await page.evaluate(() => localStorage.getItem('tb-flows-recipes')!);
+    if (code !== 'en') for (const w of [own.ready, own.mark]) expect(saved).not.toContain(w); // no translated text
+    await open('image-flows', next);
+    await expect(page.locator('#flow-load optgroup').last().locator('option')).toHaveText(['Ada', 'Ma vitrine 2', other.ready]);
+    await load('Ma vitrine 2');
+    await expect(page.locator('.flow-step input').first()).toHaveValue(other.mark);
+    await load('Ada');
+    await expect(page.locator('.flow-step input').first()).toHaveValue('© Ada');
+
+    // The same for a share link, and the words on the pages of a PDF.
+    await open('pdf-flows', code);
+    await expect(page.locator('.flow-step input').first()).toHaveValue(own.stamp);
+    await page.locator('#flow-load').selectOption('starter:2');
+    await expect(page.locator('#flow-pattern')).toHaveValue(own.merged);
+    await page.evaluate(() => { navigator.clipboard.writeText = (x) => { document.body.dataset.link = x; return Promise.resolve(); }; });
+    await page.locator('.tool-root .panel').first().locator('button').last().click();
+    const hash = new URL((await page.evaluate(() => document.body.dataset.link))!).hash;
+    await page.goto(`/flows/pdf-flows/?lang=${next}${hash}`, { waitUntil: 'networkidle' });
+    await expect(page.locator('#flow-pattern')).toHaveValue(other.merged);
+    await expect(page.locator('.flow-step')).toHaveCount(1);
+  }
+  // A flow from before the ids is as it was saved, and one that was typed isn't taken for a ready-made one.
+  await page.evaluate(() => localStorage.setItem('tb-pdf-flows-recipes', JSON.stringify([
+    { v: 1, name: 'Smaller copies', steps: [{ kind: 'watermark', options: { text: 'CONFIDENTIAL' } }], output: { pattern: '{name}-small' } },
+    { v: 1, name: 'Merge into one PDF', nameId: 'mergeAll', steps: [], output: { pattern: '{name}' } },
+    { v: 1, name: 'Zu einem PDF zusammenfügen', steps: [{ kind: 'rotate' }], output: { pattern: '{name}' } },
+  ])));
+  await open('pdf-flows', 'de');
+  // Two flows would have one name: both are there, and each can be opened and deleted by its own.
+  await expect(page.locator('#flow-load optgroup').last().locator('option')).toHaveText(['Smaller copies', 'Merge into one PDF', 'Zu einem PDF zusammenfügen']);
+  await load('Smaller copies');
+  await expect(page.locator('.flow-step input').first()).toHaveValue('CONFIDENTIAL');
+  await expect(page.locator('#flow-pattern')).toHaveValue('{name}-small');
+});
+
+test('flows: results with the same name are all kept, in every language', async ({ page }) => {
+  const { unzip, download } = await import('./helpers');
+  for (const code of ['es', 'pt-BR', 'fr', 'de']) {
+    await page.goto(`/flows/pdf-flows/?lang=${code}`, { waitUntil: 'networkidle' });
+    await page.locator('#flow-load').selectOption('starter:1');
+    await page.locator('.flow-step select').first().selectOption('lossless');
+    await page.locator('input[accept*=pdf]').setInputFiles(['a.pdf', 'a.pdf', 'a (2).pdf'].map((name) => ({ name, mimeType: 'application/pdf', buffer: readFileSync(file('beta.pdf')) })));
+    await page.locator('.tool-root .btn.primary').click();
+    await expect(page.locator('ul.list li')).toHaveCount(3);
+    const pattern = await page.locator('#flow-pattern').inputValue();
+    const zip = await download(page, () => page.locator('.tool-root .btn.primary + button').click());
+    const name = (n: string) => `${pattern.replace('{name}', n)}`;
+    expect(Object.keys(unzip(zip.path)).sort()).toEqual([`${name('a')}.pdf`, `${name('a')} (2).pdf`, `${name('a (2)')}.pdf`].sort());
+  }
+});
+
 test('model names match the catalog', async () => {
   const { models } = await import('../src/lib/ai-catalog.js');
   const names = (await import('../src/i18n/en/model-names')).default;

@@ -1,0 +1,15 @@
+{
+  "title": "Flujos: encadena herramientas y aplícalas a muchos archivos · TinyBench.Tools",
+  "blurb": "Encadena herramientas en un flujo y aplícalo a muchos archivos a la vez. Cada paso se ejecuta en tu dispositivo, funciona sin conexión y también en copias en un servidor propio.",
+  "flows": "Flujos",
+  "count": {
+    "one": "{n} flujo, y habrá más",
+    "other": "{n} flujos, y habrá más"
+  },
+  "comingSoon": "Próximamente",
+  "follow": "Sigue su progreso en GitHub (abre otro sitio)",
+  "loading": "Cargando el flujo…",
+  "offline": "Funciona sin conexión. El sitio se guarda para usarlo sin conexión en tu primera visita, y los flujos guardados se quedan en este dispositivo.",
+  "moreFlows": "Más flujos",
+  "allFlows": "Todos los flujos"
+}
