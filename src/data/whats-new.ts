@@ -22,9 +22,15 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-25T04:16:00Z',
+    title: 'Docker images in one language',
+    href: '/self-host/',
+    text: 'Version 1.8.0 of the self-hosted copy has every tool in all five languages. There is also a smaller image for each of Spanish, Brazilian Portuguese, French and German: it has that language and English, and opens in that language. The self-host page has the names.',
+  },
+  {
     date: '2026-12-24T04:34:00Z',
     title: 'Every tool in Spanish, Portuguese, German and French',
-    text: 'All tools and flows, the About page and the self-host page are now in Spanish, Brazilian Portuguese, German and French too, not only the first 10 tools. Pick the language at the top of any page. AI translated the pages and no person has checked them yet, so each one links to a form for reporting mistakes. Some AI models still work in English only, or best in English, and their pages say so. Self-hosted copies get the translations with the next release.',
+    text: 'All tools and flows, the About page and the self-host page are now in Spanish, Brazilian Portuguese, German and French too, not only the first 10 tools. Pick the language at the top of any page. AI translated the pages and no person has checked them yet, so each one links to a form for reporting mistakes. Some AI models still work in English only, or best in English, and their pages say so. Self-hosted copies have the translations from version 1.8.0.',
   },
   {
     date: '2026-12-17T20:30:00Z',
