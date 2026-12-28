@@ -1,0 +1,11 @@
+{
+  "title": "{tool}：免费、私密、不上传 · TinyBench.Tools",
+  "titleSends": "{tool}：免费，在浏览器中使用 · TinyBench.Tools",
+  "how": "使用方法",
+  "privacy": "隐私",
+  "offline": "离线",
+  "questions": "常见问题",
+  "more": "更多工具 · {category}",
+  "about": "关于“{tool}”",
+  "needsBrowser": "需要 JavaScript 和较新的网页浏览器。"
+}

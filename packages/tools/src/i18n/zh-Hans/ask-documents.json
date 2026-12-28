@@ -1,0 +1,40 @@
+{
+  "english": "<b>搜索对英文效果最好。</b>搜索模型是用英文文本训练的，TinyBench 也用英文向 AI 下达指令，所以对于其他语言的文档，它可能漏掉段落，或用英文回答。",
+  "drop": "拖放 PDF、文本或 Markdown 文件，或<u>选择文件</u>",
+  "dropMore": {
+    "other": "已添加 {n} 个文档：继续拖放，或<u>选择文件</u>"
+  },
+  "wrongType": "请选择 PDF、文本或 Markdown 文件。",
+  "progress": "进度",
+  "reading": "正在读取 {name}…",
+  "indexing": {
+    "other": "正在为 {n} 个段落建立索引…"
+  },
+  "indexed": {
+    "other": "已用 {seconds} 秒为 {n} 个段落建立索引。"
+  },
+  "documents": "文档",
+  "withPages": {
+    "other": "{name} · {n} 页"
+  },
+  "needModel": "请下载上方的搜索模型，以便为你的文档建立索引。",
+  "scanned": "{name}：",
+  "answerWith": "回答方式",
+  "searchOnly": "仅搜索",
+  "local": "在此设备上运行 AI",
+  "provider": "你的 AI 服务商",
+  "searchNote": "显示与问题最匹配的段落及其所在页。无需下载其他内容。",
+  "sends": "你的问题、少数匹配的段落，以及它们所在文件的名称和页码或行号",
+  "question": "你的问题",
+  "placeholder": "关于……文档里是怎么说的？",
+  "search": "搜索",
+  "ask": "提问",
+  "addFirst": "请先添加文档（以及搜索模型）再提问。",
+  "starting": "正在启动语言模型…",
+  "thinking": "正在思考…",
+  "answeredBy": "由 {provider} 回答",
+  "bestMatches": "最佳匹配",
+  "sources": "来源",
+  "onPage": "{name}，第 {page} 页",
+  "onLine": "{name}，第 {line} 行"
+}

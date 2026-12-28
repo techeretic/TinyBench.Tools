@@ -1,0 +1,7 @@
+{
+  "size": "{w} × {h}px <muted>/ {W} × {H}</muted>",
+  "sameFormat": "相同格式",
+  "crop": "裁剪",
+  "result": "裁剪结果",
+  "croppedFile": "{name}.cropped.{ext}"
+}

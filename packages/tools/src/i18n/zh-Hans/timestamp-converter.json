@@ -1,0 +1,16 @@
+{
+  "input": "时间戳或日期",
+  "nowSeconds": "现在（s）",
+  "nowMilliseconds": "现在（ms）",
+  "current": "当前 Unix 时间：<b>{seconds}</b>",
+  "readSeconds": "按<b>秒</b>读取",
+  "readMilliseconds": "按<b>毫秒</b>读取",
+  "readMicroseconds": "按<b>微秒</b>读取",
+  "readNanoseconds": "按<b>纳秒</b>读取",
+  "outOfRange": "该数字超出日期范围。",
+  "badDate": "无法将其识别为日期。请试试 {example}、ISO 8601 字符串或 Unix 时间戳。",
+  "unixSeconds": "Unix 秒",
+  "unixMilliseconds": "Unix 毫秒",
+  "yourTime": "你的时间（{zone}）",
+  "alsoIn": "同时显示此时区的时间"
+}

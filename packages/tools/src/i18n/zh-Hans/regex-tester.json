@@ -1,0 +1,30 @@
+{
+  "sample": "详情请联系 {first} 或 {second}。",
+  "pattern": "模式",
+  "flags": "标志",
+  "g": "全局",
+  "i": "忽略大小写",
+  "m": "多行",
+  "s": "dotAll",
+  "u": "Unicode",
+  "y": "粘性",
+  "bad": "这不是有效的正则表达式。浏览器提示：",
+  "text": "测试文本",
+  "matches": {
+    "other": "{n} 个匹配"
+  },
+  "moreThan": {
+    "other": "超过 {n} 个匹配"
+  },
+  "index": "索引",
+  "match": "匹配",
+  "groups": "分组",
+  "firstRows": {
+    "other": "表格显示前 {n} 个匹配。"
+  },
+  "firstMarked": {
+    "other": "文本中标出了前 {n} 个匹配。"
+  },
+  "replace": "替换为（支持 {codes}）",
+  "result": "结果"
+}

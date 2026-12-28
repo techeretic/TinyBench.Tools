@@ -1,0 +1,68 @@
+{
+  "resize": "调整大小",
+  "resizeAbout": "缩小到指定框内。绝不会放大照片。",
+  "convert": "转换格式",
+  "convertAbout": "保存为 JPEG、PNG 或 WebP。",
+  "compress": "压缩",
+  "compressAbout": "降低质量，让 JPEG 和 WebP 文件更小。",
+  "watermark": "添加水印",
+  "watermarkAbout": "在每张照片上绘制文字。",
+  "strip": "去除照片信息",
+  "stripAbout": "去除相机信息和位置，或只去除位置。",
+  "maxWidth": "最大宽度（px，0 = 不限）",
+  "maxHeight": "最大高度（px，0 = 不限）",
+  "quality": "质量",
+  "text": "水印文字",
+  "yourName": "© 你的名字",
+  "position": "位置",
+  "color": "颜色",
+  "size": "大小",
+  "opacity": "不透明度",
+  "br": "右下",
+  "bl": "左下",
+  "bc": "下方居中",
+  "tr": "右上",
+  "tl": "左上",
+  "tc": "上方居中",
+  "mc": "正中",
+  "tile": "铺满整张照片",
+  "remove": "去除",
+  "removeAll": "所有照片信息（相机、日期、位置）",
+  "removeLocation": "只去除位置",
+  "detailsRemoved": "照片信息（相机、日期、位置）会被去除。",
+  "locationRemoved": "位置会被去除。其他相机信息会保留。",
+  "detailsKept": "在格式允许的情况下，相机信息（包括位置）会保留。要去除它们，请添加“去除照片信息”。",
+  "patternHint": "{name} 是原名称，{n} 是照片的编号。扩展名随格式而定。",
+  "webReady": "适合网页的照片",
+  "webFile": "{name}-web",
+  "shareWithoutLocation": "分享但不含位置",
+  "drop": "把照片拖放到这里，或<u>选择文件</u>。它们会留在你的设备上。",
+  "dropMore": {
+    "other": "{n} 张照片：继续拖放，或<u>选择文件</u>"
+  },
+  "leftOut": {
+    "other": "有 {n} 个文件不是图片，已略过。"
+  },
+  "run": {
+    "other": "对 {n} 张照片运行"
+  },
+  "clear": "清除照片",
+  "photo": "照片",
+  "sizes": {
+    "other": "{n} 张照片：{before} → <b>{after}</b>"
+  },
+  "zipFile": "image-flow",
+  "loadedShared": "已加载分享的流程“{name}”。请拖放照片，然后点按“运行”。",
+  "running": {
+    "other": "正在对 {n} 张照片运行 {name}…"
+  },
+  "finished": {
+    "other": "完成：{done} / {n} 张照片。"
+  },
+  "finishedFailed": {
+    "other": "完成：{done} / {n} 张照片，{failed} 张失败。"
+  },
+  "notRecipe": "这不是“图片流程”的配方。",
+  "newerRecipe": "这个配方由更新版本的“图片流程”制作。",
+  "cannotOpen": "此浏览器无法将该文件作为图片打开。"
+}

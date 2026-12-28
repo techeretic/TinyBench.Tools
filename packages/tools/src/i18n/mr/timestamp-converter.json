@@ -1,0 +1,16 @@
+{
+  "input": "टाइमस्टॅम्प किंवा तारीख",
+  "nowSeconds": "आता (s)",
+  "nowMilliseconds": "आता (ms)",
+  "current": "सध्याची Unix वेळ: <b>{seconds}</b>",
+  "readSeconds": "<b>सेकंद</b> म्हणून वाचले",
+  "readMilliseconds": "<b>मिलिसेकंद</b> म्हणून वाचले",
+  "readMicroseconds": "<b>मायक्रोसेकंद</b> म्हणून वाचले",
+  "readNanoseconds": "<b>नॅनोसेकंद</b> म्हणून वाचले",
+  "outOfRange": "ती संख्या तारखेच्या मर्यादेबाहेर आहे.",
+  "badDate": "ते तारीख म्हणून वाचता आले नाही. {example}, ISO 8601 स्ट्रिंग किंवा Unix टाइमस्टॅम्प वापरून पहा.",
+  "unixSeconds": "Unix सेकंद",
+  "unixMilliseconds": "Unix मिलिसेकंद",
+  "yourTime": "तुमची वेळ ({zone})",
+  "alsoIn": "या टाइम झोनमध्येही दाखवा"
+}

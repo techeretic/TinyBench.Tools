@@ -1,0 +1,24 @@
+{
+  "drop": "把图片拖放到这里，或<u>选择文件</u>",
+  "dropMore": {
+    "other": "已添加 {n} 张图片：继续拖放，或<u>选择文件</u>"
+  },
+  "unreadable": "无法读取 {name}。此浏览器可能不支持该格式。",
+  "width": "宽度",
+  "height": "高度",
+  "fit": "框内适应",
+  "percent": "百分比",
+  "stretch": "拉伸",
+  "scale": "缩放：{percent}%",
+  "widthPx": "宽度（px）",
+  "heightPx": "高度（px）",
+  "format": "格式",
+  "enlarge": "允许放大小图片",
+  "save": "保存",
+  "resize": {
+    "other": "调整 {n} 张图片的大小"
+  },
+  "resizing": "正在调整大小…",
+  "downloadZip": "全部下载（ZIP）",
+  "zipName": "resized-images.zip"
+}

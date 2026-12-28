@@ -1,0 +1,13 @@
+{
+  "reading": "{page}/{total}페이지 읽는 중…",
+  "loadingOcr": "OCR 불러오는 중…",
+  "words": {
+    "other": "단어 {n}개"
+  },
+  "markers": "페이지 표시",
+  "marker": "--- {page}페이지 ---",
+  "find": "텍스트에서 찾기…",
+  "findLabel": "텍스트에서 찾기",
+  "found": "{page}페이지({count})",
+  "noMatches": "일치 항목이 없어요."
+}

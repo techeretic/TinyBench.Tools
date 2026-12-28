@@ -11,6 +11,7 @@ import { FAMILIES, BadMessages, WINDOWS, cost, formatMoney, parseMessages, windo
 import type { Count, Reply, Request } from '../../lib/token-count.worker';
 import { jsonErrorAt, jsonErrorText } from '../../lib/json-error';
 import { fixed } from '../../lib/bytes';
+import { countWords } from '../../lib/words';
 import { MARKS, tu } from '../../components/ui';
 import { decimalSign, messages, number } from '../../i18n';
 import en from '../../i18n/en/token-counter';
@@ -118,7 +119,7 @@ export default function TokenCounter() {
   const current = counts.find((c) => c.id === shown);
   const tokens = current?.tokens ?? 0;
   const chars = mode === 'text' ? [...text].length : (input.messages ?? []).reduce((n, m) => n + [...m.content].length, 0);
-  const words = (mode === 'text' ? text : (input.messages ?? []).map((m) => m.content).join(' ')).split(/\s+/).filter(Boolean).length;
+  const words = countWords(mode === 'text' ? text : (input.messages ?? []).map((m) => m.content).join(' '));
 
   const openFile = async (files: File[]) => {
     const f = files[0];

@@ -1,0 +1,16 @@
+{
+  "title": "标题",
+  "author": "作者",
+  "subject": "主题",
+  "keywords": "关键词（用逗号分隔）",
+  "creator": "创建程序（制作它的应用）",
+  "producer": "生成程序（PDF 库）",
+  "created": "创建时间",
+  "modified": "修改时间",
+  "empty": "（空）",
+  "xmp": "此 PDF 还有一个 XMP 元数据块。保存时会将其移除，以免与你的修改矛盾。",
+  "save": "保存修改后的 PDF",
+  "removeAll": "移除所有元数据",
+  "editedFile": "{name}-edited.pdf",
+  "cleanFile": "{name}-clean.pdf"
+}

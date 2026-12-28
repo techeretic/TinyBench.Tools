@@ -1,0 +1,11 @@
+{
+  "title": "{tool}: 무료, 개인정보 보호, 업로드 없음 · TinyBench.Tools",
+  "titleSends": "{tool}: 무료, 브라우저에서 바로 · TinyBench.Tools",
+  "how": "사용 방법",
+  "privacy": "개인정보",
+  "offline": "오프라인",
+  "questions": "자주 묻는 질문",
+  "more": "다른 {category} 도구",
+  "about": "{tool} 소개",
+  "needsBrowser": "JavaScript와 최신 웹 브라우저가 필요해요."
+}

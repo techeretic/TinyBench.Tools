@@ -1,0 +1,23 @@
+{
+  "link": "링크/텍스트",
+  "wifi": "Wi-Fi",
+  "linkLabel": "링크 또는 텍스트",
+  "ssid": "네트워크 이름(SSID)",
+  "security": "보안",
+  "none": "없음",
+  "password": "비밀번호",
+  "hidden": "숨겨진 네트워크",
+  "foreground": "전경색",
+  "background": "배경색",
+  "correction": "오류 복원",
+  "low": "낮음(7%)",
+  "medium": "중간(15%)",
+  "quartile": "약간 높음(25%)",
+  "high": "높음(30%)",
+  "size": "PNG 크기: {pixels}px",
+  "preview": "QR 코드 미리보기",
+  "empty": "코드로 만들 내용을 입력하세요",
+  "downloadPng": "PNG 다운로드",
+  "downloadSvg": "SVG 다운로드",
+  "fileName": "qr-code"
+}

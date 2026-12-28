@@ -1,0 +1,31 @@
+{
+  "mode": "模式",
+  "validate": "校验 JSON",
+  "generate": "生成 schema",
+  "draft": "草案",
+  "draft7": "Draft 7",
+  "auto": "自动（{draft}）",
+  "formats": "检查格式（电子邮件、日期、URI…）",
+  "schema": "Schema",
+  "data": "JSON 数据",
+  "valid": "有效：JSON 符合 schema（草案 {version}）。",
+  "invalid": {
+    "other": "<b>无效：</b>{n} 个问题（草案 {version}）。"
+  },
+  "show": "在数据中显示",
+  "at": "第 {line} 行:{column}",
+  "document": "整个文档",
+  "inSchema": "（schema {path}）",
+  "note": "此校验器经过官方 JSON Schema 测试套件的测试。指向其他 schema 的 $ref 只有在指向粘贴的 schema 内部时才有效；不会下载任何内容。",
+  "samples": "示例 JSON",
+  "samplesHint": "一个文档，或由示例文档组成的数组。",
+  "each": "顶层数组的每一项都是一个示例",
+  "required": "必需：每个示例中都有的字段",
+  "detectFormats": "检测格式",
+  "enums": "为重复的值生成 enum",
+  "closed": "不允许额外属性",
+  "title": "标题（可选）",
+  "output": "Schema（2020-12）",
+  "noSamples": "数组是空的：没有可供学习的示例。",
+  "tryIt": "用它校验一个示例"
+}

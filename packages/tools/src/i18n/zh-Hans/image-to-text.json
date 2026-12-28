@@ -1,0 +1,30 @@
+{
+  "language": "文字的语言",
+  "drop": "拖放、粘贴（Ctrl+V）或<u>选择文件</u>：截图、照片或扫描件",
+  "dropMore": {
+    "other": "已添加 {n} 张图片：继续拖放、粘贴，或<u>选择文件</u>"
+  },
+  "notAnImage": "请选择图片：截图、照片或扫描件。",
+  "pastedFile": "pasted-{number}.png",
+  "images": "图片",
+  "run": "读取文字",
+  "runMany": {
+    "other": "读取文字（{n} 张图片）"
+  },
+  "needsData": "请先下载上方的识别数据。",
+  "progress": "读取进度",
+  "reading": "正在读取图片…",
+  "readingMany": "正在读取第 {image} / {total} 张图片…",
+  "textFrom": "{name} 中的文字",
+  "noText": "在这张图片中没有找到文字。",
+  "lines": {
+    "other": "{n} 行"
+  },
+  "confidence": "平均置信度 {percent}%",
+  "copyText": "复制文字",
+  "copyTable": {
+    "other": "复制为表格（CSV，{n} 行）"
+  },
+  "allImages": "所有图片（.txt）",
+  "allFile": "text-from-images.txt"
+}

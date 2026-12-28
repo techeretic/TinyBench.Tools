@@ -1,0 +1,20 @@
+{
+  "drop": "拖放图片、粘贴图片，或<u>选择文件</u>",
+  "dropAnother": "{name}：拖放另一张、粘贴，或<u>选择文件</u>",
+  "image": "图片。移动指针或使用方向键（按住 Shift 每次 10 像素），然后点击或按 Enter 选取颜色。",
+  "at": "位于 {x}, {y}",
+  "pick": "选取这个颜色",
+  "copyHex": "复制 hex",
+  "scaled": "这张图片很大，取色时已缩小到 {w}×{h}。",
+  "picked": "已选取",
+  "copyAll": "全部复制",
+  "pickedColors": "已选取的颜色",
+  "mainColors": "主要颜色",
+  "count": "颜色数量",
+  "colors": {
+    "other": "{n} 种颜色"
+  },
+  "add": "把 {color} 添加到已选取的颜色",
+  "cssVariables": "CSS 变量",
+  "file": "palette.{ext}"
+}

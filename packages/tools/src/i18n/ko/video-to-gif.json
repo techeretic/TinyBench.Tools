@@ -1,0 +1,35 @@
+{
+  "loaded": "<b>{name}</b> · {size} · {time} · 다른 파일을 놓으면 바뀌어요",
+  "notVideo": "동영상 파일을 고르세요.",
+  "noPicture": "이 파일에는 동영상 트랙이 없어요.",
+  "source": "원본 동영상",
+  "start": "시작(초 또는 분:초)",
+  "end": "끝",
+  "useCurrent": "현재 시간 사용",
+  "times": "시간은 {short} 또는 {long}처럼 쓰세요.",
+  "tooLong": "동영상 길이: {time}",
+  "endFirst": "끝은 시작보다 뒤여야 해요.",
+  "frameRate": "프레임 속도",
+  "width": "너비",
+  "colors": "색상 수",
+  "forever": "계속 반복",
+  "once": "한 번 재생",
+  "frames": {
+    "other": "{size} 크기의 프레임 {n}개."
+  },
+  "tooMany": {
+    "other": "프레임이 {n}개를 넘어요. 클립을 줄이거나 프레임 속도를 낮추세요."
+  },
+  "tip": "GIF는 금방 커져요. 짧은 클립, 작은 너비, 10–15 fps가 가장 좋아요.",
+  "make": "GIF 만들기",
+  "progress": "변환 진행률",
+  "capturing": "프레임 캡처 중: {done}/{total}",
+  "encoding": "인코딩 중: {done}/{total}",
+  "notStarted": "GIF 인코더를 불러오지 못했어요.",
+  "preview": {
+    "other": "GIF 미리보기, 프레임 {n}개"
+  },
+  "size": "크기",
+  "frameCount": "프레임",
+  "pixels": "픽셀"
+}

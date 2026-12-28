@@ -6,6 +6,9 @@ import { PDFDocument, PDFName } from 'pdf-lib';
 import sharp from 'sharp';
 import { allowConsole, dng, expect, failDevices, fakeDevices, FIXTURES, makeWebm, openInTestLanguage, plainEnglish, test } from './helpers';
 
+/** These write 0,5. The others write 0.5. */
+const COMMA = ['es', 'pt-BR', 'fr', 'de'];
+
 const file = (name: string) => FIXTURES + name;
 const broken: { name: string; mimeType: string; buffer: Buffer } = { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') };
 const add = (page: Page, files: string | string[] | typeof broken | (typeof broken)[]) => page.locator('input[type=file]').first().setInputFiles(files);
@@ -1914,7 +1917,7 @@ test('unit-converter: the same numbers in every language, only written another w
   const { parseNumber } = await import('../src/i18n');
   const { configureTools } = await import('../src/config');
   const all: number[][] = [];
-  for (const language of ['en', 'es', 'pt-BR', 'fr', 'de']) {
+  for (const language of ['en', 'es', 'pt-BR', 'fr', 'de', 'hi', 'mr', 'zh-Hans', 'ko']) {
     await page.goto(`/tools/unit-converter/?lang=${language}`, { waitUntil: 'networkidle' });
     const read = async () => {
       configureTools({ language });
@@ -1931,7 +1934,7 @@ test('unit-converter: the same numbers in every language, only written another w
     await page.locator('.chips .chip').first().click();
     await page.locator('input').fill('12345,5');
     await page.locator('.result-card').getByRole('button').last().click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(language === 'en' ? '7671.138054' : '7671,138054');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(COMMA.includes(language) ? '7671,138054' : '7671.138054');
   }
   for (const numbers of all.slice(1)) expect(numbers).toEqual(all[0]);
 });
@@ -2028,7 +2031,8 @@ test('time-zone-converter', async ({ page }) => {
 test('time-zone-converter: a city is found by its name in the page\'s language', async ({ page }) => {
   for (const [language, typed, zone, shown] of [['es', 'nueva york', 'America/New_York', 'Nueva York'], ['fr', 'Pékin', '', ''], ['de', 'Warschau', 'Europe/Warsaw', 'Warschau'], ['pt-BR', 'xangai', 'Asia/Shanghai', 'Xangai'], ['de', 'Lisbon', 'Europe/Lisbon', 'Lissabon'],
     // Kyjiw today in German; the old "Kiew", the English "Kiev" and "Kyiv" find it too.
-    ['de', 'kyjiw', 'Europe/Kiev', 'Kyjiw'], ['de', 'Kiew', 'Europe/Kiev', 'Kyjiw'], ['de', 'Kyiv', 'Europe/Kiev', 'Kyjiw'], ['es', 'Kyiv', 'Europe/Kiev', 'Kiev'], ['fr', 'calcutta', 'Asia/Calcutta', 'Calcutta'], ['en', 'Kolkata', 'Asia/Calcutta', 'Calcutta']]) {
+    ['de', 'kyjiw', 'Europe/Kiev', 'Kyjiw'], ['de', 'Kiew', 'Europe/Kiev', 'Kyjiw'], ['de', 'Kyiv', 'Europe/Kiev', 'Kyjiw'], ['es', 'Kyiv', 'Europe/Kiev', 'Kiev'], ['fr', 'calcutta', 'Asia/Calcutta', 'Calcutta'], ['en', 'Kolkata', 'Asia/Calcutta', 'Calcutta'],
+    ['hi', 'लंदन', 'Europe/London', 'लंदन'], ['mr', 'शांघाय', 'Asia/Shanghai', 'शांघाय'], ['zh-Hans', '纽约', 'America/New_York', '纽约'], ['ko', '런던', 'Europe/London', '런던'], ['ko', '키예프', 'Europe/Kiev', '키이우']]) {
     await page.goto('/tools/slug-generator/');
     await page.evaluate(() => localStorage.setItem('pa:tz-list', '["Asia/Tokyo"]'));
     await page.goto(`/tools/time-zone-converter/?lang=${language}`, { waitUntil: 'networkidle' });
@@ -2179,7 +2183,7 @@ test('encrypt-decrypt: what one language encrypted opens in every other, and so 
     'UEFFMQDQDT/8wmE0uuTteGyDVdo1sN3tE5zMSeGkMYFrToKJuRkyT0SYQrjC5cXrZeC3C9qu59lll8kqoQG/LaoyUg==',
     'UEFFMQGukxFW+RWtuoWbexTs8OGfwhBS0L5FVTGz68riWnHN4c12LIwtWI/VKWRWnwH2G/jRcKw+BCXOy2D6RSpOO4gsACbadDV2uh7VveiR',
   ];
-  const languages = ['es', 'pt-BR', 'fr', 'de', 'en'];
+  const languages = ['es', 'pt-BR', 'fr', 'de', 'hi', 'mr', 'zh-Hans', 'ko', 'en'];
   const open = async (language: string) => {
     await page.goto(`/tools/encrypt-decrypt/?lang=${language}`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !document.querySelector('.tool-loading'));
@@ -3396,7 +3400,7 @@ test('ai-chat: a chat saved in one language, or before there were any, opens in 
   await expect(page.locator('.ai-conv')).toHaveCount(4);
   expect((await stored()).map((c) => c.title).sort()).toEqual(['Hallo', 'Imported chat', 'New chat', 'Tides']);
   const { default: en } = await import('../src/i18n/en/ai-chat');
-  for (const language of ['en', 'es', 'pt-BR', 'fr', 'de']) {
+  for (const language of ['en', 'es', 'pt-BR', 'fr', 'de', 'hi', 'mr', 'zh-Hans', 'ko']) {
     const t = language === 'en' ? en : JSON.parse(readFileSync(`src/i18n/${language}/ai-chat.json`, 'utf8')) as typeof en;
     await page.goto(`/tools/ai-chat/?lang=${language}`, { waitUntil: 'networkidle' });
     for (const [title, error] of [['Hallo', t.noReply], ['Tides', 'Something of its own.'], [t.newChat, t.key.replace('{status}', '401')], [t.importedChat, t.status.replace('{status}', '503')]]) {
@@ -3404,7 +3408,7 @@ test('ai-chat: a chat saved in one language, or before there were any, opens in 
       await expect(page.getByTestId('msg-assistant').locator('.error')).toHaveText(error);
     }
     await page.locator('.ai-settings summary').click();
-    await expect(page.locator('#ai-temp')).toHaveValue(['en'].includes(language) ? '0.7' : '0,7');
+    await expect(page.locator('#ai-temp')).toHaveValue(COMMA.includes(language) ? '0,7' : '0.7');
   }
 });
 
@@ -3929,7 +3933,7 @@ test('timestamp-converter', async ({ page }) => {
 });
 
 test('timestamp-converter: a date is read the way each language writes it', async ({ page }) => {
-  for (const [language, typed] of [['es', '3/12/2026 14:30'], ['pt-BR', '03/12/2026 14:30'], ['fr', '03/12/2026 14:30'], ['de', '3.12.2026, 14:30']]) {
+  for (const [language, typed] of [['es', '3/12/2026 14:30'], ['pt-BR', '03/12/2026 14:30'], ['fr', '03/12/2026 14:30'], ['de', '3.12.2026, 14:30'], ['hi', '3/12/2026 14:30'], ['mr', '3/12/2026 14:30'], ['zh-Hans', '2026/12/3 14:30'], ['ko', '2026-12-03 14:30']]) {
     await page.goto(`/tools/timestamp-converter/?lang=${language}`, { waitUntil: 'networkidle' });
     await page.locator('#ts-in').fill(typed);
     await expect(page.locator('.tool-root')).toContainText('2026-12-03 14:30:00');
@@ -4227,6 +4231,10 @@ test('a flow saved in one language opens in another, and keeps what the person w
     'pt-BR': { ready: 'Fotos prontas para a web', mark: '© Seu nome', merged: '{name}-juntado', stamp: 'CONFIDENCIAL' },
     fr: { ready: 'Photos prêtes pour le web', mark: '© Votre nom', merged: '{name}-fusionne', stamp: 'CONFIDENTIEL' },
     de: { ready: 'Fotos fürs Web', mark: '© Dein Name', merged: '{name}-zusammengefuegt', stamp: 'VERTRAULICH' },
+    hi: { ready: 'वेब के लिए तैयार फ़ोटो', mark: '© आपका नाम', merged: '{name}-merged', stamp: 'गोपनीय' },
+    mr: { ready: 'वेबसाठी तयार फोटो', mark: '© तुमचे नाव', merged: '{name}-merged', stamp: 'गोपनीय' },
+    'zh-Hans': { ready: '适合网页的照片', mark: '© 你的名字', merged: '{name}-merged', stamp: '机密' },
+    ko: { ready: '웹용 사진', mark: '© 내 이름', merged: '{name}-merged', stamp: '대외비' },
   };
   const codes = Object.keys(words) as (keyof typeof words)[];
   const open = async (slug: string, code: string) => {
@@ -4284,7 +4292,7 @@ test('a flow saved in one language opens in another, and keeps what the person w
 
 test('flows: results with the same name are all kept, in every language', async ({ page }) => {
   const { unzip, download } = await import('./helpers');
-  for (const code of ['es', 'pt-BR', 'fr', 'de']) {
+  for (const code of ['es', 'pt-BR', 'fr', 'de', 'hi', 'mr', 'zh-Hans', 'ko']) {
     await page.goto(`/flows/pdf-flows/?lang=${code}`, { waitUntil: 'networkidle' });
     await page.locator('#flow-load').selectOption('starter:1');
     await page.locator('.flow-step select').first().selectOption('lossless');

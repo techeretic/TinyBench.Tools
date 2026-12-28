@@ -1,0 +1,49 @@
+{
+  "drop": "휴대폰의 HEIC 사진이나 카메라의 RAW 파일을 놓거나 <u>찾아보기</u>",
+  "dropMore": {
+    "other": "사진 {n}장: 더 놓거나 <u>찾아보기</u>"
+  },
+  "notOurs": {
+    "other": "HEIC나 RAW 파일이 아니에요: {names}. JPEG, PNG, WebP에는 이미지 변환 도구를 쓰세요."
+  },
+  "convertTo": "변환할 형식",
+  "quality": "품질",
+  "keepExif": "EXIF 유지(카메라, 날짜, 설정)",
+  "dropGps": "위치 제거",
+  "avifNote": "AVIF 파일은 EXIF 없이 저장돼요.",
+  "development": "RAW 현상",
+  "whiteBalance": "화이트 밸런스",
+  "asShot": "촬영 당시 설정",
+  "auto": "자동",
+  "daylight": "주광",
+  "exposure": "노출",
+  "half": "절반 크기(약 4배 빠름)",
+  "decoders": "HEIC 디코더(2 MB)와 RAW 디코더(1.5 MB)는 파일에 처음 필요할 때 다운로드되고, 그다음부터는 오프라인으로 작동해요. 둘 다 오픈 소스(LGPL)이고 이 기기에서 실행돼요. 아무것도 업로드되지 않아요.",
+  "photos": "사진",
+  "ready": "준비됨",
+  "converting": "변환 중…",
+  "result": "{name}: {w} × {h}, {size}.",
+  "resultCamera": "{name}: {w} × {h}, {size}, {camera}.",
+  "exif-kept": "EXIF를 유지했어요.",
+  "exif-kept-gps": "EXIF를 유지했어요(위치 포함).",
+  "exif-kept-no-gps": "EXIF를 유지하고 위치는 제거했어요.",
+  "exif-none": "원본에 EXIF가 없어요.",
+  "exif-unsupported": "AVIF: EXIF를 유지하지 않았어요.",
+  "exif-removed": "EXIF를 제거했어요.",
+  "preview": "RAW 디코더가 아직 이 카메라를 완전히 지원하지 않아서 파일 안에 있는 카메라 자체 JPEG를 썼어요. RAW 현상 설정은 여기에 적용되지 않아요.",
+  "downloadItem": "{name} 다운로드",
+  "convertOne": "변환하고 다운로드",
+  "convertAll": {
+    "other": "{n}장 모두 변환(ZIP)"
+  },
+  "zipName": "converted-photos.zip",
+  "done": {
+    "other": "사진 {n}장 중 {done}장을 {seconds}초 만에 변환했어요."
+  },
+  "failed": {
+    "other": "파일 {n}개를 변환할 수 없었어요. 목록을 확인하세요."
+  },
+  "scaled": {
+    "other": "{n}장을 이 기기가 그릴 수 있는 최대치인 1,600만 화소로 줄였어요."
+  }
+}

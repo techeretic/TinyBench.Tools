@@ -1,0 +1,13 @@
+{
+  "convertTo": "변환할 형식",
+  "background": "배경(투명한 부분용)",
+  "nextFiles": "설정은 다음에 추가하는 파일부터 적용돼요.",
+  "converting": "변환 중…",
+  "drop": "{format} 형식으로 변환할 이미지를 놓거나 <u>찾아보기</u>",
+  "unreadable": "이 브라우저는 이 이미지 형식을 읽을 수 없어요.",
+  "elsewhereOne": "{name} 파일은 휴대폰 HEIC나 카메라 RAW 사진이라 이 브라우저가 직접 열 수 없어요. HEIC·RAW 변환 도구로는 열 수 있어요.",
+  "elsewhereMany": {
+    "other": "파일 {n}개는 휴대폰 HEIC나 카메라 RAW 사진이라 이 브라우저가 직접 열 수 없어요. HEIC·RAW 변환 도구로는 열 수 있어요."
+  },
+  "openThere": "HEIC·RAW 변환 도구에서 열기"
+}

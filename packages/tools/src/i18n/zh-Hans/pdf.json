@@ -1,0 +1,18 @@
+{
+  "encodeFailed": "无法编码图片",
+  "locked": "此 PDF 受密码保护。请先用“PDF 解锁”去除密码。",
+  "damaged": "无法读取此 PDF。它可能已损坏。",
+  "notARange": "“{text}”不是页码或页码范围。",
+  "outside": "“{text}”超出第 1–{last} 页的范围。",
+  "noPages": "请至少输入一个页码或范围。",
+  "nothingToMerge": "没有可合并的 PDF。",
+  "fontsFailed": "无法加载此文本所需的字体。请检查网络连接后重试。",
+  "cannotDraw": "无法在 PDF 中绘制这些字符：{chars}（不支持表情符号和一些罕见文字）。请移除后重试。",
+  "pageN": "第 {n} 页",
+  "pageNOfTotal": "第 {n} 页，共 {total} 页",
+  "engineFailed": "无法加载 PDF 引擎。",
+  "wrongPassword": "密码不正确。",
+  "alreadyLocked": "此 PDF 已受密码保护。请先用“PDF 解锁”去除密码。",
+  "unlockFailed": "无法解锁此 PDF。{detail}",
+  "protectFailed": "无法为此 PDF 加密。{detail}"
+}

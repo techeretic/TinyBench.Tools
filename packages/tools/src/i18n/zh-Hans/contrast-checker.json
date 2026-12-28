@@ -1,0 +1,18 @@
+{
+  "textColor": "文字颜色",
+  "backgroundColor": "背景颜色",
+  "pick": "{label}：选择颜色",
+  "swap": "互换",
+  "large": "大号标题文字",
+  "body": "普通正文看起来是这样。天地玄黄，宇宙洪荒，日月盈昃，辰宿列张。",
+  "invalid": "请输入两个有效的颜色。",
+  "ratio": "对比度",
+  "pass": "通过",
+  "fail": "未通过",
+  "aaNormal": "AA · 普通文字（{ratio}）",
+  "aaLarge": "AA · 大号文字（{ratio}）",
+  "aaaNormal": "AAA · 普通文字（{ratio}）",
+  "aaaLarge": "AAA · 大号文字（{ratio}）",
+  "ui": "界面组件（{ratio}）",
+  "note": "大号文字指至少 {regular}px 的常规字体，或 {bold}px 的粗体。透明度会被忽略。"
+}

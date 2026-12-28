@@ -1,0 +1,21 @@
+{
+  "drop": "여기에 JPG, PNG, WebP 이미지를 놓거나 <u>찾아보기</u>",
+  "pageSize": "페이지 크기",
+  "letter": "Letter",
+  "fit": "이미지에 맞춤",
+  "orientation": "방향",
+  "auto": "자동",
+  "portrait": "세로",
+  "landscape": "가로",
+  "margin": "여백",
+  "marginNone": "없음",
+  "marginSmall": "좁게",
+  "marginLarge": "넓게",
+  "images": {
+    "other": "이미지 {n}개"
+  },
+  "create": "PDF 만들기",
+  "creating": "만드는 중…",
+  "fileName": "images.pdf",
+  "unreadable": "이미지 하나를 읽을 수 없었어요: {reason}"
+}

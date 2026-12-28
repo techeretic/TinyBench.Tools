@@ -1,0 +1,13 @@
+{
+  "convertTo": "转换为",
+  "background": "背景（用于透明部分）",
+  "nextFiles": "设置会应用到你接下来添加的文件。",
+  "converting": "正在转换…",
+  "drop": "拖放要转换为 {format} 的图片，或<u>选择文件</u>",
+  "unreadable": "此浏览器无法读取该图片格式。",
+  "elsewhereOne": "{name} 是手机 HEIC 或相机 RAW 照片，此浏览器无法自行打开。“HEIC 和 RAW 转换”可以。",
+  "elsewhereMany": {
+    "other": "有 {n} 个文件是手机 HEIC 或相机 RAW 照片，此浏览器无法自行打开。“HEIC 和 RAW 转换”可以。"
+  },
+  "openThere": "在 HEIC 和 RAW 转换中打开"
+}

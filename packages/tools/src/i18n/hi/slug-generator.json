@@ -1,0 +1,16 @@
+{
+  "sample": "बेहतर कैफ़े मेन्यू लिखने के 10 सुझाव — 2026 संस्करण!\nAstro & React में नया क्या है?\nÜber-fast PDFs: मर्ज, स्प्लिट + कंप्रेस",
+  "lowercase": "छोटे अक्षर",
+  "dropSmall": "छोटे शब्द हटाएँ (का, की, में…)",
+  "smallWords": "का की के को में से पर है हैं और या तो ही भी यह वह ये वे इस उस एक ने था थी थे a an and are as at be but by for from how in into is it of on or the this to was what when where who why with your",
+  "and": "और",
+  "at": "at",
+  "percent": "प्रतिशत",
+  "plus": "प्लस",
+  "maxLength": "अधिकतम लंबाई",
+  "maxLengthLabel": "अधिकतम लंबाई, 0 यानी कोई सीमा नहीं",
+  "copyAll": "सभी कॉपी करें",
+  "input": "शीर्षक, हर लाइन में एक",
+  "output": "स्लग",
+  "note": "लैटिन अक्षरों के निशान हटा दिए जाते हैं (café → cafe), & “और” बन जाता है, और हिन्दी जैसी दूसरी लिपियों के अक्षर वैसे ही रहते हैं।"
+}

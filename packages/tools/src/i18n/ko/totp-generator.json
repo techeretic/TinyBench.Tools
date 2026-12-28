@@ -1,0 +1,19 @@
+{
+  "secret": "비밀 키(Base32)",
+  "newSecret": "↻ 새 비밀 키",
+  "badSecret": "비밀 키에는 영문자 A–Z와 숫자 2–7만 쓸 수 있어요(Base32).",
+  "current": "현재 코드",
+  "timer": "다음 코드까지 남은 초",
+  "around": "{left}초 남음 · 이전 <mono>{previous}</mono> · 다음 <mono>{next}</mono>",
+  "copyCode": "코드 복사",
+  "check": "앱의 코드 확인",
+  "match": "✓ 현재 코드와 일치해요.",
+  "adjacent": "이전 또는 다음 코드와 일치해요. 기기 시계가 조금 어긋나 있는데, 대부분의 서버는 이를 허용해요.",
+  "noMatch": "일치하지 않아요. 비밀 키, 자릿수, 주기, 알고리즘을 확인하세요.",
+  "qr": "이 비밀 키를 인증 앱에 추가하는 QR 코드",
+  "issuer": "발급자",
+  "account": "계정",
+  "sixDigits": "6자리",
+  "seconds": "{n}초",
+  "defaults": "대부분의 앱(Google Authenticator, 1Password, Authy)은 기본값인 6자리, 30초, SHA-1을 써요."
+}

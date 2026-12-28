@@ -1,0 +1,31 @@
+{
+  "work": "집중",
+  "short": "짧은 휴식",
+  "long": "긴 휴식",
+  "tabTitle": "{time} · {phase}",
+  "tabTitlePaused": "{time} · {phase}(일시 정지)",
+  "workNow": "집중할 시간이에요.",
+  "shortNow": "짧게 쉴 시간이에요.",
+  "longNow": "길게 쉴 시간이에요.",
+  "pressStart": "{what} 준비되면 “시작”을 누르세요.",
+  "left": "{time} 남음",
+  "elapsed": "지난 시간",
+  "round": "라운드 {round}/{every}",
+  "sessions": {
+    "other": "집중 {n}회 완료"
+  },
+  "start": "시작",
+  "pause": "일시 정지",
+  "resume": "다시 시작",
+  "skip": "건너뛰기",
+  "presets": "프리셋",
+  "longEvery": "긴 휴식 간격",
+  "min": "분",
+  "rounds": "라운드",
+  "autoStart": "다음 단계 자동으로 시작",
+  "sound": "바뀔 때마다 소리 내기",
+  "notify": "데스크톱 알림 표시",
+  "notifyMissing": "이 브라우저는 알림을 지원하지 않아요.",
+  "notifyBlocked": "이 사이트의 알림이 차단돼 있어요. 쓰려면 브라우저의 사이트 설정에서 허용하세요.",
+  "note": "시계를 기준으로 재므로 백그라운드 탭에서나 컴퓨터가 절전 모드였던 뒤에도 정확해요. 설정은 이 브라우저에 기억돼요. 스페이스바를 누르면 시작하거나 일시 정지해요."
+}

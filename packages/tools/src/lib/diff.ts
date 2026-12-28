@@ -1,5 +1,7 @@
 // Diffs (Diff Checker; Summarize & Rewrite's view of a change). LCS over lines or words.
 
+import { spans } from './words';
+
 export type Op = { t: ' ' | '+' | '-'; line: string; a?: number; b?: number };
 
 /** Longest-common-subsequence diff of two lists. Null when they are too long together (more than about 5,000 each). */
@@ -24,7 +26,11 @@ export interface Piece { t: ' ' | '+' | '-'; text: string }
 
 /** Word diff: words and the spaces after them, with neighbouring changes merged. */
 export function diffWords(before: string, after: string): Piece[] {
-  const split = (s: string) => s.match(/\s+|[^\s]+\s*/g) ?? [];
+  const split = (s: string) => {
+    const words = spans(s);
+    if (!words.length) return s ? [s] : [];
+    return [s.slice(0, words[0].index), ...words.map((w, i) => s.slice(w.index, words[i + 1]?.index))].filter(Boolean);
+  };
   const a = split(before), b = split(after);
   const key = (w: string) => w.trimEnd();
   const ops = diffLines(a.map(key), b.map(key))?.map((o) => ({ ...o, line: o.t === '-' ? a[o.a! - 1] : b[o.b! - 1] })) // unchanged words keep the new text's spacing

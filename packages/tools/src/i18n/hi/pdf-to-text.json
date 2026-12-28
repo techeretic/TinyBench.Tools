@@ -1,0 +1,14 @@
+{
+  "reading": "{total} में से पेज {page} पढ़ा जा रहा है…",
+  "loadingOcr": "OCR लोड हो रहा है…",
+  "words": {
+    "one": "{n} शब्द",
+    "other": "{n} शब्द"
+  },
+  "markers": "पेज के निशान",
+  "marker": "--- पेज {page} ---",
+  "find": "टेक्स्ट में खोजें…",
+  "findLabel": "टेक्स्ट में खोजें",
+  "found": "पेज {page} ({count})",
+  "noMatches": "कोई मेल नहीं।"
+}

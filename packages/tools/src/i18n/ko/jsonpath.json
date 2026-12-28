@@ -1,0 +1,32 @@
+{
+  "expected": "“{what}” 문자가 필요해요.",
+  "expectedEither": "“{a}” 또는 “{b}” 문자가 필요해요.",
+  "spaceBefore": "$ 앞에는 공백을 쓸 수 없어요.",
+  "start": "JSONPath 쿼리는 $로 시작해요.",
+  "spaceAfter": "끝에는 공백을 쓸 수 없어요.",
+  "unexpected": "예상하지 못한 “{what}” 문자예요.",
+  "afterDots": "“..” 뒤에는 이름, * 또는 [ 문자가 필요해요.",
+  "afterDot": "“.” 뒤에는 이름이나 * 문자가 필요해요.",
+  "selector": "이름, 인덱스, 슬라이스, * 또는 ? 필터가 필요해요.",
+  "indexZeros": "인덱스는 0으로 시작하거나 -0일 수 없어요.",
+  "indexRange": "인덱스가 범위를 벗어났어요.",
+  "openString": "문자열이 닫히지 않았어요.",
+  "badEscape": "잘못된 {escape} 이스케이프예요.",
+  "surrogate": "{escape} 이스케이프에 짝이 없는 서로게이트가 있어요.",
+  "unknownEscape": "알 수 없는 이스케이프 {escape}.",
+  "controlChar": "문자열 안의 제어 문자는 이스케이프해야 해요.",
+  "notWhat": "“!” 뒤에는 쿼리, 함수 또는 (…)가 있어야 해요.",
+  "notCompare": "“!”는 비교를 부정할 수 없어요. 괄호로 묶으세요: {example}.",
+  "returnsValue": "{call} 함수는 값을 돌려줘요. 비교해서 쓰세요. 예: {example}.",
+  "literalAlone": "값 하나만으로는 조건이 되지 않아요. 다른 것과 비교하세요.",
+  "notSingular": "단일 쿼리(단계마다 이름이나 인덱스 하나)만 비교할 수 있어요.",
+  "isTest": "{call} 함수는 값이 아니라 조건이라서 비교할 수 없어요.",
+  "numberZeros": "숫자는 0으로 시작할 수 없어요.",
+  "unknownFunction": "알 수 없는 함수 {call}. 사용 가능: {names}.",
+  "takesQuery": "{call} 함수에는 쿼리가 필요해요.",
+  "arguments": {
+    "other": "{call} 함수에는 인수 {n}개가 필요해요."
+  },
+  "inFilter": "필터에 예상하지 못한 “{what}” 문자가 있어요.",
+  "filterEnd": "필터가 중간에 끝났어요."
+}

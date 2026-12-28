@@ -1,0 +1,61 @@
+{
+  "drop": "拖放一张或多张照片，或<u>选择文件</u>",
+  "dropMoreOne": "{name}：继续拖放，或<u>选择文件</u>",
+  "dropMore": {
+    "other": "{n} 张照片：继续拖放，或<u>选择文件</u>"
+  },
+  "kind": "水印类型",
+  "text": "文字",
+  "logo": "标志",
+  "captions": "上下字幕",
+  "yourName": "© 你的名字",
+  "newLine": "换行即可添加第二行。",
+  "topText": "上方文字",
+  "bottomText": "下方文字",
+  "dropLogo": "拖放你的标志（透明背景的 PNG 效果最好），或<u>选择文件</u>",
+  "dropLogoAnother": "{name}：拖放另一个，或<u>选择文件</u>",
+  "logoUnreadable": "无法将 {name} 作为图片读取。",
+  "fontFailed": "无法加载字体。请检查网络连接后重试。",
+  "font": "字体",
+  "color": "颜色",
+  "shadow": "阴影",
+  "size": "大小",
+  "opacity": "不透明度",
+  "rotation": "旋转",
+  "position": "位置",
+  "tl": "左上",
+  "tc": "上方居中",
+  "tr": "右上",
+  "ml": "左侧居中",
+  "mc": "正中",
+  "mr": "右侧居中",
+  "bl": "左下",
+  "bc": "下方居中",
+  "br": "右下",
+  "tiled": "铺满整张照片",
+  "spacing": "间距",
+  "margin": "与边缘的距离",
+  "relative": "大小相对于每张照片计算，所以水印在大照片和小照片上看起来一样。",
+  "preview": "带水印的 {name} 预览",
+  "previewFirst": {
+    "other": "第一张照片的预览。相同的设置会应用到全部 {n} 张。"
+  },
+  "keepNames": "保留原文件名（否则会加上“{suffix}”）",
+  "suffix": "-watermarked",
+  "working": "正在处理…",
+  "workingOn": "正在处理… {i} / {total}",
+  "downloadPhoto": "下载照片",
+  "downloadAll": {
+    "other": "下载全部 {n} 张（ZIP）"
+  },
+  "saved": "已保存 {file}（{size}）。",
+  "savedZip": {
+    "other": "已将 {n} 张照片保存到 {file}（{size}）。"
+  },
+  "scaledIt": "已缩小到 1600 万像素，这是大多数手机浏览器能处理的上限。",
+  "scaled": {
+    "other": "{n} 张已缩小到 1600 万像素，这是大多数手机浏览器能处理的上限。"
+  },
+  "batch": "这批照片",
+  "zipFile": "watermarked-images.zip"
+}

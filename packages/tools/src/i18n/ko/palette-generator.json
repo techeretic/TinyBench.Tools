@@ -1,0 +1,16 @@
+{
+  "base": "기본 색상",
+  "type": "또는 CSS 색상 입력",
+  "random": "↻ 무작위",
+  "complementary": "보색",
+  "analogous": "유사색",
+  "triadic": "삼각 배색",
+  "split": "분할 보색",
+  "tetradic": "사각 배색",
+  "monochrome": "단색",
+  "invalid": "읽을 수 없는 색상이에요.",
+  "scales": "음영 단계(OKLCH, 균일한 밝기 간격)",
+  "copyShade": "{step} · {color}(클릭해서 복사)",
+  "cssVariables": "CSS 변수",
+  "name": "팔레트 이름"
+}

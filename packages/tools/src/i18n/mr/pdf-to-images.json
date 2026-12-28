@@ -1,0 +1,6 @@
+{
+  "convert": "बदला",
+  "rendering": "{total} पैकी पान {page} तयार करत आहे…",
+  "pageFile": "{name}-page-{page}.{format}",
+  "zipFile": "{name}-images.zip"
+}

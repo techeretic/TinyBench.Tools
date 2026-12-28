@@ -1,0 +1,18 @@
+{
+  "loading": "正在加载 PDF 引擎…",
+  "already": "此 PDF 已受密码保护。请先用 <link>PDF 解锁</link>去除密码。",
+  "password": "密码",
+  "repeat": "确认密码",
+  "show": "显示密码",
+  "mismatch": "两次输入的密码不一致。",
+  "forgotten": "忘记的密码无法找回，所以请妥善保管。长的密码短语比短而复杂的密码更强。",
+  "allow": "打开后，允许他人",
+  "print": "打印",
+  "copy": "复制文字和图片",
+  "edit": "编辑、批注、填写表单和重新排列页面",
+  "limits": "大多数 PDF 阅读器会遵守这些限制，但它们只是请求，并不是锁：任何能打开文件的人都可以用合适的软件移除它们。",
+  "protect": "PDF 加密",
+  "encrypting": "正在加密…",
+  "protected": "已用 AES-256 保护 · {size}",
+  "fileName": "{name}-protected.pdf"
+}

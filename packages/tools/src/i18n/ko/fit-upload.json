@@ -1,0 +1,18 @@
+{
+  "requirements": "JPEG 업로드 조건",
+  "drop": "여기에 사진을 놓거나 <u>찾아보기</u>",
+  "dropAnother": "{name} 또는 <u>찾아보기</u>",
+  "maxWidth": "최대 너비(px)",
+  "maxHeight": "최대 높이(px, 선택 사항)",
+  "maxSize": "파일 크기 제한(KB, 1 KB = 1000바이트)",
+  "keepExif": "원본 JPEG의 EXIF 정보 유지(GPS가 있으면 포함)",
+  "prepare": "JPEG 준비",
+  "preparing": "준비 중…",
+  "withGps": "{w} × {h} px · {bytes}바이트 · GPS 있음",
+  "withoutGps": "{w} × {h} px · {bytes}바이트 · GPS 없음",
+  "download": "JPEG 다운로드",
+  "notMet": "내보낸 파일이 고른 조건에 맞지 않았어요.",
+  "tooStrict": "파일 크기 제한을 늘리거나 사진 정보를 제거한 다음 다시 시도하세요.",
+  "failed": "이 사진을 준비할 수 없었어요.",
+  "file": "{name}-upload.jpg"
+}

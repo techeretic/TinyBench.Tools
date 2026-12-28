@@ -1,0 +1,17 @@
+{
+  "date": "日期",
+  "time": "时间",
+  "inZone": "所在时区",
+  "now": "现在",
+  "dayShift": {
+    "other": "（{shift} 天）"
+  },
+  "useAsSource": "用作基准",
+  "useCity": "将{city}用作基准",
+  "removeCity": "移除{city}",
+  "addHint": "添加城市或时区（例如柏林）",
+  "add": "添加时区",
+  "planner": "会议规划",
+  "legend": "会议规划 · 绿色 = 当地 9:00–17:00，琥珀色 = 偏早/偏晚",
+  "note": "点按某个小时即可选择。你的城市列表会记在此设备上。"
+}

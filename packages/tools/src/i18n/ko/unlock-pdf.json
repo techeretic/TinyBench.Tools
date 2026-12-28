@@ -1,0 +1,14 @@
+{
+  "drop": "비밀번호가 설정된 PDF를 여기에 놓거나 <u>찾아보기</u>",
+  "loading": "PDF 엔진 불러오는 중…",
+  "notLocked": "비밀번호가 없는 PDF라서 잠금을 해제할 것이 없어요.",
+  "password": "비밀번호",
+  "unlock": "PDF 잠금 해제",
+  "unlocking": "잠금 해제 중…",
+  "samplePassword": "예시의 비밀번호: <b>{password}</b>",
+  "restricted": "이 PDF는 비밀번호 없이 열리지만 인쇄, 복사, 편집을 제한해요. 이 제한을 없애는 데는 비밀번호가 필요 없어요.",
+  "rights": "이렇게 쓸 권리가 있는 문서의 제한만 해제하세요.",
+  "removeRestrictions": "제한 해제",
+  "unlocked": "잠금 해제됨 · {size}",
+  "fileName": "{name}-unlocked.pdf"
+}

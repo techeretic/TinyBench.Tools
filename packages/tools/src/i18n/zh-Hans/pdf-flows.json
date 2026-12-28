@@ -1,0 +1,100 @@
+{
+  "rotate": "旋转",
+  "rotateAbout": "把每一页旋转相同的角度。",
+  "watermark": "添加水印",
+  "watermarkAbout": "在每一页上绘制文字。",
+  "page-numbers": "页码",
+  "page-numbersAbout": "为页面编号，位置和格式任选。",
+  "compress": "压缩",
+  "compressAbout": "生成更小的副本。有损级别会把页面变成图片。",
+  "merge": "合并",
+  "mergeAbout": "按顺序把所有文件合并成一个 PDF。",
+  "to-images": "PDF 转图片",
+  "to-imagesAbout": "把每一页渲染成图片。必须是最后一步。",
+  "protect": "加密保护",
+  "protectAbout": "添加密码。必须是最后一步；密码在运行时输入。",
+  "turn": "旋转每一页",
+  "turnLeft": "−90°（向左）",
+  "turnRight": "90°（向右）",
+  "text": "水印文字",
+  "confidential": "机密",
+  "layout": "布局",
+  "centered": "居中",
+  "tiled": "平铺",
+  "angle": "角度",
+  "size": "大小",
+  "points": "{n}pt",
+  "opacity": "不透明度",
+  "position": "位置",
+  "bottom": "底部",
+  "top": "顶部",
+  "alignment": "对齐",
+  "left": "左",
+  "center": "居中",
+  "right": "右",
+  "start": "起始页码",
+  "margin": "边距",
+  "skipFirst": "跳过第一页（封面）",
+  "level": "级别",
+  "lossless": "无损（仅重写）",
+  "balanced": "均衡",
+  "strong": "强力",
+  "extreme": "极限",
+  "grayscale": "灰度",
+  "lossyNote": "有损级别会把每一页变成图片，因此文本、表单和元数据都会丢失。如果希望水印和页码保持清晰，请把这一步放在它们之前。",
+  "mergeNote": "按拖放顺序把所有文件合并成一个 PDF。在它之前的步骤对每个文件运行；在它之后的步骤对合并后的文件运行。",
+  "imagesNote": "每一页都会变成图片，所以这必须是最后一步。非常大的页面会以较低分辨率渲染，以免内存不足。",
+  "print": "允许打印",
+  "copy": "允许复制文本",
+  "edit": "允许编辑",
+  "protectNote": "密码在运行流程时输入，不会保存在流程中。这些权限只是请求阅读器遵守的建议，并不是锁。",
+  "password": "“加密保护”步骤的密码（仅本次运行）",
+  "passwordHint": "仅为本次运行输入。它不会保存在流程、已保存的配方或分享链接中。",
+  "needsPassword": "请先为“加密保护”步骤输入密码。",
+  "needsPasswordLong": "请先为“加密保护”步骤输入密码。它只用于本次运行，不会保存。",
+  "mustBeLast": "{step}必须是最后一步。",
+  "isLast": "{step}是最后一步，所以后面不能再添加步骤。",
+  "mergeOnce": "一个流程只能合并一次。",
+  "imagesOrProtect": "此流程同时包含“PDF 转图片”和“加密保护”。只有其中一个能作为最后一步，所以没有加载。",
+  "willMerge": "所有文件会合并成一个 PDF。",
+  "willBeImages": "结果是图片，每页一张。",
+  "willProtect": "运行时你需要输入密码。它不会保存在流程中。",
+  "patternHint": "{name} 是原名称，{n} 是文件的编号。扩展名随最后一步而定。使用“合并”时，合并后的文件采用第一个文件的名称。",
+  "numbered": "加页码和水印",
+  "smaller": "更小的副本",
+  "smallFile": "{name}-small",
+  "mergeAll": "合并成一个 PDF",
+  "mergedFile": "{name}-merged",
+  "pageFile": "{name}-page-{page}",
+  "drop": "把 PDF 拖放到这里，或<u>选择文件</u>。它们会留在你的设备上。",
+  "dropMore": {
+    "other": "{n} 个 PDF：继续拖放，或<u>选择文件</u>"
+  },
+  "leftOut": {
+    "other": "有 {n} 个文件不是 PDF，已略过。"
+  },
+  "tooMany": {
+    "other": "一次最多 {n} 个 PDF。"
+  },
+  "tooBig": "这些 PDF 总共超过 100 MB。请分成更小的批次。",
+  "run": {
+    "other": "对 {n} 个 PDF 运行"
+  },
+  "clear": "清除 PDF",
+  "sizes": {
+    "other": "{n} 个结果：{before} → <b>{after}</b>"
+  },
+  "zipFile": "pdf-flow",
+  "loadedShared": "已加载分享的流程“{name}”。请拖放 PDF，然后点按“运行”。",
+  "running": {
+    "other": "正在对 {n} 个 PDF 运行 {name}…"
+  },
+  "finished": {
+    "other": "完成：{done} / {n} 个 PDF。"
+  },
+  "finishedFailed": {
+    "other": "完成：{done} / {n} 个 PDF，{failed} 个失败。"
+  },
+  "notRecipe": "这不是“PDF 流程”的配方。",
+  "newerRecipe": "这个配方由更新版本的“PDF 流程”制作。"
+}

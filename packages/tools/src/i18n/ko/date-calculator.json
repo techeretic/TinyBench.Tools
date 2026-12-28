@@ -1,0 +1,50 @@
+{
+  "difference": "날짜 사이의 일수",
+  "change": "더하기 또는 빼기",
+  "startDate": "시작 날짜",
+  "endDate": "끝 날짜",
+  "swap": "날짜 서로 바꾸기",
+  "includeEnd": "끝 날짜 포함",
+  "apart": {
+    "other": "{n}일 <m>차이</m>"
+  },
+  "before": {
+    "other": "{n}일 <m>전</m>"
+  },
+  "sameDay": {
+    "other": "{n}일 <m>(같은 날)</m>"
+  },
+  "nYears": {
+    "other": "{n}년"
+  },
+  "nMonths": {
+    "other": "{n}개월"
+  },
+  "nDays": {
+    "other": "{n}일"
+  },
+  "calendar": "달력",
+  "weeksDays": "{weeks}주 {days}일",
+  "weeks": "주",
+  "workingDays": "근무일(월–금)",
+  "hours": "시간",
+  "range": "{from} → {to}. 공휴일은 제외하지 않았어요.",
+  "add": "+ 더하기",
+  "subtract": "− 빼기",
+  "years": "년",
+  "months": "개월",
+  "days": "일",
+  "workingOnly": "근무일만",
+  "after": {
+    "other": "{date} · 시작 날짜로부터 {n}일 후예요."
+  },
+  "earlier": {
+    "other": "{date} · 시작 날짜로부터 {n}일 전이에요."
+  },
+  "afterWorking": {
+    "other": "{date} · 시작 날짜로부터 {n}일 후예요(주말 건너뜀)."
+  },
+  "earlierWorking": {
+    "other": "{date} · 시작 날짜로부터 {n}일 전이에요(주말 건너뜀)."
+  }
+}

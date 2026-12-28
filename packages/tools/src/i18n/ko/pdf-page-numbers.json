@@ -1,0 +1,19 @@
+{
+  "position": "위치",
+  "top": "위",
+  "bottom": "아래",
+  "left": "왼쪽",
+  "center": "가운데",
+  "right": "오른쪽",
+  "custom": "사용자 지정…",
+  "customLabel": "사용자 지정 형식: {n}은 페이지 번호, {total}은 마지막 번호예요",
+  "start": "시작 번호",
+  "margin": "여백: {size}pt",
+  "skipFirst": "첫 페이지(표지) 건너뛰기",
+  "save": {
+    "other": "{n}개 페이지에 번호 매기기"
+  },
+  "saving": "번호 매기는 중…",
+  "preview": "번호를 매긴 페이지 미리보기",
+  "fileName": "{name}-numbered.pdf"
+}

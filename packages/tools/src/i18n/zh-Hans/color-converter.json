@@ -1,0 +1,6 @@
+{
+  "pick": "选择颜色",
+  "placeholder": "任意 CSS 颜色：{examples}",
+  "invalid": "浏览器无法识别这个颜色。",
+  "scale": "浅色阶和深色阶（点击选择）"
+}

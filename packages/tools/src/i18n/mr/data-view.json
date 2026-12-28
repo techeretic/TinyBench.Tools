@@ -1,0 +1,27 @@
+{
+  "jsonResponse": "JSON रिस्पॉन्स",
+  "matches": {
+    "one": "{n} जुळणी",
+    "other": "{n} जुळण्या"
+  },
+  "items": {
+    "one": "{n} आयटम",
+    "other": "{n} आयटम"
+  },
+  "keys": {
+    "one": "{n} की",
+    "other": "{n} की"
+  },
+  "showMore": "उरलेल्या {left} पैकी आणखी {more} दाखवा",
+  "name": "नाव",
+  "value": "मूल्य",
+  "rowOn": "{table} ओळ {row} चालू",
+  "rowName": "{table} ओळ {row} चे नाव",
+  "rowValue": "{table} ओळ {row} चे मूल्य",
+  "rowRemove": "{table} ओळ {row} काढा",
+  "noArguments": "हे टूल कोणतेही आर्ग्युमेंट घेत नाही.",
+  "badJson": "अजून वैध JSON नाही.",
+  "addItem": "+ {name} जोडा",
+  "copyCode": "कोड कॉपी करा",
+  "plainCode": "text"
+}

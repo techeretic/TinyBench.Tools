@@ -1,0 +1,16 @@
+{
+  "sample": "더 나은 Café 메뉴를 쓰는 10가지 팁 — 2026년판!\nAstro & React의 새로운 기능은?\nÜber-fast PDFs: 병합, 분할 + 압축",
+  "lowercase": "소문자",
+  "dropSmall": "짧은 단어 빼기(및, 또는, the…)",
+  "smallWords": "및 또는 그리고 등 이 그 저 a an and are as at be but by for from how in into is it of on or the this to was what when where who why with your",
+  "and": "및",
+  "at": "at",
+  "percent": "퍼센트",
+  "plus": "플러스",
+  "maxLength": "최대 길이",
+  "maxLengthLabel": "최대 길이, 0은 제한 없음",
+  "copyAll": "모두 복사",
+  "input": "제목, 한 줄에 하나씩",
+  "output": "슬러그",
+  "note": "라틴 문자의 악센트는 제거되고(café → cafe), & 기호는 “및”이 되며, 한글 같은 다른 문자는 그대로 유지돼요."
+}

@@ -1,0 +1,6 @@
+{
+  "command": "curl 命令",
+  "code": "生成的代码",
+  "was": "原为 {file}",
+  "tip": "提示：在 Chrome 或 Firefox 的 DevTools 中，右键点击 Network 标签页中的请求，然后选择 Copy › Copy as cURL (bash)。"
+}

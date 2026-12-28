@@ -1,0 +1,12 @@
+{
+  "spaces": {
+    "other": "공백 {n}칸"
+  },
+  "tab": "탭",
+  "minify": "압축",
+  "sortKeys": "키 정렬",
+  "validate": "스키마로 검사",
+  "input": "입력",
+  "output": "출력",
+  "outputValid": "출력 <ok>· 유효한 JSON</ok>"
+}

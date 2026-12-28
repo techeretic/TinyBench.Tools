@@ -1,0 +1,6 @@
+{
+  "command": "curl कमांड",
+  "code": "बना हुआ कोड",
+  "was": "मूल में {file}",
+  "tip": "सुझाव: Chrome या Firefox के DevTools में, Network टैब में किसी रिक्वेस्ट पर राइट-क्लिक करें और Copy › Copy as cURL (bash) चुनें।"
+}

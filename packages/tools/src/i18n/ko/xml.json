@@ -1,0 +1,7 @@
+{
+  "empty": "읽을 XML이 없어요.",
+  "notWellFormed": "XML 형식이 올바르지 않아요.",
+  "unknownPrefix": "“{expression}”에 알 수 없는 네임스페이스 접두사가 있어요. 이 문서의 접두사: {prefixes}.",
+  "unknownPrefixNone": "“{expression}”에 알 수 없는 네임스페이스 접두사가 있어요. 이 문서의 접두사: 없음.",
+  "badXPath": "유효한 XPath 식이 아니에요."
+}

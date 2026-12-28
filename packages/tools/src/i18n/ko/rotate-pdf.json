@@ -1,0 +1,10 @@
+{
+  "allLeft": "모두 왼쪽으로",
+  "allRight": "모두 오른쪽으로",
+  "flipAll": "모두 180° 뒤집기",
+  "hint": "페이지를 클릭하면 90° 돌아가요.",
+  "rotated": "{total}페이지 중 {changed}페이지 회전됨.",
+  "save": "회전한 PDF 저장",
+  "pageLabel": "{page}페이지, {degrees}도 회전됨. 클릭해서 회전.",
+  "fileName": "{name}-rotated.pdf"
+}

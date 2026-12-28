@@ -1,0 +1,65 @@
+{
+  "expression": "Cron 표현식",
+  "every5Minutes": "5분마다",
+  "hourly": "매시간",
+  "weekdaysAt9": "평일 9:00",
+  "dailyAt230": "매일 2:30",
+  "sundays": "일요일 자정",
+  "firstOfMonth": "매월 1일",
+  "every6Hours": "6시간마다",
+  "minute": "분",
+  "hour": "시",
+  "dayOfMonth": "일",
+  "month": "월",
+  "dayOfWeek": "요일",
+  "fiveFields": "필드 5개(분 시 일 월 요일)가 필요한데 {n}개예요.",
+  "outOfRange": "{field}: “{value}” 값은 {min}–{max} 범위에 없어요.",
+  "badStep": "{field}: 간격 “{step}” 값이 잘못됐어요.",
+  "backwards": "{field}: 범위 “{range}” 순서가 거꾸로예요.",
+  "valid": "유효한 표현식",
+  "nextRuns": "다음 실행 시간",
+  "localTime": "현지 시간",
+  "never": "이 일정은 절대 실행되지 않아요(예: 2월 30일).",
+  "note": "일과 요일을 모두 설정하면 cron은 <em>둘 중 하나</em>만 맞아도 실행돼요. 단, 둘 중 하나가 <code>{step}</code>처럼 <code>{star}</code>로 시작하면 둘 다 맞을 때만 실행돼요. <code>{daily}</code>, <code>{hourly}</code> 같은 단축 표현도 쓸 수 있어요.",
+  "at": "{times}에",
+  "minutesBetween": "{from}부터 {to}까지 매분",
+  "everyMinute": "매분",
+  "everyMinutes": {
+    "other": "{n}분마다"
+  },
+  "onTheHour": "정각에",
+  "minutePast": {
+    "other": "{n}분에"
+  },
+  "minutesPast": "{minutes}분에",
+  "minuteRange": "{from}분부터 {to}분까지",
+  "everyHour": "매시간",
+  "everyHours": {
+    "other": "{n}시간마다"
+  },
+  "hoursBetween": "{from}부터 {to}까지",
+  "atHours": {
+    "other": "{times}에"
+  },
+  "everyDay": "매일",
+  "everyDays": "한 달에 {days}일마다",
+  "daysBetween": "매월 {from}일부터 {to}일까지",
+  "onDays": {
+    "other": "매월 {days}일에"
+  },
+  "through": "{from}부터 {to}까지",
+  "andThrough": "및 {from}부터 {to}까지",
+  "onlyOn": {
+    "other": "{weekdays}에만"
+  },
+  "andOn": {
+    "other": "그리고 {weekdays}에"
+  },
+  "everyWeekdays": "한 주에 {days}일마다",
+  "everyMonths": "{months}개월마다",
+  "onlyIn": {
+    "other": "{months}에만"
+  },
+  "starting": "{when}부터",
+  "and": "및"
+}

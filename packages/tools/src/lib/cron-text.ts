@@ -20,9 +20,24 @@ const TIME = '\u0001';
 /** cronstrue puts the value here. */
 const X = '%s';
 
+/**
+ * cronstrue goes from small to large: minutes, hours, days, months. These languages go the other way
+ * ("Monday to Friday, 09:00"), so there each phrase starts with the mark of its field, and the phrases
+ * change places at the end.
+ */
+const LARGE_FIRST = ['hi', 'mr', 'zh-Hans', 'ko'];
+const HOURS = '\u0004', DAYS = '\u0005', WEEKDAYS = '\u0006', MONTHS = '\u0007';
+/** "…and on Monday" and "…starting March" stay with the phrase before them. */
+const AND = '\u0003', START = '\u0002';
+const MARKS = /[\u0002-\u0007]/g;
+
 /** `parts` are the five fields. `bothDays`: a day has to match both day fields, not one of them. */
 export function cronText(parts: string[], bothDays: boolean): string {
   const [, hours, , , weekdays] = parts;
+  const { language } = toolsConfig();
+  const largeFirst = LARGE_FIRST.includes(language);
+  const mark = (m: string, text: string) => (largeFirst ? m + text : text);
+  const through = () => mark(WEEKDAYS, t('through', { from: X, to: X }));
   /** 1 for a single value, 2 for a list or a range: picks the form of a message. */
   const several = (s: string) => (/[,-]/.test(s) ? 2 : 1);
   const own = {
@@ -35,34 +50,51 @@ export function cronText(parts: string[], bothDays: boolean): string {
     onTheHour: () => t('onTheHour'),
     atX0MinutesPastTheHour: (s = '') => (/^\d+$/.test(s) ? t('minutePast', { n: Number(s) }) : t('minutesPast', { minutes: X })),
     minutesX0ThroughX1PastTheHour: () => t('minuteRange', { from: X, to: X }),
-    everyHour: () => t('everyHour'),
-    everyX0Hours: (s = '') => t('everyHours', { n: Number(s) }),
-    betweenX0AndX1: () => t('hoursBetween', { from: X, to: X }),
-    atX0: () => t('atHours', { n: several(hours), times: X }),
-    commaEveryDay: () => `, ${t('everyDay')}`,
-    commaEveryX0Days: () => `, ${t('everyDays', { days: X })}`,
-    commaBetweenDayX0AndX1OfTheMonth: () => `, ${t('daysBetween', { from: X, to: X })}`,
-    commaOnDayX0OfTheMonth: (s = '') => `, ${t('onDays', { n: several(s), days: X })}`,
-    commaX0ThroughX1: () => `, ${t('through', { from: X, to: X })}`,
-    commaAndX0ThroughX1: () => `, ${t('andThrough', { from: X, to: X })}`,
-    commaOnlyOnX0: (s = '') => `, ${t('onlyOn', { n: several(s), weekdays: X })}`,
-    commaAndOnX0: () => `, ${t('andOn', { n: several(weekdays), weekdays: X })}`,
-    commaEveryX0DaysOfTheWeek: () => `, ${t('everyWeekdays', { days: X })}`,
-    commaEveryX0Months: () => `, ${t('everyMonths', { months: X })}`,
-    commaOnlyInX0: (s = '') => `, ${t('onlyIn', { n: several(s), months: X })}`,
-    commaStartingX0: () => `, ${t('starting', { when: X })}`,
+    everyHour: () => mark(HOURS, t('everyHour')),
+    everyX0Hours: (s = '') => mark(HOURS, t('everyHours', { n: Number(s) })),
+    betweenX0AndX1: () => mark(HOURS, t('hoursBetween', { from: X, to: X })),
+    atX0: () => mark(HOURS, t('atHours', { n: several(hours), times: X })),
+    commaEveryDay: () => `, ${mark(DAYS, t('everyDay'))}`,
+    commaEveryX0Days: () => `, ${mark(DAYS, t('everyDays', { days: X }))}`,
+    commaBetweenDayX0AndX1OfTheMonth: () => `, ${mark(DAYS, t('daysBetween', { from: X, to: X }))}`,
+    commaOnDayX0OfTheMonth: (s = '') => `, ${mark(DAYS, t('onDays', { n: several(s), days: X }))}`,
+    commaX0ThroughX1: () => `, ${through()}`,
+    commaMonthX0ThroughMonthX1: () => `, ${mark(MONTHS, t('through', { from: X, to: X }))}`,
+    // Has to end with commaX0ThroughX1: cronstrue takes the "and" from what comes before it.
+    commaAndX0ThroughX1: () => `, ${mark(AND, t('andThrough', { from: X, to: X }).replace(t('through', { from: X, to: X }), through))}`,
+    commaOnlyOnX0: (s = '') => `, ${mark(WEEKDAYS, t('onlyOn', { n: several(s), weekdays: X }))}`,
+    commaAndOnX0: () => `, ${mark(AND, t('andOn', { n: several(weekdays), weekdays: X }))}`,
+    commaEveryX0DaysOfTheWeek: () => `, ${mark(WEEKDAYS, t('everyWeekdays', { days: X }))}`,
+    commaEveryX0Months: () => `, ${mark(MONTHS, t('everyMonths', { months: X }))}`,
+    commaOnlyInX0: (s = '') => `, ${mark(MONTHS, t('onlyIn', { n: several(s), months: X }))}`,
+    commaStartingX0: () => `, ${mark(START, t('starting', { when: X }))}`,
     daysOfTheWeek: () => Array.from({ length: 7 }, (_, i) => weekday(i)),
     monthsOfTheYear: () => Array.from({ length: 12 }, (_, i) => month(i)),
   };
   locales.page = Object.assign(Object.create(locales.en), own);
   let text = toString(parts.join(' '), { locale: 'page', use24HourTimeFormat: true, verbose: true, logicalAndDayFields: bothDays });
   // Only English has a comma before the last one of a list.
-  if (toolsConfig().language !== 'en') text = text.replaceAll(`, ${t('and')} `, ` ${t('and')} `);
+  if (language !== 'en') text = text.replaceAll(`, ${t('and')} `, ` ${t('and')} `);
   // "d’avril à juin"
-  if (toolsConfig().language === 'fr') text = text.replace(/\bde (?=[aeiou])/g, 'd’');
+  if (language === 'fr') text = text.replace(/\bde (?=[aeiou])/g, 'd’');
   if (text.startsWith(TIME)) {
     const times = hours.split(',').length;
     text = text.slice(1).replace(new RegExp(`^\\s*((?:.*?\\d\\d:\\d\\d){${times}})`), (_, at: string) => t('at', { times: at }));
   }
-  return text.charAt(0).toLocaleUpperCase(toolsConfig().language) + text.slice(1);
+  if (largeFirst) text = turnAround(text, language);
+  return text.charAt(0).toLocaleUpperCase(language) + text.slice(1);
+}
+
+/** The phrases from large to small. Only the first mark of a field starts a phrase: in "9, 11 to 13 and 15" the range has one too. */
+function turnAround(text: string, language: string): string {
+  const zh = language === 'zh-Hans';
+  const starts = [HOURS, DAYS, MONTHS, ...(text.includes(`, ${AND}`) ? [] : [WEEKDAYS])].map((m) => text.indexOf(`, ${m}`)).filter((i) => i > 0).sort((a, b) => a - b);
+  const phrases = [0, ...starts].map((from, i) => text.slice(from ? from + 2 : 0, starts[i]));
+  const said = phrases.reverse().map((phrase) => {
+    let s = phrase.replaceAll(`, ${AND}`, zh ? '' : ' ').replaceAll(`, ${START}`, START);
+    if (zh) s = s.replaceAll(', ', '、').replace(/(?<=\p{Script=Han}) (?=和)|(?<=和) (?=\p{Script=Han})/gu, '').replace(/(?<=\p{Script=Han})(?=\d)|(?<=\d)(?=\p{Script=Han})/gu, ' ');
+    if (language === 'ko') s = s.replaceAll('에 및 ', ' 및 ').replaceAll('에부터', '부터'); // "on" is said once, at the end, and not before "from"
+    return s.replaceAll(START, zh ? '，' : ', ').replace(MARKS, '');
+  });
+  return said.join(zh ? '，' : ', ');
 }

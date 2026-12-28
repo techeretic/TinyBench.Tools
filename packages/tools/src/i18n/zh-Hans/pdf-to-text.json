@@ -1,0 +1,13 @@
+{
+  "reading": "正在读取第 {page} / {total} 页…",
+  "loadingOcr": "正在加载 OCR…",
+  "words": {
+    "other": "{n} 个词"
+  },
+  "markers": "页面标记",
+  "marker": "--- 第 {page} 页 ---",
+  "find": "在文本中查找…",
+  "findLabel": "在文本中查找",
+  "found": "第 {page} 页（{count}）",
+  "noMatches": "没有匹配。"
+}

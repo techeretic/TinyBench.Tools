@@ -1,0 +1,17 @@
+{
+  "sample": "# 你好，Markdown\n\n在左侧书写，在右侧查看效果。你的草稿**保存在此浏览器中**，绝不会上传。\n\n## 列表\n\n- 项目符号\n- [x] 任务列表\n- [ ] ……以及未完成的任务\n\n1. 编号\n2. 列表\n\n## 代码\n\n{code}\n\n## 表格\n\n| 工具 | 在哪里运行 |\n| --- | --- |\n| 此编辑器 | 你的浏览器 |\n\n> 引用、*强调*、~~删除线~~和[链接](https://example.com)都能使用。\n",
+  "split": "分栏",
+  "write": "编写",
+  "preview": "预览",
+  "words": {
+    "other": "{n} 个词 · 已保存在本地"
+  },
+  "copyHtml": "复制 HTML",
+  "confirmClear": "要清空编辑器吗？这会删除已保存的草稿。",
+  "placeholder": "在此编写 Markdown…",
+  "empty": "还没有可预览的内容。",
+  "blocked": "不会加载其他网站的图片，因为那会让这些网站知道你正在查看此文本。它们显示为链接。",
+  "loadImages": "加载图片",
+  "task": "任务",
+  "untitled": "document"
+}

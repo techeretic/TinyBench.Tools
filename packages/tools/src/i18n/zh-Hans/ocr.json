@@ -1,0 +1,15 @@
+{
+  "onePage": "第 {page} 页没有文本层：可能是扫描的图片。在此设备上用 OCR 读取：",
+  "manyPages": {
+    "other": "有 {n} 页没有文本层：可能是扫描的图片。在此设备上用 OCR 读取："
+  },
+  "language": "文档的语言",
+  "readOne": "用 OCR 读取扫描页",
+  "readMany": {
+    "other": "用 OCR 读取 {n} 个扫描页"
+  },
+  "progress": "OCR 进度",
+  "starting": "正在启动文字识别…",
+  "reading": "正在读取第 {page} 页（{done} / {total}）…",
+  "noData": "没有“{language}”的识别数据。"
+}

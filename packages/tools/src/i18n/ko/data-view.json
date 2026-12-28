@@ -1,0 +1,24 @@
+{
+  "jsonResponse": "JSON 응답",
+  "matches": {
+    "other": "일치 {n}개"
+  },
+  "items": {
+    "other": "항목 {n}개"
+  },
+  "keys": {
+    "other": "키 {n}개"
+  },
+  "showMore": "남은 {left}개 중 {more}개 더 보기",
+  "name": "이름",
+  "value": "값",
+  "rowOn": "{table} {row}행 켜기",
+  "rowName": "{table} {row}행 이름",
+  "rowValue": "{table} {row}행 값",
+  "rowRemove": "{table} {row}행 제거",
+  "noArguments": "이 도구는 인수를 받지 않아요.",
+  "badJson": "아직 유효한 JSON이 아니에요.",
+  "addItem": "+ {name} 추가",
+  "copyCode": "코드 복사",
+  "plainCode": "text"
+}

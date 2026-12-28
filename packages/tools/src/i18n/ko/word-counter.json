@@ -1,0 +1,13 @@
+{
+  "words": "단어",
+  "characters": "문자",
+  "noSpaces": "공백 제외",
+  "sentences": "문장",
+  "paragraphs": "문단",
+  "reading": "읽는 시간",
+  "speaking": "말하는 시간",
+  "seconds": "{n}초",
+  "minutes": "{n}분",
+  "placeholder": "텍스트를 입력하거나 붙여 넣으세요…",
+  "top": "가장 많이 쓴 단어(한글 2글자, 그 외 4글자 이상)"
+}

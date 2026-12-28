@@ -141,6 +141,8 @@ export function check(en, code, { texts, status }) {
           if (key.endsWith('.faq')) for (const f of m) if (typeof f === 'string' && !(`faq.${f}` in en.tools.registry)) problems.push(`${where(key)}: no shared question "${f}"`);
           continue;
         }
+        // A "\n" people are told to type is text, not a line break.
+        if (JSON.stringify(from).includes('\\\\n') && !JSON.stringify(m).includes('\\\\n')) problems.push(`${where(key)}: "\\n" has to stay two characters ("\\\\n" in the file)`);
         // {values} and <tags> must be the same. A plural's "one" may leave out the number.
         const want = marks(typeof from === 'string' ? from : from.other);
         for (const [form, s] of typeof m === 'string' ? [['', m]] : Object.entries(m)) {

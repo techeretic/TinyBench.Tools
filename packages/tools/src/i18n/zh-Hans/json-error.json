@@ -1,0 +1,19 @@
+{
+  "unexpectedChar": "意外的字符",
+  "openString": "字符串没有结束",
+  "lineBreak": "字符串中有换行",
+  "controlChar": "字符串中有控制字符",
+  "badUnicode": "\\u 转义有误",
+  "badEscape": "转义有误",
+  "badNumber": "数字有误",
+  "unexpectedEnd": "JSON 意外结束",
+  "trailingComma": "末尾有多余的逗号",
+  "quoteNames": "名称请使用双引号",
+  "quoteStrings": "字符串请使用双引号",
+  "expectedName": "应为带引号的名称",
+  "expectedColon": "应为“:”",
+  "expectedCommaBrace": "应为“,”或“}”",
+  "expectedCommaBracket": "应为“,”或“]”",
+  "textAfter": "JSON 后面有多余的文本",
+  "at": "{reason}（第 {line} 行，第 {column} 列）"
+}

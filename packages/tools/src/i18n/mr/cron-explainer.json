@@ -1,0 +1,73 @@
+{
+  "expression": "Cron एक्सप्रेशन",
+  "every5Minutes": "दर 5 मिनिटांनी",
+  "hourly": "दर तासाला",
+  "weekdaysAt9": "सोमवार ते शुक्रवार 9:00 वाजता",
+  "dailyAt230": "रोज 2:30 वाजता",
+  "sundays": "रविवारी मध्यरात्री",
+  "firstOfMonth": "महिन्याची पहिली तारीख",
+  "every6Hours": "दर 6 तासांनी",
+  "minute": "मिनिट",
+  "hour": "तास",
+  "dayOfMonth": "महिन्याचा दिवस",
+  "month": "महिना",
+  "dayOfWeek": "आठवड्याचा वार",
+  "fiveFields": "5 फील्ड हवीत (मिनिट, तास, दिवस, महिना, वार), {n} मिळाली.",
+  "outOfRange": "{field}: “{value}” हे {min} आणि {max} यांच्या दरम्यान नाही.",
+  "badStep": "{field}: अंतर “{step}” चुकीचे आहे.",
+  "backwards": "{field}: रेंज “{range}” उलटी आहे.",
+  "valid": "वैध एक्सप्रेशन",
+  "nextRuns": "पुढच्या वेळा",
+  "localTime": "स्थानिक वेळ",
+  "never": "हे वेळापत्रक कधीही चालत नाही (उदाहरणार्थ, 30 फेब्रुवारी).",
+  "note": "महिन्याचा दिवस आणि आठवड्याचा वार दोन्ही दिलेले असतील, तर त्यांपैकी <em>कोणताही एक</em> जुळल्यावर cron चालते, किंवा त्यांपैकी एक <code>{star}</code> ने सुरू होत असेल, जसे <code>{step}</code>, तर दोन्ही जुळल्यावरच. <code>{daily}</code> आणि <code>{hourly}</code> सारखे शॉर्टकटही चालतात.",
+  "at": "{times} वाजता",
+  "minutesBetween": "{from} ते {to} दरम्यान दर मिनिटाला",
+  "everyMinute": "दर मिनिटाला",
+  "everyMinutes": {
+    "one": "दर मिनिटाला",
+    "other": "दर {n} मिनिटांनी"
+  },
+  "onTheHour": "तास सुरू होताच",
+  "minutePast": {
+    "one": "तास सुरू झाल्यानंतर {n} मिनिटाने",
+    "other": "तास सुरू झाल्यानंतर {n} मिनिटांनी"
+  },
+  "minutesPast": "तास सुरू झाल्यानंतर {minutes} मिनिटांनी",
+  "minuteRange": "तास सुरू झाल्यानंतर {from} ते {to} मिनिटांपर्यंत",
+  "everyHour": "दर तासाला",
+  "everyHours": {
+    "one": "दर तासाला",
+    "other": "दर {n} तासांनी"
+  },
+  "hoursBetween": "{from} ते {to} दरम्यान",
+  "atHours": {
+    "one": "{times} वाजता",
+    "other": "{times} वाजता"
+  },
+  "everyDay": "दररोज",
+  "everyDays": "महिन्यात दर {days} दिवसांनी",
+  "daysBetween": "महिन्याच्या {from} ते {to} तारखेदरम्यान",
+  "onDays": {
+    "one": "महिन्याच्या {days} तारखेला",
+    "other": "महिन्याच्या {days} तारखेला"
+  },
+  "through": "{from} ते {to}",
+  "andThrough": "आणि {from} ते {to}",
+  "onlyOn": {
+    "one": "फक्त {weekdays} या दिवशी",
+    "other": "फक्त {weekdays} या दिवशी"
+  },
+  "andOn": {
+    "one": "आणि {weekdays} या दिवशी",
+    "other": "आणि {weekdays} या दिवशी"
+  },
+  "everyWeekdays": "आठवड्यातील दर {days} दिवसांनी",
+  "everyMonths": "दर {months} महिन्यांनी",
+  "onlyIn": {
+    "one": "फक्त {months}मध्ये",
+    "other": "फक्त {months}मध्ये"
+  },
+  "starting": "सुरुवात {when}",
+  "and": "आणि"
+}

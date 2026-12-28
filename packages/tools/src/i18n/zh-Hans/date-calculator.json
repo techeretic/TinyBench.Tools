@@ -1,0 +1,50 @@
+{
+  "difference": "日期之间的天数",
+  "change": "加上或减去",
+  "startDate": "开始日期",
+  "endDate": "结束日期",
+  "swap": "互换日期",
+  "includeEnd": "包含结束日期",
+  "apart": {
+    "other": "<m>相差</m> {n} 天"
+  },
+  "before": {
+    "other": "{n} 天<m>之前</m>"
+  },
+  "sameDay": {
+    "other": "{n} 天<m>（同一天）</m>"
+  },
+  "nYears": {
+    "other": "{n} 年"
+  },
+  "nMonths": {
+    "other": "{n} 个月"
+  },
+  "nDays": {
+    "other": "{n} 天"
+  },
+  "calendar": "日历",
+  "weeksDays": "{weeks} 周 {days} 天",
+  "weeks": "周",
+  "workingDays": "工作日（周一至周五）",
+  "hours": "小时",
+  "range": "{from} → {to}。未扣除公共假日。",
+  "add": "+ 加",
+  "subtract": "− 减",
+  "years": "年",
+  "months": "月",
+  "days": "天",
+  "workingOnly": "仅工作日",
+  "after": {
+    "other": "{date} · 开始日期之后 {n} 个日历日。"
+  },
+  "earlier": {
+    "other": "{date} · 开始日期之前 {n} 个日历日。"
+  },
+  "afterWorking": {
+    "other": "{date} · 开始日期之后 {n} 个日历日（跳过周末）。"
+  },
+  "earlierWorking": {
+    "other": "{date} · 开始日期之前 {n} 个日历日（跳过周末）。"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "sample": "the quick brown fox jumps over the lazy dog",
+  "text": "변환할 텍스트",
+  "upper": "UPPER CASE(모두 대문자)",
+  "lower": "lower case(모두 소문자)",
+  "title": "Title Case(단어마다 대문자)",
+  "sentence": "Sentence case(문장 첫 글자 대문자)",
+  "alt": "aLtErNaTiNg(번갈아)",
+  "smallWords": "a an and as at but by for in of on or the to via vs",
+  "note": "버튼을 누르면 위의 텍스트가 바로 바뀌어요. 대문자와 소문자는 영문 같은 문자에만 있고 한글에는 없어요."
+}

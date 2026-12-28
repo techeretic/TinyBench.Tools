@@ -1,0 +1,11 @@
+{
+  "sample": "the quick brown fox jumps over the lazy dog",
+  "text": "要转换的文本",
+  "upper": "UPPER CASE（全部大写）",
+  "lower": "lower case（全部小写）",
+  "title": "Title Case（标题大小写）",
+  "sentence": "Sentence case（句首大写）",
+  "alt": "aLtErNaTiNg（交替大小写）",
+  "smallWords": "a an and as at but by for in of on or the to via vs",
+  "note": "按钮会直接转换上方的文本。只有拉丁字母等文字才有大小写，中文没有。"
+}

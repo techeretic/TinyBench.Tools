@@ -4,7 +4,7 @@ import { downloadBlob, Dropzone, formatBytes, MARKS, tu } from '../../components
 import { inspect, strip, type MetaReport } from '../../lib/metadata';
 import { zipFiles } from '../../lib/pdf';
 import { Button, Note, Panel, Row, Stack } from '../../components/ds';
-import { messages } from '../../i18n';
+import { commas, messages } from '../../i18n';
 import en from '../../i18n/en/remove-image-metadata';
 
 const t = messages('remove-image-metadata', en);
@@ -73,7 +73,7 @@ export default function RemoveImageMetadata() {
                 {r.fields.length > 0 ? (
                   <dl className="kv flush">{r.fields.map(([k, v], j) => <Fragment key={j}><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
                 ) : <Note>{t(found.length ? 'noFields' : 'none')}</Note>}
-                {found.length > 0 && <p className="small u-m-0_5rem-0-0">{t.rich('removed', { ok: (c) => <span className="ok">{c}</span> }, { blocks: found.join(', ') })}</p>}
+                {found.length > 0 && <p className="small u-m-0_5rem-0-0">{t.rich('removed', { ok: (c) => <span className="ok">{c}</span> }, { blocks: commas(found) })}</p>}
               </div>
             )}
           </Panel>

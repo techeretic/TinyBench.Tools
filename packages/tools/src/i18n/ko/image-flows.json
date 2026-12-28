@@ -1,0 +1,68 @@
+{
+  "resize": "크기 조절",
+  "resizeAbout": "상자 안에 맞춰요. 사진을 절대 키우지 않아요.",
+  "convert": "형식 변환",
+  "convertAbout": "JPEG, PNG, WebP로 저장해요.",
+  "compress": "압축",
+  "compressAbout": "품질을 낮춰 JPEG와 WebP 파일을 작게 해요.",
+  "watermark": "워터마크 추가",
+  "watermarkAbout": "모든 사진에 글자를 넣어요.",
+  "strip": "사진 정보 제거",
+  "stripAbout": "카메라 정보와 위치를 제거하거나, 위치만 제거해요.",
+  "maxWidth": "최대 너비(px, 0 = 제한 없음)",
+  "maxHeight": "최대 높이(px, 0 = 제한 없음)",
+  "quality": "품질",
+  "text": "워터마크 텍스트",
+  "yourName": "© 내 이름",
+  "position": "위치",
+  "color": "색상",
+  "size": "크기",
+  "opacity": "불투명도",
+  "br": "오른쪽 아래",
+  "bl": "왼쪽 아래",
+  "bc": "가운데 아래",
+  "tr": "오른쪽 위",
+  "tl": "왼쪽 위",
+  "tc": "가운데 위",
+  "mc": "한가운데",
+  "tile": "사진 전체에 반복",
+  "remove": "제거할 정보",
+  "removeAll": "모든 사진 정보(카메라, 날짜, 위치)",
+  "removeLocation": "위치만",
+  "detailsRemoved": "사진 정보(카메라, 날짜, 위치)가 제거돼요.",
+  "locationRemoved": "위치가 제거돼요. 다른 카메라 정보는 유지돼요.",
+  "detailsKept": "형식이 허용하면 위치를 포함한 카메라 정보가 유지돼요. 제거하려면 “사진 정보 제거”를 추가하세요.",
+  "patternHint": "{name}은 원래 이름, {n}은 사진 번호예요. 확장자는 형식을 따라가요.",
+  "webReady": "웹용 사진",
+  "webFile": "{name}-web",
+  "shareWithoutLocation": "위치 없이 공유",
+  "drop": "여기에 사진을 놓거나 <u>찾아보기</u>. 사진은 기기에 그대로 있어요.",
+  "dropMore": {
+    "other": "사진 {n}장: 더 놓거나 <u>찾아보기</u>"
+  },
+  "leftOut": {
+    "other": "이미지가 아닌 파일 {n}개를 뺐어요."
+  },
+  "run": {
+    "other": "사진 {n}장에 실행"
+  },
+  "clear": "사진 비우기",
+  "photo": "사진",
+  "sizes": {
+    "other": "사진 {n}장: {before} → <b>{after}</b>"
+  },
+  "zipFile": "image-flow",
+  "loadedShared": "공유된 플로 “{name}” 불러옴. 사진을 놓은 다음 “실행”을 누르세요.",
+  "running": {
+    "other": "사진 {n}장에 {name} 실행 중…"
+  },
+  "finished": {
+    "other": "완료: 사진 {n}장 중 {done}장."
+  },
+  "finishedFailed": {
+    "other": "완료: 사진 {n}장 중 {done}장, {failed}장 실패."
+  },
+  "notRecipe": "이미지 플로 레시피가 아니에요.",
+  "newerRecipe": "이 레시피는 더 새로운 버전의 이미지 플로에서 만들었어요.",
+  "cannotOpen": "이 브라우저는 이 파일을 이미지로 열 수 없어요."
+}

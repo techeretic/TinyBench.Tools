@@ -98,6 +98,8 @@ export function locale(): string {
       } catch { return false; }
     };
     r = (typeof document === 'undefined' ? undefined : navigator.languages?.find(same)) ?? l;
+    // Marathi would get Devanagari digits, next to the 0–9 in the rest of the page and in every file.
+    if (new Intl.NumberFormat(r).resolvedOptions().numberingSystem !== 'latn') r = new Intl.Locale(r, { numberingSystem: 'latn' }).toString();
     regions.set(l, r);
   }
   return r;
@@ -150,6 +152,8 @@ export const dateTime = (d: Date) => d.toLocaleString(locale());
 export const relativeTime = (n: number, unit: Intl.RelativeTimeFormatUnit) => new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }).format(n, unit);
 /** "a, b and c". */
 export const list = (items: string[]) => format(Intl.ListFormat).format(items);
+/** "A, B, C" without the "and", for lists that go on or are only names. */
+export const commas = (items: (string | number)[]) => items.join(toolsConfig().language === 'zh-Hans' ? '、' : ', ');
 /** A language's name, in the page's language. */
 export function languageName(code: string): string {
   try { return new Intl.DisplayNames([locale()], { type: 'language' }).of(code) ?? code; } catch { return code; }

@@ -1,0 +1,6 @@
+{
+  "convert": "转换",
+  "rendering": "正在渲染第 {page} / {total} 页…",
+  "pageFile": "{name}-page-{page}.{format}",
+  "zipFile": "{name}-images.zip"
+}

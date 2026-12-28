@@ -1,0 +1,8 @@
+{
+  "drop": "여기에 PDF 파일을 놓거나 <u>찾아보기</u>. 원하는 만큼 추가할 수 있어요.",
+  "merge": "PDF 병합",
+  "merging": "병합 중…",
+  "fileName": "merged.pdf",
+  "again": "다시 다운로드({size})",
+  "unreadable": "계속하려면 읽을 수 없는 파일을 제거하세요."
+}

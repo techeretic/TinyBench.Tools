@@ -1,0 +1,23 @@
+{
+  "unsupported": "이 브라우저는 오디오를 녹음할 수 없어요. 최신 버전의 Chrome, Edge, Firefox, Safari를 써 보세요.",
+  "start": "녹음 시작",
+  "pause": "일시 정지",
+  "resume": "계속",
+  "stop": "중지",
+  "level": "입력 레벨",
+  "recording": "녹음 중이에요.",
+  "paused": "일시 정지했어요.",
+  "saved": "저장했어요: {name}, {time}.",
+  "microphone": "마이크",
+  "defaultMic": "기본값",
+  "micNumber": "마이크 {number}",
+  "clean": "잡음과 울림 줄이기",
+  "note": "처음에는 브라우저가 마이크 접근 권한을 물어요. 오디오는 이 기기에서 녹음되며 절대 업로드되지 않아요.",
+  "keep": "이 탭을 닫으면 녹음이 사라져요. 보관할 녹음은 먼저 다운로드하세요.",
+  "take": "녹음 {number}",
+  "name": "녹음 이름",
+  "transcribe": "받아쓰기",
+  "removeNoise": "잡음 제거",
+  "remove": "{name} 삭제",
+  "wavFailed": "이 녹음을 WAV로 변환할 수 없었어요."
+}

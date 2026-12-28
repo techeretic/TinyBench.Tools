@@ -1,0 +1,21 @@
+{
+  "query": "JSONPath क्वेरी",
+  "authors": "सभी लेखक",
+  "prices": "हर क़ीमत",
+  "cheap": "सस्ती किताबों के नाम",
+  "isbn": "ISBN वाली किताबें",
+  "last": "आख़िरी किताब",
+  "firstTwo": "पहली दो",
+  "regex": "Regex फ़िल्टर",
+  "everything": "store का सब कुछ",
+  "paste": "यहाँ JSON पेस्ट करें, या .json फ़ाइल छोड़ें",
+  "badJsonAt": "यह मान्य JSON नहीं है: {reason}, लाइन {line}, कॉलम {column} पर।",
+  "badJson": "यह मान्य JSON नहीं है।",
+  "noMatches": "कोई मेल नहीं",
+  "values": "मान",
+  "paths": "पाथ",
+  "copyJson": "JSON कॉपी करें",
+  "copyPath": "यह पाथ कॉपी करें",
+  "pathCopied": "पाथ कॉपी हुआ",
+  "first": "सूची में पहले {shown} मेल दिखाए गए हैं; नीचे के JSON में सभी {total} हैं।"
+}

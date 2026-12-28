@@ -1,0 +1,18 @@
+{
+  "howMany": "कितने",
+  "paragraphs": "पैराग्राफ़",
+  "sentences": "वाक्य",
+  "words": "शब्द",
+  "classic": "“Lorem ipsum…” से शुरू करें",
+  "wrap": "<p> में रखें",
+  "wordCount": {
+    "one": "{n} शब्द",
+    "other": "{n} शब्द"
+  },
+  "characterCount": {
+    "one": "{n} अक्षर",
+    "other": "{n} अक्षर"
+  },
+  "regenerate": "फिर से बनाएँ",
+  "text": "बनाया गया टेक्स्ट"
+}

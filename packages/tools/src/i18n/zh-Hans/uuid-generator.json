@@ -1,0 +1,10 @@
+{
+  "v4": "v4（随机）",
+  "v7": "v7（按时间排序）",
+  "howMany": "数量",
+  "uppercase": "大写",
+  "noDashes": "不含连字符",
+  "generate": "生成",
+  "copyAll": "全部复制",
+  "generated": "生成的 UUID"
+}

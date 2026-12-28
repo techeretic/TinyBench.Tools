@@ -1,6 +1,7 @@
 import { categories, flows, toolsIn } from './catalog';
 import { link, categoryPath } from './links';
 import { t } from './text';
+import { commas } from '@pshetye/tools/i18n';
 
 /**
  * Category blocks sized by tool count: the two biggest categories are 2×2, the rest 1×1,
@@ -28,7 +29,7 @@ export default function Bento({ href, flowsHref = null }: { href?: (category: st
         return (
           <a key={c.id} className={`tb-block cat-${c.id} ${size}`} {...(href ? { href: href(c.id) } : link(categoryPath(c.id)))}>
             <span className="tb-block-head"><span className="tb-block-name">{c.name}</span><span className="tb-block-count">{n}</span></span>
-            <span className="tb-block-list">{n > shown ? t('blockMore', { names: names.slice(0, shown).join(', '), n: n - shown }) : names.join(', ')}</span>
+            <span className="tb-block-list">{n > shown ? t('blockMore', { names: commas(names.slice(0, shown)), n: n - shown }) : commas(names)}</span>
           </a>
         );
       })}

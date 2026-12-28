@@ -1,0 +1,60 @@
+{
+  "plates": "也查找车牌",
+  "platesNote": "车牌检测不如人脸检测可靠：请检查每个车牌，并在漏掉的车牌上拖出方框。",
+  "drop": "拖放照片，或<u>选择文件</u>",
+  "dropMore": {
+    "other": "已添加 {n} 张照片：继续拖放，或<u>选择文件</u>"
+  },
+  "unreadable": "无法读取 {name}。",
+  "choose": "请选择照片。",
+  "find": "查找人脸",
+  "findMany": {
+    "other": "查找人脸（{n} 张照片）"
+  },
+  "findBoth": "查找人脸和车牌",
+  "findBothMany": {
+    "other": "查找人脸和车牌（{n} 张照片）"
+  },
+  "needsModel": "请先下载上方的模型，或手动拖出方框。",
+  "progress": "检测进度",
+  "starting": "正在启动检测器…",
+  "findingFaces": "正在查找人脸…",
+  "findingFacesIn": "正在第 {photo} / {total} 张照片中查找人脸…",
+  "findingPlates": "正在查找车牌…",
+  "findingPlatesIn": "正在第 {photo} / {total} 张照片中查找车牌…",
+  "found": {
+    "other": "找到 {n} 张人脸。点选方框可让它不被遮盖，或在照片上拖动以遮盖更多。"
+  },
+  "foundBoth": {
+    "other": "找到 {n} 张人脸和{plates}。点选方框可让它不被遮盖，或在照片上拖动以遮盖更多。"
+  },
+  "platesFound": {
+    "other": "{n} 个车牌"
+  },
+  "byHand": "在照片上拖动，手动遮盖某个区域。",
+  "preview": "{name}，所选区域已遮盖",
+  "face-on": "人脸 {number}：已遮盖",
+  "face-off": "人脸 {number}：未遮盖",
+  "plate-on": "车牌 {number}：已遮盖",
+  "plate-off": "车牌 {number}：未遮盖",
+  "manual-on": "你的方框 {number}：已遮盖",
+  "selectToRemove": "点选即可移除",
+  "selectToLeave": "已遮盖：点选可保持原样",
+  "selectToCover": "未遮盖：点选可遮盖",
+  "coverWith": "遮盖方式",
+  "blur": "模糊",
+  "pixelate": "马赛克",
+  "fill": "纯色",
+  "coverColor": "遮盖颜色",
+  "strength": "强度",
+  "metadata": "保存的照片会去除位置和相机信息。",
+  "scaled": "特别大的照片会以约 1600 万像素保存，这是大多数手机浏览器能可靠处理的上限。",
+  "unchecked": {
+    "other": "这些照片未经检查，其中的人脸可能没有遮盖：{names}"
+  },
+  "uncheckedHelp": "点按“查找人脸”进行检查，手动遮盖，或选择要保存的内容。",
+  "saveChecked": "只保存检查过的照片",
+  "saveAnyway": "仍然全部保存",
+  "blurredFile": "{name}-blurred.{ext}",
+  "zipFile": "blurred-photos.zip"
+}

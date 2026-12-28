@@ -1,0 +1,21 @@
+{
+  "query": "JSONPath 查询",
+  "authors": "所有作者",
+  "prices": "所有价格",
+  "cheap": "便宜的书名",
+  "isbn": "有 ISBN 的书",
+  "last": "最后一本书",
+  "firstTwo": "前两本",
+  "regex": "正则过滤",
+  "everything": "store 中的所有内容",
+  "paste": "在此粘贴 JSON，或拖放 .json 文件",
+  "badJsonAt": "这不是有效的 JSON：{reason}，位于第 {line} 行，第 {column} 列。",
+  "badJson": "这不是有效的 JSON。",
+  "noMatches": "没有匹配",
+  "values": "值",
+  "paths": "路径",
+  "copyJson": "复制 JSON",
+  "copyPath": "复制此路径",
+  "pathCopied": "已复制路径",
+  "first": "列表显示前 {shown} 个匹配；下方的 JSON 包含全部 {total} 个。"
+}

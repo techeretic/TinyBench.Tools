@@ -1,0 +1,11 @@
+{
+  "sample": "the quick brown fox jumps over the lazy dog",
+  "text": "बदलने का टेक्स्ट",
+  "upper": "UPPER CASE (सभी बड़े अक्षर)",
+  "lower": "lower case (सभी छोटे अक्षर)",
+  "title": "Title Case (हर शब्द बड़े अक्षर से)",
+  "sentence": "Sentence case (वाक्य बड़े अक्षर से)",
+  "alt": "aLtErNaTiNg (बारी-बारी से)",
+  "smallWords": "a an and as at but by for in of on or the to via vs",
+  "note": "बटन ऊपर के टेक्स्ट को वहीं बदल देते हैं। बड़े और छोटे अक्षर सिर्फ़ लैटिन जैसी लिपियों में होते हैं, देवनागरी में नहीं।"
+}

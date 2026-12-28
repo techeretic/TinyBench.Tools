@@ -1,0 +1,6 @@
+{
+  "command": "curl 명령",
+  "code": "생성된 코드",
+  "was": "원래 값: {file}",
+  "tip": "팁: Chrome이나 Firefox의 DevTools에서 Network 탭의 요청을 마우스 오른쪽 버튼으로 클릭하고 Copy › Copy as cURL (bash)를 고르세요."
+}

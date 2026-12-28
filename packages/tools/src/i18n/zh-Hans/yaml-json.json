@@ -1,0 +1,5 @@
+{
+  "valid": "{format} <ok>· 有效</ok>",
+  "badYaml": "此 YAML 无效。解析器提示（英语）：",
+  "note": "切换方向时，当前输出会成为新的输入。包含多个文档的 YAML（以 <code>---</code> 分隔）会变成 JSON 数组。"
+}

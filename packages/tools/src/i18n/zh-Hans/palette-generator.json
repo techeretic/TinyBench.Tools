@@ -1,0 +1,16 @@
+{
+  "base": "基础颜色",
+  "type": "或输入任意 CSS 颜色",
+  "random": "↻ 随机",
+  "complementary": "互补色",
+  "analogous": "邻近色",
+  "triadic": "三角色",
+  "split": "分裂互补",
+  "tetradic": "四角色",
+  "monochrome": "单色",
+  "invalid": "无法识别这个颜色。",
+  "scales": "色阶（OKLCH，亮度均匀递进）",
+  "copyShade": "{step} · {color}（点按复制）",
+  "cssVariables": "CSS 变量",
+  "name": "调色板名称"
+}

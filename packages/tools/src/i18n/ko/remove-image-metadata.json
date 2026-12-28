@@ -1,0 +1,12 @@
+{
+  "drop": "확인하고 정리할 사진을 놓거나 <u>찾아보기</u>",
+  "downloadAll": "정리된 사본 모두 다운로드(ZIP)",
+  "cleanCopy": "정리된 사본",
+  "gps": "⚠ 이 사진에는 GPS 위치가 들어 있어요. <link>지도에서 보기 ↗</link>",
+  "noFields": "메타데이터 블록은 있지만 읽을 수 있는 카메라나 위치 항목은 없어요.",
+  "none": "메타데이터가 없어요. 이미 깨끗한 파일이에요.",
+  "removed": "<ok>✓ 정리된 사본에서 제거됨:</ok> {blocks}",
+  "mapNote": "지도 링크는 클릭할 때만 열리고, OpenStreetMap에는 좌표만 보내요. 그 밖에는 아무것도 기기를 벗어나지 않아요.",
+  "cleanFile": "{name}-clean{ext}",
+  "zipName": "clean-photos.zip"
+}

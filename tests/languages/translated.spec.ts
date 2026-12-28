@@ -9,6 +9,10 @@ const LANGUAGES = [
   { code: 'pt-BR', counts: 'prevalece a versão em inglês', byAi: 'traduzida por IA', merge: 'Juntar PDF', merged: 'pdf-unido.pdf', input: 'Entrada', error: /linha 1, coluna \d/, strong: /Muito forte/, search: 'unir pdf', sample: ['amanhã', 'YW1hbmjDow=='] },
   { code: 'de', counts: 'gilt die englische Fassung', byAi: 'von einer KI übersetzt', merge: 'PDF zusammenfügen', merged: 'zusammengefuegt.pdf', input: 'Eingabe', error: /Zeile 1, Spalte \d/, strong: /Sehr stark/, search: 'pdf verbinden', sample: ['schön', 'c2Now7Zu'] },
   { code: 'fr', counts: 'version anglaise qui fait foi', byAi: 'traduite par une IA', merge: 'Fusionner des PDF', merged: 'pdf-fusionne.pdf', input: 'Entrée', error: /ligne 1, colonne \d/, strong: /Très fort/, search: 'assembler pdf', sample: ['déjà', 'ZMOpasOg'] },
+  { code: 'hi', counts: 'अंग्रेज़ी संस्करण ही मान्य होगा', byAi: 'अनुवाद AI ने किया है', merge: 'PDF मर्ज करें', merged: 'merged.pdf', input: 'इनपुट', error: /लाइन 1, कॉलम \d/, strong: /बहुत मज़बूत/, search: 'दो pdf जोड़ना', sample: ['नमस्ते', '4KSo4KSu4KS44KWN4KSk4KWH'] },
+  { code: 'mr', counts: 'इंग्रजी आवृत्ती ग्राह्य धरली जाईल', byAi: 'भाषांतर AI ने केले आहे', merge: 'PDF एकत्र करा', merged: 'merged.pdf', input: 'इनपुट', error: /ओळ 1, स्तंभ \d/, strong: /खूप मजबूत/, search: 'दोन pdf जोडणे', sample: ['नमस्कार', '4KSo4KSu4KS44KWN4KSV4KS+4KSw'] },
+  { code: 'zh-Hans', counts: '以英文版为准', byAi: '由 AI 翻译', merge: '合并 PDF', merged: 'merged.pdf', input: '输入', error: /第 1 行，第 \d 列/, strong: /很强/, search: 'pdf拼接', sample: ['你好', '5L2g5aW9'] },
+  { code: 'ko', counts: '영어 버전이 우선해요', byAi: 'AI가 번역했고', merge: 'PDF 병합', merged: 'merged.pdf', input: '입력', error: /1행 \d열/, strong: /매우 강함/, search: 'pdf 합치기', sample: ['안녕', '7JWI64WV'] },
 ];
 
 for (const l of LANGUAGES) test.describe(l.code, () => {
@@ -37,7 +41,7 @@ for (const l of LANGUAGES) test.describe(l.code, () => {
 
   test('every site page is there, and Self-host has the same commands, tags and addresses as in English', async ({ page }) => {
     for (const p of ['', 'flows/', 'settings/', 'privacy/', 'about/', 'self-host/']) expect(existsSync(`dist-langs${base}/${p}index.html`), p).toBe(true);
-    const code = async (path: string) => { await page.goto(path); return page.locator('main code').allTextContents(); };
+    const code = async (path: string) => { await page.goto(path); return (await page.locator('main code').allTextContents()).sort(); }; // sorted: word order differs between languages
     const english = await code('/self-host/');
     expect(english.length).toBeGreaterThan(15);
     expect(await code(`${base}/self-host/`)).toEqual(english);

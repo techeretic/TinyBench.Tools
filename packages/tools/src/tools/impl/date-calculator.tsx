@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Segmented } from '../../components/ui';
 import { Button, Checkbox, Fixed, NumberInput, Panel, Row, Stack } from '../../components/ds';
-import { date, messages, number } from '../../i18n';
+import { commas, date, messages, number } from '../../i18n';
 import en from '../../i18n/en/date-calculator';
 
 const t = messages('date-calculator', en);
@@ -99,7 +99,7 @@ export default function DateCalculator() {
             <Panel result>
               <div className="u-fs-1_8rem-fw-750">{t.rich(diff.days < 0 ? 'before' : diff.days === 0 && !inclusive ? 'sameDay' : 'apart', SMALL, { n: diff.abs })}</div>
               <div className="stat-grid u-mt-0_6rem">
-                <div className="stat"><b>{[diff.parts.years && t('nYears', { n: diff.parts.years }), diff.parts.months && t('nMonths', { n: diff.parts.months }), t('nDays', { n: diff.parts.days })].filter(Boolean).join(', ')}</b><span>{t('calendar')}</span></div>
+                <div className="stat"><b>{commas([diff.parts.years && t('nYears', { n: diff.parts.years }), diff.parts.months && t('nMonths', { n: diff.parts.months }), t('nDays', { n: diff.parts.days })].filter((x) => !!x))}</b><span>{t('calendar')}</span></div>
                 <div className="stat"><b>{t('weeksDays', { weeks: String(Math.floor(diff.abs / 7)), days: diff.abs % 7 })}</b><span>{t('weeks')}</span></div>
                 <div className="stat"><b>{number(diff.work)}</b><span>{t('workingDays')}</span></div>
                 <div className="stat"><b>{number(diff.abs * 24)}</b><span>{t('hours')}</span></div>

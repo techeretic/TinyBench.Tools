@@ -1,6 +1,8 @@
 // Summarize & Rewrite (TOOL-113): the actions, their instructions, and how long texts are split.
 // Their names, by id, are in ../i18n/en/summarize-rewrite.
 
+import { countWords, spans } from './words';
+
 export type ActionId = 'summary' | 'bullets' | 'tldr' | 'shorter' | 'friendlier' | 'formal' | 'grammar' | 'email' | 'post' | 'actions';
 
 export interface Action {
@@ -32,7 +34,7 @@ export const action = (id: ActionId) => ACTIONS.find((a) => a.id === id)!;
 
 export const SYSTEM = 'You are a careful writing assistant. Follow the instruction exactly. Reply with only the result: no introduction, no notes, no quotes around it.';
 
-export const words = (s: string) => (s.match(/\S+/g) ?? []).length;
+export const words = countWords;
 
 /** The user message for one action on one piece of text. */
 export const promptFor = (a: Action, text: string) => `Text:\n"""\n${text.trim()}\n"""\n\n${a.instruction}`;
@@ -50,10 +52,10 @@ export function split(text: string, max: number): string[] {
   for (const p of paras) {
     if (words(p) <= max) { pieces.push(p); continue; }
     let cur = '';
-    for (const s of p.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) ?? [p]) {
+    for (const s of p.match(/[^.!?。！？।]+[.!?。！？।]+["'”’)\]]*\s*|[^.!?。！？।]+$/g) ?? [p]) {
       if (words(s) > max) {
-        const w = s.match(/\S+/g)!;
-        for (let i = 0; i < w.length; i += max) { if (cur) { pieces.push(cur.trim()); cur = ''; } pieces.push(w.slice(i, i + max).join(' ')); }
+        const w = spans(s);
+        for (let i = 0; i < w.length; i += max) { if (cur) { pieces.push(cur.trim()); cur = ''; } pieces.push(s.slice(w[i].index, w[i + max]?.index).trim()); }
       } else if (words(cur) + words(s) > max) { pieces.push(cur.trim()); cur = s; } else cur += s;
     }
     if (cur.trim()) pieces.push(cur.trim());

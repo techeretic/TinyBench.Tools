@@ -1,0 +1,14 @@
+{
+  "encode": "编码",
+  "decode": "解码",
+  "whole": "完整 URL（保留 {signs}）",
+  "plus": "将 + 读作空格",
+  "input": "输入",
+  "output": "输出",
+  "malformed": "百分号编码格式有误。",
+  "parts": "URL 的组成部分",
+  "protocol": "协议",
+  "host": "主机",
+  "path": "路径",
+  "hash": "片段（#）"
+}

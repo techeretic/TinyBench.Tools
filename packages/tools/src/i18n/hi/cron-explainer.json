@@ -1,0 +1,73 @@
+{
+  "expression": "Cron एक्सप्रेशन",
+  "every5Minutes": "हर 5 मिनट",
+  "hourly": "हर घंटे",
+  "weekdaysAt9": "सोमवार से शुक्रवार 9:00 बजे",
+  "dailyAt230": "रोज़ 2:30 बजे",
+  "sundays": "रविवार आधी रात को",
+  "firstOfMonth": "महीने की पहली तारीख़",
+  "every6Hours": "हर 6 घंटे",
+  "minute": "मिनट",
+  "hour": "घंटा",
+  "dayOfMonth": "महीने का दिन",
+  "month": "महीना",
+  "dayOfWeek": "हफ़्ते का दिन",
+  "fiveFields": "5 फ़ील्ड चाहिए (मिनट, घंटा, दिन, महीना, हफ़्ते का दिन), {n} मिले।",
+  "outOfRange": "{field}: “{value}” {min} और {max} के बीच नहीं है।",
+  "badStep": "{field}: अंतराल “{step}” सही नहीं है।",
+  "backwards": "{field}: रेंज “{range}” उल्टी है।",
+  "valid": "मान्य एक्सप्रेशन",
+  "nextRuns": "अगली बार कब चलेगा",
+  "localTime": "स्थानीय समय",
+  "never": "यह शेड्यूल कभी नहीं चलता (जैसे 30 फ़रवरी)।",
+  "note": "जब महीने का दिन और हफ़्ते का दिन दोनों दिए हों, तो cron तब चलता है जब <em>कोई एक</em> मेल खाए, या अगर उनमें से एक <code>{star}</code> से शुरू हो, जैसे <code>{step}</code>, तो सिर्फ़ तब जब दोनों मेल खाएँ। <code>{daily}</code> और <code>{hourly}</code> जैसे शॉर्टकट भी चलते हैं।",
+  "at": "{times} बजे",
+  "minutesBetween": "{from} से {to} के बीच हर मिनट",
+  "everyMinute": "हर मिनट",
+  "everyMinutes": {
+    "one": "हर मिनट",
+    "other": "हर {n} मिनट पर"
+  },
+  "onTheHour": "घंटा शुरू होते ही",
+  "minutePast": {
+    "one": "{n} मिनट पर",
+    "other": "{n} मिनट पर"
+  },
+  "minutesPast": "{minutes} मिनट पर",
+  "minuteRange": "{from} से {to} मिनट तक",
+  "everyHour": "हर घंटे",
+  "everyHours": {
+    "one": "हर घंटे",
+    "other": "हर {n} घंटे पर"
+  },
+  "hoursBetween": "{from} से {to} के बीच",
+  "atHours": {
+    "one": "{times} बजे",
+    "other": "{times} बजे"
+  },
+  "everyDay": "हर दिन",
+  "everyDays": "महीने में हर {days} दिन पर",
+  "daysBetween": "महीने की {from} से {to} तारीख़ के बीच",
+  "onDays": {
+    "one": "महीने की {days} तारीख़ को",
+    "other": "महीने की {days} तारीख़ को"
+  },
+  "through": "{from} से {to}",
+  "andThrough": "और {from} से {to}",
+  "onlyOn": {
+    "one": "सिर्फ़ {weekdays} को",
+    "other": "सिर्फ़ {weekdays} को"
+  },
+  "andOn": {
+    "one": "और {weekdays} को",
+    "other": "और {weekdays} को"
+  },
+  "everyWeekdays": "हफ़्ते के हर {days} दिन पर",
+  "everyMonths": "हर {months} महीने पर",
+  "onlyIn": {
+    "one": "सिर्फ़ {months} में",
+    "other": "सिर्फ़ {months} में"
+  },
+  "starting": "शुरुआत {when}",
+  "and": "और"
+}

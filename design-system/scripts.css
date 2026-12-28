@@ -1,0 +1,15 @@
+/* Hindi and Marathi (Devanagari), Chinese and Korean are drawn with the device's own fonts (docs/i18n.md).
+   The headings' tight spacing is made for Space Grotesk. */
+html:lang(hi) *:not(.tb-wordmark), html:lang(mr) *:not(.tb-wordmark),
+html:lang(zh-Hans) *:not(.tb-wordmark), html:lang(ko) *:not(.tb-wordmark) { letter-spacing: normal; }
+
+/* Devanagari has signs above and below the letters, and Chinese and Korean fill their whole height. */
+html:lang(hi), html:lang(mr) { --tb-display-leading: 1.25; --tb-script-leading: 1.3; }
+html:lang(zh-Hans), html:lang(ko) { --tb-display-leading: 1.12; --tb-script-leading: 1.2; }
+html:is(:lang(hi), :lang(mr), :lang(zh-Hans), :lang(ko)) :is(.tb-block-name, .tb-tool-list b, .tb-stat b) { line-height: var(--tb-script-leading); }
+
+/* These scripts have no italics: a browser would only slant the letters. */
+html:is(:lang(hi), :lang(mr), :lang(zh-Hans), :lang(ko)) em { font-style: normal; font-weight: 600; }
+
+/* Korean lines break between words, unless a word doesn't fit. */
+html:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }

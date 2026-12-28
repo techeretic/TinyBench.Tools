@@ -1,0 +1,22 @@
+{
+  "drop": "把音频文件拖放到这里，或<u>选择文件</u>",
+  "loaded": "<b>{name}</b> · {time} · {channels} · 拖放另一个即可替换",
+  "mono": "单声道",
+  "stereo": "立体声",
+  "notAudio": "请选择音频文件。",
+  "unreadable": "浏览器无法解码此文件。请尝试 MP3、WAV、OGG、M4A 或 WebM。",
+  "decoding": "正在解码…",
+  "waveform": "波形。已选择 {start} 到 {end}。拖动以选择；或使用开始和结束字段。",
+  "start": "开始",
+  "end": "结束",
+  "selectAll": "全选",
+  "fadeIn": "淡入",
+  "fadeOut": "淡出",
+  "normalize": "统一音量",
+  "selection": "所选部分",
+  "wavSize": "WAV 大小",
+  "play": "播放所选部分",
+  "stop": "停止",
+  "note": "WAV 保留完整质量，到处都能播放。想要更小，请在音频应用中转换为 MP3 或 Opus。",
+  "file": "{name}-trimmed.wav"
+}

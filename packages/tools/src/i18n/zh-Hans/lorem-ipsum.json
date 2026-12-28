@@ -1,0 +1,16 @@
+{
+  "howMany": "数量",
+  "paragraphs": "段落",
+  "sentences": "句子",
+  "words": "单词",
+  "classic": "以“Lorem ipsum…”开头",
+  "wrap": "用 <p> 包裹",
+  "wordCount": {
+    "other": "{n} 个单词"
+  },
+  "characterCount": {
+    "other": "{n} 个字符"
+  },
+  "regenerate": "重新生成",
+  "text": "生成的文本"
+}

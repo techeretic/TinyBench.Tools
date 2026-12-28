@@ -1,0 +1,19 @@
+{
+  "position": "位置",
+  "top": "顶部",
+  "bottom": "底部",
+  "left": "左",
+  "center": "居中",
+  "right": "右",
+  "custom": "自定义…",
+  "customLabel": "自定义格式：{n} 是页码，{total} 是最后一页的页码",
+  "start": "起始页码",
+  "margin": "边距：{size}pt",
+  "skipFirst": "跳过第一页（封面）",
+  "save": {
+    "other": "为 {n} 页添加页码"
+  },
+  "saving": "正在添加页码…",
+  "preview": "添加页码后的页面预览",
+  "fileName": "{name}-numbered.pdf"
+}

@@ -1,0 +1,16 @@
+{
+  "sample": "चांगला कॅफे मेनू लिहिण्यासाठी 10 सूचना — 2026 आवृत्ती!\nAstro & React मध्ये नवीन काय आहे?\nÜber-fast PDFs: एकत्र करा, विभागा + कॉम्प्रेस करा",
+  "lowercase": "लहान अक्षरे",
+  "dropSmall": "छोटे शब्द वगळा (आणि, हा, ही…)",
+  "smallWords": "आणि व किंवा पण हा ही हे तो ती ते त्या या एक च आहे आहेत होता होती होते तर की ने ला चा ची चे a an and are as at be but by for from how in into is it of on or the this to was what when where who why with your",
+  "and": "आणि",
+  "at": "at",
+  "percent": "टक्के",
+  "plus": "अधिक",
+  "maxLength": "कमाल लांबी",
+  "maxLengthLabel": "कमाल लांबी, 0 म्हणजे मर्यादा नाही",
+  "copyAll": "सर्व कॉपी करा",
+  "input": "शीर्षके, प्रत्येक ओळीत एक",
+  "output": "स्लग",
+  "note": "लॅटिन अक्षरांवरील खुणा काढल्या जातात (café → cafe), & चे “आणि” होते, आणि मराठीसारख्या इतर लिप्यांमधील अक्षरे तशीच राहतात."
+}

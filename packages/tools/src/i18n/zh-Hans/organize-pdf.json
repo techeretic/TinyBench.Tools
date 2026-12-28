@@ -1,0 +1,25 @@
+{
+  "selected": {
+    "other": "已选择 {n} 页"
+  },
+  "dragHint": "拖动可重新排序",
+  "selectAll": "全选",
+  "selectNone": "全不选",
+  "rotateSelected": "旋转所选",
+  "rotateAll": "全部旋转",
+  "deleteSelected": "删除所选",
+  "selectPage": "选择第 {page} 页",
+  "moveLeft": "左移",
+  "moveRight": "右移",
+  "rotate": "旋转",
+  "delete": "删除",
+  "wasPage": "原第 {page} 页",
+  "save": "保存 PDF",
+  "extractNone": "提取所选页面",
+  "extract": {
+    "other": "提取所选的 {n} 页"
+  },
+  "resetOrder": "重置顺序",
+  "organizedFile": "{name}-organized.pdf",
+  "extractedFile": "{name}-extracted.pdf"
+}

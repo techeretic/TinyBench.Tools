@@ -1,0 +1,18 @@
+{
+  "brush": "브러시",
+  "zoom": "확대/축소",
+  "undo": "실행 취소",
+  "redo": "다시 실행",
+  "showEdited": "편집본 보기",
+  "showOriginal": "원본 보기",
+  "paint": "지우고 싶은 것 위를 칠하세요. 손을 떼면 그 자리가 채워져요. {w} × {h} px.",
+  "needsModel": "지우기를 시작하려면 위에서 모델을 다운로드하세요.",
+  "scaled": "휴대폰에서 편집할 수 있는 크기보다 큰 사진이라 {w} × {h} px로 줄였어요.",
+  "filling": "채우는 중…",
+  "filled": "이 기기에서 {seconds}초 만에 채웠어요.",
+  "failed": "그 부분을 채울 수 없었어요: {message}",
+  "original": "원본 사진",
+  "edited": "편집 중인 사진",
+  "about": "인페인팅 모델: 8비트 가중치를 쓰는 공개 모델(Apache-2.0)로, 이 기기에서 실행돼요. 사진은 기기를 절대 벗어나지 않아요.",
+  "editedFile": "{name}-edited.{ext}"
+}

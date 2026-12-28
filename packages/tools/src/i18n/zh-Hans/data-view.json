@@ -1,0 +1,24 @@
+{
+  "jsonResponse": "JSON 响应",
+  "matches": {
+    "other": "{n} 个匹配"
+  },
+  "items": {
+    "other": "{n} 项"
+  },
+  "keys": {
+    "other": "{n} 个键"
+  },
+  "showMore": "再显示 {more} 项（剩余 {left} 项）",
+  "name": "名称",
+  "value": "值",
+  "rowOn": "{table}第 {row} 行启用",
+  "rowName": "{table}第 {row} 行的名称",
+  "rowValue": "{table}第 {row} 行的值",
+  "rowRemove": "移除{table}第 {row} 行",
+  "noArguments": "此工具不需要参数。",
+  "badJson": "还不是有效的 JSON。",
+  "addItem": "+ 添加{name}",
+  "copyCode": "复制代码",
+  "plainCode": "text"
+}

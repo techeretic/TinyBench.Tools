@@ -1,0 +1,17 @@
+{
+  "cannotEncode": "此浏览器无法编码 {type}",
+  "drop": "把图片拖放到这里，或<u>选择文件</u>",
+  "dropPhoto": "拖放照片，或<u>选择文件</u>",
+  "dropAnother": "{name}：拖放另一张，或<u>选择文件</u>",
+  "unreadable": "无法读取该图片。此浏览器可能不支持其格式。",
+  "notAnImage": "无法将该文件作为图片打开。",
+  "notAnImageNamed": "无法将 {name} 作为图片打开。",
+  "unreadableNamed": "无法读取 {name}。此浏览器可能不支持其格式。",
+  "tooBig": "此浏览器无法创建这个尺寸的图片。",
+  "noImages": "这些文件不是图片。",
+  "failed": "出错了：{message}",
+  "background": "背景",
+  "photoUnreadable": "无法读取 {name}。请选择 JPEG、PNG 或 WebP 照片。",
+  "photos": "照片",
+  "show": "显示 {name}"
+}

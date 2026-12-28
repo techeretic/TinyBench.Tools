@@ -16,7 +16,7 @@ read.
 ## Fix a translation
 
 1. **Find the file.** Each language has its own folder, named by its code (`es`, `pt-BR`, `fr`, `de`,
-   `hi`, `zh-Hans`, `ko`):
+   `hi`, `mr`, `zh-Hans`, `ko`):
 
    | What you saw | File |
    | --- | --- |
@@ -64,7 +64,7 @@ Don't edit `status.json`. It records which English text each translation came fr
 
 Each language has a page with its word list and how to address people:
 [Español](languages/es.md) · [Português](languages/pt-BR.md) · [Français](languages/fr.md) ·
-[Deutsch](languages/de.md) · [हिन्दी](languages/hi.md) · [简体中文](languages/zh-Hans.md) ·
+[Deutsch](languages/de.md) · [हिन्दी](languages/hi.md) · [मराठी](languages/mr.md) · [简体中文](languages/zh-Hans.md) ·
 [한국어](languages/ko.md)
 
 - **Write what you would say.** Short sentences and everyday words. Change the order or split a

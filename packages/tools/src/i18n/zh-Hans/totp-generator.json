@@ -1,0 +1,19 @@
+{
+  "secret": "密钥（Base32）",
+  "newSecret": "↻ 新密钥",
+  "badSecret": "密钥只能使用字母 A–Z 和数字 2–7（Base32）。",
+  "current": "当前验证码",
+  "timer": "距下一个验证码的秒数",
+  "around": "剩余 {left} 秒 · 上一个 <mono>{previous}</mono> · 下一个 <mono>{next}</mono>",
+  "copyCode": "复制验证码",
+  "check": "检查应用中的验证码",
+  "match": "✓ 与当前验证码一致。",
+  "adjacent": "与上一个或下一个验证码一致：你的设备时钟略有偏差，大多数服务器允许这种偏差。",
+  "noMatch": "不一致。请检查密钥、位数、周期和算法。",
+  "qr": "用于将此密钥添加到身份验证器应用的二维码",
+  "issuer": "签发者",
+  "account": "账号",
+  "sixDigits": "6 位",
+  "seconds": "{n} 秒",
+  "defaults": "大多数应用（Google Authenticator、1Password、Authy）使用默认值：6 位、30 秒、SHA-1。"
+}

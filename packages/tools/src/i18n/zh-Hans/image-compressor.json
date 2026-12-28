@@ -1,0 +1,10 @@
+{
+  "drop": "把 JPEG、PNG 或 WebP 图片拖放到这里，或<u>选择文件</u>。它们会留在你的设备上。",
+  "maxSize": "最大宽度/高度（0 = 原始）",
+  "pngTip": "提示：PNG 是无损格式，所以质量设置对 PNG 不起作用。想大幅减小，请选择 WebP 或 JPEG。",
+  "file": "文件",
+  "before": "之前",
+  "after": "之后",
+  "saved": "节省",
+  "noSavings": "没有节省"
+}

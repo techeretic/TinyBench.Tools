@@ -1,0 +1,7 @@
+{
+  "size": "{w} × {h}px <muted>({W} × {H} में से)</muted>",
+  "sameFormat": "वही फ़ॉर्मेट",
+  "crop": "क्रॉप करें",
+  "result": "क्रॉप की हुई इमेज",
+  "croppedFile": "{name}.cropped.{ext}"
+}

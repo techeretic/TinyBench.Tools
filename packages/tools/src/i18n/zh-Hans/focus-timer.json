@@ -1,0 +1,31 @@
+{
+  "work": "专注",
+  "short": "短休息",
+  "long": "长休息",
+  "tabTitle": "{time} · {phase}",
+  "tabTitlePaused": "{time} · {phase}（已暂停）",
+  "workNow": "该专注了。",
+  "shortNow": "该短暂休息了。",
+  "longNow": "该好好休息了。",
+  "pressStart": "{what}准备好后点按“开始”。",
+  "left": "剩余 {time}",
+  "elapsed": "已用时间",
+  "round": "第 {round} / {every} 轮",
+  "sessions": {
+    "other": "已完成 {n} 次专注"
+  },
+  "start": "开始",
+  "pause": "暂停",
+  "resume": "继续",
+  "skip": "跳过",
+  "presets": "预设",
+  "longEvery": "长休息间隔",
+  "min": "分钟",
+  "rounds": "轮",
+  "autoStart": "自动开始下一阶段",
+  "sound": "每次切换时播放声音",
+  "notify": "显示桌面通知",
+  "notifyMissing": "此浏览器不支持通知。",
+  "notifyBlocked": "此网站的通知已被阻止。要使用此功能，请在浏览器的网站设置中允许通知。",
+  "note": "时间按时钟计算，所以在后台标签页中或电脑休眠后也保持准确。设置会记在此浏览器中。按空格键可开始或暂停。"
+}

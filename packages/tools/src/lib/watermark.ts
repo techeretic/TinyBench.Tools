@@ -5,6 +5,7 @@
 import { assetUrl } from '../config';
 import { messages } from '../i18n';
 import en from '../i18n/en/watermark';
+import { wrapLines } from './words';
 
 const t = messages('watermark', en);
 
@@ -160,16 +161,11 @@ export function drawMark(ctx: Ctx, W: number, H: number, mark: Mark, logo: Img |
   ctx.restore();
 }
 
-/** Splits text into lines no wider than `max`, at spaces (long words stay whole). */
+/** Splits text into lines no wider than `max`, between words (long words stay whole). */
 export function wrap(ctx: Ctx, text: string, max: number): string[] {
   const out: string[] = [];
   for (const para of text.split('\n')) {
-    let line = '';
-    for (const word of para.split(/\s+/).filter(Boolean)) {
-      const next = line ? `${line} ${word}` : word;
-      if (line && ctx.measureText(next).width > max) { out.push(line); line = word; } else line = next;
-    }
-    out.push(line);
+    out.push(...wrapLines(para, (line) => ctx.measureText(line).width <= max));
   }
   return out;
 }

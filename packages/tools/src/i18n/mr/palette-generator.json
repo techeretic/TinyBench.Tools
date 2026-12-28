@@ -1,0 +1,16 @@
+{
+  "base": "मूळ रंग",
+  "type": "किंवा कोणताही CSS रंग टाइप करा",
+  "random": "↻ रँडम",
+  "complementary": "पूरक",
+  "analogous": "शेजारचे",
+  "triadic": "त्रिक",
+  "split": "विभाजित",
+  "tetradic": "चतुष्क",
+  "monochrome": "एक रंग",
+  "invalid": "हा रंग मला वाचता येत नाही.",
+  "scales": "छटांच्या श्रेणी (OKLCH, उजळपणाच्या समान पायऱ्या)",
+  "copyShade": "{step} · {color} (कॉपी करण्यासाठी क्लिक करा)",
+  "cssVariables": "CSS व्हेरिएबल",
+  "name": "पॅलेटचे नाव"
+}

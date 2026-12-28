@@ -1,0 +1,30 @@
+{
+  "language": "텍스트 언어",
+  "drop": "스크린샷, 사진, 스캔을 놓거나 붙여 넣거나(Ctrl+V) <u>찾아보기</u>",
+  "dropMore": {
+    "other": "이미지 {n}개 추가됨: 더 놓거나 붙여 넣거나 <u>찾아보기</u>"
+  },
+  "notAnImage": "스크린샷, 사진, 스캔 같은 이미지를 고르세요.",
+  "pastedFile": "pasted-{number}.png",
+  "images": "이미지",
+  "run": "텍스트 읽기",
+  "runMany": {
+    "other": "텍스트 읽기(이미지 {n}개)"
+  },
+  "needsData": "먼저 위에서 인식 데이터를 다운로드하세요.",
+  "progress": "읽기 진행률",
+  "reading": "이미지 읽는 중…",
+  "readingMany": "이미지 {image}/{total} 읽는 중…",
+  "textFrom": "{name}의 텍스트",
+  "noText": "이 이미지에서 텍스트를 찾지 못했어요.",
+  "lines": {
+    "other": "{n}줄"
+  },
+  "confidence": "평균 신뢰도 {percent}%",
+  "copyText": "텍스트 복사",
+  "copyTable": {
+    "other": "표로 복사(CSV, {n}개 행)"
+  },
+  "allImages": "모든 이미지(.txt)",
+  "allFile": "text-from-images.txt"
+}

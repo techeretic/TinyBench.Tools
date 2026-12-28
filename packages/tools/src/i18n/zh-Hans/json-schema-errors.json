@@ -1,0 +1,219 @@
+{
+  "notAllowed": "此处不允许有值",
+  "type": "应为 {type}",
+  "typeAn": "应为 {type}",
+  "typeNull": "应为 null",
+  "typeOf": "应为 {types} 类型的值",
+  "isType": "该值是 {type}",
+  "isTypeAn": "该值是 {type}",
+  "isNull": "该值是 null",
+  "isTypeOf": "该值的类型是 {types}",
+  "notType": "该值不是 {type}",
+  "notTypeAn": "该值不是 {type}",
+  "notNull": "该值不是 null",
+  "notTypeOf": "该值的类型不是 {types}",
+  "exactly": "应正好为 {value}",
+  "isExactly": "该值正好是 {value}",
+  "notExactly": "该值不是 {value}",
+  "oneOfValues": "应为以下之一：{values}",
+  "isOneOfValues": "该值是以下之一：{values}",
+  "notOneOfValues": "该值不是以下任何一个：{values}",
+  "format": "应为符合 '{format}' 格式的值",
+  "isFormat": "该值不是字符串，或符合 '{format}' 格式",
+  "notFormat": "该值是不符合 '{format}' 格式的字符串",
+  "isFormatIf": "该值不是字符串，或符合 '{format}' 格式（如果校验格式）",
+  "notFormatIf": "该值是不符合 '{format}' 格式的字符串（如果校验格式）",
+  "failed": "'{keyword}' 校验失败",
+  "less": "应为小于 {limit} 的数字",
+  "isLess": "该值不是数字，或小于 {limit}",
+  "notLess": "该值是大于或等于 {limit} 的数字",
+  "greater": "应为大于 {limit} 的数字",
+  "isGreater": "该值不是数字，或大于 {limit}",
+  "notGreater": "该值是小于或等于 {limit} 的数字",
+  "atMost": "应为小于或等于 {limit} 的数字",
+  "isAtMost": "该值不是数字，或小于或等于 {limit}",
+  "notAtMost": "该值是大于 {limit} 的数字",
+  "atLeast": "应为大于或等于 {limit} 的数字",
+  "isAtLeast": "该值不是数字，或大于或等于 {limit}",
+  "notAtLeast": "该值是小于 {limit} 的数字",
+  "multiple": "应为 {step} 的倍数",
+  "isMultiple": "该值不是数字，或是 {step} 的倍数",
+  "notMultiple": "该值是数字，但不是 {step} 的倍数",
+  "stringEmpty": "应为空字符串",
+  "stringMax": {
+    "other": "应为最多 {n} 个字符的字符串"
+  },
+  "isStringEmpty": "该值不是字符串，或为空",
+  "isStringMax": {
+    "other": "该值不是字符串，或最多有 {n} 个字符"
+  },
+  "notStringEmpty": "该值是非空字符串",
+  "notStringMax": {
+    "other": "该值是超过 {n} 个字符的字符串"
+  },
+  "stringSome": "应为非空字符串",
+  "stringMin": {
+    "other": "应为至少 {n} 个字符的字符串"
+  },
+  "isStringSome": "该值不是空字符串",
+  "isStringMin": {
+    "other": "该值不是字符串，或至少有 {n} 个字符"
+  },
+  "notStringSome": "该值是空字符串",
+  "notStringMin": {
+    "other": "该值是少于 {n} 个字符的字符串"
+  },
+  "pattern": "应为匹配正则表达式 {pattern} 的字符串",
+  "isPattern": "该值不是字符串，或匹配正则表达式 {pattern}",
+  "notPattern": "该值是不匹配正则表达式 {pattern} 的字符串",
+  "eachItem": "每一项都满足以下条件",
+  "eachItemFrom": "索引 {index} 及之后的每一项都满足以下条件",
+  "someItem": "某一项满足以下条件",
+  "someItemAny": "某一项至少满足以下条件之一",
+  "someItemFrom": "索引 {index} 及之后的某一项满足以下条件",
+  "someItemFromAny": "索引 {index} 及之后的某一项至少满足以下条件之一",
+  "hasItem": "该值是在索引 {index} 处有项的数组",
+  "noItem": "该值不是数组，或在索引 {index} 处没有项",
+  "arrayEmpty": "应为空数组",
+  "arrayMax": {
+    "other": "应为最多 {n} 项的数组"
+  },
+  "isArrayEmpty": "该值不是数组，或为空",
+  "isArrayMax": {
+    "other": "该值不是数组，或最多有 {n} 项"
+  },
+  "notArrayEmpty": "该值是非空数组",
+  "notArrayMax": {
+    "other": "该值是超过 {n} 项的数组"
+  },
+  "arraySome": "应为非空数组",
+  "arrayMin": {
+    "other": "应为至少 {n} 项的数组"
+  },
+  "isArraySome": "该值不是空数组",
+  "isArrayMin": {
+    "other": "该值不是数组，或至少有 {n} 项"
+  },
+  "notArraySome": "该值是空数组",
+  "notArrayMin": {
+    "other": "该值是少于 {n} 项的数组"
+  },
+  "contains": {
+    "other": "数组应至少包含 {n} 个符合以下条件的项"
+  },
+  "containsRange": "数组应包含 {min} 到 {max} 个符合以下条件的项",
+  "containsExactly": {
+    "other": "数组应正好包含 {n} 个符合以下条件的项"
+  },
+  "containsNone": "数组中不应有符合以下条件的项",
+  "containsMax": {
+    "other": "数组中符合以下条件的项应不超过 {n} 个"
+  },
+  "containsSchema": {
+    "other": "应为至少包含 {n} 个符合 '{keyword}' schema 的项的数组"
+  },
+  "containsSchemaRange": "应为包含 {min} 到 {max} 个符合 '{keyword}' schema 的项的数组",
+  "containsSchemaExactly": {
+    "other": "应为正好包含 {n} 个符合 '{keyword}' schema 的项的数组"
+  },
+  "unique": "数组中的项不得重复",
+  "isUnique": "该值不是数组，或没有重复的项",
+  "notUnique": "该值是有重复项的数组",
+  "objectEmpty": "应为空对象",
+  "objectMax": {
+    "other": "应为最多 {n} 个属性的对象"
+  },
+  "isObjectEmpty": "该值不是对象，或为空",
+  "isObjectMax": {
+    "other": "该值不是对象，或最多有 {n} 个属性"
+  },
+  "notObjectEmpty": "该值是非空对象",
+  "notObjectMax": {
+    "other": "该值是超过 {n} 个属性的对象"
+  },
+  "objectSome": "应为非空对象",
+  "objectMin": {
+    "other": "应为至少 {n} 个属性的对象"
+  },
+  "isObjectSome": "该值不是空对象",
+  "isObjectMin": {
+    "other": "该值不是对象，或至少有 {n} 个属性"
+  },
+  "notObjectSome": "该值是空对象",
+  "notObjectMin": {
+    "other": "该值是少于 {n} 个属性的对象"
+  },
+  "eachMatching": "名称匹配 {pattern} 的每个属性都满足以下条件",
+  "someMatching": "名称匹配 {pattern} 的某个属性满足以下条件",
+  "someMatchingAny": "名称匹配 {pattern} 的某个属性至少满足以下条件之一",
+  "noMatching": "该值不是对象，或没有名称匹配正则表达式 {pattern} 的属性",
+  "hasMatching": "该值是有名称匹配正则表达式 {pattern} 的属性的对象",
+  "eachProperty": "每个属性都满足以下条件",
+  "eachOther": "除 {names} 外的每个属性都满足以下条件",
+  "eachUnmatched": "名称不匹配 {patterns} 的每个属性都满足以下条件",
+  "eachOtherUnmatched": "除 {names} 外，名称不匹配 {patterns} 的每个属性都满足以下条件",
+  "someProperty": "某个属性满足以下条件",
+  "someOther": "除 {names} 外的某个属性满足以下条件",
+  "someUnmatched": "名称不匹配 {patterns} 的某个属性满足以下条件",
+  "someOtherUnmatched": "除 {names} 外，名称不匹配 {patterns} 的某个属性满足以下条件",
+  "somePropertyAny": "某个属性至少满足以下条件之一",
+  "someOtherAny": "除 {names} 外的某个属性至少满足以下条件之一",
+  "someUnmatchedAny": "名称不匹配 {patterns} 的某个属性至少满足以下条件之一",
+  "someOtherUnmatchedAny": "除 {names} 外，名称不匹配 {patterns} 的某个属性至少满足以下条件之一",
+  "noProperty": "该值不是对象，或没有属性",
+  "noOther": "该值不是对象，或除 {names} 外没有其他属性",
+  "noUnmatched": "该值不是对象，或没有名称不匹配 {patterns} 的属性",
+  "noOtherUnmatched": "该值不是对象，或除 {names} 外没有名称不匹配 {patterns} 的属性",
+  "hasProperty": "该值是至少有一个属性的对象",
+  "hasOther": "该值是除 {names} 外还有其他属性的对象",
+  "hasUnmatched": "该值是有名称不匹配 {patterns} 的属性的对象",
+  "hasOtherUnmatched": "该值是除 {names} 外还有名称不匹配 {patterns} 的属性的对象",
+  "eachName": "每个属性名都满足以下条件",
+  "someName": "某个属性名满足以下条件",
+  "someNameAny": "某个属性名至少满足以下条件之一",
+  "missing": {
+    "other": "缺少必需的属性：{names}"
+  },
+  "hasRequired": {
+    "other": "该值不是对象，或具有属性 {names}"
+  },
+  "lacksRequired": {
+    "other": "该值是至少缺少以下属性之一的对象：{names}"
+  },
+  "hasNamed": {
+    "other": "该值是至少具有以下属性之一的对象：{names}"
+  },
+  "hasNotNamed": {
+    "other": "该值不是对象，或不具有以下任何属性：{names}"
+  },
+  "needs": {
+    "other": "该值不是对象，或在有属性 {name} 时也具有属性 {names}"
+  },
+  "needsNot": {
+    "other": "该值是具有属性 {name}，但至少缺少以下属性之一的对象：{names}"
+  },
+  "anyOf": "该值应至少满足以下选项之一",
+  "oneOf": "该值应正好满足以下选项中的一个",
+  "onlyOneOf": "该值应只满足以下选项中的一个",
+  "tooManyOf": "该值应只满足一个选项，但它满足了不止一个",
+  "expectOne": "以下条件应成立",
+  "expectAll": "以下条件应全部成立",
+  "expectSome": "以下条件应至少有一个成立",
+  "anyValue": "允许任何值",
+  "trueNone": "以下条件都不成立",
+  "trueExactly": {
+    "other": "以下条件正好有 {n} 个成立"
+  },
+  "trueMax": {
+    "other": "以下条件最多有 {n} 个成立"
+  },
+  "trueMin": {
+    "other": "以下条件至少有 {n} 个成立"
+  },
+  "trueRange": "以下条件有 {min} 到 {max} 个成立",
+  "trueAll": "以下条件全部成立",
+  "more": {
+    "other": "还有 {n} 个未显示"
+  },
+  "noDetails": "更多细节未显示"
+}

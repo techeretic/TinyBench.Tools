@@ -1,0 +1,12 @@
+{
+  "stopped": "视频停止响应。请试试其他文件。",
+  "cantPlay": "你的浏览器无法播放此文件。请试试 MP4（H.264）或 WebM。",
+  "micBlocked": "麦克风访问被阻止。请在浏览器的网站设置中允许，然后重试。",
+  "micMissing": "未找到麦克风。",
+  "micBusy": "麦克风正被其他应用使用。",
+  "micFailed": "无法启动麦克风。",
+  "screenBlocked": "屏幕共享已取消或被阻止。",
+  "screenMissing": "无法捕获任何屏幕。",
+  "screenBusy": "屏幕正被其他应用使用。",
+  "screenFailed": "无法开始录制屏幕。"
+}

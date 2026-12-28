@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from '../../components/Icon';
 import { downloadBlob, Dropzone, formatBytes, MARKS, Segmented, tu } from '../../components/ui';
 import { Button, Checkbox, ErrorText, Field, Fixed, Note, Panel, Row, Slider, Stack } from '../../components/ds';
-import { messages } from '../../i18n';
+import { commas, messages } from '../../i18n';
 import en from '../../i18n/en/heic-raw-converter';
 import { fixed } from '../../lib/bytes';
 import { zipFiles } from '../../lib/pdf';
@@ -43,7 +43,7 @@ export default function HeicRawConverter() {
     setError(''); setSummary('');
     const next = files.map((file) => ({ file, kind: kindOf(file), state: 'waiting' as const }));
     const others = next.filter((n) => n.kind === 'other');
-    if (others.length) setError(t('notOurs', { n: others.length, names: others.map((o) => o.file.name).join(', ') }));
+    if (others.length) setError(t('notOurs', { n: others.length, names: commas(others.map((o) => o.file.name)) }));
     setItems((cur) => [...cur.map((c) => ({ ...c, state: c.state === 'error' ? c.state : ('waiting' as const), result: undefined })), ...next.filter((n) => n.kind !== 'other')]);
   };
 

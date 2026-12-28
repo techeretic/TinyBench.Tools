@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 import ModelPanel from '../../components/ModelPanel';
 import { Button, Checkbox, ColorInput, Dropzone, ErrorText, Fixed, Meter, Note, Panel, Row, Segmented, Slider, Stack, downloadBlob } from '../../components/ds';
 import { MARKS, tu } from '../../components/ui';
-import { messages } from '../../i18n';
+import { commas, messages } from '../../i18n';
 import en from '../../i18n/en/blur-faces';
 import imageEn from '../../i18n/en/image';
 import { ModelSession, useModel, type ModelState } from '../../lib/ai-runtime';
@@ -253,7 +253,7 @@ export default function BlurFaces() {
           </Row>
           {asking && unchecked.length > 0 && !busy && (
             <Stack data-testid="fb-unchecked">
-              <ErrorText>{t('unchecked', { n: unchecked.length, names: unchecked.map((it) => it.file.name).join(', ') })}</ErrorText>
+              <ErrorText>{t('unchecked', { n: unchecked.length, names: commas(unchecked.map((it) => it.file.name)) })}</ErrorText>
               <Note>{t('uncheckedHelp')}</Note>
               <Row>
                 {unchecked.length < items.length && <Button icon="download" onClick={() => saveAll(items.filter((it) => !unchecked.includes(it)))}>{t('saveChecked')}</Button>}

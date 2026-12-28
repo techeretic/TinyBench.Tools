@@ -1,0 +1,9 @@
+{
+  "encode": "인코딩",
+  "decode": "디코딩",
+  "urlSafe": "URL-safe",
+  "swap": "서로 바꾸기",
+  "text": "텍스트",
+  "notBase64": "유효한 Base64가 아니거나, 디코딩한 바이트가 UTF-8 텍스트가 아니에요.",
+  "cannotEncode": "인코딩할 수 없었어요."
+}

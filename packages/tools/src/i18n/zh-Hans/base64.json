@@ -1,0 +1,9 @@
+{
+  "encode": "编码",
+  "decode": "解码",
+  "urlSafe": "URL 安全",
+  "swap": "互换",
+  "text": "文本",
+  "notBase64": "不是有效的 Base64，或解码后的字节不是 UTF-8 文本。",
+  "cannotEncode": "无法编码。"
+}

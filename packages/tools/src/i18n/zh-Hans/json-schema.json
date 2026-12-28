@@ -1,0 +1,14 @@
+{
+  "emptySchema": "Schema 是空的。",
+  "emptyData": "JSON 数据是空的。",
+  "emptySamples": "示例 JSON 是空的。",
+  "badSchema": "Schema 不是有效的 JSON：{reason}（第 {line} 行，第 {column} 列）。",
+  "badData": "JSON 数据不是有效的 JSON：{reason}（第 {line} 行，第 {column} 列）。",
+  "badSamples": "示例 JSON 不是有效的 JSON：{reason}（第 {line} 行，第 {column} 列）。",
+  "unknownDraft": "该 schema 声明遵循 {uri}，此工具不认识它。请在上方选择一个草案，按该草案检查。",
+  "invalid": "该 schema 无效：{reason}",
+  "notIncluded": "该 schema 引用了另一个未包含的 schema。Schema 绝不会被下载：请把需要的部分复制到此 schema 的 $defs 下。",
+  "notIncludedUri": "该 schema 引用了另一个未包含的 schema（{uri}）。Schema 绝不会被下载：请把需要的部分复制到此 schema 的 $defs 下。",
+  "rules": "该 schema 不符合其草案的规则。请检查关键字及其值。",
+  "unusable": "无法使用该 schema：{reason}"
+}

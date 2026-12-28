@@ -1,0 +1,61 @@
+{
+  "drop": "사진을 한 장 또는 여러 장 놓거나 <u>찾아보기</u>",
+  "dropMoreOne": "{name}: 더 놓거나 <u>찾아보기</u>",
+  "dropMore": {
+    "other": "사진 {n}장: 더 놓거나 <u>찾아보기</u>"
+  },
+  "kind": "워터마크 종류",
+  "text": "텍스트",
+  "logo": "로고",
+  "captions": "위아래 자막",
+  "yourName": "© 내 이름",
+  "newLine": "둘째 줄을 넣으려면 줄을 바꾸세요.",
+  "topText": "위쪽 텍스트",
+  "bottomText": "아래쪽 텍스트",
+  "dropLogo": "로고를 놓거나(배경이 투명한 PNG가 가장 좋아요) <u>찾아보기</u>",
+  "dropLogoAnother": "{name}: 다른 파일을 놓거나 <u>찾아보기</u>",
+  "logoUnreadable": "이미지로 읽을 수 없어요: {name}",
+  "fontFailed": "글꼴을 불러오지 못했어요. 연결을 확인하고 다시 시도하세요.",
+  "font": "글꼴",
+  "color": "색상",
+  "shadow": "그림자",
+  "size": "크기",
+  "opacity": "불투명도",
+  "rotation": "회전",
+  "position": "위치",
+  "tl": "왼쪽 위",
+  "tc": "가운데 위",
+  "tr": "오른쪽 위",
+  "ml": "왼쪽 가운데",
+  "mc": "한가운데",
+  "mr": "오른쪽 가운데",
+  "bl": "왼쪽 아래",
+  "bc": "가운데 아래",
+  "br": "오른쪽 아래",
+  "tiled": "사진 전체에 반복",
+  "spacing": "간격",
+  "margin": "가장자리와의 거리",
+  "relative": "크기는 사진마다 비율로 정해지므로 큰 사진과 작은 사진에서 워터마크가 똑같이 보여요.",
+  "preview": "워터마크를 넣은 {name} 미리보기",
+  "previewFirst": {
+    "other": "첫 번째 사진의 미리보기예요. 같은 설정이 {n}장 모두에 적용돼요."
+  },
+  "keepNames": "원래 파일 이름 유지(그러지 않으면 “{suffix}” 추가)",
+  "suffix": "-watermarked",
+  "working": "처리 중…",
+  "workingOn": "처리 중… {i}/{total}",
+  "downloadPhoto": "사진 다운로드",
+  "downloadAll": {
+    "other": "{n}장 모두 다운로드(ZIP)"
+  },
+  "saved": "저장했어요: {file}({size})",
+  "savedZip": {
+    "other": "사진 {n}장을 저장했어요: {file}({size})"
+  },
+  "scaledIt": "휴대폰 브라우저가 그릴 수 있는 최대치인 1,600만 화소로 줄였어요.",
+  "scaled": {
+    "other": "{n}장을 휴대폰 브라우저가 그릴 수 있는 최대치인 1,600만 화소로 줄였어요."
+  },
+  "batch": "이번에 처리할 사진",
+  "zipFile": "watermarked-images.zip"
+}

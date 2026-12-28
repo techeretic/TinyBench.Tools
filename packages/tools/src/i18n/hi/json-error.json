@@ -1,0 +1,19 @@
+{
+  "unexpectedChar": "अनपेक्षित अक्षर",
+  "openString": "स्ट्रिंग बंद नहीं हुई",
+  "lineBreak": "स्ट्रिंग के अंदर नई लाइन",
+  "controlChar": "स्ट्रिंग के अंदर कंट्रोल कैरेक्टर",
+  "badUnicode": "ग़लत \\u एस्केप",
+  "badEscape": "ग़लत एस्केप",
+  "badNumber": "ग़लत संख्या",
+  "unexpectedEnd": "JSON अचानक ख़त्म हो गया",
+  "trailingComma": "आख़िर में अतिरिक्त कॉमा",
+  "quoteNames": "नामों के लिए डबल कोटेशन इस्तेमाल करें",
+  "quoteStrings": "स्ट्रिंग के लिए डबल कोटेशन इस्तेमाल करें",
+  "expectedName": "कोटेशन में नाम चाहिए",
+  "expectedColon": "“:” चाहिए",
+  "expectedCommaBrace": "“,” या “}” चाहिए",
+  "expectedCommaBracket": "“,” या “]” चाहिए",
+  "textAfter": "JSON के बाद अनपेक्षित टेक्स्ट",
+  "at": "{reason} (लाइन {line}, कॉलम {column})"
+}

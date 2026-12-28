@@ -1,0 +1,21 @@
+{
+  "drop": "把 JPG、PNG 或 WebP 图片拖放到这里，或<u>选择文件</u>",
+  "pageSize": "页面大小",
+  "letter": "Letter",
+  "fit": "适应图片",
+  "orientation": "方向",
+  "auto": "自动",
+  "portrait": "纵向",
+  "landscape": "横向",
+  "margin": "边距",
+  "marginNone": "无",
+  "marginSmall": "小",
+  "marginLarge": "大",
+  "images": {
+    "other": "{n} 张图片"
+  },
+  "create": "创建 PDF",
+  "creating": "正在创建…",
+  "fileName": "images.pdf",
+  "unreadable": "无法读取其中一张图片：{reason}"
+}

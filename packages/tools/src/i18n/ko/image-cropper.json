@@ -1,0 +1,7 @@
+{
+  "size": "{w} × {h}px <muted>/ {W} × {H}</muted>",
+  "sameFormat": "같은 형식",
+  "crop": "자르기",
+  "result": "자른 결과",
+  "croppedFile": "{name}.cropped.{ext}"
+}

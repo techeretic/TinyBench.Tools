@@ -1,0 +1,20 @@
+{
+  "type": "키 종류",
+  "comment": "주석",
+  "commentHint": "you@laptop",
+  "generate": "키 쌍 생성",
+  "another": "하나 더 생성",
+  "generating": "생성 중…",
+  "noEd25519": "이 브라우저는 Ed25519 키를 만들 수 없어서 RSA만 제공돼요. 주요 브라우저의 최신 버전은 Ed25519를 지원해요.",
+  "chooseRsa": "이 브라우저는 Ed25519 키를 만들 수 없어요. 대신 RSA를 고르세요.",
+  "rsaSlow": "RSA 키는 만드는 데 시간이 조금 걸리고, 4096비트가 가장 오래 걸려요. Ed25519는 더 짧고 빠르며 요즘 흔히 쓰는 방식이에요.",
+  "failed": "키를 생성할 수 없었어요.",
+  "public": "공개 키",
+  "publicAbout": "로그인할 서버와 사이트에 넣으세요. 예: <code>{path}</code>. 공유해도 안전해요.",
+  "private": "개인 키",
+  "privateAbout": "비밀로 유지하고 누구와도 공유하지 마세요. <code>{path}</code> 파일로 저장한 다음 <code>{chmod}</code> 명령을 실행하세요. 암호 문구가 없으니, 추가하려면 <code>{keygen}</code> 명령을 실행하세요.",
+  "fingerprint": "지문",
+  "fingerprintAbout": "<code>{keygen}</code> 명령과 서버가 이 키에 대해 보여 주는 값과 일치하므로, 같은 키인지 확인할 수 있어요.",
+  "randomart": "키의 랜덤아트 이미지",
+  "privacy": "키는 브라우저에 내장된 암호화 기능으로 만들며 이 페이지를 절대 벗어나지 않아요. 아무것도 저장하지 않으므로, 페이지를 떠나면 따로 저장하지 않은 개인 키는 사라져요."
+}

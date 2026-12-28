@@ -1,0 +1,73 @@
+{
+  "mode": "模式",
+  "split": "分割一张图片",
+  "join": "拼接图片",
+  "drop": "拖放要分割的图片，或<u>选择文件</u>",
+  "dropAnother": "{name}（{size}）：拖放另一张，或<u>选择文件</u>",
+  "splitInto": "分割方式",
+  "grid": "网格",
+  "sprite": "精灵图帧",
+  "commonGrids": "常用网格",
+  "carousel": "{grid}（轮播图）",
+  "slices": "{grid}（切片）",
+  "rows": "行",
+  "columns": "列",
+  "gutter": "间隔（略去的 px）",
+  "gutterHelp": "间隔会略去图块之间的一条：当图块之间有空隙显示（个人主页网格）或带边距打印时使用，这样画面跨过空隙后仍能对齐。",
+  "gutterTooWide": "对于这么多图块，间隔太宽了。",
+  "frameW": "帧宽度（px）",
+  "frameH": "帧高度（px）",
+  "offsetX": "左侧偏移（px）",
+  "offsetY": "顶部偏移（px）",
+  "spacingX": "横向间距（px）",
+  "spacingY": "纵向间距（px）",
+  "skipEmpty": "略去空白（完全透明）的帧",
+  "pngExact": "PNG（精确）",
+  "fileNames": "文件名",
+  "byNumber": "image-01, 02, …",
+  "byRowCol": "image-r1-c1, …",
+  "preview": "{name}，上面画有切割线",
+  "tiles": {
+    "other": "{n} 个图块，每个 {size}。"
+  },
+  "frames": {
+    "other": "{n} 帧，每帧 {size}。"
+  },
+  "noFrames": "0 帧。",
+  "uneven": "尺寸不能整除，所以有些图块大 1 像素；合在一起仍是完整的图片。",
+  "cutting": "正在切割…",
+  "downloadTiles": "下载图块（ZIP）",
+  "allEmpty": "所有帧都是空白的。请检查帧的大小和偏移。",
+  "savedTiles": {
+    "other": "已将 {n} 个图块保存到 ZIP（{size}）。"
+  },
+  "savedFrames": {
+    "other": "已将 {n} 帧保存到 ZIP（{size}）。"
+  },
+  "leftOut": {
+    "other": "已略去 {n} 个空白帧。"
+  },
+  "tilesFile": "{name}-{grid}.zip",
+  "framesFile": "{name}-frames.zip",
+  "dropJoin": "拖放要拼接的图片，或<u>选择文件</u>",
+  "dropMore": {
+    "other": "{n} 张图片：继续拖放，或<u>选择文件</u>"
+  },
+  "direction": "方向",
+  "vertical": "从上到下",
+  "horizontal": "从左到右",
+  "sizes": "尺寸",
+  "sameWidth": "统一宽度",
+  "sameHeight": "统一高度",
+  "keepSizes": "保持尺寸",
+  "gap": "间隙（px）",
+  "order": "按顺序排列的图片",
+  "moveEarlier": "将 {name} 前移",
+  "moveLater": "将 {name} 后移",
+  "joinPreview": "拼接图片的预览",
+  "joinScaled": "拼接后的图片将为 {full}，超出手机浏览器能绘制的范围，因此以 {size} 保存。",
+  "downloadJoined": "下载拼接图片（{w} × {h} px）",
+  "savedJoined": "已保存 {file}，{w} × {h} px（{bytes}）。",
+  "verticalFile": "joined-vertical.{ext}",
+  "horizontalFile": "joined-horizontal.{ext}"
+}
