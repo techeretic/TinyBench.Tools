@@ -1,0 +1,20 @@
+{
+  "type": "密钥类型",
+  "comment": "注释",
+  "commentHint": "you@laptop",
+  "generate": "生成密钥对",
+  "another": "再生成一个",
+  "generating": "正在生成…",
+  "noEd25519": "此浏览器无法生成 Ed25519 密钥，因此只提供 RSA。主流浏览器的当前版本都支持 Ed25519。",
+  "chooseRsa": "此浏览器无法生成 Ed25519 密钥。请改选 RSA。",
+  "rsaSlow": "生成 RSA 密钥需要一点时间，4096 位最久。Ed25519 更短、更快，是如今的常用选择。",
+  "failed": "无法生成密钥。",
+  "public": "公钥",
+  "publicAbout": "把它放到你要登录的服务器和网站上，例如 <code>{path}</code> 中。可以放心分享。",
+  "private": "私钥",
+  "privateAbout": "请保密，不要与任何人分享。将它保存为 <code>{path}</code>，然后运行 <code>{chmod}</code>。它没有密码短语；要添加，请运行 <code>{keygen}</code>。",
+  "fingerprint": "指纹",
+  "fingerprintAbout": "与 <code>{keygen}</code> 和服务器对此密钥显示的内容一致，因此你可以确认看到的是同一个密钥。",
+  "randomart": "密钥的 randomart 图像",
+  "privacy": "密钥由浏览器内置的加密功能生成，绝不会离开此页面。不会存储任何内容：离开页面后，除非你已保存，否则私钥就没有了。"
+}

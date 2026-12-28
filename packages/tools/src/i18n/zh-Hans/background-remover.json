@@ -1,0 +1,42 @@
+{
+  "quick": "快速（小型模型）",
+  "fine": "精细边缘（需要 WebGPU）",
+  "quickNote": "可在任何设备上使用，每张照片约一秒。头发和毛皮周围的边缘较柔和。",
+  "fineNote": "头发、毛皮和细节周围的边缘更清晰。需要浏览器能使用的显卡（WebGPU）。",
+  "drop": "把照片拖放到这里，或<u>选择文件</u>",
+  "dropMore": {
+    "other": "已添加 {n} 张图片：继续拖放，或<u>选择文件</u>"
+  },
+  "run": "去除背景",
+  "runMany": {
+    "other": "去除背景（{n} 张照片）"
+  },
+  "removing": "正在去除背景：{done} / {total}…",
+  "fineFailed": "“精细边缘”无法在此设备的显卡上启动。请改用“快速”。",
+  "noMemory": "此设备的内存不足以运行该模型。请试试“快速”。",
+  "result": "已去除背景的 {name}",
+  "compare": "前后对比",
+  "afterShare": "{percent}% 处理后",
+  "hardness": "边缘硬度",
+  "shift": "扩大或收缩边缘",
+  "transparent": "透明",
+  "blurred": "虚化的照片",
+  "image": "图片",
+  "backgroundColor": "背景颜色",
+  "blur": "模糊",
+  "dropBackground": "拖放背景图片，或<u>选择文件</u>",
+  "dropAnotherBackground": "已选择背景图片：拖放另一张，或<u>选择文件</u>",
+  "backgroundUnreadable": "无法读取该背景图片。",
+  "scaled": "这张照片是 {w}×{h}。将以 {newW}×{newH} 保存，这是所有浏览器（包括手机浏览器）都能绘制的最大尺寸。",
+  "downloadAll": {
+    "other": "全部下载（{n}，ZIP）"
+  },
+  "sendOne": "把它发送到：",
+  "sendMany": "把它们发送到：",
+  "toResizer": "调整图片大小",
+  "toCompressor": "图片压缩",
+  "usedQuick": "快速",
+  "usedFine": "精细边缘",
+  "resultFile": "{name}.no-background.{ext}",
+  "zipFile": "no-background.zip"
+}

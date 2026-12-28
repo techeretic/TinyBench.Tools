@@ -1,0 +1,22 @@
+{
+  "drop": "इथे JPG, PNG किंवा WebP इमेज सोडा, किंवा <u>निवडा</u>",
+  "pageSize": "पानाचा आकार",
+  "letter": "Letter",
+  "fit": "इमेजनुसार",
+  "orientation": "दिशा",
+  "auto": "आपोआप",
+  "portrait": "उभे",
+  "landscape": "आडवे",
+  "margin": "मार्जिन",
+  "marginNone": "नाही",
+  "marginSmall": "लहान",
+  "marginLarge": "मोठे",
+  "images": {
+    "one": "{n} इमेज",
+    "other": "{n} इमेज"
+  },
+  "create": "PDF तयार करा",
+  "creating": "तयार करत आहे…",
+  "fileName": "images.pdf",
+  "unreadable": "एक इमेज वाचता आली नाही: {reason}"
+}

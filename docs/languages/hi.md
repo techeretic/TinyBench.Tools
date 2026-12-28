@@ -22,10 +22,16 @@ every page.
 | file | फ़ाइल |
 | drop (a file) | छोड़ें |
 | browse (for a file) | चुनें |
+| text | टेक्स्ट |
+| image / photo | इमेज / फ़ोटो |
+| page | पेज |
+| save | सेव करना |
 | offline | ऑफ़लाइन |
 | settings | सेटिंग |
 | favorites | पसंदीदा |
 | password | पासवर्ड |
+| key (API, SSH, JSON) | कुंजी, not की, which is also “of” |
+| opacity | अपारदर्शिता |
 | free | मुफ़्त |
 | AI model | AI मॉडल |
 | Nothing is uploaded. | कुछ भी अपलोड नहीं होता। |
@@ -38,4 +44,8 @@ its English name.
 
 - Everyday Hindi, with the English computer words people really use in Devanagari (फ़ाइल, ब्राउज़र). Not formal Sanskrit words like संचिका.
 - Keep the dot in फ़ and ज़. The full stop is ।
-- Digits are 0–9.
+- Digits are 0–9, and large numbers are grouped as 12,34,567. The page does that by itself.
+- The language is written हिन्दी, as browsers write it.
+- Names of buttons go in “ ” inside sentences: “बनाएँ” दबाएँ।
+- A count has two forms, and the first is also for 0. Keep {n} in both.
+- Text recognition, Translate and Transcribe know Hindi. Natural voices, alt text and finding names are English only, and their pages say so.

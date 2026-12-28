@@ -10,7 +10,7 @@ import { toolsConfig } from '../../config';
 import { fixed } from '../../lib/bytes';
 import { jsonErrorAt, jsonErrorText } from '../../lib/json-error';
 import { tu } from '../../components/ui';
-import { messages } from '../../i18n';
+import { commas, messages } from '../../i18n';
 import en from '../../i18n/en/mcp-tester';
 
 const t = messages('mcp-tester', en);
@@ -331,7 +331,7 @@ function ToolCall({ tool, client }: { tool: Tool; client: McpClient }) {
           ? <Field label={t('arguments')} htmlFor="mcp-raw"><textarea id="mcp-raw" className="mono" value={rawText} onChange={(e) => setRawText(e.target.value)} /></Field>
           : <SchemaForm schema={schema} value={args} onChange={setArgs} idPrefix={`arg-${tool.name}`} />}
         <ErrorText>{rawErr}</ErrorText>
-        {missing.length > 0 && <Note>{t('required', { names: missing.join(', ') })}</Note>}
+        {missing.length > 0 && <Note>{t('required', { names: commas(missing) })}</Note>}
         <Row align="center">
           {out.busy
             ? <Button onClick={() => abort.current?.abort()}>{tu('cancel')}</Button>

@@ -1,0 +1,18 @@
+{
+  "encodeFailed": "이미지를 인코딩할 수 없었어요",
+  "locked": "비밀번호가 설정된 PDF예요. 먼저 “PDF 잠금 해제”로 비밀번호를 제거하세요.",
+  "damaged": "PDF를 읽을 수 없었어요. 파일이 손상됐을 수 있어요.",
+  "notARange": "“{text}” 값은 페이지나 범위가 아니에요.",
+  "outside": "“{text}” 값은 1–{last}페이지를 벗어나요.",
+  "noPages": "페이지나 범위를 하나 이상 입력하세요.",
+  "nothingToMerge": "병합할 PDF가 없어요.",
+  "fontsFailed": "이 텍스트에 필요한 글꼴을 불러올 수 없었어요. 연결을 확인하고 다시 시도하세요.",
+  "cannotDraw": "PDF에 쓸 수 없는 문자예요: {chars} (이모지와 일부 드문 문자는 지원하지 않아요). 제거하고 다시 시도하세요.",
+  "pageN": "{n}페이지",
+  "pageNOfTotal": "{total}페이지 중 {n}페이지",
+  "engineFailed": "PDF 엔진을 불러올 수 없었어요.",
+  "wrongPassword": "비밀번호가 맞지 않아요.",
+  "alreadyLocked": "이미 비밀번호가 설정된 PDF예요. 먼저 “PDF 잠금 해제”로 비밀번호를 제거하세요.",
+  "unlockFailed": "PDF 잠금을 해제할 수 없었어요. {detail}",
+  "protectFailed": "PDF를 보호할 수 없었어요. {detail}"
+}

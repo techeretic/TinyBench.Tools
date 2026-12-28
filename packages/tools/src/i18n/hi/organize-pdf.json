@@ -1,0 +1,27 @@
+{
+  "selected": {
+    "one": "{n} चुना गया",
+    "other": "{n} चुने गए"
+  },
+  "dragHint": "क्रम बदलने के लिए खींचें",
+  "selectAll": "सभी चुनें",
+  "selectNone": "कोई न चुनें",
+  "rotateSelected": "चुने हुए घुमाएँ",
+  "rotateAll": "सभी घुमाएँ",
+  "deleteSelected": "चुने हुए हटाएँ",
+  "selectPage": "पेज {page} चुनें",
+  "moveLeft": "बाएँ ले जाएँ",
+  "moveRight": "दाएँ ले जाएँ",
+  "rotate": "घुमाएँ",
+  "delete": "हटाएँ",
+  "wasPage": "पहले पेज {page}",
+  "save": "PDF सेव करें",
+  "extractNone": "चुने हुए पेज निकालें",
+  "extract": {
+    "one": "चुना हुआ {n} पेज निकालें",
+    "other": "चुने हुए {n} पेज निकालें"
+  },
+  "resetOrder": "क्रम रीसेट करें",
+  "organizedFile": "{name}-organized.pdf",
+  "extractedFile": "{name}-extracted.pdf"
+}

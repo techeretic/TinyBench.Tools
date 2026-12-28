@@ -1,0 +1,73 @@
+{
+  "open": "打开文件",
+  "paste": "粘贴数据",
+  "drop": "把 CSV、TSV 或 JSON 文件拖放到这里，或<u>选择文件</u>",
+  "dropReplace": "<b>{name}</b> · {size} · 拖放另一个即可替换",
+  "pasteLabel": "CSV、TSV 或 JSON",
+  "delimiter": "分隔符",
+  "auto": "自动",
+  "comma": "逗号",
+  "semicolon": "分号",
+  "tab": "制表符",
+  "pipe": "竖线",
+  "header": "第一行是表头",
+  "sample": "试试示例",
+  "parsing": "正在解析…",
+  "rows": "行",
+  "columns": "列",
+  "isDelimiter": "分隔符",
+  "source": "来源",
+  "matching": "匹配",
+  "isComma": "逗号",
+  "isSemicolon": "分号",
+  "isTab": "制表符",
+  "isPipe": "竖线",
+  "unclean": {
+    "other": "有 {n} 行未能正确解析（已尽量显示）：{problems}"
+  },
+  "inRow": "第 {row} 行：{problem}",
+  "openQuote": "带引号的字段没有结束",
+  "strayQuote": "带引号的字段末尾的引号有误",
+  "filter": "筛选行",
+  "contains": "包含…",
+  "inColumn": "在列中",
+  "allColumns": "所有列",
+  "table": "数据表",
+  "sortBy": "按 {column} 排序",
+  "noRows": "没有匹配的行。",
+  "sortNote": "点击列名可排序（再次点击反向，第三次还原）。数字按数值排序。",
+  "column": "列 {number}",
+  "stats": "列统计",
+  "type": "类型",
+  "number": "数字",
+  "date": "日期",
+  "boolean": "布尔值",
+  "text": "文本",
+  "empty": "空",
+  "values": "值",
+  "filled": {
+    "other": "{n} 个有值"
+  },
+  "blank": {
+    "other": "{n} 个为空"
+  },
+  "unique": {
+    "other": "{n} 个不同值"
+  },
+  "minMax": "最小 / 最大",
+  "meanMedian": "平均值 / 中位数",
+  "sum": "总和",
+  "earliestLatest": "最早 / 最晚",
+  "common": "最常见",
+  "notNumbers": {
+    "other": "有 {n} 个有值的单元格不是数字，未计入这些统计。"
+  },
+  "cover": {
+    "other": "统计涵盖匹配的 {n} 行。"
+  },
+  "exportView": "将此视图导出为",
+  "exportAll": "将所有行导出为",
+  "guard": "使其可在电子表格中安全打开（以 {signs} 开头的单元格不会作为公式运行）",
+  "arrays": "没有表头行时，JSON 会导出为数组的数组。",
+  "fileName": "data"
+}

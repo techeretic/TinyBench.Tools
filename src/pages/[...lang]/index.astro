@@ -61,7 +61,7 @@ import { counts as offline } from '../../lib/offline';
           {!SELF_HOSTED && !APP && (
             <a class="tb-hero-downloads" href={DOCKER_PAGE} data-testid="docker-downloads">
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 10l6 6 6-6M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" /></svg>
-              {t('dockerDownloads', { n: new Intl.NumberFormat(language).format(dockerDownloads.count) })}
+              {t('dockerDownloads', { n: new Intl.NumberFormat(language, { numberingSystem: 'latn' }).format(dockerDownloads.count) })}
             </a>
           )}
         </div>

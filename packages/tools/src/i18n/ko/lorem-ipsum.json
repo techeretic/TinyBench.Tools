@@ -1,0 +1,16 @@
+{
+  "howMany": "개수",
+  "paragraphs": "문단",
+  "sentences": "문장",
+  "words": "단어",
+  "classic": "“Lorem ipsum…”으로 시작",
+  "wrap": "<p>로 감싸기",
+  "wordCount": {
+    "other": "단어 {n}개"
+  },
+  "characterCount": {
+    "other": "{n}자"
+  },
+  "regenerate": "다시 만들기",
+  "text": "생성된 텍스트"
+}

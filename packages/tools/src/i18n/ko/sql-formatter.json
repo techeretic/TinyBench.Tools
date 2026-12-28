@@ -1,0 +1,11 @@
+{
+  "format": "정리",
+  "dialect": "방언",
+  "standard": "표준 SQL",
+  "upper": "UPPER",
+  "lower": "lower",
+  "keep": "유지",
+  "formatted": "정리됨",
+  "minified": "압축됨",
+  "bad": "SQL을 읽을 수 없어요. 방언이 맞는지 확인하세요. 파서의 메시지(영어):"
+}

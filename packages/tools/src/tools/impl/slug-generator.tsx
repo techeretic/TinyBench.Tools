@@ -11,14 +11,14 @@ const SIGNS = { '&': 'and', '@': 'at' } as const;
 /** % and + stand for a word that "Drop small words" must keep: "por ciento" would lose "por" and become "ciento". */
 const KEPT = { '%': '\uE000', '+': '\uE001' } as const;
 
-const plain = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '');
+const plain = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').normalize('NFC');
 
 function slugify(s: string, sep: string, lower: boolean, stop: boolean, max: number) {
   let x = plain(s.replace(/[\uE000\uE001]/g, '').replace(/[&@]/g, (c) => ` ${t(SIGNS[c as keyof typeof SIGNS])} `).replace(/[%+]/g, (c) => ` ${KEPT[c as keyof typeof KEPT]} `).replace(/[ßæÆøØœŒđĐłŁþð]/g, (c) => SPECIAL[c]));
   x = x.replace(/['’]/g, '');
-  let words = x.split(/[^\p{L}\p{N}\uE000\uE001]+/u).filter(Boolean);
+  let words = x.replace(/[\u200c\u200d]/g, '').split(/[^\p{L}\p{M}\p{N}\uE000\uE001]+/u).filter(Boolean);
   if (stop && words.length > 2) { const small = new Set(plain(t('smallWords')).split(' ')); const kept = words.filter((w) => !small.has(w.toLowerCase())); if (kept.length) words = kept; }
-  const split = (m: string) => plain(m).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const split = (m: string) => plain(m).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
   words = words.flatMap((w) => (w === KEPT['%'] ? split(t('percent')) : w === KEPT['+'] ? split(t('plus')) : [w]));
   let out = words.join(sep);
   if (lower) out = out.toLowerCase();

@@ -1,0 +1,15 @@
+{
+  "onePage": "{page}페이지에는 텍스트 레이어가 없어요. 스캔한 이미지일 가능성이 높아요. 이 기기에서 OCR로 읽어 보세요:",
+  "manyPages": {
+    "other": "{n}개 페이지에 텍스트 레이어가 없어요. 스캔한 이미지일 가능성이 높아요. 이 기기에서 OCR로 읽어 보세요:"
+  },
+  "language": "문서의 언어",
+  "readOne": "스캔한 페이지를 OCR로 읽기",
+  "readMany": {
+    "other": "스캔한 페이지 {n}개를 OCR로 읽기"
+  },
+  "progress": "OCR 진행률",
+  "starting": "텍스트 인식기를 시작하는 중…",
+  "reading": "{page}페이지 읽는 중({done}/{total})…",
+  "noData": "“{language}” 인식 데이터가 없어요."
+}

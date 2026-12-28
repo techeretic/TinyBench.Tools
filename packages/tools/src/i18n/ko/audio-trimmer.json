@@ -1,0 +1,22 @@
+{
+  "drop": "여기에 오디오 파일을 놓거나 <u>찾아보기</u>",
+  "loaded": "<b>{name}</b> · {time} · {channels} · 다른 파일을 놓으면 바뀌어요",
+  "mono": "모노",
+  "stereo": "스테레오",
+  "notAudio": "오디오 파일을 고르세요.",
+  "unreadable": "브라우저가 이 파일을 디코딩할 수 없어요. MP3, WAV, OGG, M4A, WebM을 써 보세요.",
+  "decoding": "디코딩 중…",
+  "waveform": "파형. {start}부터 {end}까지 선택됨. 끌어서 선택하거나 시작과 끝 입력란을 쓰세요.",
+  "start": "시작",
+  "end": "끝",
+  "selectAll": "모두 선택",
+  "fadeIn": "페이드 인",
+  "fadeOut": "페이드 아웃",
+  "normalize": "음량 맞추기",
+  "selection": "선택한 부분",
+  "wavSize": "WAV 크기",
+  "play": "선택한 부분 재생",
+  "stop": "중지",
+  "note": "WAV는 원래 품질을 유지하고 어디서나 재생돼요. 더 작게 하려면 오디오 앱에서 MP3나 Opus로 변환하세요.",
+  "file": "{name}-trimmed.wav"
+}

@@ -1,0 +1,25 @@
+{
+  "drop": "스캔한 PDF를 놓거나 <u>찾아보기</u>",
+  "dropReplace": {
+    "other": "{name}({n}페이지, {size}): 다른 파일을 놓거나 <u>찾아보기</u>"
+  },
+  "skipText": "이미 텍스트가 있는 페이지 건너뛰기",
+  "run": "검색 가능하게 만들기",
+  "stop": "중지",
+  "needsData": "먼저 위에서 인식 데이터를 다운로드하세요.",
+  "progress": "진행률",
+  "reading": "{page}/{total}페이지 읽는 중…",
+  "stopped": "중지했어요. 아무것도 저장하지 않았어요.",
+  "read": {
+    "other": "{n}페이지({words})를 {seconds}초 만에 읽었어요."
+  },
+  "words": {
+    "other": "단어 {n}개"
+  },
+  "skipped": {
+    "other": "{n}페이지에는 이미 텍스트가 있어서 그대로 두었어요."
+  },
+  "looksSame": "페이지 모습은 완전히 똑같아요. 텍스트가 보이지 않게 뒤에 추가되어 검색하고, 선택하고, 복사할 수 있어요.",
+  "download": "PDF 다운로드({size})",
+  "fileName": "{name}-searchable.pdf"
+}

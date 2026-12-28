@@ -1,0 +1,28 @@
+{
+  "position": "位置",
+  "back": "◀ 后退 1 帧",
+  "forward": "前进 1 帧 ▶",
+  "parts": "要保留的部分",
+  "part": "第 {number} 部分",
+  "from": "从",
+  "to": "到",
+  "partStart": "第 {number} 部分的开始（秒）",
+  "partEnd": "第 {number} 部分的结束（秒）",
+  "setTo": "设为 {time}",
+  "removePart": "移除第 {number} 部分",
+  "add": "添加部分",
+  "kept": "保留 {kept} / {total}",
+  "keptParts": {
+    "other": "保留 {kept} / {total}，由 {n} 个部分拼接而成"
+  },
+  "rotate": "旋转",
+  "noTurn": "不旋转",
+  "cutting": "剪切方式",
+  "exact": "精确（重新编码）",
+  "fast": "快速，无画质损失",
+  "exactNote": "在你选择的准确帧处剪切。保留的视频会以高质量重新编码。",
+  "fastNote": "不重新编码，直接复制视频：即时且无损，但开始位置会退到最近的关键帧（最多提前几秒）。",
+  "trim": "剪切视频",
+  "join": "剪切并拼接",
+  "suffix": "-trimmed"
+}

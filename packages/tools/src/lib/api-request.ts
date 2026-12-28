@@ -1,5 +1,5 @@
 // API Tester (TOOL-56): the request model and everything that isn't UI.
-import { messages } from '../i18n';
+import { commas, messages } from '../i18n';
 import en from '../i18n/en/api-tester';
 import { FILE_OPTION, isFilePart, parseCurl } from './curl';
 import { jsonProblem } from './json-error';
@@ -170,7 +170,7 @@ export function build(r: ApiReq, env: KV[], files: MultipartFile[] = []): Built 
       if (!has('content-type') && DEFAULT_TYPE[r.bodyType]) headers.push(['Content-Type', DEFAULT_TYPE[r.bodyType]!]);
     }
   }
-  if (missing.size) warnings.push(t('notDefined', { names: [...missing].map((m) => `{{${m}}}`).join(', ') }));
+  if (missing.size) warnings.push(t('notDefined', { names: commas([...missing].map((m) => `{{${m}}}`)) }));
   return { url, method: r.method, headers, body, bodyText, parts, badJson, problems, warnings };
 }
 

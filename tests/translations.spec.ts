@@ -121,6 +121,13 @@ test.describe('translation files', () => {
     expect(check(en, 'es', spanish(good))).toEqual([]);
   });
 
+  test('a line break written as \\n stays those two characters', async () => {
+    const en = await english();
+    const escapes = (text: string) => check(en, 'es', spanish({ 'tools/find-replace.json': { escapes: text } }));
+    expect(escapes('Leer <code>\\n</code> y <code>\\t</code> como salto de línea y tabulación')).toEqual([]);
+    expect(escapes('Leer <code>\n</code> y <code>\\t</code> como salto de línea y tabulación')).toHaveLength(1);
+  });
+
   test('a tool is called the same everywhere', async () => {
     const en = await english();
     const names = { 'tools/registry.json': { tools: { 'unlock-pdf': { name: 'Desbloquear PDF' } } } };

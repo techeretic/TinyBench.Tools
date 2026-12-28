@@ -7,11 +7,11 @@ import en from '../../i18n/en/case-converter';
 const t = messages('case-converter', en);
 
 const words = (s: string) =>
-  s.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  s.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').split(/[^\p{L}\p{M}\p{N}\u200c\u200d]+/u).filter(Boolean);
 const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
 function titleCase(s: string) {
   const small = new Set(t('smallWords').split(' '));
-  return s.toLowerCase().replace(/[\p{L}\p{N}']+/gu, (w, i) => (i > 0 && small.has(w) ? w : cap(w)));
+  return s.toLowerCase().replace(/[\p{L}\p{M}\p{N}\u200c\u200d']+/gu, (w, i) => (i > 0 && small.has(w) ? w : cap(w)));
 }
 
 /** Without a `code` name, the style's name is the message with its id. */

@@ -1,0 +1,18 @@
+{
+  "lossless": "无损",
+  "losslessNote": "重写文件结构。文字仍可选择。节省较少。",
+  "balanced": "均衡",
+  "balancedNote": "页面变成 150 DPI 图片。适合扫描件和照片。",
+  "strong": "强力",
+  "strongNote": "110 DPI 图片。更小，在屏幕上仍可阅读。",
+  "extreme": "极限",
+  "extremeNote": "72 DPI 图片。最小；文字可能模糊。",
+  "grayscale": "转换为灰度（更小）",
+  "imageNote": "注意：使用图片的级别会让文字无法选择，并移除链接和表单字段。",
+  "compress": "压缩 PDF",
+  "rewriting": "正在重写…",
+  "compressing": "正在压缩第 {page} / {total} 页…",
+  "fileName": "{name}-compressed.pdf",
+  "alreadyLossless": "在此级别下，这个 PDF 已经足够精简。请试试“均衡”或“强力”。",
+  "alreadySmall": "在此级别下，这个 PDF 已经足够精简。请试试更强的级别，或保留原文件。"
+}

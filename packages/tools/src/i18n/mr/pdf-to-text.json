@@ -1,0 +1,14 @@
+{
+  "reading": "{total} पैकी पान {page} वाचत आहे…",
+  "loadingOcr": "OCR लोड होत आहे…",
+  "words": {
+    "one": "{n} शब्द",
+    "other": "{n} शब्द"
+  },
+  "markers": "पानांच्या खुणा",
+  "marker": "--- पान {page} ---",
+  "find": "मजकुरात शोधा…",
+  "findLabel": "मजकुरात शोधा",
+  "found": "पान {page} ({count})",
+  "noMatches": "एकही जुळणी नाही."
+}

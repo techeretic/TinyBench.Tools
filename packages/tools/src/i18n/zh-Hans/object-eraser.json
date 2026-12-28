@@ -1,0 +1,18 @@
+{
+  "brush": "画笔",
+  "zoom": "缩放",
+  "undo": "撤销",
+  "redo": "重做",
+  "showEdited": "显示编辑后",
+  "showOriginal": "显示原图",
+  "paint": "涂抹你想去除的内容；松开后就会填充。{w} × {h} px。",
+  "needsModel": "请下载上方的模型，即可开始擦除。",
+  "scaled": "这张照片超出手机可编辑的大小，因此已缩小到 {w} × {h} px。",
+  "filling": "正在填充…",
+  "filled": "已填充，用时 {seconds} 秒，在此设备上完成。",
+  "failed": "无法填充该区域：{message}",
+  "original": "原始照片",
+  "edited": "正在编辑的照片",
+  "about": "图像修补模型：采用 8 位权重的开源模型（Apache-2.0），在此设备上运行。你的照片绝不会离开它。",
+  "editedFile": "{name}-edited.{ext}"
+}

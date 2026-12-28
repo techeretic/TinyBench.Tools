@@ -1,0 +1,35 @@
+{
+  "loaded": "<b>{name}</b> · {size} · {time} · 拖放另一个可替换",
+  "notVideo": "请选择视频文件。",
+  "noPicture": "此文件没有视频轨道。",
+  "source": "原视频",
+  "start": "开始（秒或分:秒）",
+  "end": "结束",
+  "useCurrent": "使用当前时间",
+  "times": "时间的格式如 {short} 或 {long}。",
+  "tooLong": "视频时长为 {time}。",
+  "endFirst": "结束必须在开始之后。",
+  "frameRate": "帧率",
+  "width": "宽度",
+  "colors": "颜色数",
+  "forever": "无限循环",
+  "once": "播放一次",
+  "frames": {
+    "other": "{n} 帧，尺寸 {size}。"
+  },
+  "tooMany": {
+    "other": "这超过了 {n} 帧：请缩短片段或降低帧率。"
+  },
+  "tip": "GIF 很快就会变大：短片段、小宽度和 10–15 fps 效果最好。",
+  "make": "制作 GIF",
+  "progress": "转换进度",
+  "capturing": "正在截取帧：{done} / {total}",
+  "encoding": "正在编码：{done} / {total}",
+  "notStarted": "GIF 编码器加载失败。",
+  "preview": {
+    "other": "GIF 预览，{n} 帧"
+  },
+  "size": "大小",
+  "frameCount": "帧",
+  "pixels": "像素"
+}

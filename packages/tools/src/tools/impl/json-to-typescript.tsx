@@ -42,7 +42,7 @@ function merge(a: T, b: T): T {
 }
 
 /** "dirección" is a name in TypeScript too, so letters of every language stay. */
-const pascal = (s: string) => (s.normalize('NFC').replace(/[^\p{L}\p{Nd}]+(.)?/gu, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./u, (c) => c.toUpperCase()).replace(/^(\p{Nd})/u, '_$1') || 'Item');
+const pascal = (s: string) => (s.normalize('NFC').replace(/[^\p{L}\p{M}\p{Nd}]+(.)?/gu, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./u, (c) => c.toUpperCase()).replace(/^(\p{Nd})/u, '_$1') || 'Item');
 const singular = (s: string) => (/ies$/i.test(s) ? s.slice(0, -3) + 'y' : /(ss|us)$/i.test(s) ? s : /s$/i.test(s) ? s.slice(0, -1) : s + 'Item');
 const key = (k: string) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k));
 

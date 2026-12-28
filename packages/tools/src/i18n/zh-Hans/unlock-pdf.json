@@ -1,0 +1,14 @@
+{
+  "drop": "把受密码保护的 PDF 拖放到这里，或<u>选择文件</u>",
+  "loading": "正在加载 PDF 引擎…",
+  "notLocked": "此 PDF 没有密码保护，所以无需解锁。",
+  "password": "密码",
+  "unlock": "PDF 解锁",
+  "unlocking": "正在解锁…",
+  "samplePassword": "示例的密码是 <b>{password}</b>。",
+  "restricted": "此 PDF 无需密码即可打开，但限制了打印、复制或编辑。移除这些限制不需要密码。",
+  "rights": "请只移除你有权以这种方式使用的文档的限制。",
+  "removeRestrictions": "移除限制",
+  "unlocked": "已解锁 · {size}",
+  "fileName": "{name}-unlocked.pdf"
+}

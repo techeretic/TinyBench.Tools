@@ -1,0 +1,16 @@
+{
+  "sample": "写好 Café 菜单的 10 个技巧 — 2026 版！\nAstro & React 有哪些新功能？\nÜber-fast PDFs：合并、拆分 + 压缩",
+  "lowercase": "小写",
+  "dropSmall": "去掉虚词（a、the、of…）",
+  "smallWords": "的 了 和 与 或 在 是 a an and are as at be but by for from how in into is it of on or the this to was what when where who why with your",
+  "and": "和",
+  "at": "at",
+  "percent": "百分比",
+  "plus": "加",
+  "maxLength": "最大长度",
+  "maxLengthLabel": "最大长度，0 表示不限",
+  "copyAll": "全部复制",
+  "input": "标题，每行一个",
+  "output": "Slug",
+  "note": "拉丁字母的重音符号会去掉（café → cafe），& 会变成“和”，中文等其他文字的字符会保留。"
+}

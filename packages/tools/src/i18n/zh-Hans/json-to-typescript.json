@@ -1,0 +1,6 @@
+{
+  "rootName": "根类型名称",
+  "nullOptional": "把 null 视为可选",
+  "makeSchema": "生成 JSON Schema",
+  "note": "部分数组项中缺少的字段会变成可选；类型不同的字段会变成联合类型。结构相同的共用一个类型。"
+}

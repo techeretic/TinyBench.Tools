@@ -1,0 +1,15 @@
+{
+  "preview": "渐变预览",
+  "stopAt": "{pos}% 处的色标",
+  "linear": "线性",
+  "radial": "径向",
+  "conic": "锥形",
+  "angle": "角度",
+  "circle": "圆形",
+  "ellipse": "椭圆",
+  "stopColor": "色标颜色",
+  "position": "位置",
+  "add": "+ 添加色标",
+  "remove": "移除色标",
+  "reverse": "⇄ 反向"
+}

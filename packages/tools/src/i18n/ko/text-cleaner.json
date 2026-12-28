@@ -1,0 +1,30 @@
+{
+  "sample": "  바나나  \n사과\n\n포도\n체리   파이\n사과\n<b>굵게</b> “인용”\n",
+  "trim": "줄마다 앞뒤 공백 제거",
+  "spaces": "반복된 공백 하나로 줄이기",
+  "empty": "빈 줄 제거",
+  "dedupe": "중복된 줄 제거",
+  "dedupeCase": "…대소문자 무시",
+  "html": "HTML 태그 제거",
+  "quotes": "둥근 따옴표를 곧은 따옴표로",
+  "sort": "줄 정렬 ㄱ→ㅎ(A→Z)",
+  "sortDesc": "줄 정렬 ㅎ→ㄱ(Z→A)",
+  "reverse": "줄 순서 뒤집기",
+  "number": "줄 번호 매기기",
+  "find": "찾기",
+  "optional": "선택 사항",
+  "replaceWith": "바꿀 내용",
+  "groups": "그룹에는 $1 사용",
+  "regex": "정규식",
+  "input": {
+    "other": "입력 · {n}줄"
+  },
+  "result": {
+    "other": "결과 · {n}줄"
+  },
+  "replaced": {
+    "other": "{n}개 바꿈"
+  },
+  "resultLabel": "결과",
+  "useResult": "결과를 입력으로 쓰기"
+}

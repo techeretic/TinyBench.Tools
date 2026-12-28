@@ -1,0 +1,27 @@
+{
+  "sample": "尊敬的客户：\n\n您的订单 #1042 已于 2026-12-01 发货，预计 2026-12-05 前送达。\n订单 #1043 已于 2026-12-02 发货。\n\n如有问题，请联系 support@example.com。",
+  "text": "文本",
+  "find": "查找",
+  "findRule": "{rule}. 查找",
+  "replaceWith": "替换为",
+  "groups": "用 $1、$<name>、$& 引用匹配内容",
+  "removeRule": "移除规则 {rule}",
+  "regex": "正则表达式",
+  "matchCase": "区分大小写",
+  "wholeWord": "全字匹配",
+  "invalid": "无效",
+  "matches": {
+    "other": "{n} 个匹配"
+  },
+  "addRule": "添加规则",
+  "escapes": "把 <code>\\n</code> 和 <code>\\t</code> 当作换行和制表符",
+  "order": "规则从上到下运行，每条都作用于上一条的结果。",
+  "matchesTitle": "匹配内容",
+  "matchesOf": "规则 {rule} 的匹配内容",
+  "result": "结果",
+  "replacements": {
+    "other": "{n} 处替换"
+  },
+  "fileName": "replaced.txt",
+  "useResult": "用作输入"
+}

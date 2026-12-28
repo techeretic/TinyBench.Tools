@@ -1,0 +1,11 @@
+{
+  "format": "格式化",
+  "dialect": "方言",
+  "standard": "标准 SQL",
+  "upper": "UPPER",
+  "lower": "lower",
+  "keep": "保持",
+  "formatted": "已格式化",
+  "minified": "已压缩",
+  "bad": "无法读取此 SQL。请检查方言是否正确。解析器提示（英语）："
+}

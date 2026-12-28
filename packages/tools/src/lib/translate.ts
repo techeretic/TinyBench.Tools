@@ -29,7 +29,10 @@ export function route(from: Lang, to: Lang): Pair[] | null {
 
 /* ---------- Language detection ---------- */
 
-/** Portuguese has no model, but it has to be known, or it is taken for Spanish. */
+/** Languages without a model that would be taken for one of ours: Portuguese for Spanish, Chinese for Japanese, Marathi for Hindi, Korean for English. */
+export type NoModel = 'pt' | 'zh' | 'mr' | 'ko';
+
+
 const STOP: Record<'en' | 'es' | 'fr' | 'de' | 'pt', string[]> = {
   en: ['the', 'and', 'is', 'are', 'of', 'to', 'in', 'that', 'it', 'you', 'with', 'for', 'this', 'was', 'have', 'on', 'not', 'be', 'we', 'they', 'as', 'do'],
   es: ['el', 'la', 'los', 'las', 'de', 'que', 'y', 'en', 'un', 'una', 'es', 'por', 'con', 'para', 'del', 'se', 'no', 'lo', 'como', 'pero', 'está'],
@@ -38,14 +41,25 @@ const STOP: Record<'en' | 'es' | 'fr' | 'de' | 'pt', string[]> = {
   pt: ['o', 'os', 'as', 'de', 'que', 'e', 'em', 'um', 'uma', 'é', 'por', 'com', 'para', 'do', 'da', 'dos', 'das', 'na', 'não', 'se', 'ao', 'mais', 'como', 'mas', 'está', 'são', 'você'],
 };
 
+const HINDI = new Set('है हैं और का की के को में से नहीं यह वह था थी थे कि पर हो एक'.split(' '));
+const MARATHI = new Set('आहे आहेत आणि नाही नाहीत हा ही हे तो ती ते त्या होता होती होते मी आम्ही तुम्ही तुमचा तुमची तुमचे साठी मध्ये पण किंवा असे काय झाले'.split(' '));
+
 /** The language of a text, from its script, then its most common little words. */
-export function detect(text: string): Lang | 'pt' | null {
+export function detect(text: string): Lang | NoModel | null {
   const sample = text.slice(0, 4000);
   const count = (re: RegExp) => (sample.match(re) ?? []).length;
   const letters = count(/\p{L}/gu);
   if (!letters) return null;
-  if (count(/[぀-ヿ]/g) > 0 || count(/[一-鿿]/g) / letters > 0.3) return 'ja';
-  if (count(/[ऀ-ॿ]/g) / letters > 0.3) return 'hi';
+  const kana = count(/[぀-ヿ]/g), han = count(/[一-鿿]/g);
+  // Japanese has kana in nearly every sentence. A few in a Chinese text are a name.
+  if (kana > 0 && kana / (kana + han) > 0.05) return 'ja';
+  if (han / letters > 0.3) return 'zh';
+  if (count(/[가-힣]/g) / letters > 0.3) return 'ko';
+  if (count(/[ऀ-ॿ]/g) / letters > 0.3) {
+    const words = sample.match(/[\p{L}\p{M}]+/gu) ?? [];
+    const of = (set: Set<string>) => words.filter((w) => set.has(w)).length;
+    return of(MARATHI) + count(/ळ/g) > of(HINDI) ? 'mr' : 'hi';
+  }
   const words = sample.toLowerCase().match(/\p{L}+/gu) ?? [];
   const score = (Object.keys(STOP) as (keyof typeof STOP)[]).map((l) => {
     const set = new Set(STOP[l]);

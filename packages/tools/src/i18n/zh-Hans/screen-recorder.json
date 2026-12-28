@@ -1,0 +1,21 @@
+{
+  "unsupported": "此浏览器无法录制屏幕。屏幕录制需要 Chrome、Edge、Firefox 或 Safari 等桌面浏览器；手机不允许录制。",
+  "sound": "包含标签页或系统声音（在浏览器提供时）",
+  "mic": "包含我的麦克风",
+  "withoutMic": "{problem}将在没有麦克风的情况下录制。",
+  "endedEarly": "录制开始前屏幕共享就停止了。请重新选择录制内容。",
+  "start": "选择录制内容",
+  "again": "再次录制",
+  "stop": "停止录制",
+  "note": "浏览器会询问要共享哪个屏幕、窗口或标签页。录制在此设备上进行，绝不会上传。",
+  "recording": "正在录制你的屏幕。",
+  "stopped": "录制已停止，时长 {time}。",
+  "result": "你的录屏",
+  "length": "时长",
+  "size": "大小",
+  "format": "格式",
+  "transcribe": "转成文字",
+  "keep": "关闭此标签页后，录制内容会丢失。如果想保留，请先下载。",
+  "gif": "想做成简短的 GIF？请下载录制内容，然后在<link>视频转 GIF</link>中打开。",
+  "file": "screen-recording"
+}

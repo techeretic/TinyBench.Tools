@@ -1,0 +1,16 @@
+{
+  "input": "타임스탬프 또는 날짜",
+  "nowSeconds": "지금(s)",
+  "nowMilliseconds": "지금(ms)",
+  "current": "현재 Unix 시간: <b>{seconds}</b>",
+  "readSeconds": "<b>초</b>로 읽음",
+  "readMilliseconds": "<b>밀리초</b>로 읽음",
+  "readMicroseconds": "<b>마이크로초</b>로 읽음",
+  "readNanoseconds": "<b>나노초</b>로 읽음",
+  "outOfRange": "날짜로 쓸 수 있는 범위를 벗어난 숫자예요.",
+  "badDate": "날짜로 읽을 수 없었어요. {example}, ISO 8601 문자열, Unix 타임스탬프를 써 보세요.",
+  "unixSeconds": "Unix 초",
+  "unixMilliseconds": "Unix 밀리초",
+  "yourTime": "내 시간({zone})",
+  "alsoIn": "이 시간대로도 표시"
+}

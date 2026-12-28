@@ -1,0 +1,21 @@
+{
+  "query": "JSONPath क्वेरी",
+  "authors": "सर्व लेखक",
+  "prices": "प्रत्येक किंमत",
+  "cheap": "स्वस्त पुस्तकांची नावे",
+  "isbn": "ISBN असलेली पुस्तके",
+  "last": "शेवटचे पुस्तक",
+  "firstTwo": "पहिली दोन",
+  "regex": "Regex फिल्टर",
+  "everything": "store मधील सगळे",
+  "paste": "इथे JSON पेस्ट करा, किंवा .json फाइल सोडा",
+  "badJsonAt": "हे वैध JSON नाही: {reason}, ओळ {line}, स्तंभ {column} वर.",
+  "badJson": "हे वैध JSON नाही.",
+  "noMatches": "एकही जुळणी नाही",
+  "values": "मूल्ये",
+  "paths": "पाथ",
+  "copyJson": "JSON कॉपी करा",
+  "copyPath": "हा पाथ कॉपी करा",
+  "pathCopied": "पाथ कॉपी झाला",
+  "first": "यादीत पहिल्या {shown} जुळण्या दाखवल्या आहेत; खालच्या JSON मध्ये सर्व {total} आहेत."
+}

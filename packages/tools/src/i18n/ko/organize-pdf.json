@@ -1,0 +1,25 @@
+{
+  "selected": {
+    "other": "{n}개 선택됨"
+  },
+  "dragHint": "끌어서 순서 바꾸기",
+  "selectAll": "모두 선택",
+  "selectNone": "선택 해제",
+  "rotateSelected": "선택 항목 회전",
+  "rotateAll": "모두 회전",
+  "deleteSelected": "선택 항목 삭제",
+  "selectPage": "{page}페이지 선택",
+  "moveLeft": "왼쪽으로 옮기기",
+  "moveRight": "오른쪽으로 옮기기",
+  "rotate": "회전",
+  "delete": "삭제",
+  "wasPage": "원래 {page}페이지",
+  "save": "PDF 저장",
+  "extractNone": "선택한 페이지 추출",
+  "extract": {
+    "other": "선택한 {n}개 페이지 추출"
+  },
+  "resetOrder": "순서 재설정",
+  "organizedFile": "{name}-organized.pdf",
+  "extractedFile": "{name}-extracted.pdf"
+}

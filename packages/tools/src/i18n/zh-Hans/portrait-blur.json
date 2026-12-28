@@ -1,0 +1,22 @@
+{
+  "subject": "主体边缘更锐利（会加入“图片去背景”的小型模型）",
+  "strength": "虚化强度",
+  "falloff": "渐变",
+  "showPhoto": "显示照片",
+  "showDepth": "显示深度图",
+  "autoFocus": "自动对焦",
+  "needsModel": "请先下载上方的深度模型。",
+  "scaled": "这张照片超出手机可编辑的大小，因此以 {w} × {h} px 保存。",
+  "estimating": "正在估算深度…",
+  "finding": "正在寻找主体…",
+  "ready": "深度已就绪，用时 {seconds} 秒，在此设备上完成。点按照片，选择保持清晰的部分。",
+  "depthFailed": "无法估算深度：{message}",
+  "rendering": "正在以完整尺寸渲染…",
+  "saved": "已保存 {w} × {h} px，渲染用时 {seconds} 秒。",
+  "saveFailed": "无法保存照片：{message}",
+  "depthPicture": "深度图：越近越亮",
+  "blurredPicture": "背景已虚化的照片；选择一个点进行对焦",
+  "photo": "照片",
+  "about": "深度模型：采用 8 位权重的开源模型（Apache-2.0），在此设备上运行。你的照片绝不会离开它。",
+  "portraitFile": "{name}-portrait.{ext}"
+}

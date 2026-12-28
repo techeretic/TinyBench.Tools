@@ -1,0 +1,27 @@
+{
+  "sample": "고객님께,\n\n주문 #1042 상품이 2026-12-01에 발송되어 2026-12-05까지 도착할 예정입니다.\n주문 #1043 상품은 2026-12-02에 발송되었습니다.\n\n궁금한 점은 support@example.com으로 문의해 주세요.",
+  "text": "텍스트",
+  "find": "찾기",
+  "findRule": "{rule}. 찾기",
+  "replaceWith": "바꿀 내용",
+  "groups": "일치 항목에는 $1, $<name>, $&",
+  "removeRule": "규칙 {rule} 제거",
+  "regex": "정규식",
+  "matchCase": "대소문자 구분",
+  "wholeWord": "온전한 단어",
+  "invalid": "잘못됨",
+  "matches": {
+    "other": "일치 {n}개"
+  },
+  "addRule": "규칙 추가",
+  "escapes": "<code>\\n</code>과 <code>\\t</code>를 줄 바꿈과 탭으로 읽기",
+  "order": "규칙은 위에서 아래로 실행되고, 각각 앞 규칙의 결과에 적용돼요.",
+  "matchesTitle": "일치 항목",
+  "matchesOf": "규칙 {rule} 일치 항목",
+  "result": "결과",
+  "replacements": {
+    "other": "{n}개 바꿈"
+  },
+  "fileName": "replaced.txt",
+  "useResult": "입력으로 쓰기"
+}

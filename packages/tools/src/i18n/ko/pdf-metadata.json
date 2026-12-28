@@ -1,0 +1,16 @@
+{
+  "title": "제목",
+  "author": "작성자",
+  "subject": "주제",
+  "keywords": "키워드(쉼표로 구분)",
+  "creator": "작성 프로그램(만든 앱)",
+  "producer": "생성 프로그램(PDF 라이브러리)",
+  "created": "만든 날짜",
+  "modified": "수정한 날짜",
+  "empty": "(비어 있음)",
+  "xmp": "이 PDF에는 XMP 메타데이터 블록도 있어요. 편집한 내용과 어긋나지 않도록 저장할 때 제거돼요.",
+  "save": "편집한 PDF 저장",
+  "removeAll": "모든 메타데이터 제거",
+  "editedFile": "{name}-edited.pdf",
+  "cleanFile": "{name}-clean.pdf"
+}

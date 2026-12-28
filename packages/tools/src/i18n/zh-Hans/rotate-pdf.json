@@ -1,0 +1,10 @@
+{
+  "allLeft": "全部向左",
+  "allRight": "全部向右",
+  "flipAll": "全部旋转 180°",
+  "hint": "点按某一页可旋转 90°。",
+  "rotated": "已旋转 {changed} / {total} 页。",
+  "save": "保存旋转后的 PDF",
+  "pageLabel": "第 {page} 页，已旋转 {degrees} 度。点按可旋转。",
+  "fileName": "{name}-rotated.pdf"
+}

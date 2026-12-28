@@ -1,0 +1,24 @@
+{
+  "drop": "여기에 이미지를 놓거나 <u>찾아보기</u>",
+  "dropMore": {
+    "other": "이미지 {n}개 추가됨 — 더 놓거나 <u>찾아보기</u>"
+  },
+  "unreadable": "읽을 수 없었어요: {name}. 이 브라우저가 해당 형식을 지원하지 않을 수 있어요.",
+  "width": "너비",
+  "height": "높이",
+  "fit": "상자에 맞춤",
+  "percent": "퍼센트",
+  "stretch": "늘이기",
+  "scale": "배율: {percent}%",
+  "widthPx": "너비(px)",
+  "heightPx": "높이(px)",
+  "format": "형식",
+  "enlarge": "작은 이미지 확대 허용",
+  "save": "저장",
+  "resize": {
+    "other": "이미지 {n}개 크기 조절"
+  },
+  "resizing": "크기 조절 중…",
+  "downloadZip": "모두 다운로드(ZIP)",
+  "zipName": "resized-images.zip"
+}

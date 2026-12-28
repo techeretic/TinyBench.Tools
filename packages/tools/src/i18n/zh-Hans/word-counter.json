@@ -1,0 +1,13 @@
+{
+  "words": "词数",
+  "characters": "字符数",
+  "noSpaces": "不含空格",
+  "sentences": "句子",
+  "paragraphs": "段落",
+  "reading": "阅读时间",
+  "speaking": "朗读时间",
+  "seconds": "{n} 秒",
+  "minutes": "{n} 分钟",
+  "placeholder": "开始输入或粘贴你的文本…",
+  "top": "最常用的词（中文至少 2 个字，其他至少 4 个字母）"
+}

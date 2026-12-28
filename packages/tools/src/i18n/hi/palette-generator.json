@@ -1,0 +1,16 @@
+{
+  "base": "मूल रंग",
+  "type": "या कोई भी CSS रंग टाइप करें",
+  "random": "↻ कोई भी",
+  "complementary": "पूरक",
+  "analogous": "आस-पास के",
+  "triadic": "त्रिक",
+  "split": "विभाजित",
+  "tetradic": "चतुष्क",
+  "monochrome": "एक रंग",
+  "invalid": "यह ऐसा रंग नहीं है जिसे मैं पढ़ सकूँ।",
+  "scales": "शेड स्केल (OKLCH, चमक के बराबर क़दम)",
+  "copyShade": "{step} · {color} (कॉपी करने के लिए क्लिक करें)",
+  "cssVariables": "CSS वेरिएबल",
+  "name": "पैलेट का नाम"
+}

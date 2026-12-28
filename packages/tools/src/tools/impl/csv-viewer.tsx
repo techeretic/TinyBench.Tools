@@ -2,7 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { MARKS, tu } from '../../components/ui';
 import { Button, Checkbox, Dropzone, ErrorText, Field, KV, Note, Panel, Row, Segmented, Stack, Stat, StatGrid, downloadBlob, formatBytes } from '../../components/ds';
 import { columnStats, compareCells, decimalComma, exportRows, headerNames, toNumber, type ExportFormat } from '../../lib/csv';
-import { messages, number } from '../../i18n';
+import { commas, messages, number } from '../../i18n';
 import en from '../../i18n/en/csv-viewer';
 import type { ErrorReply } from '../../i18n/errors';
 import { errorText } from '../../i18n/error-text';
@@ -227,7 +227,7 @@ export default function CsvViewer() {
                     [t('sum'), fmtNum(stats.sum!)],
                   ] as [string, string][] : []),
                   ...(stats.type === 'date' ? [[t('earliestLatest'), `${stats.min} / ${stats.max}`]] as [string, string][] : []),
-                  [t('common'), stats.top.length ? stats.top.map(([v, n]) => `${v} (${number(n)})`).join(', ') : '—'],
+                  [t('common'), stats.top.length ? commas(stats.top.map(([v, n]) => `${v} (${number(n)})`)) : '—'],
                 ]} />
               )}
               {!!stats?.notNumbers && <Note>{t('notNumbers', { n: stats.notNumbers })}</Note>}

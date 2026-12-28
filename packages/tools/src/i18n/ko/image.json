@@ -1,0 +1,17 @@
+{
+  "cannotEncode": "이 브라우저는 {type} 형식으로 인코딩할 수 없어요",
+  "drop": "여기에 이미지를 놓거나 <u>찾아보기</u>",
+  "dropPhoto": "사진을 놓거나 <u>찾아보기</u>",
+  "dropAnother": "{name}: 다른 파일을 놓거나 <u>찾아보기</u>",
+  "unreadable": "이미지를 읽을 수 없었어요. 이 브라우저가 해당 형식을 지원하지 않을 수 있어요.",
+  "notAnImage": "파일을 이미지로 열 수 없었어요.",
+  "notAnImageNamed": "이미지로 열 수 없었어요: {name}",
+  "unreadableNamed": "읽을 수 없었어요: {name}. 이 브라우저가 해당 형식을 지원하지 않을 수 있어요.",
+  "tooBig": "이 브라우저는 그 크기의 이미지를 만들 수 없었어요.",
+  "noImages": "이미지 파일이 아니에요.",
+  "failed": "문제가 생겼어요: {message}",
+  "background": "배경",
+  "photoUnreadable": "읽을 수 없었어요: {name}. JPEG, PNG, WebP 사진을 고르세요.",
+  "photos": "사진",
+  "show": "{name} 보기"
+}

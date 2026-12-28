@@ -1,0 +1,23 @@
+{
+  "unsupported": "此浏览器无法录音。请试试新版本的 Chrome、Edge、Firefox 或 Safari。",
+  "start": "开始录音",
+  "pause": "暂停",
+  "resume": "继续",
+  "stop": "停止",
+  "level": "输入音量",
+  "recording": "正在录音。",
+  "paused": "已暂停。",
+  "saved": "已保存 {name}，{time}。",
+  "microphone": "麦克风",
+  "defaultMic": "默认",
+  "micNumber": "麦克风 {number}",
+  "clean": "减少噪音和回声",
+  "note": "浏览器第一次会请求麦克风访问权限。音频在此设备上录制，绝不会上传。",
+  "keep": "关闭此标签页后，录音会丢失。请先下载你想保留的录音。",
+  "take": "录音 {number}",
+  "name": "录音名称",
+  "transcribe": "转成文字",
+  "removeNoise": "去除噪音",
+  "remove": "删除 {name}",
+  "wavFailed": "无法将此录音转换为 WAV。"
+}

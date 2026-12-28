@@ -1,0 +1,25 @@
+{
+  "drop": "拖放扫描的 PDF，或<u>选择文件</u>",
+  "dropReplace": {
+    "other": "{name}（{n} 页，{size}）：拖放另一个，或<u>选择文件</u>"
+  },
+  "skipText": "跳过已有文字的页面",
+  "run": "设为可搜索",
+  "stop": "停止",
+  "needsData": "请先下载上方的识别数据。",
+  "progress": "进度",
+  "reading": "正在读取第 {page} / {total} 页…",
+  "stopped": "已停止。没有保存任何内容。",
+  "read": {
+    "other": "已读取 {n} 页（{words}），用时 {seconds} 秒。"
+  },
+  "words": {
+    "other": "{n} 个词"
+  },
+  "skipped": {
+    "other": "有 {n} 页已有文字，保持原样。"
+  },
+  "looksSame": "页面看起来完全相同；文字以不可见的方式添加在其后，因此你可以搜索、选择和复制。",
+  "download": "下载 PDF（{size}）",
+  "fileName": "{name}-searchable.pdf"
+}

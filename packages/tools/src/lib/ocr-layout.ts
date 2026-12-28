@@ -1,5 +1,7 @@
 // Layout of OCR results (TOOL-109): words → lines → text, paragraphs and tables. No browser APIs.
 
+import { countWords } from './words';
+
 export interface Word { text: string; confidence: number; left: number; top: number; right: number; bottom: number; lineStart: boolean; lineEnd: boolean }
 export interface Line { words: Word[]; left: number; top: number; right: number; bottom: number }
 
@@ -48,15 +50,51 @@ function rows(lines: Line[]): { line: Line; parts: Line[] }[] {
   return out.sort((a, b) => a.line.top - b.line.top);
 }
 
+const HAN_KANA = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+/** Chinese and Japanese characters and the punctuation written with them. */
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff00-\uffef“”‘’…—·]/u;
+const HANGUL_END = /\p{Script=Hangul}$/u, HANGUL_START = /^\p{Script=Hangul}/u;
+
+/**
+ * The gap from which two pieces of Korean on a line are two words, in line heights. The engine takes
+ * many syllables for words. Real spaces are clearly wider, but how wide depends on the font, so the
+ * line's gaps are split where the two groups are the most even.
+ */
+function koreanSpace(line: Word[], height: number): number {
+  const gaps = line.slice(1).flatMap((w, i) => (HANGUL_START.test(w.text) ? [Math.max(0, (w.left - line[i].right) / height)] : [])).sort((a, b) => a - b);
+  const mean = (a: number[]) => a.reduce((n, x) => n + x, 0) / a.length;
+  const spread = (a: number[]) => { const m = mean(a); return a.reduce((n, x) => n + (x - m) ** 2, 0); };
+  let best = 0.26, least = Infinity;
+  for (let i = 1; i < gaps.length; i++) {
+    const low = gaps.slice(0, i), high = gaps.slice(i), all = spread(low) + spread(high);
+    // Two groups only when they are apart: otherwise the line has one kind of gap, and a usual width decides.
+    if (all < least && mean(high) - mean(low) > 0.15 && mean(high) > 0.22) { least = all; best = (low[i - 1] + high[0]) / 2; }
+  }
+  return Math.min(best, 0.4);
+}
+
+/** Words of a line as text. The engine splits Chinese, Japanese and Korean into pieces: those go back together. */
+export function joinWords(words: Word[], line = words): string {
+  const height = Math.max(...line.map((w) => w.bottom)) - Math.min(...line.map((w) => w.top)) || 1;
+  let space: number | undefined;
+  return words.reduce((out, w, i) => {
+    if (!i) return w.text;
+    const before = words[i - 1], a = before.text.at(-1)!, b = w.text[0];
+    const cjk = CJK.test(a) && CJK.test(b) && HAN_KANA.test(before.text + w.text + (words[i - 2]?.text ?? '') + (words[i + 1]?.text ?? ''));
+    const korean = !cjk && HANGUL_END.test(before.text) && HANGUL_START.test(w.text) && (w.left - before.right) / height < (space ??= koreanSpace(line, height));
+    return out + (cjk || korean ? '' : ' ') + w.text;
+  }, '');
+}
+
 /** A row's cells, split where the space between words is a column gap. */
 function cells(line: Line, gap: number): string[] {
   const out: string[] = [];
-  let cell: string[] = [];
+  let cell: Word[] = [];
   line.words.forEach((w, i) => {
-    if (i && w.left - line.words[i - 1].right > gap) { out.push(cell.join(' ')); cell = []; }
-    cell.push(w.text);
+    if (i && w.left - line.words[i - 1].right > gap) { out.push(joinWords(cell, line.words)); cell = []; }
+    cell.push(w);
   });
-  out.push(cell.join(' '));
+  out.push(joinWords(cell, line.words));
   return out;
 }
 
@@ -81,7 +119,7 @@ export function findTable(lines: Line[]): Table | null {
   if (best.length < 2) return null;
   // Table cells are short; two columns of running text (an article) are not a table.
   const cellsAll = best.flatMap((r) => r.cells);
-  if (cellsAll.reduce((n, c) => n + c.split(' ').length, 0) / cellsAll.length > 4) return null;
+  if (cellsAll.reduce((n, c) => n + countWords(c), 0) / cellsAll.length > 4) return null;
   return { rows: best.map((r) => r.cells), lines: new Set(best.flatMap((r) => r.parts)), top: best[0].top };
 }
 
@@ -91,7 +129,7 @@ function plain(lines: Line[]): string {
   let out = '';
   lines.forEach((l, i) => {
     if (i) out += l.top - lines[i - 1].top > pitch * 1.6 || l.top < lines[i - 1].top ? '\n\n' : '\n';
-    out += l.words.map((w) => w.text).join(' ');
+    out += joinWords(l.words);
   });
   return out.trim();
 }

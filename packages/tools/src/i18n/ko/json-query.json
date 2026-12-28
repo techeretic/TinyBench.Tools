@@ -1,0 +1,21 @@
+{
+  "query": "JSONPath 쿼리",
+  "authors": "모든 저자",
+  "prices": "모든 가격",
+  "cheap": "저렴한 책 제목",
+  "isbn": "ISBN이 있는 책",
+  "last": "마지막 책",
+  "firstTwo": "처음 두 권",
+  "regex": "정규식 필터",
+  "everything": "store의 모든 것",
+  "paste": "여기에 JSON을 붙여 넣거나 .json 파일을 놓으세요",
+  "badJsonAt": "유효한 JSON이 아니에요: {reason}, {line}행 {column}열.",
+  "badJson": "유효한 JSON이 아니에요.",
+  "noMatches": "일치 항목 없음",
+  "values": "값",
+  "paths": "경로",
+  "copyJson": "JSON 복사",
+  "copyPath": "이 경로 복사",
+  "pathCopied": "경로 복사됨",
+  "first": "목록에는 처음 {shown}개만 표시돼요. 아래 JSON에는 {total}개가 모두 있어요."
+}

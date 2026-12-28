@@ -4,6 +4,7 @@ import DOMPurify from 'dompurify';
 import { CopyButton, downloadBlob, Segmented, tu } from '../../components/ui';
 import { Button, Fixed, Note, Row, Stack } from '../../components/ds';
 import { blockRemote } from '../../lib/remote-content';
+import { countWords } from '../../lib/words';
 import { toolsConfig } from '../../config';
 import { messages } from '../../i18n';
 import en from '../../i18n/en/markdown-editor';
@@ -36,7 +37,7 @@ export default function MarkdownEditor() {
   // The preview contacts no other site until asked to. What is copied or downloaded keeps its images.
   const [allowed, setAllowed] = useState<ReadonlySet<string>>(new Set());
   const preview = useMemo(() => blockRemote(html, allowed), [html, allowed]);
-  const words = md.trim() ? md.trim().split(/\s+/).length : 0;
+  const words = countWords(md);
   const title = (/^#\s+(.+)$/m.exec(md)?.[1] ?? t('untitled')).trim();
   const fileBase = title.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || t('untitled');
 

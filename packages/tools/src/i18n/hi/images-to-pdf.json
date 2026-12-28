@@ -1,0 +1,22 @@
+{
+  "drop": "यहाँ JPG, PNG या WebP इमेज छोड़ें, या <u>चुनें</u>",
+  "pageSize": "पेज का साइज़",
+  "letter": "Letter",
+  "fit": "इमेज के अनुसार",
+  "orientation": "दिशा",
+  "auto": "अपने आप",
+  "portrait": "खड़ा",
+  "landscape": "आड़ा",
+  "margin": "मार्जिन",
+  "marginNone": "कोई नहीं",
+  "marginSmall": "छोटा",
+  "marginLarge": "बड़ा",
+  "images": {
+    "one": "{n} इमेज",
+    "other": "{n} इमेज"
+  },
+  "create": "PDF बनाएँ",
+  "creating": "बन रही है…",
+  "fileName": "images.pdf",
+  "unreadable": "एक इमेज नहीं पढ़ी जा सकी: {reason}"
+}

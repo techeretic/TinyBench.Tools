@@ -1,0 +1,18 @@
+{
+  "requirements": "JPEG 上传要求",
+  "drop": "把照片拖放到这里，或<u>选择文件</u>",
+  "dropAnother": "{name}，或<u>选择文件</u>",
+  "maxWidth": "最大宽度（px）",
+  "maxHeight": "最大高度（px，可选）",
+  "maxSize": "文件大小低于（KB，1 KB = 1000 字节）",
+  "keepExif": "保留原 JPEG 的 EXIF 信息，包括 GPS（如有）",
+  "prepare": "生成 JPEG",
+  "preparing": "正在生成…",
+  "withGps": "{w} × {h} px · {bytes} 字节 · 有 GPS",
+  "withoutGps": "{w} × {h} px · {bytes} 字节 · 无 GPS",
+  "download": "下载 JPEG",
+  "notMet": "导出的文件不符合所选要求。",
+  "tooStrict": "请提高文件大小上限或去除照片信息，然后重试。",
+  "failed": "无法处理这张照片。",
+  "file": "{name}-upload.jpg"
+}

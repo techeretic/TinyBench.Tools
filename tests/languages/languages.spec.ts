@@ -117,11 +117,13 @@ test.describe('built pages', () => {
   });
 
   test('matching by language and script', () => {
-    const codes = ['en', 'es', 'pt-BR', 'zh-Hans'];
+    const codes = ['en', 'es', 'pt-BR', 'hi', 'mr', 'zh-Hans', 'ko'];
     expect(preferred(['es-MX', 'en'], codes)).toBe('es');
     expect(preferred(['pt-PT'], codes)).toBe('pt-BR');
     expect(preferred(['zh-CN'], codes)).toBe('zh-Hans');
     expect(preferred(['zh-TW'], codes)).toBeUndefined();
+    expect(preferred(['mr-IN', 'hi-IN'], codes)).toBe('mr');
+    expect(preferred(['ko-KR'], codes)).toBe('ko');
     expect(preferred(['zh-TW', 'en-GB'], codes)).toBe('en');
     expect(preferred(['ja', '*'], codes)).toBeUndefined();
   });

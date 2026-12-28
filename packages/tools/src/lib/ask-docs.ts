@@ -3,6 +3,7 @@
 // The pure parts (chunking, scoring, prompts) have no browser APIs and are unit-tested in Node.
 import type { ModelSession } from './ai-runtime';
 import type { WordPiece } from './tokenizers';
+import { spans, wordsOf } from './words';
 
 export interface Passage {
   doc: number;
@@ -20,16 +21,16 @@ const WORDS = 120, OVERLAP = 30;
  * is whole in one of them. Breaks are moved to the nearest sentence end when one is close.
  */
 export function chunk(text: string, where: Omit<Passage, 'text'>, lineOffsets?: number[]): Passage[] {
-  const words = [...text.matchAll(/\S+/g)];
+  const words = spans(text);
   if (!words.length) return [];
   const out: Passage[] = [];
   let start = 0;
   while (start < words.length) {
     let end = Math.min(words.length, start + WORDS);
     if (end < words.length) {
-      for (let k = end; k > end - 25 && k > start + 40; k--) if (/[.!?:;]["')\]]?$/.test(words[k - 1][0])) { end = k; break; }
+      for (let k = end; k > end - 25 && k > start + 40; k--) if (/[.!?:;。！？：；।]["'”’」)\]]?$/.test(words[k - 1].text)) { end = k; break; }
     }
-    const from = words[start].index!, to = words[end - 1].index! + words[end - 1][0].length;
+    const from = words[start].index, to = words[end - 1].index + words[end - 1].text.length;
     const p: Passage = { ...where, text: text.slice(from, to).replace(/\s+/g, ' ') };
     if (lineOffsets) p.line = lineAt(lineOffsets, from);
     out.push(p);
@@ -50,7 +51,7 @@ function lineAt(starts: number[], offset: number) {
 // ---- Scoring -------------------------------------------------------------------------------
 
 const STOP = new Set('a an and are as at be but by can do does for from has have how i if in is it its of on or so than that the their there this to was were what when where which who why will with you your'.split(' '));
-export const terms = (s: string) => [...new Set((s.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}'-]*/gu) ?? []).filter((w) => !STOP.has(w) && w.length > 1))];
+export const terms = (s: string) => [...new Set(wordsOf(s.toLowerCase()).map((w) => w.replace(/^['’-]+/, '')).filter((w) => !STOP.has(w) && w.length > 1))];
 
 /**
  * Best passages for a question: cosine similarity of the embeddings, plus a small bonus for
@@ -71,7 +72,7 @@ export function rank(q: Float32Array, qText: string, passages: Passage[], vecs: 
 
 /** Splits text into plain and matched parts, for highlighting the question's words. */
 export function highlight(text: string, query: string): { text: string; hit: boolean }[] {
-  const t = terms(query).filter((w) => w.length > 2).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const t = terms(query).filter((w) => w.length > 2 || /[\p{Script=Han}\p{Script=Hangul}]/u.test(w)).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   if (!t.length) return [{ text, hit: false }];
   // split() with a capture group puts the matches at the odd indexes.
   return text.split(new RegExp(`(${t.join('|')})`, 'giu')).map((part, i) => ({ text: part, hit: i % 2 === 1 })).filter((p) => p.text);

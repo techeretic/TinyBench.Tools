@@ -1,0 +1,42 @@
+{
+  "quick": "빠르게(작은 모델)",
+  "fine": "섬세한 가장자리(WebGPU 필요)",
+  "quickNote": "모든 기기에서 작동하고, 사진 한 장에 약 1초 걸려요. 머리카락과 털 주변의 가장자리는 조금 부드러워요.",
+  "fineNote": "머리카락, 털, 세부 주변의 가장자리가 더 선명해요. 브라우저가 쓸 수 있는 그래픽 칩(WebGPU)이 필요해요.",
+  "drop": "여기에 사진을 놓거나 <u>찾아보기</u>",
+  "dropMore": {
+    "other": "이미지 {n}개 추가됨: 더 놓거나 <u>찾아보기</u>"
+  },
+  "run": "배경 제거",
+  "runMany": {
+    "other": "배경 제거(사진 {n}장)"
+  },
+  "removing": "배경 제거 중: {done}/{total}…",
+  "fineFailed": "이 기기의 그래픽 칩에서 “섬세한 가장자리”를 시작할 수 없었어요. “빠르게”를 쓰세요.",
+  "noMemory": "이 모델을 쓰기에 기기의 메모리가 부족해요. “빠르게”를 써 보세요.",
+  "result": "배경을 제거한 {name}",
+  "compare": "전/후",
+  "afterShare": "{percent}% 처리 후",
+  "hardness": "가장자리 선명도",
+  "shift": "가장자리 넓히기 또는 줄이기",
+  "transparent": "투명",
+  "blurred": "흐린 사진",
+  "image": "이미지",
+  "backgroundColor": "배경색",
+  "blur": "흐림",
+  "dropBackground": "배경 이미지를 놓거나 <u>찾아보기</u>",
+  "dropAnotherBackground": "배경 이미지 선택됨: 다른 파일을 놓거나 <u>찾아보기</u>",
+  "backgroundUnreadable": "배경 이미지를 읽을 수 없었어요.",
+  "scaled": "이 사진은 {w}×{h}예요. 휴대폰을 포함한 모든 브라우저가 그릴 수 있는 가장 큰 크기인 {newW}×{newH} 크기로 저장돼요.",
+  "downloadAll": {
+    "other": "모두 다운로드({n}개, ZIP)"
+  },
+  "sendOne": "이 도구로 보내기:",
+  "sendMany": "이 도구로 보내기:",
+  "toResizer": "이미지 크기 조절",
+  "toCompressor": "이미지 압축",
+  "usedQuick": "빠르게",
+  "usedFine": "섬세한 가장자리",
+  "resultFile": "{name}.no-background.{ext}",
+  "zipFile": "no-background.zip"
+}

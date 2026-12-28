@@ -15,7 +15,7 @@
     "build:selfhost": "astro build && node scripts/build-sw.mjs",
     "prebuild:selfhost": "node scripts/offline-tiers.mjs >/dev/null && tools-assets public",
     "prebuild:langs": "tools-assets public",
-    "build:langs": "PUBLIC_TB_LANGS=es,pt-BR,de,fr PUBLIC_TB_TEST_LANG=1 PUBLIC_TB_REPO_PUBLIC=1 astro build --outDir dist-langs && TB_DIST=dist-langs node scripts/build-sw.mjs",
+    "build:langs": "PUBLIC_TB_LANGS=es,pt-BR,de,fr,hi,mr,zh-Hans,ko PUBLIC_TB_TEST_LANG=1 PUBLIC_TB_REPO_PUBLIC=1 astro build --outDir dist-langs && TB_DIST=dist-langs node scripts/build-sw.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "icons": "node scripts/make-icons.mjs",

@@ -1,0 +1,8 @@
+{
+  "drop": "把 PDF 文件拖放到这里，或<u>选择文件</u>。数量不限。",
+  "merge": "合并 PDF",
+  "merging": "正在合并…",
+  "fileName": "merged.pdf",
+  "again": "再次下载（{size}）",
+  "unreadable": "请移除无法读取的文件后再继续。"
+}

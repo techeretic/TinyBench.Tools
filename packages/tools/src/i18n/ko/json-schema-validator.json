@@ -1,0 +1,31 @@
+{
+  "mode": "모드",
+  "validate": "JSON 검사",
+  "generate": "스키마 생성",
+  "draft": "드래프트",
+  "draft7": "Draft 7",
+  "auto": "자동({draft})",
+  "formats": "형식 검사(이메일, 날짜, URI…)",
+  "schema": "스키마",
+  "data": "JSON 데이터",
+  "valid": "유효함: JSON이 스키마에 맞아요(드래프트 {version}).",
+  "invalid": {
+    "other": "<b>유효하지 않음:</b> 문제 {n}개(드래프트 {version})."
+  },
+  "show": "데이터에서 보기",
+  "at": "{line}행:{column}",
+  "document": "문서",
+  "inSchema": "(스키마 {path})",
+  "note": "이 검사기는 공식 JSON Schema 테스트 모음으로 테스트했어요. 다른 스키마를 가리키는 $ref는 붙여 넣은 스키마 안을 가리킬 때 작동해요. 아무것도 다운로드하지 않아요.",
+  "samples": "예시 JSON",
+  "samplesHint": "문서 하나 또는 예시 문서의 배열.",
+  "each": "최상위 배열의 각 항목이 하나의 예시",
+  "required": "필수: 모든 예시에 있는 필드",
+  "detectFormats": "형식 감지",
+  "enums": "반복되는 값에 enum 쓰기",
+  "closed": "추가 속성 금지",
+  "title": "제목(선택 사항)",
+  "output": "스키마(2020-12)",
+  "noSamples": "배열이 비어 있어서 참고할 예시가 없어요.",
+  "tryIt": "이 스키마로 예시 검사하기"
+}

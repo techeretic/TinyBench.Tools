@@ -1,0 +1,18 @@
+{
+  "howMany": "किती",
+  "paragraphs": "परिच्छेद",
+  "sentences": "वाक्ये",
+  "words": "शब्द",
+  "classic": "“Lorem ipsum…” ने सुरू करा",
+  "wrap": "<p> मध्ये ठेवा",
+  "wordCount": {
+    "one": "{n} शब्द",
+    "other": "{n} शब्द"
+  },
+  "characterCount": {
+    "one": "{n} अक्षर",
+    "other": "{n} अक्षरे"
+  },
+  "regenerate": "पुन्हा तयार करा",
+  "text": "तयार केलेला मजकूर"
+}

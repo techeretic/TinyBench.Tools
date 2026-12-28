@@ -1,0 +1,19 @@
+{
+  "text": "워터마크 텍스트",
+  "confidential": "대외비",
+  "draft": "초안",
+  "copy": "사본",
+  "sample": "견본",
+  "doNotCopy": "복사 금지",
+  "layout": "배치",
+  "centered": "가운데",
+  "tiled": "반복",
+  "angle": "각도",
+  "opacity": "불투명도: {percent}%",
+  "save": {
+    "other": "{n}개 페이지에 워터마크 넣기"
+  },
+  "saving": "넣는 중…",
+  "preview": "워터마크를 넣은 페이지 미리보기",
+  "fileName": "{name}-watermarked.pdf"
+}

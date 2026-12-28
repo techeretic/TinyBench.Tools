@@ -61,22 +61,28 @@ test.describe('message helper', () => {
     expect(languageName('es')).toBe('Spanisch');
     speak('ko');
     expect(languageName('en')).toBe('영어');
+    // Marathi pages have the digits 0 to 9, like the numbers people type and copy.
+    speak('mr');
+    expect(number(1234567.5)).toBe('12,34,567.5');
+    speak('hi');
+    expect(number(1234567.5)).toBe('12,34,567.5');
   });
 
   test('typed numbers: either decimal sign, and never another number', () => {
     const same = { '1.5': 1.5, '1,5': 1.5, '12,50': 12.5, ',5': 0.5, '5,': 5, '0,125': 0.125, '-3,2': -3.2, '\u22123.2': -3.2, '1,234.5': 1234.5, '1.234,5': 1234.5, '1 234,5': 1234.5, '1\u202f234,5': 1234.5, '1’234.50': 1234.5, '1,234,567': 1234567, '1.234.567': 1234567, '12,34,567': 1234567, '1234.567': 1234.567, '1234,567': 1234.567, '1.5e3': 1500, '1,5E-3': 0.0015, '1.234e3': 1234, ' 42 ': 42 };
     const unclear = ['', '-', ',', 'x', '1,2,3', '1.2.3', '1,234.5.6', '12 50', '1.23,456', '12,34.567,8', '1-2', '3 km', 'Infinity', 'NaN'];
-    for (const language of ['en', 'es', 'pt-BR', 'fr', 'de']) {
+    for (const language of ['en', 'es', 'pt-BR', 'fr', 'de', 'hi', 'mr', 'zh-Hans', 'ko']) {
+      const point = !['es', 'pt-BR', 'fr', 'de'].includes(language);
       speak(language);
       for (const [typed, n] of Object.entries(same)) expect(parseNumber(typed), `${typed} in ${language}`).toBe(n);
       for (const typed of unclear) expect(parseNumber(typed), `"${typed}" in ${language}`).toBeNaN();
       // What the page writes is read back as the same number.
       for (const n of [0, 0.1, 1234.5, 1.234, 1234567.891, 0.000001, 8.8755]) for (const text of [plainNumber(n), number(n, { maximumFractionDigits: 10 })]) expect(parseNumber(text), `${text} in ${language}`).toBe(n);
       // The one that can mean two things.
-      expect(parseNumber('1.234')).toBe(language === 'en' ? 1.234 : 1234);
-      expect(parseNumber('1,234')).toBe(language === 'en' ? 1234 : 1.234);
+      expect(parseNumber('1.234')).toBe(point ? 1.234 : 1234);
+      expect(parseNumber('1,234')).toBe(point ? 1234 : 1.234);
       // With an exponent a comma that might group thousands is not guessed: 1234 or 1234000.
-      expect(parseNumber('1,234e3'), language).toEqual(language === 'en' ? NaN : 1234);
+      expect(parseNumber('1,234e3'), language).toEqual(point ? NaN : 1234);
     }
   });
 

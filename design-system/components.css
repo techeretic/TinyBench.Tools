@@ -90,7 +90,8 @@ a:hover { text-decoration-thickness: 2px; }
 .tb-side-tool { display: flex; align-items: center; min-height: 40px; padding: 0 var(--space-5) 0 46px; font-size: 0.95rem; font-weight: 500; color: var(--color-text); text-decoration: none; }
 .tb-side-tool:hover { text-decoration: underline; }
 .tb-side-tool[aria-current='page'] { font-weight: 700; background: var(--color-surface); }
-.tb-side-tool[aria-current='page']::after { content: ''; margin-left: auto; width: 8px; height: 8px; background: var(--color-text); }
+.tb-side-tool .tb-new { flex: none; margin-right: var(--space-2); }
+.tb-side-tool[aria-current='page']::after { content: ''; flex: none; margin-left: auto; width: 8px; height: 8px; background: var(--color-text); }
 .tb-side-foot { margin-top: auto; padding: var(--space-4) var(--space-5); border-top: var(--tb-rule) solid var(--color-text); font-size: var(--text-sm); font-weight: 600; }
 
 /* Search trigger (header and side panel) */

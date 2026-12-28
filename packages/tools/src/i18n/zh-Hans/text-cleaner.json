@@ -1,0 +1,30 @@
+{
+  "sample": "  香蕉  \n苹果\n\n葡萄\n樱桃   派\n苹果\n<b>粗体</b> “引号”\n",
+  "trim": "去除每行首尾空格",
+  "spaces": "合并重复的空格",
+  "empty": "去除空行",
+  "dedupe": "去除重复行",
+  "dedupeCase": "…忽略大小写",
+  "html": "去除 HTML 标签",
+  "quotes": "将弯引号改为直引号",
+  "sort": "按 A→Z 排序",
+  "sortDesc": "按 Z→A 排序",
+  "reverse": "反转行的顺序",
+  "number": "给行编号",
+  "find": "查找",
+  "optional": "可选",
+  "replaceWith": "替换为",
+  "groups": "用 $1 表示分组",
+  "regex": "正则",
+  "input": {
+    "other": "输入 · {n} 行"
+  },
+  "result": {
+    "other": "结果 · {n} 行"
+  },
+  "replaced": {
+    "other": "已替换 {n} 处"
+  },
+  "resultLabel": "结果",
+  "useResult": "将结果用作输入"
+}

@@ -1,0 +1,15 @@
+{
+  "preview": "그라디언트 미리보기",
+  "stopAt": "{pos}% 위치의 색상",
+  "linear": "선형",
+  "radial": "방사형",
+  "conic": "원뿔형",
+  "angle": "각도",
+  "circle": "원",
+  "ellipse": "타원",
+  "stopColor": "지점 색상",
+  "position": "위치",
+  "add": "+ 색상 추가",
+  "remove": "색상 제거",
+  "reverse": "⇄ 뒤집기"
+}

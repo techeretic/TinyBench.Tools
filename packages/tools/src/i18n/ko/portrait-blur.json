@@ -1,0 +1,22 @@
+{
+  "subject": "피사체 가장자리 선명하게(“배경 제거”의 소형 모델을 추가해요)",
+  "strength": "흐림 강도",
+  "falloff": "감쇠",
+  "showPhoto": "사진 보기",
+  "showDepth": "깊이 맵 보기",
+  "autoFocus": "자동 초점",
+  "needsModel": "시작하려면 위에서 깊이 모델을 다운로드하세요.",
+  "scaled": "휴대폰에서 편집할 수 있는 크기보다 큰 사진이라 {w} × {h} px로 저장돼요.",
+  "estimating": "깊이 추정 중…",
+  "finding": "피사체 찾는 중…",
+  "ready": "이 기기에서 {seconds}초 만에 깊이를 계산했어요. 사진을 탭해 선명하게 남길 곳을 고르세요.",
+  "depthFailed": "깊이를 추정할 수 없었어요: {message}",
+  "rendering": "전체 크기로 만드는 중…",
+  "saved": "{w} × {h} px로 저장했어요. 만드는 데 {seconds}초 걸렸어요.",
+  "saveFailed": "사진을 저장할 수 없었어요: {message}",
+  "depthPicture": "깊이 맵: 가까울수록 밝음",
+  "blurredPicture": "배경을 흐리게 한 사진. 한 지점을 골라 초점을 맞추세요",
+  "photo": "사진",
+  "about": "깊이 모델: 8비트 가중치를 쓰는 공개 모델(Apache-2.0)로, 이 기기에서 실행돼요. 사진은 기기를 절대 벗어나지 않아요.",
+  "portraitFile": "{name}-portrait.{ext}"
+}

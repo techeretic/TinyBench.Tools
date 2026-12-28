@@ -1,0 +1,20 @@
+{
+  "drop": "이미지를 놓거나 붙여 넣거나 <u>찾아보기</u>",
+  "dropAnother": "{name}: 다른 이미지를 놓거나 붙여 넣거나 <u>찾아보기</u>",
+  "image": "이미지. 포인터를 움직이거나 화살표 키(Shift를 누르면 10픽셀씩)를 쓴 다음, 클릭하거나 Enter를 눌러 색상을 고르세요.",
+  "at": "위치 {x}, {y}",
+  "pick": "이 색상 고르기",
+  "copyHex": "hex 복사",
+  "scaled": "이 이미지는 커서 색상을 추출할 수 있게 {w}×{h} 크기로 줄였어요.",
+  "picked": "고른 색상",
+  "copyAll": "모두 복사",
+  "pickedColors": "고른 색상",
+  "mainColors": "주요 색상",
+  "count": "색상 수",
+  "colors": {
+    "other": "색상 {n}개"
+  },
+  "add": "고른 색상에 {color} 추가",
+  "cssVariables": "CSS 변수",
+  "file": "palette.{ext}"
+}

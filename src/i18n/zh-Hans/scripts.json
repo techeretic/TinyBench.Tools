@@ -1,0 +1,20 @@
+{
+  "bytesOne": "字节",
+  "bytesOther": "字节",
+  "online": "在线",
+  "offline": "已离线，仍可使用",
+  "iosShare": "点按“共享”。如果没看到，先点按 •••。",
+  "iosAdd": "选择“添加到主屏幕”。",
+  "iosDone": "如果有“作为网页 App 打开”，请将其打开，然后点按“添加”。",
+  "foxMenu": "打开浏览器菜单（⋮）。",
+  "foxInstall": "选择“安装”或“添加到主屏幕”。",
+  "foxNo": "在 Windows 上，新版 Firefox 可以把此页面添加到任务栏：请在地址栏中查找图标。",
+  "foxBookmark": "没有图标？把此页面加入书签即可。大多数工具打开过一次后就能离线使用。",
+  "foxOther": "或者在 Chrome、Edge 或 Safari 中打开 TinyBench 来安装。",
+  "safariMenu": "打开“文件”菜单。",
+  "safariDock": "选择“添加到程序坞”。",
+  "safariDone": "点击“添加”。",
+  "menu": "打开浏览器菜单（⋮ 或 …）。",
+  "menuInstall": "选择“安装 TinyBench”，或“投放、保存和分享”→“将网页作为应用安装”。",
+  "menuHave": "如果没看到，TinyBench 可能已经安装：请在你的应用中查找。"
+}

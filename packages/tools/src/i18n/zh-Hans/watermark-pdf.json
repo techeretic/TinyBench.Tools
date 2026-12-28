@@ -1,0 +1,19 @@
+{
+  "text": "水印文字",
+  "confidential": "机密",
+  "draft": "草稿",
+  "copy": "副本",
+  "sample": "样本",
+  "doNotCopy": "禁止复制",
+  "layout": "布局",
+  "centered": "居中",
+  "tiled": "平铺",
+  "angle": "角度",
+  "opacity": "不透明度：{percent}%",
+  "save": {
+    "other": "为 {n} 页添加水印"
+  },
+  "saving": "正在添加…",
+  "preview": "添加水印后的页面预览",
+  "fileName": "{name}-watermarked.pdf"
+}

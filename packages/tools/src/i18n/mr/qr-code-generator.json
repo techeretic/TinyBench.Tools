@@ -1,0 +1,23 @@
+{
+  "link": "लिंक / मजकूर",
+  "wifi": "वाय-फाय",
+  "linkLabel": "लिंक किंवा मजकूर",
+  "ssid": "नेटवर्कचे नाव (SSID)",
+  "security": "सुरक्षा",
+  "none": "नाही",
+  "password": "पासवर्ड",
+  "hidden": "लपवलेले नेटवर्क",
+  "foreground": "कोडचा रंग",
+  "background": "बॅकग्राउंड",
+  "correction": "एरर करेक्शन",
+  "low": "कमी (7%)",
+  "medium": "मध्यम (15%)",
+  "quartile": "चतुर्थांश (25%)",
+  "high": "उच्च (30%)",
+  "size": "PNG आकार: {pixels}px",
+  "preview": "QR कोडचा प्रीव्ह्यू",
+  "empty": "कोड बनवण्यासाठी काहीतरी टाका",
+  "downloadPng": "PNG डाउनलोड करा",
+  "downloadSvg": "SVG डाउनलोड करा",
+  "fileName": "qr-code"
+}

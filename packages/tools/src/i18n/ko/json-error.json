@@ -1,0 +1,19 @@
+{
+  "unexpectedChar": "예상하지 못한 문자",
+  "openString": "닫히지 않은 문자열",
+  "lineBreak": "문자열 안의 줄 바꿈",
+  "controlChar": "문자열 안의 제어 문자",
+  "badUnicode": "잘못된 \\u 이스케이프",
+  "badEscape": "잘못된 이스케이프",
+  "badNumber": "잘못된 숫자",
+  "unexpectedEnd": "JSON이 갑자기 끝남",
+  "trailingComma": "끝에 남은 쉼표",
+  "quoteNames": "이름에는 큰따옴표를 쓰세요",
+  "quoteStrings": "문자열에는 큰따옴표를 쓰세요",
+  "expectedName": "따옴표로 묶은 이름이 필요함",
+  "expectedColon": "“:” 필요",
+  "expectedCommaBrace": "“,” 또는 “}” 필요",
+  "expectedCommaBracket": "“,” 또는 “]” 필요",
+  "textAfter": "JSON 뒤에 예상하지 못한 텍스트",
+  "at": "{reason}({line}행 {column}열)"
+}

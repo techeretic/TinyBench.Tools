@@ -1,0 +1,14 @@
+{
+  "emptySchema": "스키마가 비어 있어요.",
+  "emptyData": "JSON 데이터가 비어 있어요.",
+  "emptySamples": "예시 JSON이 비어 있어요.",
+  "badSchema": "스키마가 유효한 JSON이 아니에요: {reason}({line}행 {column}열).",
+  "badData": "JSON 데이터가 유효한 JSON이 아니에요: {reason}({line}행 {column}열).",
+  "badSamples": "예시 JSON이 유효한 JSON이 아니에요: {reason}({line}행 {column}열).",
+  "unknownDraft": "스키마가 {uri} 규격을 따른다고 하는데, 이 도구가 모르는 규격이에요. 위에서 드래프트를 골라 그 기준으로 검사하세요.",
+  "invalid": "스키마가 유효하지 않아요: {reason}",
+  "notIncluded": "스키마가 포함되지 않은 다른 스키마를 참조해요. 스키마는 절대 다운로드하지 않아요. 필요한 부분을 이 스키마의 $defs 아래에 복사하세요.",
+  "notIncludedUri": "스키마가 포함되지 않은 다른 스키마를 참조해요({uri}). 스키마는 절대 다운로드하지 않아요. 필요한 부분을 이 스키마의 $defs 아래에 복사하세요.",
+  "rules": "스키마가 드래프트의 규칙을 따르지 않아요. 키워드와 값을 확인하세요.",
+  "unusable": "스키마를 쓸 수 없었어요: {reason}"
+}

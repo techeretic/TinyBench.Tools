@@ -15,8 +15,8 @@ export function compile(rule: Rule, escapes: boolean): RegExp {
   let src = rule.regex ? find : escapeRe(find);
   let flags = 'g' + (rule.matchCase ? '' : 'i');
   if (rule.wholeWord) {
-    // Word = letters, digits and underscore in any script, so "café" and "naïve" work.
-    src = `(?<![\\p{L}\\p{N}_])(?:${src})(?![\\p{L}\\p{N}_])`;
+    // Word = letters with their marks, digits and underscore in any script, so "café", "naïve" and "हिंदी" work.
+    src = `(?<![\\p{L}\\p{M}\\p{N}_])(?:${src})(?![\\p{L}\\p{M}\\p{N}_])`;
     flags += 'u';
   } else if (rule.regex) {
     flags += 'u';

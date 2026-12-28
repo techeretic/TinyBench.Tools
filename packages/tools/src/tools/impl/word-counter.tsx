@@ -2,26 +2,30 @@ import { useMemo, useState } from 'react';
 import { Panel, Stack } from '../../components/ds';
 import { messages, number } from '../../i18n';
 import en from '../../i18n/en/word-counter';
+import { wordsOf } from '../../lib/words';
 
 const t = messages('word-counter', en);
 
 const fmtMin = (m: number) => (m < 1 ? t('seconds', { n: Math.max(1, Math.round(m * 60)) }) : t('minutes', { n: Math.round(m) }));
 
+/** In Chinese and Korean, two characters are already a word like "menu" or "weather". */
+const SHORT_WORDS = /[\p{Script=Han}\p{Script=Hangul}]/u;
+
 export default function WordCounter() {
   const [text, setText] = useState('');
   const s = useMemo(() => {
     const trimmed = text.trim();
-    const words = trimmed ? (trimmed.match(/[\p{L}\p{N}'’-]+/gu) ?? []) : [];
+    const words = wordsOf(trimmed);
     const freq = new Map<string, number>();
     for (const w of words) {
       const k = w.toLowerCase();
-      if (k.length > 3) freq.set(k, (freq.get(k) ?? 0) + 1);
+      if (k.length > (SHORT_WORDS.test(k) ? 1 : 3)) freq.set(k, (freq.get(k) ?? 0) + 1);
     }
     return {
       words: words.length,
       chars: [...text].length,
       charsNoSpace: [...text.replace(/\s/g, '')].length,
-      sentences: trimmed ? (trimmed.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g) ?? []).length : 0,
+      sentences: trimmed ? (trimmed.match(/[^.!?…。！？।॥]+[.!?…。！？।॥]+|[^.!?…。！？।॥]+$/g) ?? []).length : 0,
       paragraphs: trimmed ? trimmed.split(/\n\s*\n/).filter((p) => p.trim()).length : 0,
       lines: text ? text.split('\n').length : 0,
       reading: words.length / 238,

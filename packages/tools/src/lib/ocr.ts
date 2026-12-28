@@ -38,7 +38,8 @@ export function defaultOcrLanguage(): string {
 
 function packFor(language: string): string {
   const tag = language.toLowerCase();
-  const two: Record<string, string> = { ar: 'ara', bg: 'bul', cs: 'ces', da: 'dan', de: 'deu', el: 'ell', fa: 'fas', fi: 'fin', fr: 'fra', he: 'heb', hi: 'hin', hr: 'hrv', hu: 'hun', hy: 'hye', id: 'ind', it: 'ita', ja: 'jpn', ko: 'kor', nl: 'nld', nb: 'nor', no: 'nor', pl: 'pol', pt: 'por', ro: 'ron', ru: 'rus', sk: 'slk', es: 'spa', sr: 'srp', sv: 'swe', th: 'tha', tr: 'tur', uk: 'ukr', vi: 'vie' };
+  // Marathi has no pack of its own here; Hindi's reads the same letters.
+  const two: Record<string, string> = { ar: 'ara', bg: 'bul', cs: 'ces', da: 'dan', de: 'deu', el: 'ell', fa: 'fas', fi: 'fin', fr: 'fra', he: 'heb', hi: 'hin', hr: 'hrv', hu: 'hun', hy: 'hye', id: 'ind', it: 'ita', ja: 'jpn', ko: 'kor', mr: 'hin', nl: 'nld', nb: 'nor', no: 'nor', pl: 'pol', pt: 'por', ro: 'ron', ru: 'rus', sk: 'slk', es: 'spa', sr: 'srp', sv: 'swe', th: 'tha', tr: 'tur', uk: 'ukr', vi: 'vie' };
   if (tag.startsWith('zh')) return /tw|hk|hant/.test(tag) ? 'chi_tra' : 'chi_sim';
   return two[tag.slice(0, 2)] ?? 'eng';
 }

@@ -3,6 +3,7 @@ import Icon from '../../components/Icon';
 import { CopyButton, downloadBlob, DropText, Dropzone, tu } from '../../components/ui';
 import { baseName, loadPdfLib, openPdf } from '../../lib/pdf';
 import { itemsToText, type TextItem } from '../../lib/pdf-text';
+import { countWords } from '../../lib/words';
 import { Button, Checkbox, Row, Stack } from '../../components/ds';
 import { messages } from '../../i18n';
 import { withMessages } from '../../i18n/load';
@@ -46,7 +47,7 @@ export default function PdfToText() {
   };
 
   const text = useMemo(() => pages.map((p, i) => (markers ? `${t('marker', { page: i + 1 })}\n${p}` : p)).join('\n\n'), [pages, markers]);
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const words = countWords(text);
   const empty = pages.length > 0 && pages.every((p) => !p.trim());
   const scanned = pages.map((p, i) => (p.trim() ? 0 : i + 1)).filter(Boolean);
   const hits = useMemo(() => {

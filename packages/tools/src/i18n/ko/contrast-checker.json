@@ -1,0 +1,18 @@
+{
+  "textColor": "텍스트 색상",
+  "backgroundColor": "배경색",
+  "pick": "{label}: 색상 선택",
+  "swap": "서로 바꾸기",
+  "large": "큰 제목 텍스트",
+  "body": "일반 본문은 이렇게 보여요. 다람쥐 헌 쳇바퀴에 타고파.",
+  "invalid": "유효한 색상 두 개를 입력하세요.",
+  "ratio": "명도 대비",
+  "pass": "통과",
+  "fail": "미달",
+  "aaNormal": "AA · 일반 텍스트({ratio})",
+  "aaLarge": "AA · 큰 텍스트({ratio})",
+  "aaaNormal": "AAA · 일반 텍스트({ratio})",
+  "aaaLarge": "AAA · 큰 텍스트({ratio})",
+  "ui": "UI 요소({ratio})",
+  "note": "큰 텍스트는 최소 {regular}px 보통 굵기나 {bold}px 굵은 글씨를 뜻해요. 투명도는 무시돼요."
+}

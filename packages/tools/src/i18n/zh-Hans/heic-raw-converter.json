@@ -1,0 +1,49 @@
+{
+  "drop": "拖放手机的 HEIC 照片或相机的 RAW 文件，或<u>选择文件</u>",
+  "dropMore": {
+    "other": "{n} 张照片：继续拖放，或<u>选择文件</u>"
+  },
+  "notOurs": {
+    "other": "{names} 不是 HEIC 或 RAW 文件。JPEG、PNG 和 WebP 请使用“图片格式转换”。"
+  },
+  "convertTo": "转换为",
+  "quality": "质量",
+  "keepExif": "保留 EXIF（相机、日期、设置）",
+  "dropGps": "去除位置",
+  "avifNote": "AVIF 文件保存时不含 EXIF。",
+  "development": "RAW 冲洗",
+  "whiteBalance": "白平衡",
+  "asShot": "拍摄时设置",
+  "auto": "自动",
+  "daylight": "日光",
+  "exposure": "曝光",
+  "half": "一半尺寸（快约 4 倍）",
+  "decoders": "HEIC 解码器（2 MB）和 RAW 解码器（1.5 MB）会在文件首次需要时下载，之后可离线使用。两者都是开源的（LGPL），并在此设备上运行：不会上传任何内容。",
+  "photos": "照片",
+  "ready": "就绪",
+  "converting": "正在转换…",
+  "result": "{name}：{w} × {h}，{size}。",
+  "resultCamera": "{name}：{w} × {h}，{size}，{camera}。",
+  "exif-kept": "已保留 EXIF。",
+  "exif-kept-gps": "已保留 EXIF（包括位置）。",
+  "exif-kept-no-gps": "已保留 EXIF，去除了位置。",
+  "exif-none": "原文件没有 EXIF。",
+  "exif-unsupported": "AVIF：未保留 EXIF。",
+  "exif-removed": "已去除 EXIF。",
+  "preview": "RAW 解码器尚未完全支持这款相机，因此使用了文件中相机自带的 JPEG；RAW 冲洗设置对它不起作用。",
+  "downloadItem": "下载 {name}",
+  "convertOne": "转换并下载",
+  "convertAll": {
+    "other": "全部转换 {n} 张（ZIP）"
+  },
+  "zipName": "converted-photos.zip",
+  "done": {
+    "other": "已用 {seconds} 秒转换 {done} / {n} 张照片。"
+  },
+  "failed": {
+    "other": "有 {n} 个文件无法转换：请看列表。"
+  },
+  "scaled": {
+    "other": "{n} 张已缩小到 1600 万像素，这是此设备能处理的上限。"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "empty": "没有可读取的 XML。",
+  "notWellFormed": "XML 格式不正确。",
+  "unknownPrefix": "“{expression}”中有未知的命名空间前缀。此文档中的前缀：{prefixes}。",
+  "unknownPrefixNone": "“{expression}”中有未知的命名空间前缀。此文档中的前缀：无。",
+  "badXPath": "这不是有效的 XPath 表达式。"
+}

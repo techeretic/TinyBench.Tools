@@ -1,0 +1,39 @@
+{
+  "intro": "在任何需要隐藏的内容上画黑框。保存时，有黑框的每一页都会重建为图片，黑框直接融入其中，因此被隐藏的文字和图片会从文件中消失，而不只是被盖住。",
+  "find": "查找要涂黑的文字",
+  "findExample": "姓名、号码或词语",
+  "boxAll": "框选所有匹配",
+  "searching": "正在搜索…",
+  "boxedOnPage": {
+    "other": "已在第 {page} 页框选 {n} 处匹配。保存前请逐一检查。"
+  },
+  "boxedOnPages": {
+    "other": "已在第 {pages} 页框选 {n} 处匹配。保存前请逐一检查。"
+  },
+  "noMatches": "文本层中没有匹配。扫描页没有可搜索的文字：请改为画框。",
+  "fromFindPersonalInfo": {
+    "other": "已在“查找个人信息”找到的个人信息上放置 {n} 个框。保存前请逐一检查，并按需添加或移除。"
+  },
+  "boxes": {
+    "other": "此页 {n} 个框，共 {total} 个"
+  },
+  "clearPage": "清除此页",
+  "pageLabel": "第 {page} 页。拖动可绘制涂黑框。",
+  "boxLabel": "涂黑框。方向键移动，Alt 加方向键调整大小，Delete 移除。",
+  "removeBox": "移除框",
+  "pagesWithBoxes": "有框的页面：",
+  "quality": "涂黑页面的质量",
+  "standard": "标准（{dpi} dpi）",
+  "high": "高（{dpi} dpi）",
+  "print": "打印（{dpi} dpi）",
+  "save": "保存涂黑后的 PDF",
+  "preparing": "正在准备…",
+  "savingPage": "第 {page} / {total} 页…",
+  "another": "打开另一个 PDF",
+  "note": "有框的页面会变成图片，因此其中的文字不能再选择或搜索。没有框的页面会原样保留。文件的标题、作者和其他信息不会被复制。",
+  "saved": {
+    "other": "已保存。已涂黑 {n} 页；{size}。"
+  },
+  "saveFailed": "无法保存涂黑后的 PDF。",
+  "fileName": "{name}-redacted.pdf"
+}

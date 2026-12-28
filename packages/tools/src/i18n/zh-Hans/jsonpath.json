@@ -1,0 +1,32 @@
+{
+  "expected": "应为“{what}”。",
+  "expectedEither": "应为“{a}”或“{b}”。",
+  "spaceBefore": "$ 前面不允许有空格。",
+  "start": "JSONPath 查询以 $ 开头。",
+  "spaceAfter": "末尾不允许有空格。",
+  "unexpected": "意外的“{what}”。",
+  "afterDots": "“..”后面应为名称、* 或 [。",
+  "afterDot": "“.”后面应为名称或 *。",
+  "selector": "应为名称、索引、切片、* 或 ? 过滤器。",
+  "indexZeros": "索引不能有前导零，也不能是 -0。",
+  "indexRange": "索引超出范围。",
+  "openString": "字符串没有结束。",
+  "badEscape": "{escape} 转义有误。",
+  "surrogate": "{escape} 转义中有未配对的代理项。",
+  "unknownEscape": "未知的转义 {escape}。",
+  "controlChar": "字符串中的控制字符必须转义。",
+  "notWhat": "“!”后面必须是查询、函数或 (…)。",
+  "notCompare": "“!”不能对比较取反；请用括号括起来：{example}。",
+  "returnsValue": "{call} 返回一个值；请对它进行比较，例如 {example}。",
+  "literalAlone": "单独的字面值不是判断；请将它与某个值比较。",
+  "notSingular": "只有单一查询（每一步一个名称或索引）才能比较。",
+  "isTest": "{call} 是判断，不是值，所以不能比较。",
+  "numberZeros": "数字不能有前导零。",
+  "unknownFunction": "未知的函数 {call}。可用：{names}。",
+  "takesQuery": "{call} 需要一个查询。",
+  "arguments": {
+    "other": "{call} 需要 {n} 个参数。"
+  },
+  "inFilter": "过滤器中有意外的“{what}”。",
+  "filterEnd": "过滤器提前结束。"
+}

@@ -1,0 +1,14 @@
+{
+  "encode": "인코딩",
+  "decode": "디코딩",
+  "whole": "전체 URL({signs} 유지)",
+  "plus": "+를 공백으로 읽기",
+  "input": "입력",
+  "output": "출력",
+  "malformed": "퍼센트 인코딩이 잘못됐어요.",
+  "parts": "URL 구성 요소",
+  "protocol": "프로토콜",
+  "host": "호스트",
+  "path": "경로",
+  "hash": "해시"
+}

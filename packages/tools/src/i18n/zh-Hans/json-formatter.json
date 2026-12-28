@@ -1,0 +1,12 @@
+{
+  "spaces": {
+    "other": "{n} 个空格"
+  },
+  "tab": "制表符",
+  "minify": "压缩",
+  "sortKeys": "键排序",
+  "validate": "用 schema 校验",
+  "input": "输入",
+  "output": "输出",
+  "outputValid": "输出 <ok>· 有效的 JSON</ok>"
+}

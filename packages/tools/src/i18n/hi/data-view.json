@@ -1,0 +1,27 @@
+{
+  "jsonResponse": "JSON रिस्पॉन्स",
+  "matches": {
+    "one": "{n} मेल",
+    "other": "{n} मेल"
+  },
+  "items": {
+    "one": "{n} आइटम",
+    "other": "{n} आइटम"
+  },
+  "keys": {
+    "one": "{n} कुंजी",
+    "other": "{n} कुंजियाँ"
+  },
+  "showMore": "बाकी {left} में से {more} और दिखाएँ",
+  "name": "नाम",
+  "value": "मान",
+  "rowOn": "{table} पंक्ति {row} चालू",
+  "rowName": "{table} पंक्ति {row} का नाम",
+  "rowValue": "{table} पंक्ति {row} का मान",
+  "rowRemove": "{table} पंक्ति {row} हटाएँ",
+  "noArguments": "यह टूल कोई आर्ग्युमेंट नहीं लेता।",
+  "badJson": "अभी मान्य JSON नहीं है।",
+  "addItem": "+ {name} जोड़ें",
+  "copyCode": "कोड कॉपी करें",
+  "plainCode": "text"
+}

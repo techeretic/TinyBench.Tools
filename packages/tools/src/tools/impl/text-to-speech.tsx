@@ -15,6 +15,7 @@ import en from '../../i18n/en/text-to-speech';
 import { SAMPLE_RATE, sentences, wav } from '../../lib/tts';
 import { languageName, messages } from '../../i18n';
 import { detect } from '../../lib/translate';
+import { countWords } from '../../lib/words';
 import { errorText } from '../../i18n/error-text';
 
 const t = messages('text-to-speech', en);
@@ -176,7 +177,7 @@ export default function TextToSpeech() {
 
   const lang = useMemo(() => (text.trim().length > 20 ? detect(text) : null), [text]);
   const notEnglish = engine === 'natural' && lang && lang !== 'en';
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const words = countWords(text);
 
   // Browser voices, best match for the text's language first.
   const sortedVoices = useMemo(() => {

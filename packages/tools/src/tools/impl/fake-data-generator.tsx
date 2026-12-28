@@ -6,7 +6,7 @@ import { zipFiles } from '../../lib/pdf';
 import { openInTool } from '../../lib/handoff';
 import { toolsConfig } from '../../config';
 import { DEFAULT_SHAPE, EXT, fromJsonSchema, fromTypeScript, KINDS, LOCALES, MAX_ROWS, MIME, target, type Field as F, type Format, type Kind, type Shape, type Table, type Value } from '../../lib/fake-data';
-import { messages, number } from '../../i18n';
+import { commas, messages, number } from '../../i18n';
 import { errorReply } from '../../i18n/errors';
 import { errorText } from '../../i18n/error-text';
 import { jsonProblem } from '../../lib/json-error';
@@ -185,7 +185,7 @@ export default function FakeDataGenerator() {
         {error && <ErrorText>{error}</ErrorText>}
         {result && (
           <>
-            <OkText><span role="status" data-testid="fd-summary">{t('summary', { tables: result.tables.map((x) => t('rowsOf', { rows: x.count, table: x.name })).join(', '), size: formatBytes(total), seconds: number(result.ms / 1000, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) })}</span></OkText>
+            <OkText><span role="status" data-testid="fd-summary">{t('summary', { tables: commas(result.tables.map((x) => t('rowsOf', { rows: x.count, table: x.name }))), size: formatBytes(total), seconds: number(result.ms / 1000, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) })}</span></OkText>
             <Row>
               <Button variant="primary" onClick={download}>{result.tables.length === 1 ? tu('downloadAs', { format: `${result.tables[0].name}.${EXT[result.format]}` }) : tu('downloadZip')}</Button>
               {total < 1_000_000 && <CopyButton text={result.tables.map((t) => t.text).join('\n')} />}

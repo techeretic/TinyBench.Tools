@@ -1,0 +1,10 @@
+{
+  "v4": "v4(무작위)",
+  "v7": "v7(시간순)",
+  "howMany": "개수",
+  "uppercase": "대문자",
+  "noDashes": "하이픈 없음",
+  "generate": "생성",
+  "copyAll": "모두 복사",
+  "generated": "생성된 UUID"
+}

@@ -1,0 +1,28 @@
+{
+  "position": "위치",
+  "back": "◀ 1프레임 뒤로",
+  "forward": "1프레임 앞으로 ▶",
+  "parts": "남길 부분",
+  "part": "부분 {number}",
+  "from": "시작",
+  "to": "끝",
+  "partStart": "부분 {number} 시작(초)",
+  "partEnd": "부분 {number} 끝(초)",
+  "setTo": "{time} 넣기",
+  "removePart": "부분 {number} 제거",
+  "add": "부분 추가",
+  "kept": "{total} 중 {kept} 남김",
+  "keptParts": {
+    "other": "{total} 중 {kept} 남김, {n}개 부분을 이어 붙임"
+  },
+  "rotate": "회전",
+  "noTurn": "회전 안 함",
+  "cutting": "자르는 방식",
+  "exact": "정확하게(다시 인코딩)",
+  "fast": "빠르게, 화질 손실 없음",
+  "exactNote": "고른 프레임에서 정확히 잘라요. 남긴 동영상은 높은 품질로 다시 인코딩돼요.",
+  "fastNote": "다시 인코딩하지 않고 동영상을 복사해요. 바로 끝나고 손실이 없지만, 시작 지점이 가장 가까운 키 프레임까지 앞당겨져요(최대 몇 초).",
+  "trim": "동영상 다듬기",
+  "join": "자르고 이어 붙이기",
+  "suffix": "-trimmed"
+}

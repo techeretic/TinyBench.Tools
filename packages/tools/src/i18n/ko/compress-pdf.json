@@ -1,0 +1,18 @@
+{
+  "lossless": "무손실",
+  "losslessNote": "파일 구조를 다시 써요. 텍스트를 계속 선택할 수 있어요. 조금 줄어들어요.",
+  "balanced": "균형",
+  "balancedNote": "페이지가 150 DPI 이미지가 돼요. 스캔과 사진에 좋아요.",
+  "strong": "강하게",
+  "strongNote": "110 DPI 이미지예요. 더 작고 화면에서는 여전히 읽을 수 있어요.",
+  "extreme": "최대",
+  "extremeNote": "72 DPI 이미지예요. 가장 작고, 글자가 흐려질 수 있어요.",
+  "grayscale": "회색조로 변환(더 작게)",
+  "imageNote": "참고: 이미지로 만드는 수준에서는 텍스트를 선택할 수 없고, 링크와 폼 필드가 제거돼요.",
+  "compress": "PDF 압축",
+  "rewriting": "다시 쓰는 중…",
+  "compressing": "{page}/{total}페이지 압축 중…",
+  "fileName": "{name}-compressed.pdf",
+  "alreadyLossless": "이 PDF는 이 수준에서 이미 충분히 작아요. “균형”이나 “강하게”를 써 보세요.",
+  "alreadySmall": "이 PDF는 이 수준에서 이미 충분히 작아요. 더 강한 수준을 쓰거나 원본을 그대로 두세요."
+}

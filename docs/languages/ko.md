@@ -21,7 +21,11 @@ every page.
 | browser | 브라우저 |
 | file | 파일 |
 | drop (a file) | 놓기 |
-| browse (for a file) | 선택 |
+| browse (for a file) | 찾아보기 |
+| text | 텍스트 |
+| image / photo | 이미지 / 사진 |
+| page | 페이지 |
+| save | 저장 |
 | offline | 오프라인 |
 | settings | 설정 |
 | favorites | 즐겨찾기 |
@@ -38,3 +42,7 @@ its English name.
 
 - Endings depend on the sound before them, so don't attach 을/를 or 이/가 to a value: write "파일 이름: {name}", or use a noun in between, "{name} 파일을".
 - Spaces as in standard Korean: "PDF 병합".
+- Counting words stay with the number: "{n}개", "{n}페이지", "사진 {n}장".
+- No space before a bracket: "다시 다운로드({size})".
+- Lines break between words only. `design-system/scripts.css` takes care of that.
+- Translate has no Korean model. Text recognition and Transcribe do know Korean.

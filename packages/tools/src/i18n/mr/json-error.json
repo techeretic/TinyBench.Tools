@@ -1,0 +1,19 @@
+{
+  "unexpectedChar": "अनपेक्षित अक्षर",
+  "openString": "स्ट्रिंग बंद केलेली नाही",
+  "lineBreak": "स्ट्रिंगच्या आत नवीन ओळ",
+  "controlChar": "स्ट्रिंगच्या आत कंट्रोल कॅरेक्टर",
+  "badUnicode": "चुकीचे \\u एस्केप",
+  "badEscape": "चुकीचे एस्केप",
+  "badNumber": "चुकीची संख्या",
+  "unexpectedEnd": "JSON अचानक संपले",
+  "trailingComma": "शेवटी जास्तीचा स्वल्पविराम",
+  "quoteNames": "नावांसाठी दुहेरी अवतरण वापरा",
+  "quoteStrings": "स्ट्रिंगसाठी दुहेरी अवतरण वापरा",
+  "expectedName": "अवतरणात नाव हवे",
+  "expectedColon": "“:” हवे",
+  "expectedCommaBrace": "“,” किंवा “}” हवे",
+  "expectedCommaBracket": "“,” किंवा “]” हवे",
+  "textAfter": "JSON नंतर अनपेक्षित मजकूर",
+  "at": "{reason} (ओळ {line}, स्तंभ {column})"
+}

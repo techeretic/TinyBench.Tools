@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as R
 import { Button, Dropzone, ErrorText, Fixed, IconButton, Note, OkText, Panel, Row, Stack, downloadBlob, formatBytes } from '../../components/ds';
 import { baseName, openPdf, pdfBlob, renderPage, type PdfHandle } from '../../lib/pdf';
 import { DropText, tu } from '../../components/ui';
-import { messages } from '../../i18n';
+import { commas, messages } from '../../i18n';
 import en from '../../i18n/en/redact-pdf';
 import pdfEn from '../../i18n/en/pdf';
 import { boxId, findMatches, redact, type Box } from '../../lib/redact';
@@ -151,7 +151,7 @@ export default function RedactPdf() {
         if (m.length) { next.set(p, [...(next.get(p) ?? []), ...m]); count += m.length; pages.push(p); }
       }
       setBoxes(next);
-      setFound(!count ? t('noMatches') : pages.length === 1 ? t('boxedOnPage', { n: count, page: pages[0] }) : t('boxedOnPages', { n: count, pages: pages.join(', ') }));
+      setFound(!count ? t('noMatches') : pages.length === 1 ? t('boxedOnPage', { n: count, page: pages[0] }) : t('boxedOnPages', { n: count, pages: commas(pages) }));
       if (pages.length && !pages.includes(pageNo)) setPageNo(pages[0]);
     } finally { setBusy(''); }
   };

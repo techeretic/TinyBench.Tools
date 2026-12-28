@@ -1,0 +1,7 @@
+{
+  "notCurl": "请以“{command}”开头。",
+  "noUrl": "命令中没有找到 URL。",
+  "ignored": "已忽略选项 {option}",
+  "bodyFile": "正文来自文件 {file}，此页面无法读取：请用其内容替换 {value}。",
+  "fileParts": "文件上传（{option}）会变成占位符：请在代码中选择文件。"
+}

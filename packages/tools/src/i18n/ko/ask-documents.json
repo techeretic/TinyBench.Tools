@@ -1,0 +1,40 @@
+{
+  "english": "<b>검색은 영어에서 가장 잘 돼요.</b> 검색 모델은 영어 텍스트로 학습했고 TinyBench가 AI에 영어로 지시하므로, 다른 언어의 문서에서는 구절을 놓치거나 영어로 답할 수 있어요.",
+  "drop": "PDF, 텍스트, Markdown 파일을 놓거나 <u>찾아보기</u>",
+  "dropMore": {
+    "other": "문서 {n}개 추가됨: 더 놓거나 <u>찾아보기</u>"
+  },
+  "wrongType": "PDF, 텍스트, Markdown 파일을 고르세요.",
+  "progress": "진행률",
+  "reading": "읽는 중: {name}…",
+  "indexing": {
+    "other": "구절 {n}개의 색인을 만드는 중…"
+  },
+  "indexed": {
+    "other": "구절 {n}개의 색인을 {seconds}초 만에 만들었어요."
+  },
+  "documents": "문서",
+  "withPages": {
+    "other": "{name} · {n}페이지"
+  },
+  "needModel": "문서의 색인을 만들려면 위에서 검색 모델을 다운로드하세요.",
+  "scanned": "{name}:",
+  "answerWith": "답변 방식",
+  "searchOnly": "검색만",
+  "local": "이 기기에서 AI 실행",
+  "provider": "내 AI 제공업체",
+  "searchNote": "질문과 가장 잘 맞는 구절을 페이지와 함께 보여 줘요. 더 다운로드할 것은 없어요.",
+  "sends": "질문, 일치하는 구절 몇 개, 구절이 나온 파일 이름과 페이지 또는 줄 번호",
+  "question": "질문",
+  "placeholder": "…에 대해 뭐라고 나와 있나요?",
+  "search": "검색",
+  "ask": "질문하기",
+  "addFirst": "질문하려면 문서와 검색 모델을 추가하세요.",
+  "starting": "언어 모델을 시작하는 중…",
+  "thinking": "생각하는 중…",
+  "answeredBy": "답변: {provider}",
+  "bestMatches": "가장 잘 맞는 구절",
+  "sources": "출처",
+  "onPage": "{name}, {page}페이지",
+  "onLine": "{name}, {line}번째 줄"
+}

@@ -1,0 +1,33 @@
+{
+  "languages": "<b>不支持中文、葡萄牙语和韩语。</b>此工具可在英语、西班牙语、法语、德语和印地语之间翻译，也可从日语翻译。",
+  "from": "从",
+  "to": "到",
+  "detect": "检测语言",
+  "detected": "检测（{language}）",
+  "swap": "交换语言",
+  "same": "文本已经是{language}。请选择其他目标语言。",
+  "unavailable": "暂不支持从{from}到{to}。",
+  "through": "这对语言没有直接的模型，因此文本会经由英语转译：使用两个模型，各下载一次。",
+  "translate": "翻译",
+  "text": "文本",
+  "aFile": "文件",
+  "textIn": "文本（{language}）",
+  "typeHere": "输入或粘贴要翻译的文本",
+  "translation": "译文（{language}）",
+  "appearsHere": "译文会显示在这里",
+  "drop": "拖放 .txt、.md、.srt 或 .vtt 文件，或<u>选择文件</u>",
+  "dropAnother": "{name}：拖放另一个，或<u>选择文件</u>",
+  "wrongType": "请选择 .txt、.md、.srt 或 .vtt 文件。",
+  "subtitlesKept": "字幕：字幕编号和时间保持原样；只翻译文字。",
+  "markdownKept": "Markdown：代码、链接和格式保持原样；只翻译文字。",
+  "textKept": "文本：换行保持原样。",
+  "starting": "正在启动翻译模型…",
+  "notStarted": "无法启动翻译模型。",
+  "translating": "正在翻译",
+  "stopped": "已停止。",
+  "done": {
+    "other": "{n} 段，用时 {seconds} 秒，在此设备上完成。"
+  },
+  "translatedFile": "翻译后的文件",
+  "about": "翻译模型：OPUS-MT，赫尔辛基大学（Apache-2.0；英语到德语为 CC-BY-4.0）。机器翻译可能出错：重要内容请核对。"
+}

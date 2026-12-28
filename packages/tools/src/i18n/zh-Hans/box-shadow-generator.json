@@ -1,0 +1,15 @@
+{
+  "preview": "预览",
+  "layers": "图层：",
+  "add": "+ 添加",
+  "x": "X 偏移",
+  "y": "Y 偏移",
+  "blur": "模糊",
+  "spread": "扩展",
+  "opacity": "不透明度",
+  "inset": "内阴影",
+  "page": "页面",
+  "box": "方框",
+  "radius": "圆角",
+  "px": "{n}px"
+}

@@ -111,7 +111,14 @@ test.describe('languages (#129)', () => {
     'pt-BR': ['FATURA', 'Nº da fatura', 'Emissão', 'CLIENTE', 'Descrição', 'Preço unitário', 'Desconto (7,5%)', 'Imposto (8,875%)', 'Total a pagar', 'OBSERVAÇÕES', '31 de dez. de 2026', '2,5'],
     fr: ['FACTURE', 'N° de facture', 'Émise le', 'FACTURER À', 'Description', 'Prix unitaire', 'Remise (7,5 %)', 'Taxe (8,875 %)', 'Total à payer', 'NOTES', '31 déc. 2026', '2,5'],
     de: ['RECHNUNG', 'Rechnungsnr.', 'Datum', 'RECHNUNG AN', 'Beschreibung', 'Einzelpreis', 'Rabatt (7,5 %)', 'Steuer (8,875 %)', 'Gesamtbetrag', 'HINWEISE', '31. Dez. 2026', '2,5'],
+    // Only words whose signs are read back in the order they are written: a PDF keeps them in the order they are drawn.
+    hi: ['इनवॉइस', 'जारी', 'मात्रा', 'छूट (7.5%)', 'टैक्स (8.875%)', 'कुल देय', '2.5'],
+    mr: ['इनव्हॉइस', 'सवलत (7.5%)', 'कर (8.875%)', 'एकूण देय', '2.5'],
+    'zh-Hans': ['账单', '账单编号', '开具日期', '付款方', '说明', '单价', '折扣（7.5%）', '税费（8.875%）', '应付总额', '备注', '2026年12月31日', '2.5'],
+    ko: ['청구서', '청구서 번호', '발행일', '받는 사람', '설명', '단가', '할인(7.5%)', '세금(8.875%)', '총 청구 금액', '메모', '2026년 12월 31일', '2.5'],
   };
+  /** Reading a PDF back puts spaces between Chinese and Korean characters, and around signs. */
+  const joined = (language: string, s: string) => (['hi', 'mr', 'zh-Hans', 'ko'].includes(language) ? s.replace(/\s/g, '') : s);
   const spaces = (s: string) => s.replace(/\s+/g, ' ');
   const open = async (page: import('@playwright/test').Page, language: string) => {
     await page.goto(`/tools/invoice-generator/?lang=${language}`, { waitUntil: 'networkidle' });
@@ -135,12 +142,13 @@ test.describe('languages (#129)', () => {
       await expect(page.locator('#inv-no')).toHaveValue('INV-0041');
       await expect(page.locator('#inv-due')).toHaveValue('2026-12-31');
       await expect(page.locator('#inv-cur')).toHaveValue('USD');
-      await expect(page.getByTestId('inv-total')).toHaveText(new Intl.NumberFormat(language, { style: 'currency', currency: 'USD' }).format(total).replace(/\u202f/g, '\u00a0'));
+      await expect(page.getByTestId('inv-total')).toHaveText(new Intl.NumberFormat(language, { style: 'currency', currency: 'USD', numberingSystem: 'latn' }).format(total).replace(/\u202f/g, '\u00a0'));
       const text = await save(page);
-      for (const s of [...printed, 'INV-0041', 'Studio Nine', 'Portsmouth', 'GB 123', 'Due: website, Tax advice', 'Total due by bank transfer.']) expect(text).toContain(s);
-      expect(text).toContain(spaces(new Intl.NumberFormat(language, { style: 'currency', currency: 'USD' }).format(total)));
+      for (const s of [...printed, 'INV-0041', 'Studio Nine', 'Portsmouth', 'GB 123', 'Due: website, Tax advice', 'Total due by bank transfer.']) expect(joined(language, text)).toContain(joined(language, s));
+      expect(text).toContain(spaces(new Intl.NumberFormat(language, { style: 'currency', currency: 'USD', numberingSystem: 'latn' }).format(total)));
       if (language !== 'en') for (const s of words.en.filter((w) => !printed.includes(w))) expect(text.replace(old.notes, '').replace(old.items[0].desc, '')).not.toContain(s);
-      expect(fonts, 'the printed words need no extra font').toEqual([]);
+      if (['hi', 'mr', 'zh-Hans', 'ko'].includes(language)) expect(fonts.length, 'its letters come from our own fonts').toBeGreaterThan(0);
+      else expect(fonts, 'the printed words need no extra font').toEqual([]);
       // Leaving a field without changing it changes nothing.
       for (const id of ['#inv-tax', '#inv-disc', '#inv-no', '#inv-notes']) { await page.locator(id).focus(); await page.locator(id).blur(); }
       expect(await draft(page)).toEqual({ ...old, taxLabel: null, v: 2 });
@@ -169,9 +177,9 @@ test.describe('languages (#129)', () => {
     for (const language of Object.keys(words)) {
       await open(page, language);
       await expect(page.locator('#inv-taxl')).toHaveValue('Tax');
-      await expect(page.getByTestId('inv-total')).toHaveText(new Intl.NumberFormat(language, { style: 'currency', currency: 'EUR' }).format(2203.58).replace(/\u202f/g, '\u00a0'));
+      await expect(page.getByTestId('inv-total')).toHaveText(new Intl.NumberFormat(language, { style: 'currency', currency: 'EUR', numberingSystem: 'latn' }).format(2203.58).replace(/\u202f/g, '\u00a0'));
       expect(await draft(page)).toEqual(made);
-      expect(await save(page)).toMatch(/Übergröße für Mädchen.*Tax \(19/);
+      expect(await save(page)).toMatch(/Übergröße für Mädchen.*Tax ?[（(] ?19/);
     }
   });
 

@@ -1,0 +1,23 @@
+{
+  "link": "链接 / 文本",
+  "wifi": "Wi-Fi",
+  "linkLabel": "链接或文本",
+  "ssid": "网络名称（SSID）",
+  "security": "安全性",
+  "none": "无",
+  "password": "密码",
+  "hidden": "隐藏网络",
+  "foreground": "前景色",
+  "background": "背景色",
+  "correction": "纠错",
+  "low": "低（7%）",
+  "medium": "中（15%）",
+  "quartile": "较高（25%）",
+  "high": "高（30%）",
+  "size": "PNG 尺寸：{pixels}px",
+  "preview": "二维码预览",
+  "empty": "请输入要编码的内容",
+  "downloadPng": "下载 PNG",
+  "downloadSvg": "下载 SVG",
+  "fileName": "qr-code"
+}

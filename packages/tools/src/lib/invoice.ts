@@ -10,6 +10,7 @@ import { toolsConfig } from '../config';
 import { locale, messages, plainNumber } from '../i18n';
 import en from '../i18n/en/invoice-generator';
 import enUi from '../i18n/en/ui';
+import { spans } from './words';
 
 const t = messages('invoice-generator', en);
 const tUi = messages('ui', enUi);
@@ -137,8 +138,10 @@ async function wrap(c: Ctx, text: string, size: number, width: number, bold = fa
   const fits = async (s: string) => (await prepareText(c.doc, s, { bold })).width(size) <= width;
   for (const para of text.split(/\r?\n/)) {
     let line = '';
-    for (const word of para.split(/\s+/).filter(Boolean)) {
-      const cand = line ? `${line} ${word}` : word;
+    let end = 0;
+    for (const { index, text: word } of spans(para)) {
+      const cand = line ? `${line}${index > end ? ' ' : ''}${word}` : word; // no space between Chinese words
+      end = index + word.length;
       if (await fits(cand)) { line = cand; continue; }
       if (line) out.push(line);
       if (await fits(word)) { line = word; continue; }

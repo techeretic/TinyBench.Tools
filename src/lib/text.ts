@@ -33,5 +33,7 @@ export function html<C extends Catalog>(t: Translate<C>, key: keyof C & string, 
 export function listHtml(items: string[]): string {
   const { language } = toolsConfig();
   const list = new Intl.ListFormat(language === 'en' ? 'en-GB' : language); // en-GB: no comma before "and"
-  return list.formatToParts(items).map((p) => (p.type === 'element' ? p.value : esc(p.value))).join('');
+  const joined = list.formatToParts(items).map((p) => (p.type === 'element' ? p.value : esc(p.value))).join('');
+  // Chinese puts a space next to Latin letters: "API 测试和 MCP 服务器测试". Tags in between don't count.
+  return language === 'zh-Hans' ? joined.replace(/和(?=(?:<[^>]*>)*[A-Za-z0-9])/, '和 ') : joined;
 }
