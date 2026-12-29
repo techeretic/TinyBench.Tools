@@ -10,6 +10,8 @@
   "follow": "Acompanhe o andamento no GitHub (abre outro site)",
   "loading": "Carregando o fluxo…",
   "offline": "Funciona sem conexão. O site se salva para uso sem conexão na sua primeira visita, e os fluxos salvos ficam neste dispositivo.",
+  "yours": "Seus fluxos",
+  "yoursNote": "Salvos neste navegador, neste dispositivo. Sem conta, sem servidor.",
   "moreFlows": "Mais fluxos",
   "allFlows": "Todos os fluxos"
 }

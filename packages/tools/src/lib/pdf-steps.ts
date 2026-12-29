@@ -5,6 +5,7 @@
 import type { PDFDocument, PDFPage } from 'pdf-lib';
 import { toolsConfig } from '../config';
 import { canvasToBlob, loadPdfLib, openPdf, renderPage } from './pdf';
+import { itemsToText, type TextItem } from './pdf-text';
 import { drawTextVisual, hexToRgb, visualSize } from './pdf-stamp';
 import { prepareText } from './pdf-fonts';
 import { messages } from '../i18n';
@@ -187,4 +188,64 @@ export async function pdfToImages(data: ArrayBuffer, format: ImageFormat, dpi: n
     await doc.close();
   }
   return results;
+}
+
+/* ---------------- Images → PDF ---------------- */
+
+export type PageSize = 'fit' | 'a4' | 'letter';
+export type PageOrient = 'auto' | 'portrait' | 'landscape';
+export interface ImagesToPdfOpts { size: PageSize; orient: PageOrient; margin: number }
+const PAGE_SIZES: Record<Exclude<PageSize, 'fit'>, [number, number]> = { a4: [595.28, 841.89], letter: [612, 792] };
+
+/** JPEG or PNG bytes pdf-lib can embed, converting other formats via canvas. */
+async function toEmbeddable(file: Blob): Promise<{ bytes: ArrayBuffer; kind: 'jpg' | 'png' }> {
+  if (file.type === 'image/jpeg') return { bytes: await file.arrayBuffer(), kind: 'jpg' };
+  if (file.type === 'image/png') return { bytes: await file.arrayBuffer(), kind: 'png' };
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const c = document.createElement('canvas');
+  c.width = bmp.width; c.height = bmp.height;
+  c.getContext('2d')!.drawImage(bmp, 0, 0);
+  bmp.close();
+  return { bytes: await (await canvasToBlob(c, 'image/jpeg', 0.92)).arrayBuffer(), kind: 'jpg' };
+}
+
+/** One page per image, in order, like the Images to PDF tool. `shouldStop` is checked before each image. */
+export async function imagesToPdf(images: Blob[], o: ImagesToPdfOpts, shouldStop?: () => boolean): Promise<Uint8Array> {
+  const { PDFDocument } = await import('pdf-lib');
+  const doc = await PDFDocument.create();
+  for (const file of images) {
+    if (shouldStop?.()) break;
+    const { bytes, kind } = await toEmbeddable(file);
+    const img = kind === 'jpg' ? await doc.embedJpg(bytes) : await doc.embedPng(bytes);
+    const landscape = o.orient === 'landscape' || (o.orient === 'auto' && img.width > img.height);
+    let pw: number, ph: number;
+    if (o.size === 'fit') { pw = img.width + o.margin * 2; ph = img.height + o.margin * 2; }
+    else { const [a, b] = PAGE_SIZES[o.size]; [pw, ph] = landscape ? [b, a] : [a, b]; }
+    const k = Math.min((pw - o.margin * 2) / img.width, (ph - o.margin * 2) / img.height, o.size === 'fit' ? 1 : Infinity);
+    const w = img.width * k, h = img.height * k;
+    doc.addPage([pw, ph]).drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+  }
+  return doc.save();
+}
+
+/* ---------------- PDF → text ---------------- */
+
+/** The text of every page, like the PDF to Text tool. A scanned page gives ''. `onPage` fires before each page. */
+export async function pdfToText(data: ArrayBuffer, onPage?: (page: number, total: number) => void, shouldStop?: () => boolean): Promise<string[]> {
+  await loadPdfLib(data); // friendly locked/damaged errors before reading
+  const doc = await openPdf(data);
+  const out: string[] = [];
+  try {
+    for (let i = 1; i <= doc.numPages; i++) {
+      if (shouldStop?.()) break;
+      onPage?.(i, doc.numPages);
+      const page = await doc.getPage(i);
+      const tc = await page.getTextContent();
+      out.push(itemsToText(tc.items.filter((x) => 'str' in x) as TextItem[]));
+      page.cleanup();
+    }
+  } finally {
+    await doc.close();
+  }
+  return out;
 }

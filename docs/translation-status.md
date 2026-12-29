@@ -4,14 +4,14 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 ## Español (`es`)
 
-109 tools are translated.
+110 tools are translated.
 
 | Page or tool | |
 | --- | --- |
 | about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
-| flows | translated and checked by AI |
+| flows | translated |
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
@@ -28,7 +28,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| flow-builder | translated and checked by AI |
+| flow-builder | translated |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | json-schema-errors | translated and checked by AI |
@@ -154,17 +154,18 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | video-to-gif | translated and checked by AI |
 | image-flows | translated and checked by AI |
 | pdf-flows | translated and checked by AI |
+| make-your-own | translated |
 
 ## Português (Brasil) (`pt-BR`)
 
-109 tools are translated.
+110 tools are translated.
 
 | Page or tool | |
 | --- | --- |
 | about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
-| flows | translated and checked by AI |
+| flows | translated |
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
@@ -181,7 +182,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| flow-builder | translated and checked by AI |
+| flow-builder | translated |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | json-schema-errors | translated and checked by AI |
@@ -307,17 +308,18 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | video-to-gif | translated and checked by AI |
 | image-flows | translated and checked by AI |
 | pdf-flows | translated and checked by AI |
+| make-your-own | translated |
 
 ## Français (`fr`)
 
-109 tools are translated.
+110 tools are translated.
 
 | Page or tool | |
 | --- | --- |
 | about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
-| flows | translated and checked by AI |
+| flows | translated |
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
@@ -334,7 +336,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| flow-builder | translated and checked by AI |
+| flow-builder | translated |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | json-schema-errors | translated and checked by AI |
@@ -460,17 +462,18 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | video-to-gif | translated and checked by AI |
 | image-flows | translated and checked by AI |
 | pdf-flows | translated and checked by AI |
+| make-your-own | translated |
 
 ## Deutsch (`de`)
 
-109 tools are translated.
+110 tools are translated.
 
 | Page or tool | |
 | --- | --- |
 | about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
-| flows | translated and checked by AI |
+| flows | translated |
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
@@ -487,7 +490,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| flow-builder | translated and checked by AI |
+| flow-builder | translated |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | json-schema-errors | translated and checked by AI |
@@ -613,17 +616,18 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | video-to-gif | translated and checked by AI |
 | image-flows | translated and checked by AI |
 | pdf-flows | translated and checked by AI |
+| make-your-own | translated |
 
 ## हिन्दी (`hi`)
 
-109 tools are translated.
+110 tools are translated.
 
 | Page or tool | |
 | --- | --- |
 | about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
-| flows | translated and checked by AI |
+| flows | translated |
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
@@ -640,7 +644,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| flow-builder | translated and checked by AI |
+| flow-builder | translated |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | json-schema-errors | translated and checked by AI |
@@ -766,17 +770,18 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | video-to-gif | translated and checked by AI |
 | image-flows | translated and checked by AI |
 | pdf-flows | translated and checked by AI |
+| make-your-own | translated |
 
 ## मराठी (`mr`)
 
-109 tools are translated.
+110 tools are translated.
 
 | Page or tool | |
 | --- | --- |
 | about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
-| flows | translated and checked by AI |
+| flows | translated |
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
@@ -793,7 +798,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| flow-builder | translated and checked by AI |
+| flow-builder | translated |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | json-schema-errors | translated and checked by AI |
@@ -919,17 +924,18 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | video-to-gif | translated and checked by AI |
 | image-flows | translated and checked by AI |
 | pdf-flows | translated and checked by AI |
+| make-your-own | translated |
 
 ## 简体中文 (`zh-Hans`)
 
-109 tools are translated.
+110 tools are translated.
 
 | Page or tool | |
 | --- | --- |
 | about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
-| flows | translated and checked by AI |
+| flows | translated |
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
@@ -946,7 +952,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| flow-builder | translated and checked by AI |
+| flow-builder | translated |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | json-schema-errors | translated and checked by AI |
@@ -1072,17 +1078,18 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | video-to-gif | translated and checked by AI |
 | image-flows | translated and checked by AI |
 | pdf-flows | translated and checked by AI |
+| make-your-own | translated |
 
 ## 한국어 (`ko`)
 
-109 tools are translated.
+110 tools are translated.
 
 | Page or tool | |
 | --- | --- |
 | about | translated and checked by AI |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
-| flows | translated and checked by AI |
+| flows | translated |
 | home | translated and checked by AI |
 | manifest | translated and checked by AI |
 | not-found | translated and checked by AI |
@@ -1099,7 +1106,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | data-view | translated and checked by AI |
 | design-presets | translated and checked by AI |
 | errors | translated and checked by AI |
-| flow-builder | translated and checked by AI |
+| flow-builder | translated |
 | image | translated and checked by AI |
 | json-error | translated and checked by AI |
 | json-schema-errors | translated and checked by AI |
@@ -1225,3 +1232,4 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | video-to-gif | translated and checked by AI |
 | image-flows | translated and checked by AI |
 | pdf-flows | translated and checked by AI |
+| make-your-own | translated |

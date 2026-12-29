@@ -4012,9 +4012,56 @@
     },
     "make-your-own": {
       "name": "Eigener Ablauf",
-      "summary": "Kombiniere beliebige Offline-Tools zu deinem eigenen Ablauf, gespeichert auf deinem Gerät. Funktioniert auch in selbst gehosteten Kopien.",
+      "summary": "Verkette Bild-, PDF- und Text-Schritte zu deinem eigenen Ablauf, speichere ihn auf diesem Gerät und wende ihn auf viele Dateien gleichzeitig an.",
+      "description": "Stelle aus Offline-Tools deinen eigenen Ablauf zusammen: Fotos verkleinern und umwandeln, Bilder in ein PDF oder PDF-Seiten in Bilder umwandeln, PDFs zusammenfügen, mit Seitenzahlen versehen und schützen, den Text aus einem PDF holen und bereinigen. Speichere den Ablauf in deinem Browser, wende ihn auf einen ganzen Stapel an und exportiere oder teile ihn. Funktioniert auch in selbst gehosteten Kopien.",
+      "keywords": [
+        "eigener workflow",
+        "workflow selbst erstellen",
+        "dateien stapelverarbeitung",
+        "tools verketten",
+        "bilder in pdf stapel",
+        "pdf in bilder stapel",
+        "pdf in text stapel",
+        "dateiaufgaben automatisieren",
+        "workflow builder",
+        "gespeicherter ablauf"
+      ],
+      "howTo": [
+        "Füge einen ersten Schritt hinzu. Er legt fest, was der Ablauf annimmt: Bilder, PDFs oder Textdateien.",
+        "Füge weitere Schritte hinzu. Jeder zeigt, was er annimmt und was er liefert, und nur passende Schritte können folgen.",
+        "Gib dem Ablauf einen Namen und klicke auf „Speichern“, um ihn auf diesem Gerät zu behalten. Er steht dann auf der Seite „Abläufe“.",
+        "Lege deine Dateien ab, klicke auf „Starten“ und lade dann die Ergebnisse herunter."
+      ],
       "steps": [
-        "Beliebiges Offline-Tool"
+        "Bild-Schritte",
+        "PDF-Schritte",
+        "Text-Schritte"
+      ],
+      "faq": [
+        {
+          "q": "Werden meine Daten irgendwohin hochgeladen?",
+          "a": "Nein. Jeder Schritt läuft in deinem Browser, auf deinem Gerät. Deine Dateien werden nie hochgeladen, und der Ablauf funktioniert offline, sobald die Seite geladen ist."
+        },
+        {
+          "q": "Wo werden meine Abläufe gespeichert?",
+          "a": "In diesem Browser, auf diesem Gerät, ohne Konto und ohne Server. Sie bleiben, bis du sie löschst oder die Daten dieser Website löschst. Um einen Ablauf in einen anderen Browser oder auf ein anderes Gerät zu bringen, exportiere ihn als Datei oder kopiere seinen Link zum Teilen."
+        },
+        {
+          "q": "Funktioniert das in einer selbst gehosteten Kopie?",
+          "a": "Ja. Abläufe zu erstellen, zu speichern und zu starten braucht nichts von einer anderen Website: Alles kommt von der Adresse, unter der deine Kopie erreichbar ist, und der Browser speichert Abläufe für diese Adresse. Der Schritt „Schützen“ holt sein Verschlüsselungsmodul von deiner Kopie, wenn er zum ersten Mal läuft. Danach funktioniert er offline."
+        },
+        {
+          "q": "Welche Tools können Schritte sein?",
+          "a": "Im Moment: die Bild- und PDF-Schritte aus „Bild-Abläufe“ und „PDF-Abläufe“, „Bilder in PDF umwandeln“, „PDF in Bilder umwandeln“, „PDF in Text umwandeln“ und die Text-Schritte „Suchen und Ersetzen“, „Schreibweise ändern“ und „Zeilen bereinigen“. Tools, die ein Netzwerk brauchen, sind nie Schritte."
+        },
+        {
+          "q": "Wird der Ablauf in einem Link zum Teilen irgendwohin gesendet?",
+          "a": "Nein. Der Ablauf steht im Link hinter dem #. Diesen Teil senden Browser nie an einen Server. Beim Öffnen des Links werden nur die Schritte geladen. Nichts wird ausgeführt, bis du Dateien ablegst. Ein Passwort ist nie Teil eines Ablaufs."
+        },
+        {
+          "q": "Wie viele Dateien kann ich auf einmal verarbeiten?",
+          "a": "Bis zu 50 Dateien und insgesamt 200 MB, oder 20 PDFs und 100 MB bei einem Ablauf, der PDFs annimmt, weil die Dateien zwischen den Schritten im Arbeitsspeicher bleiben."
+        }
       ]
     }
   }

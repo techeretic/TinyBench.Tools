@@ -134,7 +134,8 @@ const str = (v: unknown, max: number, dflt: string) => (typeof v === 'string' ? 
 const bool = (v: unknown, dflt: boolean) => (typeof v === 'boolean' ? v : dflt);
 const hex = (v: unknown, dflt: string) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : dflt);
 
-function cleanStep(raw: unknown): Step | null {
+/** One step from anywhere, checked; null when this page doesn't know it. Also used by Make your own flow. */
+export function cleanStep(raw: unknown): Step | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as { kind?: unknown; options?: Record<string, unknown> };
   const o = r.options && typeof r.options === 'object' ? r.options : {};
@@ -211,6 +212,13 @@ export function openRecipe(raw: unknown): Recipe {
   return r;
 }
 
+/** One step as saved and shared: no id, and ready-made words in English with their id. */
+export function stepJson({ kind, options }: Step): { kind: StepKind; options: object } {
+  if (kind !== 'watermark') return { kind, options };
+  const { text, id } = saveWords(TEXTS, options.text);
+  return { kind, options: { ...options, text, textId: id } };
+}
+
 /**
  * The recipe as saved and shared: no step ids, ready-made words in English with their id, and
  * never a password (there is none in a recipe).
@@ -219,11 +227,7 @@ export function recipeJson(r: Recipe) {
   const name = saveWords(NAMES, r.name), pattern = saveWords(PATTERNS, r.output.pattern);
   return {
     v: 1, name: name.text, nameId: name.id,
-    steps: r.steps.map(({ kind, options }) => {
-      if (kind !== 'watermark') return { kind, options };
-      const { text, id } = saveWords(TEXTS, options.text);
-      return { kind, options: { ...options, text, textId: id } };
-    }),
+    steps: r.steps.map(stepJson),
     output: { pattern: pattern.text, patternId: pattern.id },
   };
 }

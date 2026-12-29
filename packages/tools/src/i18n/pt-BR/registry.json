@@ -3941,9 +3941,56 @@
     },
     "make-your-own": {
       "name": "Crie seu próprio fluxo",
-      "summary": "Combine qualquer ferramenta que funcione sem conexão em um fluxo só seu, salvo no seu dispositivo. Funciona também em cópias em servidor próprio.",
+      "summary": "Encadeie etapas de imagem, de PDF e de texto no seu próprio fluxo, salve-o neste dispositivo e aplique-o a muitos arquivos de uma vez.",
+      "description": "Crie seu próprio fluxo de trabalho com ferramentas que funcionam sem conexão: redimensione e converta fotos, transforme imagens em um PDF ou páginas de PDF em imagens, junte, numere e proteja PDFs, extraia o texto de um PDF e limpe-o. Salve o fluxo no seu navegador, aplique-o a um lote e exporte ou compartilhe. Funciona também em cópias em servidor próprio.",
+      "keywords": [
+        "fluxo de trabalho personalizado",
+        "criar meu próprio fluxo de trabalho",
+        "processar arquivos em lote",
+        "encadear ferramentas",
+        "imagens para pdf em lote",
+        "pdf para imagens em lote",
+        "pdf para texto em lote",
+        "automatizar tarefas com arquivos",
+        "criador de fluxos de trabalho",
+        "salvar fluxo de trabalho"
+      ],
+      "howTo": [
+        "Adicione uma primeira etapa. Ela define o que o fluxo recebe: imagens, PDFs ou arquivos de texto.",
+        "Adicione mais etapas. Cada uma mostra o que recebe e o que entrega, e só as etapas que se encaixam podem vir em seguida.",
+        "Dê um nome ao fluxo e clique em “Salvar” para guardá-lo neste dispositivo. A partir daí, ele aparece na página “Fluxos”.",
+        "Solte seus arquivos, clique em “Executar” e baixe os resultados."
+      ],
       "steps": [
-        "Qualquer ferramenta sem conexão"
+        "Etapas de imagem",
+        "Etapas de PDF",
+        "Etapas de texto"
+      ],
+      "faq": [
+        {
+          "q": "Meus dados são enviados para algum lugar?",
+          "a": "Não. Cada etapa roda no seu navegador, no seu dispositivo. Seus arquivos nunca são enviados, e o fluxo funciona sem conexão depois que a página é carregada."
+        },
+        {
+          "q": "Onde meus fluxos ficam salvos?",
+          "a": "Neste navegador, neste dispositivo, sem conta e sem servidor. Eles ficam ali até você excluí-los ou limpar os dados deste site. Para levar um fluxo para outro navegador ou dispositivo, exporte-o como arquivo ou copie o link de compartilhamento dele."
+        },
+        {
+          "q": "Isso funciona em uma cópia em servidor próprio?",
+          "a": "Sim. Criar, salvar e executar fluxos não precisa de nada de nenhum outro site: tudo vem do endereço em que a sua cópia é servida, e o navegador salva os fluxos para esse endereço. A etapa “Proteger” busca seu mecanismo de criptografia na sua cópia na primeira vez em que é executada; depois disso, funciona sem conexão."
+        },
+        {
+          "q": "Quais ferramentas podem ser etapas?",
+          "a": "Por enquanto: as etapas de imagem e de PDF de Fluxos de imagens e Fluxos de PDF, “Converter imagens em PDF”, “Converter PDF em imagens”, “Extrair texto de PDF” e as etapas de texto “Localizar e substituir”, “Alterar maiúsculas e minúsculas” e “Limpar linhas”. Ferramentas que precisam de rede nunca são etapas."
+        },
+        {
+          "q": "O fluxo de um link de compartilhamento é enviado para algum lugar?",
+          "a": "Não. O fluxo fica depois do # no link, uma parte que os navegadores nunca enviam para um servidor. Abrir o link só carrega as etapas; nada é executado até você soltar arquivos. Uma senha nunca faz parte de um fluxo."
+        },
+        {
+          "q": "Qual o tamanho do lote que posso processar?",
+          "a": "Até 50 arquivos e 200 MB no total, ou 20 PDFs e 100 MB em um fluxo que recebe PDFs, porque os arquivos ficam na memória entre uma etapa e outra."
+        }
       ]
     }
   }

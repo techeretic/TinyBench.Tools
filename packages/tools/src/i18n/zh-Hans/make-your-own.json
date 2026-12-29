@@ -1,0 +1,86 @@
+{
+  "image": "图片",
+  "pdf": "PDF",
+  "text": "文本",
+  "protected": "加密的 PDF",
+  "io": "{from} → {to}",
+  "imageSteps": "图片步骤",
+  "pdfSteps": "PDF 步骤",
+  "textSteps": "文本步骤",
+  "image.to-pdf": "图片转 PDF",
+  "image.to-pdfAbout": "按顺序把所有图片放进一个 PDF。",
+  "pdf.to-imagesAbout": "把每一页渲染成图片。后面可以接图片步骤。",
+  "pdf.protectAbout": "添加密码。后面不能再接步骤；密码在运行时输入。",
+  "pdf.to-text": "PDF 转文字",
+  "pdf.to-textAbout": "提取每一页的文本。扫描的页面没有文本。",
+  "text.replace": "查找和替换",
+  "text.replaceAbout": "把某个词、短语或模式全部替换。",
+  "text.case": "更改大小写",
+  "text.caseAbout": "把所有文本改为全部大写、全部小写或句首大写。",
+  "text.clean": "清理文本行",
+  "text.cleanAbout": "去除首尾空格、空行或重复行，并排序。",
+  "markers": "标出每一页的开头",
+  "marker": "--- 第 {page} 页 ---",
+  "caseTo": "更改为",
+  "noFind": "没有要查找的文本时，这个步骤不起作用。",
+  "badPattern": "这个正则表达式有错误：{reason}",
+  "toPdfNote": "所有图片会按拖放顺序变成一个 PDF，每张一页。除非这一步之前有“{strip}”，否则照片会连同照片信息一起放入。",
+  "toImagesNote": "每一页都会变成图片。非常大的页面会以较低分辨率渲染，以免内存不足。",
+  "cantFollow": "“{step}”不能放在“{prev}”之后。请移动或移除其中一个。",
+  "nextGets": "在“{step}”之后，下一步得到的是：{gives}。",
+  "nothingFollows": "“{step}”是最后一步，所以后面不能再添加步骤。",
+  "startHere": "添加第一个步骤。它决定流程接收什么：图片、PDF 还是文本文件。",
+  "willJoin": "所有文件会变成一个 PDF。",
+  "willProtect": "运行时你需要输入密码。它不会保存在流程中。",
+  "patternHint": "{name} 是原名称，{n} 是结果的编号。扩展名随最后一步而定。文件合在一起时，结果采用第一个文件的名称。",
+  "photosToPdf": "照片合成一个 PDF",
+  "pagesToWeb": "PDF 页面转网页图片",
+  "textFromPdfs": "从 PDF 提取干净的文本",
+  "dropImage": "把图片拖放到这里，或<u>选择文件</u>。它们会留在你的设备上。",
+  "dropPdf": "把 PDF 拖放到这里，或<u>选择文件</u>。它们会留在你的设备上。",
+  "dropText": "把文本文件拖放到这里，或<u>选择文件</u>。它们会留在你的设备上。",
+  "dropMore": {
+    "other": "{n} 个文件：继续拖放，或<u>选择文件</u>"
+  },
+  "leftOut": {
+    "other": "有 {n} 个文件不是此流程接收的类型，已略过。"
+  },
+  "tooMany": {
+    "other": "一次最多 {n} 个文件。"
+  },
+  "tooBig": "这些文件总共超过 {size}。请分成更小的批次运行。",
+  "run": {
+    "other": "对 {n} 个文件运行"
+  },
+  "clear": "清除文件",
+  "file": "文件",
+  "stepProgress": "第 {step} / {steps} 步：{name}",
+  "results": {
+    "other": "{n} 个结果"
+  },
+  "failed": "无法处理",
+  "zipFile": "my-flow",
+  "loadedShared": "已加载分享的流程“{name}”。请拖放文件，然后点按“运行”。",
+  "running": {
+    "other": "正在对 {n} 个文件运行 {name}…"
+  },
+  "finished": {
+    "other": "完成：{n} 个结果。"
+  },
+  "finishedFailed": {
+    "other": "完成：{n} 个结果，{failed} 个失败。"
+  },
+  "cancelled": "已取消。没有保留任何内容。",
+  "notRecipe": "这不是用“自建流程”制作的流程。",
+  "newerRecipe": "这个流程由更新版本的此页面制作。",
+  "needsPassword": "请先为“加密保护”步骤输入密码。",
+  "password": "“加密保护”步骤的密码（仅本次运行）",
+  "passwordHint": "仅为本次运行输入。它不会保存在流程或分享链接中。",
+  "cannotRead": "此文件无法作为文本读取。",
+  "noText": "这个 PDF 里没有文本。它可能是扫描件。",
+  "tooSlow": "“查找和替换”在这个文件上耗时太长，已被停止。请换一个更简单的模式试试。",
+  "tooMuch": "这些步骤产生的内容超出了内存一次能容纳的量。请减少每次运行的文件数，或降低分辨率。",
+  "nameTaken": "已有另一个流程保存为“{name}”。再点按一次“{button}”可将其替换，或者更改名称。",
+  "askDelete": "再点按一次“{button}”，即可从此浏览器中移除“{name}”。",
+  "protectOffline": "“加密保护”步骤在第一次运行时会下载它的加密引擎。之后可以离线使用。"
+}

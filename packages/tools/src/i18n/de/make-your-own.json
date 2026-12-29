@@ -1,0 +1,93 @@
+{
+  "image": "Bilder",
+  "pdf": "PDF",
+  "text": "Text",
+  "protected": "Geschütztes PDF",
+  "io": "{from} → {to}",
+  "imageSteps": "Bild-Schritte",
+  "pdfSteps": "PDF-Schritte",
+  "textSteps": "Text-Schritte",
+  "image.to-pdf": "Bilder in PDF umwandeln",
+  "image.to-pdfAbout": "Fügt alle Bilder der Reihe nach in ein PDF ein.",
+  "pdf.to-imagesAbout": "Macht aus jeder Seite ein Bild. Bild-Schritte können folgen.",
+  "pdf.protectAbout": "Fügt ein Passwort hinzu. Danach kann nichts mehr folgen. Das Passwort wird beim Starten eingegeben.",
+  "pdf.to-text": "PDF in Text umwandeln",
+  "pdf.to-textAbout": "Holt den Text aus jeder Seite. Gescannte Seiten enthalten keinen.",
+  "text.replace": "Suchen und Ersetzen",
+  "text.replaceAbout": "Ersetzt ein Wort, eine Wortfolge oder ein Muster überall.",
+  "text.case": "Schreibweise ändern",
+  "text.caseAbout": "Setzt den ganzen Text in Großbuchstaben, in Kleinbuchstaben oder mit großem Satzanfang.",
+  "text.clean": "Zeilen bereinigen",
+  "text.cleanAbout": "Entfernt Leerzeichen am Zeilenrand, leere oder doppelte Zeilen und sortiert die Zeilen.",
+  "markers": "Seitenanfänge markieren",
+  "marker": "--- Seite {page} ---",
+  "caseTo": "Ändern in",
+  "noFind": "Ohne Suchtext macht dieser Schritt nichts.",
+  "badPattern": "Dieser reguläre Ausdruck enthält einen Fehler: {reason}",
+  "toPdfNote": "Aus allen Bildern wird ein PDF, ein Bild pro Seite, in der Reihenfolge, in der du sie abgelegt hast. Fotos kommen mit ihren Fotodaten hinein, außer „{strip}“ steht vor diesem Schritt.",
+  "toImagesNote": "Aus jeder Seite wird ein Bild. Sehr große Seiten werden in niedrigerer Auflösung erstellt, damit der Speicher reicht.",
+  "cantFollow": "„{step}“ kann nicht nach „{prev}“ kommen. Verschiebe oder entferne einen der beiden Schritte.",
+  "nextGets": "Nach „{step}“ bekommt der nächste Schritt: {gives}.",
+  "nothingFollows": "„{step}“ ist der letzte Schritt. Danach kann nichts mehr hinzugefügt werden.",
+  "startHere": "Füge einen ersten Schritt hinzu. Er legt fest, was der Ablauf annimmt: Bilder, PDFs oder Textdateien.",
+  "willJoin": "Aus allen Dateien wird ein PDF.",
+  "willProtect": "Beim Starten gibst du ein Passwort ein. Es wird nicht im Ablauf gespeichert.",
+  "patternHint": "{name} ist der ursprüngliche Name, {n} die Nummer des Ergebnisses. Die Endung richtet sich nach dem letzten Schritt. Werden Dateien zusammengeführt, bekommt das Ergebnis den Namen der ersten Datei.",
+  "photosToPdf": "Fotos in ein PDF",
+  "pagesToWeb": "PDF-Seiten als Bilder fürs Web",
+  "textFromPdfs": "Sauberer Text aus PDFs",
+  "dropImage": "Bilder hier ablegen oder <u>auswählen</u>. Sie bleiben auf deinem Gerät.",
+  "dropPdf": "PDFs hier ablegen oder <u>auswählen</u>. Sie bleiben auf deinem Gerät.",
+  "dropText": "Textdateien hier ablegen oder <u>auswählen</u>. Sie bleiben auf deinem Gerät.",
+  "dropMore": {
+    "one": "{n} Datei: weitere ablegen oder <u>auswählen</u>",
+    "other": "{n} Dateien: weitere ablegen oder <u>auswählen</u>"
+  },
+  "leftOut": {
+    "one": "{n} Datei passt nicht zu diesem Ablauf und wurde weggelassen.",
+    "other": "{n} Dateien passen nicht zu diesem Ablauf und wurden weggelassen."
+  },
+  "tooMany": {
+    "other": "Höchstens {n} Dateien auf einmal."
+  },
+  "tooBig": "Diese Dateien sind zusammen größer als {size}. Teile sie auf kleinere Gruppen auf.",
+  "run": {
+    "one": "Mit {n} Datei starten",
+    "other": "Mit {n} Dateien starten"
+  },
+  "clear": "Dateien entfernen",
+  "file": "Datei",
+  "stepProgress": "Schritt {step} von {steps}: {name}",
+  "results": {
+    "one": "{n} Ergebnis",
+    "other": "{n} Ergebnisse"
+  },
+  "failed": "Konnte nicht verarbeitet werden",
+  "zipFile": "mein-ablauf",
+  "loadedShared": "Der geteilte Ablauf „{name}“ ist geöffnet. Lege Dateien ab und klicke dann auf „Starten“.",
+  "running": {
+    "one": "„{name}“ läuft mit {n} Datei …",
+    "other": "„{name}“ läuft mit {n} Dateien …"
+  },
+  "finished": {
+    "one": "Fertig: {n} Ergebnis.",
+    "other": "Fertig: {n} Ergebnisse."
+  },
+  "finishedFailed": {
+    "one": "Fertig: {n} Ergebnis, {failed} fehlgeschlagen.",
+    "other": "Fertig: {n} Ergebnisse, {failed} fehlgeschlagen."
+  },
+  "cancelled": "Abgebrochen. Nichts wurde behalten.",
+  "notRecipe": "Das ist kein Ablauf, der mit „Eigener Ablauf“ erstellt wurde.",
+  "newerRecipe": "Dieser Ablauf wurde mit einer neueren Version dieser Seite erstellt.",
+  "needsPassword": "Gib zuerst ein Passwort für den Schritt „Schützen“ ein.",
+  "password": "Passwort für den Schritt „Schützen“ (nur für diesen Durchlauf)",
+  "passwordHint": "Nur für diesen Durchlauf eingegeben. Es wird weder im Ablauf noch in einem Link zum Teilen gespeichert.",
+  "cannotRead": "Diese Datei lässt sich nicht als Text lesen.",
+  "noText": "Dieses PDF enthält keinen Text. Vielleicht ist es ein Scan.",
+  "tooSlow": "„Suchen und Ersetzen“ hat bei dieser Datei zu lange gedauert und wurde abgebrochen. Versuche es mit einem einfacheren Muster.",
+  "tooMuch": "Diese Schritte erzeugen mehr, als auf einmal in den Speicher passt. Starte den Ablauf mit weniger Dateien auf einmal oder verringere die Auflösung.",
+  "nameTaken": "Ein anderer Ablauf ist als „{name}“ gespeichert. Klicke noch einmal auf „{button}“, um ihn zu ersetzen, oder ändere den Namen.",
+  "askDelete": "Klicke noch einmal auf „{button}“, um „{name}“ aus diesem Browser zu entfernen.",
+  "protectOffline": "Der Schritt „Schützen“ lädt sein Verschlüsselungsmodul herunter, wenn er zum ersten Mal läuft. Danach funktioniert er offline."
+}

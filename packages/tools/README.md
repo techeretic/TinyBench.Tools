@@ -51,7 +51,7 @@
 
 > Only three tools touch the network, and only because sending a request you write is their job: **API Tester**, **MCP Server Tester** and **AI Chat**. Each one says so on screen.
 
-Plus **flows** (`@pshetye/tools/flows`): ready-made chains of tools, run on many files at once. **Image Flows** is the first one. Flows aren't counted as tools. `<Tool slug="image-flows" />` renders it, and `flows` / `liveFlows` list them for a site's own Flows section.
+Plus **flows** (`@pshetye/tools/flows`): ready-made chains of tools, run on many files at once. **Image Flows** and **PDF Flows** work on one kind of file; **Make your own flow** chains image, PDF and text steps and saves the result in the browser. Flows aren't counted as tools. `<Tool slug="image-flows" />` renders it, and `flows` / `liveFlows` list them for a site's own Flows section.
 
 ## 🚀 Quick start
 
@@ -168,7 +168,10 @@ Flows live in `src/flows/`, not in the tool list:
 
 1. Add its entry to `src/flows/registry.js` with `status: 'planned'` and the issue number. The site's `/flows/` page and the home page's Flows box list it as coming soon.
 2. When it works, create `src/flows/impl/<slug>.tsx` (a default-exported React component), set `status: 'live'`, and fill in the description, keywords, how-to and FAQ. Shared recipe and step code is in `src/lib/flow.ts` and `src/lib/flow-run.ts`; [docs/flows.md](../../docs/flows.md) explains the design.
+
 3. Add a Playwright test (`openFlow(page, '<slug>')` in `tests/helpers.ts`), and from the repo root run `npm run measure -- <slug>` against a running preview.
+
+To make a tool a **step** of Make your own flow: move its work into `src/lib` (the tool imports it from there too), then add the step to `STEP_IO` and `cleanStep` in `src/lib/own-flow.ts`, its form to `src/flows/steps/own-step-options.tsx`, its case to `src/lib/own-flow-run.ts`, and its name to `src/i18n/en/make-your-own.ts`. A step never uses the network.
 
 ### 🚢 Shipping
 

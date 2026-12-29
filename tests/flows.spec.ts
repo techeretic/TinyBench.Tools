@@ -10,6 +10,7 @@ test('flows are not tools: separate slugs, not in the tool count', () => {
   for (const f of flows) expect(slugs.has(f.slug), f.slug).toBe(false);
   expect(liveFlows.map((f) => f.slug)).toContain('image-flows');
   expect(liveFlows.map((f) => f.slug)).toContain('pdf-flows');
+  expect(liveFlows.map((f) => f.slug)).toContain('make-your-own');
 });
 
 test('the Flows section lists live and planned flows, and is linked from every page', async ({ page }) => {
@@ -56,11 +57,61 @@ test('flow pages are in the sitemap', () => {
 test('flow pages pass axe in light and dark', async ({ page }) => {
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
-    for (const url of ['/flows/', '/flows/image-flows/', '/flows/pdf-flows/']) {
+    for (const url of ['/flows/', '/flows/image-flows/', '/flows/pdf-flows/', '/flows/make-your-own/']) {
       await page.goto(url, { waitUntil: 'networkidle' });
       await page.waitForFunction(() => !document.querySelector('.tool-loading'));
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       expect(violations.map((v) => `${scheme} ${url} ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     }
   }
+});
+
+// Make your own flow (#53): flows are saved by the browser and listed with the ready-made ones.
+test('a flow made and saved on this device is listed on the Flows page, and opens from there', async ({ page }) => {
+  await page.goto('/flows/');
+  await expect(page.getByTestId('flow-list').getByRole('link', { name: /^Make your own flow/ })).toHaveAttribute('href', '/flows/make-your-own/');
+  await expect(page.getByTestId('my-flows')).toHaveCount(0); // nothing saved yet
+
+  await page.goto('/flows/make-your-own/', { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  await expect(page.getByRole('heading', { level: 1, name: 'Make your own flow' })).toBeVisible();
+  await page.getByLabel('Add a step').selectOption({ label: 'PDF to text' });
+  await page.getByRole('button', { name: 'Add step' }).click();
+  await page.getByLabel('Add a step').selectOption({ label: 'Clean up lines' });
+  await page.getByRole('button', { name: 'Add step' }).click();
+  await page.getByLabel('Flow name').fill('Minutes & notes');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('status')).toHaveText('Saved “Minutes & notes” on this device.');
+  // One saved with Image Flows is listed too.
+  await page.evaluate(() => localStorage.setItem('tb-flows-recipes', JSON.stringify([{ v: 1, name: 'Web-ready photos', nameId: 'webReady', steps: [{ kind: 'strip', options: { what: 'all' } }], output: { pattern: '{name}' } }])));
+
+  await page.goto('/flows/');
+  const mine = page.getByTestId('my-flows');
+  await expect(mine.getByRole('heading', { name: 'Your flows' })).toBeVisible();
+  await expect(mine.getByRole('link')).toHaveText([/^Web-ready photos\s*Image Flows$/, /^Minutes & notes\s*Make your own flow$/]);
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+
+  await mine.getByRole('link', { name: /^Minutes & notes/ }).click();
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  await expect(page).toHaveURL(/\/flows\/make-your-own\/#open=Minutes%20%26%20notes$/);
+  await expect(page.getByLabel('Flow name')).toHaveValue('Minutes & notes');
+  await expect(page.locator('.flow-step')).toHaveCount(2);
+
+  await page.goto('/flows/');
+  await mine.getByRole('link', { name: /^Web-ready photos/ }).click();
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  await expect(page.getByLabel('Flow name')).toHaveValue('Web-ready photos');
+  await expect(page.locator('.flow-step')).toHaveCount(1);
+
+  // Deleting it takes it off the list.
+  await page.goto('/flows/make-your-own/#open=Minutes%20%26%20notes', { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  await page.getByRole('button', { name: 'Delete saved' }).click();
+  await expect(page.getByTestId('flow-ask')).toContainText('again to remove'); // asked first
+  await page.getByRole('button', { name: 'Delete saved' }).click();
+  await expect(page.getByRole('status')).toContainText('Deleted');
+  await page.goto('/flows/');
+  await expect(mine.getByRole('link')).toHaveCount(1);
 });

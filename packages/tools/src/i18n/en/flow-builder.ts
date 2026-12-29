@@ -36,6 +36,8 @@ export default {
   shared: 'Share link copied. The recipe is in the link itself and is never sent to a server.',
   /** When the browser doesn't let the page copy. */
   shareLink: 'Share link: {url}',
+  /** After a link from the Flows page to a saved flow that is no longer there. */
+  notSaved: '“{name}” is not saved in this browser any more.',
   cancelledRun: 'Cancelled. {done} of {total} finished.',
   // Errors
   cannotSave: 'This browser is not saving data for this site, so recipes can’t be saved here. Use Export instead.',

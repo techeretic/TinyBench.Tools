@@ -27,6 +27,7 @@
   },
   "shared": "已复制分享链接。配方就在链接本身中，绝不会发送给服务器。",
   "shareLink": "分享链接：{url}",
+  "notSaved": "“{name}”已不再保存在此浏览器中。",
   "cancelledRun": "已取消。完成了 {done} / {total}。",
   "cannotSave": "此浏览器不为本站保存数据，所以无法在这里保存配方。请改用“导出 JSON”。",
   "notJson": "此文件不是有效的 JSON。",

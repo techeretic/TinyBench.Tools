@@ -12,6 +12,7 @@ const privacyFaq = {
 export const flows = [
   {
     slug: 'image-flows',
+    storage: 'tb-flows-recipes',
     name: 'Image Flows',
     status: 'live',
     kind: 'images',
@@ -28,6 +29,7 @@ export const flows = [
   },
   {
     slug: 'pdf-flows',
+    storage: 'tb-pdf-flows-recipes',
     name: 'PDF Flows',
     status: 'live',
     kind: 'pdf',
@@ -45,12 +47,23 @@ export const flows = [
   },
   {
     slug: 'make-your-own',
+    storage: 'tb-own-flows',
     name: 'Make your own flow',
-    status: 'planned',
+    status: 'live',
     kind: 'any',
-    summary: 'Combine any offline tools into your own recipe, saved on your device. Works in self-hosted copies too.',
-    steps: ['Any offline tool'],
-    issue: 53,
+    summary: 'Chain image, PDF and text steps into your own flow, save it on this device, and run it on many files at once.',
+    description: 'Build your own workflow from offline tools: resize and convert photos, turn images into a PDF or PDF pages into images, merge, number and protect PDFs, take the text out of a PDF and clean it up. Save the flow in your browser, run it on a batch, and export or share it. Works in self-hosted copies too.',
+    keywords: ['custom workflow', 'make your own workflow', 'batch file processing', 'chain tools', 'images to pdf batch', 'pdf to images batch', 'pdf to text batch', 'automate file tasks', 'workflow builder', 'saved recipe'],
+    steps: ['Image steps', 'PDF steps', 'Text steps'],
+    howTo: ['Add a first step. It decides what the flow takes: images, PDFs or text files.', 'Add more steps. Each one shows what it takes and gives, and only steps that fit can follow.', 'Name the flow and press Save to keep it on this device. It is then listed on the Flows page.', 'Drop your files and press Run, then download the results.'],
+    faq: [
+      privacyFaq,
+      { q: 'Where are my flows saved?', a: 'In this browser, on this device, with no account and no server. They stay until you delete them or clear this site’s data. To move a flow to another browser or device, export it as a file or copy its share link.' },
+      { q: 'Does this work in a self-hosted copy?', a: 'Yes. Building, saving and running flows needs nothing from any other site: everything comes from the address your copy is served from, and flows are saved by the browser for that address. The Protect step fetches its encryption engine from your copy the first time it runs; after that it works offline.' },
+      { q: 'Which tools can be steps?', a: 'For now: the image and PDF steps of Image Flows and PDF Flows, Images to PDF, PDF to images, PDF to text, and the text steps Find and replace, Change case and Clean up lines. Tools that need a network are never steps.' },
+      { q: 'Is the recipe in a share link sent anywhere?', a: 'No. The recipe is stored after the # in the link, which browsers never send to a server. Opening the link only loads the steps; nothing runs until you drop files. A password is never part of a flow.' },
+      { q: 'How big a batch can I run?', a: 'Up to 50 files and 200 MB in total, or 20 PDFs and 100 MB for a flow that takes PDFs, because files are kept in memory between steps.' },
+    ],
   },
 ];
 

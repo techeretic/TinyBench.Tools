@@ -1,0 +1,93 @@
+{
+  "image": "Images",
+  "pdf": "PDF",
+  "text": "Texte",
+  "protected": "PDF protégé",
+  "io": "{from} → {to}",
+  "imageSteps": "Étapes pour images",
+  "pdfSteps": "Étapes pour PDF",
+  "textSteps": "Étapes pour texte",
+  "image.to-pdf": "Convertir des images en PDF",
+  "image.to-pdfAbout": "Place toutes les images, dans l’ordre, dans un seul PDF.",
+  "pdf.to-imagesAbout": "Transforme chaque page en image. Des étapes pour images peuvent suivre.",
+  "pdf.protectAbout": "Ajoute un mot de passe. Rien ne peut suivre ; le mot de passe se saisit au moment de lancer l’enchaînement.",
+  "pdf.to-text": "Convertir un PDF en texte",
+  "pdf.to-textAbout": "Récupère le texte de chaque page. Les pages numérisées n’en contiennent pas.",
+  "text.replace": "Rechercher et remplacer",
+  "text.replaceAbout": "Remplace partout un mot, une expression ou un motif.",
+  "text.case": "Changer la casse",
+  "text.caseAbout": "Passe tout le texte en majuscules, en minuscules ou en style phrase.",
+  "text.clean": "Nettoyer les lignes",
+  "text.cleanAbout": "Retire les espaces en début et fin de ligne, les lignes vides ou en double, et trie les lignes.",
+  "markers": "Indiquer le début de chaque page",
+  "marker": "--- Page {page} ---",
+  "caseTo": "Convertir en",
+  "noFind": "Sans texte à rechercher, cette étape ne fait rien.",
+  "badPattern": "Cette expression régulière contient une erreur : {reason}",
+  "toPdfNote": "Toutes les images deviennent un seul PDF, une par page, dans l’ordre où vous les avez déposées. Les photos y entrent avec leurs données de la photo, sauf si « {strip} » précède cette étape.",
+  "toImagesNote": "Chaque page devient une image. Les très grandes pages sont rendues dans une résolution plus basse pour tenir en mémoire.",
+  "cantFollow": "« {step} » ne peut pas venir après « {prev} ». Déplacez ou retirez l’une de ces étapes.",
+  "nextGets": "Après « {step} », l’étape suivante reçoit : {gives}.",
+  "nothingFollows": "« {step} » est la dernière étape : rien ne peut être ajouté après.",
+  "startHere": "Ajoutez une première étape. Elle détermine ce que l’enchaînement accepte : des images, des PDF ou des fichiers texte.",
+  "willJoin": "Tous les fichiers deviennent un seul PDF.",
+  "willProtect": "Vous saisirez un mot de passe au moment de le lancer. Il n’est pas enregistré dans l’enchaînement.",
+  "patternHint": "{name} est le nom d’origine, {n} le numéro du résultat. L’extension dépend de la dernière étape. Quand des fichiers sont réunis, le résultat prend le nom du premier fichier.",
+  "photosToPdf": "Photos en un seul PDF",
+  "pagesToWeb": "Pages de PDF en images pour le web",
+  "textFromPdfs": "Texte propre à partir de PDF",
+  "dropImage": "Déposez des images ici, ou <u>parcourez</u> vos fichiers. Elles restent sur votre appareil.",
+  "dropPdf": "Déposez des PDF ici, ou <u>parcourez</u> vos fichiers. Ils restent sur votre appareil.",
+  "dropText": "Déposez des fichiers texte ici, ou <u>parcourez</u> vos fichiers. Ils restent sur votre appareil.",
+  "dropMore": {
+    "one": "{n} fichier : déposez-en d’autres, ou <u>parcourez</u> vos fichiers",
+    "other": "{n} fichiers : déposez-en d’autres, ou <u>parcourez</u> vos fichiers"
+  },
+  "leftOut": {
+    "one": "{n} fichier ne convient pas à cet enchaînement et a été laissé de côté.",
+    "other": "{n} fichiers ne conviennent pas à cet enchaînement et ont été laissés de côté."
+  },
+  "tooMany": {
+    "other": "Pas plus de {n} fichiers à la fois."
+  },
+  "tooBig": "Ces fichiers dépassent {size} au total. Répartissez-les en lots plus petits.",
+  "run": {
+    "one": "Lancer sur {n} fichier",
+    "other": "Lancer sur {n} fichiers"
+  },
+  "clear": "Retirer les fichiers",
+  "file": "Fichier",
+  "stepProgress": "Étape {step} sur {steps} : {name}",
+  "results": {
+    "one": "{n} résultat",
+    "other": "{n} résultats"
+  },
+  "failed": "Traitement impossible",
+  "zipFile": "mon-enchainement",
+  "loadedShared": "L’enchaînement partagé « {name} » est ouvert. Déposez des fichiers, puis cliquez sur « Lancer ».",
+  "running": {
+    "one": "« {name} » en cours sur {n} fichier…",
+    "other": "« {name} » en cours sur {n} fichiers…"
+  },
+  "finished": {
+    "one": "Terminé : {n} résultat.",
+    "other": "Terminé : {n} résultats."
+  },
+  "finishedFailed": {
+    "one": "Terminé : {n} résultat. Échecs : {failed}.",
+    "other": "Terminé : {n} résultats. Échecs : {failed}."
+  },
+  "cancelled": "Annulé. Rien n’a été conservé.",
+  "notRecipe": "Ceci n’est pas un enchaînement créé avec « Créez votre propre enchaînement ».",
+  "newerRecipe": "Cet enchaînement a été créé avec une version plus récente de cette page.",
+  "needsPassword": "Saisissez d’abord un mot de passe pour l’étape « Protéger ».",
+  "password": "Mot de passe pour l’étape « Protéger » (pour cette fois seulement)",
+  "passwordHint": "Saisi pour cette fois seulement. Il n’est enregistré ni dans l’enchaînement, ni dans un lien de partage.",
+  "cannotRead": "Ce fichier ne peut pas être lu comme du texte.",
+  "noText": "Ce PDF ne contient aucun texte. Il s’agit peut-être d’un document numérisé.",
+  "tooSlow": "L’étape « Rechercher et remplacer » a pris trop de temps sur ce fichier et a été arrêtée. Essayez un motif plus simple.",
+  "tooMuch": "Ces étapes produisent plus que ce que la mémoire peut contenir à la fois. Lancez l’enchaînement sur moins de fichiers à la fois, ou réduisez la résolution.",
+  "nameTaken": "Un autre enchaînement est enregistré sous le nom « {name} ». Cliquez de nouveau sur « {button} » pour le remplacer, ou changez le nom.",
+  "askDelete": "Cliquez de nouveau sur « {button} » pour supprimer « {name} » de ce navigateur.",
+  "protectOffline": "L’étape « Protéger » télécharge son module de chiffrement la première fois qu’elle est lancée. Ensuite, elle fonctionne hors connexion."
+}

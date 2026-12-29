@@ -1,8 +1,8 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import Icon from '../../components/Icon';
 import { CopyButton, downloadBlob, DropText, Dropzone, tu } from '../../components/ui';
-import { baseName, loadPdfLib, openPdf } from '../../lib/pdf';
-import { itemsToText, type TextItem } from '../../lib/pdf-text';
+import { baseName } from '../../lib/pdf';
+import { pdfToText } from '../../lib/pdf-steps';
 import { countWords } from '../../lib/words';
 import { Button, Checkbox, Row, Stack } from '../../components/ds';
 import { messages } from '../../i18n';
@@ -29,17 +29,7 @@ export default function PdfToText() {
     setError(''); setPages([]); setFile(f); setData(null);
     try {
       const data = await f.arrayBuffer();
-      await loadPdfLib(data);
-      const doc = await openPdf(data);
-      const out: string[] = [];
-      for (let i = 1; i <= doc.numPages; i++) {
-        setProgress(t('reading', { page: i, total: doc.numPages }));
-        const page = await doc.getPage(i);
-        const tc = await page.getTextContent();
-        out.push(itemsToText(tc.items.filter((x) => 'str' in x) as TextItem[]));
-        page.cleanup();
-      }
-      await doc.close();
+      const out = await pdfToText(data, (page, total) => setProgress(t('reading', { page, total })));
       setPages(out);
       setData(data);
     } catch (e) { setError((e as Error).message); setFile(null); }

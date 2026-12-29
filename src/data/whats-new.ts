@@ -22,6 +22,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-29T07:12:00Z',
+    title: 'Make your own flow',
+    href: '/flows/make-your-own/',
+    text: 'Chain image, PDF and text steps into a flow of your own: turn PDF pages into images and resize them, put photos into one PDF, or take the text out of PDFs and clean it up. Each step shows what it takes and gives, and only steps that fit can follow each other. Flows are saved in your browser, with no account, and are listed on the Flows page. Self-hosted copies get this with the next version.',
+  },
+  {
     date: '2026-12-28T10:52:00Z',
     title: 'TinyBench in Hindi, Marathi, Chinese and Korean',
     text: 'All tools and flows, the home page, Settings, Privacy, About and the self-host page are now in Hindi, Marathi, Simplified Chinese and Korean too. Pick the language at the top of any page. AI translated the pages and no person has checked them yet, so each one links to a form for reporting mistakes. The Word Counter now also counts the words of Chinese text, which has no spaces, and the Slug Generator and Case Converter keep the vowel signs of Hindi and Marathi. Self-hosted copies get the new languages with version 1.9.0.',

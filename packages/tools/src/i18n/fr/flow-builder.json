@@ -28,6 +28,7 @@
   },
   "shared": "Lien copié. L’enchaînement se trouve dans le lien lui-même et n’est jamais envoyé à un serveur.",
   "shareLink": "Lien de partage : {url}",
+  "notSaved": "« {name} » n’est plus enregistré dans ce navigateur.",
   "cancelledRun": "Annulé. Terminé : {done} sur {total}.",
   "cannotSave": "Ce navigateur n’enregistre pas de données pour ce site : impossible d’y enregistrer des enchaînements. Utilisez plutôt « Exporter en JSON ».",
   "notJson": "Ce fichier n’est pas un JSON valide.",

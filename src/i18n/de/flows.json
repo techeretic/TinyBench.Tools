@@ -10,6 +10,8 @@
   "follow": "Fortschritt auf GitHub verfolgen (öffnet eine andere Website)",
   "loading": "Ablauf wird geladen …",
   "offline": "Funktioniert offline. Die Website speichert sich bei deinem ersten Besuch für die Offline-Nutzung, und gespeicherte Abläufe bleiben auf diesem Gerät.",
+  "yours": "Deine Abläufe",
+  "yoursNote": "In diesem Browser gespeichert, auf diesem Gerät. Kein Konto, kein Server.",
   "moreFlows": "Weitere Abläufe",
   "allFlows": "Alle Abläufe"
 }

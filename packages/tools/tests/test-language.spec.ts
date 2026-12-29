@@ -4224,6 +4224,102 @@ test('pdf-flows', async ({ page, context }) => {
   }
 });
 
+test('make-your-own', async ({ page, context }) => {
+  await openInTestLanguage(page, 'make-your-own');
+  const say = page.getByRole('status'), own = ['JSON', 'ZIP', '{name}', '{n}', 'PDF', 'A4', 'alpha', 'beta', 'Mix', 'notes', '$<name>', /this\.program: .*startxref/]; // the last is the PDF engine's own text
+  const files = page.locator('.dropzone input[type=file]'), json = page.locator('input[accept^=".json"]');
+  const open = async (steps: { kind: string; options?: object }[], name = 'Mix') => {
+    await page.evaluate((hash) => { location.hash = hash; }, `r=${Buffer.from(JSON.stringify({ v: 1, name, steps })).toString('base64url')}`);
+    await expect(page.locator('.flow-step')).toHaveCount(steps.length);
+    await expect(say).toContainText('Lóádéd thé sháréd flów');
+  };
+  const run = async (n: number) => {
+    await button(page, new RegExp(`Rúñ óñ ${n} fílé`)).click();
+    await expect(say).toContainText('Dóñé: ', { timeout: 30_000 });
+    await clean(page, ...own);
+  };
+  // Nothing yet, then every step there is, group by group
+  await expect(page.locator('#flow-name')).toHaveValue(/Úñtítléd flów/);
+  await expect(page.locator('.tool-root')).toContainText('Ádd á fírst stép');
+  await clean(page, ...own);
+  for (const kind of ['image.resize', 'image.convert', 'image.compress', 'image.watermark', 'image.strip', 'image.to-pdf', 'pdf.rotate', 'pdf.watermark', 'pdf.page-numbers', 'pdf.compress', 'pdf.merge', 'pdf.to-text', 'text.replace', 'text.case', 'text.clean']) {
+    await page.locator('#flow-add').selectOption(kind);
+    await button(page, /Ádd stép/).click();
+  }
+  await expect(page.locator('.flow-step')).toHaveCount(15);
+  await expect(page.locator('.flow-io').nth(5)).toHaveText(/Ímágés.* → .*PDF/);
+  await expect(page.getByTestId('flow-next')).toContainText('thé ñéxt stép géts');
+  await clean(page, ...own);
+  await page.locator('.flow-step').nth(12).locator('input').first().fill('(');
+  await page.locator('.flow-step').nth(12).getByRole('checkbox').first().check();
+  await expect(page.locator('.flow-step').nth(12)).toContainText('hás á místáké');
+  await clean(page, ...own, /Invalid regular expression.*/); // the browser's own words
+  // A step in the wrong place
+  await page.locator('.flow-steps li').nth(6).getByRole('button', { name: /Móvé .* úp/ }).click();
+  await expect(page.locator('.error')).toContainText('çáñ’t çómé áftér');
+  await clean(page, ...own, /Invalid regular expression.*/);
+  // The starters
+  for (const i of [0, 1, 2]) {
+    await page.locator('#flow-load').selectOption(`starter:${i}`);
+    await expect(say).toContainText('Lóádéd “');
+    await clean(page, ...own);
+  }
+  // PDFs to pages to one PDF, with a password
+  await open([{ kind: 'pdf.to-images', options: { dpi: 72 } }, { kind: 'image.resize', options: { w: 200, h: 200 } }, { kind: 'image.to-pdf' }, { kind: 'pdf.protect' }]);
+  await expect(page.getByTestId('flow-next')).toContainText('ís thé lást stép');
+  await clean(page, ...own);
+  await files.setInputFiles([fixture('alpha.pdf', 'application/pdf'), fixture('beta.pdf', 'application/pdf'), { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('x') }]);
+  await expect(page.locator('.error').first()).toContainText('wás léft óút');
+  await clean(page, ...own);
+  await page.locator('#flow-password').fill('open');
+  const heard = await listen(page);
+  await run(2);
+  expect(await heard()).toMatch(/Rúññíñg .* óñ 2 fílés/);
+  await expect(page.getByTestId('flow-results')).toContainText('1 résúlt');
+  // A file that can't be read, and text
+  await open([{ kind: 'pdf.to-text', options: { markers: true } }, { kind: 'text.case', options: { to: 'upper' } }]);
+  await expect(button(page, /Rúñ óñ 2 fílés/)).toBeVisible(); // the PDFs are still there: this flow takes them too
+  await button(page, /Çléár fílés/).click();
+  await files.setInputFiles([fixture('alpha.pdf', 'application/pdf'), broken]);
+  await run(2);
+  await expect(say).toContainText('1 résúlt, 1 fáíléd.');
+  await expect(page.getByTestId('flow-failures')).toContainText('Çóúld ñót bé próçésséd');
+  await files.setInputFiles(Array.from({ length: 20 }, () => file('beta.pdf')));
+  await expect(page.locator('.error').first()).toContainText('Át móst 20 fílés');
+  await clean(page, ...own);
+  await button(page, /Çléár fílés/).click();
+  // Cancelling
+  await open([{ kind: 'pdf.to-images', options: { dpi: 300 } }]);
+  await files.setInputFiles([file('alpha.pdf'), file('beta.pdf')]);
+  await button(page, /Rúñ óñ 2 fílés/).click();
+  await button(page, /Çáñçél/).click();
+  await expect(say).toContainText('Ñóthíñg wás képt');
+  await clean(page, ...own);
+  // Keep, delete, export, share
+  await button(page, /^\[Sávé/).click();
+  await expect(say).toContainText('Sávéd “Mix”');
+  await clean(page, ...own);
+  await button(page, /Délété sávéd/).click();
+  await expect(page.getByTestId('flow-ask')).toContainText('ágáíñ tó rémóvé');
+  await clean(page, ...own);
+  await button(page, /Délété sávéd/).click();
+  await expect(say).toContainText('Délétéd “');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await button(page, /Çópý sháré líñk/).click();
+  await expect(say).toContainText('ñévér séñt tó á sérvér');
+  await json.setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from('{"steps":[{"kind":"text.clean"}]}') });
+  await expect(say).toContainText('wíth 1 stép.');
+  await clean(page, ...own);
+  for (const [text, says] of [['nope', 'ñót válíd JSÓÑ'], ['{}', 'ñót á flów mádé wíth'], ['{"v":2,"steps":[]}', 'ñéwér vérsíóñ'], ['{"steps":[{"kind":"pdf.protect"},{"kind":"text.case"}]}', 'çáñ’t çómé áftér']]) {
+    await json.setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+    await expect(page.locator('.error')).toContainText(says);
+    await clean(page, ...own);
+  }
+  await page.evaluate(() => { location.hash = 'open=Gone'; });
+  await expect(page.locator('.error')).toContainText('ís ñót sávéd íñ thís brówsér');
+  await clean(page, ...own, 'Gone');
+});
+
 test('a flow saved in one language opens in another, and keeps what the person wrote', async ({ page }) => {
   const words = {
     en: { ready: 'Web-ready photos', mark: '© Your name', merged: '{name}-merged', stamp: 'CONFIDENTIAL' },

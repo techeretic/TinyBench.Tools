@@ -4051,9 +4051,56 @@
     },
     "make-your-own": {
       "name": "Créez votre propre enchaînement",
-      "summary": "Combinez tous les outils qui fonctionnent hors connexion dans votre propre enchaînement, enregistré sur votre appareil. Fonctionne aussi dans les copies auto-hébergées.",
+      "summary": "Combinez des étapes pour images, PDF et texte dans votre propre enchaînement, enregistrez-le sur cet appareil et appliquez-le à de nombreux fichiers à la fois.",
+      "description": "Créez votre propre traitement à partir d’outils qui fonctionnent hors connexion : redimensionnez et convertissez des photos, transformez des images en PDF ou des pages de PDF en images, fusionnez, numérotez et protégez des PDF, récupérez le texte d’un PDF et nettoyez-le. Enregistrez l’enchaînement dans votre navigateur, appliquez-le à un lot, puis exportez-le ou partagez-le. Fonctionne aussi dans les copies auto-hébergées.",
+      "keywords": [
+        "workflow personnalisé",
+        "créer son propre workflow",
+        "traitement de fichiers par lot",
+        "enchaîner des outils",
+        "images en pdf par lot",
+        "pdf en images par lot",
+        "pdf en texte par lot",
+        "automatiser des tâches sur des fichiers",
+        "créateur de workflow",
+        "enchaînement enregistré"
+      ],
+      "howTo": [
+        "Ajoutez une première étape. Elle détermine ce que l’enchaînement accepte : des images, des PDF ou des fichiers texte.",
+        "Ajoutez d’autres étapes. Chacune indique ce qu’elle reçoit et ce qu’elle produit, et seules les étapes compatibles peuvent suivre.",
+        "Donnez un nom à l’enchaînement et cliquez sur « Enregistrer » pour le conserver sur cet appareil. Il apparaît alors sur la page « Enchaînements ».",
+        "Déposez vos fichiers, cliquez sur « Lancer », puis téléchargez les résultats."
+      ],
       "steps": [
-        "Tout outil hors connexion"
+        "Étapes pour images",
+        "Étapes pour PDF",
+        "Étapes pour texte"
+      ],
+      "faq": [
+        {
+          "q": "Mes données sont-elles envoyées quelque part ?",
+          "a": "Non. Chaque étape s’exécute dans votre navigateur, sur votre appareil. Vos fichiers ne sont jamais envoyés, et l’enchaînement fonctionne hors connexion une fois la page chargée."
+        },
+        {
+          "q": "Où mes enchaînements sont-ils enregistrés ?",
+          "a": "Dans ce navigateur, sur cet appareil, sans compte ni serveur. Ils y restent jusqu’à ce que vous les supprimiez ou que vous effaciez les données de ce site. Pour utiliser un enchaînement dans un autre navigateur ou sur un autre appareil, exportez-le dans un fichier ou copiez son lien de partage."
+        },
+        {
+          "q": "Cela fonctionne-t-il dans une copie auto-hébergée ?",
+          "a": "Oui. Créer, enregistrer et lancer des enchaînements ne demande rien qui vienne d’un autre site : tout provient de l’adresse à laquelle votre copie est servie, et les enchaînements sont enregistrés par le navigateur pour cette adresse. L’étape « Protéger » récupère son module de chiffrement depuis votre copie la première fois qu’elle est lancée ; ensuite, elle fonctionne hors connexion."
+        },
+        {
+          "q": "Quels outils peuvent servir d’étapes ?",
+          "a": "Pour l’instant : les étapes pour images et pour PDF de « Enchaînements d’images » et « Enchaînements de PDF », « Convertir des images en PDF », « Convertir un PDF en images », « Convertir un PDF en texte », et les étapes pour texte « Rechercher et remplacer », « Changer la casse » et « Nettoyer les lignes ». Les outils qui ont besoin du réseau ne sont jamais des étapes."
+        },
+        {
+          "q": "L’enchaînement d’un lien de partage est-il envoyé quelque part ?",
+          "a": "Non. L’enchaînement est placé après le # du lien, une partie que les navigateurs n’envoient jamais à un serveur. Ouvrir le lien ne fait que charger les étapes ; rien ne s’exécute tant que vous n’avez pas déposé de fichiers. Un mot de passe ne fait jamais partie d’un enchaînement."
+        },
+        {
+          "q": "Combien de fichiers puis-je traiter à la fois ?",
+          "a": "Jusqu’à 50 fichiers et 200 Mo au total, ou 20 PDF et 100 Mo pour un enchaînement qui accepte des PDF, car les fichiers restent en mémoire entre les étapes."
+        }
       ]
     }
   }

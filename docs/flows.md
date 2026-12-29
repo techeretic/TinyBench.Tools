@@ -8,8 +8,9 @@ This note records the decisions behind the MVP (#45–#49). Phase 2 (#50) and co
 
 Flows have their own section, **/flows/**, and are not tools: they aren't in the tool count, the
 categories or the tool search. Like a tool, each flow has its own page (`/flows/image-flows/`);
-the side panel, header and footer link to the section. The index page lists what's live (Image
-Flows) and what's coming: PDF Flows (#54) and making your own flow from any offline tools (#53).
+the side panel, header and footer link to the section. The index page lists the flows that are
+live (Image Flows, PDF Flows, Make your own flow) and, under them, the flows the person has saved
+in this browser.
 
 In the library a flow is described in `src/flows/registry.js` (exported as `@pshetye/tools/flows`)
 and its component lives in `src/flows/impl/<slug>.tsx`. `<Tool slug>` renders flows as well as tools,
@@ -117,6 +118,113 @@ Decisions:
 - **Recipes.** Same pattern as Image Flows (localStorage under `tb-pdf-flows-recipes`, JSON
   export/import, `#r=` share links), kept separate so image and PDF recipes never mix.
 
+## Make your own flow (#53)
+
+One builder, `src/flows/impl/make-your-own.tsx`, where a flow can have steps of any kind: images,
+PDF and text. Its contract is `src/lib/own-flow.ts` and its runner `src/lib/own-flow-run.ts`.
+Image Flows and PDF Flows stay as they are: they are the simple way in for one kind of file.
+
+### The questions #53 asked first
+
+- **How a tool describes its step: a step module, not a schema in the registry.** A step is an
+  entry in `STEP_IO` (what it takes, what it gives, and its shape), a `cleanStep` case that checks
+  its options, a form in `src/flows/steps/`, and a case in the runner. The registry stays plain
+  text that Node scripts can read. A schema would have to describe every control the forms use
+  (sliders with units, a colour, choices that depend on each other), and the checks that make an
+  edited file safe would still be code. The work itself must be in `src/lib`, shared with the
+  tool, so a step and its tool can't drift apart.
+- **Mixed kinds: every step says what it takes and gives.** A step's kind is
+  `<what it takes>.<name>` (`image.resize`, `pdf.merge`, `text.clean`). Its card shows
+  "Images → PDF", the list of steps to add is grouped by kind and offers only the ones that fit
+  after the last step, and a line under it says what the next step gets. The first step decides
+  what files the flow takes. One function, `chainError`, is the order check for adding, moving,
+  loading and running. Removing a step can leave two that don't fit: the page says which, and
+  Save, Share and Run wait until it is fixed.
+- **Large files: memory, with caps.** Between steps a file is a Blob, which browsers may keep on
+  disk themselves. A batch is capped before any work starts: 50 files and 200 MB, or PDF Flows'
+  20 files and 100 MB for a flow that takes PDFs. What the steps make is capped too, because a
+  PDF's pages as images can be far more than the PDF was: past 1000 pieces or 600 MB the run
+  stops with a message instead of running the tab out of memory. OPFS is worth its extra code (cleaning up after
+  a crash, quota errors, private windows without it) once there are video steps; nothing here
+  needs it yet.
+
+### Steps
+
+Every step of Image Flows and PDF Flows is a step here (`image.resize`… `pdf.protect`), checked
+and saved by `lib/flow.ts` and `lib/pdf-flow.ts`, with the same forms (`src/flows/steps/`). A test
+fails if one of them is missing. The steps this flow adds:
+
+| Step | Takes → gives | What it does | Shared with |
+| --- | --- | --- | --- |
+| `image.to-pdf` | images → PDF | All the images, in order, into one PDF | Images to PDF (`imagesToPdf` in `lib/pdf-steps.ts`) |
+| `pdf.to-images` | PDF → images | A page becomes an image; image steps can follow | PDF Flows' step, which is last there |
+| `pdf.to-text` | PDF → text | The text of every page, with page markers if asked | PDF to Text (`pdfToText`) |
+| `text.replace` | text → text | Find and replace, plain or a regular expression | Find & Replace (`lib/find-replace.ts`) |
+| `text.case` | text → text | Upper, lower or sentence case | Case Converter (`lib/text-steps.ts`) |
+| `text.clean` | text → text | Trim, drop empty and duplicate lines, sort | Text Cleaner (`lib/text-steps.ts`) |
+
+A step has one of three shapes. `each`: one file in, one out. `join`: all files in, one out
+(Images to PDF, Merge). `split`: one file in, several out (PDF to images). Nothing takes a
+protected PDF, so Protect is last.
+
+**Only offline tools.** No step asks another site for anything, and none needs a model download
+yet; a test runs flows of every kind and fails on a request that leaves the page's own address.
+One step needs a file the offline copy doesn't hold until it is first used: Protect loads its
+encryption engine (`vendor/qpdf`) from the site it runs on the first time, as the Protect PDF
+tool does. The page says so under the password box and in its FAQ. A step that needs a download
+from elsewhere (text recognition is the first candidate, #50) has to say so before the run, the way
+`ModelPanel` does on a tool's page.
+
+### Runner
+
+- Files go through the steps as pieces: a Blob, what it is, and its name without the extension.
+- Image steps that follow each other run as one stage through Image Flows' `runFile`: one decode,
+  one encode, and the same rules for photo details. Any other step is a stage of its own.
+- Photos two at a time, PDFs and text one at a time, as in the two ready-made flows.
+- A piece that fails is left out and listed with its reason; the rest go on. A regular expression
+  with a mistake fails the piece, so a file is never saved looking as if the step had run. A PDF
+  with no text (a scan) fails at PDF to text for the same reason: an empty file is not a result.
+- Find and replace runs in a worker (`lib/text-replace.worker.ts`). A pattern can come from a
+  shared link, and the wrong one never finishes on the wrong text; a worker can be stopped by
+  Cancel, and is stopped by itself after 20 seconds on one file.
+- Cancelling throws away the whole run: a result made by half the steps would look finished.
+- Progress is by step ("Step 2 of 4: Resize") and by file within it.
+- Names: `{name}` and `{n}`, as elsewhere. Pages add "-page-003". After a `join` the result has
+  the name of the first file dropped, whatever earlier steps made of it. Text files keep their extension; text taken from a PDF is `.txt`.
+
+**Photo details.** When a flow takes photos and changes them, the page says what Image Flows
+would say. Images to PDF puts JPEG and PNG files in as they are, so its note says to add
+"Remove photo details" before it; the starter "Photos to one PDF" does.
+
+### Saved flows
+
+- Saved in `localStorage` under `tb-own-flows`, like the other flows' recipes: no account, no
+  server, and nothing that depends on tinybench.tools. A self-hosted copy saves flows for its
+  own address. `tests/selfhost/selfhost.spec.ts` builds, saves and runs one offline in the image.
+- Each flow in the registry names its storage key (`storage`). The Flows page reads those keys
+  (`src/components/MyFlows.tsx`) and lists the saved flows of all three pages under the ready-made
+  ones. A link there is `#open=<name>`: only the name, and the page loads it from its own storage.
+- Export, import and share links work as in Image Flows (`#r=…`). A file or link whose steps
+  would be dropped, don't fit together, or hold a pattern that can't work is refused. A password
+  is never part of a flow.
+- Every new flow starts with the same name, so Save asks for a second press before it replaces
+  another saved flow, and Delete asks before it removes one. Saving or deleting one flow leaves
+  the others as they are stored, including ones this version of the page can't read.
+- Every step gets its id from `own-flow.ts`. Image Flows and PDF Flows count their steps apart,
+  and two of their ids in one flow could be the same.
+- Clearing the site's data removes saved flows; the page's FAQ says so, and Export is the backup.
+
+### Not in this step
+
+- Text recognition, extracting fields and tables (#50).
+- More tools as steps (split and organize PDF, crop, upscale, media). Each needs its work moved
+  into `src/lib` first.
+- Developer and table steps, which #53 also names. The page takes image, PDF and text steps.
+- Branches, conditions, or steps that take two kinds at once. A flow is still a list.
+- Known limits: a ready-made flow's name is listed in English on the Flows page in other
+  languages; when one file can't go into a `join`, the whole join fails; Images to PDF puts a
+  JPEG in as it is, so a photo that is first in a flow keeps its details and its stored rotation.
+
 ## Other checks
 
 - **Self-hosted and offline:** no network use and no new runtime files. The fonts used by the
@@ -125,4 +233,4 @@ Decisions:
   and run results are announced.
 - **Naming and SEO:** "Image Flows: batch resize, convert, compress and watermark photos". Keywords
   cover batch image processing and photo workflows, with no brand names.
-- **Out of scope:** the macOS app (cancelled), community recipes (#51) and text/table steps (#50).
+- **Out of scope:** the macOS app (cancelled), community recipes (#51) and text recognition and table steps (#50).

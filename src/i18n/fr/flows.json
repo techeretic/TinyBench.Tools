@@ -10,6 +10,8 @@
   "follow": "Suivez son avancement sur GitHub (ouvre un autre site)",
   "loading": "Chargement de l’enchaînement…",
   "offline": "Fonctionne hors connexion. Le site s’enregistre pour cela lors de votre première visite, et les enchaînements enregistrés restent sur cet appareil.",
+  "yours": "Vos enchaînements",
+  "yoursNote": "Enregistrés dans ce navigateur, sur cet appareil. Sans compte, sans serveur.",
   "moreFlows": "Autres enchaînements",
   "allFlows": "Tous les enchaînements"
 }

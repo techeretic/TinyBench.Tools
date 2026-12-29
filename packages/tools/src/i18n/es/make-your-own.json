@@ -1,0 +1,93 @@
+{
+  "image": "Imágenes",
+  "pdf": "PDF",
+  "text": "Texto",
+  "protected": "PDF protegido",
+  "io": "{from} → {to}",
+  "imageSteps": "Pasos de imagen",
+  "pdfSteps": "Pasos de PDF",
+  "textSteps": "Pasos de texto",
+  "image.to-pdf": "Convertir imágenes a PDF",
+  "image.to-pdfAbout": "Pone todas las imágenes, en orden, en un solo PDF.",
+  "pdf.to-imagesAbout": "Convierte cada página en una imagen. Después pueden ir pasos de imagen.",
+  "pdf.protectAbout": "Pone una contraseña. No puede ir nada después; la contraseña se escribe al ejecutar el flujo.",
+  "pdf.to-text": "Extraer texto de PDF",
+  "pdf.to-textAbout": "Saca el texto de cada página. Las páginas escaneadas no tienen texto.",
+  "text.replace": "Buscar y reemplazar",
+  "text.replaceAbout": "Reemplaza una palabra, una frase o un patrón en todo el texto.",
+  "text.case": "Cambiar mayúsculas y minúsculas",
+  "text.caseAbout": "Pasa todo el texto a mayúsculas, a minúsculas o a tipo oración.",
+  "text.clean": "Limpiar líneas",
+  "text.cleanAbout": "Quita espacios al inicio y al final, quita líneas vacías o duplicadas, y ordena.",
+  "markers": "Marcar dónde empieza cada página",
+  "marker": "--- Página {page} ---",
+  "caseTo": "Cambiar a",
+  "noFind": "Sin un texto que buscar, este paso no hace nada.",
+  "badPattern": "Esta expresión regular tiene un error: {reason}",
+  "toPdfNote": "Todas las imágenes pasan a un solo PDF, una por página, en el orden en que las soltaste. Las fotos se incluyen con los datos de la foto, a menos que «{strip}» vaya antes de este paso.",
+  "toImagesNote": "Cada página se convierte en una imagen. Las páginas muy grandes se procesan con menos resolución para que quepan en la memoria.",
+  "cantFollow": "«{step}» no puede ir después de «{prev}». Mueve o quita uno de los dos.",
+  "nextGets": "Después de «{step}», el siguiente paso recibe: {gives}.",
+  "nothingFollows": "El último paso es «{step}», así que no se puede añadir nada después.",
+  "startHere": "Añade un primer paso. De él depende lo que recibe el flujo: imágenes, archivos PDF o archivos de texto.",
+  "willJoin": "Todos los archivos pasan a un solo PDF.",
+  "willProtect": "Al ejecutarlo escribirás una contraseña. No se guarda en el flujo.",
+  "patternHint": "{name} es el nombre original y {n}, el número del resultado. La extensión depende del último paso. Cuando los archivos se unen, el resultado usa el nombre del primer archivo.",
+  "photosToPdf": "Fotos a un solo PDF",
+  "pagesToWeb": "Páginas de PDF a imágenes para la web",
+  "textFromPdfs": "Texto limpio de archivos PDF",
+  "dropImage": "Suelta imágenes aquí o <u>elígelas</u>. Se quedan en tu dispositivo.",
+  "dropPdf": "Suelta archivos PDF aquí o <u>elígelos</u>. Se quedan en tu dispositivo.",
+  "dropText": "Suelta archivos de texto aquí o <u>elígelos</u>. Se quedan en tu dispositivo.",
+  "dropMore": {
+    "one": "{n} archivo: suelta más o <u>elígelos</u>",
+    "other": "{n} archivos: suelta más o <u>elígelos</u>"
+  },
+  "leftOut": {
+    "one": "{n} archivo no es de los que recibe este flujo y se dejó fuera.",
+    "other": "{n} archivos no son de los que recibe este flujo y se dejaron fuera."
+  },
+  "tooMany": {
+    "other": "Como máximo {n} archivos a la vez."
+  },
+  "tooBig": "Estos archivos suman más de {size}. Divídelos en grupos más pequeños.",
+  "run": {
+    "one": "Ejecutar con {n} archivo",
+    "other": "Ejecutar con {n} archivos"
+  },
+  "clear": "Quitar los archivos",
+  "file": "Archivo",
+  "stepProgress": "Paso {step} de {steps}: {name}",
+  "results": {
+    "one": "{n} resultado",
+    "other": "{n} resultados"
+  },
+  "failed": "No se pudo procesar",
+  "zipFile": "mi-flujo",
+  "loadedShared": "Se abrió el flujo compartido «{name}». Suelta archivos y pulsa «Ejecutar».",
+  "running": {
+    "one": "Ejecutando «{name}» con {n} archivo…",
+    "other": "Ejecutando «{name}» con {n} archivos…"
+  },
+  "finished": {
+    "one": "Listo: {n} resultado.",
+    "other": "Listo: {n} resultados."
+  },
+  "finishedFailed": {
+    "one": "Listo: {n} resultado. Con errores: {failed}.",
+    "other": "Listo: {n} resultados. Con errores: {failed}."
+  },
+  "cancelled": "Cancelado. No se conservó nada.",
+  "notRecipe": "Este flujo no se hizo con «Crea tu propio flujo».",
+  "newerRecipe": "Este flujo se hizo con una versión más reciente de esta página.",
+  "needsPassword": "Escribe antes una contraseña para el paso «Proteger».",
+  "password": "Contraseña para el paso «Proteger» (solo para esta ejecución)",
+  "passwordHint": "Se escribe solo para esta ejecución. No se guarda en el flujo ni en un enlace para compartir.",
+  "cannotRead": "Este archivo no se puede leer como texto.",
+  "noText": "Este PDF no contiene texto. Puede que sea un escaneo.",
+  "tooSlow": "«Buscar y reemplazar» tardó demasiado con este archivo y se detuvo. Prueba con un patrón más sencillo.",
+  "tooMuch": "Estos pasos generan más de lo que cabe en la memoria a la vez. Ejecuta el flujo con menos archivos cada vez o baja la resolución.",
+  "nameTaken": "Ya hay otro flujo guardado como «{name}». Pulsa «{button}» otra vez para reemplazarlo, o cambia el nombre.",
+  "askDelete": "Pulsa «{button}» otra vez para eliminar «{name}» de este navegador.",
+  "protectOffline": "El paso «Proteger» descarga su motor de cifrado la primera vez que se ejecuta. Después funciona sin conexión."
+}

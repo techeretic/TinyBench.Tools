@@ -858,6 +858,8 @@ button.chip[aria-pressed='true'] { background: var(--cat); color: var(--color-su
 .flow-steps .flow-step { border: 0; padding: 0; margin: 0; min-width: 0; }
 .flow-steps .flow-step > legend { padding: 0 0 0.4rem; float: left; width: 100%; }
 .flow-steps .flow-step > legend + * { clear: both; }
+/* What a step takes and gives, in Make your own flow (#53). */
+.flow-steps .flow-io { display: inline-block; padding: 0 0.4rem; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-xs); color: var(--color-text-2); white-space: nowrap; }
 @media (max-width: 640px) {
   .flow-steps li.panel { flex-wrap: wrap; }
   .flow-steps li.panel > div { flex: 1 1 100% !important; order: -1; }

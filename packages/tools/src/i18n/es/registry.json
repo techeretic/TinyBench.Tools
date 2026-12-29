@@ -3944,9 +3944,56 @@
     },
     "make-your-own": {
       "name": "Crea tu propio flujo",
-      "summary": "Combina cualquier herramienta que funcione sin conexión en un flujo propio, guardado en tu dispositivo. También funciona en copias en un servidor propio.",
+      "summary": "Encadena pasos de imagen, de PDF y de texto en tu propio flujo, guárdalo en este dispositivo y aplícalo a muchos archivos a la vez.",
+      "description": "Crea tu propio flujo de trabajo con herramientas que funcionan sin conexión: redimensiona y convierte fotos, convierte imágenes en un PDF o páginas de PDF en imágenes, une, numera y protege archivos PDF, extrae el texto de un PDF y límpialo. Guarda el flujo en tu navegador, aplícalo a un lote y expórtalo o compártelo. También funciona en copias en un servidor propio.",
+      "keywords": [
+        "flujo de trabajo personalizado",
+        "crear mi propio flujo de trabajo",
+        "procesar archivos por lotes",
+        "encadenar herramientas",
+        "imágenes a pdf por lotes",
+        "pdf a imágenes por lotes",
+        "pdf a texto por lotes",
+        "automatizar tareas con archivos",
+        "creador de flujos de trabajo",
+        "guardar flujo de trabajo"
+      ],
+      "howTo": [
+        "Añade un primer paso. De él depende lo que recibe el flujo: imágenes, archivos PDF o archivos de texto.",
+        "Añade más pasos. Cada uno muestra lo que recibe y lo que entrega, y solo pueden seguir los pasos que encajan.",
+        "Ponle nombre al flujo y pulsa «Guardar» para conservarlo en este dispositivo. A partir de entonces aparece en la página «Flujos».",
+        "Suelta tus archivos, pulsa «Ejecutar» y descarga los resultados."
+      ],
       "steps": [
-        "Cualquier herramienta sin conexión"
+        "Pasos de imagen",
+        "Pasos de PDF",
+        "Pasos de texto"
+      ],
+      "faq": [
+        {
+          "q": "¿Se suben mis datos a algún sitio?",
+          "a": "No. Cada paso se ejecuta en tu navegador, en tu dispositivo. Tus archivos nunca se suben, y el flujo funciona sin conexión una vez cargada la página."
+        },
+        {
+          "q": "¿Dónde se guardan mis flujos?",
+          "a": "En este navegador, en este dispositivo, sin cuenta ni servidor. Se quedan ahí hasta que los eliminas o borras los datos de este sitio. Para llevar un flujo a otro navegador o dispositivo, expórtalo como archivo o copia su enlace para compartir."
+        },
+        {
+          "q": "¿Funciona en una copia en un servidor propio?",
+          "a": "Sí. Para crear, guardar y ejecutar flujos no hace falta nada de ningún otro sitio: todo viene de la dirección desde la que se sirve tu copia, y el navegador guarda los flujos para esa dirección. El paso «Proteger» obtiene su motor de cifrado de tu copia la primera vez que se ejecuta; después funciona sin conexión."
+        },
+        {
+          "q": "¿Qué herramientas pueden ser pasos?",
+          "a": "Por ahora: los pasos de imagen y de PDF de Flujos de imágenes y Flujos de PDF, «Convertir imágenes a PDF», «Convertir PDF a imágenes», «Extraer texto de PDF» y los pasos de texto «Buscar y reemplazar», «Cambiar mayúsculas y minúsculas» y «Limpiar líneas». Las herramientas que necesitan red nunca son pasos."
+        },
+        {
+          "q": "¿Se envía a algún sitio el flujo de un enlace para compartir?",
+          "a": "No. El flujo se guarda después del # del enlace, una parte que los navegadores nunca envían a un servidor. Al abrir el enlace solo se cargan los pasos; no se ejecuta nada hasta que sueltas archivos. Una contraseña nunca forma parte de un flujo."
+        },
+        {
+          "q": "¿Qué tamaño de lote puedo procesar?",
+          "a": "Hasta 50 archivos y 200 MB en total, o 20 PDF y 100 MB si el flujo recibe archivos PDF, porque los archivos se mantienen en la memoria entre un paso y otro."
+        }
       ]
     }
   }

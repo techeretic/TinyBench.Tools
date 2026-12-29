@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CopyButton } from '../../components/ui';
 import { Button, Panel, Row, Stack } from '../../components/ds';
+import { sentenceCase } from '../../lib/text-steps';
 import { messages } from '../../i18n';
 import en from '../../i18n/en/case-converter';
 
@@ -19,7 +20,7 @@ const CASES: { id: 'upper' | 'lower' | 'title' | 'sentence' | 'alt' | 'code'; co
   { id: 'upper', fn: (s) => s.toUpperCase() },
   { id: 'lower', fn: (s) => s.toLowerCase() },
   { id: 'title', fn: titleCase },
-  { id: 'sentence', fn: (s) => s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu, (_m, p, c) => p + c.toUpperCase()) },
+  { id: 'sentence', fn: sentenceCase },
   { id: 'code', code: 'camelCase', fn: (s) => words(s).map((w, i) => (i ? cap(w) : w.toLowerCase())).join('') },
   { id: 'code', code: 'PascalCase', fn: (s) => words(s).map(cap).join('') },
   { id: 'code', code: 'snake_case', fn: (s) => words(s).map((w) => w.toLowerCase()).join('_') },

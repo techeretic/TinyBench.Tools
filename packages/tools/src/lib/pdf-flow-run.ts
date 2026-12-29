@@ -31,7 +31,7 @@ const distinct = (results: PdfFlowResult[]): PdfFlowResult[] => {
 const aborted = (signal?: AbortSignal) => { if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError'); };
 
 /** One PDF-in, PDF-out step. `to-images` and `merge` are handled by the batch, not here. */
-async function applyStep(data: ArrayBuffer, step: Step, signal?: AbortSignal, password = ''): Promise<Uint8Array> {
+export async function applyStep(data: ArrayBuffer, step: Step, signal?: AbortSignal, password = ''): Promise<Uint8Array> {
   aborted(signal);
   switch (step.kind) {
     case 'rotate': return rotatePdf(data, step.options.angle);

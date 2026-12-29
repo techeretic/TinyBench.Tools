@@ -28,6 +28,7 @@
   },
   "shared": "Enlace copiado. El flujo va en el propio enlace y nunca se envía a un servidor.",
   "shareLink": "Enlace para compartir: {url}",
+  "notSaved": "«{name}» ya no está guardado en este navegador.",
   "cancelledRun": "Cancelado. Completado: {done} de {total}.",
   "cannotSave": "Este navegador no guarda datos de este sitio, así que aquí no se pueden guardar flujos. Usa «Exportar JSON» en su lugar.",
   "notJson": "Este archivo no es un JSON válido.",

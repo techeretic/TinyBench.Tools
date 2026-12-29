@@ -14,6 +14,8 @@ export interface FlowMeta {
   keywords?: string[];
   howTo?: string[];
   faq?: Faq[];
+  /** Where the browser keeps the flows saved on this page (localStorage), so a site can list them. */
+  storage?: string;
   /** GitHub issue tracking a planned flow. */
   issue?: number;
 }

@@ -4,6 +4,7 @@
 import Base from '../../../layouts/Base.astro';
 import Footer from '../../../components/Footer.astro';
 import ShellTop from '../../../components/ShellTop.astro';
+import MyFlows from '../../../components/MyFlows';
 import SidePanel from '../../../../design-system/components/SidePanel';
 import { newSlugs } from '../../../lib/added';
 import { link } from '../../../../design-system/components/links';
@@ -16,6 +17,8 @@ export const getStaticPaths = () => versions('/flows/');
 const t = messages('flows', en);
 const { flows } = registry();
 const liveFlows = flows.filter((f) => f.status === 'live');
+/** Where each flow page keeps its saved flows, for the list of the person's own. */
+const places = liveFlows.flatMap((f) => (f.storage ? [{ name: f.name, href: link(`/flows/${f.slug}/`).href, storage: f.storage }] : []));
 const jsonLd = { '@context': 'https://schema.org', ...trail([{ name: t('flows'), href: link('/flows/').href }]) };
 ---
 <Base title={t('title')} description={t('blurb')} cat="flows" jsonLd={jsonLd}>
@@ -43,6 +46,7 @@ const jsonLd = { '@context': 'https://schema.org', ...trail([{ name: t('flows'),
               </li>
             ))}
           </ul>
+          <MyFlows client:idle title={t('yours')} note={t('yoursNote')} places={places} />
         </div>
       </main>
       <Footer />

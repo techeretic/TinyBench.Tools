@@ -77,7 +77,7 @@
   </picture>
 </p>
 
-[Flows](https://tinybench.tools/flows/) chain tools and run them on many files at once, on your device. **Image Flows** resizes, converts, compresses, watermarks and removes photo details in any order. **PDF Flows** rotates, watermarks and numbers pages, compresses, merges files into one PDF, turns pages into images or adds a password. You can save a flow on your device, export it as JSON, or share it as a link that keeps the recipe after the `#`. Making your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53)) is next.
+[Flows](https://tinybench.tools/flows/) chain tools and run them on many files at once, on your device. **Image Flows** resizes, converts, compresses, watermarks and removes photo details in any order. **PDF Flows** rotates, watermarks and numbers pages, compresses, merges files into one PDF, turns pages into images or adds a password. You can save a flow on your device, export it as JSON, or share it as a link that keeps the recipe after the `#`. **Make your own flow** mixes them: image, PDF and text steps in one flow, such as PDF pages → images → resize, or photos → one PDF → page numbers. Flows you save are kept by your browser and listed on the Flows page, in self-hosted copies too.
 
 ## 🏠 Self-host
 
@@ -173,7 +173,7 @@ Work is tracked in [GitHub Issues](https://github.com/techeretic/TinyBench.Tools
 ## 🗺️ Roadmap
 
 **Next**
-- Flows: text and table steps such as receipts → OCR → CSV ([#50](https://github.com/techeretic/TinyBench.Tools/issues/50)), then making your own flow from any offline tools ([#53](https://github.com/techeretic/TinyBench.Tools/issues/53))
+- Flows: text recognition and table steps such as receipts → OCR → CSV ([#50](https://github.com/techeretic/TinyBench.Tools/issues/50)), and more tools as steps in Make your own flow
 - Languages: more of them, one at a time ([#71](https://github.com/techeretic/TinyBench.Tools/issues/71)). [You can help with translations](docs/translating.md)
 - Getting more pages into Google search ([#25](https://github.com/techeretic/TinyBench.Tools/issues/25))
 - Checking the ID Photo Maker presets for India, the UK and Canada against official sources ([#1](https://github.com/techeretic/TinyBench.Tools/issues/1))

@@ -74,6 +74,9 @@ html:not([data-scheme]) [data-install] { display: none; }
 .tb-tool-list a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
 .tb-tool-list a > span { color: var(--color-text-2); font-size: 1.0625rem; }
 @media (max-width: 700px) { .tb-tool-list a { grid-template-columns: minmax(0, 1fr); } }
+/* The flows a person saved in this browser, under the ready-made ones (#53). */
+.tb-my-flows { margin-top: var(--space-8); }
+.tb-my-flows-note { margin: var(--space-1) 0 var(--space-3); color: var(--color-text-2); }
 
 /* Text pages */
 /* Full container width, so the text lines up with the header; each block keeps a reading measure (TOOL-142). */

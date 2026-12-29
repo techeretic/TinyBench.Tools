@@ -28,6 +28,7 @@
   },
   "shared": "Link kopiert. Der Ablauf steckt im Link selbst und wird nie an einen Server gesendet.",
   "shareLink": "Link zum Teilen: {url}",
+  "notSaved": "„{name}“ ist in diesem Browser nicht mehr gespeichert.",
   "cancelledRun": "Abgebrochen. {done} von {total} fertig.",
   "cannotSave": "Dieser Browser speichert keine Daten für diese Website. Abläufe lassen sich hier deshalb nicht speichern. Nutze stattdessen „JSON exportieren“.",
   "notJson": "Diese Datei ist kein gültiges JSON.",

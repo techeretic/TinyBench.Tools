@@ -34,3 +34,14 @@ export function openSaved<R extends { name: string }>(list: unknown, parse: (raw
 /** A flow's name as the name of a file, or '' when it has no letters or numbers. */
 export const fileSlug = (name: string) =>
   name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '').toLowerCase();
+
+/** `#open=<name>`: a link from the Flows page to a flow saved in this browser. Only the name is in it. */
+export const openLink = (name: string) => `open=${encodeURIComponent(name)}`;
+
+/** The saved flow's name in a URL fragment, or null if there is none. */
+export function namedInLink(hash: string): string | null {
+  const m = hash.replace(/^#/, '').match(/(?:^|&)open=([^&]+)/);
+  if (!m) return null;
+  // A name that can't be read is still a name asked for: the page says it isn't saved.
+  try { return decodeURIComponent(m[1]); } catch { return m[1]; }
+}

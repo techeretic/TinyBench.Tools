@@ -1,5 +1,6 @@
 // The self-hosted Docker image (TOOL-153). Runs only against a container:
 //   docker run -d -p 8080:80 tinybench && TB_BASE_URL=http://localhost:8080 npx playwright test tests/selfhost tests/top10 --project=chromium
+import { readFileSync } from 'node:fs';
 import { test, expect, openTool } from '../helpers';
 
 test.skip(!process.env.TB_BASE_URL, 'needs TB_BASE_URL pointing at a running container');
@@ -36,6 +37,42 @@ test('works offline after the first visit (service worker)', async ({ page, cont
   await openTool(page, 'base64');
   await page.locator('.tool-root textarea').first().fill('offline');
   await expect(page.locator('.tool-root textarea').nth(1)).toHaveValue('b2ZmbGluZQ==');
+  await context.setOffline(false);
+});
+
+// Make your own flow (#53) in a self-hosted copy: built, saved and run with nothing but the container.
+test('a flow is made, saved and run offline, with no outside requests', async ({ page, context, baseURL }) => {
+  const outside: string[] = [];
+  const home = new URL(baseURL!).origin;
+  page.on('request', (r) => { if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== home) outside.push(r.url()); });
+  await page.goto('/flows/make-your-own/', { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.reload({ waitUntil: 'networkidle' }); // now controlled by the worker
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  await context.setOffline(true);
+
+  for (const step of ['Change case', 'Clean up lines']) {
+    await page.getByLabel('Add a step').selectOption({ label: step });
+    await page.getByRole('button', { name: 'Add step' }).click();
+  }
+  await page.getByLabel('Flow name').fill('Offline tidy');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('status')).toHaveText('Saved “Offline tidy” on this device.');
+  await page.setInputFiles('.dropzone input[type=file]', { name: 'list.txt', mimeType: 'text/plain', buffer: Buffer.from('  PEAR \n\nApple\n') });
+  await page.getByRole('button', { name: 'Run on 1 file' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 1 result.');
+  const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download', exact: true }).first().click()]);
+  expect(d.suggestedFilename()).toBe('list.txt');
+  expect(readFileSync((await d.path())!, 'utf8')).toBe('pear\napple'); // both steps ran
+
+  // Still there after a reload, and listed on the Flows page, all without a network.
+  await page.goto('/flows/', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByTestId('my-flows').getByRole('link', { name: /^Offline tidy/ })).toHaveAttribute('href', '/flows/make-your-own/#open=Offline%20tidy');
+  await page.getByTestId('my-flows').getByRole('link', { name: /^Offline tidy/ }).click();
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  await expect(page.locator('.flow-step')).toHaveCount(2);
+  expect(outside, 'requests to other sites').toEqual([]);
   await context.setOffline(false);
 });
 

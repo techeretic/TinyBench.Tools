@@ -434,5 +434,9 @@
  "pdf-flows": {
   "phone": 1566,
   "wide": 1186
+ },
+ "make-your-own": {
+  "phone": 502,
+  "wide": 1285
  }
 }

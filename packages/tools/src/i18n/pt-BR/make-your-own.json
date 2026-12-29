@@ -1,0 +1,93 @@
+{
+  "image": "Imagens",
+  "pdf": "PDF",
+  "text": "Texto",
+  "protected": "PDF protegido",
+  "io": "{from} → {to}",
+  "imageSteps": "Etapas de imagem",
+  "pdfSteps": "Etapas de PDF",
+  "textSteps": "Etapas de texto",
+  "image.to-pdf": "Converter imagens em PDF",
+  "image.to-pdfAbout": "Coloca todas as imagens, em ordem, em um único PDF.",
+  "pdf.to-imagesAbout": "Transforma cada página em uma imagem. Depois podem vir etapas de imagem.",
+  "pdf.protectAbout": "Coloca uma senha. Nada pode vir depois; a senha é digitada ao executar o fluxo.",
+  "pdf.to-text": "Extrair texto de PDF",
+  "pdf.to-textAbout": "Extrai o texto de cada página. Páginas escaneadas não têm texto.",
+  "text.replace": "Localizar e substituir",
+  "text.replaceAbout": "Substitui uma palavra, uma frase ou um padrão no texto todo.",
+  "text.case": "Alterar maiúsculas e minúsculas",
+  "text.caseAbout": "Deixa o texto todo em maiúsculas, em minúsculas ou em formato frase.",
+  "text.clean": "Limpar linhas",
+  "text.cleanAbout": "Tira espaços do início e do fim, remove linhas vazias ou duplicadas e ordena.",
+  "markers": "Marcar onde cada página começa",
+  "marker": "--- Página {page} ---",
+  "caseTo": "Mudar para",
+  "noFind": "Sem um texto para localizar, esta etapa não faz nada.",
+  "badPattern": "Esta expressão regular tem um erro: {reason}",
+  "toPdfNote": "Todas as imagens viram um único PDF, uma por página, na ordem em que foram soltas. As fotos entram com os dados da foto, a não ser que “{strip}” venha antes desta etapa.",
+  "toImagesNote": "Cada página vira uma imagem. Páginas muito grandes são processadas com uma resolução menor para caber na memória.",
+  "cantFollow": "“{step}” não pode vir depois de “{prev}”. Mova ou remova uma das duas.",
+  "nextGets": "Depois de “{step}”, a próxima etapa recebe: {gives}.",
+  "nothingFollows": "A última etapa é “{step}”, então nada pode ser adicionado depois dela.",
+  "startHere": "Adicione uma primeira etapa. Ela define o que o fluxo recebe: imagens, PDFs ou arquivos de texto.",
+  "willJoin": "Todos os arquivos viram um único PDF.",
+  "willProtect": "Você vai digitar uma senha ao executar o fluxo. Ela não é salva nele.",
+  "patternHint": "{name} é o nome original e {n}, o número do resultado. A extensão depende da última etapa. Quando os arquivos são juntados, o resultado usa o nome do primeiro arquivo.",
+  "photosToPdf": "Fotos em um único PDF",
+  "pagesToWeb": "Páginas de PDF em imagens para a web",
+  "textFromPdfs": "Texto limpo de PDFs",
+  "dropImage": "Solte imagens aqui ou <u>escolha</u>. Elas ficam no seu dispositivo.",
+  "dropPdf": "Solte PDFs aqui ou <u>escolha</u>. Eles ficam no seu dispositivo.",
+  "dropText": "Solte arquivos de texto aqui ou <u>escolha</u>. Eles ficam no seu dispositivo.",
+  "dropMore": {
+    "one": "{n} arquivo: solte mais ou <u>escolha</u>",
+    "other": "{n} arquivos: solte mais ou <u>escolha</u>"
+  },
+  "leftOut": {
+    "one": "{n} arquivo não é do tipo que este fluxo recebe e ficou de fora.",
+    "other": "{n} arquivos não são do tipo que este fluxo recebe e ficaram de fora."
+  },
+  "tooMany": {
+    "other": "No máximo {n} arquivos de cada vez."
+  },
+  "tooBig": "Estes arquivos somam mais de {size}. Divida-os em grupos menores.",
+  "run": {
+    "one": "Executar em {n} arquivo",
+    "other": "Executar em {n} arquivos"
+  },
+  "clear": "Remover os arquivos",
+  "file": "Arquivo",
+  "stepProgress": "Etapa {step} de {steps}: {name}",
+  "results": {
+    "one": "{n} resultado",
+    "other": "{n} resultados"
+  },
+  "failed": "Não foi possível processar",
+  "zipFile": "meu-fluxo",
+  "loadedShared": "O fluxo compartilhado “{name}” foi aberto. Solte arquivos e clique em “Executar”.",
+  "running": {
+    "one": "Executando “{name}” em {n} arquivo…",
+    "other": "Executando “{name}” em {n} arquivos…"
+  },
+  "finished": {
+    "one": "Pronto: {n} resultado.",
+    "other": "Pronto: {n} resultados."
+  },
+  "finishedFailed": {
+    "one": "Pronto: {n} resultado. Com erro: {failed}.",
+    "other": "Pronto: {n} resultados. Com erro: {failed}."
+  },
+  "cancelled": "Cancelado. Nada foi mantido.",
+  "notRecipe": "Este fluxo não foi feito com “Crie seu próprio fluxo”.",
+  "newerRecipe": "Este fluxo foi feito com uma versão mais nova desta página.",
+  "needsPassword": "Digite antes uma senha para a etapa “Proteger”.",
+  "password": "Senha para a etapa “Proteger” (só para esta execução)",
+  "passwordHint": "Digitada só para esta execução. Não é salva no fluxo nem em um link de compartilhamento.",
+  "cannotRead": "Este arquivo não pode ser lido como texto.",
+  "noText": "Este PDF não contém texto. Pode ser um documento escaneado.",
+  "tooSlow": "A etapa “Localizar e substituir” demorou demais neste arquivo e foi interrompida. Tente um padrão mais simples.",
+  "tooMuch": "Estas etapas geram mais do que cabe na memória de uma vez. Execute o fluxo com menos arquivos de cada vez ou diminua a resolução.",
+  "nameTaken": "Já existe outro fluxo salvo como “{name}”. Clique em “{button}” de novo para substituí-lo ou mude o nome.",
+  "askDelete": "Clique em “{button}” de novo para excluir “{name}” deste navegador.",
+  "protectOffline": "A etapa “Proteger” baixa seu mecanismo de criptografia na primeira vez em que é executada. Depois disso, funciona sem conexão."
+}
