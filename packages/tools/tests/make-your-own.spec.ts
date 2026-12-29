@@ -1,7 +1,7 @@
 // Make your own flow (#53): steps of any kind in one flow, saved in the browser.
 import { readFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
-import { test, expect, openFlow, download, pdfPages, imageSize, unzip, FIXTURES as F } from './helpers';
+import { test, expect, openFlow, openTool, download, pdfPages, imageSize, unzip, FIXTURES as F } from './helpers';
 import {
   STEP_KINDS, canAdd, chainError, decodeShare, encodeShare, fits, flowSummary, inputOf, limitsFor, loadSaved, makeStep,
   openRecipe, outputName, outputOf, parseRecipe, recipeJson, saveRecipe, deleteRecipe, starters, STORAGE_KEY,
@@ -233,6 +233,68 @@ test('photos go into one PDF without their photo details', async ({ page }) => {
   // Without the step that removes them, they do: the page says so.
   await page.locator('.flow-steps li').first().getByRole('button', { name: /^Remove Remove photo details$/ }).click();
   await expect(page.getByText('Camera details, including the location, are kept')).toBeVisible();
+  // Removing a step leaves the keyboard where it was: on the step now in its place.
+  await expect(page.locator('.flow-steps li').first().getByRole('button', { name: 'Remove Resize' })).toBeFocused();
+});
+
+test('photos straight into a PDF: said to keep their details, turned the right way up, and one bad file doesn’t stop the rest', async ({ page }) => {
+  await viaLink(page, { name: 'Album', steps: [{ kind: 'image.to-pdf', options: { size: 'fit', orient: 'auto', margin: 0 } }] });
+  await expect(page.getByText('Photos go into the PDF with their photo details (camera, date, location). Add “Remove photo details” before it to leave them out.')).toBeVisible();
+  // The same photo, stored on its side as a phone does: a tag says to turn it (after the 20 bytes of its JFIF header).
+  const photo = readFileSync(F + 'landscape.jpg');
+  const tagged = (turn: number) => Buffer.concat([photo.subarray(0, 20), Buffer.from([0xff, 0xe1, 0, 34, 0x45, 0x78, 0x69, 0x66, 0, 0, 0x4d, 0x4d, 0, 0x2a, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, turn, 0, 0, 0, 0, 0, 0]), photo.subarray(20)]);
+  await drop(page, [
+    { name: 'gps.jpg', mimeType: 'image/jpeg', buffer: readFileSync(F + 'gps.jpg') },
+    { name: 'not-a-photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('this is not a photo') },
+    { name: 'flat.jpg', mimeType: 'image/jpeg', buffer: tagged(1) },
+    { name: 'turned.jpg', mimeType: 'image/jpeg', buffer: tagged(6) },
+  ]);
+  await page.getByRole('button', { name: 'Run on 4 files' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 1 result, 1 failed.');
+  await expect(page.getByTestId('flow-failures')).toHaveText(/not-a-photo\.jpg: This file could not be read, so it was left out\. The others were joined\./);
+  const { path } = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).first().click());
+  const pages = await pdfPages(path);
+  expect(pages).toHaveLength(3);
+  const [w, h] = pages[1].split(/[xr]/).map(Number);
+  expect(w).toBeGreaterThan(h); // as it is stored
+  expect(pages[2]).toBe(`${h}x${w}r0`); // the one on its side: upright, not a wide page
+  expect(readFileSync(path).toString('latin1')).toMatch(/Exif\0\0/); // the upright photo went in as it is, details and all, as the page said
+});
+
+test('another flow is not opened over unsaved changes without a yes', async ({ page }) => {
+  await openFlow(page, 'make-your-own');
+  await page.getByLabel('Load a flow').selectOption({ label: 'Photos to one PDF' }); // nothing to lose yet: opens at once
+  await expect(page.locator('.flow-step')).toHaveCount(3);
+  await add(page, 'Rotate');
+  await page.getByLabel('Load a flow').selectOption({ label: 'Clean text from PDFs' });
+  await expect(page.getByTestId('flow-unsaved')).toContainText('has changes that are not saved. Opening “Clean text from PDFs” replaces it.');
+  await expect(page.locator('.flow-step')).toHaveCount(4);
+  await page.getByRole('button', { name: 'Keep working on mine' }).click();
+  await expect(page.getByTestId('flow-unsaved')).toHaveCount(0);
+  await expect(page.locator('.flow-step')).toHaveCount(4);
+  const importer = page.locator('input[type=file][accept^=".json"]');
+  await importer.setInputFiles({ name: 'x.flow.json', mimeType: 'application/json', buffer: Buffer.from('{"name":"From a file","steps":[{"kind":"text.case"}]}') });
+  await expect(page.getByTestId('flow-unsaved')).toContainText('Opening “From a file” replaces it.');
+  await page.getByRole('button', { name: 'Open it' }).click();
+  await expect(page.getByRole('status')).toHaveText('Imported “From a file” with 1 step.');
+  await expect(page.locator('.flow-step')).toHaveCount(1);
+  // Saved: nothing unsaved, so the next one opens at once.
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByLabel('Load a flow').selectOption({ label: 'Photos to one PDF' });
+  await expect(page.locator('.flow-step')).toHaveCount(3);
+});
+
+test('text files keep their byte order mark and their line ends, and a document is not taken for text', async ({ page }) => {
+  await viaLink(page, { name: 'Tidy', steps: [{ kind: 'text.clean', options: { on: ['trim', 'empty'] } }, { kind: 'text.case', options: { to: 'upper' } }] });
+  await drop(page, [
+    { name: 'win.txt', mimeType: 'text/plain', buffer: Buffer.from('\uFEFF  one \r\n\r\ntwo\r\n') },
+    { name: 'report.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('PK') },
+  ]);
+  await expect(page.locator('.error')).toHaveText('1 file is not what this flow takes and was left out.');
+  await page.getByRole('button', { name: 'Run on 1 file' }).click();
+  await expect(page.getByRole('status')).toHaveText('Done: 1 result.');
+  const { path } = await download(page, () => page.getByRole('button', { name: 'Download', exact: true }).first().click());
+  expect(readFileSync(path, 'utf8')).toBe('\uFEFFONE\r\nTWO');
 });
 
 test('PDF text is taken out and cleaned, and a failing file is reported', async ({ page }) => {
@@ -267,7 +329,7 @@ test('text files keep their kind, and several results download as a ZIP', async 
   const files = unzip(zip.path);
   expect(Object.keys(files).sort()).toEqual(['1-fruit.csv', '2-notes.md']);
   expect(Buffer.from(files['1-fruit.csv']).toString()).toBe('apple\npear');
-  expect(Buffer.from(files['2-notes.md']).toString()).toBe('a\nb');
+  expect(Buffer.from(files['2-notes.md']).toString()).toBe('a\r\nb'); // its lines end as they did
 });
 
 test('PDF pages to web images with the starter', async ({ page }) => {
@@ -295,6 +357,16 @@ test('protects with a password typed for the run, which is in no saved or shared
   await expect(PDFDocument.load(readFileSync(path))).rejects.toThrow(/encrypt/i);
   await expect(page.getByLabel(/Password for the Protect step/)).toHaveValue('');
   expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain('correct horse');
+  // It opens with the password that was typed, and only with it: both files' pages are in it.
+  await openTool(page, 'unlock-pdf');
+  await page.setInputFiles('input[type=file]', path);
+  await page.locator('#up-pw').fill('wrong horse');
+  await page.getByRole('button', { name: 'Unlock PDF' }).click();
+  await expect(page.getByRole('alert')).toContainText('not correct');
+  await page.locator('#up-pw').fill('correct horse');
+  await page.locator('#up-pw').press('Enter');
+  const unlocked = await download(page, () => page.locator('.result-card').getByRole('button', { name: 'Download' }).click());
+  expect(await pdfPages(unlocked.path)).toHaveLength(8);
 });
 
 test('a flow is saved in the browser, is there after a reload, and opens from a link by its name', async ({ page }) => {

@@ -1,6 +1,6 @@
 // The whole site in the test language (#62): npm run test:languages builds dist-langs/ with it on.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '../helpers';
 import { LANGUAGES } from '@pshetye/tools/i18n/languages.js';
 import { tools } from '@pshetye/tools/registry';
 import scripts from '../../src/i18n/en/scripts';

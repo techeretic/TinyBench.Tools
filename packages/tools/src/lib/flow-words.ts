@@ -10,6 +10,10 @@ export const tf = messages('flow-builder', en);
 /** Ready-made words by id: how they are saved, and how the page's language writes them. */
 export type Words = Record<string, { en: string; own: () => string }>;
 
+/** Ready-made words as a page that only lists flows needs them: how each is saved, and how this language writes it. */
+export const readyWords = (words: Words): Record<string, { en: string; own: string }> =>
+  Object.fromEntries(Object.entries(words).map(([id, w]) => [id, { en: w.en, own: w.own() }]));
+
 /** The words as saved: in English with their id when they are ready-made, else as they are. */
 export function saveWords(words: Words, text: string): { text: string; id?: string } {
   const id = Object.keys(words).find((k) => words[k].own() === text);
@@ -28,7 +32,7 @@ export function openSaved<R extends { name: string }>(list: unknown, parse: (raw
   if (!Array.isArray(list)) return [];
   const flows = list.flatMap((raw) => { try { return [{ raw, r: parse(raw) }]; } catch { return []; } });
   const count = (name: string) => flows.filter((f) => f.r.name.toLowerCase() === name.toLowerCase()).length;
-  return flows.map(({ raw, r }) => (raw.nameId && count(r.name) > 1 ? { ...r, name: String(raw.name).slice(0, 80) } : r));
+  return flows.map(({ raw, r }) => (raw.nameId && typeof raw.name === 'string' && count(r.name) > 1 ? { ...r, name: raw.name.slice(0, 80) } : r));
 }
 
 /** A flow's name as the name of a file, or '' when it has no letters or numbers. */

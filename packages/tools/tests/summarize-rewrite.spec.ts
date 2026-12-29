@@ -1,7 +1,7 @@
 // Summarize & Rewrite (TOOL-113). The on-device path runs the 7 KB scripted stand-in model
 // (tests/assets/llm-double, always says "Found it.") through the real worker; the provider path
 // talks to a mocked OpenAI-compatible endpoint, so the prompts, splitting and diff can be checked.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page, Route } from '@playwright/test';

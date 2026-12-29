@@ -90,6 +90,7 @@
     "aiStudio": "Funciona sin conexión. La calidad de estudio necesita una única descarga de un modelo de IA.",
     "aiOrRaw": "Funciona sin conexión. El modo de IA y las fotos RAW de cámara necesitan una única descarga de un modelo de IA o del decodificador de RAW.",
     "avif": "Funciona sin conexión. Guardar en AVIF necesita una única descarga del codificador de AVIF.",
+    "flowProtect": "Funciona sin conexión. El paso «Proteger» necesita una única descarga del motor de cifrado de PDF.",
     "scannedPages": "Funciona sin conexión. Leer páginas escaneadas necesita una única descarga de los datos de reconocimiento de texto de tu idioma."
   },
   "tools": {
@@ -3960,7 +3961,7 @@
       ],
       "howTo": [
         "Añade un primer paso. De él depende lo que recibe el flujo: imágenes, archivos PDF o archivos de texto.",
-        "Añade más pasos. Cada uno muestra lo que recibe y lo que entrega, y solo pueden seguir los pasos que encajan.",
+        "Añade más pasos. Cada uno muestra lo que recibe y lo que entrega, y después solo pueden ir los pasos que encajan.",
         "Ponle nombre al flujo y pulsa «Guardar» para conservarlo en este dispositivo. A partir de entonces aparece en la página «Flujos».",
         "Suelta tus archivos, pulsa «Ejecutar» y descarga los resultados."
       ],
@@ -3976,7 +3977,7 @@
         },
         {
           "q": "¿Dónde se guardan mis flujos?",
-          "a": "En este navegador, en este dispositivo, sin cuenta ni servidor. Se quedan ahí hasta que los eliminas o borras los datos de este sitio. Para llevar un flujo a otro navegador o dispositivo, expórtalo como archivo o copia su enlace para compartir."
+          "a": "En este navegador, en este dispositivo, sin cuenta ni servidor. Se quedan ahí hasta que los elimines o borres los datos de este sitio. Para llevar un flujo a otro navegador o dispositivo, expórtalo como archivo o copia su enlace para compartir."
         },
         {
           "q": "¿Funciona en una copia en un servidor propio?",

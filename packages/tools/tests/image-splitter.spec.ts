@@ -1,5 +1,5 @@
 // Image Splitter (TOOL-128).
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { unzipSync } from 'fflate';

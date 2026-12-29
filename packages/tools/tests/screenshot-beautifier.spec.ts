@@ -1,6 +1,6 @@
 // Screenshot Beautifier (TOOL-124): paste → styled → copy, pixel-exact output at 2×, frames,
 // sizes, redaction and annotations.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool, settleToolTransitions, download } from './helpers';

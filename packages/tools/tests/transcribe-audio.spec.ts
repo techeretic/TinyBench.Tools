@@ -2,7 +2,7 @@
 // Node; the page runs the real fast model, which the playground serves. CI has no speech
 // fixture (nothing binary is checked in), so the page test uses quiet noise: the tool must run
 // every window, find no speech, and say so. Real speech was checked by hand (see the ticket).
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool } from './helpers';
 import { RATE, clock, decodeText, logMel, makeVocab, toMarkdown, toSrt, toText, toVtt, type Segment } from '../src/lib/speech';

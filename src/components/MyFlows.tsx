@@ -1,13 +1,24 @@
 import { useEffect, useState } from 'react';
 
-interface Place { /** The flow page's name, e.g. "Image Flows". */ name: string; href: string; /** Its localStorage key. */ storage: string }
+interface Place {
+  /** The flow page's name, e.g. "Image Flows". */ name: string; href: string; /** Its localStorage key. */ storage: string;
+  /** Its ready-made flows' names by id: as they are saved (English), and in the page's language. */ names: Record<string, { en: string; own: string }>;
+}
 interface Mine { name: string; made: string; href: string }
+interface Saved { /** As stored: what the link opens it by. */ name: string; /** As the flow's own page shows it. */ shown: string }
 
-/** The names of the flows saved under `key`. What isn't a list of flows gives none. */
-function saved(key: string): string[] {
+/** The flows saved under a place's key. What isn't a list of flows gives none. */
+function saved(p: Place): Saved[] {
   try {
-    const list: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
-    return Array.isArray(list) ? list.flatMap((r) => (r && typeof r.name === 'string' && r.name.trim() && Array.isArray(r.steps) ? [r.name.slice(0, 80).trim()] : [])) : [];
+    const list: unknown = JSON.parse(localStorage.getItem(p.storage) ?? '[]');
+    if (!Array.isArray(list)) return [];
+    return list.flatMap((r) => {
+      if (!r || typeof r.name !== 'string' || !r.name.trim() || !Array.isArray(r.steps)) return [];
+      const name = r.name.slice(0, 80).trim();
+      // A ready-made name is saved in English with its id (lib/flow-words): shown as its page shows it.
+      const word = typeof r.nameId === 'string' && Object.hasOwn(p.names, r.nameId) ? p.names[r.nameId] : null;
+      return [{ name, shown: word && word.en === name ? word.own : name }];
+    });
   } catch { return []; }
 }
 
@@ -20,7 +31,7 @@ function saved(key: string): string[] {
 export default function MyFlows({ title, note, places }: { title: string; note: string; places: Place[] }) {
   const [mine, setMine] = useState<Mine[]>([]);
   useEffect(() => {
-    const load = () => setMine(places.flatMap((p) => saved(p.storage).map((name) => ({ name, made: p.name, href: `${p.href}#open=${encodeURIComponent(name)}` }))));
+    const load = () => setMine(places.flatMap((p) => saved(p).map((f) => ({ name: f.shown, made: p.name, href: `${p.href}#open=${encodeURIComponent(f.name)}` }))));
     load();
     addEventListener('storage', load); // saved or deleted in another tab
     addEventListener('pageshow', load); // back from a flow's page

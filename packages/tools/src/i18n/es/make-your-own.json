@@ -12,7 +12,7 @@
   "pdf.to-imagesAbout": "Convierte cada página en una imagen. Después pueden ir pasos de imagen.",
   "pdf.protectAbout": "Pone una contraseña. No puede ir nada después; la contraseña se escribe al ejecutar el flujo.",
   "pdf.to-text": "Extraer texto de PDF",
-  "pdf.to-textAbout": "Saca el texto de cada página. Las páginas escaneadas no tienen texto.",
+  "pdf.to-textAbout": "Extrae el texto de cada página. Las páginas escaneadas no tienen texto.",
   "text.replace": "Buscar y reemplazar",
   "text.replaceAbout": "Reemplaza una palabra, una frase o un patrón en todo el texto.",
   "text.case": "Cambiar mayúsculas y minúsculas",
@@ -31,6 +31,7 @@
   "nothingFollows": "El último paso es «{step}», así que no se puede añadir nada después.",
   "startHere": "Añade un primer paso. De él depende lo que recibe el flujo: imágenes, archivos PDF o archivos de texto.",
   "willJoin": "Todos los archivos pasan a un solo PDF.",
+  "keepsDetails": "Las fotos entran en el PDF con los datos de la foto (cámara, fecha, ubicación). Añade «{strip}» antes para dejarlos fuera.",
   "willProtect": "Al ejecutarlo escribirás una contraseña. No se guarda en el flujo.",
   "patternHint": "{name} es el nombre original y {n}, el número del resultado. La extensión depende del último paso. Cuando los archivos se unen, el resultado usa el nombre del primer archivo.",
   "photosToPdf": "Fotos a un solo PDF",
@@ -78,7 +79,7 @@
     "other": "Listo: {n} resultados. Con errores: {failed}."
   },
   "cancelled": "Cancelado. No se conservó nada.",
-  "notRecipe": "Este flujo no se hizo con «Crea tu propio flujo».",
+  "notRecipe": "Esto no es un flujo hecho con «Crea tu propio flujo».",
   "newerRecipe": "Este flujo se hizo con una versión más reciente de esta página.",
   "needsPassword": "Escribe antes una contraseña para el paso «Proteger».",
   "password": "Contraseña para el paso «Proteger» (solo para esta ejecución)",
@@ -87,7 +88,11 @@
   "noText": "Este PDF no contiene texto. Puede que sea un escaneo.",
   "tooSlow": "«Buscar y reemplazar» tardó demasiado con este archivo y se detuvo. Prueba con un patrón más sencillo.",
   "tooMuch": "Estos pasos generan más de lo que cabe en la memoria a la vez. Ejecuta el flujo con menos archivos cada vez o baja la resolución.",
+  "leftOutOfJoin": "Este archivo no se pudo leer, así que se dejó fuera. Los demás se unieron.",
   "nameTaken": "Ya hay otro flujo guardado como «{name}». Pulsa «{button}» otra vez para reemplazarlo, o cambia el nombre.",
   "askDelete": "Pulsa «{button}» otra vez para eliminar «{name}» de este navegador.",
+  "unsaved": "El flujo en el que estás trabajando tiene cambios sin guardar. Abrir «{name}» lo reemplaza.",
+  "openAnyway": "Abrirlo",
+  "keepMine": "Seguir con el mío",
   "protectOffline": "El paso «Proteger» descarga su motor de cifrado la primera vez que se ejecuta. Después funciona sin conexión."
 }

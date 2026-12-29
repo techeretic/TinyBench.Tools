@@ -13,7 +13,7 @@ import { CASES, CLEAN_OPS, type Case, type CleanOp } from './text-steps';
 import { compile } from './find-replace';
 import { messages } from '../i18n';
 import en from '../i18n/en/make-your-own';
-import { openSaved, openWords, saveWords, tf, type Words } from './flow-words';
+import { openSaved, openWords, saveWords, tf, type Words, readyWords } from './flow-words';
 
 const t = messages('make-your-own', en);
 
@@ -112,6 +112,9 @@ const NAMES: Words = {
 
 // Every step gets its id here: Image Flows and PDF Flows each count their own, and two that count
 // alike in the same millisecond would give two steps of one flow the same id.
+/** The names of the ready-made flows, for the Flows page's list of saved ones. */
+export const readyNames = () => readyWords(NAMES);
+
 let seq = 0;
 const newId = () => `o${Date.now().toString(36)}${(seq++).toString(36)}`;
 
@@ -191,6 +194,8 @@ export function flowSummary(steps: Step[]): string {
   const canvas = steps.filter(isImageStep).map(asImageStep);
   // Photo details: only said when the flow starts with photos and changes them. Then it is exactly what Image Flows does.
   if (inputOf(steps) === 'image' && canvas.length) parts.push(image.detailsSummary(canvas));
+  // Photos that go straight into a PDF take their details with them: nothing before the PDF says so otherwise.
+  if (steps[0]?.kind === 'image.to-pdf') parts.push(t('keepsDetails', { strip: image.stepName('strip') }));
   if (steps.some((s) => STEP_IO[s.kind].shape === 'join')) parts.push(t('willJoin'));
   if (needsPassword(steps)) parts.push(t('willProtect'));
   return parts.join(' ');

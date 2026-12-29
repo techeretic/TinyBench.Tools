@@ -90,6 +90,7 @@
     "aiStudio": "Fonctionne hors connexion. La qualité studio demande un téléchargement unique d’un modèle d’IA.",
     "aiOrRaw": "Fonctionne hors connexion. Le mode IA et les photos RAW demandent un téléchargement unique d’un modèle d’IA ou du décodeur RAW.",
     "avif": "Fonctionne hors connexion. L’enregistrement en AVIF demande un téléchargement unique de l’encodeur AVIF.",
+    "flowProtect": "Fonctionne hors connexion. L’étape « Protéger » demande un téléchargement unique du module de chiffrement PDF.",
     "scannedPages": "Fonctionne hors connexion. La lecture de pages scannées demande un téléchargement unique des données de reconnaissance de texte pour votre langue."
   },
   "tools": {
@@ -4063,7 +4064,7 @@
         "pdf en texte par lot",
         "automatiser des tâches sur des fichiers",
         "créateur de workflow",
-        "enchaînement enregistré"
+        "enregistrer un workflow"
       ],
       "howTo": [
         "Ajoutez une première étape. Elle détermine ce que l’enchaînement accepte : des images, des PDF ou des fichiers texte.",
@@ -4098,7 +4099,7 @@
           "a": "Non. L’enchaînement est placé après le # du lien, une partie que les navigateurs n’envoient jamais à un serveur. Ouvrir le lien ne fait que charger les étapes ; rien ne s’exécute tant que vous n’avez pas déposé de fichiers. Un mot de passe ne fait jamais partie d’un enchaînement."
         },
         {
-          "q": "Combien de fichiers puis-je traiter à la fois ?",
+          "q": "Quelle taille de lot puis-je traiter ?",
           "a": "Jusqu’à 50 fichiers et 200 Mo au total, ou 20 PDF et 100 Mo pour un enchaînement qui accepte des PDF, car les fichiers restent en mémoire entre les étapes."
         }
       ]

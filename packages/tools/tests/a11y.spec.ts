@@ -1,5 +1,5 @@
 // Every tool passes an automated WCAG 2.1 AA scan (axe) in the default light and dark themes.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { tools } from '../src/tools/registry';
 import { test, expect, openTool, selected } from './helpers';
 

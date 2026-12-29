@@ -1,6 +1,6 @@
 // JWT Decoder (#96): decoding is not verifying, and the page says so for every kind of token.
 import { createHmac } from 'node:crypto';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { expect, openTool, test } from './helpers';
 
 const b64 = (x: object) => Buffer.from(JSON.stringify(x)).toString('base64url');

@@ -90,6 +90,7 @@
     "aiStudio": "Funktioniert offline. Für Studioqualität muss einmalig ein KI-Modell heruntergeladen werden.",
     "aiOrRaw": "Funktioniert offline. Für den KI-Modus und RAW-Fotos von Kameras muss einmalig ein KI-Modell oder der RAW-Decoder heruntergeladen werden.",
     "avif": "Funktioniert offline. Zum Speichern als AVIF muss einmalig der AVIF-Encoder heruntergeladen werden.",
+    "flowProtect": "Funktioniert offline. Für den Schritt „Schützen“ muss einmalig das Modul für die PDF-Verschlüsselung heruntergeladen werden.",
     "scannedPages": "Funktioniert offline. Um gescannte Seiten zu lesen, müssen einmalig die Texterkennungsdaten für deine Sprache heruntergeladen werden."
   },
   "tools": {
@@ -4011,7 +4012,7 @@
       ]
     },
     "make-your-own": {
-      "name": "Eigener Ablauf",
+      "name": "Eigenen Ablauf erstellen",
       "summary": "Verkette Bild-, PDF- und Text-Schritte zu deinem eigenen Ablauf, speichere ihn auf diesem Gerät und wende ihn auf viele Dateien gleichzeitig an.",
       "description": "Stelle aus Offline-Tools deinen eigenen Ablauf zusammen: Fotos verkleinern und umwandeln, Bilder in ein PDF oder PDF-Seiten in Bilder umwandeln, PDFs zusammenfügen, mit Seitenzahlen versehen und schützen, den Text aus einem PDF holen und bereinigen. Speichere den Ablauf in deinem Browser, wende ihn auf einen ganzen Stapel an und exportiere oder teile ihn. Funktioniert auch in selbst gehosteten Kopien.",
       "keywords": [
@@ -4019,12 +4020,12 @@
         "workflow selbst erstellen",
         "dateien stapelverarbeitung",
         "tools verketten",
-        "bilder in pdf stapel",
-        "pdf in bilder stapel",
-        "pdf in text stapel",
-        "dateiaufgaben automatisieren",
+        "mehrere bilder in pdf umwandeln",
+        "mehrere pdfs in bilder umwandeln",
+        "mehrere pdfs in text umwandeln",
+        "dateien automatisch verarbeiten",
         "workflow builder",
-        "gespeicherter ablauf"
+        "workflow speichern"
       ],
       "howTo": [
         "Füge einen ersten Schritt hinzu. Er legt fest, was der Ablauf annimmt: Bilder, PDFs oder Textdateien.",
@@ -4044,22 +4045,22 @@
         },
         {
           "q": "Wo werden meine Abläufe gespeichert?",
-          "a": "In diesem Browser, auf diesem Gerät, ohne Konto und ohne Server. Sie bleiben, bis du sie löschst oder die Daten dieser Website löschst. Um einen Ablauf in einen anderen Browser oder auf ein anderes Gerät zu bringen, exportiere ihn als Datei oder kopiere seinen Link zum Teilen."
+          "a": "In diesem Browser, auf diesem Gerät, ohne Konto und ohne Server. Sie bleiben dort, bis du sie oder die Daten dieser Website löschst. Um einen Ablauf in einen anderen Browser oder auf ein anderes Gerät zu bringen, exportiere ihn als Datei oder kopiere seinen Link zum Teilen."
         },
         {
           "q": "Funktioniert das in einer selbst gehosteten Kopie?",
-          "a": "Ja. Abläufe zu erstellen, zu speichern und zu starten braucht nichts von einer anderen Website: Alles kommt von der Adresse, unter der deine Kopie erreichbar ist, und der Browser speichert Abläufe für diese Adresse. Der Schritt „Schützen“ holt sein Verschlüsselungsmodul von deiner Kopie, wenn er zum ersten Mal läuft. Danach funktioniert er offline."
+          "a": "Ja. Um Abläufe zu erstellen, zu speichern und zu starten, wird nichts von einer anderen Website gebraucht: Alles kommt von der Adresse, unter der deine Kopie erreichbar ist, und der Browser speichert Abläufe für diese Adresse. Der Schritt „Schützen“ holt sein Verschlüsselungsmodul von deiner Kopie, wenn er zum ersten Mal läuft. Danach funktioniert er offline."
         },
         {
           "q": "Welche Tools können Schritte sein?",
-          "a": "Im Moment: die Bild- und PDF-Schritte aus „Bild-Abläufe“ und „PDF-Abläufe“, „Bilder in PDF umwandeln“, „PDF in Bilder umwandeln“, „PDF in Text umwandeln“ und die Text-Schritte „Suchen und Ersetzen“, „Schreibweise ändern“ und „Zeilen bereinigen“. Tools, die ein Netzwerk brauchen, sind nie Schritte."
+          "a": "Im Moment: die Bild- und PDF-Schritte aus „Bild-Abläufe“ und „PDF-Abläufe“, „Bilder in PDF umwandeln“, „PDF in Bilder umwandeln“, „PDF in Text umwandeln“ und die Text-Schritte „Suchen und Ersetzen“, „Groß-/Kleinschreibung ändern“ und „Zeilen bereinigen“. Tools, die ein Netzwerk brauchen, sind nie Schritte."
         },
         {
           "q": "Wird der Ablauf in einem Link zum Teilen irgendwohin gesendet?",
           "a": "Nein. Der Ablauf steht im Link hinter dem #. Diesen Teil senden Browser nie an einen Server. Beim Öffnen des Links werden nur die Schritte geladen. Nichts wird ausgeführt, bis du Dateien ablegst. Ein Passwort ist nie Teil eines Ablaufs."
         },
         {
-          "q": "Wie viele Dateien kann ich auf einmal verarbeiten?",
+          "q": "Wie groß darf ein Stapel sein?",
           "a": "Bis zu 50 Dateien und insgesamt 200 MB, oder 20 PDFs und 100 MB bei einem Ablauf, der PDFs annimmt, weil die Dateien zwischen den Schritten im Arbeitsspeicher bleiben."
         }
       ]

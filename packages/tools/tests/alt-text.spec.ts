@@ -3,7 +3,7 @@
 // 25 KB scripted stand-in (tests/assets/caption-double: the same four parts with the same inputs
 // and outputs; a red image is "a red square", a blue one "a blue circle") is seeded into browser
 // storage, so the whole path runs in CI: image scaling, worker, tokenizer, generation and output.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';

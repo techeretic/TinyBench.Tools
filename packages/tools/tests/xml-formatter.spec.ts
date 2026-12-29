@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool } from './helpers';
 

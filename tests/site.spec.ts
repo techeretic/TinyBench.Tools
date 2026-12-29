@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { flows } from '@pshetye/tools/flows';
 import { tools, liveCategories } from '@pshetye/tools/registry';
 import { test, expect, openTool, overflow, pngSize, selected } from './helpers';
 
@@ -95,8 +96,9 @@ test('privacy: lists every tool that uses the network (#16)', async ({ page }) =
 test('offline marks: the registry matches the code, and the pages show them (#21)', async ({ page }) => {
   // Every tool whose code can reach a first-use download (AI models, OCR, codecs, PDF encryption)
   // says so in the registry, and no other tool does.
-  const { check } = await import('../scripts/offline-tiers.mjs');
+  const { check, checkFlows } = await import('../scripts/offline-tiers.mjs');
   expect(check(tools)).toEqual([]);
+  expect(checkFlows(flows)).toEqual([]); // a flow with a step that needs a download says so too (#53)
 
   const download = tools.filter((t) => t.offline && !t.offline.partly && !t.network);
   const online = tools.filter((t) => t.network);

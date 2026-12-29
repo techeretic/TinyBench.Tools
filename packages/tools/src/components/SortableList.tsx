@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { tu } from './ui';
 
 /** A vertical list reorderable by drag-and-drop or ↑/↓ buttons. */
@@ -17,6 +17,15 @@ export default function SortableList<T>({ items, onChange, getKey, render, label
   disabled?: boolean;
 }) {
   const [drag, setDrag] = useState<number | null>(null);
+  const list = useRef<HTMLUListElement>(null);
+  /** After a removal the button that had focus is gone: focus goes to the item now in its place, or the one before. */
+  const remove = (i: number) => {
+    onChange(items.filter((_, j) => j !== i));
+    requestAnimationFrame(() => {
+      const rows = list.current?.querySelectorAll<HTMLElement>(':scope > li');
+      rows?.[Math.min(i, rows.length - 1)]?.querySelector<HTMLElement>(':scope > button:last-of-type')?.focus();
+    });
+  };
   const moved = (from: number, to: number) => {
     if (to < 0 || to >= items.length || from === to) return null;
     const next = [...items];
@@ -32,7 +41,7 @@ export default function SortableList<T>({ items, onChange, getKey, render, label
     return true;
   };
   return (
-    <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+    <ul ref={list} style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
       {items.map((item, i) => (
         <li
           key={getKey(item)}
@@ -47,7 +56,7 @@ export default function SortableList<T>({ items, onChange, getKey, render, label
           <div style={{ flex: 1, minWidth: 0 }}>{render(item, i)}</div>
           <button type="button" className="btn ghost" onClick={() => move(i, i - 1)} disabled={disabled || !moved(i, i - 1)} aria-label={label ? tu('moveItemUp', { item: label(item) }) : tu('moveUp')}>↑</button>
           <button type="button" className="btn ghost" onClick={() => move(i, i + 1)} disabled={disabled || !moved(i, i + 1)} aria-label={label ? tu('moveItemDown', { item: label(item) }) : tu('moveDown')}>↓</button>
-          <button type="button" className="btn ghost" onClick={() => onChange(items.filter((_, j) => j !== i))} disabled={disabled} aria-label={label ? tu('removeItem', { item: label(item) }) : tu('remove')}>✕</button>
+          <button type="button" className="btn ghost" onClick={() => remove(i)} disabled={disabled} aria-label={label ? tu('removeItem', { item: label(item) }) : tu('remove')}>✕</button>
         </li>
       ))}
     </ul>

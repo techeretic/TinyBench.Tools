@@ -1,4 +1,5 @@
 import { test as base, expect, type Page, type Download } from '@playwright/test';
+import Axe from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PDFDocument } from 'pdf-lib';
@@ -37,6 +38,19 @@ export const test = base.extend<{ errors: string[] }>({
   ],
 });
 export { expect };
+
+/** The accessibility check, run once colours have stopped changing: a switch of scheme or a pressed
+ *  button fades its background in while the text is already in the new colour, and a check in the
+ *  middle of that reports a contrast that no one ever sees. */
+export class AxeBuilder extends Axe {
+  #page: Page;
+  constructor(o: { page: Page }) { super(o); this.#page = o.page; }
+  override async analyze() {
+    await this.#page.evaluate(() => Promise.all(document.getAnimations().filter((x) => x instanceof CSSTransition).map((x) => x.finished.catch(() => {}))));
+    return super.analyze();
+  }
+}
+
 
 /** Opens a tool page and waits for its island to mount. */
 export async function openTool(page: Page, slug: string) {

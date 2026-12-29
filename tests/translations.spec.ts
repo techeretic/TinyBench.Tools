@@ -1,5 +1,6 @@
 // The registry in other languages (#63), search in them (#65) and scripts/translations.mjs (#67).
 import { tools, sharedFaqs, offlineNotes } from '@pshetye/tools/registry';
+import { flows } from '@pshetye/tools/flows';
 import { englishTexts, isComplete, localize } from '@pshetye/tools/i18n/registry';
 import { fold, searchTools, type SearchItem } from '../design-system/components/search';
 import { check, english, flat, report, stamp, translation } from '../scripts/translations.mjs';
@@ -40,8 +41,8 @@ test.describe('registry in another language', () => {
     expect(isComplete({}, 'merge-pdf')).toBe(false);
   });
 
-  test('every offline note is used, and every tool names one that exists', () => {
-    const used = new Set(tools.flatMap((t) => (t.offline ? [t.offline.note] : [])));
+  test('every offline note is used, and every tool and flow names one that exists', () => {
+    const used = new Set([...tools, ...flows].flatMap((t) => (t.offline ? [t.offline.note] : [])));
     expect([...used, 'ready', 'online'].sort()).toEqual(Object.keys(offlineNotes).sort());
   });
 });

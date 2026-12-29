@@ -1,6 +1,6 @@
 // ID Photo Maker (TOOL-125), with the real face detector and background remover served by the
 // playground and a public-domain portrait (tests/assets/README.md).
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool } from './helpers';

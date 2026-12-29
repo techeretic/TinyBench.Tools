@@ -1,6 +1,6 @@
 // Photo Editor (TOOL-122). Rendering runs on WebGL 2 (software in CI), so these check real output
 // pixels: brighter after exposure, grey after the black-and-white look, inverted by a LUT.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool, settleToolTransitions, download, unzip, imageSize, FIXTURES } from './helpers';

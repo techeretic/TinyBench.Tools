@@ -17,9 +17,10 @@ const english = byId(import.meta.glob<Catalog>('../i18n/en/*.ts', { eager: true,
 const translated = import.meta.glob<Catalog>(['../i18n/*/*.json', '!**/status.json'], { eager: true, import: 'default' });
 const statuses = import.meta.glob<Record<string, Record<string, string>>>(['../i18n/*/status.json', '../../packages/tools/src/i18n/*/status.json'], { eager: true, import: 'default' });
 const toolFiles = Object.keys(import.meta.glob('../../packages/tools/src/i18n/*/*.json'));
-/** Library text that Settings shows outside a tool: file sizes and model names. No site file has these names. */
-const shared = byId(import.meta.glob<Catalog>('../../packages/tools/src/i18n/en/{ui,model-names}.ts', { eager: true, import: 'default' }));
-const sharedTranslated = import.meta.glob<Catalog>('../../packages/tools/src/i18n/*/{ui,model-names}.json', { eager: true, import: 'default' });
+/** Library text that the site shows outside a tool: file sizes and model names in Settings, and the flows'
+ *  ready-made names on the Flows page. No site file has these names. */
+const shared = byId(import.meta.glob<Catalog>('../../packages/tools/src/i18n/en/{ui,model-names,image-flows,pdf-flows,make-your-own}.ts', { eager: true, import: 'default' }));
+const sharedTranslated = import.meta.glob<Catalog>('../../packages/tools/src/i18n/*/{ui,model-names,image-flows,pdf-flows,make-your-own}.json', { eager: true, import: 'default' });
 const registries = import.meta.glob<RegistryTexts>('../../packages/tools/src/i18n/*/registry.json', { eager: true, import: 'default' });
 
 function byId(files: Record<string, Catalog>): Record<string, Catalog> {

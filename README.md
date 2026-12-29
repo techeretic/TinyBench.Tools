@@ -73,7 +73,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/categories-dark.png">
-    <img src="docs/readme/categories-light.png" alt="The categories on the home page, with a full-width orange Flows box under them: Image Flows and PDF Flows with their steps, and Make your own flow marked soon." width="100%">
+    <img src="docs/readme/categories-light.png" alt="The categories on the home page, with a full-width orange Flows box under them: Image Flows and PDF Flows with their steps, and Make your own flow with image, PDF and text steps." width="100%">
   </picture>
 </p>
 

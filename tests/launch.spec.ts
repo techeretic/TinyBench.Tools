@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { tools } from '@pshetye/tools/registry';
 import { test, expect, openTool, selected, waitForOfflineCopy } from './helpers';
 

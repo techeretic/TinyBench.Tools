@@ -69,7 +69,7 @@ const reserve = h ? `--tool-h-phone: ${h.phone}px; --tool-h-wide: ${h.wide}px` :
             </div>
             <div>
               <h2 class="tb-eyebrow">{tool('offline')}</h2>
-              <p class="tb-offline-note" data-testid="offline-note">{t('offline')}</p>
+              <p class="tb-offline-note" data-testid="offline-note" data-offline={flow.offline ? 'partly' : 'ready'}>{flow.offline ? registry().offlineNotes[flow.offline.note] : t('offline')}</p>
             </div>
             {flow.faq && flow.faq.length > 0 && (
               <div>

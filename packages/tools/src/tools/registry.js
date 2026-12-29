@@ -92,6 +92,7 @@ export const offlineNotes = {
   aiStudio: 'Works offline. Studio quality needs a one-time download of an AI model.',
   aiOrRaw: 'Works offline. AI mode and camera RAW photos need a one-time download of an AI model or the RAW decoder.',
   avif: 'Works offline. Saving as AVIF needs a one-time download of the AVIF encoder.',
+  flowProtect: 'Works offline. The Protect step needs a one-time download of the PDF encryption engine.',
   scannedPages: 'Works offline. Reading scanned pages needs a one-time download of the text recognition data for your language.',
 };
 

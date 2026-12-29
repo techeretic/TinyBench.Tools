@@ -207,7 +207,7 @@ export function statusPage(en, codes) {
     }).filter((r) => r.state);
     const { name } = LANGUAGES.find((l) => l.code === code);
     const live = LANGUAGES.find((l) => l.code === code).live ? '' : ' Not on the site yet.';
-    return `## ${name} (\`${code}\`)\n\n${rows.filter((r) => r.state !== 'partly translated' && r.kind === 'tool').length} tools are translated.${live}\n\n| Page or tool | |\n| --- | --- |\n${rows.map((r) => `| ${r.name} | ${r.state} |`).join('\n')}\n`;
+    return `## ${name} (\`${code}\`)\n\n${rows.filter((r) => r.state !== 'partly translated' && r.kind === 'tool').length} tools and flows are translated.${live}\n\n| Page or tool | |\n| --- | --- |\n${rows.map((r) => `| ${r.name} | ${r.state} |`).join('\n')}\n`;
   });
   return `# Translation status\n\nWritten by \`npm run translations -- --status\`. Want to help? Start with [the guide](translating.md).\n\n${body.join('\n') || 'No translations yet. Spanish is first ([#69](https://github.com/techeretic/TinyBench.Tools/issues/69)).\n'}`;
 }

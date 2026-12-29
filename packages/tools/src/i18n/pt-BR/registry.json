@@ -90,6 +90,7 @@
     "aiStudio": "Funciona sem conexão. Para a qualidade de estúdio, é preciso baixar uma única vez um modelo de IA.",
     "aiOrRaw": "Funciona sem conexão. Para o modo de IA e as fotos RAW de câmera, é preciso baixar uma única vez um modelo de IA ou o decodificador de RAW.",
     "avif": "Funciona sem conexão. Para salvar em AVIF, é preciso baixar uma única vez o codificador de AVIF.",
+    "flowProtect": "Funciona sem conexão. Para a etapa “Proteger”, é preciso baixar uma única vez o mecanismo de criptografia de PDF.",
     "scannedPages": "Funciona sem conexão. Para ler páginas digitalizadas, é preciso baixar uma única vez os dados de reconhecimento de texto do seu idioma."
   },
   "tools": {
@@ -3977,7 +3978,7 @@
         },
         {
           "q": "Isso funciona em uma cópia em servidor próprio?",
-          "a": "Sim. Criar, salvar e executar fluxos não precisa de nada de nenhum outro site: tudo vem do endereço em que a sua cópia é servida, e o navegador salva os fluxos para esse endereço. A etapa “Proteger” busca seu mecanismo de criptografia na sua cópia na primeira vez em que é executada; depois disso, funciona sem conexão."
+          "a": "Sim. Criar, salvar e executar fluxos não exige nada de nenhum outro site: tudo vem do endereço em que a sua cópia é servida, e o navegador salva os fluxos para esse endereço. A etapa “Proteger” busca seu mecanismo de criptografia na sua cópia na primeira vez em que é executada; depois disso, funciona sem conexão."
         },
         {
           "q": "Quais ferramentas podem ser etapas?",
@@ -3988,7 +3989,7 @@
           "a": "Não. O fluxo fica depois do # no link, uma parte que os navegadores nunca enviam para um servidor. Abrir o link só carrega as etapas; nada é executado até você soltar arquivos. Uma senha nunca faz parte de um fluxo."
         },
         {
-          "q": "Qual o tamanho do lote que posso processar?",
+          "q": "Qual é o tamanho máximo do lote que posso processar?",
           "a": "Até 50 arquivos e 200 MB no total, ou 20 PDFs e 100 MB em um fluxo que recebe PDFs, porque os arquivos ficam na memória entre uma etapa e outra."
         }
       ]

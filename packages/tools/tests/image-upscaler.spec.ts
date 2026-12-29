@@ -1,5 +1,5 @@
 // Image Upscaler (TOOL-110), with the real models served by the playground.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool, download } from './helpers';

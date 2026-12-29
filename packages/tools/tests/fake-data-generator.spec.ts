@@ -1,5 +1,5 @@
 // Fake Data Generator (TOOL-132).
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFile } from 'node:fs/promises';
 import { unzipSync } from 'fflate';
 import { test, expect, openTool } from './helpers';

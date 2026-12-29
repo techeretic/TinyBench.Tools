@@ -4,7 +4,7 @@
 // ticket). Here patterns run for real, and a 7 KB stand-in model with a tiny vocabulary
 // (tests/assets/ner-double) checks the model path: token offsets, word pieces, merging, the
 // lowercase pass. The PDF path hands off to Redact PDF with boxes placed.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PDFDocument, StandardFonts } from 'pdf-lib';

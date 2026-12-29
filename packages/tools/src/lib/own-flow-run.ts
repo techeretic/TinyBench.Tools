@@ -13,16 +13,17 @@ import { runFile } from './flow-run';
 import * as pdfFlow from './pdf-flow';
 import { applyStep } from './pdf-flow-run';
 import { pdfBlob } from './pdf';
-import { imagesToPdf, mergePdfs, pdfToImages, pdfToText } from './pdf-steps';
+import { imagesToPdf, mergePdfs, pdfToImages, pdfToText, type Skipped } from './pdf-steps';
 import type { Rule } from './find-replace';
 import { changeCase, cleanLines } from './text-steps';
 import { uniqueNames } from './watermark';
+import { formatBytes } from './bytes';
 import { EXT, type OutType } from './image';
 import { messages } from '../i18n';
 import en from '../i18n/en/make-your-own';
 import { tf } from './flow-words';
 import {
-  MAX_HELD_BYTES, MAX_PIECES, STEP_IO, asImageStep, asPdfStep, chainError, isImageStep, isPdfStep, needsPassword, outputName, stepName,
+  MAX_HELD_BYTES, MAX_PIECES, STEP_IO, limitsFor, asImageStep, asPdfStep, chainError, isImageStep, isPdfStep, needsPassword, outputName, stepName,
   type Data, type Recipe, type Step,
 } from './own-flow';
 
@@ -46,7 +47,8 @@ const splitName = (name: string, dflt: string) => { const m = name.match(/^(.*)\
 export function accepts(kind: 'image' | 'pdf' | 'text', f: File): boolean {
   if (kind === 'image') return f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(f.name);
   if (kind === 'pdf') return f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
-  return f.type.startsWith('text/') || /json|xml|yaml|javascript|sql/.test(f.type) || /\.(txt|log|md|markdown|csv|tsv|json|ya?ml|sql|xml|html?|css|js|ts)$/i.test(f.name);
+  // A .docx says it is XML inside, and isn't text: only kinds that are text as they are.
+  return f.type.startsWith('text/') || /^application\/(json|xml|yaml|x-yaml|javascript|sql)$|\+(json|xml)$/.test(f.type) || /\.(txt|log|md|markdown|csv|tsv|json|ya?ml|sql|xml|html?|css|js|ts)$/i.test(f.name);
 }
 
 /** The steps as stages: image steps that follow each other are one stage, any other step is its own. */
@@ -86,13 +88,14 @@ async function textStep(text: string, step: Step, replacer: Replacer, signal?: A
   switch (step.kind) {
     case 'text.replace': return step.options.find ? replacer.run(text, step.options, signal) : text;
     case 'text.case': return changeCase(text, step.options.to);
-    case 'text.clean': return cleanLines(text, new Set(step.options.on)).join('\n');
+    // Lines end as they did: a file from Windows keeps its line ends.
+    case 'text.clean': return cleanLines(text, new Set(step.options.on)).join(text.includes('\r\n') ? '\r\n' : '\n');
     default: return text;
   }
 }
 
 async function readText(p: Piece): Promise<string> {
-  try { return new TextDecoder('utf-8', { fatal: true }).decode(await p.blob.arrayBuffer()); }
+  try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await p.blob.arrayBuffer()); }
   catch { throw new Error(t('cannotRead')); }
 }
 
@@ -115,16 +118,20 @@ async function each(p: Piece, stage: Step[], signal: AbortSignal | undefined, pa
     const bytes = await applyStep(await p.blob.arrayBuffer(), asPdfStep(step), signal, password);
     return { type: STEP_IO[step.kind].out, base: p.base, from: p.from, ext: 'pdf', blob: pdfBlob(bytes) };
   }
-  const text = await textStep(await readText(p), step, replacer, signal);
+  // A byte order mark is not part of the text: it is put back as it was, not cleaned or replaced away.
+  const read = await readText(p);
+  const mark = read.startsWith('\uFEFF') ? '\uFEFF' : '';
+  const text = mark + await textStep(read.slice(mark.length), step, replacer, signal);
   return { type: 'text', base: p.base, from: p.from, ext: p.ext, blob: new Blob([text], { type: p.blob.type || 'text/plain' }) };
 }
 
-/** All pieces into one: Images to PDF, and Merge. */
-async function join(pieces: Piece[], step: Step, signal?: AbortSignal): Promise<Piece> {
+/** All pieces into one: Images to PDF, and Merge. A piece that can't go in is noted in `skipped`, and the rest are joined. */
+async function join(pieces: Piece[], step: Step, signal: AbortSignal | undefined, skipped: Skipped[]): Promise<Piece> {
   const bytes = step.kind === 'image.to-pdf'
-    ? await imagesToPdf(pieces.map((p) => p.blob), step.options, () => !!signal?.aborted)
-    : await mergePdfs(await Promise.all(pieces.map((p) => p.blob.arrayBuffer())));
+    ? await imagesToPdf(pieces.map((p) => p.blob), step.options, () => !!signal?.aborted, skipped)
+    : await mergePdfs(await Promise.all(pieces.map((p) => p.blob.arrayBuffer())), skipped);
   aborted(signal);
+  if (skipped.length === pieces.length) throw skipped[0].error;
   // Named after the first file dropped, not after what an earlier step made of it (its first page).
   return { type: 'pdf', base: pieces[0].from, from: pieces[0].from, ext: 'pdf', blob: pdfBlob(bytes) };
 }
@@ -147,6 +154,11 @@ export async function runFlow(files: File[], recipe: Recipe, onProgress: (p: Pro
   const bad = chainError(recipe.steps);
   if (bad) throw new Error(bad);
   if (needsPassword(recipe.steps) && !password) throw new Error(t('needsPassword'));
+  if (!recipe.steps.length) return { results: [], failures: [] };
+  // The page checks the batch as files are dropped; checked here too, for anything else that runs a flow.
+  const limits = limitsFor(recipe.steps);
+  if (files.length > limits.files) throw new Error(t('tooMany', { n: limits.files }));
+  if (files.reduce((sum, f) => sum + f.size, 0) > limits.bytes) throw new Error(t('tooBig', { size: formatBytes(limits.bytes) }));
   const input = recipe.steps.length ? STEP_IO[recipe.steps[0].kind].in : 'image';
   let pieces: Piece[] = files.map((f) => { const n = splitName(f.name, input === 'pdf' ? 'pdf' : input === 'text' ? 'txt' : EXT[f.type as OutType] ?? 'jpg'); return { type: input, blob: f, from: n.base, ...n }; });
   const failures: Failure[] = [];
@@ -164,8 +176,12 @@ export async function runFlow(files: File[], recipe: Recipe, onProgress: (p: Pro
     const shape = STEP_IO[step.kind].shape;
     say(0, shape === 'join' ? 1 : pieces.length);
     if (shape === 'join') {
-      try { pieces = [await join(pieces, step, signal)]; }
-      catch (e) { if (isAbort(e, signal)) throw e; for (const p of pieces) fail(p, e); pieces = []; }
+      const skipped: Skipped[] = [];
+      try {
+        const joined = await join(pieces, step, signal, skipped);
+        for (const s of skipped) fail(pieces[s.index], new Error(t('leftOutOfJoin')));
+        pieces = [joined];
+      } catch (e) { if (isAbort(e, signal)) throw e; for (const p of pieces) fail(p, e); pieces = []; }
       say(1, 1);
       continue;
     }

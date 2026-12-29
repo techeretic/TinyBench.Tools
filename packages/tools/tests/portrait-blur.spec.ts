@@ -3,7 +3,7 @@
 // Here a tiny stand-in (tests/assets/depth-double: the same input and output; "depth" is the red
 // channel) is seeded into browser storage, so CI checks the whole path: depth, auto focus, tap
 // to focus, blur levels, full-size download and the 16 MP limit.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';

@@ -1,6 +1,6 @@
 // Blur Faces & Plates (TOOL-111), with the real detectors served by the playground and a
 // public-domain group photo (tests/assets/README.md) that has GPS data added.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool, download, unzip, FIXTURES } from './helpers';

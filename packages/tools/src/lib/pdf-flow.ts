@@ -6,7 +6,7 @@ import type { CompressLevel, ImageFormat, PageNumbersOpts, WatermarkOpts } from 
 import { PAGE_NUMBER_FORMATS } from './pdf-steps';
 import { messages } from '../i18n';
 import en from '../i18n/en/pdf-flows';
-import { openSaved, openWords, saveWords, tf, type Words } from './flow-words';
+import { openSaved, openWords, saveWords, tf, type Words, readyWords } from './flow-words';
 
 const t = messages('pdf-flows', en);
 
@@ -76,6 +76,9 @@ const PATTERNS: Words = {
   merged: { en: '{name}-merged', own: () => t('mergedFile', { name: '{name}' }) },
 };
 const TEXTS: Words = { confidential: { en: 'CONFIDENTIAL', own: () => t('confidential') } };
+
+/** The names of the ready-made flows, for the Flows page's list of saved ones. */
+export const readyNames = () => readyWords(NAMES);
 
 let seq = 0;
 export const newId = () => `s${Date.now().toString(36)}${(seq++).toString(36)}`;

@@ -3,7 +3,7 @@
 // 10 KB scripted stand-in (tests/assets/mt-double: same inputs and outputs, "translates" by
 // upper-casing ASCII letters token by token) is seeded into browser storage, so the whole path
 // runs in CI: worker, tokenizer, generation loop, splitting, subtitles and Markdown.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';

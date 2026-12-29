@@ -1,7 +1,7 @@
 // The self-hosted Docker image (TOOL-153). Runs only against a container:
 //   docker run -d -p 8080:80 tinybench && TB_BASE_URL=http://localhost:8080 npx playwright test tests/selfhost tests/top10 --project=chromium
 import { readFileSync } from 'node:fs';
-import { test, expect, openTool } from '../helpers';
+import { test, expect, openTool, waitForOfflineCopy } from '../helpers';
 
 test.skip(!process.env.TB_BASE_URL, 'needs TB_BASE_URL pointing at a running container');
 
@@ -50,6 +50,7 @@ test('a flow is made, saved and run offline, with no outside requests', async ({
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.reload({ waitUntil: 'networkidle' }); // now controlled by the worker
   await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  await waitForOfflineCopy(page); // everything a flow can need, not only this page
   await context.setOffline(true);
 
   for (const step of ['Change case', 'Clean up lines']) {
@@ -72,6 +73,15 @@ test('a flow is made, saved and run offline, with no outside requests', async ({
   await page.getByTestId('my-flows').getByRole('link', { name: /^Offline tidy/ }).click();
   await page.waitForFunction(() => !document.querySelector('.tool-loading'));
   await expect(page.locator('.flow-step')).toHaveCount(2);
+  // A flow with PDF and image steps, still offline: the PDF engine and its worker come from the copy saved on the first visit.
+  await page.goto('/flows/make-your-own/', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  await page.getByLabel('Load a flow').selectOption({ label: 'PDF pages to web images' });
+  await page.locator('.dropzone input[type=file]').setInputFiles(new URL('../../packages/tools/tests/.fixtures/alpha.pdf', import.meta.url).pathname);
+  await page.getByRole('button', { name: /^Run on 1 file$/ }).click();
+  await expect(page.getByRole('status')).toHaveText(/^Done: \d+ results?\.$/, { timeout: 60_000 });
+  await expect(page.getByTestId('flow-failures')).toHaveCount(0);
+  await expect(page.getByTestId('flow-results')).toContainText('.webp');
   expect(outside, 'requests to other sites').toEqual([]);
   await context.setOffline(false);
 });

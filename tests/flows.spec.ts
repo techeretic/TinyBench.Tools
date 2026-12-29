@@ -1,5 +1,5 @@
 // The Flows section (PR #52): its own pages, not counted as tools.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { test, expect, overflow } from './helpers';
 import { tools } from '@pshetye/tools/registry';
@@ -67,6 +67,15 @@ test('flow pages pass axe in light and dark', async ({ page }) => {
 });
 
 // Make your own flow (#53): flows are saved by the browser and listed with the ready-made ones.
+test('a flow page says what it needs offline: the Protect step downloads its engine once', async ({ page }) => {
+  await page.goto('/flows/image-flows/');
+  await expect(page.getByTestId('offline-note')).toHaveText('Works offline. The site saves itself for offline use on your first visit, and saved flows stay on this device.');
+  for (const slug of ['pdf-flows', 'make-your-own']) {
+    await page.goto(`/flows/${slug}/`);
+    await expect(page.getByTestId('offline-note')).toHaveText('Works offline. The Protect step needs a one-time download of the PDF encryption engine.');
+  }
+});
+
 test('a flow made and saved on this device is listed on the Flows page, and opens from there', async ({ page }) => {
   await page.goto('/flows/');
   await expect(page.getByTestId('flow-list').getByRole('link', { name: /^Make your own flow/ })).toHaveAttribute('href', '/flows/make-your-own/');
@@ -92,6 +101,17 @@ test('a flow made and saved on this device is listed on the Flows page, and open
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
+
+  // A ready-made name is saved in English with its id: the Spanish page lists it in Spanish, and its link still opens it.
+  await page.goto('/es/flows/');
+  const ready = page.getByTestId('my-flows').getByRole('link').first();
+  await expect(ready).toContainText('Fotos listas para la web');
+  await expect(ready).toHaveAttribute('href', '/es/flows/image-flows/#open=Web-ready%20photos');
+  await ready.click();
+  await page.waitForFunction(() => !document.querySelector('.tool-loading'));
+  await expect(page.locator('.flow-step')).toHaveCount(1);
+  await expect(page.locator('.error')).toHaveCount(0);
+  await page.goto('/flows/');
 
   await mine.getByRole('link', { name: /^Minutes & notes/ }).click();
   await page.waitForFunction(() => !document.querySelector('.tool-loading'));

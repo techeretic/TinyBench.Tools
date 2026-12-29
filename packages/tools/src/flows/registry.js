@@ -30,6 +30,7 @@ export const flows = [
   {
     slug: 'pdf-flows',
     storage: 'tb-pdf-flows-recipes',
+    offline: { note: 'flowProtect', partly: true },
     name: 'PDF Flows',
     status: 'live',
     kind: 'pdf',
@@ -48,6 +49,7 @@ export const flows = [
   {
     slug: 'make-your-own',
     storage: 'tb-own-flows',
+    offline: { note: 'flowProtect', partly: true },
     name: 'Make your own flow',
     status: 'live',
     kind: 'any',

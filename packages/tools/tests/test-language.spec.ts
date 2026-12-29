@@ -4241,6 +4241,10 @@ test('make-your-own', async ({ page, context }) => {
   const files = page.locator('.dropzone input[type=file]'), json = page.locator('input[accept^=".json"]');
   const open = async (steps: { kind: string; options?: object }[], name = 'Mix') => {
     await page.evaluate((hash) => { location.hash = hash; }, `r=${Buffer.from(JSON.stringify({ v: 1, name, steps })).toString('base64url')}`);
+    // Over a flow with changes, it asks first.
+    const asks = page.getByTestId('flow-unsaved');
+    await expect(asks.or(say.filter({ hasText: 'Lóádéd thé sháréd flów' })).first()).toBeVisible();
+    if (await asks.isVisible()) await button(page, /Ópéñ ít/).click();
     await expect(page.locator('.flow-step')).toHaveCount(steps.length);
     await expect(say).toContainText('Lóádéd thé sháréd flów');
   };
@@ -4270,6 +4274,13 @@ test('make-your-own', async ({ page, context }) => {
   await expect(page.locator('.error')).toContainText('çáñ’t çómé áftér');
   await clean(page, ...own, /Invalid regular expression.*/);
   // The starters
+  // The flow above has changes that aren't saved: asked before another one replaces it
+  await page.locator('#flow-load').selectOption('starter:0');
+  await expect(page.getByTestId('flow-unsaved')).toContainText('áré ñót sávéd');
+  await clean(page, ...own, /Invalid regular expression.*/);
+  await button(page, /Kéép wórkíñg óñ míñé/).click();
+  await page.locator('#flow-load').selectOption('starter:0');
+  await button(page, /Ópéñ ít/).click();
   for (const i of [0, 1, 2]) {
     await page.locator('#flow-load').selectOption(`starter:${i}`);
     await expect(say).toContainText('Lóádéd “');

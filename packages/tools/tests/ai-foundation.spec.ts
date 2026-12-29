@@ -1,6 +1,6 @@
 // On-device AI foundation (TOOL-106), end to end with the tiny test model at
 // /models/test-double/ (y = x + x, ~600 KB) on the playground's /ai-selftest/ page.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';

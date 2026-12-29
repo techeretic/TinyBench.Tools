@@ -1,6 +1,6 @@
 // Image to Text, Make PDF Searchable and PDF to Text's OCR fallback (TOOL-109), with the real
 // English recognition data served by the playground. Scans are drawn in the browser.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { PDFDocument, degrees } from 'pdf-lib';

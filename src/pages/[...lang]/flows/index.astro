@@ -9,6 +9,9 @@ import SidePanel from '../../../../design-system/components/SidePanel';
 import { newSlugs } from '../../../lib/added';
 import { link } from '../../../../design-system/components/links';
 import { messages } from '@pshetye/tools/i18n';
+import { readyNames as imageNames } from '@pshetye/tools/lib/flow';
+import { readyNames as pdfNames } from '@pshetye/tools/lib/pdf-flow';
+import { readyNames as ownNames } from '@pshetye/tools/lib/own-flow';
 import { registry, versions } from '../../../lib/languages';
 import { trail } from '../../../lib/jsonld';
 import en from '../../../i18n/en/flows';
@@ -18,7 +21,9 @@ const t = messages('flows', en);
 const { flows } = registry();
 const liveFlows = flows.filter((f) => f.status === 'live');
 /** Where each flow page keeps its saved flows, for the list of the person's own. */
-const places = liveFlows.flatMap((f) => (f.storage ? [{ name: f.name, href: link(`/flows/${f.slug}/`).href, storage: f.storage }] : []));
+/** Their ready-made flows' names, which are saved in English and shown in the page's language. */
+const READY: Record<string, () => Record<string, { en: string; own: string }>> = { 'image-flows': imageNames, 'pdf-flows': pdfNames, 'make-your-own': ownNames };
+const places = liveFlows.flatMap((f) => (f.storage ? [{ name: f.name, href: link(`/flows/${f.slug}/`).href, storage: f.storage, names: READY[f.slug]?.() ?? {} }] : []));
 const jsonLd = { '@context': 'https://schema.org', ...trail([{ name: t('flows'), href: link('/flows/').href }]) };
 ---
 <Base title={t('title')} description={t('blurb')} cat="flows" jsonLd={jsonLd}>

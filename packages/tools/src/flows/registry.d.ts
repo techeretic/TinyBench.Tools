@@ -16,6 +16,8 @@ export interface FlowMeta {
   faq?: Faq[];
   /** Where the browser keeps the flows saved on this page (localStorage), so a site can list them. */
   storage?: string;
+  /** A step needs a file the offline copy fetches on first use: which note of the tools registry's `offlineNotes` says so. scripts/offline-tiers.mjs checks it. */
+  offline?: { note: string; partly?: boolean };
   /** GitHub issue tracking a planned flow. */
   issue?: number;
 }

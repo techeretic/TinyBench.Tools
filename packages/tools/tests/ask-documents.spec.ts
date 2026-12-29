@@ -2,7 +2,7 @@
 // The on-device answer model is a 7 KB scripted stand-in (tests/assets/llm-double, always says
 // "Found it.") seeded into browser storage, so the whole local-answer path runs in CI; the real
 // models were checked natively (see the ticket). The provider path talks to a mocked endpoint.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';

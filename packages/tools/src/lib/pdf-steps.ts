@@ -2,6 +2,7 @@
 // their UI so PDF Flows can reuse it. The tools themselves import from here too, so a fix lands
 // in both places. Takes ArrayBuffers and returns bytes; DOM-free except the canvas rendering
 // compress and PDF→images already did on the main thread.
+import { inspect } from './metadata';
 import type { PDFDocument, PDFPage } from 'pdf-lib';
 import { toolsConfig } from '../config';
 import { canvasToBlob, loadPdfLib, openPdf, renderPage } from './pdf';
@@ -154,13 +155,19 @@ export async function compressPdf(data: ArrayBuffer, level: CompressLevel, gray:
 /* ---------------- Merge ---------------- */
 
 /** Join PDFs, in order, into one. Source metadata is dropped, as with Merge PDF. */
-export async function mergePdfs(datas: ArrayBuffer[]): Promise<Uint8Array> {
+export async function mergePdfs(datas: ArrayBuffer[], skipped?: Skipped[]): Promise<Uint8Array> {
   if (!datas.length) throw new Error(t('nothingToMerge'));
   const { PDFDocument } = await import('pdf-lib');
   const out = await PDFDocument.create();
-  for (const data of datas) {
-    const src = await loadPdfLib(data);
-    (await out.copyPages(src, src.getPageIndices())).forEach((p) => out.addPage(p));
+  for (const [index, data] of datas.entries()) {
+    // With `skipped`, a PDF that can't be opened (locked, damaged) is left out and noted, as in imagesToPdf.
+    try {
+      const src = await loadPdfLib(data);
+      (await out.copyPages(src, src.getPageIndices())).forEach((p) => out.addPage(p));
+    } catch (error) {
+      if (!skipped) throw error;
+      skipped.push({ index, error });
+    }
   }
   return out.save();
 }
@@ -199,24 +206,49 @@ const PAGE_SIZES: Record<Exclude<PageSize, 'fit'>, [number, number]> = { a4: [59
 
 /** JPEG or PNG bytes pdf-lib can embed, converting other formats via canvas. */
 async function toEmbeddable(file: Blob): Promise<{ bytes: ArrayBuffer; kind: 'jpg' | 'png' }> {
-  if (file.type === 'image/jpeg') return { bytes: await file.arrayBuffer(), kind: 'jpg' };
   if (file.type === 'image/png') return { bytes: await file.arrayBuffer(), kind: 'png' };
+  if (file.type === 'image/jpeg') {
+    const bytes = await file.arrayBuffer();
+    // A PDF shows a JPEG as its pixels are stored. A phone photo stored on its side says so in its
+    // details, which a PDF doesn't read: only such a photo is drawn again, the right way up.
+    let turned = false;
+    try { turned = inspect(bytes).orientation !== 1; } catch { /* not readable as a JPEG: pdf-lib says so */ }
+    if (!turned) return { bytes, kind: 'jpg' };
+  }
   const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
   const c = document.createElement('canvas');
-  c.width = bmp.width; c.height = bmp.height;
-  c.getContext('2d')!.drawImage(bmp, 0, 0);
-  bmp.close();
-  return { bytes: await (await canvasToBlob(c, 'image/jpeg', 0.92)).arrayBuffer(), kind: 'jpg' };
+  try {
+    c.width = bmp.width; c.height = bmp.height;
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = '#fff'; // paper behind a transparent image, which JPEG would turn black
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0);
+    return { bytes: await (await canvasToBlob(c, 'image/jpeg', 0.92)).arrayBuffer(), kind: 'jpg' };
+  } finally { bmp.close(); c.width = c.height = 0; }
 }
 
-/** One page per image, in order, like the Images to PDF tool. `shouldStop` is checked before each image. */
-export async function imagesToPdf(images: Blob[], o: ImagesToPdfOpts, shouldStop?: () => boolean): Promise<Uint8Array> {
+/** A file that couldn't go into a joined PDF: which one (from 0), and why. */
+export interface Skipped { index: number; error: unknown }
+
+/**
+ * One page per image, in order, like the Images to PDF tool. `shouldStop` is checked before each
+ * image. With `skipped`, an image that can't be read is left out and noted there, and the rest
+ * still become the PDF; without it, the first such image fails the whole PDF.
+ */
+export async function imagesToPdf(images: Blob[], o: ImagesToPdfOpts, shouldStop?: () => boolean, skipped?: Skipped[]): Promise<Uint8Array> {
   const { PDFDocument } = await import('pdf-lib');
   const doc = await PDFDocument.create();
-  for (const file of images) {
+  for (const [index, file] of images.entries()) {
     if (shouldStop?.()) break;
-    const { bytes, kind } = await toEmbeddable(file);
-    const img = kind === 'jpg' ? await doc.embedJpg(bytes) : await doc.embedPng(bytes);
+    let img;
+    try {
+      const { bytes, kind } = await toEmbeddable(file);
+      img = kind === 'jpg' ? await doc.embedJpg(bytes) : await doc.embedPng(bytes);
+    } catch (error) {
+      if (!skipped) throw error;
+      skipped.push({ index, error });
+      continue;
+    }
     const landscape = o.orient === 'landscape' || (o.orient === 'auto' && img.width > img.height);
     let pw: number, ph: number;
     if (o.size === 'fit') { pw = img.width + o.margin * 2; ph = img.height + o.margin * 2; }

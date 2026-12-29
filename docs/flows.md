@@ -193,8 +193,17 @@ from elsewhere (text recognition is the first candidate, #50) has to say so befo
   the name of the first file dropped, whatever earlier steps made of it. Text files keep their extension; text taken from a PDF is `.txt`.
 
 **Photo details.** When a flow takes photos and changes them, the page says what Image Flows
-would say. Images to PDF puts JPEG and PNG files in as they are, so its note says to add
-"Remove photo details" before it; the starter "Photos to one PDF" does.
+would say. Images to PDF puts JPEG and PNG files in as they are, so when it is the first step
+the page says the photos keep their details and to add "Remove photo details" before it; the
+starter "Photos to one PDF" does. One kind of photo is drawn again instead: a JPEG stored on its
+side with a tag that says to turn it, as phones write them. A PDF doesn't read that tag, so the
+photo would lie on its side; drawn again it is upright (and has no details left). The Images to
+PDF tool shares this code and gets the same fix. An image with transparency is put on white.
+
+**Joins.** A file that can't go into a join (a photo that isn't one, a locked PDF) is left out
+and listed as failed; the others are joined. Only when none can go in does the join fail.
+
+**Text files** keep their byte order mark and their line ends (a file from Windows stays one).
 
 ### Saved flows
 
@@ -207,6 +216,13 @@ would say. Images to PDF puts JPEG and PNG files in as they are, so its note say
 - Export, import and share links work as in Image Flows (`#r=…`). A file or link whose steps
   would be dropped, don't fit together, or hold a pattern that can't work is refused. A password
   is never part of a flow.
+- Opening another flow (from the list, a file or a link) over one with changes that aren't
+  saved asks first, with "Open it" and "Keep working on mine".
+- The Flows page shows a ready-made flow's name in the page's language: each flow library
+  exports its ready-made names (`readyNames`), and the page maps the saved English name by its id.
+- A flow whose steps can reach a file the offline copy fetches on first use has `offline` in the
+  flows registry, and its page says so in place of "Works offline" (PDF Flows and this one, for
+  Protect). `scripts/offline-tiers.mjs` checks flows as it does tools.
 - Every new flow starts with the same name, so Save asks for a second press before it replaces
   another saved flow, and Delete asks before it removes one. Saving or deleting one flow leaves
   the others as they are stored, including ones this version of the page can't read.
@@ -221,9 +237,8 @@ would say. Images to PDF puts JPEG and PNG files in as they are, so its note say
   into `src/lib` first.
 - Developer and table steps, which #53 also names. The page takes image, PDF and text steps.
 - Branches, conditions, or steps that take two kinds at once. A flow is still a list.
-- Known limits: a ready-made flow's name is listed in English on the Flows page in other
-  languages; when one file can't go into a `join`, the whole join fails; Images to PDF puts a
-  JPEG in as it is, so a photo that is first in a flow keeps its details and its stored rotation.
+- Cancel takes effect between files for PDF steps: pdf-lib and qpdf work on one file without
+  a way to stop them. Find and replace, rendering pages and photo steps stop at once.
 
 ## Other checks
 

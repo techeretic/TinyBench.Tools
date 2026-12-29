@@ -4,7 +4,7 @@
 // ticket). In CI a 2 KB stand-in (tests/assets/denoise-double) that passes sound through unchanged
 // is seeded into browser storage, so the analysis, filtering and resynthesis must give back the
 // input exactly.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';

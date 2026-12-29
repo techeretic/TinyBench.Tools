@@ -4,7 +4,7 @@
 // stand-in (tests/assets/tts-double: the same inputs and output, a short tone per phoneme) and a
 // tiny dictionary are seeded into browser storage, so the whole path runs in CI: worker, text to
 // phonemes, playback with highlighting, and the WAV and MP3 downloads.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';

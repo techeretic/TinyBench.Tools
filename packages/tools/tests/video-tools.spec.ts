@@ -1,7 +1,7 @@
 // Video Toolkit (TOOL-130): Compress, Trim & Cut, Convert and Extract Audio. Test videos are made
 // in the page with the same engine (mediabunny + WebCodecs). Each frame's color encodes its
 // index, so trims can be checked frame by frame.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import type { Page } from '@playwright/test';

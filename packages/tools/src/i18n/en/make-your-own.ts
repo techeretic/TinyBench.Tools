@@ -46,6 +46,8 @@ export default {
   startHere: 'Add a first step. It decides what the flow takes: images, PDFs or text files.',
   // What the flow will do
   willJoin: 'All files become one PDF.',
+  /** Images to PDF is the first step. {strip} is the step "Remove photo details". */
+  keepsDetails: 'Photos go into the PDF with their photo details (camera, date, location). Add “{strip}” before it to leave them out.',
   willProtect: 'You will type a password when you run it. It is not saved in the flow.',
   /** {name} and {n} are what the person types. They stay as they are in every language. */
   patternHint: '{name} is the original name, {n} the result’s number. The extension follows the last step. When files are joined, the result uses the first file’s name.',
@@ -90,11 +92,17 @@ export default {
   tooSlow: 'Find and replace took too long on this file and was stopped. Try a simpler pattern.',
   /** The steps made more files, or bigger ones, than can be kept. */
   tooMuch: 'These steps make more than can be kept in memory at once. Run fewer files at a time, or lower the resolution.',
+  /** One file of several that were to become one PDF. */
+  leftOutOfJoin: 'This file could not be read, so it was left out. The others were joined.',
   // Saving and deleting
   /** Save was pressed with the name of another saved flow. {button} is the Save button's name. */
   nameTaken: 'Another flow is saved as “{name}”. Press “{button}” again to replace it, or change the name.',
   /** {button} is the Delete button's name. */
   askDelete: 'Press “{button}” again to remove “{name}” from this browser.',
+  /** Another flow was chosen while the open one has changes. {name} is the flow about to be opened. */
+  unsaved: 'The flow you are working on has changes that are not saved. Opening “{name}” replaces it.',
+  openAnyway: 'Open it',
+  keepMine: 'Keep working on mine',
   /** Under the password box. The Protect step's engine is a file the page fetches the first time. */
   protectOffline: 'The Protect step downloads its encryption engine the first time it runs. After that it works offline.',
 } as const;

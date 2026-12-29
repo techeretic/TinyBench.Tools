@@ -1,6 +1,6 @@
 // Background Remover (TOOL-107), end to end with the real small model (served by the
 // playground, copied there by tools-assets) on a drawn "photo": a dark figure on a plain wall.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import sharp from 'sharp';

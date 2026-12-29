@@ -3,7 +3,7 @@
 // Design note: docs/flows.md in the TinyBench.Tools repo.
 import { messages } from '../i18n';
 import en from '../i18n/en/image-flows';
-import { openSaved, openWords, saveWords, tf, type Words } from './flow-words';
+import { openSaved, openWords, saveWords, tf, type Words, readyWords } from './flow-words';
 
 const t = messages('image-flows', en);
 
@@ -64,6 +64,9 @@ const NAMES: Words = {
 };
 const PATTERNS: Words = { web: { en: '{name}-web', own: () => t('webFile', { name: '{name}' }) } };
 const TEXTS: Words = { yourName: { en: '© Your name', own: () => t('yourName') } };
+
+/** The names of the ready-made flows, for the Flows page's list of saved ones. */
+export const readyNames = () => readyWords(NAMES);
 
 let seq = 0;
 export const newId = () => `s${Date.now().toString(36)}${(seq++).toString(36)}`;

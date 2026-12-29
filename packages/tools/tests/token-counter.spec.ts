@@ -5,7 +5,7 @@
 // and chat-template counts matched for all three template families. Here a 3 KB stand-in
 // tokenizer (tests/assets/tok-double) checks the tool, and small hand-made tokenizers check the
 // tokenizer features the real ones need.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';

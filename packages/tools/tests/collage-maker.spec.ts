@@ -1,6 +1,6 @@
 // Collage Maker (TOOL-123): layouts, keyboard and pointer editing, export size and speed with
 // nine 12-megapixel photos (target: under 2 s at 4096 px), and accessibility.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool } from './helpers';
 import { LAYOUTS, frameSize, layoutsFor, mosaic, placeCells, sourceRect, panBy, VIEW } from '../src/lib/collage';

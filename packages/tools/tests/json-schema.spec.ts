@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { registerSchema, setShouldValidateFormat, unregisterSchema, validate } from '@hyperjump/json-schema/draft-2020-12';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import type { Page } from '@playwright/test';
 import { test, expect, openTool } from './helpers';
 import { dialectOf, GEN_DEFAULTS, generate, nodeAt, parseJson, validate as validateTool, type Draft } from '../src/lib/json-schema';

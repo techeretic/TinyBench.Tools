@@ -37,12 +37,18 @@ export default function MakeYourOwn() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [running, setRunning] = useState(false);
   const [say, setSay] = useState('');
+  /** What just happened, for everyone. The same words twice in a row get an unseen mark, or a screen reader says them once. */
+  const tell = (text: string) => setSay((cur) => (text && cur === text ? `${text}\u200B` : text));
   const [error, setError] = useState('');
   const [password, setPassword] = useState('');
   /** A second press that is asked for: saving over another flow, deleting one. */
   const [ask, setAsk] = useState<{ what: 'save' | 'delete'; name: string } | null>(null);
   /** The saved flow that is open, by name: saving it again needs no second press. */
   const opened = useRef('');
+  /** Changes since the flow was opened or saved, and another flow waiting for a yes to replace them. */
+  const dirty = useRef(false);
+  const stepCount = useRef(0);
+  const [waiting, setWaiting] = useState<{ r: Recipe; said: string; opened: string } | null>(null);
   const abort = useRef<AbortController | null>(null);
   const importer = useRef<HTMLInputElement>(null);
 
@@ -53,11 +59,11 @@ export default function MakeYourOwn() {
     const fromLink = () => {
       try {
         const shared = decodeShare(location.hash);
-        if (shared) { load(shared); setSay(t('loadedShared', { name: shared.name })); return; }
+        if (shared) { open(shared, t('loadedShared', { name: shared.name })); return; }
         const name = namedInLink(location.hash);
         if (!name) return;
         const r = loadSaved(store()).find((x) => x.name === name || recipeJson(x).name === name); // a ready-made name is saved in English
-        if (r) { load(copy(r)); opened.current = r.name; setSay(tf('loaded', { name })); } else setError(tf('notSaved', { name }));
+        if (r) open(copy(r), tf('loaded', { name }), r.name); else setError(tf('notSaved', { name }));
       } catch (e) { setError((e as Error).message); }
     };
     fromLink();
@@ -70,12 +76,20 @@ export default function MakeYourOwn() {
     // A flow that now takes another kind of file can't keep the files that were dropped for the old one.
     if (r.steps && inputOf(r.steps) !== inputOf(recipe.steps)) setFiles([]);
     setRecipe((cur) => ({ ...cur, ...r }));
+    dirty.current = true;
     clearRun();
   };
   /** Another recipe (a link, a file): what an earlier one made, or is still making, must not be offered as its result. */
-  const load = (r: Recipe) => { abort.current?.abort(); abort.current = null; setRunning(false); setFiles((cur) => (cur.every((f) => accepts(inputOf(r.steps) ?? 'image', f)) && r.steps.length ? cur : [])); setRecipe(r); clearRun(); setPassword(''); setAsk(null); opened.current = ''; setError(''); };
+  const load = (r: Recipe) => { abort.current?.abort(); abort.current = null; setRunning(false); setFiles((cur) => (cur.every((f) => accepts(inputOf(r.steps) ?? 'image', f)) && r.steps.length ? cur : [])); setRecipe(r); clearRun(); setPassword(''); setAsk(null); setWaiting(null); opened.current = ''; dirty.current = false; setError(''); };
+  /** Opens another flow. One with unsaved changes is not replaced without a yes. */
+  const open = (r: Recipe, said: string, savedName = '') => {
+    if (dirty.current && stepCount.current > 0) { setWaiting({ r, said, opened: savedName }); tell(t('unsaved', { name: r.name })); return; }
+    load(r); opened.current = savedName; tell(said);
+  };
+  const openWaiting = () => { if (!waiting) return; const w = waiting; load(w.r); opened.current = w.opened; tell(w.said); };
   const label = (s: Step) => stepName(s.kind);
 
+  stepCount.current = recipe.steps.length;
   const input = inputOf(recipe.steps);
   const broken = useMemo(() => chainError(recipe.steps), [recipe.steps]);
   const withPassword = needsPassword(recipe.steps);
@@ -98,15 +112,15 @@ export default function MakeYourOwn() {
     const ctl = new AbortController();
     abort.current = ctl;
     setRunning(true); setError(''); setResults([]); setFailures([]); setProgress(null);
-    setSay(t('running', { name: recipe.name, n: files.length }));
+    tell(t('running', { name: recipe.name, n: files.length }));
     try {
       const out = await runFlow(files, recipe, (p) => { if (abort.current === ctl) setProgress(p); }, ctl.signal, password);
       if (abort.current !== ctl) return; // another recipe was loaded meanwhile
       setResults(out.results); setFailures(out.failures);
-      setSay(out.failures.length ? t('finishedFailed', { n: out.results.length, failed: out.failures.length }) : t('finished', { n: out.results.length }));
+      tell(out.failures.length ? t('finishedFailed', { n: out.results.length, failed: out.failures.length }) : t('finished', { n: out.results.length }));
     } catch (e) {
       if (abort.current !== ctl) return;
-      if ((e as Error).name === 'AbortError') setSay(t('cancelled')); else { setError((e as Error).message || tf('cannotProcess')); setSay(''); }
+      if ((e as Error).name === 'AbortError') tell(t('cancelled')); else { setError((e as Error).message || tf('cannotProcess')); tell(''); }
     }
     setPassword(''); // the password lives only for this run
     setProgress(null);
@@ -127,41 +141,41 @@ export default function MakeYourOwn() {
     // Every new flow starts with the same name, so saving must not quietly replace another one.
     const other = savedAs(saved, r.name);
     if (other && other.name.toLowerCase() !== opened.current.toLowerCase() && !(ask?.what === 'save' && ask.name === r.name)) {
-      setAsk({ what: 'save', name: r.name }); setSay(t('nameTaken', { name: other.name, button: tf('save') })); return;
+      setAsk({ what: 'save', name: r.name }); tell(t('nameTaken', { name: other.name, button: tf('save') })); return;
     }
     try {
       if (!s) throw new Error();
       setSaved(saveRecipe(s, r));
     } catch { setError(tf('cannotSave')); return; } // storage is off or full
-    opened.current = r.name; setAsk(null);
-    setRecipe((cur) => ({ ...cur, name: r.name })); setError(''); setSay(tf('saved', { name: r.name }));
+    opened.current = r.name; dirty.current = false; setAsk(null);
+    setRecipe((cur) => ({ ...cur, name: r.name })); setError(''); tell(tf('saved', { name: r.name }));
   };
   const exportJson = () => downloadBlob(new Blob([JSON.stringify(recipeJson(recipe), null, 2)], { type: 'application/json' }), `${fileSlug(recipe.name) || t('zipFile')}.flow.json`);
   const importJson = async (f: File) => {
-    try { const r = openRecipe(JSON.parse(await f.text())); load(r); setSay(tf('imported', { name: r.name, n: r.steps.length })); }
+    try { const r = openRecipe(JSON.parse(await f.text())); open(r, tf('imported', { name: r.name, n: r.steps.length })); }
     catch (e) { setError(e instanceof SyntaxError ? tf('notJson') : (e as Error).message); }
   };
   const share = async () => {
     const url = `${location.origin}${location.pathname}#${encodeShare(recipe)}`;
-    try { await navigator.clipboard.writeText(url); setSay(tf('shared')); }
-    catch { setSay(tf('shareLink', { url })); }
+    try { await navigator.clipboard.writeText(url); tell(tf('shared')); }
+    catch { tell(tf('shareLink', { url })); }
   };
   const pick = (value: string) => {
     if (!value) return;
     const [where, n] = value.split(':');
     const r = (where === 'starter' ? ready : saved)[Number(n)];
-    if (r) { load(copy(r)); if (where !== 'starter') opened.current = r.name; setSay(tf('loaded', { name: r.name })); }
+    if (r) open(copy(r), tf('loaded', { name: r.name }), where === 'starter' ? '' : r.name);
   };
   const remove = () => {
     const s = store();
     const mine = savedAs(saved, recipe.name);
     if (!s || !mine) return;
-    if (!(ask?.what === 'delete' && ask.name === mine.name)) { setAsk({ what: 'delete', name: mine.name }); setSay(t('askDelete', { name: mine.name, button: tf('deleteSaved') })); return; }
+    if (!(ask?.what === 'delete' && ask.name === mine.name)) { setAsk({ what: 'delete', name: mine.name }); tell(t('askDelete', { name: mine.name, button: tf('deleteSaved') })); return; }
     try { setSaved(deleteRecipe(s, mine.name)); } catch { setError(tf('cannotSave')); return; }
     setAsk(null); opened.current = '';
     // A link to it (#open=…) would say it isn't saved on the next load.
     if (namedInLink(location.hash)) history.replaceState(null, '', location.pathname + location.search);
-    setSay(tf('deleted', { name: mine.name }));
+    tell(tf('deleted', { name: mine.name }));
   };
 
   const last = recipe.steps.length ? recipe.steps[recipe.steps.length - 1].kind : null;
@@ -178,7 +192,7 @@ export default function MakeYourOwn() {
     <Stack>
       <Panel className="stack">
         <Row>
-          <Field label={tf('name')} htmlFor="flow-name"><input id="flow-name" value={recipe.name} maxLength={80} disabled={running} onChange={(e) => { setAsk(null); setRecipe((cur) => ({ ...cur, name: e.target.value })); }} /></Field>
+          <Field label={tf('name')} htmlFor="flow-name"><input id="flow-name" value={recipe.name} maxLength={80} disabled={running} onChange={(e) => { setAsk(null); dirty.current = true; setRecipe((cur) => ({ ...cur, name: e.target.value })); }} /></Field>
           <Field label={tf('load')} htmlFor="flow-load">
             <select id="flow-load" value="" onChange={(e) => pick(e.target.value)} disabled={running}>
               <option value="">{tf('choose')}</option>
@@ -195,6 +209,13 @@ export default function MakeYourOwn() {
           <input ref={importer} type="file" accept=".json,application/json" hidden aria-label={tf('importLabel')} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) importJson(f); }} />
           <Button onClick={share} disabled={!canShare}>{tf('share')}</Button>
         </Row>
+        {waiting && (
+          <Note data-testid="flow-unsaved">
+            {t('unsaved', { name: waiting.r.name })}{' '}
+            <Button compact onClick={openWaiting}>{t('openAnyway')}</Button>{' '}
+            <Button compact variant="ghost" onClick={() => { setWaiting(null); tell(''); }}>{t('keepMine')}</Button>
+          </Note>
+        )}
         {ask && <Note data-testid="flow-ask">{ask.what === 'save' ? t('nameTaken', { name: savedAs(saved, ask.name)?.name ?? ask.name, button: tf('save') }) : t('askDelete', { name: ask.name, button: tf('deleteSaved') })}</Note>}
       </Panel>
 
@@ -208,7 +229,7 @@ export default function MakeYourOwn() {
             disabled={running}
             label={label}
             onChange={(steps) => edit({ steps })}
-            onMove={(s, to) => setSay(tf('moved', { step: label(s), to: to + 1, total: recipe.steps.length }))}
+            onMove={(s, to) => tell(tf('moved', { step: label(s), to: to + 1, total: recipe.steps.length }))}
             render={(s, i) => (
               <fieldset className="flow-step" disabled={running}>
                 <legend><b>{i + 1}. {label(s)}</b> <span className="flow-io">{stepIo(s.kind)}</span> <span className="muted small">{stepAbout(s.kind)}</span></legend>
@@ -228,7 +249,7 @@ export default function MakeYourOwn() {
               ))}
             </select>
           </Field>
-          <Button disabled={running || !choiceOk || recipe.steps.length >= MAX_STEPS} onClick={() => { edit({ steps: [...recipe.steps, makeStep(choice)] }); setSay(tf('added', { step: stepName(choice), at: recipe.steps.length + 1 })); }}>{tf('add')}</Button>
+          <Button disabled={running || !choiceOk || recipe.steps.length >= MAX_STEPS} onClick={() => { edit({ steps: [...recipe.steps, makeStep(choice)] }); tell(tf('added', { step: stepName(choice), at: recipe.steps.length + 1 })); }}>{tf('add')}</Button>
         </Row>
         {last && !broken && (choiceOk
           ? <Note data-testid="flow-next">{t('nextGets', { step: stepName(last), gives: dataName(STEP_IO[last].out) })}</Note>
@@ -258,7 +279,7 @@ export default function MakeYourOwn() {
               ? <Button variant="primary" onClick={() => abort.current?.abort()}>{tu('cancel')}</Button>
               : <Button variant="primary" disabled={!recipe.steps.length || !!broken || (withPassword && !password)} onClick={run}>{t('run', { n: files.length })}</Button>}
             {results.length > 0 && !running && <Button onClick={downloadAll}>{tu(results.length === 1 ? 'download' : 'downloadZip')}</Button>}
-            <Button variant="ghost" disabled={running} onClick={() => { setFiles([]); clearRun(); setSay(''); }}>{t('clear')}</Button>
+            <Button variant="ghost" disabled={running} onClick={() => { setFiles([]); clearRun(); tell(''); }}>{t('clear')}</Button>
           </Row>
           {running && progress && (
             <div>

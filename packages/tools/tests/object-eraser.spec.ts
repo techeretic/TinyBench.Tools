@@ -3,7 +3,7 @@
 // Here a 1 KB stand-in (tests/assets/inpaint-double: the same inputs and output; it fills the
 // masked pixels with green) is seeded into browser storage, so CI checks the whole path:
 // painting, the square around the stroke, scaling, blending back, undo/redo and the download.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';

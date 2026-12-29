@@ -3,7 +3,7 @@
 // into browser storage. It blurs with zero padding, so its tile edges come out dark, and the
 // tiling must hide them. The real model's quality against the classic filter is checked by the
 // last test, which runs only when TB_PHOTO_DENOISE_MODEL points to a local copy of it.
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from './helpers';
 import { createReadStream, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
