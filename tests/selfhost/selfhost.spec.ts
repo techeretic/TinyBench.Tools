@@ -28,6 +28,11 @@ test('no visit counter: privacy page and upload meter say so', async ({ page }) 
   expect(await page.locator('script[src*="cloudflareinsights"]').count()).toBe(0);
 });
 
+test('the phone apps\' privacy policies are only on tinybench.tools', async ({ request }) => {
+  for (const app of ['android', 'ios']) expect((await request.get(`/privacy/${app}/`)).status(), app).toBe(404);
+  expect(await (await request.get('/sitemap-0.xml')).text()).not.toMatch(/\/privacy\/\w/);
+});
+
 test('works offline after the first visit (service worker)', async ({ page, context }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
