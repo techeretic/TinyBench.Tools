@@ -24,9 +24,9 @@ const same = new Set([left.name, left.summary, 'TinyBench', 'Tools', ...LANGUAGE
 const TOP10 = [...new Set([...readFileSync('tests/top10/top10.spec.ts', 'utf8').matchAll(/test\(['`]([a-z0-9-]+):/g)].map((m) => m[1]))];
 
 test.describe('built pages', () => {
-  test('every English page has a version, except Credits and What\'s new', () => {
+  test('every English page has a version, except Credits, What\'s new and the phone apps\' privacy policies', () => {
     const en = (readdirSync(DIST, { recursive: true }) as string[]).filter((f) => f.endsWith('index.html') && !/^(en-xa|og)\//.test(f) && !inOther.test(f)).map((f) => `/${f.replace(/index\.html$/, '')}`);
-    expect(en.filter((p) => !pages().includes(p)).sort()).toEqual(['/credits/', LEFT, '/whats-new/']);
+    expect(en.filter((p) => !pages().includes(p)).sort()).toEqual(['/credits/', ...readdirSync('src/app-privacy').map((f) => `/privacy/${f.replace('.md', '')}/`), LEFT, '/whats-new/'].sort());
   });
 
   test('language, search engine links, and no link that drops back to English', async ({ page }) => {

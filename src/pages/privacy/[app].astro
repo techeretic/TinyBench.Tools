@@ -1,0 +1,34 @@
+---
+// Privacy policies of the TinyBench phone apps, at /privacy/<app>/: the app stores ask for a public
+// address. One file per app in src/app-privacy/ (android.md; ios.md makes /privacy/ios/). In English
+// only. They are about the apps, not the site, so only tinybench.tools has them: self-hosted copies
+// and the macOS app leave them out. This site's own policy is /privacy/.
+import type { MarkdownInstance } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { APP, SELF_HOSTED } from '../../lib/build';
+
+interface Policy { app: string; description: string; effective: string }
+export function getStaticPaths() {
+  if (SELF_HOSTED || APP) return [];
+  const files = import.meta.glob<MarkdownInstance<Policy>>('../../app-privacy/*.md', { eager: true });
+  return Object.entries(files).map(([file, policy]) => ({ params: { app: file.replace(/^.*\/|\.md$/g, '') }, props: { policy } }));
+}
+const { frontmatter: { app, description, effective }, Content } = Astro.props.policy;
+const date = new Date(effective);
+---
+<Base title={`Privacy policy: ${app}`} description={description}>
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">{app}: privacy policy</h1>
+    <p class="tb-lead">In effect from <time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}</time>. This is about the app. The website has <a href="/privacy/">its own privacy page</a>.</p>
+    <Content />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* Headings from the .md file have no classes: the look of .tb-display.sm. */
+  main :global(h2) { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--tb-display-tracking); line-height: var(--tb-display-leading); font-size: var(--tb-display-sm); }
+</style>

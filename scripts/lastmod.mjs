@@ -7,7 +7,7 @@
 // pages, says "Lastmod: unchanged" in its message and is skipped.
 // Without git history (a shallow clone) entries simply get no date.
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { tools, liveCategories } from '@pshetye/tools/registry';
 import { liveFlows } from '@pshetye/tools/flows';
 import { LANGUAGES, prefixOf } from '@pshetye/tools/i18n/languages.js';
@@ -37,6 +37,8 @@ export function lastmodMap(site) {
   for (const p of ['privacy', 'settings', 'about', 'self-host']) map.set(`${site}/${p}/`, last(...page(p)));
   // Credits: the page, and the dependency list and model catalog it is generated from.
   map.set(`${site}/credits/`, last('src/pages/credits.astro', 'package-lock.json', 'packages/tools/src/lib/ai-catalog.js'));
+  // The phone apps' privacy policies.
+  for (const f of readdirSync('src/app-privacy')) map.set(`${site}/privacy/${f.replace('.md', '')}/`, last(`src/app-privacy/${f}`));
   // Flows: a flow page is its component; the section page is its own file or its newest flow.
   const flowDate = new Map(liveFlows.map((f) => [f.slug, last(`packages/tools/src/flows/impl/${f.slug}.tsx`, 'packages/tools/src/lib/flow.ts', 'packages/tools/src/lib/flow-run.ts')]));
   for (const f of liveFlows) map.set(`${site}/flows/${f.slug}/`, flowDate.get(f.slug));

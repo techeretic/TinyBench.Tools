@@ -19,7 +19,7 @@ test.describe('every tool page', () => {
 });
 
 test.describe('site pages', () => {
-  for (const path of ['/', '/privacy/', '/settings/', '/about/', '/self-host/', '/credits/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
+  for (const path of ['/', '/privacy/', '/privacy/android/', '/settings/', '/about/', '/self-host/', '/credits/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
     test(`${path} desktop + 390px`, async ({ page, errors }) => {
       const res = await page.goto(path, { waitUntil: 'networkidle' });
       expect(res!.status()).toBe(path === '/nope/' ? 404 : 200);
@@ -215,6 +215,14 @@ test('phone: the side panel folds behind "Browse tools"', async ({ page }) => {
 test('a tool works: hash generator hashes its sample', async ({ page }) => {
   await openTool(page, 'hash-generator');
   await expect(page.locator('.tool-root')).toContainText('b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9');
+});
+
+test('privacy policy of the Android app, for its store listing', async ({ page, request }) => {
+  await page.goto('/privacy/android/');
+  await expect(page.locator('h1')).toHaveText('TinyBench for Android: privacy policy');
+  await expect(page.locator('#content')).toContainText('tools.tinybench.android');
+  await expect(page.locator('meta[name=robots]')).toHaveCount(0);
+  expect(await (await request.get('/sitemap-0.xml')).text()).toContain('https://tinybench.tools/privacy/android/');
 });
 
 test('privacy: erase removes local data', async ({ page }) => {
