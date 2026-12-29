@@ -152,6 +152,8 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.evaluate((s) => { document.documentElement.dataset.scheme = s; }, scheme);
     await page.getByRole('radio', { name: 'XPath' }).click();
     await expect(page.getByTestId('xf-highlight')).toBeVisible();
+    // The chosen button's background fades in while its text is already in the new colour: checked once it has settled.
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((x) => x instanceof CSSTransition).map((x) => x.finished.catch(() => {}))));
     const a = await new AxeBuilder({ page }).include('.tool-root').analyze();
     expect(a.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([]);
     await setXml(page, '<a><b></a>');

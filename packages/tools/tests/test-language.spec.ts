@@ -2754,8 +2754,19 @@ test('video-to-gif', async ({ page }) => {
   await end.fill('1');
   await page.locator('#vg-fps').fill('30');
   const said = await listen(page);
+  // A one-second clip is done before Cancel can be clicked, so the encoder is kept from finishing.
+  await page.evaluate(() => {
+    const post = Worker.prototype.postMessage;
+    const w = window as unknown as { hold: boolean };
+    w.hold = true;
+    Worker.prototype.postMessage = function (this: Worker, ...a: unknown[]) {
+      if (w.hold && (a[0] as { type?: string })?.type === 'finish') return;
+      return (post as (...x: unknown[]) => void).apply(this, a);
+    };
+  });
   await button(page, /Máké GÍF/).click();
   await button(page, /Çáñçél/).click();
+  await page.evaluate(() => { (window as unknown as { hold: boolean }).hold = false; });
   await expect(button(page, /Máké GÍF/)).toBeVisible();
   await expect(page.locator('.error')).toHaveCount(0);
   await button(page, /Máké GÍF/).click();

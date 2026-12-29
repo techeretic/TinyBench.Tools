@@ -29,6 +29,7 @@ export default function VideoToGif() {
   const [error, setError] = useState('');
   const player = useRef<HTMLVideoElement>(null);
   const cancelled = useRef(false);
+  const stopNow = useRef<(() => void) | null>(null);
 
   useEffect(() => () => { if (clip) URL.revokeObjectURL(clip.url); }, [clip]);
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
@@ -73,6 +74,9 @@ export default function VideoToGif() {
     const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
     const delay = Math.round(1000 / fps / Number(speed));
     let capturing = true;
+    // Cancel also ends the wait for the encoder, not only the capture loop.
+    const stopped = new Promise<never>((_, reject) => { stopNow.current = () => reject(new Stopped()); });
+    stopped.catch(() => {});
     const finished = new Promise<ArrayBuffer>((resolve, reject) => {
       worker.onmessage = (m) => {
         if (m.data.type === 'frame-done') { if (!capturing) setProgress({ stage: 'encoding', done: m.data.count, total: frames }); }
@@ -95,13 +99,14 @@ export default function VideoToGif() {
       }
       capturing = false;
       worker.postMessage({ type: 'finish' });
-      const bytes = await finished;
+      const bytes = await Promise.race([finished, stopped]);
       const blob = new Blob([bytes], { type: 'image/gif' });
       setResult({ blob, url: URL.createObjectURL(blob), frames, w: outW, h: outH });
     } catch (er) {
       if (!(er instanceof Stopped)) setError((er as Error).message);
     } finally {
       worker.terminate();
+      stopNow.current = null;
       v.removeAttribute('src'); v.load();
       setProgress(null);
     }
@@ -141,7 +146,7 @@ export default function VideoToGif() {
               <Note>{frames ? t('frames', { n: frames, size: `${outW}×${outH}` }) : ''} {tooMany ? t('tooMany', { n: MAX_FRAMES }) : t('tip')}</Note>
               <Row align="center">
                 {progress
-                  ? <><Fixed><Button onClick={() => { cancelled.current = true; }}>{tu('cancel')}</Button></Fixed><div className="vg-progress"><Meter value={progress.done / progress.total} label={t('progress')} /><Note aria-live="polite">{t(progress.stage, { done: progress.done, total: progress.total })}</Note></div></>
+                  ? <><Fixed><Button onClick={() => { cancelled.current = true; stopNow.current?.(); }}>{tu('cancel')}</Button></Fixed><div className="vg-progress"><Meter value={progress.done / progress.total} label={t('progress')} /><Note aria-live="polite">{t(progress.stage, { done: progress.done, total: progress.total })}</Note></div></>
                   : <Button variant="primary" icon="play" disabled={!!rangeError || tooMany} onClick={make}>{t('make')}</Button>}
               </Row>
             </Stack>

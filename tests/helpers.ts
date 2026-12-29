@@ -49,13 +49,16 @@ export function selected<T extends { slug: string }>(list: readonly T[]): T[] {
 /** After a first visit: wait until the service worker has the whole offline copy (core + background). */
 export async function waitForOfflineCopy(page: Page) {
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
-  await page.waitForFunction(async () => {
+  // Asked from here, one answer at a time: waitForFunction takes an async check as done as soon
+  // as it answers, even with "not yet", so it never waited.
+  const done = () => page.evaluate(async () => {
     const reg = await navigator.serviceWorker.getRegistration();
     return new Promise<boolean>((res) => {
       const on = (e: MessageEvent) => { if (e.data?.type === 'tb:offline') { navigator.serviceWorker.removeEventListener('message', on); res(e.data.have === e.data.total); } };
       navigator.serviceWorker.addEventListener('message', on);
       reg?.active?.postMessage('status');
-      setTimeout(() => res(false), 2000);
+      setTimeout(() => { navigator.serviceWorker.removeEventListener('message', on); res(false); }, 2000);
     });
-  }, null, { timeout: 120_000, polling: 1000 });
+  });
+  await expect.poll(done, { timeout: 120_000, intervals: [250, 500, 1000] }).toBe(true);
 }
