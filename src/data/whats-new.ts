@@ -22,7 +22,7 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
-    date: '2026-12-31T20:00:00Z',
+    date: '2026-12-31T11:41:00Z',
     title: 'TinyBench for Android, in beta',
     href: 'https://tinybench.tools/apps/', // self-hosted copies don't have this page
     text: 'TinyBench is now available on Android: 86 tools that work on your phone, with no internet permission at all. Anyone can join the beta. The iPhone and iPad app is coming soon.',
