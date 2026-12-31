@@ -25,5 +25,7 @@
   "next": "La suite",
   "nextText": "La <roadmap>feuille de route</roadmap> indique ce qui sera créé ensuite, ce qui est envisagé et ce que TinyBench ne fera pas.",
   "missing": "Il manque un outil ?",
-  "missingText": "Demandez-le : <request>demandez un outil</request>, ou votez pour un outil que quelqu’un d’autre a demandé. Les plus demandés sont créés en premier, et la personne qui l’a demandé est citée sur la page Nouveautés."
+  "missingText": "Demandez-le : <request>demandez un outil</request>, ou votez pour un outil que quelqu’un d’autre a demandé. Les plus demandés sont créés en premier, et la personne qui l’a demandé est citée sur la page Nouveautés.",
+  "contact": "Questions et assistance",
+  "contactText": "Une question, un problème ou une idée, à propos du site ou des applications mobiles ? Écrivez à <email>me@prathamesh.dev</email>."
 }

@@ -25,5 +25,7 @@
   "next": "接下来",
   "nextText": "<roadmap>路线图</roadmap>列出了接下来要做什么、正在考虑什么，以及 TinyBench 不会做什么。",
   "missing": "缺少某个工具？",
-  "missingText": "告诉我们：<request>请求新工具</request>，或者给别人的请求投票。呼声最高的先做，提出请求的人会在“最新动态”页面上署名。"
+  "missingText": "告诉我们：<request>请求新工具</request>，或者给别人的请求投票。呼声最高的先做，提出请求的人会在“最新动态”页面上署名。",
+  "contact": "问题与支持",
+  "contactText": "对网站或手机应用有疑问、遇到问题或有想法？请写信至 <email>me@prathamesh.dev</email>。"
 }

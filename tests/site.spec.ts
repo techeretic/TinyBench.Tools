@@ -19,7 +19,7 @@ test.describe('every tool page', () => {
 });
 
 test.describe('site pages', () => {
-  for (const path of ['/', '/privacy/', '/privacy/android/', '/settings/', '/about/', '/self-host/', '/credits/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
+  for (const path of ['/', '/privacy/', '/privacy/android/', '/privacy/ios/', '/settings/', '/about/', '/self-host/', '/credits/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
     test(`${path} desktop + 390px`, async ({ page, errors }) => {
       const res = await page.goto(path, { waitUntil: 'networkidle' });
       expect(res!.status()).toBe(path === '/nope/' ? 404 : 200);
@@ -217,12 +217,19 @@ test('a tool works: hash generator hashes its sample', async ({ page }) => {
   await expect(page.locator('.tool-root')).toContainText('b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9');
 });
 
-test('privacy policy of the Android app, for its store listing', async ({ page, request }) => {
-  await page.goto('/privacy/android/');
-  await expect(page.locator('h1')).toHaveText('TinyBench for Android: privacy policy');
-  await expect(page.locator('#content')).toContainText('tools.tinybench.android');
-  await expect(page.locator('meta[name=robots]')).toHaveCount(0);
-  expect(await (await request.get('/sitemap-0.xml')).text()).toContain('https://tinybench.tools/privacy/android/');
+for (const [path, name, id] of [['android', 'Android', 'tools.tinybench.android'], ['ios', 'iOS', 'tools.tinybench.ios']]) {
+  test(`privacy policy of the ${name} app, for its store listing`, async ({ page, request }) => {
+    await page.goto(`/privacy/${path}/`);
+    await expect(page.locator('h1')).toHaveText(`TinyBench for ${name}: privacy policy`);
+    await expect(page.locator('#content')).toContainText(id);
+    await expect(page.locator('meta[name=robots]')).toHaveCount(0);
+    expect(await (await request.get('/sitemap-0.xml')).text()).toContain(`https://tinybench.tools/privacy/${path}/`);
+  });
+}
+
+test('about: how to reach support, for the app stores', async ({ page }) => {
+  await page.goto('/about/');
+  await expect(page.getByTestId('about-email')).toHaveAttribute('href', 'mailto:me@prathamesh.dev');
 });
 
 test('privacy: erase removes local data', async ({ page }) => {

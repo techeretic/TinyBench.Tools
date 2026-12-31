@@ -8,7 +8,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| about | translated and checked by AI |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -161,7 +161,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| about | translated and checked by AI |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -314,7 +314,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| about | translated and checked by AI |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -467,7 +467,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| about | translated and checked by AI |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -620,7 +620,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| about | translated and checked by AI |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -773,7 +773,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| about | translated and checked by AI |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -926,7 +926,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| about | translated and checked by AI |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |
@@ -1079,7 +1079,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 
 | Page or tool | |
 | --- | --- |
-| about | translated and checked by AI |
+| about | translated |
 | category | translated and checked by AI |
 | drop | translated and checked by AI |
 | flows | translated and checked by AI |

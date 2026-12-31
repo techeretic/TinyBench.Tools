@@ -25,5 +25,7 @@
   "next": "앞으로의 계획",
   "nextText": "다음에 만들 것, 검토 중인 것, TinyBench가 하지 않을 것은 <roadmap>로드맵</roadmap>에 있어요.",
   "missing": "찾는 도구가 없나요?",
-  "missingText": "알려 주세요. <request>도구를 요청</request>하거나 다른 사람이 요청한 도구에 투표하세요. 가장 많이 원하는 것부터 만들고, 요청한 사람의 이름은 “새로운 소식” 페이지에 실어요."
+  "missingText": "알려 주세요. <request>도구를 요청</request>하거나 다른 사람이 요청한 도구에 투표하세요. 가장 많이 원하는 것부터 만들고, 요청한 사람의 이름은 “새로운 소식” 페이지에 실어요.",
+  "contact": "문의 및 지원",
+  "contactText": "웹사이트나 휴대폰 앱에 관한 질문, 문제, 아이디어가 있나요? <email>me@prathamesh.dev</email>로 보내 주세요."
 }

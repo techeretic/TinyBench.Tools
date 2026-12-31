@@ -1,6 +1,7 @@
 ---
 // About (TOOL-146): who built TinyBench, why, and how. English wording approved by the user 2026-12-08;
 // "Run it yourself" added for #15; network, code and "Why it's free" for #17; "free forever" for #18; "What's next" links the README roadmap (#26). "How it's built" rewritten for #14: TinyBench started as a test of the idea-to-app guide.
+// "Questions and support" is what the app stores ask for: the phone apps give this page as their support address.
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -30,6 +31,7 @@ const links = {
   repo: { href: REPO_URL, 'data-testid': 'about-code' },
   roadmap: { href: `${REPO_URL}#roadmap`, 'data-testid': 'about-roadmap' },
   request: { href: REQUEST_URL, 'data-testid': 'request-tool' },
+  email: { href: 'mailto:me@prathamesh.dev', 'data-testid': 'about-email' },
 };
 ---
 <Base title={t('title')} description={t('description')}>
@@ -72,6 +74,9 @@ const links = {
       <h2 class="tb-display sm">{t('missing')}</h2>
       <p><Fragment set:html={html(t, 'missingText', { links })} /> {shell('requestNote')}</p>
     </>}
+
+    <h2 class="tb-display sm">{t('contact')}</h2>
+    <p set:html={html(t, 'contactText', { links })} />
   </main>
   <Footer />
 </Base>

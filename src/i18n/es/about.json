@@ -25,5 +25,7 @@
   "next": "Qué viene después",
   "nextText": "El <roadmap>plan del proyecto</roadmap> indica qué se va a crear a continuación, qué se está considerando y qué no hará TinyBench.",
   "missing": "¿Falta una herramienta?",
-  "missingText": "Pídela: <request>pide una herramienta</request> o vota por una que haya pedido otra persona. Las más solicitadas se crean primero, y en la página Novedades se menciona a quien la pidió."
+  "missingText": "Pídela: <request>pide una herramienta</request> o vota por una que haya pedido otra persona. Las más solicitadas se crean primero, y en la página Novedades se menciona a quien la pidió.",
+  "contact": "Preguntas y ayuda",
+  "contactText": "¿Tienes una pregunta, un problema o una idea sobre el sitio web o las apps para el móvil? Escribe a <email>me@prathamesh.dev</email>."
 }

@@ -35,4 +35,7 @@ export default {
 
   missing: 'Missing a tool?',
   missingText: 'Ask for it: <request>request a tool</request>, or vote for one someone else asked for. The most wanted ones get built first, and the person who asked is credited on the What\'s new page.',
+
+  contact: 'Questions and support',
+  contactText: 'A question, a problem or an idea, about the website or the phone apps? Write to <email>me@prathamesh.dev</email>.',
 } as const;
