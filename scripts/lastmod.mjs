@@ -37,6 +37,7 @@ export function lastmodMap(site) {
   for (const p of ['privacy', 'settings', 'about', 'self-host']) map.set(`${site}/${p}/`, last(...page(p)));
   // Credits: the page, and the dependency list and model catalog it is generated from.
   map.set(`${site}/credits/`, last('src/pages/credits.astro', 'package-lock.json', 'packages/tools/src/lib/ai-catalog.js'));
+  map.set(`${site}/apps/`, last('src/pages/[...apps].astro'));
   // The phone apps' privacy policies.
   for (const f of readdirSync('src/app-privacy')) map.set(`${site}/privacy/${f.replace('.md', '')}/`, last(`src/app-privacy/${f}`));
   // Flows: a flow page is its component; the section page is its own file or its newest flow.

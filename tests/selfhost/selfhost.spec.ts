@@ -28,9 +28,11 @@ test('no visit counter: privacy page and upload meter say so', async ({ page }) 
   expect(await page.locator('script[src*="cloudflareinsights"]').count()).toBe(0);
 });
 
-test('the phone apps\' privacy policies are only on tinybench.tools', async ({ request }) => {
-  for (const app of ['android', 'ios']) expect((await request.get(`/privacy/${app}/`)).status(), app).toBe(404);
-  expect(await (await request.get('/sitemap-0.xml')).text()).not.toMatch(/\/privacy\/\w/);
+test('the phone apps\' pages and the link to them are only on tinybench.tools', async ({ page, request }) => {
+  for (const path of ['/apps/', '/privacy/android/', '/privacy/ios/']) expect((await request.get(path)).status(), path).toBe(404);
+  expect(await (await request.get('/sitemap-0.xml')).text()).not.toMatch(/\/privacy\/\w|\/apps\//);
+  await page.goto('/');
+  await expect(page.getByTestId('apps-link')).toHaveCount(0);
 });
 
 test('works offline after the first visit (service worker)', async ({ page, context }) => {

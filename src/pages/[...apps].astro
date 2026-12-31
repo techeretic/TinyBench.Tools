@@ -1,0 +1,51 @@
+---
+// The phone apps and how to join their betas, at /apps/: where the header's "Android app" link leads.
+// In English only. Only tinybench.tools has it: self-hosted copies and the macOS app leave it out,
+// which is why the address comes from getStaticPaths.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { APP, SELF_HOSTED } from '../lib/build';
+
+export const getStaticPaths = () => (SELF_HOSTED || APP ? [] : [{ params: { apps: 'apps' } }]);
+const GROUP = 'https://groups.google.com/g/prathamesh-app-testers';
+const PLAY = 'https://play.google.com/apps/testing/tools.tinybench.android';
+---
+<Base title="TinyBench for Android and iPhone: join the beta" description="TinyBench is now available on Android, in beta, and the iPhone and iPad app is coming soon. How to join, install and use it.">
+  <Header />
+  <main id="content" class="tb-container tb-prose">
+    <h1 class="tb-display lg">TinyBench on your phone</h1>
+    <p class="tb-lead">The Android app is in beta, and anyone can join. The iPhone and iPad app is coming soon.</p>
+
+    <h2 class="tb-display sm" id="android">Android: join the beta</h2>
+    <p>86 tools for PDFs, photos, text and code in one free app. Your files stay on your phone: the app doesn't even have permission to use the internet. You need Android 10 or newer and a Google account.</p>
+    <ol>
+      <li><strong>Join the testing group.</strong> Use the same Google account as the Play Store on your phone, then choose Join group.<br /><a class="btn" href={GROUP}>Join the testing group</a></li>
+      <li><strong>Become a tester.</strong> With the same account, open the Google Play page and choose Become a tester.<br /><a class="btn" href={PLAY}>Become a tester on Google Play</a></li>
+      <li><strong>Install the app</strong> with the link on that page. If it says the app isn't available, wait a few minutes after joining the group and try again.</li>
+    </ol>
+    <p>Already have a test version that didn't come from Google Play? Uninstall it first. That also deletes what it kept, such as drafts and your last invoice.</p>
+
+    <h2 class="tb-display sm">Using the app</h2>
+    <ul>
+      <li><strong>Start with a tool:</strong> pick one on the Tools page.</li>
+      <li><strong>Or start with a file:</strong> choose it under Files, or share it to TinyBench from another app, and see which tools work with it.</li>
+      <li><strong>Save or share the result.</strong> Tools work on copies, so your original never changes.</li>
+    </ul>
+    <p>The app is in English, Spanish, Brazilian Portuguese, French and German.</p>
+
+    <h2 class="tb-display sm" id="ios">iPhone and iPad: coming soon</h2>
+    <p>The app isn't open for testing yet. When its beta starts, the link to join will be here. You'll need iOS 26 or newer and TestFlight, Apple's free app for trying betas: install TestFlight, open the link on the same device, then choose Accept and Install.</p>
+    <p>Until then, this site works in Safari on your iPhone and iPad.</p>
+
+    <h2 class="tb-display sm">Tell me what you find</h2>
+    <p>Write to <a href="mailto:me@prathamesh.dev">me@prathamesh.dev</a> with your phone model, its Android version and what happened. Staying in the test for at least two weeks helps me release the app to everyone.</p>
+    <p>To leave, open the Google Play page above, choose to leave the test, then leave the group. The app has its own <a href="/privacy/android/">privacy policy</a>.</p>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  li { margin-bottom: var(--space-4); }
+  li .btn { margin-top: var(--space-2); }
+</style>

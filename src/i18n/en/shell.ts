@@ -70,6 +70,11 @@ export default {
   toDark: 'Switch to dark mode',
   toLight: 'Switch to light mode',
 
+  androidApp: 'Android app',
+  /** After "Android app": the iPhone and iPad app isn't out yet. Keep it very short. */
+  iosSoon: 'iOS soon',
+  appsTitle: 'TinyBench for Android is in beta, and the iPhone and iPad app is coming soon. How to join',
+
   install: 'Install',
   installTitle: 'Install TinyBench',
   installText: 'Keep it on your home screen or dock. It opens like an app, and {ready} of {total} tools work with no connection. AI tools work offline after a one-time download.',

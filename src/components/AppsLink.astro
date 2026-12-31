@@ -1,0 +1,14 @@
+---
+// "Android app · iOS soon" in the header: leads to /apps/, which says how to join the betas. Only on
+// tinybench.tools, like that page: self-hosted copies and the macOS app leave both out.
+import { link } from '../../design-system/components/links';
+import { t } from '../../design-system/components/text';
+import { APP, SELF_HOSTED } from '../lib/build';
+---
+{!APP && !SELF_HOSTED && (
+  <a class="btn tb-apps-btn" {...link('/apps/')} title={t('appsTitle')} data-testid="apps-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM10 18h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" /></svg>
+    <span>{t('androidApp')}</span>{' '}
+    <span class="tb-apps-soon">{t('iosSoon')}</span>
+  </a>
+)}
