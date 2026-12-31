@@ -22,6 +22,12 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2026-12-31T11:41:00Z',
+    title: 'TinyBench for Android, in beta',
+    href: 'https://tinybench.tools/apps/', // self-hosted copies don't have this page
+    text: 'TinyBench is now available on Android: 86 tools that work on your phone, with no internet permission at all. Anyone can join the beta. The iPhone and iPad app is coming soon.',
+  },
+  {
     date: '2026-12-28T10:52:00Z',
     title: 'TinyBench in Hindi, Marathi, Chinese and Korean',
     text: 'All tools and flows, the home page, Settings, Privacy, About and the self-host page are now in Hindi, Marathi, Simplified Chinese and Korean too. Pick the language at the top of any page. AI translated the pages and no person has checked them yet, so each one links to a form for reporting mistakes. The Word Counter now also counts the words of Chinese text, which has no spaces, and the Slug Generator and Case Converter keep the vowel signs of Hindi and Marathi. Self-hosted copies get the new languages with version 1.9.0.',

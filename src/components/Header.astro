@@ -6,6 +6,7 @@ import { split } from '../lib/languages';
 import LanguagePicker from './LanguagePicker.astro';
 import SchemeButton from './SchemeButton.astro';
 import InstallButton from './InstallButton.astro';
+import AppsLink from './AppsLink.astro';
 import StarButton from './StarButton.astro';
 const { path } = split(Astro.url.pathname);
 const pages = [['/flows/', t('flows')], ['/settings/', t('settings')], ['/privacy/', t('privacy')], ['/about/', t('about')]] as const;
@@ -23,5 +24,6 @@ const pages = [['/flows/', t('flows')], ['/settings/', t('settings')], ['/privac
     <InstallButton />
     <LanguagePicker />
     <SchemeButton />
+    <AppsLink />
   </div>
 </header>

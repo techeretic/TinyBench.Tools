@@ -138,6 +138,7 @@ html:not([data-scheme]) [data-install] { display: none; }
   .tb-header-actions .tb-search { white-space: nowrap; }
   .tb-header-actions .tb-search .kbd { display: none; } /* no keyboard shortcut on a phone */
   .tb-topbar .tb-crumbs { flex: 1 1 100%; }
+  .tb-apps-btn { max-width: 100%; white-space: normal; }
   .tb-star-label, .tb-scheme-label,
   .tb-install-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
@@ -166,6 +167,11 @@ html:not([data-scheme]) [data-install] { display: none; }
 .tb-star-btn { gap: var(--space-2); text-decoration: none; }
 .tb-star-btn:hover { text-decoration: none; }
 .tb-star-count { padding-left: var(--space-2); border-left: var(--border-w) solid currentColor; font-variant-numeric: tabular-nums; }
+
+/* Phone apps: "Android app", then "iOS soon" after a rule. */
+.tb-apps-btn { gap: var(--space-2); text-decoration: none; white-space: nowrap; }
+.tb-apps-btn:hover { text-decoration: none; }
+.tb-apps-soon { padding-left: var(--space-2); border-left: var(--border-w) solid currentColor; font-weight: 500; }
 
 /* Offline marks in tool lists (#21) */
 .tb-offline-mark { display: inline-flex; margin-left: var(--space-2); vertical-align: middle; color: var(--color-text-muted, currentColor); }

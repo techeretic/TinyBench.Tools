@@ -24,9 +24,9 @@ const same = new Set([left.name, left.summary, 'TinyBench', 'Tools', ...LANGUAGE
 const TOP10 = [...new Set([...readFileSync('tests/top10/top10.spec.ts', 'utf8').matchAll(/test\(['`]([a-z0-9-]+):/g)].map((m) => m[1]))];
 
 test.describe('built pages', () => {
-  test('every English page has a version, except Credits, What\'s new and the phone apps\' privacy policies', () => {
+  test('every English page has a version, except the phone apps\' pages, Credits and What\'s new', () => {
     const en = (readdirSync(DIST, { recursive: true }) as string[]).filter((f) => f.endsWith('index.html') && !/^(en-xa|og)\//.test(f) && !inOther.test(f)).map((f) => `/${f.replace(/index\.html$/, '')}`);
-    expect(en.filter((p) => !pages().includes(p)).sort()).toEqual(['/credits/', ...readdirSync('src/app-privacy').map((f) => `/privacy/${f.replace('.md', '')}/`), LEFT, '/whats-new/'].sort());
+    expect(en.filter((p) => !pages().includes(p)).sort()).toEqual(['/apps/', '/credits/', ...readdirSync('src/app-privacy').map((f) => `/privacy/${f.replace('.md', '')}/`), LEFT, '/whats-new/'].sort());
   });
 
   test('language, search engine links, and no link that drops back to English', async ({ page }) => {
@@ -48,7 +48,7 @@ test.describe('built pages', () => {
           if (href.startsWith('/en-xa/')) continue;
           if (a.hasAttribute('data-lang-choice') && others.some((c) => href.startsWith(`/${c.toLowerCase()}/`))) continue;
           const marked = a.getAttribute('hreflang')?.toLowerCase() === 'en';
-          if (!marked || !(a.hasAttribute('data-lang-choice') || /^\/(credits|whats-new)\//.test(href) || href === LEFT || (path === '/privacy/' && href === '/privacy/'))) out.push(`link to English: ${href}`);
+          if (!marked || !(a.hasAttribute('data-lang-choice') || /^\/(apps|credits|whats-new)\//.test(href) || href === LEFT || (path === '/privacy/' && href === '/privacy/'))) out.push(`link to English: ${href}`);
         }
         // Text left in plain English: the test language puts an accent in nearly every word.
         const plain = (s: string) => !/~\]\s*$/.test(s) && /[a-z]{2}/i.test(s) && !/[^\x00-\x7f‘-”…·→⌘—–]/.test(s) && !same.includes(s.trim());
@@ -291,7 +291,7 @@ test.describe('404', () => {
       }, [...same]);
       expect(left, part).toEqual([]);
     }
-    expect(await page.locator('.tb-header a[href^="/"]:not([data-lang-choice]), .tb-footer a[href^="/"]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!).filter((h) => !h.startsWith('/en-xa/') && !/^\/(credits|whats-new)\//.test(h)))).toEqual([]);
+    expect(await page.locator('.tb-header a[href^="/"]:not([data-lang-choice]), .tb-footer a[href^="/"]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!).filter((h) => !h.startsWith('/en-xa/') && !/^\/(apps|credits|whats-new)\//.test(h)))).toEqual([]);
     await expect(picker(page).locator('[aria-current]')).toHaveAttribute('data-lang-choice', 'en-XA');
     await page.keyboard.press('/');
     await expect(page.locator('.tb-palette')).toHaveAttribute('aria-label', /^\[Séárçh/);

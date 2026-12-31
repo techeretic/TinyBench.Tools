@@ -5,6 +5,7 @@ import { t } from '../../design-system/components/text';
 import LanguagePicker from './LanguagePicker.astro';
 import SchemeButton from './SchemeButton.astro';
 import InstallButton from './InstallButton.astro';
+import AppsLink from './AppsLink.astro';
 import StarButton from './StarButton.astro';
 import FavButton from '../../design-system/components/FavButton';
 /** `href` is the page's English path. */
@@ -22,5 +23,6 @@ const { crumbs, fav } = Astro.props;
     <InstallButton />
     <LanguagePicker />
     <SchemeButton />
+    <AppsLink />
   </div>
 </div>

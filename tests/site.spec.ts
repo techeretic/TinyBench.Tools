@@ -19,7 +19,7 @@ test.describe('every tool page', () => {
 });
 
 test.describe('site pages', () => {
-  for (const path of ['/', '/privacy/', '/privacy/android/', '/privacy/ios/', '/settings/', '/about/', '/self-host/', '/credits/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
+  for (const path of ['/', '/privacy/', '/privacy/android/', '/privacy/ios/', '/apps/', '/settings/', '/about/', '/self-host/', '/credits/', '/whats-new/', ...liveCategories.map((c) => `/category/${c.id}/`), '/nope/']) {
     test(`${path} desktop + 390px`, async ({ page, errors }) => {
       const res = await page.goto(path, { waitUntil: 'networkidle' });
       expect(res!.status()).toBe(path === '/nope/' ? 404 : 200);
@@ -491,4 +491,15 @@ test.describe("What's new (TOOL-155)", () => {
       await expect(page.locator('.tb-side .tb-new'), c.id).toHaveCount(inCat);
     }
   });
+});
+
+test('the header leads to the phone apps, and the page says how to join the beta', async ({ page }) => {
+  for (const path of ['/', '/tools/merge-pdf/']) {
+    await page.goto(path);
+    await expect(page.getByTestId('apps-link')).toHaveText(/Android app\s+iOS soon/);
+  }
+  await page.getByTestId('apps-link').click();
+  await page.waitForURL('**/apps/');
+  await expect(page.locator('#android ~ ol a').first()).toHaveAttribute('href', 'https://groups.google.com/g/prathamesh-app-testers');
+  await expect(page.locator('#android ~ ol a').nth(1)).toHaveAttribute('href', 'https://play.google.com/apps/testing/tools.tinybench.android');
 });
