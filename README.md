@@ -85,10 +85,10 @@ The Docker image serves the same site from your own machine. It has no visit cou
 
 | Image | Size | AI models |
 |---|---|---|
-| `ghcr.io/techeretic/tinybench` (default) | about 50 MB | Not included. An AI tool downloads its model the first time you choose to, from TinyBench's copy on a public model-hosting site, and keeps it in your browser. |
-| `ghcr.io/techeretic/tinybench:latest-ai` | about 200 MB | The smaller ones are included and served by the container: text recognition (OCR) in 35 languages, basic transcription, background removal, upscaling, document search and more. The largest (translation, text to speech, the language models and a few others, 3.9 GB in all) still download from the model-hosting site the first time you choose to use one. |
+| `ghcr.io/techeretic/tinybench` (default) | about 57 MB | Not included. An AI tool downloads its model the first time you choose to, from TinyBench's copy on a public model-hosting site, and keeps it in your browser. |
+| `ghcr.io/techeretic/tinybench:latest-ai` | about 210 MB | The smaller ones are included and served by the container: text recognition (OCR) in 35 languages, basic transcription, background removal, upscaling, document search and more. The largest (translation, text to speech, the language models and a few others, 3.9 GB in all) still download from the model-hosting site the first time you choose to use one. |
 | `ghcr.io/techeretic/tinybench:latest-es`, `latest-pt-br`, `latest-fr`, `latest-de` (from 1.8.0), `latest-hi`, `latest-mr`, `latest-zh-hans`, `latest-ko` (from 1.9.0) | about 45 MB each | Not included, as in the default. One language (Spanish, Brazilian Portuguese, French, German, Hindi, Marathi, Simplified Chinese or Korean) and English, and it opens in that language. |
-| `ghcr.io/techeretic/tinybench:latest-workbench` (from 1.9.0) | about 50 MB | Not included, as in the default. It opens on your favorites and recent tools, with every tool in a side panel and one menu in the header. |
+| `ghcr.io/techeretic/tinybench:latest-workbench` (from 1.9.0) | about 57 MB | Not included, as in the default. It opens on your favorites and recent tools, with every tool in a side panel and one menu in the header. |
 
 ```sh
 docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
@@ -115,7 +115,7 @@ Search for **TinyBench** in the **Apps** tab (Community Applications). The templ
 - **An image in one language:** it opens in that language at `/`. Choose English at the top of any page, and your browser opens English at `/` from then on, until you switch back. To check one yourself: `docker/check-language.sh tinybench:es es` (needs `npm ci` and the test browser).
 - **Port:** the server listens on port 80 inside the container. To change that, set `SERVER_PORT`, for example `-e SERVER_PORT=8080 -p 8080:8080` (from 1.1.2).
 - **Health check:** the image has no shell, but it includes `wget` for this (from 1.1.2): `["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:80/"]`. If you set `SERVER_PORT`, use that port.
-- **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`, and with the models as `X.Y.Z-ai`, `X.Y-ai` and `latest-ai` (starting with 1.1.1; 1.1.0 and earlier all include the models). From 1.8.0, each language has `X.Y.Z-es`, `X.Y-es` and `latest-es`, and the same for `pt-br`, `fr` and `de`; from 1.9.0 also for `hi`, `mr`, `zh-hans` and `ko`. Pull and restart to update. To stay on one version, use its tag, like `ghcr.io/techeretic/tinybench:1.0.0`; [Releases](https://github.com/techeretic/TinyBench.Tools/releases) lists them.
+- **Updates:** images are published for each release tag (`v*`) as `X.Y.Z`, `X.Y` and `latest`, and with the models as `X.Y.Z-ai`, `X.Y-ai` and `latest-ai` (starting with 1.1.1; 1.1.0 and earlier all include the models). From 1.8.0, each language has `X.Y.Z-es`, `X.Y-es` and `latest-es`, and the same for `pt-br`, `fr` and `de`; from 1.9.0 also for `hi`, `mr`, `zh-hans` and `ko`. The Workbench home page is `X.Y.Z-workbench`, `X.Y-workbench` and `latest-workbench` (from 1.9.0). Pull and restart to update. To stay on one version, use its tag, like `ghcr.io/techeretic/tinybench:1.0.0`; [Releases](https://github.com/techeretic/TinyBench.Tools/releases) lists them.
 - CI (`.github/workflows/docker.yml`) builds every image, starts each and tests it in a browser. If one fails, none is published.
 
 </details>

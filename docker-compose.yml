@@ -2,7 +2,7 @@
 services:
   tinybench:
     image: ghcr.io/techeretic/tinybench:latest
-    # With the AI models served by the container (about 200 MB instead of 50 MB, #57):
+    # With the AI models served by the container (about 210 MB instead of 57 MB, #57):
     # image: ghcr.io/techeretic/tinybench:latest-ai
     # One language and English, opening in that language (from 1.8.0; also latest-pt-br, latest-fr, latest-de, and from 1.9.0 latest-hi, latest-mr, latest-zh-hans, latest-ko):
     # image: ghcr.io/techeretic/tinybench:latest-es
