@@ -1,9 +1,10 @@
 # Self-hosted images (TOOL-153): build, start the containers and test them, then publish
 # amd64 + arm64 to ghcr.io/techeretic/tinybench on release tags (v*) and manual runs.
 # The default image without the AI models (X.Y.Z, X.Y, latest), the -ai image that serves them
-# itself (X.Y.Z-ai, X.Y-ai, latest-ai; #57), and one image per live language next to English
+# itself (X.Y.Z-ai, X.Y-ai, latest-ai; #57), the one with the Workbench home page
+# (X.Y.Z-workbench, X.Y-workbench, latest-workbench), and one image per live language next to English
 # (X.Y.Z-es, X.Y-es, latest-es; #73). The languages come from packages/tools/src/i18n/languages.js.
-# Nothing is published until every image has passed: `publish` waits for both `image` jobs, and
+# Nothing is published until every image has passed: `publish` waits for every `image` job, and
 # uploads the files they built and tested.
 # Pushes to main that change the Docker files only build and test.
 name: Docker
@@ -12,7 +13,7 @@ on:
   push:
     tags: ['v*']
     branches: [main]
-    paths: [Dockerfile, .dockerignore, docker/**, docker-compose.yml, .github/workflows/docker.yml, scripts/one-language.mjs, 'tests/selfhost/**']
+    paths: [Dockerfile, .dockerignore, docker/**, docker-compose.yml, .github/workflows/docker.yml, src/lib/build.ts, 'src/components/home/**', scripts/one-language.mjs, 'tests/selfhost/**']
   workflow_dispatch:
 
 permissions:
@@ -33,6 +34,9 @@ jobs:
             models: '0'
           - suffix: '-ai'
             models: '1'
+          - suffix: '-workbench'
+            models: '0'
+            home: workbench
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -62,7 +66,9 @@ jobs:
           context: .
           load: true
           tags: tinybench:test
-          build-args: MODELS=${{ matrix.models }}
+          build-args: |
+            MODELS=${{ matrix.models }}
+            SITE_HOME=${{ matrix.home }}
           cache-from: type=gha,scope=image${{ matrix.suffix }}
           cache-to: type=gha,scope=image${{ matrix.suffix }},mode=max
       - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
@@ -71,9 +77,11 @@ jobs:
           platforms: linux/amd64,linux/arm64
           outputs: type=oci,dest=${{ runner.temp }}/images/tinybench${{ matrix.suffix }}.tar
           labels: ${{ steps.meta.outputs.labels }}
-          build-args: MODELS=${{ matrix.models }}
+          build-args: |
+            MODELS=${{ matrix.models }}
+            SITE_HOME=${{ matrix.home }}
       - name: Build the image for each language
-        if: matrix.models == '0'
+        if: matrix.suffix == ''
         env:
           LABELS: ${{ steps.meta.outputs.labels }}
           VERSION: ${{ steps.meta.outputs.version }}
@@ -119,8 +127,9 @@ jobs:
           CI: true
           TB_BASE_URL: http://localhost:8080
           TB_SITE_MODELS: ${{ matrix.models }}
+          TB_HOME: ${{ matrix.home }}
       - name: Short check of each language image
-        if: matrix.models == '0'
+        if: matrix.suffix == ''
         run: |
           languages=$(node scripts/one-language.mjs --list)
           for language in $languages; do docker/check-language.sh "tinybench:test-$language" "$language"; done
@@ -163,11 +172,11 @@ jobs:
           pattern: images*
           merge-multiple: true
           path: images
-      # The two jobs' files expire separately, so a later run of this job alone could find only some.
+      # The jobs' files expire separately, so a later run of this job alone could find only some.
       - name: Every image is here
         run: |
           languages=$(node scripts/one-language.mjs --list)
-          expected=(tinybench.tar tinybench-ai.tar)
+          expected=(tinybench.tar tinybench-ai.tar tinybench-workbench.tar)
           for language in $languages; do expected+=("tinybench-$language.tar"); done
           diff <(printf '%s\n' "${expected[@]}" | sort) <(ls images | sort)
       # tinybench-es.tar is the image whose tags end in -es.
@@ -176,7 +185,7 @@ jobs:
           for file in images/*.tar; do
             suffix=$(basename "$file" .tar); suffix=${suffix#tinybench}
             page=tools/merge-pdf/
-            case "$suffix" in ''|-ai) ;; *) page=${suffix#-}/$page ;; esac
+            case "$suffix" in ''|-ai|-workbench) ;; *) page=${suffix#-}/$page ;; esac
             for arch in amd64 arm64; do
               skopeo copy --quiet --override-arch "$arch" "oci-archive:$file" "docker-archive:check.tar:tinybench:check-$arch"
               # On lines of their own: after a failed load, `load && rm` would go on and run the image before.

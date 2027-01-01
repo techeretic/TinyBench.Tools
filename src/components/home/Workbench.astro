@@ -1,0 +1,42 @@
+---
+// The home page that opens on the tools: side panel, search, file box, your tools. For regulars, and
+// for self-hosted copies, which add a short check of the copy (the -workbench image).
+import Footer from '../Footer.astro';
+import ShellTop from '../ShellTop.astro';
+import DropRouter from '../DropRouter';
+import BenchLists from './BenchLists';
+import CheckCopy from './CheckCopy';
+import ToolIndex from './ToolIndex.astro';
+import SidePanel from '../../../design-system/components/SidePanel';
+import { SearchButton } from '../../../design-system/components/CommandPalette';
+import { t as shell } from '../../../design-system/components/text';
+import { toolsConfig } from '@pshetye/tools/config';
+import { LANGUAGES } from '@pshetye/tools/i18n/languages.js';
+import { messages } from '@pshetye/tools/i18n';
+import { SELF_HOSTED, SITE_MODELS } from '../../lib/build';
+import { REPO_URL } from '../../lib/repo';
+import { VERSION } from '../../lib/version';
+import en from '../../i18n/en/home';
+const t = messages('home', en);
+const language = LANGUAGES.find((l) => l.code === toolsConfig().language)?.name ?? '';
+---
+<div class="tb-shell tb-shell-home">
+  <SidePanel client:load />
+  <div class="tb-main">
+    <ShellTop crumbs={[]} />
+    <main id="content" class="tb-container tb-workbench">
+      <h1 class="tb-display md">{shell('searchHint')}</h1>
+      <div class="tb-hero-search"><SearchButton client:load label={t('tryThis')} /></div>
+      <DropRouter client:idle />
+      <div class="tb-bench-lists">
+        <BenchLists client:load />
+        {SELF_HOSTED && <CheckCopy client:only="react" version={VERSION} releases={`${REPO_URL}/releases`} language={language} models={SITE_MODELS} />}
+      </div>
+      <section id="tools">
+        <h2 class="tb-display sm tb-section-title">{t('everyTool')}</h2>
+        <ToolIndex />
+      </section>
+    </main>
+    <Footer />
+  </div>
+</div>

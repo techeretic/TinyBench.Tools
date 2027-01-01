@@ -6,6 +6,8 @@ services:
     # image: ghcr.io/techeretic/tinybench:latest-ai
     # One language and English, opening in that language (from 1.8.0; also latest-pt-br, latest-fr, latest-de, and from 1.9.0 latest-hi, latest-mr, latest-zh-hans, latest-ko):
     # image: ghcr.io/techeretic/tinybench:latest-es
+    # The Workbench home page: your favorites and recent tools first, with every tool in a side panel (from 1.9.0):
+    # image: ghcr.io/techeretic/tinybench:latest-workbench
     # Or build it from this repo instead:
     # build: .
     ports:

@@ -17,7 +17,7 @@ const { crumbs, fav } = Astro.props;
 ---
 <div class="tb-topbar">
   <nav class="tb-crumbs" aria-label={t('breadcrumb')}>
-    <a {...link('/')}>{t('home')}</a>
+    {crumbs.length ? <a {...link('/')}>{t('home')}</a> : <span aria-current="page">{t('home')}</span>}
     {crumbs.map((c) => (<><span aria-hidden="true">/</span>{c.href ? <a {...link(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>))}
   </nav>
   <div class="tb-header-actions">

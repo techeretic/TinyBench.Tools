@@ -48,6 +48,9 @@ const own = LANGUAGES.filter((l) => l.live && l.code !== 'en').map((l) => ({ ...
     <ul>{own.map((l) => <li><code>{l.tag}</code> <span lang={l.code}>{l.name}</span></li>)}</ul>
     <p set:html={html(t, 'languageTags')} />
 
+    <h2 class="tb-display sm" id="home">{t('home')}</h2>
+    <p set:html={html(t, 'homeText', { raw })} />
+
     <h2 class="tb-display sm" id="ai">{t('ai')}</h2>
     <p set:html={html(t, 'aiText', { raw })} />
 

@@ -4,7 +4,7 @@
 import { SearchButton } from '../../design-system/components/CommandPalette';
 import { link } from '../../design-system/components/links';
 import { t } from '../../design-system/components/text';
-import { LOOK } from '../lib/build';
+import { LOOK, SELF_HOSTED } from '../lib/build';
 import { split } from '../lib/languages';
 import Counts from './Counts.astro';
 import HeaderClassic from './HeaderClassic.astro';
@@ -13,7 +13,8 @@ import Menu from './Menu.astro';
 interface Props { search?: boolean }
 const { search = true } = Astro.props;
 const { path } = split(Astro.url.pathname);
-const pages = [['/#tools', t('allTools')], ['/flows/', t('flows')], ['/self-host/', t('selfHost')]] as const;
+// Who runs a copy already knows about self-hosting; the footer still has the page.
+const pages = [['/#tools', t('allTools')] as const, ['/flows/', t('flows')] as const, ...(SELF_HOSTED ? [] : [['/self-host/', t('selfHost')] as const])];
 ---
 {LOOK === 'classic' ? <HeaderClassic /> : (
   <header class="tb-container tb-header tb-header-row">

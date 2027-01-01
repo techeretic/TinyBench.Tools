@@ -88,12 +88,13 @@ The Docker image serves the same site from your own machine. It has no visit cou
 | `ghcr.io/techeretic/tinybench` (default) | about 50 MB | Not included. An AI tool downloads its model the first time you choose to, from TinyBench's copy on a public model-hosting site, and keeps it in your browser. |
 | `ghcr.io/techeretic/tinybench:latest-ai` | about 200 MB | The smaller ones are included and served by the container: text recognition (OCR) in 35 languages, basic transcription, background removal, upscaling, document search and more. The largest (translation, text to speech, the language models and a few others, 3.9 GB in all) still download from the model-hosting site the first time you choose to use one. |
 | `ghcr.io/techeretic/tinybench:latest-es`, `latest-pt-br`, `latest-fr`, `latest-de` (from 1.8.0), `latest-hi`, `latest-mr`, `latest-zh-hans`, `latest-ko` (from 1.9.0) | about 45 MB each | Not included, as in the default. One language (Spanish, Brazilian Portuguese, French, German, Hindi, Marathi, Simplified Chinese or Korean) and English, and it opens in that language. |
+| `ghcr.io/techeretic/tinybench:latest-workbench` (from 1.9.0) | about 50 MB | Not included, as in the default. It opens on your favorites and recent tools, with every tool in a side panel and one menu in the header. |
 
 ```sh
 docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench
 ```
 
-Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build it yourself: `docker build -t tinybench .` (add `--build-arg MODELS=1` to include the models, or, from 1.8.0, `--build-arg SITE_LANGUAGE=es` for one language and English).
+Then open http://localhost:8080. Or use [`docker-compose.yml`](docker-compose.yml): `docker compose up -d`. To build it yourself: `docker build -t tinybench .` (add `--build-arg MODELS=1` to include the models, or, from 1.8.0, `--build-arg SITE_LANGUAGE=es` for one language and English, or, from 1.9.0, `--build-arg SITE_HOME=workbench` for the other home page).
 
 ### On TrueNAS
 
