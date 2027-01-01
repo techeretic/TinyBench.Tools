@@ -3,13 +3,13 @@ import { toolsConfig } from '@pshetye/tools/config';
 import { prefixOf } from '@pshetye/tools/i18n/languages.js';
 import { allTools, categoryName } from './catalog';
 import { link, toolPath, POPULAR } from './links';
-import { searchTools, searchWords, type SearchItem } from './search';
+import { searchTools, searchWords, type SearchItem, type SearchList } from './search';
 import { getRecent } from './personal';
 import { t as say } from './text';
 
-let list: Promise<SearchItem[]> | undefined;
+let list: Promise<SearchList> | undefined;
 /** The page's search list, loaded when search is first about to open. Until then, and if it fails, only names are searched. */
-export function loadSearch(): Promise<SearchItem[]> {
+export function loadSearch(): Promise<SearchList> {
   return (list ??= fetch(`${prefixOf(toolsConfig().language)}/search.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).catch((e) => { list = undefined; throw e; }));
 }
 const byName = (): SearchItem[] => allTools().map((t) => ({ ...t, summary: '', keywords: [] }));
@@ -26,7 +26,7 @@ export default function CommandPalette({ href, popular = POPULAR, request }: { h
   const [recent, setRecent] = useState<string[]>([]);
   const start = useMemo(() => [...new Set([...recent, ...popular])].slice(0, 8), [recent, popular]);
   const [items, setItems] = useState(byName);
-  const words = useMemo(() => searchWords(say('searchSkip'), say('searchSame')), []);
+  const [words, setWords] = useState(() => searchWords('', ''));
   const results = useMemo(() => searchTools(items, q, start, words), [items, q, start, words]);
   const [mac, setMac] = useState(true);
 
@@ -38,7 +38,7 @@ export default function CommandPalette({ href, popular = POPULAR, request }: { h
         open();
       }
     };
-    const open = () => { setMac(document.documentElement.dataset.keys !== 'ctrl'); setRecent(getRecent()); ref.current?.showModal(); loadSearch().then(setItems, () => { /* names only */ }); };
+    const open = () => { setMac(document.documentElement.dataset.keys !== 'ctrl'); setRecent(getRecent()); ref.current?.showModal(); loadSearch().then((l) => { setItems(l.items); setWords(searchWords(l.skip, l.same)); }, () => { /* names only */ }); };
     const onOpen = open;
     window.addEventListener('keydown', onKey);
     window.addEventListener('tb:search', onOpen);

@@ -9,7 +9,9 @@ export interface SearchItem extends ToolName {
   english?: string;
 }
 
-/** Everyday words of a language, from its `searchSkip` and `searchSame` messages (src/i18n/en/shell.ts). */
+/** search.json: the tools, and the language's words for searchWords(). */
+export interface SearchList { items: SearchItem[]; skip: string; same: string }
+/** Everyday words of a language, from its `searchSkip` and `searchSame` messages (src/i18n/en/search.ts). */
 export interface SearchWords {
   /** Words that say nothing about the tool: "make", "my", "to". */
   skip: Set<string>;

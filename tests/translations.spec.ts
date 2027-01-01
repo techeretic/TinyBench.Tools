@@ -69,7 +69,7 @@ test.describe('search', () => {
   });
   test('everyday wording, word by word, in every language', async () => {
     const { LANGUAGES } = await import('@pshetye/tools/i18n/languages.js');
-    const { default: shell } = await import('../src/i18n/en/shell');
+    const { default: search } = await import('../src/i18n/en/search');
     const QUERIES: Record<string, Record<string, string>> = {
       en: {
         'make pdf smaller': 'compress-pdf', 'combine pdf': 'merge-pdf', 'how do i join two pdfs': 'merge-pdf', 'shrink photo': 'image-compressor', 'resize photo': 'image-resizer',
@@ -87,9 +87,9 @@ test.describe('search', () => {
     };
     for (const { code } of LANGUAGES) {
       expect(QUERIES[code], `${code} needs everyday searches here`).toBeDefined();
-      const own = code === 'en' ? { shell, tools: {} } : { shell: translation(code).texts.site.shell, tools: JSON.parse(readFileSync(`packages/tools/src/i18n/${code}/registry.json`, 'utf8')).tools };
+      const own = code === 'en' ? { search, tools: {} } : { search: translation(code).texts.site.search, tools: JSON.parse(readFileSync(`packages/tools/src/i18n/${code}/registry.json`, 'utf8')).tools };
       const all = localize({ tools: own.tools }).tools.map((t, i) => ({ ...t, english: tools[i].name }));
-      const words = searchWords(own.shell.searchSkip, own.shell.searchSame);
+      const words = searchWords(own.search.searchSkip, own.search.searchSame);
       for (const [q, slug] of Object.entries(QUERIES[code])) expect(searchTools(all, q, [], words)[0]?.slug, `${code}: ${q}`).toBe(slug);
       expect(searchTools(all, 'zzzz pdf', [], words), 'every word counts').toEqual([]);
     }
