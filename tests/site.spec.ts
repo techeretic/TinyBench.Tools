@@ -187,6 +187,37 @@ test('search: "/" opens it on a tool page, Esc closes', async ({ page }) => {
   await expect(page.locator('.tb-palette')).toBeHidden();
 });
 
+test('search finds a tool by everyday words', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.keyboard.press('Control+k');
+  await page.locator('#tb-q').fill('make pdf smaller');
+  await expect(page.locator('.tb-palette-item').first()).toContainText('Compress PDF');
+});
+
+test.describe('search on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test('has a close button and no keyboard hints', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('.tb-search .kbd:visible')).toHaveCount(0);
+    await page.locator('.tb-search').first().tap();
+    await expect(page.locator('.tb-palette')).toBeVisible();
+    await expect(page.locator('.tb-palette-foot')).toBeHidden();
+    await page.locator('.tb-palette').getByRole('button', { name: 'Close' }).tap();
+    await expect(page.locator('.tb-palette')).toBeHidden();
+  });
+});
+
+test('the shortcut is the one of the computer', async ({ page }) => {
+  for (const [platform, key, other] of [['Win32', 'Ctrl K', '⌘K'], ['MacIntel', '⌘K', 'Ctrl K']]) {
+    await page.addInitScript((p) => Object.defineProperty(navigator, 'platform', { get: () => p, configurable: true }), platform);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('.tb-search .kbd:visible').first()).toHaveText(key);
+    await page.keyboard.press('/');
+    await expect(page.locator('.tb-palette-foot')).toContainText(key);
+    await expect(page.locator('.tb-palette-foot')).not.toContainText(other);
+  }
+});
+
 test('dropping a file suggests the tools that open it', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.locator('.tb-drop input[type=file]').setInputFiles({ name: 'data.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });

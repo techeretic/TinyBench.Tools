@@ -12,6 +12,8 @@ export default {
   removed: '{name} was removed from this browser.',
   keptBriefly: 'Kept in this browser for less than a minute, so you can try more than one tool. Never uploaded.',
   kept: 'Kept in this browser for {n} minutes, so you can try more than one tool. Never uploaded.',
+  /** Button after the first tools for a file; {n} is how many more there are. */
+  more: { one: 'Show {n} more tool', other: 'Show {n} more tools' },
   another: 'Try another file',
   forget: 'Forget it now',
 

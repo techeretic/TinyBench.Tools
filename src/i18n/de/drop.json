@@ -9,6 +9,10 @@
   "removed": "Die Kopie von {name} wurde aus diesem Browser gelöscht.",
   "keptBriefly": "Bleibt noch weniger als eine Minute in diesem Browser, damit du mehr als ein Tool ausprobieren kannst. Wird nie hochgeladen.",
   "kept": "Bleibt noch {n} Minuten in diesem Browser, damit du mehr als ein Tool ausprobieren kannst. Wird nie hochgeladen.",
+  "more": {
+    "one": "{n} weiteres Tool zeigen",
+    "other": "{n} weitere Tools zeigen"
+  },
   "another": "Andere Datei testen",
   "forget": "Kopie jetzt löschen",
   "onePdf": "<b>{name}</b> ist ein PDF. Öffne es mit:",

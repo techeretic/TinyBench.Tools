@@ -81,6 +81,10 @@ const ogImage = ogImageUrl(ogCard, Astro.site);
         document.documentElement.dataset.scheme = s === 'light' || s === 'dark' ? s : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       } catch { document.documentElement.dataset.scheme = 'light'; }
     </script>
+    <script is:inline>
+      // Which shortcut the search button shows, before first paint (components.css).
+      if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.documentElement.dataset.keys = 'ctrl';
+    </script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class={cat ? `cat-${cat}` : undefined}>

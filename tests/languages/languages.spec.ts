@@ -250,7 +250,7 @@ test.describe('in the browser', () => {
     await page.locator('.tb-drop input[type=file]').setInputFiles('tests/fixtures/alpha.pdf');
     await expect(page.locator('.tb-drop-hit p').first()).toHaveText(/^\[alpha\.pdf ís á PDF/);
     await page.locator('.tb-drop-tool').first().click();
-    await page.waitForURL('**/en-xa/tools/merge-pdf/');
+    await page.waitForURL('**/en-xa/tools/compress-pdf/');
     await expect(page.locator('.tool-root')).toContainText('alpha.pdf');
   });
 
@@ -285,7 +285,7 @@ test.describe('404', () => {
       const left = await page.locator(part).evaluate((root, same) => {
         const out: string[] = [];
         const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-        while (walk.nextNode()) if (!walk.currentNode.parentElement!.closest('[data-lang-choice], .tb-wordmark, .tb-lang-label, .tb-star-count, script, style')) out.push(walk.currentNode.textContent!.trim());
+        while (walk.nextNode()) if (!walk.currentNode.parentElement!.closest('[data-lang-choice], .tb-wordmark, .kbd, .tb-lang-label, .tb-star-count, script, style')) out.push(walk.currentNode.textContent!.trim());
         for (const el of [root, ...root.querySelectorAll('[aria-label], [title]')]) for (const a of ['aria-label', 'title']) out.push(el.getAttribute(a) ?? '');
         return out.filter((s) => /[a-z]{2}/i.test(s) && !/~\]:?$/.test(s) && !same.includes(s));
       }, [...same]);

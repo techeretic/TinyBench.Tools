@@ -9,6 +9,10 @@
   "removed": "A cópia de {name} foi apagada deste navegador.",
   "keptBriefly": "Fica guardado neste navegador por menos de um minuto, para você testar mais de uma ferramenta. Nunca é enviado.",
   "kept": "Fica guardado neste navegador por {n} minutos, para você testar mais de uma ferramenta. Nunca é enviado.",
+  "more": {
+    "one": "Mostrar mais {n} ferramenta",
+    "other": "Mostrar mais {n} ferramentas"
+  },
   "another": "Testar outro arquivo",
   "forget": "Apagar cópia agora",
   "onePdf": "<b>{name}</b> é um PDF. Abrir com:",

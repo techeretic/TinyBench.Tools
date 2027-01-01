@@ -45,6 +45,7 @@
     "removed": "checked:dd1a5066",
     "keptBriefly": "checked:61854bfd",
     "kept": "checked:df3aad39",
+    "more": "draft:aab434c1",
     "another": "checked:e76d59d0",
     "forget": "checked:656b8220",
     "onePdf": "checked:be39c56e",
@@ -183,6 +184,10 @@
     "menu": "checked:e7b90107",
     "menuInstall": "checked:333c2ec3",
     "menuHave": "checked:bdd4b54a"
+  },
+  "search": {
+    "searchSkip": "draft:90e085ca",
+    "searchSame": "draft:78b18a91"
   },
   "self-host": {
     "title": "checked:23e46ce9",
