@@ -22,6 +22,17 @@ const launchCats = categories.filter((c) => launchTools.some((t) => t.category =
 
 const list: Entry[] = [
   {
+    date: '2027-01-01T19:26:00Z',
+    title: 'Two home pages for self-hosted copies',
+    href: '/self-host/',
+    text: 'Version 1.9.0 of the self-hosted copy has every tool in nine languages, and there is a second image, Workbench. It opens on your favorites and recent tools, with every tool in a side panel. The default image keeps the home page you know. Hindi, Marathi, Simplified Chinese and Korean each have a smaller image of their own too. The self-host page has the names.',
+  },
+  {
+    date: '2027-01-01T19:21:00Z',
+    title: 'Find tools in your own words',
+    text: 'Search now understands everyday words such as “make pdf smaller”, “combine pdf” and “remove bg”, in every language. “Drop a file here” offers every tool that opens your file, so a video also gets Compress, Trim & Cut and Convert. On tinybench.tools, the home page now starts with common jobs, and everything but the essentials is in one menu. Self-hosted copies get the better search with version 1.9.0.',
+  },
+  {
     date: '2026-12-31T11:41:00Z',
     title: 'TinyBench for Android, in beta',
     href: 'https://tinybench.tools/apps/', // self-hosted copies don't have this page
