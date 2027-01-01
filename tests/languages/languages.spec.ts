@@ -147,7 +147,7 @@ test.describe('picker', () => {
     await page.keyboard.press('Enter');
     for (let i = await page.locator('a[data-lang-choice]:visible').count(); i > 0; i--) await page.keyboard.press('Tab'); // the test language is last
     await page.keyboard.press('Enter');
-    await page.waitForURL('**/en-xa/tools/compress-pdf/');
+    await page.waitForURL('**/en-xa/tools/merge-pdf/');
     expect(await savedLanguage(page)).toBe('en-XA');
     await expect(picker(page).getByRole('link', { name: 'English', includeHidden: true })).toHaveAttribute('href', '/tools/merge-pdf/');
   });
@@ -221,7 +221,7 @@ test.describe('in the browser', () => {
     await page.locator('#tb-q').fill('merge');
     await expect(page.locator('.tb-palette')).toHaveAttribute('aria-label', /^\[Séárçh/);
     await page.keyboard.press('Enter');
-    await page.waitForURL('**/en-xa/tools/compress-pdf/');
+    await page.waitForURL('**/en-xa/tools/merge-pdf/');
   });
 
   test('search says which tools are in English, and goes there', async ({ page }) => {
