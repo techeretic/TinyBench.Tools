@@ -9,6 +9,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | Page or tool | |
 | --- | --- |
 | about | translated |
+| bench | translated |
 | category | translated and checked by AI |
 | drop | translated |
 | flows | translated and checked by AI |
@@ -163,6 +164,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | Page or tool | |
 | --- | --- |
 | about | translated |
+| bench | translated |
 | category | translated and checked by AI |
 | drop | translated |
 | flows | translated and checked by AI |
@@ -317,6 +319,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | Page or tool | |
 | --- | --- |
 | about | translated |
+| bench | translated |
 | category | translated and checked by AI |
 | drop | translated |
 | flows | translated and checked by AI |
@@ -471,6 +474,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | Page or tool | |
 | --- | --- |
 | about | translated |
+| bench | translated |
 | category | translated and checked by AI |
 | drop | translated |
 | flows | translated and checked by AI |
@@ -625,6 +629,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | Page or tool | |
 | --- | --- |
 | about | translated |
+| bench | translated |
 | category | translated and checked by AI |
 | drop | translated |
 | flows | translated and checked by AI |
@@ -634,7 +639,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
 | search | translated |
-| self-host | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
 | shell | translated |
 | tool | translated and checked by AI |
@@ -779,6 +784,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | Page or tool | |
 | --- | --- |
 | about | translated |
+| bench | translated |
 | category | translated and checked by AI |
 | drop | translated |
 | flows | translated and checked by AI |
@@ -788,7 +794,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
 | search | translated |
-| self-host | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
 | shell | translated |
 | tool | translated and checked by AI |
@@ -933,6 +939,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | Page or tool | |
 | --- | --- |
 | about | translated |
+| bench | translated |
 | category | translated and checked by AI |
 | drop | translated |
 | flows | translated and checked by AI |
@@ -942,7 +949,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
 | search | translated |
-| self-host | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
 | shell | translated |
 | tool | translated and checked by AI |
@@ -1087,6 +1094,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | Page or tool | |
 | --- | --- |
 | about | translated |
+| bench | translated |
 | category | translated and checked by AI |
 | drop | translated |
 | flows | translated and checked by AI |
@@ -1096,7 +1104,7 @@ Written by `npm run translations -- --status`. Want to help? Start with [the gui
 | privacy | translated and checked by AI |
 | scripts | translated and checked by AI |
 | search | translated |
-| self-host | translated and checked by AI |
+| self-host | translated |
 | settings | translated and checked by AI |
 | shell | translated |
 | tool | translated and checked by AI |

@@ -1,0 +1,12 @@
+{
+  "goodFirst": "适合先试试的工具",
+  "check": "检查你的副本",
+  "httpsOn": "已开启。所有工具都能运行。",
+  "httpsOff": "未开启。AI 工具、录制和其他一些工具需要它。<how>如何开启</how>",
+  "models": "AI 模型",
+  "modelsIn": "已包含较小的模型。",
+  "modelsOut": "未包含。工具会在你要求时下载所需的模型。",
+  "version": "版本",
+  "releases": "所有版本",
+  "hide": "隐藏"
+}

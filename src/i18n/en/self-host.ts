@@ -16,6 +16,9 @@ export default {
   languageText: 'The default image has every language and opens in English. From 1.8.0 on, each other language also has an image of its own. It has that language and English, opens in that language, and leaves out the AI models: about a 45 MB download. This one is in Spanish:',
   languageTags: 'Version tags end the same way: <code>X.Y.Z-es</code> and <code>X.Y-es</code>. You can switch to English at the top of every page. This browser then opens your copy in English too, until you switch back.',
 
+  home: 'Two home pages',
+  homeText: 'The default image opens on the big headline and every category. From 1.9.0 on, <code>{image}:latest-workbench</code> opens on your favorites and recent tools instead, with every tool in a side panel, one menu in the header, and a short check of your copy the first time. Everything else is the same, without the AI models. Version tags end the same way: <code>X.Y.Z-workbench</code> and <code>X.Y-workbench</code>.',
+
   ai: 'AI models',
   aiText: 'The default image leaves out the AI models. An AI tool downloads its model the first time you choose to, from TinyBench\'s copy on a public model-hosting site, and keeps it in your browser. To have the container serve the smaller models itself, use <code>{image}:latest-ai</code> instead: about a 200 MB download. It covers text recognition (OCR) in 35 languages, basic transcription, background removal, upscaling, document search and more. The largest models, for translation, text to speech, writing text and a few others, still download from that site the first time you choose to use one. After that they work offline too.',
 

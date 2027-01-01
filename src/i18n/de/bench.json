@@ -1,0 +1,12 @@
+{
+  "goodFirst": "Gut für den Anfang",
+  "check": "Deine Kopie prüfen",
+  "httpsOn": "An. Alle Tools können laufen.",
+  "httpsOff": "Aus. KI-Tools, Aufnahmen und einige andere brauchen es. <how>So schaltest du es ein</how>",
+  "models": "KI-Modelle",
+  "modelsIn": "Die kleineren sind enthalten.",
+  "modelsOut": "Nicht enthalten. Ein Tool lädt sein Modell, wenn du es möchtest.",
+  "version": "Version",
+  "releases": "Alle Versionen",
+  "hide": "Ausblenden"
+}

@@ -30,6 +30,18 @@
     "contact": "draft:f57f5072",
     "contactText": "draft:f6a21ca5"
   },
+  "bench": {
+    "goodFirst": "draft:fde69d7e",
+    "check": "draft:abc67f0c",
+    "httpsOn": "draft:3eeb23e7",
+    "httpsOff": "draft:baf91de9",
+    "models": "draft:5f51f356",
+    "modelsIn": "draft:72776fa6",
+    "modelsOut": "draft:ea3311b5",
+    "version": "draft:6a0ad2be",
+    "releases": "draft:7cfe4744",
+    "hide": "draft:f99baa21"
+  },
   "category": {
     "title": "checked:986d5d81",
     "description": "checked:4ef6c098"
@@ -219,6 +231,8 @@
     "language": "checked:95b1bbd2",
     "languageText": "checked:26f457b3",
     "languageTags": "checked:ece31f0d",
+    "home": "draft:b2dc7555",
+    "homeText": "draft:3f268215",
     "ai": "checked:5f51f356",
     "aiText": "checked:0e48fe8d",
     "https": "checked:ff41e891",

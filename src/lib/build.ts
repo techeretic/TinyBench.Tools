@@ -8,8 +8,11 @@ export const ANALYTICS = import.meta.env.PROD && !APP && !SELF_HOSTED;
 export const SITE_MODELS = import.meta.env.PUBLIC_TB_SITE_MODELS !== '0';
 /**
  * The home page and header. 'jobs': starts from what people want to do, with one menu (tinybench.tools).
+ * 'workbench': the side panel, favorites and recent tools first (the -workbench self-host image).
  * 'classic': the big headline and every button in the header (self-hosted copies and the macOS app).
  * PUBLIC_TB_HOME picks another one.
  */
-export type Look = 'classic' | 'jobs';
-export const LOOK: Look = import.meta.env.PUBLIC_TB_HOME || (APP || SELF_HOSTED ? 'classic' : 'jobs');
+export type Look = 'classic' | 'jobs' | 'workbench';
+const asked = import.meta.env.PUBLIC_TB_HOME;
+if (asked && !['classic', 'jobs', 'workbench'].includes(asked)) throw new Error(`PUBLIC_TB_HOME is "${asked}". Use classic, jobs or workbench.`);
+export const LOOK: Look = asked || (APP || SELF_HOSTED ? 'classic' : 'jobs');

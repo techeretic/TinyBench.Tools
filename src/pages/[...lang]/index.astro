@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Classic from '../../components/home/Classic.astro';
 import Jobs from '../../components/home/Jobs.astro';
+import Workbench from '../../components/home/Workbench.astro';
 import { tools } from '@pshetye/tools/registry';
 import { link } from '../../../design-system/components/links';
 import { messages } from '@pshetye/tools/i18n';
@@ -24,7 +25,7 @@ const jsonLd = {
   title={t('title')}
   description={t('description', { n: tools.length })}
   jsonLd={jsonLd}
-  messages={['drop']}
+  messages={LOOK === 'workbench' ? ['drop', 'bench'] : ['drop']}
 >
-  {LOOK === 'classic' ? <Classic /> : <Jobs />}
+  {LOOK === 'classic' ? <Classic /> : LOOK === 'workbench' ? <Workbench /> : <Jobs />}
 </Base>

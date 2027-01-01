@@ -10,8 +10,9 @@ const RECENT = 'tb-recent';
 const REMEMBER = 'tb-remember-recent'; // 'off' turns history off
 export const SCHEME = 'tb-scheme';
 export const LANGUAGE = 'tb-lang'; // the language picked or kept: LanguagePicker.astro, LanguageOffer.astro
+export const CHECKED = 'tb-copy-checked'; // '1' once "Check your copy" is closed: home/CheckCopy.tsx
 const MAX_RECENT = 8;
-const CORE = new Set([FAV, RECENT, REMEMBER, SCHEME, LANGUAGE]);
+const CORE = new Set([FAV, RECENT, REMEMBER, SCHEME, LANGUAGE, CHECKED]);
 
 const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const set = (k: string, v: string | null) => {

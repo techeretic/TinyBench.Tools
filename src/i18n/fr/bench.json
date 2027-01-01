@@ -1,0 +1,12 @@
+{
+  "goodFirst": "Pour commencer",
+  "check": "Vérifiez votre copie",
+  "httpsOn": "Activé. Tous les outils peuvent fonctionner.",
+  "httpsOff": "Désactivé. Les outils d’IA, les enregistrements et quelques autres en ont besoin. <how>Comment l’activer</how>",
+  "models": "Modèles d’IA",
+  "modelsIn": "Les plus petits sont inclus.",
+  "modelsOut": "Non inclus. Chaque outil télécharge son modèle quand vous le demandez.",
+  "version": "Version",
+  "releases": "Toutes les versions",
+  "hide": "Masquer"
+}

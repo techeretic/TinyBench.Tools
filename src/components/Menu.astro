@@ -2,6 +2,7 @@
 // The one menu of the header: pages, Install, the phone apps, language and light/dark.
 import { link } from '../../design-system/components/links';
 import { t } from '../../design-system/components/text';
+import { SELF_HOSTED } from '../lib/build';
 import { split } from '../lib/languages';
 import AppsLink from './AppsLink.astro';
 import InstallButton from './InstallButton.astro';
@@ -10,7 +11,7 @@ import SchemeButton from './SchemeButton.astro';
 /** `nav`: the header shows its main links itself where there is room, so the menu has them only on narrow screens. */
 interface Props { nav?: boolean }
 const { path } = split(Astro.url.pathname);
-const main = [['/#tools', t('allTools')], ['/flows/', t('flows')], ['/self-host/', t('selfHost')]] as const;
+const main = [['/#tools', t('allTools')] as const, ['/flows/', t('flows')] as const, ...(SELF_HOSTED ? [] : [['/self-host/', t('selfHost')] as const])];
 const more = [['/settings/', t('settings')], ['/privacy/', t('privacy')], ['/about/', t('about')]] as const;
 const current = (to: string) => (path.startsWith(to) ? 'page' : undefined);
 ---

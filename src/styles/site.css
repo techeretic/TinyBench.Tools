@@ -70,6 +70,23 @@ html:not([data-scheme]) [data-install] { display: none; }
   .tb-jobs li:nth-child(odd) a { border-right: 0; }
 }
 
+/* Home that opens on the tools (Workbench.astro) */
+.tb-workbench { display: grid; gap: var(--space-6); padding-block: var(--space-6) var(--space-8); }
+@media (max-width: 860px) { .tb-shell-home .tb-side-search { display: none; } } /* the big one is right below */
+.tb-workbench > h1 { margin: 0 0 calc(-1 * var(--space-2)); }
+.tb-workbench .tb-search { color: var(--color-text-muted); }
+.tb-bench-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-6) var(--space-8); align-items: start; }
+.tb-bench-lists > astro-island { display: contents; }
+.tb-bench-list h2 { margin: 0 0 var(--space-2); padding-top: var(--space-3); border-top: var(--tb-rule) solid var(--color-text); font-size: 1.5rem; }
+.tb-bench-list ul, .tb-check { margin: 0; padding: 0; list-style: none; }
+.tb-bench-list li a { display: flex; align-items: center; gap: var(--space-3); min-height: 46px; border-bottom: var(--border-w) solid var(--tb-row); font-weight: 600; text-decoration: none; }
+.tb-bench-list li a:hover { text-decoration: underline; }
+.tb-bench-list .btn { margin-top: var(--space-4); }
+.tb-check > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--space-3); padding-block: var(--space-3); border-bottom: var(--border-w) solid var(--tb-row); }
+.tb-check dt { font-weight: 700; }
+.tb-check dd { margin: 0; color: var(--color-text-2); }
+.tb-check [data-ok='false'] dd { color: var(--color-warn); font-weight: 600; }
+
 /* Drop a file */
 .tb-drop { border: var(--dropzone-border-w) dashed var(--color-text); background: var(--color-surface); }
 .tb-drop[data-over] { border-style: solid; background: var(--color-surface-sunken); }
