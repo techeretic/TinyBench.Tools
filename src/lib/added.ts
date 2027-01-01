@@ -9,6 +9,8 @@ import { tools, type ToolMeta } from '@pshetye/tools/registry';
 export const LAUNCHED = '2026-12-07T20:51:11Z';
 /** A tool added after launch is "New" for this many days. */
 export const NEW_DAYS = 30;
+/** And only the latest few are: a badge on every third tool says nothing. */
+export const NEW_MAX = 8;
 
 function readAdded(): Map<string, Date> {
   const map = new Map<string, Date>();
@@ -38,6 +40,11 @@ export function isNew(added: Date | undefined, now: Date, launched = new Date(LA
   return now.getTime() - added.getTime() < days * 24 * 3600 * 1000;
 }
 
+/** The newest NEW_MAX of `slugs` that are new at `now`. */
+export function latest(added: Map<string, Date>, slugs: string[], now: Date): string[] {
+  return slugs.filter((s) => isNew(added.get(s), now)).sort((a, b) => added.get(b)!.getTime() - added.get(a)!.getTime()).slice(0, NEW_MAX);
+}
+
 /** Tools that were on the site at launch. */
 export const launchTools: ToolMeta[] = tools.filter((t) => {
   const d = addedAt.get(t.slug);
@@ -45,4 +52,4 @@ export const launchTools: ToolMeta[] = tools.filter((t) => {
 });
 
 /** Slugs to mark "New" in this build. The site rebuilds daily, so badges expire on time. */
-export const newSlugs: string[] = tools.filter((t) => isNew(addedAt.get(t.slug), new Date())).map((t) => t.slug);
+export const newSlugs: string[] = latest(addedAt, tools.map((t) => t.slug), new Date());

@@ -2,7 +2,7 @@
   <a href="https://tinybench.tools">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/readme/home-dark.png">
-      <img src="docs/readme/home-light.png" alt="TinyBench.Tools home page: The toolbox you actually own. 107 tools, 0 bytes uploaded, and a Self-host TinyBench button." width="100%">
+      <img src="docs/readme/home-light.png" alt="TinyBench.Tools home page: What do you need to do? A search, ten common jobs, and a place to drop a file." width="100%">
     </picture>
   </a>
 </p>
@@ -73,7 +73,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/categories-dark.png">
-    <img src="docs/readme/categories-light.png" alt="The categories on the home page, with a full-width orange Flows box under them: Image Flows and PDF Flows with their steps, and Make your own flow marked soon." width="100%">
+    <img src="docs/readme/categories-light.png" alt="The categories on the home page, each with its number of tools, and Flows at the end." width="100%">
   </picture>
 </p>
 

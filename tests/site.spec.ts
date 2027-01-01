@@ -158,6 +158,15 @@ test('home: self-host button opens the self-host page (#15)', async ({ page }) =
   await expect(page.locator('footer a[href="/self-host/"]')).toHaveCount(1);
 });
 
+test('self-host page: the command can be copied, and the HTTPS note is right under it', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/self-host/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Copy' }).click();
+  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('docker run -d -p 8080:80 --name tinybench ghcr.io/techeretic/tinybench');
+  await expect(page.locator('.tb-copy + p a')).toHaveAttribute('href', '#https');
+});
+
 test('home starts from the job: ten tools, a search and a file', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.locator('h1')).toHaveText('What do you need to do?');
@@ -560,6 +569,14 @@ test.describe("What's new (TOOL-155)", () => {
     expect(isNew(added, new Date(added.getTime() + day))).toBe(true);
     expect(isNew(added, new Date(added.getTime() + (NEW_DAYS - 1) * day))).toBe(true);
     expect(isNew(added, new Date(added.getTime() + NEW_DAYS * day))).toBe(false);
+  });
+
+  test('"New" is only for the latest few', async () => {
+    const { latest, newSlugs, LAUNCHED, NEW_MAX } = await import('../src/lib/added');
+    const at = (day: number) => new Date(new Date(LAUNCHED).getTime() + day * 24 * 3600 * 1000);
+    const slugs = Array.from({ length: 20 }, (_, i) => `t${i}`);
+    expect(latest(new Map(slugs.map((s, i) => [s, at(i + 1)])), slugs, at(21))).toEqual(slugs.slice(-NEW_MAX).reverse());
+    expect(newSlugs.length).toBeLessThanOrEqual(NEW_MAX);
   });
 
   test('"New" badges match the computed list on home, category and side panel', async ({ page }) => {
