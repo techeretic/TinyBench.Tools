@@ -3,10 +3,15 @@ export default {
   title: 'Self-host TinyBench · TinyBench.Tools',
   description: 'Run all {n} TinyBench tools on your own server: a small container image for amd64 and arm64, with no visit counter and no requests to other sites on its own.',
   heading: 'Self-host TinyBench',
-  lead: 'Run the whole site on your own machine. The container image is about a 50 MB download, works on amd64 and arm64, has no visit counter, and makes no requests to other sites on its own. It has every tool in English, Spanish, Brazilian Portuguese, French and German, and from 1.9.0 on in Hindi, Marathi, Simplified Chinese and Korean too; versions before 1.8.0 have fewer tools in the languages other than English.',
+  lead: 'Run the whole site on your own machine. The container image is about a 50 MB download, works on amd64 and arm64, has no visit counter, and makes no requests to other sites on its own.',
 
   start: 'Start it',
   startText: 'Then open <code>http://localhost:8080</code>. Or use <compose>the compose file</compose> from the repo:',
+
+  copy: 'Copy',
+  copied: 'Copied',
+  /** Right under the first command. */
+  httpsNote: 'Opening it from another device? The AI tools and some others then need HTTPS: <https>see below</https>.',
 
   apps: 'On TrueNAS or Unraid',
   appsTruenas: '<b>TrueNAS:</b> TinyBench.Tools is in the community app catalog. Go to <b>Apps</b>, then <b>Discover Apps</b>, search for <b>TinyBench</b> and press <b>Install</b>. If it isn\'t listed yet, press <b>Refresh Catalog</b> first. The app uses the default image, without the AI models. <truenas>See the app</truenas>.',
@@ -15,6 +20,8 @@ export default {
   language: 'An image in one language',
   languageText: 'The default image has every language and opens in English. From 1.8.0 on, each other language also has an image of its own. It has that language and English, opens in that language, and leaves out the AI models: about a 45 MB download. This one is in Spanish:',
   languageTags: 'Version tags end the same way: <code>X.Y.Z-es</code> and <code>X.Y-es</code>. You can switch to English at the top of every page. This browser then opens your copy in English too, until you switch back.',
+
+  languageHistory: 'The default image has every tool in English, Spanish, Brazilian Portuguese, French and German, and from 1.9.0 on in Hindi, Marathi, Simplified Chinese and Korean too; versions before 1.8.0 have fewer tools in the languages other than English.',
 
   home: 'Two home pages',
   homeText: 'The default image opens on the big headline and every category. From 1.9.0 on, <code>{image}:latest-workbench</code> opens on your favorites and recent tools instead, with every tool in a side panel, one menu in the header, and a short check of your copy the first time. Everything else is the same, without the AI models. Version tags end the same way: <code>X.Y.Z-workbench</code> and <code>X.Y-workbench</code>.',

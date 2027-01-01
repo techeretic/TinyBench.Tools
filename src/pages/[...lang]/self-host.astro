@@ -34,7 +34,11 @@ const own = LANGUAGES.filter((l) => l.live && l.code !== 'en').map((l) => ({ ...
     <p class="tb-lead">{t('lead')}</p>
 
     <h2 class="tb-display sm" id="start">{t('start')}</h2>
-    <pre class="tb-code" tabindex="0"><code>docker run -d -p 8080:80 --name tinybench {IMAGE}</code></pre>
+    <div class="tb-copy">
+      <pre class="tb-code" tabindex="0"><code id="run">docker run -d -p 8080:80 --name tinybench {IMAGE}</code></pre>
+      <button type="button" class="btn" data-copy="run" data-done={t('copied')} aria-live="polite">{t('copy')}</button>
+    </div>
+    <p class="tb-note" set:html={html(t, 'httpsNote', { links: { https: '#https' } })} />
     <p set:html={html(t, 'startText', { links })} />
     <pre class="tb-code" tabindex="0"><code>docker compose up -d</code></pre>
 
@@ -47,6 +51,7 @@ const own = LANGUAGES.filter((l) => l.live && l.code !== 'en').map((l) => ({ ...
     <pre class="tb-code" tabindex="0"><code>docker run -d -p 8080:80 --name tinybench {IMAGE}:latest-es</code></pre>
     <ul>{own.map((l) => <li><code>{l.tag}</code> <span lang={l.code}>{l.name}</span></li>)}</ul>
     <p set:html={html(t, 'languageTags')} />
+    <p>{t('languageHistory')}</p>
 
     <h2 class="tb-display sm" id="home">{t('home')}</h2>
     <p set:html={html(t, 'homeText', { raw })} />
@@ -70,4 +75,19 @@ const own = LANGUAGES.filter((l) => l.live && l.code !== 'en').map((l) => ({ ...
     <p set:html={html(t, 'license', { links })} />
   </main>
   <Footer />
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+      const label = b.textContent!;
+      b.addEventListener('click', async () => {
+        const code = document.getElementById(b.dataset.copy!)!;
+        try {
+          await navigator.clipboard.writeText(code.textContent!);
+          b.textContent = b.dataset.done!;
+          setTimeout(() => { b.textContent = label; }, 2000);
+        } catch { // no clipboard without HTTPS: select it instead
+          getSelection()!.selectAllChildren(code);
+        }
+      });
+    });
+  </script>
 </Base>
