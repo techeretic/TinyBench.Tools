@@ -42,5 +42,5 @@ test('shows when the browser is offline, and the tool keeps working', async ({ p
 
 test('home page stat is live too', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
-  await expect(page.locator('.tb-stat [data-tb-sent]')).toHaveText('0 bytes');
+  await expect(page.locator('.tb-facts [data-tb-sent]')).toHaveText('0 bytes');
 });

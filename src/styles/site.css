@@ -21,12 +21,54 @@ html:not([data-scheme]) [data-install] { display: none; }
 .tb-hero-search .tb-search { width: 100%; min-height: 64px; font-size: 1.25rem; color: var(--color-text); box-shadow: var(--tb-offset); }
 .tb-hero-search .tb-search:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--color-text); }
 .tb-hero-note { margin: 0; font-weight: 500; }
-.tb-hero-selfhost-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .tb-hero-selfhost { align-self: flex-start; display: inline-flex; align-items: center; min-height: var(--tb-touch); text-decoration: none; }
-.tb-hero-downloads { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tb-touch); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .tb-hero > h1, .tb-hero-side { grid-column: 1 / -1; } }
 .tb-section { padding-block: var(--space-8); }
 .tb-section-title { margin: 0 0 var(--space-5); padding-top: var(--space-4); border-top: var(--tb-rule) solid var(--color-text); }
+
+/* Home, starting from the job (Jobs.astro) */
+.tb-ask { padding-block: clamp(var(--space-6), 4.5vw, var(--space-10)) var(--space-6); }
+.tb-ask h1 { margin: 0; }
+.tb-ask > p { max-width: 46rem; margin: var(--space-4) 0 0; font-size: 1.0625rem; color: var(--color-text-2); }
+.tb-ask .tb-hero-search { margin-top: var(--space-5); }
+.tb-ask .tb-search { min-height: 72px; color: var(--color-text-muted); }
+.tb-start { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--tb-gutter); margin-top: var(--space-8); }
+.tb-start > astro-island { display: grid; }
+.tb-start .tb-drop { display: grid; align-items: center; }
+.tb-start .tb-drop-btn { height: 100%; align-content: center; }
+.tb-jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; border-top: var(--tb-rule) solid var(--color-text); list-style: none; }
+.tb-jobs a { display: flex; align-items: center; gap: var(--space-3); height: 100%; min-height: 54px; padding: var(--space-2); border-bottom: var(--border-w) solid var(--color-text); font-weight: 600; text-decoration: none; }
+.tb-jobs li:nth-child(odd) a { border-right: var(--border-w) solid var(--color-text); }
+.tb-jobs a:hover { background: var(--cat-block); color: var(--cat-block-ink); }
+.tb-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: var(--tb-rule) solid var(--color-text); }
+.tb-facts p { margin: 0; padding: var(--space-4) var(--space-5) var(--space-4) 0; color: var(--color-text-2); }
+.tb-facts p + p { padding-left: var(--space-5); border-left: var(--border-w) solid var(--color-text); }
+.tb-facts b { display: block; color: var(--color-text); font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1.2; }
+.tb-all { margin-top: var(--space-5); }
+.tb-all > summary { display: flex; align-items: center; min-height: 52px; border-block: var(--border-w) solid var(--color-text); font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; cursor: pointer; list-style: none; }
+.tb-all > summary::-webkit-details-marker { display: none; }
+.tb-all > summary::after { content: '+'; margin-left: auto; font-size: 1.5rem; }
+.tb-all[open] > summary { margin-bottom: var(--space-8); }
+.tb-all[open] > summary::after { content: '−'; }
+.tb-host { margin-block: var(--space-8); background: var(--color-text); color: var(--color-bg); }
+.tb-host-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-8); padding-block: var(--space-8); }
+.tb-host h2, .tb-host p { margin: 0; }
+.tb-host p { max-width: 46ch; margin-top: var(--space-2); }
+.tb-host .btn { text-decoration: none; }
+.tb-host .btn:focus-visible { outline-color: var(--color-bg); }
+@media (max-width: 860px) {
+  .tb-start, .tb-facts { grid-template-columns: minmax(0, 1fr); }
+  .tb-start { gap: var(--space-5); margin-top: var(--space-5); }
+  .tb-start > astro-island { order: -1; } /* the file first: on a phone it is often why people are here */
+  .tb-start .tb-drop-btn { padding: var(--space-4); }
+  .tb-facts p { padding: var(--space-3) 0; }
+  .tb-facts p + p { padding-left: 0; border-left: 0; border-top: var(--border-w) solid var(--tb-row); }
+}
+@media (max-width: 520px) {
+  .tb-jobs { grid-template-columns: minmax(0, 1fr); }
+  .tb-jobs a { min-height: 48px; }
+  .tb-jobs li:nth-child(odd) a { border-right: 0; }
+}
 
 /* Drop a file */
 .tb-drop { border: var(--dropzone-border-w) dashed var(--color-text); background: var(--color-surface); }
@@ -207,7 +249,7 @@ html:not([data-scheme]) [data-install] { display: none; }
   html:not([lang='en']) .tb-display.lg { font-size: min(var(--tb-display-lg), 12vw); }
   /* A name like "Hintergrundgeräusche entfernen" has a word wider than the phone: break it at a syllable. */
   html:not([lang='en']) .tb-display { hyphens: auto; overflow-wrap: break-word; }
-  html:not([lang='en']) .tb-bento .tb-block .tb-block-name { font-size: min(var(--tb-display-lg), 8vw); }
+  html:not([lang='en']) .tb-bento:not(.small) .tb-block .tb-block-name { font-size: min(var(--tb-display-lg), 8vw); }
 }
 html:not([lang='en']) a[hreflang='en']:not([data-lang-choice])::after { content: ' (EN)'; margin-left: 0.2em; font-size: 0.8em; font-weight: 500; opacity: 0.8; }
 @media (max-width: 600px) {
@@ -217,3 +259,11 @@ html:not([lang='en']) a[hreflang='en']:not([data-lang-choice])::after { content:
   .tb-lang > ul { left: 0; }
   .tb-lang-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+/* In the header's menu there is room for the words, and the languages open in place. */
+.tb-menu-list .tb-star-label, .tb-menu-list .tb-scheme-label, .tb-menu-list .tb-install-btn span, .tb-menu-list .tb-lang-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+.tb-menu-list .tb-lang > ul { position: static; min-width: 0; border: 0; }
+.tb-menu-list .tb-lang-link { padding-left: 46px; }
+.tb-menu-list .tb-lang-chevron { margin-left: auto; }
+/* The bar over a tool stays one row on a phone: icons and numbers, each with its full name for screen readers. */
+@media (max-width: 600px) { .tb-topbar .tb-header-actions { flex: 1 1 100%; } .tb-topbar .tb-menu { margin-left: auto; } }
+@media (max-width: 600px) { .tb-topbar .tb-downloads-label, .tb-topbar .tb-fav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }

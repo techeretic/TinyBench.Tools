@@ -50,6 +50,8 @@
   "keyOpen": "↵ öffnen",
   "keyClose": "esc schließen",
   "keySearch": "/ oder ⌘K öffnet die Suche",
+  "menu": "Menü",
+  "dockerDownloads": "Docker-Downloads",
   "star": "Stern",
   "starTitle": "TinyBench auf GitHub einen Stern geben",
   "starCount": "Sterne:",

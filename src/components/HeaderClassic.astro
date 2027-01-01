@@ -1,0 +1,29 @@
+---
+import { SearchButton } from '../../design-system/components/CommandPalette';
+import { link } from '../../design-system/components/links';
+import { t } from '../../design-system/components/text';
+import { split } from '../lib/languages';
+import LanguagePicker from './LanguagePicker.astro';
+import SchemeButton from './SchemeButton.astro';
+import InstallButton from './InstallButton.astro';
+import AppsLink from './AppsLink.astro';
+import StarButton from './StarButton.astro';
+const { path } = split(Astro.url.pathname);
+const pages = [['/flows/', t('flows')], ['/settings/', t('settings')], ['/privacy/', t('privacy')], ['/about/', t('about')]] as const;
+---
+<header class="tb-container tb-header">
+  <a class="tb-wordmark" {...link('/')} aria-label={t('homeLabel')}>TinyBench<span class="tb-dot">.</span>Tools</a>
+  <nav class="tb-nav" aria-label={t('main')}>
+    <a {...link('/#tools')}>{t('allTools')}</a>
+    {pages.map(([to, label]) => <a {...link(to)} aria-current={path.startsWith(to) ? 'page' : undefined}>{label}</a>)}
+  </nav>
+  <span class="tb-push"></span>
+  <div class="tb-header-actions">
+    <SearchButton client:load />
+    <StarButton />
+    <InstallButton />
+    <LanguagePicker />
+    <SchemeButton />
+    <AppsLink />
+  </div>
+</header>

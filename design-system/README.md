@@ -53,13 +53,18 @@ Display scale (fluid): XL 56→112px (home), L 44→84px (tool titles), M 32→5
 
 ## Shell components
 
-- **Header**: `.tb-header`, `.tb-wordmark` + `.tb-dot`, `.tb-nav` (`aria-current="page"` underlines).
+- **Header**: `.tb-header`, `.tb-wordmark` + `.tb-dot`, `.tb-nav` (`aria-current="page"` underlines). With
+  `.tb-header-row` it stays one row: main links, `.tb-counts` (Docker downloads, GitHub stars), search and one menu.
+  On phones the counts take a second row. Without it, the classic header of self-hosted copies.
+- **Menu**: `<details class="tb-menu">` with a `.tb-menu-list` of links and buttons as flat rows. For everything that
+  isn't a main link; don't add more buttons to the header.
 - **Side panel**: `<SidePanel current open href>`. A ruled index; the open category fills with its block color,
   the current tool gets a square marker. On phones it collapses behind "Browse tools".
 - **Command palette**: `<CommandPalette href popular>`, opened with ⌘K / Ctrl+K, `/`, or `<SearchButton>`.
   ↑↓ to move, Enter to open, Esc to close. It's a native `<dialog>` with combobox/listbox semantics.
 - **Bento**: `<Bento href>`. Category blocks sized by tool count (the two biggest are 2×2, and leftover cells
-  widen the next ones).
+  widen the next ones). `small`: even blocks with only the name and count.
+- **Favorite**: a heart. The star is GitHub's.
 - **Tool band**: `<ToolBand tool categoryHref>`. Category color across the top of a tool page.
 - **Dropdowns**: native `<select>` only, never a hand-rolled menu. The chevron is one
   16px ink stroke (2.25px, `M6 9l6 6 6-6`, from `chevron-down` in

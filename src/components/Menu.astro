@@ -1,0 +1,46 @@
+---
+// The one menu of the header: pages, Install, the phone apps, language and light/dark.
+import { link } from '../../design-system/components/links';
+import { t } from '../../design-system/components/text';
+import { split } from '../lib/languages';
+import AppsLink from './AppsLink.astro';
+import InstallButton from './InstallButton.astro';
+import LanguagePicker from './LanguagePicker.astro';
+import SchemeButton from './SchemeButton.astro';
+/** `nav`: the header shows its main links itself where there is room, so the menu has them only on narrow screens. */
+interface Props { nav?: boolean }
+const { path } = split(Astro.url.pathname);
+const main = [['/#tools', t('allTools')], ['/flows/', t('flows')], ['/self-host/', t('selfHost')]] as const;
+const more = [['/settings/', t('settings')], ['/privacy/', t('privacy')], ['/about/', t('about')]] as const;
+const current = (to: string) => (path.startsWith(to) ? 'page' : undefined);
+---
+<details class="tb-menu">
+  <summary class="btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.25" /></svg>
+    <span class="tb-menu-label">{t('menu')}</span>
+  </summary>
+  <div class="tb-menu-list">
+    {main.map(([to, label]) => <a class:list={{ 'tb-menu-narrow': Astro.props.nav }} {...link(to)} aria-current={current(to)}>{label}</a>)}
+    {more.map(([to, label]) => <a {...link(to)} aria-current={current(to)}>{label}</a>)}
+    <InstallButton />
+    <AppsLink />
+    <SchemeButton />
+    <LanguagePicker />
+  </div>
+</details>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.tb-menu')!;
+  const close = () => { menu.open = false; };
+  document.addEventListener('click', (e) => {
+    const el = e.target as Element;
+    // Links and Install leave the menu. Light/dark and the language list stay in it.
+    if (!menu.contains(el) || el.closest('a, [data-install]')) close();
+  });
+  // Before the language list hears it: Escape closes that first, then the menu.
+  menu.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.open || menu.querySelector('details[open]')) return;
+    close();
+    menu.querySelector('summary')!.focus();
+  }, true);
+  menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget as Node)) close(); });
+</script>

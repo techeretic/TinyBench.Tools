@@ -60,6 +60,11 @@ export default {
   keyClose: 'esc close',
   keySearch: '/ or ⌘K opens this',
 
+  /** The header's one menu. */
+  menu: 'Menu',
+  /** After a number, like 2,405. */
+  dockerDownloads: 'Docker downloads',
+
   star: 'Star',
   starTitle: 'Star TinyBench on GitHub',
   starCount: 'stars:',

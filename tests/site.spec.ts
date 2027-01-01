@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { tools, liveCategories } from '@pshetye/tools/registry';
-import { test, expect, openTool, overflow, pngSize, selected } from './helpers';
+import { test, expect, openTool, overflow, pngSize, selected, openMenu } from './helpers';
 
 test.describe('every tool page', () => {
   for (const t of selected(tools)) {
@@ -106,7 +106,7 @@ test('offline marks: the registry matches the code, and the pages show them (#21
   await expect(legend).toContainText(`${ready} of ${tools.length} work offline`);
   await expect(legend).toContainText(`${download.length} need a one-time download`);
   await expect(legend).toContainText(`${online.length} need a connection`);
-  await expect(page.getByTestId('offline-step')).toContainText(`${ready} of ${tools.length} tools work offline`);
+  await expect(page.getByTestId('offline-fact')).toContainText(`${ready} / ${tools.length}`);
   const index = page.locator('.tb-index');
   await expect(index.locator('[data-offline="download"]')).toHaveCount(download.length);
   await expect(index.locator('[data-offline="online"]')).toHaveCount(online.length);
@@ -150,16 +150,66 @@ test('about: network tools, code and self-host links (#17)', async ({ page }) =>
 
 test('home: self-host button opens the self-host page (#15)', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('The toolbox you actually own.');
-  await expect(page.locator('.tb-hero-note')).toContainText('Free forever.');
-  // The image's download count, read from GitHub at build time (never by the visitor's browser).
-  await expect(page.getByTestId('docker-downloads')).toHaveText(/^[\d,]+ Docker image downloads$/);
-  await expect(page.getByTestId('docker-downloads')).toHaveAttribute('href', 'https://github.com/techeretic/TinyBench.Tools/pkgs/container/tinybench');
+  await expect(page.locator('.tb-host')).toContainText('The toolbox you actually own.');
   await page.getByTestId('selfhost-link').click();
   await page.waitForURL('**/self-host/');
   await expect(page.locator('h1')).toHaveText('Self-host TinyBench');
   await expect(page.locator('pre').first()).toContainText('ghcr.io/techeretic/tinybench');
   await expect(page.locator('footer a[href="/self-host/"]')).toHaveCount(1);
+});
+
+test('home starts from the job: ten tools, a search and a file', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('h1')).toHaveText('What do you need to do?');
+  await expect(page.locator('.tb-facts')).toContainText('Free forever');
+  const hrefs = await page.locator('.tb-jobs a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+  expect(hrefs).toHaveLength(10);
+  expect(hrefs.filter((h) => !tools.some((t) => h === `/tools/${t.slug}/`))).toEqual([]);
+  await expect(page.locator('.tb-index')).toBeHidden();
+  await page.getByText(`See all ${tools.length} tools`).click();
+  await expect(page.locator('.tb-index')).toBeVisible();
+  // What the search field suggests must find something.
+  await page.getByRole('button', { name: /make pdf smaller/ }).click();
+  await page.locator('#tb-q').fill('make pdf smaller');
+  await expect(page.locator('.tb-palette-item').first()).toContainText('Compress PDF');
+});
+
+test('the header: one row, with Docker downloads and GitHub stars next to Self-host', async ({ page }) => {
+  for (const path of ['/', '/settings/', '/tools/merge-pdf/']) {
+    await page.goto(path);
+    // Read from GitHub at build time, never by the visitor's browser.
+    const downloads = page.getByTestId('docker-downloads');
+    await expect(downloads).toHaveText(/^\s*[\d,]+ Docker downloads\s*$/);
+    await expect(downloads).toHaveAttribute('href', 'https://github.com/techeretic/TinyBench.Tools/pkgs/container/tinybench');
+    for (const width of [1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect((await page.locator('.tb-header, .tb-topbar').boundingBox())!.height, `${path} at ${width}`).toBeLessThan(80);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(downloads).toBeVisible();
+    expect((await page.locator('.tb-header, .tb-topbar').boundingBox())!.height, `${path} on a phone`).toBeLessThan(125);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+  }
+});
+
+test('the menu: Escape closes it and gives the focus back; a click outside closes it too', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const menu = page.locator('.tb-menu');
+  const button = menu.locator('> summary');
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(menu.getByRole('link', { name: 'Settings' })).toBeVisible();
+  // The language list closes first.
+  await menu.locator('.tb-lang > summary').click();
+  await page.keyboard.press('Escape');
+  await expect(menu.locator('.tb-lang-link').first()).toBeHidden();
+  await expect(menu).toHaveAttribute('open', '');
+  await page.keyboard.press('Escape');
+  await expect(menu).not.toHaveAttribute('open', '');
+  await expect(button).toBeFocused();
+  await button.click();
+  await page.locator('h1').click();
+  await expect(menu).not.toHaveAttribute('open', '');
 });
 
 test('home links to every tool and category', async ({ page }) => {
@@ -228,6 +278,7 @@ test('dropping a file suggests the tools that open it', async ({ page }) => {
 test('dark mode switch is remembered', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.locator('html')).toHaveAttribute('data-scheme', 'light');
+  await openMenu(page);
   await page.locator('.tb-header [data-scheme-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dark');
   await page.goto('/privacy/');
@@ -426,6 +477,7 @@ test('links to the games on prathamesh.tools (TOOL-157)', async ({ page }) => {
 
 test('About page is linked from the header and footer (TOOL-146)', async ({ page }) => {
   await page.goto('/');
+  await openMenu(page);
   await page.locator('header').getByRole('link', { name: 'About' }).click();
   await expect(page.locator('h1')).toHaveText('About TinyBench');
   await expect(page.locator('footer a[href="/about/"]')).toHaveCount(1);
@@ -529,6 +581,7 @@ test('the header leads to the phone apps, and the page says how to join the beta
     await page.goto(path);
     await expect(page.getByTestId('apps-link')).toHaveText(/Android app\s+iOS soon/);
   }
+  await openMenu(page);
   await page.getByTestId('apps-link').click();
   await page.waitForURL('**/apps/');
   await expect(page.locator('#android ~ ol a').first()).toHaveAttribute('href', 'https://groups.google.com/g/prathamesh-app-testers');

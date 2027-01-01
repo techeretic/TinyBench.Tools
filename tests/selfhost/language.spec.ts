@@ -1,7 +1,7 @@
 // The image for one language (#73): that language plus English, opening in that language.
 // docker/check-language.sh starts the container and runs this:
 //   docker/check-language.sh tinybench:es es
-import { test, expect, waitForOfflineCopy } from '../helpers';
+import { test, expect, waitForOfflineCopy, openMenu } from '../helpers';
 import type { Page } from '@playwright/test';
 import { LANGUAGES, prefixOf } from '../../packages/tools/src/i18n/languages.js';
 
@@ -13,6 +13,7 @@ const others = LANGUAGES.filter((l) => l !== own && l.code !== 'en');
 const home = `/${slug}/`;
 const lang = (page: Page) => page.locator('html');
 const pick = async (page: Page, code: string) => {
+  await openMenu(page);
   await page.locator('.tb-lang summary').click();
   await page.locator(`.tb-lang [data-lang-choice="${code}"]`).click();
 };

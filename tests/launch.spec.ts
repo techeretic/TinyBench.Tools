@@ -39,6 +39,6 @@ test('offline: after one visit, home and tool pages load with no network', async
     await expect(page.locator('.tool-root')).not.toBeEmpty();
   }
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText('The toolbox you actually own');
+  await expect(page.locator('h1')).toContainText('What do you need to do?');
   await context.setOffline(false);
 });

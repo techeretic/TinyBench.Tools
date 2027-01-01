@@ -6,3 +6,10 @@ export const ANALYTICS = import.meta.env.PROD && !APP && !SELF_HOSTED;
 // The small self-host image (#57) leaves out the 'site' AI models (PUBLIC_TB_SITE_MODELS=0): its AI tools
 // download them from TinyBench's copies on the model-hosting service, only when asked, like the large ones.
 export const SITE_MODELS = import.meta.env.PUBLIC_TB_SITE_MODELS !== '0';
+/**
+ * The home page and header. 'jobs': starts from what people want to do, with one menu (tinybench.tools).
+ * 'classic': the big headline and every button in the header (self-hosted copies and the macOS app).
+ * PUBLIC_TB_HOME picks another one.
+ */
+export type Look = 'classic' | 'jobs';
+export const LOOK: Look = import.meta.env.PUBLIC_TB_HOME || (APP || SELF_HOSTED ? 'classic' : 'jobs');

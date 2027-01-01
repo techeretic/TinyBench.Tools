@@ -18,9 +18,24 @@ export function bentoLayout(cats: ReturnType<typeof categories>, cols = 4) {
 /**
  * `flowsHref`: also show the Flows section as one full-width block under the categories,
  * linking there. Live flows are named; planned ones are marked "soon".
+ *
+ * `small`: even blocks with only the name and the count, where the blocks are not the main thing.
  */
-export default function Bento({ href, flowsHref = null }: { href?: (category: string) => string; flowsHref?: string | null }) {
+export default function Bento({ href, flowsHref = null, small = false }: { href?: (category: string) => string; flowsHref?: string | null; small?: boolean }) {
   const live = flows().filter((f) => f.status === 'live');
+  if (small) {
+    const block = (id: string, name: string, n: number, to: { href: string }, testId?: string) => (
+      <a key={id} className={`tb-block cat-${id}`} {...to} data-testid={testId}>
+        <span className="tb-block-head"><span className="tb-block-name">{name}</span><span className="tb-block-count">{n}</span></span>
+      </a>
+    );
+    return (
+      <div className="tb-bento small">
+        {categories().map((c) => block(c.id, c.name, toolsIn(c.id).length, href ? { href: href(c.id) } : link(categoryPath(c.id))))}
+        {flowsHref && live.length > 0 && block('flows', t('flows'), live.length, link(flowsHref), 'bento-flows')}
+      </div>
+    );
+  }
   return (
     <div className="tb-bento">
       {bentoLayout(categories()).map(({ c, n, size }) => {

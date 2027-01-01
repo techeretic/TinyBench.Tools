@@ -28,6 +28,14 @@ export async function openTool(page: Page, slug: string) {
   await page.waitForFunction(() => !document.querySelector('.tool-loading'));
 }
 
+/** Opens the header's menu: Settings, About, Install, the phone apps, light/dark and languages. The classic header has none: nothing to do. */
+export async function openMenu(page: Page) {
+  const menu = page.locator('.tb-menu');
+  if (!(await menu.count())) return menu;
+  if ((await menu.getAttribute('open')) === null) await menu.locator('> summary').click();
+  return menu;
+}
+
 /** How far the page scrolls sideways (0 = no overflow). */
 export const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 

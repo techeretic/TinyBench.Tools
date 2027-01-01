@@ -93,7 +93,7 @@ export function SearchButton({ label = say('findTool') }: { label?: string }) {
   return (
     <button type="button" className="tb-search" onPointerEnter={() => { loadSearch().catch(() => {}); }} onClick={() => window.dispatchEvent(new Event('tb:search'))}>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      {label}<span className="kbd tb-key-mac">⌘K</span><span className="kbd tb-key-ctrl">Ctrl K</span>
+      <span className="tb-search-label">{label}</span><span className="kbd tb-key-mac">⌘K</span><span className="kbd tb-key-ctrl">Ctrl K</span>
     </button>
   );
 }

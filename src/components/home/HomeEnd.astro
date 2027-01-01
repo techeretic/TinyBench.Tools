@@ -1,0 +1,34 @@
+---
+// The end of the home page: the latest change, and the games.
+import { toolsConfig } from '@pshetye/tools/config';
+import { messages } from '@pshetye/tools/i18n';
+import { link } from '../../../design-system/components/links';
+import { GAMES_URL, GAMES_COUNT } from '../../lib/games';
+import { entries, entryId, FEED_PATH } from '../../data/whats-new';
+import en from '../../i18n/en/home';
+const t = messages('home', en);
+const { language } = toolsConfig();
+const latest = entries[0];
+---
+<section class="tb-container tb-section">
+  <div class="tb-games tb-latest">
+    <div>
+      <h2 class="tb-display sm">{t('whatsNew')}</h2>
+      <p lang={language === 'en' ? undefined : 'en'}><a {...link(`/whats-new/#${entryId(latest)}`)}>{latest.title}</a>: {latest.text}</p>
+    </div>
+    <div class="tb-latest-links">
+      <a class="tb-arrow-link" {...link('/whats-new/')}>{t('allChanges')}</a>
+      <a {...link(FEED_PATH)}>{t('subscribe')}</a>
+    </div>
+  </div>
+</section>
+
+<section class="tb-container tb-section">
+  <div class="tb-games">
+    <div>
+      <h2 class="tb-display sm">{t('break')}</h2>
+      <p>{t('games', { n: GAMES_COUNT })}</p>
+    </div>
+    <a class="tb-arrow-link" href={GAMES_URL}>{t('play')}</a>
+  </div>
+</section>
