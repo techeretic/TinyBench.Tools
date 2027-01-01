@@ -22,9 +22,9 @@ const others = translations.map(({ code }) => inLanguage(code, () => ({
 // Everything the header, footer, search and install steps say, in the same order in every language.
 const KEYS = [
   'skip', 'homeLabel', 'main', 'allTools', 'flows', 'settings', 'privacy', 'about', 'findTool', 'languageIs', 'dark', 'light', 'toDark', 'toLight',
-  'androidApp', 'iosSoon', 'appsTitle', 'star', 'starTitle', 'starCount', 'starRest', 'install', 'installTitle', 'close',
+  'androidApp', 'iosSoon', 'appsTitle', 'star', 'starTitle', 'starCount', 'starRest', 'install', 'installTitle', 'close', 'menu', 'dockerDownloads', 'selfHost', 'language',
   'searchTools', 'find', 'searchHint', 'keyMove', 'keyOpen', 'keyClose', 'keySearch',
-  'categories', 'site', 'credits', 'selfHost', 'sourceCode', 'requestTool', 'requestNote', 'whatsNew', 'feed', 'games', 'madeBy',
+  'categories', 'site', 'credits', 'sourceCode', 'requestTool', 'requestNote', 'whatsNew', 'feed', 'games', 'madeBy',
 ] as const;
 const words = (code: string) => inLanguage(code, () => [
   ...KEYS.map((k) => shell(k)), shell('footer', { n: tools.length }), shell('installText', { ready: counts.ready, total: counts.total }),

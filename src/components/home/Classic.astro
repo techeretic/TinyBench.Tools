@@ -1,0 +1,61 @@
+---
+// The home page of self-hosted copies and the macOS app: the big headline, and every tool on the page.
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import DropRouter from '../DropRouter';
+import MyBench from '../MyBench';
+import HomeEnd from './HomeEnd.astro';
+import ToolIndex from './ToolIndex.astro';
+import Bento from '../../../design-system/components/Bento';
+import { SearchButton } from '../../../design-system/components/CommandPalette';
+import { link } from '../../../design-system/components/links';
+import { tools } from '@pshetye/tools/registry';
+import { messages } from '@pshetye/tools/i18n';
+import { counts as offline } from '../../lib/offline';
+import { SELF_HOSTED } from '../../lib/build';
+import { html } from '../../lib/text';
+import en from '../../i18n/en/home';
+const t = messages('home', en);
+---
+<Header />
+<main id="content">
+  <section class="tb-container tb-hero">
+    <h1 class="tb-display xl">{t('headline').split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
+    <div class="tb-hero-side">
+      <div class="tb-hero-search"><SearchButton client:load label={t('search', { n: tools.length })} /></div>
+      <div class="tb-stats">
+        <div class="tb-stat ink"><span class="tb-eyebrow">{t('tools')}</span><b>{tools.length}</b></div>
+        <div class="tb-stat"><span class="tb-eyebrow">{t('uploaded')}</span><b data-tb-sent>{t('zeroBytes')}</b></div>
+      </div>
+      <p class="tb-hero-note">{t('note', { n: tools.length })}</p>
+      {!SELF_HOSTED && <a class="btn tb-hero-selfhost" {...link('/self-host/')} data-testid="selfhost-link">{t('selfHost')}</a>}
+    </div>
+  </section>
+
+  <MyBench client:only="react" />
+
+  <section class="tb-container tb-section">
+    <DropRouter client:idle />
+  </section>
+
+  <section class="tb-container tb-section" id="tools">
+    <h2 class="tb-display md tb-section-title">{t('categories')}</h2>
+    <Bento flowsHref="/flows/" />
+  </section>
+
+  <section class="tb-container tb-section">
+    <h2 class="tb-display md tb-section-title">{t('everyTool')}</h2>
+    <ToolIndex />
+  </section>
+
+  <section class="tb-container tb-section">
+    <div class="tb-steps">
+      <p><b class="tb-num">01</b><Fragment set:html={html(t, 'step1')} /></p>
+      <p><b class="tb-num">02</b><Fragment set:html={html(t, 'step2')} /></p>
+      <p data-testid="offline-step"><b class="tb-num">03</b><Fragment set:html={html(t, 'step3', { values: { ready: offline.ready, total: offline.total } })} /></p>
+    </div>
+  </section>
+
+  <HomeEnd />
+</main>
+<Footer />

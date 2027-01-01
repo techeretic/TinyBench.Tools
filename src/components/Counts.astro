@@ -1,0 +1,16 @@
+---
+// How many people run and star TinyBench: Docker downloads and GitHub stars, next to "Self-host" in
+// the header. Both numbers are in the page from the build; nothing is asked from GitHub by the browser.
+import { t } from '../../design-system/components/text';
+import { DOWNLOADS_URL, SHOW_DOWNLOADS, downloads } from '../lib/downloads';
+import StarButton from './StarButton.astro';
+---
+<div class="tb-counts">
+  {SHOW_DOWNLOADS && (
+    <a class="btn tb-downloads-btn" href={DOWNLOADS_URL} target="_blank" rel="noopener noreferrer" data-testid="docker-downloads">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 10l6 6 6-6M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" /></svg>
+      <b>{downloads()}</b> <span class="tb-downloads-label">{t('dockerDownloads')}</span>
+    </a>
+  )}
+  <StarButton />
+</div>

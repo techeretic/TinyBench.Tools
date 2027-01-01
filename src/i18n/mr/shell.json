@@ -50,6 +50,8 @@
   "keyOpen": "↵ उघडा",
   "keyClose": "esc बंद करा",
   "keySearch": "/ किंवा ⌘K ने हे उघडते",
+  "menu": "मेनू",
+  "dockerDownloads": "Docker डाउनलोड",
   "star": "स्टार द्या",
   "starTitle": "GitHub वर TinyBench ला स्टार द्या",
   "starCount": "स्टार:",

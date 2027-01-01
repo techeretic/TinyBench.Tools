@@ -1,7 +1,10 @@
 ---
-// Thin bar above the content on side-panel pages: where you are, and the scheme switch.
+// Thin bar above the content on side-panel pages: where you are, the counts and the menu.
 import { link } from '../../design-system/components/links';
 import { t } from '../../design-system/components/text';
+import { LOOK } from '../lib/build';
+import Counts from './Counts.astro';
+import Menu from './Menu.astro';
 import LanguagePicker from './LanguagePicker.astro';
 import SchemeButton from './SchemeButton.astro';
 import InstallButton from './InstallButton.astro';
@@ -19,10 +22,19 @@ const { crumbs, fav } = Astro.props;
   </nav>
   <div class="tb-header-actions">
     {fav && <FavButton client:load slug={fav} />}
-    <StarButton />
-    <InstallButton />
-    <LanguagePicker />
-    <SchemeButton />
-    <AppsLink />
+    {LOOK === 'classic' ? (
+      <>
+        <StarButton />
+        <InstallButton />
+        <LanguagePicker />
+        <SchemeButton />
+        <AppsLink />
+      </>
+    ) : (
+      <>
+        <Counts />
+        <Menu />
+      </>
+    )}
   </div>
 </div>

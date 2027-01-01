@@ -6,7 +6,7 @@ import { tools } from '@pshetye/tools/registry';
 import scripts from '../../src/i18n/en/scripts';
 import manifest from '../../src/i18n/en/manifest';
 import { preferred } from '../../src/lib/lang-match';
-import { test, expect, openTool, overflow } from '../helpers';
+import { test, expect, openMenu, openTool, overflow } from '../helpers';
 
 const DIST = 'dist-langs';
 /** The languages in this build besides English, in the picker's order. */
@@ -135,6 +135,7 @@ const savedLanguage = (page: import('@playwright/test').Page) => page.evaluate((
 test.describe('picker', () => {
   test('by keyboard: opens the same page in the other language, and remembers it', async ({ page }) => {
     await page.goto('/tools/merge-pdf/', { waitUntil: 'networkidle' });
+    await openMenu(page);
     const summary = picker(page).locator('summary');
     await expect(summary).toHaveText('Language: English');
     await summary.focus();
@@ -154,6 +155,7 @@ test.describe('picker', () => {
 
   test('closes on a click elsewhere', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
+    await openMenu(page);
     await picker(page).locator('summary').click();
     await expect(picker(page).locator('ul')).toBeVisible();
     await page.locator('h1').click({ position: { x: 5, y: 5 } }); // the open list can cover its middle
@@ -173,6 +175,7 @@ test.describe('picker', () => {
   test('no accessibility problems, open', async ({ page }) => {
     for (const path of ['/en-xa/', '/en-xa/tools/merge-pdf/']) {
       await page.goto(path, { waitUntil: 'networkidle' });
+      await openMenu(page);
       await picker(page).locator('summary').click();
       const { violations } = await new AxeBuilder({ page }).exclude('.tb-wordmark') /* its label has the name in accents here */.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       expect(violations.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
@@ -257,9 +260,11 @@ test.describe('in the browser', () => {
   test('light and dark, install steps and the upload counter', async ({ page }) => {
     await page.goto('/en-xa/tools/json-formatter/', { waitUntil: 'networkidle' });
     const scheme = page.locator('[data-scheme-toggle]');
+    await openMenu(page);
     await scheme.click();
     await expect(scheme).toHaveAttribute('aria-label', /^\[Swítçh tó líght/);
     await expect(page.locator('[data-tb-meter] [data-tb-sent]')).toHaveText(/^\[0 býtés/);
+    await openMenu(page);
     await page.locator('[data-install]').first().click();
     await expect(page.locator('#tb-install li').first()).toHaveText(/^\[Ópéñ/);
   });
@@ -298,6 +303,7 @@ test.describe('404', () => {
     await page.locator('#tb-q').fill('zzzz');
     await expect(page.locator('.tb-palette [data-testid=request-tool] + small')).toHaveText(/^\[Ópéñs GítHúb/);
     await page.keyboard.press('Escape');
+    await openMenu(page);
     await page.locator('[data-install]').first().click();
     await expect(page.locator('#tb-install h2')).toHaveText(/^\[Íñstáll/);
     await expect(page.locator('#tb-install li').first()).toHaveText(/^\[Ópéñ/);
@@ -356,6 +362,7 @@ for (const path of KINDS) {
     await page.setViewportSize({ width: 412, height: 900 });
     await page.goto(`/en-xa${path}`, { waitUntil: 'networkidle' });
     expect(await overflow(page)).toBeLessThanOrEqual(0);
+    await openMenu(page);
     await picker(page).locator('summary').click();
     const box = (await picker(page).locator('ul').boundingBox())!;
     expect(box.x).toBeGreaterThanOrEqual(0);

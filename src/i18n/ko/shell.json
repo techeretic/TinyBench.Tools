@@ -50,6 +50,8 @@
   "keyOpen": "↵ 열기",
   "keyClose": "esc 닫기",
   "keySearch": "/ 또는 ⌘K로 열기",
+  "menu": "메뉴",
+  "dockerDownloads": "회 Docker 다운로드",
   "star": "Star",
   "starTitle": "GitHub에서 TinyBench에 Star 주기",
   "starCount": "Star 수:",

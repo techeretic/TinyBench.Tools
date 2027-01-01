@@ -50,6 +50,8 @@
   "keyOpen": "↵ 打开",
   "keyClose": "esc 关闭",
   "keySearch": "按 / 或 ⌘K 打开",
+  "menu": "菜单",
+  "dockerDownloads": "次 Docker 下载",
   "star": "Star",
   "starTitle": "在 GitHub 上给 TinyBench 加星",
   "starCount": "星标数：",

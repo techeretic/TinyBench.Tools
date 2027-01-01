@@ -1,29 +1,29 @@
 ---
+// One row: the name, the main pages with the Docker downloads and GitHub stars, search, and one menu.
+// On phones the two counts get a row of their own under it.
 import { SearchButton } from '../../design-system/components/CommandPalette';
 import { link } from '../../design-system/components/links';
 import { t } from '../../design-system/components/text';
+import { LOOK } from '../lib/build';
 import { split } from '../lib/languages';
-import LanguagePicker from './LanguagePicker.astro';
-import SchemeButton from './SchemeButton.astro';
-import InstallButton from './InstallButton.astro';
-import AppsLink from './AppsLink.astro';
-import StarButton from './StarButton.astro';
+import Counts from './Counts.astro';
+import HeaderClassic from './HeaderClassic.astro';
+import Menu from './Menu.astro';
+/** `search`: false on the home page, which has its own. */
+interface Props { search?: boolean }
+const { search = true } = Astro.props;
 const { path } = split(Astro.url.pathname);
-const pages = [['/flows/', t('flows')], ['/settings/', t('settings')], ['/privacy/', t('privacy')], ['/about/', t('about')]] as const;
+const pages = [['/#tools', t('allTools')], ['/flows/', t('flows')], ['/self-host/', t('selfHost')]] as const;
 ---
-<header class="tb-container tb-header">
-  <a class="tb-wordmark" {...link('/')} aria-label={t('homeLabel')}>TinyBench<span class="tb-dot">.</span>Tools</a>
-  <nav class="tb-nav" aria-label={t('main')}>
-    <a {...link('/#tools')}>{t('allTools')}</a>
-    {pages.map(([to, label]) => <a {...link(to)} aria-current={path.startsWith(to) ? 'page' : undefined}>{label}</a>)}
-  </nav>
-  <span class="tb-push"></span>
-  <div class="tb-header-actions">
-    <SearchButton client:load />
-    <StarButton />
-    <InstallButton />
-    <LanguagePicker />
-    <SchemeButton />
-    <AppsLink />
-  </div>
-</header>
+{LOOK === 'classic' ? <HeaderClassic /> : (
+  <header class="tb-container tb-header tb-header-row">
+    <a class="tb-wordmark" {...link('/')} aria-label={t('homeLabel')}>TinyBench<span class="tb-dot">.</span>Tools</a>
+    <nav class="tb-nav" aria-label={t('main')}>
+      {pages.map(([to, label]) => <a {...link(to)} aria-current={path.startsWith(to) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <Counts />
+    <span class="tb-push"></span>
+    {search && <SearchButton client:load />}
+    <Menu nav />
+  </header>
+)}

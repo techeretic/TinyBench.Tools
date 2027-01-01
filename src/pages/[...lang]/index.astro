@@ -1,33 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import DropRouter from '../../components/DropRouter';
-import MyBench from '../../components/MyBench';
-import Bento from '../../../design-system/components/Bento';
-import { SearchButton } from '../../../design-system/components/CommandPalette';
+import Classic from '../../components/home/Classic.astro';
+import Jobs from '../../components/home/Jobs.astro';
 import { tools } from '@pshetye/tools/registry';
-import { categories } from '../../../design-system/components/catalog';
-import { toolPath, categoryPath, link } from '../../../design-system/components/links';
-import { t as shell } from '../../../design-system/components/text';
-import { toolsConfig } from '@pshetye/tools/config';
+import { link } from '../../../design-system/components/links';
 import { messages } from '@pshetye/tools/i18n';
-import { registry, versions } from '../../lib/languages';
-import { html } from '../../lib/text';
+import { versions } from '../../lib/languages';
 import { abs, PERSON } from '../../lib/jsonld';
-import { APP, SELF_HOSTED } from '../../lib/build';
-// Updated at build time by scripts/docker-downloads.mjs; only tinybench.tools shows it.
-import dockerDownloads from '../../data/docker-downloads.json';
-const DOCKER_PAGE = 'https://github.com/techeretic/TinyBench.Tools/pkgs/container/tinybench';
+import { LOOK } from '../../lib/build';
 import en from '../../i18n/en/home';
-import { GAMES_URL, GAMES_COUNT } from '../../lib/games';
-import { newSlugs } from '../../lib/added';
-import { entries, entryId, FEED_PATH } from '../../data/whats-new';
 export const getStaticPaths = () => versions('/');
 const t = messages('home', en);
-const { language } = toolsConfig();
-const latest = entries[0];
-const own = registry().tools;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -36,8 +19,6 @@ const jsonLd = {
   description: t('siteDescription', { n: tools.length }),
   author: PERSON,
 };
-import OfflineMark from '../../components/OfflineMark.astro';
-import { counts as offline } from '../../lib/offline';
 ---
 <Base
   title={t('title')}
@@ -45,87 +26,5 @@ import { counts as offline } from '../../lib/offline';
   jsonLd={jsonLd}
   messages={['drop']}
 >
-  <Header />
-  <main id="content">
-    <section class="tb-container tb-hero">
-      <h1 class="tb-display xl">{t('headline').split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
-      <div class="tb-hero-side">
-        <div class="tb-hero-search"><SearchButton client:load label={t('search', { n: tools.length })} /></div>
-        <div class="tb-stats">
-          <div class="tb-stat ink"><span class="tb-eyebrow">{t('tools')}</span><b>{tools.length}</b></div>
-          <div class="tb-stat"><span class="tb-eyebrow">{t('uploaded')}</span><b data-tb-sent>{t('zeroBytes')}</b></div>
-        </div>
-        <p class="tb-hero-note">{t('note', { n: tools.length })}</p>
-        <div class="tb-hero-selfhost-row">
-          <a class="btn tb-hero-selfhost" {...link('/self-host/')} data-testid="selfhost-link">{t('selfHost')}</a>
-          {!SELF_HOSTED && !APP && (
-            <a class="tb-hero-downloads" href={DOCKER_PAGE} data-testid="docker-downloads">
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 10l6 6 6-6M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" /></svg>
-              {t('dockerDownloads', { n: new Intl.NumberFormat(language, { numberingSystem: 'latn' }).format(dockerDownloads.count) })}
-            </a>
-          )}
-        </div>
-      </div>
-    </section>
-
-    <MyBench client:only="react" />
-
-    <section class="tb-container tb-section">
-      <DropRouter client:idle />
-    </section>
-
-    <section class="tb-container tb-section" id="tools">
-      <h2 class="tb-display md tb-section-title">{t('categories')}</h2>
-      <Bento flowsHref="/flows/" />
-    </section>
-
-    <section class="tb-container tb-section">
-      <h2 class="tb-display md tb-section-title">{t('everyTool')}</h2>
-      <p class="tb-offline-legend" data-testid="offline-legend">
-        <span>{t('legendReady', { ready: offline.ready, total: offline.total })}</span>
-        <span><OfflineMark kind="download" />{t('legendDownload', { n: offline.download })}</span>
-        <span><OfflineMark kind="online" />{t('legendOnline', { n: offline.online })}</span>
-      </p>
-      <div class="tb-index">
-        {categories().map((c) => (
-          <div class={`tb-index-col cat-${c.id}`}>
-            <a class="tb-index-head" {...link(categoryPath(c.id))}><span class="tb-swatch" aria-hidden="true"></span>{c.name}</a>
-            <ul>{own.filter((x) => x.category === c.id).map((x) => <li><a {...link(toolPath(x.slug))}>{x.name}<OfflineMark tool={x} />{newSlugs.includes(x.slug) && <span class="tb-new">{shell('isNew')}</span>}</a></li>)}</ul>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section class="tb-container tb-section">
-      <div class="tb-steps">
-        <p><b class="tb-num">01</b><Fragment set:html={html(t, 'step1')} /></p>
-        <p><b class="tb-num">02</b><Fragment set:html={html(t, 'step2')} /></p>
-        <p data-testid="offline-step"><b class="tb-num">03</b><Fragment set:html={html(t, 'step3', { values: { ready: offline.ready, total: offline.total } })} /></p>
-      </div>
-    </section>
-
-    <section class="tb-container tb-section">
-      <div class="tb-games tb-latest">
-        <div>
-          <h2 class="tb-display sm">{t('whatsNew')}</h2>
-          <p lang={language === 'en' ? undefined : 'en'}><a {...link(`/whats-new/#${entryId(latest)}`)}>{latest.title}</a>: {latest.text}</p>
-        </div>
-        <div class="tb-latest-links">
-          <a class="tb-arrow-link" {...link('/whats-new/')}>{t('allChanges')}</a>
-          <a {...link(FEED_PATH)}>{t('subscribe')}</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="tb-container tb-section">
-      <div class="tb-games">
-        <div>
-          <h2 class="tb-display sm">{t('break')}</h2>
-          <p>{t('games', { n: GAMES_COUNT })}</p>
-        </div>
-        <a class="tb-arrow-link" href={GAMES_URL}>{t('play')}</a>
-      </div>
-    </section>
-  </main>
-  <Footer />
+  {LOOK === 'classic' ? <Classic /> : <Jobs />}
 </Base>

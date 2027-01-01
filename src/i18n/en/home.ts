@@ -10,8 +10,28 @@ export default {
   zeroBytes: '0 bytes',
   note: '{n} free tools for PDFs, images, media, code and text. Use them in your browser, take them offline, or run them on your own server. Your files stay on your device unless you choose to send them. Free forever. No account, no ads.',
   selfHost: 'Self-host TinyBench',
-  /** Next to the self-host button; {n} is already formatted, like 1,234. */
-  dockerDownloads: '{n} Docker image downloads',
+  /** In the search field. "make pdf smaller" stands for any everyday search that finds a tool in this language. */
+  tryThis: 'Try “make pdf smaller”',
+  /** Read out: names the list of jobs below. */
+  jobs: 'Common jobs',
+  jobCompressPdf: 'Make a PDF smaller',
+  jobBackground: 'Remove a background',
+  jobMergePdf: 'Merge PDFs',
+  jobHeic: 'Turn HEIC into JPG',
+  jobSign: 'Sign a PDF',
+  jobPhoto: 'Shrink a photo',
+  jobQr: 'Make a QR code',
+  jobJson: 'Format JSON',
+  jobAudio: 'Get the audio from a video',
+  jobPassword: 'Make a strong password',
+  /** After "87 / 107". */
+  factOffline: 'tools work offline from your first visit',
+  factFree: 'Free forever',
+  factNoAds: 'No account, no ads',
+  /** Over the categories, after the jobs. */
+  lookAround: 'Or look around',
+  allOfThem: 'See all {n} tools',
+  hostText: 'Run all {n} tools on your own server, with no visit counter and no requests to other sites on its own.',
   categories: 'Categories',
   everyTool: 'Every tool',
   legendReady: '{ready} of {total} work offline from your first visit',

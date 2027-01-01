@@ -1,0 +1,27 @@
+---
+// Every tool by category, with what works offline.
+import { registry } from '../../lib/languages';
+import { categories } from '../../../design-system/components/catalog';
+import { categoryPath, link, toolPath } from '../../../design-system/components/links';
+import { t as shell } from '../../../design-system/components/text';
+import { messages } from '@pshetye/tools/i18n';
+import { newSlugs } from '../../lib/added';
+import { counts as offline } from '../../lib/offline';
+import en from '../../i18n/en/home';
+import OfflineMark from '../OfflineMark.astro';
+const t = messages('home', en);
+const own = registry().tools;
+---
+<p class="tb-offline-legend" data-testid="offline-legend">
+  <span>{t('legendReady', { ready: offline.ready, total: offline.total })}</span>
+  <span><OfflineMark kind="download" />{t('legendDownload', { n: offline.download })}</span>
+  <span><OfflineMark kind="online" />{t('legendOnline', { n: offline.online })}</span>
+</p>
+<div class="tb-index">
+  {categories().map((c) => (
+    <div class={`tb-index-col cat-${c.id}`}>
+      <a class="tb-index-head" {...link(categoryPath(c.id))}><span class="tb-swatch" aria-hidden="true"></span>{c.name}</a>
+      <ul>{own.filter((x) => x.category === c.id).map((x) => <li><a {...link(toolPath(x.slug))}>{x.name}<OfflineMark tool={x} />{newSlugs.includes(x.slug) && <span class="tb-new">{shell('isNew')}</span>}</a></li>)}</ul>
+    </div>
+  ))}
+</div>

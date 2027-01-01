@@ -1,0 +1,73 @@
+---
+// The home page of tinybench.tools: "What do you need to do?", a search, and ten common jobs.
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import DropRouter from '../DropRouter';
+import MyBench from '../MyBench';
+import HomeEnd from './HomeEnd.astro';
+import ToolIndex from './ToolIndex.astro';
+import Bento from '../../../design-system/components/Bento';
+import { SearchButton } from '../../../design-system/components/CommandPalette';
+import { link, toolPath } from '../../../design-system/components/links';
+import { t as shell } from '../../../design-system/components/text';
+import { tools } from '@pshetye/tools/registry';
+import { messages } from '@pshetye/tools/i18n';
+import { counts as offline } from '../../lib/offline';
+import en from '../../i18n/en/home';
+const t = messages('home', en);
+const jobs = [
+  ['compress-pdf', t('jobCompressPdf')], ['background-remover', t('jobBackground')],
+  ['merge-pdf', t('jobMergePdf')], ['heic-raw-converter', t('jobHeic')],
+  ['sign-pdf', t('jobSign')], ['image-compressor', t('jobPhoto')],
+  ['qr-code-generator', t('jobQr')], ['json-formatter', t('jobJson')],
+  ['extract-audio', t('jobAudio')], ['password-generator', t('jobPassword')],
+] as const;
+---
+<Header search={false} />
+<main id="content">
+  <section class="tb-container tb-ask">
+    <h1 class="tb-display lg">{shell('searchHint')}</h1>
+    <p>{shell('footer', { n: tools.length })}</p>
+    <div class="tb-hero-search"><SearchButton client:load label={t('tryThis')} /></div>
+    <div class="tb-start">
+      <nav aria-label={t('jobs')}>
+        <ul class="tb-jobs">
+          {jobs.map(([slug, label]) => <li><a class={`cat-${tools.find((x) => x.slug === slug)!.category}`} {...link(toolPath(slug))}><span class="tb-swatch" aria-hidden="true"></span>{label}</a></li>)}
+        </ul>
+      </nav>
+      <DropRouter client:idle />
+    </div>
+  </section>
+
+  <MyBench client:only="react" />
+
+  <section class="tb-container tb-section">
+    <div class="tb-facts">
+      <p><b data-tb-sent>{t('zeroBytes')}</b>{shell('uploadedFromPage')}</p>
+      <p data-testid="offline-fact"><b>{offline.ready} / {offline.total}</b>{t('factOffline')}</p>
+      <p><b>{t('factFree')}</b>{t('factNoAds')}</p>
+    </div>
+  </section>
+
+  <section class="tb-container tb-section" id="tools">
+    <h2 class="tb-display md tb-section-title">{t('lookAround')}</h2>
+    <Bento small flowsHref="/flows/" />
+    <details class="tb-all">
+      <summary>{t('allOfThem', { n: tools.length })}</summary>
+      <ToolIndex />
+    </details>
+  </section>
+
+  <section class="tb-host">
+    <div class="tb-container tb-host-inner">
+      <div>
+        <h2 class="tb-display sm">{t('headline').replaceAll('\n', '')}</h2>
+        <p>{t('hostText', { n: tools.length })}</p>
+      </div>
+      <a class="btn" {...link('/self-host/')} data-testid="selfhost-link">{t('selfHost')}</a>
+    </div>
+  </section>
+
+  <HomeEnd />
+</main>
+<Footer />

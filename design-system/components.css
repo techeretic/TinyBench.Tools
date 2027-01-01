@@ -66,6 +66,41 @@ a:hover { text-decoration-thickness: 2px; }
 .tb-nav a { text-decoration: none; padding-block: var(--space-3); }
 .tb-nav a[aria-current='page'] { box-shadow: inset 0 -3px 0 var(--color-text); }
 
+/* One-row header: on narrower screens its main links move into the menu, and on phones the counts get their own row. */
+.tb-header-row { flex-wrap: nowrap; gap: var(--space-4); padding-block: var(--space-3); }
+.tb-header-row .tb-nav { flex-wrap: nowrap; white-space: nowrap; }
+.tb-counts { display: flex; gap: var(--space-2); }
+.tb-downloads-btn, .tb-downloads-btn:hover { gap: var(--space-2); white-space: nowrap; font-variant-numeric: tabular-nums; text-decoration: none; }
+.tb-header-row .tb-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the icon and its key are enough here; the name stays for screen readers */
+.tb-header-row .tb-search { position: relative; justify-content: center; min-width: var(--tb-touch); padding: 0 var(--space-3); }
+/* The menu: flat rows, whatever each item looks like elsewhere. */
+.tb-menu { position: relative; }
+.tb-menu > summary { gap: var(--space-2); list-style: none; cursor: pointer; white-space: nowrap; transition: none; }
+.tb-menu > summary::-webkit-details-marker { display: none; }
+.tb-menu[open] > summary { background: var(--color-text); color: var(--color-bg); }
+.tb-menu-list { position: absolute; right: 0; top: calc(100% + var(--space-2)); z-index: 20; width: min(300px, calc(100vw - 2 * var(--tb-pad))); max-height: 75vh; overflow-y: auto; border: var(--tb-rule) solid var(--color-text); background: var(--color-surface); box-shadow: var(--tb-offset); }
+.tb-menu-list > a, .tb-menu-list > .btn, .tb-menu-list summary.btn { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-3); width: 100%; min-height: var(--tb-touch); padding: 0 var(--space-4); border: 0; border-bottom: var(--border-w) solid var(--tb-row); background: transparent; color: var(--color-text); font-weight: 600; text-decoration: none; text-align: left; }
+.tb-menu-list > :hover:not(details), .tb-menu-list summary.btn:hover { background: var(--color-surface-sunken); }
+.tb-menu-list > a[aria-current='page'] { box-shadow: inset 4px 0 0 var(--color-text); }
+.tb-menu-list > .tb-menu-narrow { display: none; }
+@media (max-width: 1160px) {
+  .tb-header-row .tb-nav { display: none; }
+  .tb-menu-list > .tb-menu-narrow { display: flex; }
+}
+@media (max-width: 860px) {
+  .tb-header-row .tb-search .kbd { display: none; }
+  .tb-header-row { flex-wrap: wrap; gap: var(--space-2); }
+  .tb-header-row .tb-counts { order: 1; flex: 1 1 100%; }
+  .tb-header-row .tb-counts .btn { flex: 1 1 auto; justify-content: center; }
+  .tb-downloads-btn { padding-inline: var(--space-3); font-size: 0.875rem; line-height: 1.15; }
+  .tb-counts .tb-downloads-label { white-space: normal; }
+}
+@media (max-width: 420px) {
+  .tb-header-row .tb-wordmark { font-size: 1.3rem; }
+  .tb-topbar .tb-menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 360px) { .tb-menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+
 /* Shell: side panel + main. The panel stacks above the content on narrow screens. */
 .tb-shell { display: flex; flex-wrap: wrap; min-height: 100vh; }
 .tb-main { flex: 999 1 560px; min-width: 0; }
@@ -158,6 +193,13 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 900px) { .tb-block-flows { grid-template-columns: minmax(0, 1fr); } }
 /* After the block sizes, so one column wins over w2/h2 (same specificity, later rule wins). */
 @media (max-width: 520px) { .tb-bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } .tb-block.w2, .tb-block.h2 { grid-column: auto; grid-row: auto; } }
+
+/* Even blocks with only a name and a count. */
+.tb-bento.small { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(112px, auto); }
+.tb-bento.small .tb-block { padding: var(--space-4); }
+.tb-bento.small .tb-block-name { font-size: 1.45rem; line-height: 1; }
+.tb-bento.small .tb-block-count { font-size: 1rem; }
+@media (max-width: 900px) { .tb-bento.small { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(76px, auto); gap: var(--space-2); } .tb-bento.small .tb-block { padding: var(--space-3); } .tb-bento.small .tb-block-head { flex-wrap: wrap; gap: var(--space-1) var(--space-3); } .tb-bento.small .tb-block-name { min-width: 0; font-size: min(1.2rem, 5vw); } }
 
 /* Tool page band: the category block color across the top of a tool. */
 .tb-band { background: var(--cat-block); color: var(--cat-block-ink); border-bottom: var(--tb-rule) solid var(--color-text); }

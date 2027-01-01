@@ -17,13 +17,9 @@ test('the Flows section lists live and planned flows, and is linked from every p
   await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Flows' })).toHaveAttribute('href', '/flows/');
   const block = page.getByTestId('bento-flows');
   await expect(block).toHaveAttribute('href', '/flows/');
-  await expect(block).toContainText('Image Flows');
-  for (const f of flows.filter((x) => x.status === 'planned')) await expect(block).toContainText(`${f.name} soon`);
-  // Full width: as wide as the category grid above it.
-  const [grid, box] = await Promise.all([page.locator('.tb-bento').boundingBox(), block.boundingBox()]);
-  expect(Math.round(box!.width)).toBe(Math.round(grid!.width));
+  await expect(block).toContainText(`Flows${liveFlows.length}`);
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Flows' })).toHaveAttribute('href', '/flows/');
-  await expect(page.getByText(`${tools.length} free tools`).first()).toBeVisible();
+  await expect(page.getByText(`${tools.length} tools that run in your browser`).first()).toBeVisible();
 
   await page.goto('/flows/');
   await expect(page.getByRole('heading', { level: 1, name: 'Flows' })).toBeVisible();
