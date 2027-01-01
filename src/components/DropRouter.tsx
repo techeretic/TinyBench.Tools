@@ -1,32 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { pickTools, type ToolName } from '../../design-system/components/catalog';
 import { clearKeptFiles, handOffTo, keepFiles, keptFiles } from '@pshetye/tools/lib/handoff';
-import { kindOf } from '@pshetye/tools/lib/photo-kind';
+import { FIRST, routeFor, type Kind } from '../lib/file-tools';
 import { link, toolPath } from '../../design-system/components/links';
 import { messages } from '@pshetye/tools/i18n';
 import en from '../i18n/en/drop';
 
 const t = messages('drop', en);
-type Kind = 'Pdf' | 'Svg' | 'Xml' | 'Photo' | 'Image' | 'Video' | 'Audio' | 'Csv' | 'Json' | 'Yaml' | 'Sql' | 'Markdown' | 'Text' | 'File';
-
-// Which tools take which kind of file, most likely first.
-const ROUTES: { test: (f: File) => boolean; kind: Kind; slugs: string[] }[] = [
-  { test: (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name), kind: 'Pdf', slugs: ['merge-pdf', 'compress-pdf', 'split-pdf', 'organize-pdf', 'rotate-pdf', 'pdf-to-images', 'pdf-to-text', 'pdf-page-numbers', 'watermark-pdf', 'pdf-metadata', 'sign-pdf', 'protect-pdf', 'unlock-pdf'] },
-  { test: (f) => f.type === 'image/svg+xml' || /\.svg$/i.test(f.name), kind: 'Svg', slugs: ['svg-optimizer', 'image-converter', 'favicon-generator', 'base64'] },
-  { test: (f) => /\.(xml|xsd|xsl|xslt|rss|atom|gpx|kml|plist|xhtml)$/i.test(f.name) || /^(application|text)\/([\w.+-]+\+)?xml$/.test(f.type), kind: 'Xml', slugs: ['xml-formatter', 'diff-checker', 'hash-generator'] },
-  { test: (f) => kindOf(f) !== 'other', kind: 'Photo', slugs: ['heic-raw-converter'] },
-  { test: (f) => f.type.startsWith('image/'), kind: 'Image', slugs: ['image-compressor', 'image-converter', 'image-resizer', 'image-cropper', 'remove-image-metadata', 'images-to-pdf', 'favicon-generator'] },
-  { test: (f) => f.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|mkv)$/i.test(f.name), kind: 'Video', slugs: ['video-to-gif', 'audio-trimmer'] },
-  { test: (f) => f.type.startsWith('audio/') || /\.(mp3|wav|ogg|oga|opus|m4a|aac|flac)$/i.test(f.name), kind: 'Audio', slugs: ['audio-trimmer', 'hash-generator'] },
-  { test: (f) => /\.(csv|tsv)$/i.test(f.name) || /^text\/(csv|tab-separated-values)$/.test(f.type), kind: 'Csv', slugs: ['csv-viewer', 'text-cleaner', 'diff-checker'] },
-  { test: (f) => /json$/i.test(f.type) || /\.json$/i.test(f.name), kind: 'Json', slugs: ['json-formatter', 'json-to-typescript', 'yaml-json', 'csv-viewer'] },
-  { test: (f) => /\.ya?ml$/i.test(f.name), kind: 'Yaml', slugs: ['yaml-json'] },
-  { test: (f) => /\.sql$/i.test(f.name), kind: 'Sql', slugs: ['sql-formatter'] },
-  { test: (f) => /\.(md|markdown)$/i.test(f.name), kind: 'Markdown', slugs: ['markdown-editor', 'word-counter'] },
-  { test: (f) => f.type.startsWith('text/') || /\.(txt|log)$/i.test(f.name), kind: 'Text', slugs: ['word-counter', 'text-cleaner', 'case-converter', 'diff-checker', 'hash-generator'] },
-  { test: () => true, kind: 'File', slugs: ['hash-generator', 'encrypt-decrypt'] },
-];
-
 /**
  * "Drop a file": suggests the tools that take it. The dropped files are kept in this browser for
  * 10 minutes (@pshetye/tools lib/handoff, IndexedDB, never uploaded): choosing a tool opens them
@@ -37,7 +17,7 @@ type Hit = { name: string; kind: Kind; items: ToolName[]; files: File[]; expires
 
 function describe(files: File[], expiresAt: number): Hit {
   const f = files[0];
-  const r = ROUTES.find((x) => x.test(f))!;
+  const r = routeFor(f);
   return { name: files.length > 1 ? t('files', { n: files.length }) : f.name, kind: r.kind, items: pickTools(r.slugs), files, expiresAt };
 }
 
@@ -48,6 +28,7 @@ export default function DropRouter() {
   const [hit, setHit] = useState<Hit | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  const [all, setAll] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
   // Coming back within 10 minutes: offer the kept files again.
@@ -73,6 +54,7 @@ export default function DropRouter() {
     // One clock reading: two could differ by a millisecond, and 10 minutes + 1 ms reads as 11.
     const start = Date.now();
     setNow(start);
+    setAll(false);
     setHit(describe(files, start + 10 * 60 * 1000));
   };
   // Hand the kept files to the chosen tool, then go there. A new tab or window gets them too.
@@ -102,7 +84,8 @@ export default function DropRouter() {
         <div className="tb-drop-hit" aria-live="polite">
           <p>{t.rich(`${hit.files.length > 1 ? 'many' : 'one'}${hit.kind}`, { b: (c) => <b>{c}</b> }, { name: hit.name })}</p>
           <div className="tb-drop-list">
-            {hit.items.map((x) => <a key={x.slug} className={`tb-drop-tool cat-${x.category}`} {...link(toolPath(x.slug))} onClick={(e) => open(e, x.slug)}><span className="tb-swatch" aria-hidden="true" />{x.name}</a>)}
+            {(all ? hit.items : hit.items.slice(0, FIRST)).map((x) => <a key={x.slug} className={`tb-drop-tool cat-${x.category}`} {...link(toolPath(x.slug))} onClick={(e) => open(e, x.slug)}><span className="tb-swatch" aria-hidden="true" />{x.name}</a>)}
+            {!all && hit.items.length > FIRST && <button type="button" className="btn ghost tb-drop-more" onClick={() => setAll(true)}>{t('more', { n: hit.items.length - FIRST })}</button>}
           </div>
           <p className="tb-drop-note">{kept(hit.expiresAt - now)}</p>
           <div className="row">

@@ -44,6 +44,8 @@
   "searchTools": "Rechercher un outil",
   "find": "Trouver",
   "searchHint": "Que voulez-vous faire ?",
+  "searchSkip": "rendre plus le la les l un une des mon ma mes de du d a au aux en dans avec pour par et ou que qui comment je veux dois peux faire rendre convertir transformer mettre fichier fichiers en ligne gratuit outil appli plusieurs deux",
+  "searchSame": "petit petite reduire compresser alleger diminuer taille poids, fusionner assembler combiner reunir joindre, photo photos image images, jpg jpeg, video videos film, musique son chanson audio, supprimer enlever effacer retirer, redimensionner agrandir dimensions, couper decouper recadrer rogner, localisation position gps, modifier retoucher editer, signer signature, diviser separer, masquer cacher censurer caviarder, voix parole, lire extraire copier, document documents pdf, tourner pivoter, fond arriere",
   "noMatch": "Aucun outil ne correspond à « {q} ».",
   "inEnglish": "(en anglais)",
   "keyMove": "↑↓ se déplacer",

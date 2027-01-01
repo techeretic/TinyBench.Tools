@@ -1,9 +1,9 @@
 // The registry in other languages (#63), search in them (#65) and scripts/translations.mjs (#67).
 import { tools, sharedFaqs, offlineNotes } from '@pshetye/tools/registry';
 import { englishTexts, isComplete, localize } from '@pshetye/tools/i18n/registry';
-import { fold, searchTools, type SearchItem } from '../design-system/components/search';
+import { fold, searchTools, searchWords, type SearchItem } from '../design-system/components/search';
 import { check, english, flat, report, stamp, translation } from '../scripts/translations.mjs';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, expect } from './helpers';
@@ -66,6 +66,33 @@ test.describe('search', () => {
   test('own name first, then search words', () => {
     expect(find('juntar')).toEqual(['merge-pdf']);
     expect(find('gen')).toEqual(['password-generator']);
+  });
+  test('everyday wording, word by word, in every language', async () => {
+    const { LANGUAGES } = await import('@pshetye/tools/i18n/languages.js');
+    const { default: shell } = await import('../src/i18n/en/shell');
+    const QUERIES: Record<string, Record<string, string>> = {
+      en: {
+        'make pdf smaller': 'compress-pdf', 'combine pdf': 'merge-pdf', 'how do i join two pdfs': 'merge-pdf', 'shrink photo': 'image-compressor', 'resize photo': 'image-resizer',
+        'remove bg': 'background-remover', 'convert heic to jpg': 'heic-raw-converter', 'heic jpg': 'heic-raw-converter', 'remove location from photo': 'remove-image-metadata',
+        'reduce file size': 'compress-pdf', 'make my video smaller': 'compress-video', 'sign a document': 'sign-pdf', 'cut a song': 'audio-trimmer', 'jpg to pdf': 'images-to-pdf',
+      },
+      es: { 'hacer pdf más pequeño': 'compress-pdf', 'quitar el fondo de mi foto': 'background-remover', 'firmar documento': 'sign-pdf' },
+      'pt-BR': { 'deixar pdf menor': 'compress-pdf', 'tirar fundo da foto': 'background-remover', 'assinar documento': 'sign-pdf' },
+      fr: { 'rendre un pdf plus petit': 'compress-pdf', 'enlever le fond d’une photo': 'background-remover', 'signer un document': 'sign-pdf' },
+      de: { 'pdf kleiner machen': 'compress-pdf', 'hintergrund vom foto entfernen': 'background-remover', 'dokument unterschreiben': 'sign-pdf' },
+      hi: { 'pdf छोटा करें': 'compress-pdf', 'फोटो का बैकग्राउंड हटाएं': 'background-remover', 'वीडियो काटें': 'trim-video' },
+      mr: { 'pdf लहान करा': 'compress-pdf', 'फोटोचे बॅकग्राउंड काढा': 'background-remover', 'व्हिडिओ कापा': 'trim-video' },
+      'zh-Hans': { '把pdf变小': 'compress-pdf', '去掉照片背景': 'background-remover', '剪切视频': 'trim-video' },
+      ko: { 'pdf 작게': 'compress-pdf', 'pdf를 합치기': 'merge-pdf', '문서에 서명': 'sign-pdf' },
+    };
+    for (const { code } of LANGUAGES) {
+      expect(QUERIES[code], `${code} needs everyday searches here`).toBeDefined();
+      const own = code === 'en' ? { shell, tools: {} } : { shell: translation(code).texts.site.shell, tools: JSON.parse(readFileSync(`packages/tools/src/i18n/${code}/registry.json`, 'utf8')).tools };
+      const all = localize({ tools: own.tools }).tools.map((t, i) => ({ ...t, english: tools[i].name }));
+      const words = searchWords(own.shell.searchSkip, own.shell.searchSame);
+      for (const [q, slug] of Object.entries(QUERIES[code])) expect(searchTools(all, q, [], words)[0]?.slug, `${code}: ${q}`).toBe(slug);
+      expect(searchTools(all, 'zzzz pdf', [], words), 'every word counts').toEqual([]);
+    }
   });
   test('Hindi keeps its marks, and Chinese works without spaces', () => {
     expect(fold('d’un')).toBe(fold("d'un")); // phones type the curly one

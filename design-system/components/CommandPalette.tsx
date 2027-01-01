@@ -3,7 +3,7 @@ import { toolsConfig } from '@pshetye/tools/config';
 import { prefixOf } from '@pshetye/tools/i18n/languages.js';
 import { allTools, categoryName } from './catalog';
 import { link, toolPath, POPULAR } from './links';
-import { searchTools, type SearchItem } from './search';
+import { searchTools, searchWords, type SearchItem } from './search';
 import { getRecent } from './personal';
 import { t as say } from './text';
 
@@ -26,7 +26,9 @@ export default function CommandPalette({ href, popular = POPULAR, request }: { h
   const [recent, setRecent] = useState<string[]>([]);
   const start = useMemo(() => [...new Set([...recent, ...popular])].slice(0, 8), [recent, popular]);
   const [items, setItems] = useState(byName);
-  const results = useMemo(() => searchTools(items, q, start), [items, q, start]);
+  const words = useMemo(() => searchWords(say('searchSkip'), say('searchSame')), []);
+  const results = useMemo(() => searchTools(items, q, start, words), [items, q, start, words]);
+  const [mac, setMac] = useState(true);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -36,7 +38,7 @@ export default function CommandPalette({ href, popular = POPULAR, request }: { h
         open();
       }
     };
-    const open = () => { setRecent(getRecent()); ref.current?.showModal(); loadSearch().then(setItems, () => { /* names only */ }); };
+    const open = () => { setMac(document.documentElement.dataset.keys !== 'ctrl'); setRecent(getRecent()); ref.current?.showModal(); loadSearch().then(setItems, () => { /* names only */ }); };
     const onOpen = open;
     window.addEventListener('keydown', onKey);
     window.addEventListener('tb:search', onOpen);
@@ -61,7 +63,10 @@ export default function CommandPalette({ href, popular = POPULAR, request }: { h
         <input id="tb-q" autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onInputKey}
           placeholder={say('searchHint')} role="combobox" aria-expanded="true" aria-controls="tb-results"
           aria-activedescendant={results[sel] ? `tb-r-${results[sel].slug}` : undefined} autoComplete="off" spellCheck={false} />
-        <span className="kbd">esc</span>
+        <button type="button" className="tb-palette-close" aria-label={say('close')} onClick={() => ref.current?.close()}>
+          <span className="kbd" aria-hidden="true">esc</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+        </button>
       </div>
       <ul id="tb-results" className="tb-palette-list" role="listbox">
         {results.map((t, i) => (
@@ -78,7 +83,7 @@ export default function CommandPalette({ href, popular = POPULAR, request }: { h
           </li>
         )}
       </ul>
-      <div className="tb-palette-foot"><span>{say('keyMove')}</span><span>{say('keyOpen')}</span><span>{say('keyClose')}</span><span>{say('keySearch')}</span></div>
+      <div className="tb-palette-foot"><span>{say('keyMove')}</span><span>{say('keyOpen')}</span><span>{say('keyClose')}</span><span>{mac ? say('keySearch') : say('keySearch').replace('⌘K', 'Ctrl K')}</span></div>
     </dialog>
   );
 }
@@ -88,7 +93,7 @@ export function SearchButton({ label = say('findTool') }: { label?: string }) {
   return (
     <button type="button" className="tb-search" onPointerEnter={() => { loadSearch().catch(() => {}); }} onClick={() => window.dispatchEvent(new Event('tb:search'))}>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      {label}<span className="kbd">⌘K</span>
+      {label}<span className="kbd tb-key-mac">⌘K</span><span className="kbd tb-key-ctrl">Ctrl K</span>
     </button>
   );
 }
